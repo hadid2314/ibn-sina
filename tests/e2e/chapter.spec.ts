@@ -22,12 +22,12 @@ test.describe("heart failure chapter", () => {
     const slider = page.getByRole("slider", { name: "Time" });
     const ef = page.locator(".vitals div", { hasText: "Ejection fraction" }).locator("dd");
 
-    await expect(page.getByText("Healthy heart", { exact: true })).toBeVisible();
+    await expect(page.locator("[aria-live=polite]").getByText("Healthy heart", { exact: true })).toBeVisible();
     const healthyEf = Number((await ef.textContent())!.replace(/\D/g, ""));
     await expect(page.locator(".pathway-node.is-active")).toHaveCount(0);
 
     await slider.fill("0.95");
-    await expect(page.getByText("Decompensation", { exact: true })).toBeVisible();
+    await expect(page.locator("[aria-live=polite]").getByText("Decompensation", { exact: true })).toBeVisible();
     await expect(page.locator(".pathway-node.is-active")).toHaveCount(9);
     const failingEf = Number((await ef.textContent())!.replace(/\D/g, ""));
     expect(failingEf).toBeLessThan(healthyEf);
@@ -38,7 +38,7 @@ test.describe("heart failure chapter", () => {
     await page.goto("/");
     await page.getByRole("slider", { name: "Time" }).focus();
     for (let i = 0; i < 25; i++) await page.keyboard.press("ArrowRight");
-    await expect(page.getByText("Myocardial injury", { exact: true })).toBeVisible();
+    await expect(page.locator("[aria-live=polite]").getByText("Myocardial injury", { exact: true })).toBeVisible();
   });
 
   test("has no automatically detectable accessibility violations", async ({ page }) => {
@@ -52,7 +52,7 @@ test.describe("heart failure chapter", () => {
     const page = await context.newPage();
     await page.goto("http://127.0.0.1:3100/");
     await page.getByRole("slider", { name: "Time" }).fill("0.5");
-    await expect(page.getByText("Compensation", { exact: true })).toBeVisible();
+    await expect(page.locator("[aria-live=polite]").getByText("Compensation", { exact: true })).toBeVisible();
     await context.close();
   });
 });
