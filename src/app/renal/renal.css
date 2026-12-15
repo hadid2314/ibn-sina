@@ -1,6 +1,6 @@
 /*
- * The Ibn Sina Method: atlas styles, scoped to .atlas so the heart failure
- * sample chapter keeps its own look.
+ * The Ibn Sina Method: renal chapter components. Tokens, the codex shell
+ * and the spine live in src/app/atlas.css.
  *
  * Visual grammar (repeat across chapters):
  *   blood          --blood      red markers, always inside vessels
@@ -10,74 +10,6 @@
  *   attention      --gold       dashed ring: "the change begins here"
  *   uncertainty    dashed lines and the words "not yet checked"
  */
-.atlas {
-  --parchment: #f8f5eb;
-  --parchment-deep: #efe9d6;
-  --ink: #153e39;
-  --copper: #a7472d;
-  --copper-deep: #8a3822;
-  --charcoal: #242724;
-  --muted: #4d5a54;
-  --gold: #a87f22;
-  --sage: #7c8f7a;
-  --rule: #c9c1a6;
-  --blood: #8f2a21;
-  --filtrate: #0f6e66;
-  --vessel-wall: #6f2a22;
-  --vessel-lumen: #c46a4f;
-  --vessel-core: #e8a88a;
-  --filtrate-wash: rgb(15 110 102 / 0.07);
-  --filtrate-wash-strong: rgb(15 110 102 / 0.2);
-
-  --serif: var(--font-serif), "Source Serif 4", "Iowan Old Style", Georgia, serif;
-  --sans: var(--font-sans), "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;
-  --text: clamp(1.125rem, 1rem + 0.42vw, 1.3125rem);
-  --small: clamp(1rem, 0.95rem + 0.2vw, 1.0625rem);
-  --h1: clamp(2.625rem, 1.5rem + 4.2vw, 4.875rem);
-  --h1-compact: clamp(2rem, 1.4rem + 2.2vw, 3.25rem);
-  --h2: clamp(2.25rem, 1.7rem + 1.7vw, 3.25rem);
-  --h3: clamp(1.375rem, 1.2rem + 0.6vw, 1.75rem);
-  --space: clamp(1rem, 0.6rem + 1.5vw, 2rem);
-  --page: 1400px;
-  --measure: 64ch;
-  --ease: cubic-bezier(0.16, 1, 0.3, 1);
-
-  min-height: 100vh;
-  background: var(--parchment);
-  color: var(--charcoal);
-  font-family: var(--serif);
-  font-size: var(--text);
-  line-height: 1.6;
-  font-optical-sizing: auto;
-  padding-inline: clamp(1rem, 4vw, 3rem);
-}
-.atlas ::selection { background: var(--ink); color: var(--parchment); }
-.atlas :focus-visible { outline: 3px solid var(--copper); outline-offset: 3px; }
-.atlas a { color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
-.atlas a:hover { color: var(--copper-deep); }
-.atlas .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.atlas .skip { position: absolute; left: -999px; top: 0.5rem; background: var(--ink); color: var(--parchment); padding: 0.5rem 1rem; font-family: var(--sans); z-index: 10; }
-.atlas .skip:focus { left: 0.5rem; }
-.atlas .num, .atlas td, .atlas output { font-variant-numeric: tabular-nums; }
-
-/* ---------- Masthead ---------- */
-.atlas .masthead {
-  max-width: var(--page);
-  margin-inline: auto;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem 2rem;
-  flex-wrap: wrap;
-  padding-block: 1.25rem;
-  border-bottom: 1px solid var(--rule);
-}
-.atlas .wordmark { font-family: var(--serif); font-weight: 700; font-size: clamp(1.375rem, 1.1rem + 0.8vw, 1.75rem); text-decoration: none; color: var(--ink); line-height: 1.15; display: flex; flex-direction: column; }
-.atlas .wordmark-sub { font-weight: 400; font-style: italic; font-size: 0.62em; color: var(--muted); }
-.atlas .masthead nav { display: flex; gap: clamp(0.75rem, 2vw, 1.75rem); flex-wrap: wrap; font-family: var(--sans); font-weight: 500; font-size: 1.0625rem; }
-.atlas .masthead nav a { text-decoration: none; padding-block: 0.6rem; }
-.atlas .masthead nav a:hover, .atlas .masthead nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; }
-
 /* ---------- Controls ---------- */
 .atlas button {
   font-family: var(--sans);
@@ -121,39 +53,47 @@
 .atlas .hint, .atlas .small { font-family: var(--sans); font-size: var(--small); color: var(--muted); line-height: 1.5; }
 
 /* ---------- Stage: question, plate, step ---------- */
+/* The opening spread: verso (question and text), a double-ruled gutter, recto (the plate). */
 .atlas .stage {
-  max-width: var(--page);
-  margin-inline: auto;
   display: grid;
   grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
   grid-template-areas: "head fig" "body fig";
   grid-template-rows: auto 1fr;
-  column-gap: clamp(2rem, 4vw, 4.5rem);
-  padding-block: clamp(1.5rem, 3vw, 3.5rem);
+  column-gap: 0;
+  padding-block: clamp(1.25rem, 2.5vw, 2.5rem) clamp(2.5rem, 5vw, 4.5rem);
   scroll-margin-top: 1rem;
 }
-.atlas .stage-head { grid-area: head; }
-.atlas .stage-figure { grid-area: fig; margin: 0; align-self: start; }
-.atlas .stage-body { grid-area: body; max-width: var(--measure); }
+.atlas .stage-head { grid-area: head; container-type: inline-size; padding-right: clamp(1.5rem, 3vw, 3rem); }
+.atlas .stage-figure {
+  grid-area: fig;
+  margin: 0;
+  align-self: start;
+  position: sticky;
+  top: 0;
+  padding: 0.75rem 0 0 clamp(1.5rem, 3vw, 3rem);
+  border-left: 4px double var(--rule);
+}
+.atlas .stage-body { grid-area: body; max-width: var(--measure); padding-right: clamp(1.5rem, 3vw, 3rem); }
+/* Sized from the width of the verso itself, so the question always sets in two or three lines. */
 .atlas .question {
   font-family: var(--serif);
-  font-weight: 750;
-  font-size: var(--h1);
-  line-height: 1.02;
-  letter-spacing: -0.03em;
+  font-weight: 800;
+  font-size: clamp(2.625rem, 19cqi, 6.25rem);
+  line-height: 0.98;
+  letter-spacing: -0.015em;
   color: var(--ink);
-  margin: 1.5rem 0 0;
+  margin: 1.75rem 0 0;
   text-wrap: balance;
   transition: font-size 400ms var(--ease);
 }
-.atlas .question-compact { font-size: var(--h1-compact); }
-.atlas .observation { font-size: calc(var(--text) * 1.08); margin: 1.5rem 0; max-width: 40ch; }
+.atlas .question-compact { font-size: clamp(2.25rem, 11cqi, 3.75rem); }
+.atlas .observation { font-size: calc(var(--text) * 1.1); line-height: 1.55; margin: 1.75rem 0; max-width: 36ch; }
 .atlas .hero-action { font-size: 1.125rem; min-height: 52px; }
 .atlas .zoom-toggle { display: none; }
 .atlas .plate-wrap-zoom { overflow-x: auto; }
 .atlas .plate-wrap-zoom .plate-svg { width: 760px; max-width: none; }
 .atlas .principle { font-family: var(--sans); font-weight: 600; font-size: 1rem; color: var(--copper-deep); margin-top: 1.75rem; }
-.atlas .step-title { font-size: var(--h2); font-weight: 700; line-height: 1.08; letter-spacing: -0.02em; color: var(--ink); margin: 2rem 0 1rem; text-wrap: balance; }
+.atlas .step-title { font-size: var(--h2); font-weight: 800; line-height: 1.08; letter-spacing: -0.02em; color: var(--ink); margin: 2rem 0 1rem; text-wrap: balance; }
 .atlas .step-title:focus { outline: none; }
 .atlas .step-text p { margin-block: 0 1em; }
 .atlas .equation { margin: 0.25rem 0 1.25rem; overflow-x: auto; font-size: 1.05em; }
@@ -187,7 +127,7 @@
 .atlas .plate-number { font-weight: 700; color: var(--copper-deep); margin: 0; font-variant-numeric: tabular-nums; }
 .atlas .plate-title { margin: 0; font-weight: 600; color: var(--ink); white-space: nowrap; }
 .atlas .plate-key { font-family: var(--sans); font-size: var(--small); color: var(--charcoal); margin: 0.25rem 0 0.5rem; min-height: 2lh; }
-.atlas .plate-wrap { background: radial-gradient(ellipse at 55% 50%, #f1ead3 0%, transparent 70%); }
+.atlas .plate-wrap { background: transparent; }
 .atlas .plate-svg { display: block; width: 100%; height: auto; }
 .atlas .plate-labels text { font-family: var(--sans); font-size: 17px; font-weight: 600; fill: var(--ink); }
 .atlas .plate-labels .plate-label-small { font-size: 14px; font-weight: 500; fill: var(--muted); }
@@ -247,9 +187,8 @@
 .atlas .cite-index { display: inline-block; margin-top: 0.5rem; }
 
 /* ---------- Chapter sections ---------- */
-.atlas .chapter { max-width: var(--page); margin-inline: auto; }
-.atlas .section { max-width: 56rem; margin-inline: auto; padding-block: clamp(2.5rem, 5vw, 4.5rem); border-top: 1px solid var(--rule); scroll-margin-top: 1rem; }
-.atlas .section h2 { font-size: var(--h2); font-weight: 700; line-height: 1.08; letter-spacing: -0.02em; color: var(--ink); margin: 0 0 1rem; text-wrap: balance; }
+.atlas .section { max-width: 66rem; padding-block: clamp(2.5rem, 5vw, 4.5rem); border-top: 1px solid var(--rule); scroll-margin-top: 1rem; }
+.atlas .section h2 { font-size: var(--h2); font-weight: 800; line-height: 1.08; letter-spacing: -0.02em; color: var(--ink); margin: 0 0 1rem; text-wrap: balance; }
 .atlas .section h2:focus { outline: none; }
 .atlas .section h3 { font-size: var(--h3); font-weight: 700; color: var(--ink); margin: 2rem 0 0.5rem; line-height: 1.2; }
 .atlas .section h4 { font-family: var(--sans); font-size: 1.0625rem; margin: 1.5rem 0 0.25rem; }
@@ -329,7 +268,7 @@
 .atlas .tasks { font-family: var(--sans); font-size: var(--small); padding-left: 1.25rem; }
 .atlas .tasks li { margin-bottom: 0.35rem; }
 
-.atlas .colophon { max-width: var(--page); margin-inline: auto; border-top: 1px solid var(--rule); padding-block: 2rem 3rem; font-family: var(--sans); font-size: 0.9375rem; color: var(--muted); }
+.atlas .colophon { border-top: 1px solid var(--rule); padding-block: 2rem 3rem; font-family: var(--sans); font-size: 0.9375rem; color: var(--muted); }
 .atlas .print-only { display: none; }
 .atlas .objectives ul, .atlas .assumptions ul, .atlas .tasks, .atlas .bookmarks { list-style: disc; }
 .atlas .assumptions ul { padding-left: 1.25rem; }
@@ -339,7 +278,8 @@
 /* ---------- Narrower screens ---------- */
 @media (max-width: 1023px) {
   .atlas .stage { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "fig" "body"; }
-  .atlas .stage-figure { margin-top: 1.5rem; }
+  .atlas .stage-head, .atlas .stage-body { padding-right: 0; }
+  .atlas .stage-figure { margin-top: 1.5rem; position: static; padding: 1rem 0 0; border-left: 0; border-top: 4px double var(--rule); }
   .atlas .observation { max-width: var(--measure); }
   .atlas .hero-action { display: none; }
   .atlas .zoom-toggle { display: inline-flex; }
@@ -354,6 +294,8 @@
   .atlas .plate-labels .plate-label-small { font-size: 19px; }
   .atlas .plate-wrap-zoom .plate-labels text { font-size: 18px; }
   .atlas .step-nav { flex-direction: column; align-items: stretch; }
+  .atlas .stage .levels { display: grid; grid-template-columns: 1fr 1.45fr 1.2fr; gap: 0.3rem; }
+  .atlas .stage .levels .level-option span { justify-content: center; text-align: center; padding-inline: 0.4rem; line-height: 1.2; height: 100%; }
   .atlas .step-buttons { justify-content: space-between; }
   .atlas .step-buttons .go { flex: 1; }
 }
@@ -370,7 +312,7 @@
 /* ---------- Print: every essential step, no controls ---------- */
 @media print {
   .atlas { padding: 0; font-size: 11pt; background: #fff; }
-  .atlas .masthead nav, .atlas .stage-figure, .atlas .controls, .atlas button, .atlas textarea, .atlas .levels, .atlas .compare, .atlas .step-nav,
+  .atlas .stage-figure, .atlas .controls, .atlas button, .atlas textarea, .atlas .levels, .atlas .compare, .atlas .step-nav,
   .atlas .skip, .atlas .branch, .atlas .predict, .atlas .mass-controls, .atlas .why, .atlas .practice, .atlas .stage-body { display: none !important; }
   .atlas .print-only { display: block; }
   .atlas [hidden] { display: block !important; }
