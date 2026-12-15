@@ -1,26 +1,80 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ground: #e6ebe6; /* pale celadon page */
+  --ink: #1d2433;
+  --lapis: #22417a; /* manuscript lapis: healthy physiology */
+  --oxblood: #8e2433; /* pathology */
+  --saffron: #d49a12; /* the reader's position in time */
+  --rule: #b9c4bc;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-display: var(--font-display);
+  --font-text: var(--font-text);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--font-text), Georgia, serif;
+  font-size: 1.1875rem;
+  line-height: 1.6;
+}
+
+.font-display { font-family: var(--font-display), system-ui, sans-serif; letter-spacing: -0.01em; }
+
+:focus-visible { outline: 3px solid var(--saffron); outline-offset: 2px; }
+
+.prose-col { max-width: 40rem; margin-inline: auto; padding-inline: 1.25rem; }
+.prose-col p + p { margin-top: 1em; }
+
+/* The specimen: one full-width band where the heart and the timeline live. */
+.specimen {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  background: var(--ink);
+  color: #e9ecf2;
+  margin-block: 3rem;
+}
+.specimen-canvas { height: min(70vh, 560px); cursor: grab; }
+.specimen-controls { padding: 2.5rem clamp(1.25rem, 4vw, 3rem); display: flex; flex-direction: column; gap: 1.25rem; justify-content: center; position: relative; }
+@media (max-width: 860px) {
+  .specimen { grid-template-columns: 1fr; }
+  .specimen-canvas { height: 360px; }
+}
+
+.timeline { width: 100%; accent-color: var(--saffron); height: 2rem; }
+.timeline-stops { position: relative; height: 8px; margin-top: -1rem; list-style: none; padding: 0; margin-inline: 8px; }
+.timeline-stops li { position: absolute; width: 8px; height: 8px; border-radius: 50%; transform: translateX(-50%); background: #5a6478; }
+.timeline-stops li.is-past { background: var(--saffron); }
+
+.vitals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 1.5rem; border-top: 1px solid #3a4459; padding-top: 1.25rem; }
+.vitals dt { font-size: 0.85rem; opacity: 0.7; font-family: var(--font-display), sans-serif; }
+.vitals dd { font-family: var(--font-display), sans-serif; font-size: 2rem; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.vitals small { font-size: 0.9rem; opacity: 0.7; }
+
+.figure { max-width: 46rem; margin: 3rem auto; padding-inline: 1.25rem; }
+.figure figcaption { font-size: 0.95rem; font-style: italic; margin-top: 0.75rem; color: #4a5468; max-width: 40rem; }
+.figure .katex-display { margin: 0.5rem 0; }
+
+.pathway-node {
+  font-family: var(--font-display), sans-serif;
+  font-size: 13px;
+  border-radius: 4px !important;
+  border: 1px solid var(--rule) !important;
+  background: #f4f6f3 !important;
+  color: #4c5566 !important;
+  transition: background-color 300ms, color 300ms, border-color 300ms;
+}
+.pathway-node.is-active { background: var(--oxblood) !important; color: #fff !important; border-color: var(--oxblood) !important; }
+.react-flow__edge.is-active path { stroke: var(--oxblood); stroke-width: 2; }
+
+.references { font-size: 0.95rem; }
+.references li { padding-left: 0.25rem; margin-bottom: 0.5rem; }
+.references a { color: var(--lapis); text-decoration: underline; text-underline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pathway-node { transition: none; }
+  .react-flow__edge-path { animation: none !important; }
 }

@@ -12,6 +12,11 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Vendored skills and the original static prototype are not linted.
+    ".claude/**",
+    "prototype/**",
+    "playwright-report/**",
+    "test-results/**",
   ]),
 ]);
 
