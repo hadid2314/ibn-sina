@@ -1,0 +1,34 @@
+[
+  {
+    "id": "patterson1914",
+    "type": "article-journal",
+    "title": "The regulation of the heart beat",
+    "author": [
+      { "family": "Patterson", "given": "S. W." },
+      { "family": "Piper", "given": "H." },
+      { "family": "Starling", "given": "E. H." }
+    ],
+    "container-title": "The Journal of Physiology",
+    "volume": "48",
+    "issue": "6",
+    "page": "465-513",
+    "issued": { "date-parts": [[1914]] },
+    "DOI": "10.1113/jphysiol.1914.sp001676"
+  },
+  {
+    "id": "mcdonagh2021",
+    "type": "article-journal",
+    "title": "2021 ESC Guidelines for the diagnosis and treatment of acute and chronic heart failure",
+    "author": [
+      { "family": "McDonagh", "given": "Theresa A." },
+      { "family": "Metra", "given": "Marco" },
+      { "literal": "ESC Scientific Document Group" }
+    ],
+    "container-title": "European Heart Journal",
+    "volume": "42",
+    "issue": "36",
+    "page": "3599-3726",
+    "issued": { "date-parts": [[2021]] },
+    "DOI": "10.1093/eurheartj/ehab368"
+  }
+]
