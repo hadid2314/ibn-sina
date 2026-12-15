@@ -3,7 +3,8 @@
 Private prototype of an interactive pathophysiology atlas and future illustrated textbook, by a final-year UK medical student (the founding editor). The full brief is `docs/brief.md`; read the sections relevant to a task before starting it.
 
 ## Layout
-- `src/` Next.js app (App Router, TypeScript). Renal chapter (stage one of the brief) at `/renal`; heart failure sample chapter at `/`.
+- `src/` Next.js app (App Router, TypeScript). Renal chapter (stage one of the brief) at `/renal`; `/` redirects there. Heart failure early sample at `/heart-failure`.
+- `src/app/atlas.css` the codex shell (spine, folio, rubrics) and design tokens; `src/components/codex/Spine.tsx` the shared navigation; `src/content/atlas.ts` the chapter list that navigation is derived from.
 - `src/content/renal/lesson.ts` renal chapter content, kept apart from rendering. Paragraphs list the claim IDs they rely on.
 - `src/components/renal/` renal stage, Plate I (layered SVG), mass balance, practice, notebook and source index.
 - `prototype/` the original static renal plate, prospectus and kit pages, kept for reference. Superseded by `/renal`. Not served by Next. Preview with `python3 -m http.server 8000 --bind 127.0.0.1 --directory prototype`.

@@ -1,28 +1,24 @@
 @import "tailwindcss";
 
 :root {
-  --ground: #e6ebe6; /* pale celadon page */
-  --ink: #1d2433;
-  --lapis: #22417a; /* manuscript lapis: healthy physiology */
+  --ground: #f8f5eb; /* parchment, as in the atlas */
+  --ink: #153e39;
+  --lapis: #153e39; /* healthy physiology, in atlas ink */
   --oxblood: #8e2433; /* pathology */
   --saffron: #d49a12; /* the reader's position in time */
   --rule: #b9c4bc;
 }
 
-@theme inline {
-  --font-display: var(--font-display);
-  --font-text: var(--font-text);
-}
 
 body {
   background: var(--ground);
   color: var(--ink);
-  font-family: var(--font-text), Georgia, serif;
+  font-family: var(--font-serif), Georgia, serif;
   font-size: 1.1875rem;
   line-height: 1.6;
 }
 
-.font-display { font-family: var(--font-display), system-ui, sans-serif; letter-spacing: -0.01em; }
+.font-display { font-family: var(--font-sans), system-ui, sans-serif; }
 
 :focus-visible { outline: 3px solid var(--saffron); outline-offset: 2px; }
 
@@ -50,8 +46,8 @@ body {
 .timeline-stops li.is-past { background: var(--saffron); }
 
 .vitals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 1.5rem; border-top: 1px solid #3a4459; padding-top: 1.25rem; }
-.vitals dt { font-size: 0.85rem; opacity: 0.7; font-family: var(--font-display), sans-serif; }
-.vitals dd { font-family: var(--font-display), sans-serif; font-size: 2rem; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.vitals dt { font-size: 0.85rem; opacity: 0.7; font-family: var(--font-sans), sans-serif; }
+.vitals dd { font-family: var(--font-sans), sans-serif; font-size: 2rem; font-variant-numeric: tabular-nums; line-height: 1.1; }
 .vitals small { font-size: 0.9rem; opacity: 0.7; }
 
 .figure { max-width: 46rem; margin: 3rem auto; padding-inline: 1.25rem; }
@@ -59,7 +55,7 @@ body {
 .figure .katex-display { margin: 0.5rem 0; }
 
 .pathway-node {
-  font-family: var(--font-display), sans-serif;
+  font-family: var(--font-sans), sans-serif;
   font-size: 13px;
   border-radius: 4px !important;
   border: 1px solid var(--rule) !important;
@@ -78,3 +74,9 @@ body {
   .pathway-node { transition: none; }
   .react-flow__edge-path { animation: none !important; }
 }
+
+/* Heart failure sample inside the codex. */
+.sample-chapter .sample-note { font-family: var(--font-sans), sans-serif; font-size: 1rem; color: #4d5a54; border-left: 3px solid #a7472d; padding-left: 0.85rem; max-width: 34rem; }
+.sample-chapter .sample-title { font-family: var(--font-serif), serif; font-weight: 800; font-size: clamp(2.75rem, 1.5rem + 5vw, 5.5rem); line-height: 1; color: #153e39; margin-top: 2rem; }
+.sample-chapter .prose-col { margin-inline: 0; padding-inline: 0; max-width: 40rem; }
+.sample-chapter .figure { margin-inline: 0; padding-inline: 0; }

@@ -7,7 +7,7 @@ test.describe("heart failure chapter", () => {
     page.on("pageerror", (e) => errors.push(e.message));
     page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
 
-    await page.goto("/");
+    await page.goto("/heart-failure");
     await expect(page.getByRole("heading", { level: 1, name: "Heart failure" })).toBeVisible();
     await expect(page.locator("canvas")).toBeVisible();
     await expect(page.getByRole("img", { name: /Frank–Starling/ })).toBeVisible();
@@ -18,7 +18,7 @@ test.describe("heart failure chapter", () => {
   });
 
   test("the time slider moves every figure to the same stage", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/heart-failure");
     const slider = page.getByRole("slider", { name: "Time" });
     const ef = page.locator(".vitals div", { hasText: "Ejection fraction" }).locator("dd");
 
@@ -35,14 +35,14 @@ test.describe("heart failure chapter", () => {
 
   test("the slider works from the keyboard", async ({ page, isMobile }) => {
     test.skip(isMobile, "keyboard test runs on desktop");
-    await page.goto("/");
+    await page.goto("/heart-failure");
     await page.getByRole("slider", { name: "Time" }).focus();
     for (let i = 0; i < 25; i++) await page.keyboard.press("ArrowRight");
     await expect(page.locator("[aria-live=polite]").getByText("Myocardial injury", { exact: true })).toBeVisible();
   });
 
   test("has no automatically detectable accessibility violations", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/heart-failure");
     await expect(page.locator(".react-flow__node").first()).toBeVisible();
     await expectNoA11yViolations(page);
   });
@@ -50,7 +50,7 @@ test.describe("heart failure chapter", () => {
   test("respects reduced motion", async ({ browser }) => {
     const context = await browser.newContext({ reducedMotion: "reduce" });
     const page = await context.newPage();
-    await page.goto("http://127.0.0.1:3100/");
+    await page.goto("http://127.0.0.1:3100/heart-failure");
     await page.getByRole("slider", { name: "Time" }).fill("0.5");
     await expect(page.locator("[aria-live=polite]").getByText("Compensation", { exact: true })).toBeVisible();
     await context.close();
