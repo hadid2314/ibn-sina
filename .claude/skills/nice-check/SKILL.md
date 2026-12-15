@@ -2,7 +2,7 @@
 name: nice-check
 description: Check UK clinical statements against live official NICE guidance
 ---
-Input: $ARGUMENTS. Default to the renal lesson in prototype/index.html.
+Input: $ARGUMENTS. Default to the renal chapter at /renal (content in src/content/renal/lesson.ts, plate in src/components/renal/RenalPlate.tsx, evidence in content/evidence.json).
 Return claim, scope, official link, numbered recommendation, date checked, status and revision. If offline mark inaccessible. Never issue clinical sign-off.
 MEDICAL EVIDENCE AND UK GUIDELINE CHECKS
 

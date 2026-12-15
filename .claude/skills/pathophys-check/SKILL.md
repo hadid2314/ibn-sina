@@ -2,7 +2,7 @@
 name: pathophys-check
 description: Audit causal steps and illustrations against supplied textbook editions
 ---
-Input: $ARGUMENTS. Default to the renal lesson in prototype/index.html.
+Input: $ARGUMENTS. Default to the renal chapter at /renal (content in src/content/renal/lesson.ts, plate in src/components/renal/RenalPlate.tsx, evidence in content/evidence.json).
 Return a table per arrow with locator, evidence, gaps and corrected wording. Without the actual edition mark textbook verification pending. Never issue clinical sign-off.
 PATHOPHYSIOLOGY TEXTBOOK CHECKER
 

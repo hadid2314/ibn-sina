@@ -1,1 +1,23 @@
-{"sources": [{"id": "GFR", "url": "https://www.ncbi.nlm.nih.gov/books/NBK500032/", "status": "draft"}, {"id": "LOW", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9269622/", "status": "superseded"}, {"id": "LAG", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9360530/", "status": "draft"}, {"id": "NG148", "url": "https://www.nice.org.uk/guidance/ng148", "status": "draft"}], "claims": [{"id": "REN-001", "source": "missing", "locator": "Introduction", "claim": "Plasma is filtered into Bowman\u2019s space.", "where": "step 1", "status": "pending"}, {"id": "REN-002", "source": "LOW", "locator": "Prerenal AKI", "claim": "Severe hypoperfusion can reduce filtration.", "where": "steps 2\u20133 fluid loss", "status": "pending"}, {"id": "REN-003", "source": "LOW", "locator": "Obstructive uropathy", "claim": "Raised tubular pressure opposes filtration.", "where": "steps 2\u20133 obstruction, quiz 1", "status": "pending"}, {"id": "REN-004", "source": "LAG", "locator": "Improving the interpretation of serum creatinine and urine output", "claim": "Serum creatinine can lag behind falling filtration.", "where": "step 4, quiz 2, discovery", "status": "pending"}, {"id": "REN-005", "source": "NG148", "locator": "1.3.1, PDF page 14", "claim": "Rise \u226526 \u00b5mol/L within 48 hours is one detection criterion.", "where": "UK guidance sidebar", "status": "pending"}]}
+{
+  "schema": "ibn-sina-evidence/2",
+  "note": "TEST FIXTURE ONLY. Not production content. Contains one valid claim, one claim citing a missing source and one claim relying on a superseded source. The checker must fail on it.",
+  "sources": [
+    { "id": "S-VALID", "type": "open textbook chapter", "title": "Fixture source", "issuer": "Fixture", "url": "https://example.org/valid", "accessed": "2026-12-15", "rights": "fixture", "status": "current" },
+    { "id": "S-OLD", "type": "UK clinical guideline", "title": "Fixture guideline, withdrawn", "issuer": "Fixture", "url": "https://example.org/old", "accessed": "2026-12-15", "rights": "fixture", "status": "superseded" }
+  ],
+  "claims": [
+    { "id": "REN-FIX-001", "text": "Valid claim with a locator.", "kind": "mechanism" },
+    { "id": "REN-FIX-002", "text": "Claim whose source record is missing.", "kind": "mechanism" },
+    { "id": "REN-FIX-003", "text": "Claim relying on a superseded guideline.", "kind": "UK guidance" }
+  ],
+  "links": [
+    { "claim": "REN-FIX-001", "source": "S-VALID", "locator": "Section 1", "scope": "fixture", "rationale": "fixture", "assessment": "supported", "reviewer": "", "reviewed": "" },
+    { "claim": "REN-FIX-002", "source": "S-MISSING", "locator": "Section 2", "scope": "fixture", "rationale": "fixture", "assessment": "supported", "reviewer": "", "reviewed": "" },
+    { "claim": "REN-FIX-003", "source": "S-OLD", "locator": "1.2.3", "scope": "fixture", "rationale": "fixture", "assessment": "supported", "reviewer": "", "reviewed": "" }
+  ],
+  "usages": [
+    { "claim": "REN-FIX-001", "lesson": "fixture", "level": "all", "component": "fixture", "anchor": "a", "format": "web" },
+    { "claim": "REN-FIX-002", "lesson": "fixture", "level": "all", "component": "fixture", "anchor": "b", "format": "web" },
+    { "claim": "REN-FIX-003", "lesson": "fixture", "level": "all", "component": "fixture", "anchor": "c", "format": "web" }
+  ]
+}
