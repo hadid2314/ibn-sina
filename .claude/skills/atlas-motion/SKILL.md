@@ -2,7 +2,7 @@
 name: atlas-motion
 description: Review and implement purposeful renal teaching motion
 ---
-Input: $ARGUMENTS. Default to the renal lesson in prototype/index.html.
+Input: $ARGUMENTS. Default to the renal chapter at /renal (content in src/content/renal/lesson.ts, plate in src/components/renal/RenalPlate.tsx, evidence in content/evidence.json).
 Return a state table, changed files, browser checks and remaining visual risks. Never issue clinical sign-off.
 ANIMATION AS A TEACHING INSTRUMENT
 

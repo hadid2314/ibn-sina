@@ -3,9 +3,11 @@
 Private prototype of an interactive pathophysiology atlas and future illustrated textbook, by a final-year UK medical student (the founding editor). The full brief is `docs/brief.md`; read the sections relevant to a task before starting it.
 
 ## Layout
-- `src/` Next.js app (App Router, TypeScript). Sample heart failure chapter at `/`.
-- `prototype/` the original static renal plate, prospectus and kit pages. Not served by Next. Preview with `python3 -m http.server 8000 --bind 127.0.0.1 --directory prototype`.
-- `content/evidence.json` claims, sources and where each claim is used. `tools/evidence/check_refs.py` checks it.
+- `src/` Next.js app (App Router, TypeScript). Renal chapter (stage one of the brief) at `/renal`; heart failure sample chapter at `/`.
+- `src/content/renal/lesson.ts` renal chapter content, kept apart from rendering. Paragraphs list the claim IDs they rely on.
+- `src/components/renal/` renal stage, Plate I (layered SVG), mass balance, practice, notebook and source index.
+- `prototype/` the original static renal plate, prospectus and kit pages, kept for reference. Superseded by `/renal`. Not served by Next. Preview with `python3 -m http.server 8000 --bind 127.0.0.1 --directory prototype`.
+- `content/evidence.json` (schema `ibn-sina-evidence/2`) separate records for sources, claims, evidence links and usages. `tools/evidence/check_refs.py` checks it and scans `src/` for claim IDs in both directions.
 - `src/data/references.json` Zotero (Better BibTeX CSL JSON) export for formatted bibliographies.
 - `tests/e2e/` Playwright + axe-core. `tests/fixtures/` test-only data, never production content.
 

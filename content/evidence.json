@@ -1,66 +1,159 @@
 {
+  "schema": "ibn-sina-evidence/2",
+  "note": "Structural records only. A record that passes the checker is not thereby medically supported. Reviewer fields stay empty until a real, named human review happens.",
   "sources": [
     {
-      "id": "GFR",
+      "id": "S-GFR",
+      "type": "open textbook chapter",
+      "title": "Physiology, Glomerular Filtration Rate",
+      "issuer": "StatPearls Publishing (NCBI Bookshelf NBK500032)",
+      "authors": "Kaufman DP, Basit H, Knohl SJ",
+      "version": "",
       "url": "https://www.ncbi.nlm.nih.gov/books/NBK500032/",
-      "status": "draft"
+      "published": "",
+      "updated": "",
+      "accessed": "2026-12-15",
+      "rights": "Open access via NCBI Bookshelf; check licence before reusing figures",
+      "status": "current"
     },
     {
-      "id": "LOW",
+      "id": "S-CRCL",
+      "type": "open textbook chapter",
+      "title": "Creatinine Clearance",
+      "issuer": "StatPearls Publishing (NCBI Bookshelf NBK544228)",
+      "authors": "Shahbaz H, Rout P, Gupta M",
+      "version": "",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK544228/",
+      "published": "",
+      "updated": "",
+      "accessed": "2026-12-15",
+      "rights": "Open access via NCBI Bookshelf; check licence before reusing figures",
+      "status": "current"
+    },
+    {
+      "id": "S-LOW",
+      "type": "review article",
+      "title": "Low-Flow Acute Kidney Injury: The Pathophysiology of Prerenal Azotemia, Abdominal Compartment Syndrome, and Obstructive Uropathy",
+      "issuer": "Clinical Journal of the American Society of Nephrology 17(7):1039–1049",
+      "authors": "Molitoris BA",
+      "version": "",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9269622/",
-      "status": "draft"
+      "doi": "10.2215/CJN.15341121",
+      "published": "2022-07",
+      "updated": "",
+      "accessed": "2026-12-15",
+      "rights": "Read online only; do not reproduce figures",
+      "status": "current"
     },
     {
-      "id": "LAG",
+      "id": "S-LAG",
+      "type": "review article",
+      "title": "Urine biochemistry assessment in the sequential evaluation of renal function: Time to think outside the box",
+      "issuer": "Frontiers in Medicine",
+      "authors": "Maciel AT, Vitorio D, Osawa EA",
+      "version": "",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9360530/",
-      "status": "draft"
+      "doi": "10.3389/fmed.2022.912877",
+      "published": "2022-07-26",
+      "updated": "",
+      "accessed": "2026-12-15",
+      "rights": "Read online only; do not reproduce figures",
+      "status": "current"
     },
     {
-      "id": "NG148",
-      "url": "https://www.nice.org.uk/guidance/ng148",
-      "status": "draft"
+      "id": "S-NG148",
+      "type": "UK clinical guideline",
+      "title": "Acute kidney injury: prevention, detection and management (NG148)",
+      "issuer": "National Institute for Health and Care Excellence (England)",
+      "authors": "",
+      "version": "Recommendation 1.3.1 tagged [2013]; page shows last reviewed 16 October 2024",
+      "url": "https://www.nice.org.uk/guidance/ng148/chapter/Recommendations",
+      "published": "",
+      "updated": "2024-10-16",
+      "accessed": "2026-12-15",
+      "rights": "NICE content; link rather than reproduce at length",
+      "status": "current"
+    },
+    {
+      "id": "S-NG203",
+      "type": "UK clinical guideline",
+      "title": "Chronic kidney disease: assessment and management (NG203)",
+      "issuer": "National Institute for Health and Care Excellence (England)",
+      "authors": "",
+      "version": "",
+      "url": "https://www.nice.org.uk/guidance/ng203/chapter/Recommendations",
+      "published": "",
+      "updated": "",
+      "accessed": "2026-12-15",
+      "rights": "NICE content; link rather than reproduce at length",
+      "status": "current"
+    },
+    {
+      "id": "S-HYD",
+      "type": "open textbook chapter",
+      "title": "Hydronephrosis and Hydroureter",
+      "issuer": "StatPearls Publishing (NCBI Bookshelf NBK563217)",
+      "authors": "",
+      "version": "",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK563217/",
+      "published": "",
+      "updated": "",
+      "accessed": "2026-12-15",
+      "rights": "Open access via NCBI Bookshelf",
+      "status": "inaccessible",
+      "access_note": "2026-12-15: the page returned a browser check instead of the article. Content not read."
     }
   ],
   "claims": [
-    {
-      "id": "REN-001",
-      "source": "GFR",
-      "locator": "Introduction",
-      "claim": "Plasma is filtered into Bowman’s space.",
-      "where": "step 1",
-      "status": "pending"
-    },
-    {
-      "id": "REN-002",
-      "source": "LOW",
-      "locator": "Prerenal AKI",
-      "claim": "Severe hypoperfusion can reduce filtration.",
-      "where": "steps 2–3 fluid loss",
-      "status": "pending"
-    },
-    {
-      "id": "REN-003",
-      "source": "LOW",
-      "locator": "Obstructive uropathy",
-      "claim": "Raised tubular pressure opposes filtration.",
-      "where": "steps 2–3 obstruction, quiz 1",
-      "status": "pending"
-    },
-    {
-      "id": "REN-004",
-      "source": "LAG",
-      "locator": "Improving the interpretation of serum creatinine and urine output",
-      "claim": "Serum creatinine can lag behind falling filtration.",
-      "where": "step 4, quiz 2, discovery",
-      "status": "pending"
-    },
-    {
-      "id": "REN-005",
-      "source": "NG148",
-      "locator": "1.3.1, PDF page 14",
-      "claim": "Rise ≥26 µmol/L within 48 hours is one detection criterion.",
-      "where": "UK guidance sidebar",
-      "status": "pending"
-    }
+    { "id": "REN-GFR-001", "text": "Glomerular filtration rate is the volume of plasma filtered from the glomerular capillaries into Bowman’s space per unit time.", "kind": "mechanism" },
+    { "id": "REN-GFR-002", "text": "Glomerular capillary hydrostatic pressure favours filtration; Bowman’s space hydrostatic pressure and plasma oncotic pressure oppose it.", "kind": "mechanism" },
+    { "id": "REN-GFR-003", "text": "Afferent arteriolar dilatation and angiotensin II–mediated efferent constriction help maintain glomerular pressure when renal perfusion falls.", "kind": "compensation" },
+    { "id": "REN-PRE-001", "text": "Autoregulation holds GFR until perfusion falls past a threshold (about 70 mm Hg mean arterial pressure in the cited review); beyond that glomerular pressure and GFR fall.", "kind": "mechanism" },
+    { "id": "REN-OBS-001", "text": "Pressure that builds in the collecting system during obstruction is transmitted back to Bowman’s space and lowers net filtration pressure.", "kind": "mechanism" },
+    { "id": "REN-OBS-002", "text": "A rise in serum creatinine from obstruction needs both kidneys, or a solitary functioning kidney, to be obstructed; a normal contralateral kidney keeps clearing creatinine.", "kind": "diagnostic reasoning" },
+    { "id": "REN-CR-001", "text": "Creatinine is produced from creatine and creatine phosphate in skeletal muscle, so production depends on muscle mass.", "kind": "mechanism" },
+    { "id": "REN-CR-002", "text": "Creatinine is freely filtered and also secreted by the tubules, so creatinine clearance overestimates GFR (about 10–20% in the cited chapter).", "kind": "mechanism" },
+    { "id": "REN-CR-003", "text": "Serum creatinine rises only after a substantial fall in GFR, and can lag the fall by hours to days.", "kind": "time course" },
+    { "id": "REN-CR-004", "text": "Changes in creatinine production, volume of distribution and tubular secretion stop serum creatinine from being an ideal marker of GFR.", "kind": "limitation" },
+    { "id": "REN-AKI-001", "text": "NICE NG148 1.3.1: detect acute kidney injury using any one of several criteria; one is a rise in serum creatinine of 26 micromol/litre or more within 48 hours.", "kind": "UK guidance" },
+    { "id": "REN-AKI-002", "text": "NICE NG148 1.3.1 also includes a 50% or greater rise in serum creatinine known or presumed to have occurred within the past 7 days, urine output criteria for adults and for children, and an eGFR criterion for children and young people only.", "kind": "UK guidance" },
+    { "id": "REN-ACR-001", "text": "A urine albumin:creatinine ratio (ACR) detects and quantifies albuminuria; NICE NG203 recommends ACR for initial detection of proteinuria and classifies it as A1 <3, A2 3–30, A3 >30 mg/mmol.", "kind": "UK guidance" },
+    { "id": "REN-HYD-001", "text": "Hydronephrosis describes dilatation of the renal pelvis and calyces seen on imaging; it describes anatomy, not filtration.", "kind": "definition" },
+    { "id": "REN-PROP-001", "text": "Maciel and colleagues propose following urine biochemistry, including urine creatinine concentration, to detect falling renal function earlier. This is the authors’ proposed approach, not established UK practice.", "kind": "proposal" }
+  ],
+  "links": [
+    { "claim": "REN-GFR-001", "source": "S-GFR", "locator": "Introduction", "scope": "Definition of GFR", "rationale": "Defines GFR as the flow of plasma from the glomerulus into Bowman’s space over a specified period.", "assessment": "supported", "reviewer": "", "reviewed": "" },
+    { "claim": "REN-GFR-002", "source": "S-GFR", "locator": "Issues of Concern (Starling equation)", "scope": "Direction of each Starling force", "rationale": "Gives J = Kf([Pc − Pi] − σ[πc − πi]) and names the forces that favour and oppose filtration.", "assessment": "supported", "reviewer": "", "reviewed": "" },
+    { "claim": "REN-GFR-003", "source": "S-LOW", "locator": "Prerenal AKI", "scope": "Compensation for reduced perfusion", "rationale": "Describes afferent vasodilatation (with prostaglandins) and angiotensin II raising efferent resistance to maintain glomerular hydrostatic pressure.", "assessment": "supported", "reviewer": "", "reviewed": "" },
+    { "claim": "REN-GFR-003", "source": "S-GFR", "locator": "Issues of Concern", "scope": "Arteriolar responses and medicines that blunt them", "rationale": "Describes afferent dilatation when pressure falls and angiotensin II acting on the efferent arteriole; notes NSAID and ACE inhibitor/ARB effects.", "assessment": "partly supported", "reviewer": "", "reviewed": "" },
+    { "claim": "REN-PRE-001", "source": "S-LOW", "locator": "Prerenal AKI; Figure 3 legend", "scope": "Autoregulatory range", "rationale": "States autoregulation works until mean arterial pressure falls to about 70 mm Hg, below which glomerular ultrafiltration pressure and GFR decline.", "assessment": "supported", "reviewer": "", "reviewed": "" },
+    { "claim": "REN-OBS-001", "source": "S-LOW", "locator": "Obstructive Uropathy and AKI; Figure 6 legend", "scope": "Early pressure-led fall in GFR", "rationale": "Describes collecting-system pressure transmitted back to Bowman’s space, reducing net filtration pressure and single-nephron GFR.", "assessment": "supported", "reviewer": "", "reviewed": "" },
+    { "claim": "REN-OBS-002", "source": "S-HYD", "locator": "", "scope": "Unilateral versus bilateral obstruction", "rationale": "", "assessment": "not yet checked", "reviewer": "", "reviewed": "" },
+    { "claim": "REN-CR-001", "source": "S-CRCL", "locator": "GFR Approximation Using Creatinine Clearance", "scope": "Origin of creatinine", "rationale": "States creatinine comes from creatine phosphate in skeletal muscle (and dietary meat) and that production depends on muscle mass. Does not state that production is constant.", "assessment": "partly supported", "reviewer": "", "reviewed": "" },
+    { "claim": "REN-CR-002", "source": "S-CRCL", "locator": "GFR Approximation Using Creatinine Clearance", "scope": "Filtration and secretion", "rationale": "States the glomerulus freely filters creatinine, which is also secreted, and that creatinine clearance overestimates GFR by about 10–20%.", "assessment": "supported", "reviewer": "", "reviewed": "" },
+    { "claim": "REN-CR-003", "source": "S-LAG", "locator": "Introduction", "scope": "Lag of serum creatinine behind GFR", "rationale": "States serum creatinine increases only after a significant fall in GFR, with hours or days between the two.", "assessment": "supported", "reviewer": "", "reviewed": "" },
+    { "claim": "REN-CR-004", "source": "S-LAG", "locator": "Introduction", "scope": "Why creatinine is an imperfect GFR marker", "rationale": "Names changes in production, volume of distribution and tubular secretion; notes secretion and fluid accumulation can delay the rise.", "assessment": "supported", "reviewer": "", "reviewed": "" },
+    { "claim": "REN-AKI-001", "source": "S-NG148", "locator": "Recommendation 1.3.1", "scope": "Selection: creatinine 48-hour criterion only", "rationale": "1.3.1 lists a rise in serum creatinine of 26 micromol/litre or greater within 48 hours as one of several detection criteria.", "assessment": "supported", "reviewer": "", "reviewed": "" },
+    { "claim": "REN-AKI-002", "source": "S-NG148", "locator": "Recommendation 1.3.1", "scope": "Remaining criteria and their populations", "rationale": "Lists ≥50% rise within 7 days; urine output <0.5 ml/kg/hour for >6 hours (adults) or >8 hours (children and young people); ≥25% fall in eGFR within 7 days (children and young people).", "assessment": "supported", "reviewer": "", "reviewed": "" },
+    { "claim": "REN-ACR-001", "source": "S-NG203", "locator": "Recommendations 1.1.12–1.1.13; Table 1", "scope": "What ACR is used for and its categories", "rationale": "Recommends ACR for initial detection of proteinuria and gives ACR categories A1–A3. Does not itself define the measurement in words.", "assessment": "partly supported", "reviewer": "", "reviewed": "" },
+    { "claim": "REN-HYD-001", "source": "S-HYD", "locator": "", "scope": "Definition of hydronephrosis", "rationale": "", "assessment": "not yet checked", "reviewer": "", "reviewed": "" },
+    { "claim": "REN-PROP-001", "source": "S-LAG", "locator": "Improving the interpretation of serum creatinine and urine output; Discussion", "scope": "Authors’ proposed monitoring approach", "rationale": "The article argues for sequential urine biochemistry as a tool for earlier detection of renal dysfunction.", "assessment": "supported", "reviewer": "", "reviewed": "" }
+  ],
+  "usages": [
+    { "claim": "REN-GFR-001", "lesson": "renal", "level": "all", "component": "Step 1 healthy filter text", "file": "src/content/renal/lesson.ts", "anchor": "step-healthy", "format": "web" },
+    { "claim": "REN-GFR-002", "lesson": "renal", "level": "all", "component": "Step 1 text, Why pane, force balance, quiz question 1", "file": "src/content/renal/lesson.ts", "anchor": "step-healthy", "format": "web" },
+    { "claim": "REN-GFR-003", "lesson": "renal", "level": "student, professional", "component": "Fluid-loss step text", "file": "src/content/renal/lesson.ts", "anchor": "step-disturbance", "format": "web" },
+    { "claim": "REN-PRE-001", "lesson": "renal", "level": "all", "component": "Fluid-loss step text and Why pane", "file": "src/content/renal/lesson.ts", "anchor": "step-disturbance", "format": "web" },
+    { "claim": "REN-OBS-001", "lesson": "renal", "level": "all", "component": "Obstruction step text, Why pane, quiz question 1", "file": "src/content/renal/lesson.ts", "anchor": "step-disturbance", "format": "web" },
+    { "claim": "REN-OBS-002", "lesson": "renal", "level": "all", "component": "Obstruction step text, transfer case", "file": "src/content/renal/lesson.ts", "anchor": "step-disturbance", "format": "web" },
+    { "claim": "REN-CR-001", "lesson": "renal", "level": "all", "component": "Accumulation step, mass balance, transfer case", "file": "src/content/renal/lesson.ts", "anchor": "step-creatinine", "format": "web" },
+    { "claim": "REN-CR-002", "lesson": "renal", "level": "student, professional", "component": "Filtration step text", "file": "src/content/renal/lesson.ts", "anchor": "step-filtration", "format": "web" },
+    { "claim": "REN-CR-003", "lesson": "renal", "level": "all", "component": "Accumulation step, case model answer, quiz question 2", "file": "src/content/renal/lesson.ts", "anchor": "step-creatinine", "format": "web" },
+    { "claim": "REN-CR-004", "lesson": "renal", "level": "professional", "component": "Accumulation step, mass balance assumptions", "file": "src/content/renal/lesson.ts", "anchor": "mass-balance", "format": "web" },
+    { "claim": "REN-AKI-001", "lesson": "renal", "level": "all", "component": "Case guidance note, quiz question 3", "file": "src/content/renal/lesson.ts", "anchor": "case", "format": "web" },
+    { "claim": "REN-AKI-002", "lesson": "renal", "level": "all", "component": "Case guidance note", "file": "src/content/renal/lesson.ts", "anchor": "case", "format": "web" },
+    { "claim": "REN-ACR-001", "lesson": "renal", "level": "all", "component": "Three findings that are easy to confuse, quiz question 3", "file": "src/content/renal/lesson.ts", "anchor": "confusables", "format": "web" },
+    { "claim": "REN-HYD-001", "lesson": "renal", "level": "all", "component": "Three findings that are easy to confuse", "file": "src/content/renal/lesson.ts", "anchor": "confusables", "format": "web" },
+    { "claim": "REN-PROP-001", "lesson": "renal", "level": "all", "component": "Discovery", "file": "src/content/renal/lesson.ts", "anchor": "discovery", "format": "web" }
   ]
 }

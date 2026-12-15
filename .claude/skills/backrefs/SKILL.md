@@ -2,7 +2,7 @@
 name: backrefs
 description: Check citation links and trace all uses of a medical source
 ---
-Input: $ARGUMENTS. Default to the renal lesson in prototype/index.html.
+Input: $ARGUMENTS. Default to the renal chapter at /renal (content in src/content/renal/lesson.ts, plate in src/components/renal/RenalPlate.tsx, evidence in content/evidence.json).
 Run `npm run check:refs` (python3 tools/evidence/check_refs.py content/evidence.json). `npm run check:refs:fixture` must fail on tests/fixtures/evidence-broken.json. Inspect real usages too. Report omissions, stale content and impacted views. Never issue clinical sign-off.
 FORWARD AND REVERSE REFERENCING
 

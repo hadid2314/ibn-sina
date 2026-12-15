@@ -1,3 +1,4 @@
+import Link from "next/link";
 import ChapterFigures from "@/components/ChapterFigures";
 import { bibliography } from "@/lib/citations";
 
@@ -8,7 +9,12 @@ export default function Page() {
   return (
     <main className="pb-24">
       <header className="prose-col pt-16 pb-6">
-        <p className="font-display text-base">Ibn Sina</p>
+        <p className="font-display text-base">
+          Ibn Sina ·{" "}
+          <Link href="/renal" className="underline underline-offset-4">
+            Renal chapter: why does creatinine rise?
+          </Link>
+        </p>
         <h1 className="font-display mt-10 text-5xl leading-[1.05] sm:text-7xl">Heart failure</h1>
         <p className="mt-6 text-xl italic">How a weakened ventricle tries to rescue itself, and why the rescue becomes the disease.</p>
       </header>

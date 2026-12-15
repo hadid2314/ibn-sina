@@ -1,7 +1,8 @@
 # Ibn Sina
 
 An interactive pathophysiology textbook. Each chapter shows disease in four dimensions: the three of anatomy, plus time.
-The first sample chapter, heart failure, ties a beating 3D ventricle, a Frank–Starling graph, the CO equation and a
+The renal chapter at `/renal` ("Why does creatinine rise?") is stage one of the brief in `docs/brief.md`; see
+`docs/renal-stage-one.md` for what it does, what was checked and what is still open. The heart failure sample chapter at `/` ties a beating 3D ventricle, a Frank–Starling graph, the CO equation and a
 disease pathway to one time slider.
 
 ## Run it
@@ -31,6 +32,7 @@ npm run dev                  # http://localhost:3000
 ```bash
 npx playwright install chromium   # once
 npm run test:e2e                  # Playwright browser tests + axe-core accessibility checks
+# If a Chromium is already installed elsewhere: PW_CHROMIUM_PATH=/path/to/chrome npm run test:e2e
 npm run check:refs                # structural checks on content/evidence.json
 npm run check:refs:fixture        # must FAIL: proves the checker catches a missing reference and a superseded source
 ```
