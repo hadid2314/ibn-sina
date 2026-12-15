@@ -1,36 +1,54 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Ibn Sina
 
-## Getting Started
+An interactive pathophysiology textbook. Each chapter shows disease in four dimensions: the three of anatomy, plus time.
+The first sample chapter, heart failure, ties a beating 3D ventricle, a Frank–Starling graph, the CO equation and a
+disease pathway to one time slider.
 
-First, run the development server:
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local   # add Supabase keys when you have them
+npm run dev                  # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Tech stack
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Tool | Package | Used for | Where |
+|---|---|---|---|
+| Three.js | `three` | 3D anatomy | `src/components/Heart3D.tsx` |
+| React Three Fiber | `@react-three/fiber`, `@react-three/drei` | 3D scenes as React components, orbit controls | `src/components/Heart3D.tsx` |
+| React Flow | `@xyflow/react` | Disease pathways | `src/components/Pathway.tsx` |
+| D3.js | `d3` | Physiological graphs | `src/components/FrankStarling.tsx` |
+| Motion | `motion` | Interface animation | `src/components/ChapterFigures.tsx` |
+| KaTeX | `katex` | Equations | `src/components/Equation.tsx` |
+| Supabase | `@supabase/supabase-js`, `@supabase/ssr` | Sign-in and database | `src/lib/supabase/` |
+| Next.js | `next` | App framework (App Router, TypeScript, Tailwind) | `src/app/` |
+| Zotero | `@citation-js/core` + CSL/BibTeX plugins | References | `src/lib/citations.ts`, `src/data/references.json` |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Zotero
 
-## Learn More
+Zotero is a desktop app, so there is nothing to install from npm. The site reads a CSL JSON export of your library:
 
-To learn more about Next.js, take a look at the following resources:
+1. Install the [Better BibTeX](https://retorque.re/zotero-better-bibtex/) plugin in Zotero.
+2. Right-click the collection for this book, choose **Export Collection**, pick **Better CSL JSON**, and tick **Keep updated**.
+3. Save it as `src/data/references.json` in this repo.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Zotero then rewrites the file whenever you add or edit a reference. Cite by citation key in a page:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```tsx
+const refs = bibliography(["patterson1914", "mcdonagh2021"]); // Vancouver style by default
+```
 
-## Deploy on Vercel
+A key that is missing from the export fails the build with a message naming it, so broken citations never ship.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Supabase
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+`src/lib/supabase/client.ts` is for Client Components, `src/lib/supabase/server.ts` for Server Components and actions.
+Add your project URL and anon key to `.env.local`. Nothing uses the database yet; reading progress and notes are the
+natural first tables.
+
+## The teaching model
+
+`src/lib/model.ts` holds the numbers behind the heart failure chapter. They are illustrative values in textbook ranges,
+not fitted to patient data.
