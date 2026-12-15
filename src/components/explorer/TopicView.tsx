@@ -1,0 +1,470 @@
+"use client";
+
+import Link from "next/link";
+import { useState, useSyncExternalStore } from "react";
+import type { CatalogueEntry, Finding, TopicPage } from "@/content/gastro/types";
+import { displayName, regionLabel } from "@/content/gastro/catalogue";
+import { useLevel, useProgress } from "@/lib/useLocal";
+import { ragLabel } from "@/lib/progress";
+import Icon from "./Icon";
+import { LevelText, levelNames, levels } from "./Levelled";
+import ClaimChips from "./ClaimChips";
+import Mechanism from "./Mechanism";
+import MindMap from "./MindMap";
+import Practice from "./Practice";
+
+const tabs = [
+  { id: "overview", label: "Overview" },
+  { id: "mechanism", label: "Mechanism" },
+  { id: "mind-map", label: "Mind map" },
+  { id: "presentation", label: "Presentation" },
+  { id: "investigations", label: "Investigations" },
+  { id: "management", label: "Management" },
+  { id: "reasoning", label: "Reasoning" },
+  { id: "practice", label: "Practice" },
+  { id: "sources", label: "Sources" },
+] as const;
+type TabId = (typeof tabs)[number]["id"];
+const isTab = (s: string): s is TabId => tabs.some((t) => t.id === s);
+
+const subscribeHash = (cb: () => void) => {
+  window.addEventListener("popstate", cb);
+  window.addEventListener("hashchange", cb);
+  window.addEventListener("ibnsina-tab", cb);
+  return () => {
+    window.removeEventListener("popstate", cb);
+    window.removeEventListener("hashchange", cb);
+    window.removeEventListener("ibnsina-tab", cb);
+  };
+};
+const readHash = () => window.location.hash.slice(1);
+
+/** The open section lives in the URL hash, so back and forward return to the exact section. */
+function useTab(): [TabId, (t: TabId) => void] {
+  const hash = useSyncExternalStore(subscribeHash, readHash, () => "");
+  const tab = isTab(hash) ? hash : "overview";
+  const set = (t: TabId) => {
+    if (t === tab) return;
+    window.history.pushState(null, "", `#${t}`);
+    window.dispatchEvent(new Event("ibnsina-tab"));
+  };
+  return [tab, set];
+}
+
+const reasoningQuestions = [
+  "What is normally happening?",
+  "What changes?",
+  "Why does that produce the presentation?",
+  "What would investigations show?",
+  "Which alternative looks similar?",
+  "Which detail changes the decision?",
+  "What is the next best action?",
+  "Why are the alternatives less appropriate?",
+];
+
+export default function TopicView({ topic, entry }: { topic: TopicPage; entry: CatalogueEntry }) {
+  const [level, setLevel] = useLevel();
+  const [tab, setTab] = useTab();
+  const [focus, setFocus] = useState<{ id?: string; nonce: number }>({ nonce: 0 });
+  const [attempt, setAttempt] = useState("");
+  const [revealed, setRevealed] = useState(false);
+  const progress = useProgress();
+  const record = progress.topics[topic.slug];
+
+  const openWhy = (node?: string) => {
+    if (!node) return;
+    setFocus((f) => ({ id: node, nonce: f.nonce + 1 }));
+    setTab("mechanism");
+    requestAnimationFrame(() => document.getElementById("panel")?.scrollIntoView({ block: "start" }));
+  };
+  const openClaim = (id: string) => {
+    setTab("sources");
+    requestAnimationFrame(() => {
+      const el = document.getElementById(`claim-${id}`);
+      el?.scrollIntoView({ block: "center" });
+      el?.focus();
+    });
+  };
+
+  const onTabKey = (e: React.KeyboardEvent, i: number) => {
+    const dir = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+    if (!dir && e.key !== "Home" && e.key !== "End") return;
+    e.preventDefault();
+    const n = e.key === "Home" ? 0 : e.key === "End" ? tabs.length - 1 : (i + dir + tabs.length) % tabs.length;
+    setTab(tabs[n].id);
+    requestAnimationFrame(() => document.getElementById(`tab-${tabs[n].id}`)?.focus());
+  };
+
+  const findingList = (title: string, items: Finding[] | undefined) =>
+    items?.length ? (
+      <section className="card tier">
+        <h3>{title}</h3>
+        <ul className="items">
+          {items.map((f) => (
+            <li key={f.text}>
+              <span className="item-title">{f.text}</span>
+              {f.node && (
+                <button type="button" className="why-btn" onClick={() => openWhy(f.node)} aria-label={`Why? ${f.text}`}>
+                  Why?
+                </button>
+              )}
+              <ClaimChips ids={f.claims} onOpen={openClaim} />
+              {f.detail && (
+                <div className="item-body">
+                  <LevelText text={f.detail} level={level} />
+                </div>
+              )}
+            </li>
+          ))}
+        </ul>
+      </section>
+    ) : null;
+
+  return (
+    <>
+      <div className="wrap">
+        <nav className="crumbs" aria-label="Breadcrumb">
+          <Link href="/gastro">Gastroenterology</Link>
+          <span aria-hidden="true">/</span>
+          <span>{entry.kind === "condition" ? "Conditions" : "Presentations"}</span>
+        </nav>
+        <header className="topic-head">
+          <div className="icon-well">
+            <Icon name={entry.icon} />
+          </div>
+          <div className="head-text">
+            <div className="kind">
+              <span className={`tag${entry.kind === "presentation" ? " pres" : ""}`}>{entry.kind === "condition" ? "Condition" : "Presentation"}</span>
+              <span className="tag outline">{regionLabel(entry.region)}</span>
+              {record ? (
+                <span className={`rag ${record.rag}`} title="Your last rating">
+                  {ragLabel[record.rag]}
+                  {record.provisional ? " (provisional)" : ""}
+                </span>
+              ) : (
+                <span className="rag none">Not yet practised</span>
+              )}
+            </div>
+            <h1>{displayName(entry)}</h1>
+            {entry.short && <p className="official">UKMLA content map: {entry.title}</p>}
+          </div>
+        </header>
+      </div>
+
+      <div className="level-bar">
+        <div className="wrap">
+          <div className="level-row">
+            <div className="level-switch" role="group" aria-label="Explanation level">
+              {levels.map((l) => (
+                <button key={l} type="button" aria-pressed={level === l} onClick={() => setLevel(l)}>
+                  {levelNames[l]}
+                </button>
+              ))}
+            </div>
+            <span className="level-hint when-wide">Changing level keeps your section, step and answers.</span>
+          </div>
+          <div className="tabs" role="tablist" aria-label="Sections">
+            {tabs.map((t, i) => (
+              <button
+                key={t.id}
+                id={`tab-${t.id}`}
+                role="tab"
+                type="button"
+                aria-selected={tab === t.id}
+                aria-controls="panel"
+                tabIndex={tab === t.id ? 0 : -1}
+                onClick={() => setTab(t.id)}
+                onKeyDown={(e) => onTabKey(e, i)}
+              >
+                {t.label}
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <main id="main" className="wrap">
+        <section id="panel" role="tabpanel" aria-labelledby={`tab-${tab}`} className="panel" key={tab}>
+          {tab === "overview" && (
+            <div className="split">
+              <div className="stack">
+                <div className="card case">
+                  <p className="label">Try this first</p>
+                  <p style={{ marginTop: "0.4rem" }}>{topic.vignette.text}</p>
+                  <p style={{ fontWeight: 700, marginTop: "0.8rem" }}>{topic.vignette.question}</p>
+                  {!revealed ? (
+                    <div className="stack" style={{ marginTop: "0.9rem", gap: "0.75rem" }}>
+                      <label htmlFor="vignette-answer" className="sr-only">
+                        Your answer
+                      </label>
+                      <textarea id="vignette-answer" rows={3} value={attempt} onChange={(e) => setAttempt(e.target.value)} placeholder="Have a go in your own words. It is not marked." />
+                      <div>
+                        <button type="button" className="btn" onClick={() => setRevealed(true)}>
+                          Reveal the answer
+                        </button>
+                      </div>
+                    </div>
+                  ) : (
+                    <div style={{ marginTop: "0.9rem" }}>
+                      {attempt.trim() && (
+                        <p className="level-hint">
+                          You wrote: <i>{attempt}</i>
+                        </p>
+                      )}
+                      <p style={{ marginTop: "0.5rem" }}>
+                        <b>Answer:</b> {topic.vignette.reveal}
+                      </p>
+                      <p className="level-hint" style={{ marginTop: "0.6rem" }}>
+                        Got it fully? Go straight to Practice. Partly? Open Mechanism. Not at all? Start at Mechanism step 1 on Beginner.
+                      </p>
+                    </div>
+                  )}
+                </div>
+                <section>
+                  <h2 style={{ marginBottom: "0.75rem" }}>In short</h2>
+                  <div className="reading">
+                    <LevelText text={topic.summary} level={level} />
+                  </div>
+                </section>
+                <section>
+                  <h3 style={{ marginBottom: "0.5rem" }}>What normally happens</h3>
+                  <div className="reading">
+                    <LevelText text={topic.normal} level={level} />
+                  </div>
+                </section>
+                {level === "advanced" && topic.advanced?.length ? (
+                  <section className="stack">
+                    <h3>Advanced notes</h3>
+                    {topic.advanced.map((n) => (
+                      <div key={n.title} className="card">
+                        <h3 style={{ fontSize: "1.25rem" }}>{n.title}</h3>
+                        <p>
+                          {n.body}
+                          <ClaimChips ids={n.claims} onOpen={openClaim} />
+                        </p>
+                      </div>
+                    ))}
+                  </section>
+                ) : topic.advanced?.length ? (
+                  <p className="level-hint">Advanced level adds {topic.advanced.length} notes on where the simple model breaks down.</p>
+                ) : null}
+              </div>
+              <aside className="stack">
+                <div className="card ink">
+                  <h3>Essentials for the exam</h3>
+                  <ul className="key-points">
+                    {topic.keyPoints.map((k) => (
+                      <li key={k}>{k}</li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="card">
+                  <h3>Where to go next</h3>
+                  <ul className="items">
+                    <li>
+                      <button type="button" className="linkish" onClick={() => setTab("mechanism")}>
+                        Mechanism
+                      </button>
+                      <div className="item-body">The causal map, one link at a time.</div>
+                    </li>
+                    <li>
+                      <button type="button" className="linkish" onClick={() => setTab("mind-map")}>
+                        Mind map
+                      </button>
+                      <div className="item-body">The whole topic on one screen.</div>
+                    </li>
+                    <li>
+                      <button type="button" className="linkish" onClick={() => setTab("reasoning")}>
+                        Reasoning
+                      </button>
+                      <div className="item-body">Eight questions from normal to the next best action.</div>
+                    </li>
+                    <li>
+                      <button type="button" className="linkish" onClick={() => setTab("practice")}>
+                        Practice
+                      </button>
+                      <div className="item-body">Five assessed questions with confidence and a RAG rating.</div>
+                    </li>
+                  </ul>
+                </div>
+                <p className="draft-note">Teaching draft. Not clinically reviewed. Check every recommendation against its source before relying on it.</p>
+              </aside>
+            </div>
+          )}
+
+          {tab === "mechanism" && (
+            <>
+              <h2>How it happens</h2>
+              <p className="panel-intro">Press Next step to add one causal link at a time. Where there is a question, predict before you reveal. Select any box to read why it follows; its arrows then show their verbs.</p>
+              <Mechanism key={focus.nonce} nodes={topic.mechanism} level={level} initialFocus={focus.id} onClaim={openClaim} />
+            </>
+          )}
+
+          {tab === "mind-map" && (
+            <>
+              <h2>Mind map</h2>
+              <p className="panel-intro">Everything on one screen, for revision. The Mechanism section explains each link.</p>
+              <MindMap title={displayName(entry)} branches={topic.mindMap} />
+            </>
+          )}
+
+          {tab === "presentation" && (
+            <>
+              <h2>How it presents</h2>
+              <p className="panel-intro">Each finding links back to the step in the mechanism that explains it. Press Why? to see it.</p>
+              <div className="tiers">
+                {findingList("What the patient notices", topic.presentation.symptoms)}
+                {findingList("What you find on examination", topic.presentation.signs)}
+                {findingList("What the tests show", topic.presentation.labs)}
+              </div>
+            </>
+          )}
+
+          {tab === "investigations" && (
+            <>
+              <h2>Investigations</h2>
+              <p className="panel-intro">In the order you would use them: the first test, the one that confirms, and the one that settles it or guides definitive care.</p>
+              <div className="tiers">
+                {(
+                  [
+                    ["Initial", topic.investigations.initial],
+                    ["Confirmatory", topic.investigations.confirmatory],
+                    ["Definitive", topic.investigations.definitive],
+                  ] as const
+                ).map(([name, items], n) => (
+                  <section key={name} className="card tier">
+                    <h3>
+                      <span className="step num">{n + 1}</span>
+                      {name}
+                    </h3>
+                    <ul className="items">
+                      {items.map((x) => (
+                        <li key={x.test}>
+                          <span className="item-title">{x.test}</span>
+                          {x.node && (
+                            <button type="button" className="why-btn" onClick={() => openWhy(x.node)} aria-label={`Why? ${x.test}`}>
+                              Why?
+                            </button>
+                          )}
+                          <ClaimChips ids={x.claims} onOpen={openClaim} />
+                          <div className="item-body">
+                            <LevelText text={x.shows} level={level} />
+                          </div>
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                ))}
+              </div>
+            </>
+          )}
+
+          {tab === "management" && (
+            <>
+              <h2>Management</h2>
+              <p className="panel-intro">Immediate, first-line and definitive steps, then the points at which to escalate. Educational summary only: follow local protocols and current prescribing references.</p>
+              <div className="tiers">
+                {(
+                  [
+                    ["Immediate", topic.management.immediate, ""],
+                    ["First-line", topic.management.firstLine, ""],
+                    ["Definitive", topic.management.definitive, ""],
+                    ["Escalate when", topic.management.escalation, "escalate"],
+                  ] as const
+                ).map(([name, items, cls], n) => (
+                  <section key={name} className={`card tier ${cls}`}>
+                    <h3>
+                      <span className="step num">{n < 3 ? n + 1 : "!"}</span>
+                      {name}
+                    </h3>
+                    <ul className="items">
+                      {items.map((x) => (
+                        <li key={x.action}>
+                          <span className="item-title">{x.action}</span>
+                          <ClaimChips ids={x.claims} onOpen={openClaim} />
+                          {x.detail && (
+                            <div className="item-body">
+                              <LevelText text={x.detail} level={level} />
+                            </div>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                ))}
+              </div>
+            </>
+          )}
+
+          {tab === "reasoning" && (
+            <>
+              <h2>Clinical reasoning in eight steps</h2>
+              <p className="panel-intro">Cover each answer and say it aloud before you read it.</p>
+              <ol className="reason-list">
+                {topic.reasoning.map((r, n) => (
+                  <li key={n}>
+                    <div>
+                      <h3>{reasoningQuestions[n]}</h3>
+                      <LevelText text={r.answer} level={level} />
+                    </div>
+                  </li>
+                ))}
+              </ol>
+              <div className="card twist" style={{ maxWidth: "60rem", marginTop: "1.25rem" }}>
+                <h3>Change one detail</h3>
+                <p>{topic.twist.change}</p>
+                <p style={{ marginTop: "0.6rem" }}>
+                  <b>What changes:</b> {topic.twist.consequence}
+                </p>
+              </div>
+            </>
+          )}
+
+          {tab === "practice" && (
+            <>
+              <h2>Five assessed questions</h2>
+              <p className="panel-intro">One at a time. Rate your confidence before you check. Q1 and Q2 you mark yourself against a checklist; Q3 to Q5 are marked strictly.</p>
+              <Practice topic={topic} />
+            </>
+          )}
+
+          {tab === "sources" && (
+            <>
+              <h2>Sources and claims</h2>
+              <p className="panel-intro">
+                Each statement marked with an identifier is listed here with the source it relies on. A listed source shows where to check; it does not mean the statement has been clinically reviewed. No statement on this page has had clinical review yet.
+              </p>
+              <div className="stack">
+                {topic.sources.map((s) => (
+                  <article key={s.id} className="card">
+                    <h3 style={{ fontSize: "1.3rem" }}>{s.url ? <a href={s.url}>{s.title}</a> : s.title}</h3>
+                    <p className="level-hint">
+                      {s.issuer}
+                      {s.version ? `. ${s.version}` : ""}
+                    </p>
+                    <p style={{ marginTop: "0.4rem" }}>
+                      <b>
+                        {s.status === "read" ? `Read on ${s.checked}` : s.status === "not-yet-read" ? "Not yet read in this project" : "Textbook verification pending"}
+                      </b>
+                      {s.note ? `. ${s.note}` : ""}
+                    </p>
+                    <ul className="items" style={{ marginTop: "0.9rem" }}>
+                      {topic.claims
+                        .filter((c) => c.source === s.id)
+                        .map((c) => (
+                          <li key={c.id} id={`claim-${c.id}`} tabIndex={-1}>
+                            <span className="item-title num">{c.id}</span> {c.text}
+                            <div className="item-body">{c.locator ? `Locator: ${c.locator}.` : "No locator yet."} Clinical review: not yet.</div>
+                          </li>
+                        ))}
+                    </ul>
+                  </article>
+                ))}
+              </div>
+            </>
+          )}
+        </section>
+      </main>
+    </>
+  );
+}

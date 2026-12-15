@@ -3,7 +3,9 @@
 Private prototype of an interactive pathophysiology atlas and future illustrated textbook, by a final-year UK medical student (the founding editor). The full brief is `docs/brief.md`; read the sections relevant to a task before starting it.
 
 ## Layout
-- `src/` Next.js app (App Router, TypeScript). Renal chapter (stage one of the brief) at `/renal`; `/` redirects there. Heart failure early sample at `/heart-failure`.
+- `src/` Next.js app (App Router, TypeScript). `/` is the home page listing working specialties. Gastroenterology explorer at `/gastro` (grid) and `/gastro/<slug>` (study page or outline). Local progress at `/progress`. Renal chapter (stage one of the brief) at `/renal`. Heart failure early sample at `/heart-failure`.
+- `src/content/gastro/` explorer content: `catalogue.ts` (every UKMLA content map entry, with icon and one-line hook), `types.ts` (data model), `topics/*.ts` (one full study page each, with its own sources and GI-* claim records) and `topics/index.ts` (registry plus `validateTopic`, which hides a page that fails structural checks). See `docs/gastro-explorer.md`.
+- `src/components/explorer/` explorer UI: grid, topic view with levels and tabs, step-by-step causal map, mind map, five-question practice. `src/app/explorer.css` holds its design tokens. `src/lib/progress.ts` RAG scoring and review scheduling (browser storage only).
 - `src/app/atlas.css` the codex shell (spine, folio, rubrics) and design tokens; `src/components/codex/Spine.tsx` the shared navigation; `src/content/atlas.ts` the chapter list that navigation is derived from.
 - `src/content/renal/lesson.ts` renal chapter content, kept apart from rendering. Paragraphs list the claim IDs they rely on.
 - `src/components/renal/` renal stage, Plate I (layered SVG), mass balance, practice, notebook and source index.

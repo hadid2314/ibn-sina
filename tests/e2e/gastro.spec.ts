@@ -1,0 +1,142 @@
+import { expect, test } from "@playwright/test";
+import { expectNoA11yViolations } from "./a11y";
+
+test.describe("gastroenterology explorer", () => {
+  test("lists every condition and presentation, and search narrows it", async ({ page }) => {
+    await page.goto("/gastro");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("Gastro");
+    await expect(page.locator("#h-conditions")).toContainText("43");
+    await expect(page.locator("#h-presentations")).toContainText("21");
+
+    await page.getByLabel("Search conditions and presentations").fill("lipase");
+    await expect(page.locator(".tile")).toHaveCount(1);
+    await expect(page.locator(".tile")).toContainText("Acute pancreatitis");
+
+    // Synonyms work.
+    await page.getByLabel("Search conditions and presentations").fill("dysphagia");
+    await expect(page.locator(".tile")).toContainText("Swallowing problems");
+
+    await page.getByLabel("Search conditions and presentations").fill("zzzz");
+    await expect(page.getByRole("heading", { name: /Nothing matches/ })).toBeVisible();
+    await page.getByRole("button", { name: "Clear search and filters" }).click();
+    await expect(page.locator(".tile")).toHaveCount(64);
+  });
+
+  test("filters by kind, region and study pages", async ({ page }) => {
+    await page.goto("/gastro");
+    await page.getByRole("button", { name: "Presentations", exact: true }).click();
+    await expect(page.locator("#h-conditions")).toHaveCount(0);
+    await page.getByRole("button", { name: "All", exact: true }).click();
+    await page.getByLabel("Study pages only").check();
+    await expect(page.locator(".tile")).toHaveCount(4);
+    await page.getByRole("button", { name: "Liver", exact: true }).click();
+    await expect(page.locator(".tile")).toHaveCount(1);
+    await expect(page.locator(".tile")).toContainText("Jaundice");
+  });
+
+  test("an outline topic says it is an outline", async ({ page }) => {
+    await page.goto("/gastro/appendicitis");
+    await expect(page.getByRole("heading", { name: "Outline only" })).toBeVisible();
+  });
+
+  test("changing level keeps the section and the mechanism step", async ({ page }) => {
+    await page.goto("/gastro/acute-pancreatitis");
+    await page.getByRole("tab", { name: "Mechanism" }).click();
+    await expect(page).toHaveURL(/#mechanism$/);
+    await page.getByRole("button", { name: "Next step" }).click(); // step 2 has a prediction prompt
+    await expect(page.locator(".predict")).toBeVisible();
+    await page.locator(".predict").getByRole("button", { name: "Reveal the next step" }).click();
+    await page.getByRole("button", { name: "Next step" }).click();
+    await expect(page.locator(".mech-controls .count")).toHaveText("Step 3 of 13");
+
+    await page.getByRole("button", { name: "Beginner" }).click();
+    await expect(page.getByRole("button", { name: "Beginner" })).toHaveAttribute("aria-pressed", "true");
+    await expect(page.getByRole("tab", { name: "Mechanism" })).toHaveAttribute("aria-selected", "true");
+    await expect(page.locator(".mech-controls .count")).toHaveText("Step 3 of 13");
+    await expect(page.locator(".explain").first()).toContainText("One switched-on enzyme switches on the others");
+
+    // The level is remembered on this device.
+    await page.reload();
+    await expect(page.getByRole("button", { name: "Beginner" })).toHaveAttribute("aria-pressed", "true");
+  });
+
+  test("Why? jumps from a finding to the step that explains it, and back returns", async ({ page }) => {
+    await page.goto("/gastro/acute-pancreatitis#presentation");
+    await page.getByRole("button", { name: "Why? Low calcium" }).click();
+    await expect(page.getByRole("tab", { name: "Mechanism" })).toHaveAttribute("aria-selected", "true");
+    await expect(page.getByRole("button", { name: /Test finding: Low serum calcium/ })).toHaveAttribute("aria-pressed", "true");
+    await page.goBack();
+    await expect(page.getByRole("tab", { name: "Presentation" })).toHaveAttribute("aria-selected", "true");
+  });
+
+  test("a source marker opens its claim", async ({ page }) => {
+    await page.goto("/gastro/gi-bleeding#management");
+    await page.getByRole("link", { name: "Source for this statement: claim GI-BLD-006" }).first().click();
+    await expect(page.locator("#claim-GI-BLD-006")).toBeFocused();
+    await expect(page.locator("#claim-GI-BLD-006")).toContainText("Recommendations 1.4.3 and 1.4.4");
+  });
+
+  test("five questions: wrong, corrected and retried, with a saved RAG record", async ({ page }) => {
+    await page.goto("/gastro/coeliac-disease#practice");
+    // Q1: self-marked, one key point.
+    await page.locator("#ans-0").fill("gluten damages villi so less iron");
+    await page.getByText("G, guessed").click();
+    await page.getByRole("button", { name: "Check my answer" }).click();
+    await page.getByRole("button", { name: "0.5" }).click();
+    await expect(page.getByText("The exact gap")).toBeVisible();
+    await page.getByRole("button", { name: "Next question" }).click();
+    // Q2: self-marked zero.
+    await page.locator("#ans-1").fill("eczema");
+    await page.getByText("C, confident").click();
+    await page.getByRole("button", { name: "Check my answer" }).click();
+    await page.getByRole("button", { name: "0", exact: true }).click();
+    await page.getByRole("button", { name: "Next question" }).click();
+    // Q3 to Q5: wrong, wrong, right.
+    for (const [choice, right] of [
+      ["HLA-DQ2 and DQ8 typing", false],
+      ["Test now on her current diet", false],
+      ["An IgG-based test", true],
+    ] as const) {
+      await page.getByText(choice).click();
+      await page.getByText("U, unsure").click();
+      await page.getByRole("button", { name: "Check my answer" }).click();
+      await expect(page.locator(".verdict")).toContainText(right ? "Correct" : "Not quite");
+      if (!right) await expect(page.getByText("The exact error")).toBeVisible();
+      await page.getByRole("button", { name: /Next question|See my result/ }).click();
+    }
+    await expect(page.getByRole("heading", { name: "Result" })).toBeVisible();
+    await expect(page.locator(".result-big")).toContainText("1.5/5");
+    await expect(page.locator(".result-big")).toContainText("1/3");
+    await expect(page.locator(".result-big .rag")).toHaveText("Red");
+    await expect(page.getByText("Saved in this browser only")).toBeVisible();
+    await expect(page.getByRole("link", { name: /Next up:/ })).toBeVisible();
+
+    const stored = await page.evaluate(() => JSON.parse(localStorage.getItem("ibnsina.progress.v1") ?? "{}"));
+    expect(stored.topics["coeliac-disease"].rag).toBe("red");
+
+    // A complete retry starts from Q1 with nothing filled in.
+    await page.getByRole("button", { name: "Try these questions again" }).click();
+    await expect(page.locator("#ans-0")).toHaveValue("");
+
+    await page.goto("/progress");
+    await expect(page.getByRole("table")).toContainText("Coeliac disease");
+    await expect(page.getByRole("table")).toContainText("Red");
+  });
+
+  test("reduced motion shows the index without the drawing animation", async ({ browser }) => {
+    const context = await browser.newContext({ reducedMotion: "reduce" });
+    const page = await context.newPage();
+    await page.goto("/gastro");
+    const anim = await page.locator(".tile .ic-line").first().evaluate((el) => getComputedStyle(el).animationName);
+    expect(anim).toBe("none");
+    await context.close();
+  });
+
+  for (const path of ["/", "/gastro", "/gastro/jaundice", "/gastro/jaundice#mechanism", "/gastro/jaundice#practice", "/progress"]) {
+    test(`no automated accessibility violations on ${path}`, async ({ page }) => {
+      await page.goto(path);
+      await page.waitForTimeout(1200);
+      await expectNoA11yViolations(page);
+    });
+  }
+});
