@@ -1,0 +1,66 @@
+{
+  "sources": [
+    {
+      "id": "GFR",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK500032/",
+      "status": "draft"
+    },
+    {
+      "id": "LOW",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9269622/",
+      "status": "draft"
+    },
+    {
+      "id": "LAG",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9360530/",
+      "status": "draft"
+    },
+    {
+      "id": "NG148",
+      "url": "https://www.nice.org.uk/guidance/ng148",
+      "status": "draft"
+    }
+  ],
+  "claims": [
+    {
+      "id": "REN-001",
+      "source": "GFR",
+      "locator": "Introduction",
+      "claim": "Plasma is filtered into Bowman’s space.",
+      "where": "step 1",
+      "status": "pending"
+    },
+    {
+      "id": "REN-002",
+      "source": "LOW",
+      "locator": "Prerenal AKI",
+      "claim": "Severe hypoperfusion can reduce filtration.",
+      "where": "steps 2–3 fluid loss",
+      "status": "pending"
+    },
+    {
+      "id": "REN-003",
+      "source": "LOW",
+      "locator": "Obstructive uropathy",
+      "claim": "Raised tubular pressure opposes filtration.",
+      "where": "steps 2–3 obstruction, quiz 1",
+      "status": "pending"
+    },
+    {
+      "id": "REN-004",
+      "source": "LAG",
+      "locator": "Improving the interpretation of serum creatinine and urine output",
+      "claim": "Serum creatinine can lag behind falling filtration.",
+      "where": "step 4, quiz 2, discovery",
+      "status": "pending"
+    },
+    {
+      "id": "REN-005",
+      "source": "NG148",
+      "locator": "1.3.1, PDF page 14",
+      "claim": "Rise ≥26 µmol/L within 48 hours is one detection criterion.",
+      "where": "UK guidance sidebar",
+      "status": "pending"
+    }
+  ]
+}

@@ -23,7 +23,7 @@ export default function ChapterFigures() {
   return (
     <>
       <section className="specimen" aria-labelledby="timeline-label">
-        <div className="specimen-canvas">
+        <div className="specimen-canvas" role="img" aria-label="3D left ventricle. It enlarges and beats less forcefully as heart failure progresses. Drag to rotate.">
           <Heart3D t={t} />
         </div>
         <div className="specimen-controls">

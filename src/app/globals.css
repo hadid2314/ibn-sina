@@ -64,7 +64,7 @@ body {
   border-radius: 4px !important;
   border: 1px solid var(--rule) !important;
   background: #f4f6f3 !important;
-  color: #6b7486 !important;
+  color: #4c5566 !important;
   transition: background-color 300ms, color 300ms, border-color 300ms;
 }
 .pathway-node.is-active { background: var(--oxblood) !important; color: #fff !important; border-color: var(--oxblood) !important; }

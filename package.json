@@ -6,7 +6,11 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test:e2e": "playwright test",
+    "test:e2e:ui": "playwright test --ui",
+    "check:refs": "python3 tools/evidence/check_refs.py content/evidence.json",
+    "check:refs:fixture": "python3 tools/evidence/check_refs.py tests/fixtures/evidence-broken.json"
   },
   "dependencies": {
     "@citation-js/core": "^0.9.0",
@@ -27,6 +31,8 @@
     "three": "^0.187.0"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.0",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/d3": "^7.4.3",
     "@types/katex": "^0.16.8",

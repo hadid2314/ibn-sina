@@ -33,7 +33,7 @@ function Ventricle({ t }: { t: number }) {
 /** Left ventricle as a beating ellipsoid: size tracks EDV, squeeze tracks ejection fraction. */
 export default function Heart3D({ t }: { t: number }) {
   return (
-    <Canvas camera={{ position: [0, 0, 5.4], fov: 45 }} dpr={[1, 2]} aria-label="3D left ventricle">
+    <Canvas camera={{ position: [0, 0, 5.4], fov: 45 }} dpr={[1, 2]}>
       <ambientLight intensity={0.5} />
       <directionalLight position={[3, 4, 5]} intensity={1.6} />
       <directionalLight position={[-4, -2, -3]} intensity={0.4} color="#9fb4d8" />
