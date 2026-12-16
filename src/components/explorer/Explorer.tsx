@@ -8,6 +8,7 @@ import type { CatalogueEntry, Region } from "@/content/gastro/types";
 import { useProgress, useToday } from "@/lib/useLocal";
 import { nextTopic, ragLabel, isDue } from "@/lib/progress";
 import Icon from "./Icon";
+import { BubbleStage } from "./Depth";
 
 /** Abbreviations and everyday words people search with. */
 const synonyms: Record<string, string[]> = {
@@ -74,7 +75,7 @@ export default function Explorer() {
         const isStudy = study.has(e.slug);
         return (
           <li key={e.slug} style={{ "--i": n + offset } as React.CSSProperties}>
-            <Link href={`/gastro/${e.slug}`} className={`tile${isStudy ? " is-study" : ""}`}>
+            <Link href={`/gastro/${e.slug}`} className={`tile${isStudy ? " is-study" : ""}`} data-tilt>
               <div className="tile-top">
                 <span className="icon-well">
                   <Icon name={e.icon} size={48} />
@@ -103,7 +104,8 @@ export default function Explorer() {
   return (
     <>
       <div className="wrap ex-hero">
-        <div>
+        <div className="hero-centre">
+          <BubbleStage icon="stomach" size="md" />
           <h1>
             Gastro&shy;enterology
           </h1>

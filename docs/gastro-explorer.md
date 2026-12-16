@@ -33,3 +33,16 @@ Write the next study page (suggested: variceal disease or chronic liver disease,
 - The confidence scale uses three distinct cards (Confident, Unsure, Guessed), each with what it means.
 - The word UKMLA no longer appears on the site; topic pages say "Curriculum name".
 - Fixed the Next.js dev warning about `params` on `/gastro/[slug]` (`export const instant = false`).
+
+## Round 2 changes (2026-12-16)
+- Vignettes and question stems no longer start with "Fictional case." Cases are still invented; the footer says "Patient cases are made up for teaching and do not describe real people." `validateTopic` now guards against identifiers (NHS number, date of birth) instead.
+- Levels change wording everywhere. Each topic has `levels/<slug>.ts` with a `LevelOverlay` keyed by the Student wording, giving Beginner and Advanced versions of map labels, explanations, mind map items, findings, tests, management and key points. `LevelProvider` / `useLv()` apply it. The validator fails if an overlay key no longer matches on-page text.
+- The mechanism map fits the screen (CSS scale, "Actual size" toggle); wires are measured with the scale factor.
+- New "Ibn Sina enquiry" tab: questions labelled established, emerging, debated or unknown, a note box saved in this browser, a "Compare with our explanation" reveal, what would discriminate between explanations, and a discovery note. Questions are not attributed to the historical Ibn Sina. All of it is an unreviewed teaching draft.
+- `suppressHydrationWarning` on `<html>`/`<body>` for browser-extension attribute mismatches (the dev "1 issue" badge).
+
+## Round 3 changes (2026-12-16)
+- Presentation findings link to presentation pages (`Finding.presents`). A presentation page lists "Conditions that can cause this", built by `causesOf()` from study-page findings plus catalogue `related` links. `validateTopic` checks every link points at a presentation.
+- The Ibn Sina enquiry has five stages: puzzles; your own questions (starters, prompts generated from the mechanism map, optional AI partner); how to find out (route, what to record, what would prove you wrong); an anonymous patient diary; patterns and a next step. Stored in the browser under `ibnsina.enquiry.v1`. `identifierWarnings()` blocks saving diary text that looks like a name with title, NHS or record number, date of birth, full date, bed number or postcode. It is a guard, not a guarantee.
+- AI partner: `src/app/api/enquiry/route.ts`, using `@anthropic-ai/sdk` with structured output. Off unless the server has `ANTHROPIC_API_KEY` (model from `ENQUIRY_MODEL`, default `claude-opus-5-5`). Sends only the topic name, level and the learner's own questions, never the diary. Enabling it means paid API use: ask the editor first.
+- Look: centred layout, frosted glass surfaces over soft coloured light, glossy bubble icons, cards that tilt toward the pointer (`DepthField`, off for touch and reduced motion), a bubble cluster in the hero (`BubbleStage`), and a slot on each study page's Overview for the coming 3D patient model.

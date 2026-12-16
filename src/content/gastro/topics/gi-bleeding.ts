@@ -9,7 +9,7 @@ export const giBleeding: TopicPage = {
   slug: "gi-bleeding",
   vignette: {
     text:
-      "Fictional case. A 64-year-old man has passed black, sticky, foul-smelling stools for 2 days and fainted at home this morning. He takes ibuprofen most days for knee pain. Pulse 108 beats per minute, blood pressure 98/60 mmHg. Haemoglobin 128 g/L, urea 18 mmol/L, creatinine 85 micromol/L.",
+      "A 64-year-old man has passed black, sticky, foul-smelling stools for 2 days and fainted at home this morning. He takes ibuprofen most days for knee pain. Pulse 108 beats per minute, blood pressure 98/60 mmHg. Haemoglobin 128 g/L, urea 18 mmol/L, creatinine 85 micromol/L.",
     question: "Where is the problem, why is the urea so high when the creatinine is normal, and why might the haemoglobin still look reassuring?",
     reveal:
       "An acute upper gastrointestinal bleed, probably from an NSAID-related peptic ulcer. Digested blood raises the urea. Haemoglobin is a concentration, so it falls only after fluid moves back into the vessels.",
@@ -158,8 +158,8 @@ export const giBleeding: TopicPage = {
   ],
   presentation: {
     symptoms: [
-      { text: "Vomiting blood, fresh or like coffee grounds", node: "haematemesis" },
-      { text: "Black, tarry stools", node: "melaena" },
+      { text: "Vomiting blood, fresh or like coffee grounds", presents: ["haematemesis", "vomiting"], node: "haematemesis" },
+      { text: "Black, tarry stools", presents: ["melaena", "stool-colour-change"], node: "melaena" },
       { text: "Light-headedness or fainting", node: "volume" },
       {
         text: "Clues to the cause: NSAIDs or aspirin, alcohol, known liver disease, retching before the bleed",
@@ -170,8 +170,8 @@ export const giBleeding: TopicPage = {
     signs: [
       { text: "Tachycardia, pallor, cool peripheries", node: "compensation" },
       { text: "Hypotension or a postural drop", node: "shock" },
-      { text: "Signs of chronic liver disease, such as ascites or spider naevi", node: "varix" },
-      { text: "Melaena on rectal examination", node: "melaena" },
+      { text: "Signs of chronic liver disease, such as ascites or spider naevi", presents: ["abdominal-distension"], node: "varix" },
+      { text: "Melaena on rectal examination", presents: ["melaena"], node: "melaena" },
     ],
     labs: [
       { text: "Urea raised out of proportion to creatinine", node: "urea" },
@@ -294,7 +294,7 @@ export const giBleeding: TopicPage = {
     q2: {
       kind: "recognition",
       stem:
-        "Fictional case. A 31-year-old woman vomited repeatedly after a night of heavy drinking. After several bouts of retching she vomited a small amount of fresh blood. Pulse 84 beats per minute, blood pressure 124/78 mmHg. She has no history of liver disease.",
+        "A 31-year-old woman vomited repeatedly after a night of heavy drinking. After several bouts of retching she vomited a small amount of fresh blood. Pulse 84 beats per minute, blood pressure 124/78 mmHg. She has no history of liver disease.",
       prompt: "What is the most likely source of the blood?",
       keyPoints: ["Mallory-Weiss tear", "Retching came before the bleeding", "Haemodynamically stable"],
       model: "A Mallory-Weiss tear: forceful retching tears the mucosa at the gastro-oesophageal junction. Most stop bleeding without treatment, but she still needs risk assessment.",
@@ -304,7 +304,7 @@ export const giBleeding: TopicPage = {
     q3: {
       kind: "investigation",
       stem:
-        "Fictional case. A 30-year-old man vomited a small amount of coffee-ground material once. He has no melaena, did not faint and has no medical history. Pulse 76 beats per minute, blood pressure 128/80 mmHg, haemoglobin 148 g/L, urea 5.0 mmol/L.",
+        "A 30-year-old man vomited a small amount of coffee-ground material once. He has no melaena, did not faint and has no medical history. Pulse 76 beats per minute, blood pressure 128/80 mmHg, haemoglobin 148 g/L, urea 5.0 mmol/L.",
       lead: "What is the most appropriate next step?",
       options: [
         { text: "Calculate the Blatchford score and consider early discharge if it is 0", why: "Correct. NICE uses the Blatchford score at first assessment and suggests early discharge at a score of 0." },
@@ -320,7 +320,7 @@ export const giBleeding: TopicPage = {
     q4: {
       kind: "management",
       stem:
-        "Fictional case. A 58-year-old man with alcohol-related cirrhosis vomits a large volume of fresh blood. Pulse 124 beats per minute, blood pressure 86/50 mmHg. Two large cannulae are in place and blood is on its way. Platelets 120 × 10⁹/L.",
+        "A 58-year-old man with alcohol-related cirrhosis vomits a large volume of fresh blood. Pulse 124 beats per minute, blood pressure 86/50 mmHg. Two large cannulae are in place and blood is on its way. Platelets 120 × 10⁹/L.",
       lead: "Which drug treatment should be given now?",
       options: [
         { text: "Terlipressin and prophylactic antibiotics", why: "Correct. NICE recommends both at presentation for suspected variceal bleeding." },
@@ -336,7 +336,7 @@ export const giBleeding: TopicPage = {
     },
     q5: {
       kind: "discrimination",
-      stem: "Fictional case. A 45-year-old man presents with haematemesis and is tachycardic.",
+      stem: "A 45-year-old man presents with haematemesis and is tachycardic.",
       lead: "Which additional finding would most change the first drugs you give?",
       options: [
         { text: "Ascites and spider naevi", why: "Correct. Signs of chronic liver disease make varices likely, so terlipressin and antibiotics are given at presentation." },

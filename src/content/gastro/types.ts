@@ -99,6 +99,8 @@ export type Finding = {
   node?: string;
   detail?: Levelled;
   claims?: string[];
+  /** Presentation pages this finding opens (catalogue slugs of kind "presentation"). */
+  presents?: string[];
 };
 
 export type Investigation = {
@@ -184,6 +186,31 @@ export type Claim = {
 
 export type MindBranch = { label: string; items: string[] };
 
+export type LevelOverlay = Record<string, { beginner?: string; advanced?: string }>;
+
+/** How settled an answer is. Never present a hypothesis as established. */
+export type Settledness = "established" | "emerging" | "debated" | "unknown";
+
+export type EnquiryQuestion = {
+  /** What we observe, phrased as a question that contains a puzzle. */
+  question: string;
+  status: Settledness;
+  answer: Levelled;
+  /** What observation or measurement would tell two explanations apart. */
+  discriminate?: string;
+  /** Where the explanation runs out or the evidence is weak. */
+  limits?: string;
+  claims?: string[];
+};
+
+export type Enquiry = {
+  /** One sentence that opens the section. */
+  opening: string;
+  questions: EnquiryQuestion[];
+  /** A short historical or research note. Only facts that can be checked; no invented quotations. */
+  discovery?: { title: string; body: string; status: Settledness; claims?: string[] };
+};
+
 export type TopicPage = {
   slug: string;
   /** The opening case. Fictional and labelled so. Does not name the diagnosis. */
@@ -209,6 +236,13 @@ export type TopicPage = {
   questions: { q1: OpenQuestion; q2: OpenQuestion; q3: SbaQuestion; q4: SbaQuestion; q5: SbaQuestion };
   /** Optional depth that only appears at Advanced level. */
   advanced?: { title: string; body: string; claims?: string[] }[];
+  /**
+   * Beginner and Advanced wording for any string shown on the page, keyed by its Student wording.
+   * One dictionary per topic keeps the three levels side by side and lets the checker catch drift.
+   */
+  levels?: LevelOverlay;
+  /** The Ibn Sina enquiry: questions about what we observe and why, each labelled by how settled it is. */
+  enquiry?: Enquiry;
   sources: Source[];
   claims: Claim[];
 };

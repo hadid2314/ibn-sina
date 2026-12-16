@@ -3,11 +3,14 @@
 import Link from "next/link";
 import { useState, useSyncExternalStore } from "react";
 import type { CatalogueEntry, Finding, Level, MechanismNode, TopicPage } from "@/content/gastro/types";
-import { displayName, regionLabel } from "@/content/gastro/catalogue";
+import { displayName, getEntry, regionLabel } from "@/content/gastro/catalogue";
 import { useLevel, useProgress } from "@/lib/useLocal";
 import { ragLabel } from "@/lib/progress";
 import Icon from "./Icon";
-import { LevelText, levelNames, levels, pick } from "./Levelled";
+import { BubbleStage } from "./Depth";
+import { LevelText, levelNames, levels } from "./Levelled";
+import { LevelProvider, useLv } from "./LevelContext";
+import Enquiry from "./Enquiry";
 import ClaimChips from "./ClaimChips";
 import Mechanism, { kindLabel } from "./Mechanism";
 import MindMap from "./MindMap";
@@ -23,6 +26,7 @@ const tabs = [
   { id: "management", label: "Management" },
   { id: "reasoning", label: "Reasoning" },
   { id: "practice", label: "Practice" },
+  { id: "enquiry", label: "Ibn Sina enquiry" },
   { id: "sources", label: "Sources" },
 ] as const;
 type TabId = (typeof tabs)[number]["id"];
@@ -84,7 +88,8 @@ function pathTo(nodes: MechanismNode[], id: string): MechanismNode[] {
 }
 
 /** A "Why?" answer opened in place, under the finding, so the reader never loses their spot. */
-function WhyInline({ nodes, id, level, onMap }: { nodes: MechanismNode[]; id: string; level: Level; onMap: () => void }) {
+function WhyInline({ nodes, id, onMap }: { nodes: MechanismNode[]; id: string; onMap: () => void }) {
+  const lv = useLv();
   const path = pathTo(nodes, id);
   const node = path[path.length - 1];
   if (!node) return null;
@@ -94,12 +99,12 @@ function WhyInline({ nodes, id, level, onMap }: { nodes: MechanismNode[]; id: st
         {path.map((n, i) => (
           <li key={n.id} className={`k-${n.kind}`}>
             {i > 0 && <span className="verb">{n.from?.[0]?.verb}</span>}
-            <span className="step-label">{n.label}</span>
+            <span className="step-label">{lv(n.label)}</span>
           </li>
         ))}
       </ol>
       <p className="why-text">
-        <b>{kindLabel[node.kind]}.</b> {pick(node.why, level)}
+        <b>{kindLabel[node.kind]}.</b> {lv(node.why)}
       </p>
       <button type="button" className="linkish" onClick={onMap}>
         See this step on the full map
@@ -121,6 +126,8 @@ export default function TopicView({ topic, entry }: { topic: TopicPage; entry: C
   const [shownAnswers, setShownAnswers] = useState<Set<number>>(new Set());
   const [allSteps, setAllSteps] = useState(false);
   const showClaims = level !== "beginner";
+  const overlay = topic.levels ?? {};
+  const lv = (t: string) => (level === "student" ? t : (overlay[t]?.[level] ?? t));
   const toggleWhy = (key: string) =>
     setOpenWhys((s) => {
       const n = new Set(s);
@@ -157,7 +164,7 @@ export default function TopicView({ topic, entry }: { topic: TopicPage; entry: C
       </button>
     ) : null;
   const whyBody = (node: string | undefined, key: string) =>
-    node && openWhys.has(key) ? <WhyInline nodes={topic.mechanism} id={node} level={level} onMap={() => openMap(node, key)} /> : null;
+    node && openWhys.has(key) ? <WhyInline nodes={topic.mechanism} id={node} onMap={() => openMap(node, key)} /> : null;
   const anchorId = (s: string) => `f-${s.toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 48)}`;
   const openClaim = (id: string) => {
     setTab("sources");
@@ -186,8 +193,26 @@ export default function TopicView({ topic, entry }: { topic: TopicPage; entry: C
             const key = anchorId(f.text);
             return (
               <li key={f.text} id={key} tabIndex={-1}>
-                <span className="item-title">{f.text}</span>
-                {whyButton(f.node, key, f.text)}
+                {f.presents?.length ? (
+                  <Link className="item-title pres-link" href={`/gastro/${f.presents[0]}`}>
+                    {lv(f.text)}
+                  </Link>
+                ) : (
+                  <span className="item-title">{lv(f.text)}</span>
+                )}
+                {whyButton(f.node, key, lv(f.text))}
+                {f.presents && f.presents.length > 1 && (
+                  <span className="pres-also">
+                    {f.presents.map((s) => {
+                      const e = getEntry(s);
+                      return e ? (
+                        <Link key={s} href={`/gastro/${s}`} className="pres-pill">
+                          {displayName(e)}
+                        </Link>
+                      ) : null;
+                    })}
+                  </span>
+                )}
                 {showClaims && <ClaimChips ids={f.claims} onOpen={openClaim} />}
                 {f.detail && (
                   <div className="item-body">
@@ -203,7 +228,7 @@ export default function TopicView({ topic, entry }: { topic: TopicPage; entry: C
     ) : null;
 
   return (
-    <>
+    <LevelProvider level={level} overlay={overlay}>
       <div className="wrap">
         <nav className="crumbs" aria-label="Breadcrumb">
           <Link href="/gastro">Gastroenterology</Link>
@@ -338,11 +363,18 @@ export default function TopicView({ topic, entry }: { topic: TopicPage; entry: C
                 ) : null}
               </div>
               <aside className="stack">
+                <figure className="patient-slot">
+                  <BubbleStage icon={entry.icon} size="md" />
+                  <figcaption>
+                    <b>The patient, in 3D</b>
+                    <span>A model of the patient you can turn, showing what changes in their body, will appear here.</span>
+                  </figcaption>
+                </figure>
                 <div className="card ink">
                   <h3>Key points</h3>
                   <ul className="key-points">
                     {topic.keyPoints.map((k) => (
-                      <li key={k}>{k}</li>
+                      <li key={k}>{lv(k)}</li>
                     ))}
                   </ul>
                 </div>
@@ -417,7 +449,7 @@ export default function TopicView({ topic, entry }: { topic: TopicPage; entry: C
           {tab === "presentation" && (
             <>
               <h2>How it presents</h2>
-              <p className="panel-intro">Press Why? beside a finding to see the chain that produces it, right here.</p>
+              <p className="panel-intro">Press Why? beside a finding to see the chain that produces it, right here. Underlined findings open their own presentation page, with the other conditions that cause them.</p>
               <div className="tiers">
                 {findingList("What the patient notices", topic.presentation.symptoms)}
                 {findingList("What you find on examination", topic.presentation.signs)}
@@ -448,8 +480,8 @@ export default function TopicView({ topic, entry }: { topic: TopicPage; entry: C
                         const key = anchorId(x.test);
                         return (
                           <li key={x.test} id={key} tabIndex={-1}>
-                            <span className="item-title">{x.test}</span>
-                            {whyButton(x.node, key, x.test)}
+                            <span className="item-title">{lv(x.test)}</span>
+                            {whyButton(x.node, key, lv(x.test))}
                             {showClaims && <ClaimChips ids={x.claims} onOpen={openClaim} />}
                             <div className="item-body">
                               <LevelText text={x.shows} level={level} />
@@ -486,7 +518,7 @@ export default function TopicView({ topic, entry }: { topic: TopicPage; entry: C
                     <ul className="items">
                       {items.map((x) => (
                         <li key={x.action}>
-                          <span className="item-title">{x.action}</span>
+                          <span className="item-title">{lv(x.action)}</span>
                           {showClaims && <ClaimChips ids={x.claims} onOpen={openClaim} />}
                           {x.detail && (
                             <div className="item-body">
@@ -552,6 +584,16 @@ export default function TopicView({ topic, entry }: { topic: TopicPage; entry: C
             </>
           )}
 
+          {tab === "enquiry" && (
+            <>
+              <h2>Ibn Sina enquiry</h2>
+              <p className="panel-intro">
+                Question what you see, find the questions nobody has answered for you, then go and find out: watch patients, keep a diary, look for patterns.
+              </p>
+              {topic.enquiry ? <Enquiry enquiry={topic.enquiry} slug={topic.slug} title={displayName(entry)} mechanism={topic.mechanism} onClaim={openClaim} /> : <p>No enquiry written for this topic yet.</p>}
+            </>
+          )}
+
           {tab === "practice" && (
             <>
               <h2>Five assessed questions</h2>
@@ -597,6 +639,6 @@ export default function TopicView({ topic, entry }: { topic: TopicPage; entry: C
           )}
         </section>
       </main>
-    </>
+    </LevelProvider>
   );
 }

@@ -8,7 +8,7 @@ export const coeliacDisease: TopicPage = {
   slug: "coeliac-disease",
   vignette: {
     text:
-      "Fictional case. A 26-year-old woman has felt tired for 6 months. She has bloating and loose, pale stools a few times a week, and keeps getting mouth ulcers. Haemoglobin 102 g/L with a low mean cell volume and low ferritin. She eats a normal diet and her periods are light.",
+      "A 26-year-old woman has felt tired for 6 months. She has bloating and loose, pale stools a few times a week, and keeps getting mouth ulcers. Haemoglobin 102 g/L with a low mean cell volume and low ferritin. She eats a normal diet and her periods are light.",
     question: "What single condition could explain the tiredness, the stools and the blood result together, and what first test would you request?",
     reveal:
       "Coeliac disease. Request total IgA and IgA tissue transglutaminase antibody while she is still eating gluten.",
@@ -164,9 +164,9 @@ export const coeliacDisease: TopicPage = {
   ],
   presentation: {
     symptoms: [
-      { text: "Persistent unexplained abdominal or bowel symptoms: bloating, diarrhoea, pain", node: "stools", claims: ["GI-COE-001"] },
+      { text: "Persistent unexplained abdominal or bowel symptoms: bloating, diarrhoea, pain", presents: ["diarrhoea", "abdominal-pain", "abdominal-distension", "bowel-habit-change"], node: "stools", claims: ["GI-COE-001"] },
       { text: "Prolonged fatigue", node: "weight", claims: ["GI-COE-001"] },
-      { text: "Unexpected weight loss, or faltering growth in children", node: "weight", claims: ["GI-COE-001"] },
+      { text: "Unexpected weight loss, or faltering growth in children", presents: ["weight-loss"], node: "weight", claims: ["GI-COE-001"] },
       { text: "Severe or persistent mouth ulcers", claims: ["GI-COE-001"] },
     ],
     signs: [
@@ -289,7 +289,7 @@ export const coeliacDisease: TopicPage = {
     q2: {
       kind: "recognition",
       stem:
-        "Fictional case. A 34-year-old man has an intensely itchy rash of small blisters on both elbows and knees. He has had loose stools for months. His folate is low.",
+        "A 34-year-old man has an intensely itchy rash of small blisters on both elbows and knees. He has had loose stools for months. His folate is low.",
       prompt: "What is the most likely underlying diagnosis?",
       keyPoints: ["Coeliac disease", "The rash is dermatitis herpetiformis", "Low folate fits proximal malabsorption"],
       model:
@@ -300,7 +300,7 @@ export const coeliacDisease: TopicPage = {
     q3: {
       kind: "investigation",
       stem:
-        "Fictional case. A 28-year-old woman with symptoms of irritable bowel syndrome eats a normal diet. Total IgA is normal. IgA tissue transglutaminase antibody is weakly positive.",
+        "A 28-year-old woman with symptoms of irritable bowel syndrome eats a normal diet. Total IgA is normal. IgA tissue transglutaminase antibody is weakly positive.",
       lead: "What is the most appropriate next test?",
       options: [
         { text: "IgA endomysial antibody", why: "Correct. NICE recommends IgA EMA when IgA tTG is weakly positive." },
@@ -316,7 +316,7 @@ export const coeliacDisease: TopicPage = {
     q4: {
       kind: "management",
       stem:
-        "Fictional case. A 22-year-old woman stopped eating gluten 2 months ago because she felt better without it. She now wants to know whether she has coeliac disease and is willing to eat gluten again.",
+        "A 22-year-old woman stopped eating gluten 2 months ago because she felt better without it. She now wants to know whether she has coeliac disease and is willing to eat gluten again.",
       lead: "What is the most appropriate advice?",
       options: [
         { text: "Eat some gluten in more than one meal every day for at least 6 weeks, then test", why: "Correct. Testing is accurate only on a gluten-containing diet." },
@@ -333,7 +333,7 @@ export const coeliacDisease: TopicPage = {
     q5: {
       kind: "discrimination",
       stem:
-        "Fictional case. A 40-year-old man has chronic diarrhoea and iron deficiency. IgA tissue transglutaminase antibody is negative. Total IgA is 0.03 g/L.",
+        "A 40-year-old man has chronic diarrhoea and iron deficiency. IgA tissue transglutaminase antibody is negative. Total IgA is 0.03 g/L.",
       lead: "What is the most appropriate next step?",
       options: [
         { text: "An IgG-based test such as IgG tTG, IgG EMA or IgG deamidated gliadin peptide", why: "Correct. With IgA deficiency, IgA tests are unreliable and IgG tests are used." },

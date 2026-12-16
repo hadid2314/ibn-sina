@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import type { MindBranch } from "@/content/gastro/types";
 import { useWires } from "./useWires";
+import { useLevelCtx, useLv } from "./LevelContext";
 
 const spots = [
   [1, 1], [2, 1], [3, 1],
@@ -13,8 +14,10 @@ const spots = [
 /** The whole topic on one page: a hub with up to eight branches. A summary, not a lesson. */
 export default function MindMap({ title, branches }: { title: string; branches: MindBranch[] }) {
   const ref = useRef<HTMLDivElement>(null);
+  const lv = useLv();
+  const { level } = useLevelCtx();
   const edges = branches.map((b) => ({ key: b.label, from: "hub", to: `b-${b.label}` }));
-  const wires = useWires(ref, edges, `${branches.length}`, "radial");
+  const wires = useWires(ref, edges, `${branches.length}|${level}`, "radial");
   return (
     <div className="mind" ref={ref}>
       <svg className="wires" aria-hidden="true">
@@ -36,7 +39,7 @@ export default function MindMap({ title, branches }: { title: string; branches: 
           <h3>{b.label}</h3>
           <ul>
             {b.items.map((it) => (
-              <li key={it}>{it}</li>
+              <li key={it}>{lv(it)}</li>
             ))}
           </ul>
         </section>
