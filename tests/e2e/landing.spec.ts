@@ -28,6 +28,9 @@ test.describe("landing page", () => {
     await expect(grid.getByRole("link")).toHaveCount(24);
     await expect(page.getByText("Start here")).toHaveCount(0);
     const card = grid.getByRole("link").nth(6);
+    // Centre the card so the fixed header cannot sit between the pointer and the card.
+    await card.evaluate((el) => el.scrollIntoView({ block: "center" }));
+    await page.mouse.move(0, 0);
     const before = await card.evaluate((el) => getComputedStyle(el).borderColor);
     await card.hover();
     await expect.poll(() => card.evaluate((el) => getComputedStyle(el).borderColor)).not.toBe(before);
