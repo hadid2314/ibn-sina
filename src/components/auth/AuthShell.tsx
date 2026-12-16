@@ -21,7 +21,7 @@ export default function AuthShell({ mode }: { mode: "join" | "signin" }) {
           <div>
             <h1 id="auth-h">
               {joining ? "Learn the why," : "Your place"}
-              <em>{joining ? "not just the what." : "is kept."}</em>
+              <span className="hl">{joining ? "not just the what." : "is kept."}</span>
             </h1>
             <p>
               {joining

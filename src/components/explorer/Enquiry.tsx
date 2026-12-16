@@ -150,7 +150,7 @@ export default function Enquiry({
         </section>
       )}
       <p className="level-hint">
-        Everything you write here stays in this browser. Part of The Ibn Sina Method; the questions are this project&rsquo;s own and are not attributed to Ibn Sina.
+        Everything you write here stays in this browser. Part of The Foundations of Pathophysiology; the questions are this project&rsquo;s own and are not attributed to Ibn Sina.
       </p>
     </div>
   );

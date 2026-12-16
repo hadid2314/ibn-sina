@@ -3,7 +3,7 @@ import Explorer from "@/components/explorer/Explorer";
 import SiteHeader, { SiteFoot } from "@/components/explorer/SiteHeader";
 
 export const metadata: Metadata = {
-  title: "Gastroenterology: The Ibn Sina Method",
+  title: "Gastroenterology: The Foundations of Pathophysiology",
   robots: { index: false, follow: false },
 };
 

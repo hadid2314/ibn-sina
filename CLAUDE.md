@@ -1,4 +1,6 @@
-# The Ibn Sina Method: An Atlas of Pathophysiology
+# The Foundations of Pathophysiology
+
+Site name since 2026-12-16 (formerly "The Ibn Sina Method"; the repo keeps the old name). Ibn Sina still appears where the Curiosity page discusses him as a historical figure.
 
 Private prototype of an interactive pathophysiology atlas and future illustrated textbook, by a final-year UK medical student (the founding editor). The full brief is `docs/brief.md`; read the sections relevant to a task before starting it.
 

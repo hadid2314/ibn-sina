@@ -3,7 +3,7 @@ import LandingHeader from "@/components/landing/LandingHeader";
 import AccountView from "@/components/auth/AccountView";
 import "../landing.css";
 
-export const metadata: Metadata = { title: "Your account · The Ibn Sina Method", robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: "Your account · The Foundations of Pathophysiology", robots: { index: false, follow: false } };
 
 export default function AccountPage() {
   return (

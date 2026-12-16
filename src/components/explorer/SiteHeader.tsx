@@ -16,8 +16,8 @@ export default function SiteHeader({ current }: { current?: (typeof nav)[number]
       <DepthField />
       <div className="wrap">
         <Link href="/atlas" className="brand">
-          <b>Ibn Sina</b>
-          <span>Pathophysiology explorer</span>
+          <b>The Foundations</b>
+          <span>of Pathophysiology</span>
         </Link>
         <nav aria-label="Main">
           <ul className="site-nav" style={{ listStyle: "none", margin: 0, padding: 0 }}>

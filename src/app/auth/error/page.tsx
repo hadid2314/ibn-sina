@@ -3,7 +3,7 @@ import Link from "next/link";
 import LandingHeader from "@/components/landing/LandingHeader";
 import "../../landing.css";
 
-export const metadata: Metadata = { title: "Sign-in problem · The Ibn Sina Method", robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: "Sign-in problem · The Foundations of Pathophysiology", robots: { index: false, follow: false } };
 
 /** Where a failed or expired sign-in link lands. Static wording, so no query reading is needed. */
 export default function AuthError() {

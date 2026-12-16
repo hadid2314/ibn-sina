@@ -4,7 +4,7 @@ import Spine from "@/components/codex/Spine";
 import { bibliography } from "@/lib/citations";
 
 export const metadata: Metadata = {
-  title: "Heart failure (early sample): The Ibn Sina Method",
+  title: "Heart failure (early sample): The Foundations of Pathophysiology",
   robots: { index: false, follow: false },
 };
 
@@ -26,7 +26,7 @@ export default function Page() {
           </p>
           <header className="prose-col pt-10 pb-6">
             <p className="sample-note">
-              Early sample from the first prototype. It predates the Ibn Sina
+              Early sample from the first prototype. It predates the current
               format and its sources have not been checked like the renal
               chapter.
             </p>

@@ -11,8 +11,8 @@ import { caseStudy, chapter, confusables, discovery, massBalance } from "@/conte
 import "./renal.css";
 
 export const metadata: Metadata = {
-  title: "Why does creatinine rise? The Ibn Sina Method",
-  description: "Renal chapter of The Ibn Sina Method: An Atlas of Pathophysiology. Teaching draft, not clinically reviewed.",
+  title: "Why does creatinine rise? The Foundations of Pathophysiology",
+  description: "Renal chapter of The Foundations of Pathophysiology. Teaching draft, not clinically reviewed.",
   robots: { index: false, follow: false },
 };
 

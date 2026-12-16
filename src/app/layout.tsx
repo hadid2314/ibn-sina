@@ -21,7 +21,7 @@ const display = League_Spartan({ variable: "--font-display", subsets: ["latin", 
 const sans = Atkinson_Hyperlegible_Next({ variable: "--font-sans", subsets: ["latin", "latin-ext"], weight: "variable", style: ["normal", "italic"], adjustFontFallback: false });
 
 export const metadata: Metadata = {
-  title: "The Ibn Sina Method: An Atlas of Pathophysiology",
+  title: "The Foundations of Pathophysiology",
   description: "A private teaching draft of an interactive pathophysiology atlas. Not clinically reviewed.",
   robots: { index: false, follow: false },
 };

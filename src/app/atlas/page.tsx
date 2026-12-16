@@ -7,7 +7,7 @@ import Icon from "@/components/explorer/Icon";
 import { BubbleStage } from "@/components/explorer/Depth";
 
 export const metadata: Metadata = {
-  title: "The atlas · The Ibn Sina Method",
+  title: "The atlas · The Foundations of Pathophysiology",
   description: "A private teaching draft. Not clinically reviewed.",
   robots: { index: false, follow: false },
 };

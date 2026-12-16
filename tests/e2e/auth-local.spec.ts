@@ -24,11 +24,11 @@ async function confirmationLink(email: string) {
   throw new Error("no confirmation email arrived");
 }
 
-test("email sign-up, confirmation, waitlist, sign-out and sign-in", async ({ page }, info) => {
+test("email sign-up, confirmation, sign-out and sign-in", async ({ page }, info) => {
   const email = `reader-${info.project.name}-${Date.now()}@example.test`;
   const password = "correct horse battery";
 
-  await page.goto("/join?tier=scholar");
+  await page.goto("/join");
   await expect(page.getByRole("button", { name: /Sign up with Google/ })).toBeDisabled();
   await page.getByLabel("Email").fill(email);
   await page.getByLabel("Password").fill(password);
@@ -38,9 +38,7 @@ test("email sign-up, confirmation, waitlist, sign-out and sign-in", async ({ pag
   await page.goto(await confirmationLink(email));
   await expect(page).toHaveURL(/\/account$/);
   await expect(page.getByText(email)).toBeVisible();
-  await expect(page.getByRole("button", { name: "Leave the waitlist" })).toBeVisible();
-  await page.getByRole("button", { name: "Leave the waitlist" }).click();
-  await expect(page.getByText("You have left the Scholar waitlist.")).toBeVisible();
+  await expect(page.getByText("Free account")).toBeVisible();
 
   await page.getByRole("button", { name: "Sign out" }).click();
   await expect(page).toHaveURL(/\/$/);
@@ -54,5 +52,5 @@ test("email sign-up, confirmation, waitlist, sign-out and sign-in", async ({ pag
   await page.getByLabel("Password").fill(password);
   await page.getByRole("button", { name: "Sign in", exact: true }).click();
   await expect(page).toHaveURL(/\/account$/);
-  await expect(page.getByRole("button", { name: "Join the waitlist" })).toBeVisible();
+  await expect(page.getByText(email)).toBeVisible();
 });

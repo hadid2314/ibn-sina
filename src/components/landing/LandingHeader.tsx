@@ -21,14 +21,14 @@ export default function LandingHeader() {
         <Link href="/" className="cine-brand">
           <Seal />
           <span>
-            <b>Ibn Sina</b>
-            <i>An atlas of pathophysiology</i>
+            <b>The Foundations</b>
+            <i>of Pathophysiology</i>
           </span>
         </Link>
         <nav aria-label="Main" className="cine-nav">
           <Link href="/atlas">Atlas</Link>
           <Link href="/curiosity">Curiosity</Link>
-          <a href="#membership">Membership</a>
+          <Link href="/#problem">Why this exists</Link>
         </nav>
         <div className="cine-head-acts">
           {user ? (

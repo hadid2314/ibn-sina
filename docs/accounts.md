@@ -4,10 +4,10 @@
 
 | Route | What it is |
 | --- | --- |
-| `/` | Dark landing page: 3D glass red-cell scene, shelves of real topics, a "Now showing" billboard, the method, membership tiers. |
+| `/` | Dark landing page, centred: "Know the why. Master the what.", 3D glass red-cell scene, "The problem" with cited research, shelves of real topics, a "Now showing" billboard, the method, "Free". |
 | `/atlas` | The former home page (specialty list). The explorer header's brand link now goes here. |
 | `/join`, `/signin` | Sign-up and sign-in: Google, Apple, email and password, and an emailed sign-in link. |
-| `/account` | Signed-in reader: email, how they signed in, tier, Scholar waitlist on or off, sign out. |
+| `/account` | Signed-in reader: email, how they signed in, sign out. |
 | `/auth/callback` | Turns a Google, Apple or email-confirmation code into a session cookie. |
 | `/auth/error` | Plain explanation when a link has expired or sign-in was cancelled. |
 
@@ -17,8 +17,8 @@ Code: `src/app/page.tsx` and `src/app/landing.css` (scoped to `.cine`), `src/com
 
 - Reading never needs an account. Every chapter, practice question and progress record works anonymously. The landing page says so under the buttons.
 - No numbers are invented. Topic counts come from `catalogue.ts` and `topics/index.ts`. There are no testimonials, user counts or ratings.
-- Membership: Reader (free, no account) and Member (free account) are open. Scholar is **planned**, has **no price**, and is a waitlist. No payment is taken anywhere. Taking payments (for example Stripe) needs the editor's approval first.
-- The account stores only email, sign-in method and `user_metadata.waitlist`. No database tables were added. Progress, notes and the patient log stay in the browser. The forms warn readers never to enter patient details.
+- It is free. The editor decided on 2026-12-16 to drop the planned paid tier and waitlist: reading is free without an account, and a free account keeps your place. Taking payments would need the editor's approval first.
+- The account stores only email and sign-in method. No database tables were added. Progress, notes and the patient log stay in the browser. The forms warn readers never to enter patient details.
 - With no keys set, sign-up screens say "Accounts are not switched on in this preview yet" and every control is disabled.
 
 ## The 3D scene
@@ -50,8 +50,8 @@ Sign in with Apple on the web needs a paid **Apple Developer Program** membershi
 
 ## Tests
 
-- `tests/e2e/landing.spec.ts`: anonymous route to the atlas, real study-page links, tiers without prices, pause and reduced motion, no sideways scrolling at 320 to 1440 px, axe checks on every new page, a bad link lands on `/auth/error`.
-- `tests/e2e/auth-local.spec.ts`: real email sign-up, confirmation from Mailpit, waitlist off, sign out, wrong password message, sign in. Runs only with a local stack:
+- `tests/e2e/landing.spec.ts`: anonymous route to the atlas, no "Ibn Sina" on the page, four DOI-linked sources and the caveat in "The problem", no prices or waitlist, pause and reduced motion, no sideways scrolling at 320 to 1440 px, axe checks on every new page, a bad link lands on `/auth/error`.
+- `tests/e2e/auth-local.spec.ts`: real email sign-up, confirmation from Mailpit, sign out, wrong password message, sign in. Runs only with a local stack:
 
 ```
 npx supabase start
@@ -64,6 +64,19 @@ Passed on 2026-12-16 against Supabase CLI 3.6.0 in the cloud session. Google and
 ## Not done yet
 
 - Account deletion from the account page (needs a server route with the secret key). Add before accounts open to anyone outside the pilot.
-- Syncing progress and the patient log to the account. Listed as "Planned" on the Member tier.
+- Syncing progress and the patient log to the account. Described as planned on the landing page.
 - Password reset by email beyond the "email me a sign-in link" option.
 - A privacy notice and terms. Needed before any public sign-up (UK GDPR).
+
+## "The problem" section: sources
+
+Every figure is quoted from the paper's abstract, read through PubMed on 2026-12-16. Full texts were not read. Study size and setting sit beside each number on the page.
+
+| Claim on the page | Source |
+| --- | --- |
+| Basic science test scores: about 40% for students, 25–30% for doctors many years into practice; 15–20% for knowledge unused 25 years or more | Custers EJ, ten Cate OT. Very long-term retention of basic science knowledge in doctors after graduation. Med Educ. 2011;45(4):422-30. doi:10.1111/j.1365-2923.2010.03889.x |
+| Diagnostic accuracy one week after learning: 0.52 (mechanism) vs 0.43 (symptom and disease probabilities), 36 undergraduates | Woods NN, Brooks LR, Norman GR. The value of basic science in clinical diagnosis: creating coherence among signs and symptoms. Med Educ. 2005;39(1):107-12. doi:10.1111/j.1365-2929.2004.02036.x |
+| Learning new related diseases: 0.72 (basic science first) vs 0.63 (clinical only), 51 pre-clerkship students, randomised, p = 0.05 | Mylopoulos M, Woods N. Preparing medical students for future learning using basic science instruction. Med Educ. 2014;48(7):667-73. doi:10.1111/medu.12426 |
+| Wider review: biomedical knowledge helps novices build a coherent picture of disease | Woods NN. Science is fundamental: the role of biomedical knowledge in clinical reasoning. Med Educ. 2007;41(12):1173-7. doi:10.1111/j.1365-2923.2007.02911.x |
+
+The page does not claim that medicine is drifting away from mechanisms over time: none of these papers measures a trend. It says guidelines come first in practice and that pathophysiology explains them, so the page does not suggest guidance is optional.

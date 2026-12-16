@@ -11,9 +11,11 @@ test.describe("landing page", () => {
     const errors: string[] = [];
     page.on("pageerror", (e) => errors.push(e.message));
     await page.goto("/");
-    await expect(page.getByRole("heading", { level: 1, name: /Every symptom has a mechanism/ })).toBeVisible();
-    await expect(page.getByText("No account is needed to read.")).toBeVisible();
-    await page.getByRole("main").getByRole("link", { name: "Enter the atlas" }).first().click();
+    await expect(page).toHaveTitle(/The Foundations of Pathophysiology/);
+    await expect(page.getByRole("heading", { level: 1, name: /Know the why\.\s*Master the what\./ })).toBeVisible();
+    await expect(page.getByText(/No account needed/)).toBeVisible();
+    await expect(page.getByText("Ibn Sina")).toHaveCount(0);
+    await page.getByRole("main").getByRole("link", { name: "Start learning" }).first().click();
     await expect(page).toHaveURL(/\/atlas$/);
     await expect(page.getByRole("link", { name: /Gastroenterology/ }).first()).toBeVisible();
     expect(errors).toEqual([]);
@@ -27,12 +29,19 @@ test.describe("landing page", () => {
     await expect(page).toHaveURL(/\/gastro\/acute-pancreatitis$/);
   });
 
-  test("membership shows no prices and no payment", async ({ page }) => {
-    await page.goto("/#membership");
-    const tiers = page.locator("#membership");
-    await expect(tiers.getByRole("heading", { name: "Scholar" })).toBeVisible();
-    await expect(tiers.getByText("Price not yet set")).toBeVisible();
-    await expect(tiers).not.toContainText(/£|\$|€/);
+  test("the problem section cites real papers by DOI and says what they cannot show", async ({ page }) => {
+    await page.goto("/#problem");
+    const problem = page.locator("#problem");
+    await expect(problem.getByRole("heading", { name: "We learn the what. We forget the why." })).toBeVisible();
+    const dois = problem.locator('a[href^="https://doi.org/10."]');
+    await expect(dois).toHaveCount(4);
+    await expect(problem.getByText(/suggest, rather than prove/)).toBeVisible();
+  });
+
+  test("it is free: no prices anywhere on the page", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.locator("main")).not.toContainText(/£|\$|€|waitlist/i);
+    await expect(page.locator("#free").getByRole("heading", { name: "Every condition. Free to learn." })).toBeVisible();
   });
 
   test("the background can be paused, and starts still for reduced motion", async ({ page }) => {
@@ -67,11 +76,6 @@ test.describe("sign-up screens with accounts switched off", () => {
     await expect(page.getByRole("button", { name: /Sign up with Google/ })).toBeDisabled();
     await expect(page.getByRole("button", { name: /Sign up with Apple/ })).toBeDisabled();
     await expect(page.getByLabel("Email")).toBeDisabled();
-  });
-
-  test("the Scholar link ticks the waitlist box", async ({ page }) => {
-    await page.goto("/join?tier=scholar");
-    await expect(page.getByRole("checkbox", { name: /Scholar waitlist/ })).toBeChecked();
   });
 
   test("sign-in and account pages pass accessibility checks", async ({ page }) => {

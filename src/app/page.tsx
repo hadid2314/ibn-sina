@@ -7,11 +7,11 @@ import Icon from "@/components/explorer/Icon";
 import { DepthField } from "@/components/explorer/Depth";
 import HeroScene from "@/components/landing/HeroScene";
 import Row from "@/components/landing/Row";
-import LandingHeader, { Seal } from "@/components/landing/LandingHeader";
+import LandingHeader from "@/components/landing/LandingHeader";
 import "./landing.css";
 
 export const metadata: Metadata = {
-  title: "The Ibn Sina Method: An Atlas of Pathophysiology",
+  title: "The Foundations of Pathophysiology",
   description: "Learn medicine from the mechanism up. A private teaching draft, not clinically reviewed.",
   robots: { index: false, follow: false },
 };
@@ -49,46 +49,31 @@ function Tile({ e, rank }: { e: CatalogueEntry; rank?: number }) {
   );
 }
 
-const tiers = [
+/**
+ * "The problem": each figure is quoted from the paper's own abstract (read on PubMed, 2026-12-16).
+ * Study size and setting sit beside each number so nothing reads as stronger than it is.
+ */
+const evidence = [
   {
-    id: "reader",
-    name: "Reader",
-    price: "Free, no account",
-    now: true,
-    lines: [
-      "Every chapter, mechanism map and Why? link",
-      "Beginner, Student and Advanced depth on every page",
-      "Practice questions with confidence ratings",
-      "Progress and revision dates kept in this browser",
-    ],
-    cta: { href: "/atlas", label: "Start reading" },
+    figure: "25–30%",
+    text: "Doctors many years into practice answered 25–30% of a basic science test correctly, against about 40% for students still at medical school. Knowledge left unused for 25 years or more fell to 15–20%.",
+    cite: "Custers and ten Cate, Medical Education, 2011",
+    scope: "Cross-sectional study of students and doctors in the Netherlands.",
+    doi: "10.1111/j.1365-2923.2010.03889.x",
   },
   {
-    id: "member",
-    name: "Member",
-    price: "Free account",
-    now: true,
-    lines: [
-      "Everything a Reader has",
-      "Your place reserved as new specialties open",
-      "Planned: progress and patient log on every device",
-      "Planned: revision reminders on your schedule",
-    ],
-    cta: { href: "/join", label: "Join free" },
-    lead: true,
+    figure: "0.52 vs 0.43",
+    text: "A week after learning, students taught how symptoms arise from mechanisms kept their diagnostic accuracy at 0.52. Students taught symptom and disease lists fell to 0.43.",
+    cite: "Woods, Brooks and Norman, Medical Education, 2005",
+    scope: "36 undergraduates, four neurological disorders, a controlled setting.",
+    doi: "10.1111/j.1365-2929.2004.02036.x",
   },
   {
-    id: "scholar",
-    name: "Scholar",
-    price: "Price not yet set",
-    now: false,
-    lines: [
-      "Planned: every UKMLA system in the same depth",
-      "Planned: printable plates and stage sequences",
-      "Planned: spaced review deck across chapters",
-      "Waitlist only. No payment is taken.",
-    ],
-    cta: { href: "/join?tier=scholar", label: "Join the waitlist" },
+    figure: "0.72 vs 0.63",
+    text: "Students who learned the basic science first were better at learning new, related diseases they had never been taught: 0.72 against 0.63.",
+    cite: "Mylopoulos and Woods, Medical Education, 2014",
+    scope: "51 pre-clinical students, randomised.",
+    doi: "10.1111/medu.12426",
   },
 ];
 
@@ -106,38 +91,75 @@ export default function Landing() {
           <HeroScene />
           <div className="cine-scrim" aria-hidden="true" />
           <div className="cine-wrap cine-hero-in">
-            <p className="cine-eyebrow">
-              <Seal size={22} /> The Ibn Sina Method
-            </p>
+            <p className="cine-eyebrow">The Foundations of Pathophysiology</p>
             <h1 id="hero-h">
-              Every symptom
-              <br /> has a mechanism.
-              <em>Learn to see it.</em>
+              Know the why.
+              <span className="hl">Master the what.</span>
             </h1>
-            <p className="cine-meta">
-              <span>UKMLA AKT scope</span>
-              <span>{catalogue.length} gastroenterology topics</span>
-              <span>Beginner · Student · Advanced</span>
-            </p>
             <p className="cine-lede">
-              Start from a patient. Follow each link from cell to symptom, ask why at every arrow, then prove it on a case you have not seen before.
+              Every condition on the UKMLA content map, explained from the cell to the bedside. Free, and updated as we go.
             </p>
-            <div className="cine-acts">
-              <Link href="/join" className="cine-btn lg">
-                Join free
+            <ul className="cine-meta" aria-label="At a glance">
+              <li>Free</li>
+              <li>Mapped to the UKMLA</li>
+              <li>Beginner, Student and Advanced</li>
+            </ul>
+            <div className="cine-acts centre">
+              <Link href="/atlas" className="cine-btn lg">
+                Start learning
               </Link>
-              <Link href="/atlas" className="cine-btn glass lg">
-                <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-                  <path d="M4 2.5v11l9-5.5z" fill="currentColor" />
-                </svg>
-                Enter the atlas
-              </Link>
+              <a href="#problem" className="cine-btn glass lg">
+                Why this exists
+              </a>
             </div>
-            <p className="cine-fine">No account is needed to read. Joining is free.</p>
+            <p className="cine-fine">No account needed. Gastroenterology is open now, with more body systems added as they are written.</p>
           </div>
           <p className="cine-caption" aria-hidden="true">
             Red cells drawn as glass. Illustrative, not to scale.
           </p>
+        </section>
+
+        <section className="cine-problem" id="problem" aria-labelledby="problem-h">
+          <div className="cine-wrap">
+            <p className="cine-kicker">The problem</p>
+            <h2 id="problem-h">We learn the what. We forget the why.</h2>
+            <p className="cine-sub centre">
+              Medicine is taught and examined as lists: features, investigations, first-line treatments. Lists get you through the exam. Research on how doctors
+              learn suggests they also fade, and that understanding the mechanism behind them is what helps knowledge last and carry over to new patients.
+            </p>
+            <ul className="cine-evidence">
+              {evidence.map((e) => (
+                <li key={e.doi} className="cine-glass">
+                  <p className="cine-figure">{e.figure}</p>
+                  <p className="cine-ev-text">{e.text}</p>
+                  <p className="cine-ev-cite">
+                    <a href={`https://doi.org/${e.doi}`} rel="noopener noreferrer" target="_blank">
+                      {e.cite}
+                    </a>
+                    <span>{e.scope}</span>
+                  </p>
+                </li>
+              ))}
+            </ul>
+            <p className="cine-caveat">
+              These are small studies, mostly of students in controlled settings. They suggest, rather than prove, that understanding mechanisms helps knowledge last
+              and transfer. A wider review of the same question:{" "}
+              <a href="https://doi.org/10.1111/j.1365-2923.2007.02911.x" rel="noopener noreferrer" target="_blank">
+                Woods, Medical Education, 2007
+              </a>
+              .
+            </p>
+
+            <div className="cine-belief">
+              <p>
+                Guidelines distil the evidence, and we follow them. Pathophysiology is what lets you understand why they say what they say, recognise the patient
+                who does not fit, and reason with your team about what to do next.
+              </p>
+              <p className="cine-belief-big">
+                Learn both. <span className="hl">The why and the what.</span>
+              </p>
+            </div>
+          </div>
         </section>
 
         <div className="cine-shelves">
@@ -188,47 +210,49 @@ export default function Landing() {
 
         <section className="cine-how" aria-labelledby="how-h">
           <div className="cine-wrap">
-            <h2 id="how-h">One method, every chapter</h2>
+            <h2 id="how-h">One method, every condition</h2>
             <ol className="cine-steps">
               <li className="cine-glass" data-tilt>
-                <span className="cine-step-n">I</span>
+                <span className="cine-step-n">1</span>
                 <h3>Meet the patient</h3>
                 <p>Each topic opens on a short case with a puzzle in it. You predict before anything is explained.</p>
               </li>
               <li className="cine-glass" data-tilt>
-                <span className="cine-step-n">II</span>
-                <h3>Follow the mechanism</h3>
+                <span className="cine-step-n">2</span>
+                <h3>Follow the why</h3>
                 <p>A causal map, one link at a time. Press Why? on any arrow to open the step you were missing, then return to where you were.</p>
               </li>
               <li className="cine-glass" data-tilt>
-                <span className="cine-step-n">III</span>
-                <h3>Prove it</h3>
+                <span className="cine-step-n">3</span>
+                <h3>Prove the what</h3>
                 <p>Five questions with a confidence rating. Wrong answers say which link failed, and reviews come back on days 1, 3, 7, 14 and 28.</p>
               </li>
             </ol>
           </div>
         </section>
 
-        <section className="cine-tiers" id="membership" aria-labelledby="tiers-h">
+        <section className="cine-free" id="free" aria-labelledby="free-h">
           <div className="cine-wrap">
-            <h2 id="tiers-h">Membership</h2>
-            <p className="cine-sub">Reading stays free. An account keeps your place as the atlas grows. Paid membership is planned and has no price yet.</p>
-            <ul className="cine-tier-list">
-              {tiers.map((t) => (
-                <li key={t.id} className={`cine-glass cine-tier${t.lead ? " lead" : ""}`} data-tilt>
-                  <p className="cine-tier-state">{t.now ? "Open now" : "Planned"}</p>
-                  <h3>{t.name}</h3>
-                  <p className="cine-tier-price">{t.price}</p>
-                  <ul>
-                    {t.lines.map((l) => (
-                      <li key={l}>{l}</li>
-                    ))}
-                  </ul>
-                  <Link href={t.cta.href} className={`cine-btn${t.lead ? "" : " glass"}`}>
-                    {t.cta.label}
-                  </Link>
-                </li>
-              ))}
+            <p className="cine-kicker">Free</p>
+            <h2 id="free-h">Every condition. Free to learn.</h2>
+            <p className="cine-sub centre">
+              Built around the conditions on the UKMLA content map, one body system at a time. New conditions and systems are added as they are written and checked.
+            </p>
+            <ul className="cine-free-list">
+              <li className="cine-glass" data-tilt>
+                <h3>Read</h3>
+                <p>Every chapter, mechanism map, Why? link and practice question. No account. Your progress stays in this browser.</p>
+                <Link href="/atlas" className="cine-btn">
+                  Start learning
+                </Link>
+              </li>
+              <li className="cine-glass" data-tilt>
+                <h3>Free account</h3>
+                <p>Keep your place and hear first when new body systems open. Saving progress across devices is planned.</p>
+                <Link href="/join" className="cine-btn glass">
+                  Create a free account
+                </Link>
+              </li>
             </ul>
           </div>
         </section>
@@ -236,15 +260,15 @@ export default function Landing() {
         <section className="cine-final" aria-labelledby="final-h">
           <div className="cine-wrap">
             <h2 id="final-h">
-              Stop memorising lists.
-              <em> Start reasoning.</em>
+              Understand it.
+              <span className="hl"> Then you can act on it.</span>
             </h2>
             <div className="cine-acts centre">
-              <Link href="/join" className="cine-btn lg">
-                Join free
+              <Link href="/atlas" className="cine-btn lg">
+                Start learning
               </Link>
-              <Link href="/atlas" className="cine-btn glass lg">
-                Enter the atlas
+              <Link href="/join" className="cine-btn glass lg">
+                Join free
               </Link>
             </div>
           </div>
@@ -254,8 +278,8 @@ export default function Landing() {
       <footer className="cine-foot">
         <div className="cine-wrap">
           <p>
-            <b>A private teaching draft.</b> Not clinically reviewed and not medical advice. Patient cases are made up for teaching. Named after Ibn Sina, author of
-            The Canon of Medicine, as a tribute; no affiliation or endorsement is implied.
+            <b>A private teaching draft.</b> Not clinically reviewed and not medical advice. Patient cases are made up for teaching. In practice, follow current
+            guidance and local protocols.
           </p>
           <nav aria-label="Footer">
             <Link href="/atlas">Atlas</Link>

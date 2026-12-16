@@ -28,7 +28,6 @@ export default function AuthPanel({ mode }: { mode: Mode }) {
   const next = safeNext(params.get("next"));
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [waitlist, setWaitlist] = useState(params.get("tier") === "scholar");
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState<Status>(null);
   const joining = mode === "join";
@@ -55,7 +54,7 @@ export default function AuthPanel({ mode }: { mode: Mode }) {
       const { data, error } = await supabase.auth.signUp({
         email,
         password,
-        options: { emailRedirectTo: callback(next), data: waitlist ? { waitlist: "scholar" } : {} },
+        options: { emailRedirectTo: callback(next) },
       });
       if (error) setStatus({ kind: "err", text: explain(error.message) });
       else if (data.session) router.push(next);
@@ -130,12 +129,6 @@ export default function AuthPanel({ mode }: { mode: Mode }) {
               </span>
             ) : null}
           </div>
-          {joining ? (
-            <label className="cine-check">
-              <input type="checkbox" checked={waitlist} onChange={(e) => setWaitlist(e.target.checked)} />
-              <span>Add me to the Scholar waitlist. No payment is taken, and you can leave the list from your account.</span>
-            </label>
-          ) : null}
           <button type="submit" className="cine-btn lg">
             {busy ? "Please wait…" : joining ? "Create free account" : "Sign in"}
           </button>
@@ -161,7 +154,7 @@ export default function AuthPanel({ mode }: { mode: Mode }) {
         )}
       </p>
       <p className="cine-small">
-        We keep only your email and, if you join it, your waitlist choice. Never enter patient details. This is a private teaching draft, not clinically reviewed.
+        We keep only your email and how you signed in. Never enter patient details. This is a private teaching draft, not clinically reviewed.
       </p>
     </div>
   );

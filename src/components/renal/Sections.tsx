@@ -260,7 +260,7 @@ function NotebookPanel() {
 
   const exportNotes = () => {
     const text = [
-      "The Ibn Sina Method: renal notebook",
+      "The Foundations of Pathophysiology: renal notebook",
       `Exported ${new Date().toISOString().slice(0, 10)}`,
       "",
       ...notebookFields.flatMap((f) => [f.label, nb[f.key] || "(empty)", ""]),

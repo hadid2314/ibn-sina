@@ -30,7 +30,7 @@ export default function Spine({
     <header className="spine" data-open={open}>
       <div className="spine-bar">
         <Link href="/renal" className="wordmark">
-          The Ibn Sina Method
+          The Foundations of Pathophysiology
           <span className="wordmark-sub">An Atlas of Pathophysiology</span>
         </Link>
         <button type="button" className="contents-toggle" aria-expanded={open} aria-controls="spine-contents" onClick={() => setOpen(!open)}>
