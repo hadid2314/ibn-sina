@@ -40,6 +40,8 @@ test.describe("gastroenterology explorer", () => {
   });
 
   test("changing level keeps the section and the mechanism step", async ({ page }) => {
+    // Start the 3D patient still (reduced motion) so software-rendered CI browsers stay responsive; motion has its own test in plates.spec.ts.
+    await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/gastro/acute-pancreatitis");
     await page.getByRole("tab", { name: "Mechanism" }).click();
     await expect(page).toHaveURL(/#mechanism$/);
