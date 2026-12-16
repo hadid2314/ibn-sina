@@ -14,6 +14,20 @@ const Organs3D = dynamic(() => import("./Organs3D"), {
   ssr: false,
   loading: () => <p className="o3-loading">Loading the 3D view…</p>,
 });
+const Patient3D = dynamic(() => import("@/components/patient3d/Patient3D"), {
+  ssr: false,
+  loading: () => <p className="o3-loading">Loading the 3D patient…</p>,
+});
+const webglOk = () => {
+  try {
+    const c = document.createElement("canvas");
+    return !!(c.getContext("webgl2") || c.getContext("webgl"));
+  } catch {
+    return false;
+  }
+};
+const noop = () => () => {};
+const useWebgl = () => useSyncExternalStore(noop, webglOk, () => false);
 const reducedQuery = "(prefers-reduced-motion: reduce)";
 const subscribeReduced = (cb: () => void) => {
   const m = window.matchMedia(reducedQuery);
@@ -88,6 +102,9 @@ export default function StagePlate({ plate, nodes }: Props) {
   // Motion is off by default for people who prefer reduced motion; anyone can switch it.
   const [motionChoice, setMotionChoice] = useState<boolean | null>(null);
   const moving = motionChoice ?? !reduced;
+  const webgl = useWebgl();
+  // "See inside" follows the stage (on when organs are involved) until the reader chooses.
+  const [xrayChoice, setXray] = useState<boolean | null>(null);
   const figRef = useRef<HTMLDivElement>(null);
 
   const ordered = useMemo(
@@ -123,6 +140,8 @@ export default function StagePlate({ plate, nodes }: Props) {
   }, [playing, index, last, go]);
 
   const current = index < 0 ? null : ordered[index];
+  const autoXray = (index < 0 ? plate.healthy : ordered[index]?.stage)?.organs.length ? true : false;
+  const xray = xrayChoice ?? autoXray;
   const stage = current ? current.stage : plate.healthy;
   const prev = prevIndex === null ? undefined : prevIndex < 0 ? plate.healthy : ordered[prevIndex]?.stage;
   const figNo = index < 0 ? `${plate.figure}.0` : `${plate.figure}.${index + 1}`;
@@ -219,7 +238,28 @@ export default function StagePlate({ plate, nodes }: Props) {
             </div>
 
             <section className="patient-card" aria-label="The patient at this stage">
-              <Patient look={stage.patient} paused={!moving} label={`Cartoon patient: ${stage.patient.tags.join(", ") || "well"}`} />
+              {webgl ? (
+                <div className="patient3d">
+                  <div className="p3-canvas" role="img" aria-label={`3D patient: ${stage.patient.tags.join(", ") || "well"}. Drag to turn.`}>
+                    <Patient3D look={stage.patient} organs={plate.patientOrgans} focus={stage.organs} xray={xray} moving={moving} />
+                  </div>
+                  <div className="p3-side">
+                    <button type="button" className="btn ghost small" aria-pressed={xray} onClick={() => setXray(!xray)}>
+                      {xray ? "Hide the inside" : "See inside"}
+                    </button>
+                    {stage.patient.tags.length > 0 && (
+                      <ul className="patient-tags">
+                        {stage.patient.tags.map((t) => (
+                          <li key={t}>{t}</li>
+                        ))}
+                      </ul>
+                    )}
+                    <p className="small-print">Drag to turn. A teaching figure, not a real patient.</p>
+                  </div>
+                </div>
+              ) : (
+                <Patient look={stage.patient} paused={!moving} label={`Cartoon patient: ${stage.patient.tags.join(", ") || "well"}`} />
+              )}
             </section>
             <div className="card explain" aria-live="polite">
               <p className="kind-label">{current ? kindLabel[current.node.kind] : "Normal physiology"}</p>

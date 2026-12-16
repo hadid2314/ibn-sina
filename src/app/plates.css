@@ -230,3 +230,12 @@
 @media print {
   .ex .patient-card, .ex .fig-switch { display: none; }
 }
+
+/* ── 3D patient ── */
+.ex .patient3d { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 0.8rem; align-items: center; }
+.ex .p3-canvas { height: 400px; border-radius: 12px; background: radial-gradient(circle at 50% 40%, #fff 0%, #f1f4f0 70%); cursor: grab; touch-action: pan-y; }
+.ex .p3-side { display: grid; gap: 0.6rem; align-content: start; }
+@media (max-width: 900px) {
+  .ex .patient3d { grid-template-columns: minmax(0, 1fr); }
+  .ex .p3-canvas { height: 340px; }
+}

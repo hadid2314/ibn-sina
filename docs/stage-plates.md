@@ -30,3 +30,13 @@ Ours, all original and free:
 - `src/components/plates/Patient.tsx`: cartoon patient whose pose, face, skin, breathing, pulse and props come from each stage's `patient` field. CSS motion only; "Pause motion" freezes it; off by default with reduced motion.
 - `src/components/plates/Organs3D.tsx`: pancreas, duodenum, ducts, gallbladder, kidneys and spine built from primitives (react-three-fiber, already a dependency), loaded only when "3D organs" is opened. Each stage's `organs` field picks the glowing parts. Schematic, not anatomical data.
 - Using BodyParts3D meshes would look more real, but its share-alike licence needs the editor's decision first.
+
+## 3D patient (added 2026-12-16)
+Studied theerasproject.com (behaviour only): a static three.js page that builds "vinyl toy" figures from small rounded cubes, lights them with a studio environment, sways them gently and turns them with the pointer. No server.
+
+Ours, original and free:
+- `src/lib/voxelPatient.ts` builds a figure from simple shapes (sphere head, oval torso, capsule limbs), keeps only the outer shell of cubes, and turns organ paths into small cubes (`tubeCells`).
+- `src/components/patient3d/Patient3D.tsx` draws it with instanced rounded cubes, a glossy material, soft studio light and a contact shadow. Drag to turn. The pose (upright, leaning forward), face, skin, pulse, sweat and props (bowl, oxygen mask, drip) come from each stage's `patient` field. "See inside" makes the body see-through so the organs in that stage's `organs` list glow; it turns on by itself when a stage involves organs and the reader can override it.
+- Falls back to the 2D cartoon (`Patient.tsx`) where WebGL is missing. Motion pauses with "Pause motion" and is off by default with reduced motion (rendering then runs on demand only).
+- Reuse for another condition: add `patientOrgans` (organ id, label, colour, path points in body coordinates, radius, optional `onlyWhenFocused`) to the condition's plate, and give each stage a `patient` look and an `organs` list. No new drawing code is needed unless a new prop is.
+- Organ positions are schematic. A clinician or medical illustrator should check them before public use.

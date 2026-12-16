@@ -1,4 +1,5 @@
 import type { PancreatitisLayer, Panel } from "@/components/plates/PancreatitisArt";
+import type { OrganSpec } from "@/components/patient3d/Patient3D";
 
 /** How the animated patient looks at a stage. Only signs the mechanism text supports. */
 export type PatientLook = {
@@ -34,6 +35,8 @@ export type Plate = {
   healthy: PlateStage;
   stages: PlateStage[];
   key: { mark: string; meaning: string }[];
+  /** Organs drawn inside the 3D patient, in body coordinates. Schematic positions. */
+  patientOrgans: OrganSpec[];
   simplifications: string[];
 };
 
@@ -175,6 +178,20 @@ export const pancreatitisPlate: Plate = {
     { mark: "ca", meaning: "Free calcium ion (Ca²⁺) in blood" },
     { mark: "force", meaning: "Rose arrow: a pressure or a movement caused by the disease" },
     { mark: "dashed", meaning: "Dashed: uncertain or debated link" },
+  ],
+  patientOrgans: [
+    { id: "pancreas", label: "Pancreas", colour: "#e8b98f", radius: 0.95, labelAt: [5.6, 9.6, -1.6], points: [[-2.4, 7.3, 0.3], [-1.6, 7.6, 0], [-0.4, 8.2, -0.6], [1.8, 8.8, -1.2], [3.9, 9.4, -1.6]] },
+    { id: "duodenum", label: "Duodenum", colour: "#e4b7a0", radius: 0.6, labelAt: [-5.6, 6.6, 1.0], points: [[0.6, 9.7, 1.0], [-2.2, 9.9, 1.2], [-3.7, 8.5, 1.2], [-3.8, 6.6, 1.0], [-2.6, 5.5, 0.8], [-0.4, 5.3, 0.6], [1.2, 5.8, 0.4]] },
+    { id: "gallbladder", label: "Gallbladder", colour: "#b9cf86", radius: 0.75, labelAt: [-5.8, 11.8, 1.8], points: [[-3.9, 12.0, 1.8], [-3.4, 10.8, 1.5]] },
+    { id: "spine", label: "Spine", colour: "#ece6d6", radius: 0.7, labelAt: [0, 0.4, -3.2], points: [[0, 0.5, -2.9], [0, 14, -2.9]] },
+    { id: "kidneys", label: "Kidneys", colour: "#a65a4e", radius: 0.85, labelAt: [5.6, 6.0, -2.2], points: [[-3.7, 6.8, -2.1], [-3.7, 8.8, -2.1]] },
+    { id: "kidneys", label: "", colour: "#a65a4e", radius: 0.85, points: [[3.7, 7.2, -2.1], [3.7, 9.2, -2.1]] },
+    { id: "lungs", label: "Lungs", colour: "#e3c0c6", radius: 1.5, labelAt: [5.8, 13.6, 0], points: [[-3.0, 10.8, 0], [-3.0, 13.2, 0]] },
+    { id: "lungs", label: "", colour: "#e3c0c6", radius: 1.5, points: [[3.0, 10.8, 0], [3.0, 13.2, 0]] },
+    { id: "stone", label: "Gallstone", colour: "#d4a52b", radius: 0.5, onlyWhenFocused: true, labelAt: [-6.0, 8.0, 1.5], points: [[-3.3, 7.6, 1.0], [-3.25, 7.65, 1.0]] },
+    { id: "fat", label: "Fat necrosis", colour: "#f2dc8c", radius: 0.6, onlyWhenFocused: true, labelAt: [6.2, 8.0, 0], points: [[3.0, 8.0, 0.2], [4.0, 8.6, -0.4]] },
+    { id: "necrosis", label: "Necrosis", colour: "#4a3a35", radius: 0.55, onlyWhenFocused: true, labelAt: [3.0, 11.2, -1.2], points: [[1.2, 8.7, -1.0], [2.0, 9.0, -1.2]] },
+    { id: "collection", label: "Fluid collection", colour: "#7fb1de", radius: 1.1, onlyWhenFocused: true, labelAt: [4.6, 5.6, 1.4], points: [[1.4, 6.8, 1.2], [1.8, 6.9, 1.2]] },
   ],
   simplifications: [
     "Schematic, not to scale. Panel B enlarges one acinus about ten thousand times compared with panel A.",

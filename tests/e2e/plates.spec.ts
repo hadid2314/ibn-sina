@@ -6,6 +6,8 @@ const layer = (page: import("@playwright/test").Page, name: string) => page.loca
 
 test.describe("stage plates", () => {
   test("steps through every stage, keeps the anatomy fixed and returns to healthy", async ({ page }) => {
+    // Reduced motion keeps the 3D figure still, so software-rendered test browsers step quickly.
+    await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto(url);
     await expect(page.getByRole("heading", { level: 1 })).toContainText("stage by stage");
     await expect(layer(page, "stone")).not.toHaveClass(/\bon\b/);
@@ -46,19 +48,37 @@ test.describe("stage plates", () => {
 
   test("the patient changes with the stage, and motion can be paused", async ({ page }) => {
     await page.goto(url);
-    const patient = page.locator(".patient-card .patient");
-    await expect(patient).toHaveClass(/face-calm/);
+    const card = page.locator(".patient-card");
+    // The server sends the 2D figure; browsers with WebGL swap in the 3D one after loading.
+    const is3d = await page.evaluate(() => {
+      const c = document.createElement("canvas");
+      return !!(c.getContext("webgl2") || c.getContext("webgl"));
+    });
+    await expect(card.locator(is3d ? ".patient3d" : ".patient")).toBeVisible({ timeout: 15000 });
     await page.getByRole("button", { name: "Start the disease" }).click();
     for (let i = 2; i <= 6; i++) await page.getByRole("button", { name: "Next stage" }).click();
-    await expect(patient).toHaveClass(/pose-forward/);
     await expect(page.locator(".patient-tags")).toContainText("Pain through to the back");
     const toggle = page.getByRole("button", { name: /(Pause|Play) motion/ });
-    const wasPaused = /is-paused/.test((await patient.getAttribute("class")) ?? "");
-    await toggle.click();
-    if (wasPaused) await expect(patient).not.toHaveClass(/is-paused/);
-    else await expect(patient).toHaveClass(/is-paused/);
+    if (is3d) {
+      // The 3D figure: canvas drawn, "See inside" follows the stage and can be overridden.
+      await expect(card.locator(".p3-canvas canvas")).toBeVisible();
+      const inside = card.getByRole("button", { name: /See inside|Hide the inside/ });
+      const before = await inside.getAttribute("aria-pressed");
+      await inside.click();
+      await expect(inside).not.toHaveAttribute("aria-pressed", before ?? "");
+      const label = (await toggle.textContent()) ?? "";
+      await toggle.click();
+      await expect(toggle).not.toHaveText(label);
+    } else {
+      const patient = card.locator(".patient");
+      await expect(patient).toHaveClass(/pose-forward/);
+      const wasPaused = /is-paused/.test((await patient.getAttribute("class")) ?? "");
+      await toggle.click();
+      if (wasPaused) await expect(patient).not.toHaveClass(/is-paused/);
+      else await expect(patient).toHaveClass(/is-paused/);
+    }
     await page.getByRole("button", { name: "Healthy", exact: true }).click();
-    await expect(patient).toHaveClass(/face-calm/);
+    await expect(page.locator(".patient-tags")).toHaveCount(0);
   });
 
   test("3D organ view loads and follows the stage", async ({ page }) => {

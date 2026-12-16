@@ -25,7 +25,8 @@ Turns the mechanism of a gastro explorer topic (`src/content/gastro/topics/<slug
 5. Write `changed` for each stage in plain British English: what the picture now shows. It doubles as the frame's text alternative and print caption.
 6. Add `key` entries for every mark and `simplifications` (scale, illustrative counts, anatomical variants, "unreviewed draft").
 7. Register the plate and run `validatePlate` (built into the route): every mechanism node needs exactly one stage.
-8. Verify in a browser: screenshot every stage at 1440 and 375 px wide, check the cropped phone view, the "All stages" storyboard and a printed PDF (`page.pdf`). Fix overlaps you see. Add or extend Playwright tests.
+8. 3D patient: give each stage a `patient` look (pose, face, skin, breath, pulse, props, plain-word tags) and an `organs` list, and add the condition's `patientOrgans` (schematic paths in body coordinates; see `docs/stage-plates.md`). Organs only appear in the stages that name them; mark lesions such as a stone with `onlyWhenFocused`.
+9. Verify in a browser: screenshot every stage at 1440 and 375 px wide, check the cropped phone view, the "All stages" storyboard and a printed PDF (`page.pdf`). Fix overlaps you see. Add or extend Playwright tests.
 
 ## Output
 - Changed files, the stage table, screenshots of each stage, and a list of drawing choices a clinician or medical illustrator should check (anatomical simplifications, anything drawn for a debated link).
