@@ -120,6 +120,7 @@ export function LogForm({
       date: date || today || "",
       setting,
       noticed: noticed.trim(),
+      patient: parsed.patient,
       obs: parsed.obs,
       bloods: parsed.bloods,
       conditions: picked.filter((p) => p.kind === "condition").map((p) => p.slug),
@@ -184,6 +185,7 @@ export function LogForm({
 
       {noticed.trim() && (
         <section className="breakdown" aria-label="Your note, broken down">
+          <Readings title="Patient" items={parsed.patient} />
           <Readings title="Observations" items={parsed.obs} />
           <Readings title="Bloods and tests" items={parsed.bloods} />
           <div className="bd-group bd-tags">
@@ -306,8 +308,13 @@ export function LogList({ entries, onDelete, onPick, active }: { entries: LogEnt
               {onDelete && <DeleteMenu onDelete={() => onDelete(d.id)} />}
             </div>
             <p className="log-seen">{d.noticed}</p>
-            {(d.obs?.length || d.bloods?.length) ? (
+            {(d.patient?.length || d.obs?.length || d.bloods?.length) ? (
               <div className="log-readings">
+                {d.patient?.length ? (
+                  <p>
+                    <b>Patient</b> {d.patient.map((r) => `${r.label} ${r.value}`).join(" · ")}
+                  </p>
+                ) : null}
                 {d.obs?.length ? (
                   <p>
                     <b>Obs</b> {d.obs.map((r) => `${r.label} ${r.value}`).join(" · ")}

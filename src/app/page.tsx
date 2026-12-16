@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { conditions as mlaConditions, conditionsIn, presentations as mlaPresentations, systems } from "@/content/mla";
+import { systems } from "@/content/mla";
 import type { IconName } from "@/content/gastro/types";
 import Icon from "@/components/explorer/Icon";
 import { DepthField } from "@/components/explorer/Depth";
@@ -15,7 +15,6 @@ export const metadata: Metadata = {
 };
 
 function SystemCard({ slug, short, icon }: { slug: string; short: string; icon: IconName }) {
-  const n = conditionsIn(slug).length;
   return (
     <li>
       <Link href={`/systems/${slug}`} className="sys-card">
@@ -23,14 +22,10 @@ function SystemCard({ slug, short, icon }: { slug: string; short: string; icon: 
           <Icon name={icon} size={44} />
         </span>
         <b>{short}</b>
-        <span className="sys-n">{n} conditions</span>
       </Link>
     </li>
   );
 }
-
-/** The founder's name as it appears in the About section. */
-const founder = "Shumiile";
 
 const films = ["Acute pancreatitis", "Gastrointestinal bleeding", "Coeliac disease", "Jaundice"];
 
@@ -56,9 +51,6 @@ export default function Landing() {
             <p className="cine-lede">
               Every condition on the UKMLA content map, explained from the cell to the bedside. Free, and updated as we go.
             </p>
-            <p className="cine-meta">
-              Free · {mlaConditions.length} conditions · {mlaPresentations.length} presentations
-            </p>
             <div className="cine-acts centre">
               <Link href="/systems" className="cine-btn lg">
                 Start learning
@@ -74,9 +66,7 @@ export default function Landing() {
           <div className="cine-wrap cine-sec-in">
             <header className="cine-sec-head">
               <h2 id="systems-h">Choose a system</h2>
-              <p>
-                {systems.length} systems, then a condition or a presentation. Full study pages arrive one at a time, gastroenterology first.
-              </p>
+              <p>Pick a system, then a condition or a presentation.</p>
             </header>
             <ul className="sys-grid">
               {systems.map((x) => (
@@ -165,14 +155,23 @@ export default function Landing() {
             </header>
             <div className="cine-about">
               <p>
-                I&rsquo;m {founder}, a medical student. Seven and a half years of medical school showed me what really makes a good doctor, and what medical
-                education is missing.
+                I&rsquo;m Shumiile Chishty, a final-year medical student at the University of Nottingham&rsquo;s Lincoln Medical School, heading for a career in
+                major trauma. I founded our Emergency Medicine Society and coordinate a Community First Responder scheme in Lincoln with LIVES and East Midlands
+                Ambulance Service.
               </p>
               <p>
-                I had few lectures and little guidance. As the first in my family to go to university, there was no one to show me how to learn medicine
-                properly. I needed something that explained why the body does what it does, not only what to do about it.
+                Seven and a half years of medical school showed me what makes a good doctor, and what medical education is missing. I had few lectures and
+                little guidance, and as the first in my family at university, there was no one to show me how to learn medicine. I needed something that
+                explained why the body does what it does, not only what to do about it.
               </p>
-              <p>So I built it, and it is free, for every student who needs the same support.</p>
+              <p>
+                So I built it, free, for every student who needs the same support. I also write Medic Hero, a weekly series on medicine and life as a student
+                doctor, at{" "}
+                <a href="https://shumiile.com" rel="noopener" target="_blank">
+                  shumiile.com
+                </a>
+                .
+              </p>
             </div>
           </div>
         </section>

@@ -1227,7 +1227,7 @@
 
   /* Patient log */
   .ex .log-form { gap: 0.8rem; }
-  .ex .breakdown { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; padding: 0.9rem 1rem; border: 1px dashed var(--line); border-radius: 16px; }
+  .ex .breakdown { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 0.75rem; padding: 0.9rem 1rem; border: 1px dashed var(--line); border-radius: 16px; }
   .ex .bd-group h4 { font-size: 0.95rem; color: var(--ink-2); margin-bottom: 0.35rem; text-transform: none; }
   .ex .bd-group dl { margin: 0; display: grid; gap: 0.2rem; }
   .ex .bd-group dl div { display: flex; justify-content: space-between; gap: 0.5rem; border-bottom: 1px solid var(--line); padding-block: 0.15rem; }
