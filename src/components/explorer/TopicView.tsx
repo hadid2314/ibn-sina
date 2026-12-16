@@ -18,6 +18,7 @@ import Practice from "./Practice";
 
 const tabs = [
   { id: "overview", label: "Overview" },
+  { id: "curiosity", label: "Curiosity" },
   { id: "mechanism", label: "Mechanism" },
   { id: "mind-map", label: "Mind map" },
   { id: "presentation", label: "Presentation" },
@@ -25,7 +26,6 @@ const tabs = [
   { id: "management", label: "Management" },
   { id: "reasoning", label: "Reasoning" },
   { id: "practice", label: "Practice" },
-  { id: "enquiry", label: "Ibn Sina enquiry" },
   { id: "sources", label: "Sources" },
 ] as const;
 type TabId = (typeof tabs)[number]["id"];
@@ -192,20 +192,14 @@ export default function TopicView({ topic, entry }: { topic: TopicPage; entry: C
             const key = anchorId(f.text);
             return (
               <li key={f.text} id={key} tabIndex={-1}>
-                {f.presents?.length ? (
-                  <Link className="item-title pres-link" href={`/gastro/${f.presents[0]}`}>
-                    {lv(f.text)}
-                  </Link>
-                ) : (
-                  <span className="item-title">{lv(f.text)}</span>
-                )}
+                <span className="item-title">{lv(f.text)}</span>
                 {whyButton(f.node, key, lv(f.text))}
-                {f.presents && f.presents.length > 1 && (
+                {f.presents && f.presents.length > 0 && (
                   <span className="pres-also">
                     {f.presents.map((s) => {
                       const e = getEntry(s);
                       return e ? (
-                        <Link key={s} href={`/gastro/${s}`} className="pres-pill">
+                        <Link key={s} href={`/gastro/${s}`} className="pres-pill" aria-label={`Presentation page: ${displayName(e)}`}>
                           {displayName(e)}
                         </Link>
                       ) : null;
@@ -234,7 +228,7 @@ export default function TopicView({ topic, entry }: { topic: TopicPage; entry: C
           <span aria-hidden="true">/</span>
           <span>{entry.kind === "condition" ? "Conditions" : "Presentations"}</span>
         </nav>
-        <header className="topic-head">
+        <header className={`topic-head${tab === "overview" ? "" : " compact"}`}>
           <div className="icon-well">
             <Icon name={entry.icon} />
           </div>
@@ -297,7 +291,7 @@ export default function TopicView({ topic, entry }: { topic: TopicPage; entry: C
       <main id="main" className="wrap">
         <section id="panel" role="tabpanel" aria-labelledby={`tab-${tab}`} className="panel" key={tab}>
           {tab === "overview" && (
-            <div className="split">
+            <div className="split overview-split">
               <div className="stack">
                 <div className="card case">
                   <p className="label">Try this first</p>
@@ -421,6 +415,9 @@ export default function TopicView({ topic, entry }: { topic: TopicPage; entry: C
                     ? "Press Next step to add one causal link at a time. Where there is a question, predict before you reveal. Select any box to read why it follows."
                     : "The whole map is open. Select any box for its explanation, or use the table below it to check every link and its evidence."}
               </p>
+              <p className="print-only mind-print-head">
+                <b>{displayName(entry)}</b> <span>{levelNames[level]}: how it happens</span>
+              </p>
               <Mechanism
                 key={`${focus.nonce}-${level === "advanced" ? "a" : "b"}`}
                 nodes={topic.mechanism}
@@ -436,14 +433,14 @@ export default function TopicView({ topic, entry }: { topic: TopicPage; entry: C
             <>
               <h2>Mind map</h2>
               <p className="panel-intro">Everything on one screen, for revision. The Mechanism section explains each link.</p>
-              <MindMap title={displayName(entry)} branches={topic.mindMap} />
+              <MindMap title={displayName(entry)} branches={topic.mindMap} limits={topic.advanced?.map((a) => a.title)} />
             </>
           )}
 
           {tab === "presentation" && (
             <>
               <h2>How it presents</h2>
-              <p className="panel-intro">Press Why? beside a finding to see the chain that produces it, right here. Underlined findings open their own presentation page, with the other conditions that cause them.</p>
+              <p className="panel-intro">Press Why? beside a finding to see the chain that produces it, right here. The small blue tags open the presentation page, with the other conditions that cause it.</p>
               <div className="tiers">
                 {findingList("What the patient notices", topic.presentation.symptoms)}
                 {findingList("What you find on examination", topic.presentation.signs)}
@@ -578,11 +575,11 @@ export default function TopicView({ topic, entry }: { topic: TopicPage; entry: C
             </>
           )}
 
-          {tab === "enquiry" && (
+          {tab === "curiosity" && (
             <>
-              <h2>Ibn Sina enquiry</h2>
+              <h2>Curiosity</h2>
               <p className="panel-intro">
-                Question what you see, find the questions nobody has answered for you, then go and find out: watch patients, keep a diary, look for patterns.
+                Find what nobody has explained to you yet, then go and find out: watch patients, log what you see, and look for patterns. Your log for every topic lives on the <Link href="/curiosity">Curiosity</Link> page.
               </p>
               {topic.enquiry ? <Enquiry enquiry={topic.enquiry} slug={topic.slug} title={displayName(entry)} mechanism={topic.mechanism} onClaim={openClaim} /> : <p>No enquiry written for this topic yet.</p>}
             </>

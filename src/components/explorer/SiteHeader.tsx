@@ -3,6 +3,7 @@ import { DepthField } from "./Depth";
 
 const nav = [
   { key: "gastro", href: "/gastro", label: "Gastroenterology" },
+  { key: "curiosity", href: "/curiosity", label: "Curiosity" },
   { key: "progress", href: "/progress", label: "My progress" },
   { key: "renal", href: "/renal", label: "Kidney lesson" },
 ] as const;
@@ -39,7 +40,7 @@ export function SiteFoot() {
       <div className="wrap">
         <p>
           A private teaching draft. Not clinically reviewed, not medical advice. Patient cases are made up for teaching and do not describe real people. Your
-          progress is stored only in this browser.
+          progress and your patient log are stored only in this browser.
         </p>
       </div>
     </footer>

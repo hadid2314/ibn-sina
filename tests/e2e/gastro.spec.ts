@@ -100,9 +100,9 @@ test.describe("gastroenterology explorer", () => {
     await expect(page.locator("footer")).toContainText("made up for teaching");
   });
 
-  test("the Ibn Sina enquiry saves a note and compares it with our explanation", async ({ page }) => {
-    await page.goto("/gastro/jaundice#enquiry");
-    await expect(page.getByRole("tab", { name: "Ibn Sina enquiry" })).toHaveAttribute("aria-selected", "true");
+  test("the Curiosity tab saves a note and compares it with our explanation", async ({ page }) => {
+    await page.goto("/gastro/jaundice#curiosity");
+    await expect(page.getByRole("tab", { name: "Curiosity" })).toHaveAttribute("aria-selected", "true");
     await expect(page.getByRole("list", { name: "How settled each answer is" })).toBeVisible();
     await page.locator("#note-0").fill("conjugated bilirubin is water soluble");
     await page.getByRole("button", { name: "Compare with our explanation" }).first().click();
@@ -113,14 +113,14 @@ test.describe("gastroenterology explorer", () => {
 
   test("a presentation finding links to its own page, which lists the conditions that cause it", async ({ page }) => {
     await page.goto("/gastro/acute-pancreatitis#presentation");
-    await page.getByRole("link", { name: "Nausea and vomiting" }).click();
+    await page.getByRole("link", { name: "Presentation page: Nausea" }).click();
     await expect(page).toHaveURL(/\/gastro\/nausea$/);
     await expect(page.getByRole("heading", { name: "Conditions that can cause this" })).toBeVisible();
     await expect(page.locator(".cause-list")).toContainText("Acute pancreatitis");
   });
 
   test("the enquiry keeps my questions and an anonymous diary, and blocks identifiers", async ({ page }) => {
-    await page.goto("/gastro/acute-pancreatitis#enquiry");
+    await page.goto("/gastro/acute-pancreatitis#curiosity");
     await page.getByRole("button", { name: "2 Your questions" }).click();
     await expect(page.locator(".ai-card")).toContainText("not switched on");
     await page.locator("#my-q").fill("Why do some people with gallstones never get pancreatitis?");
@@ -131,13 +131,13 @@ test.describe("gastroenterology explorer", () => {
     await page.getByRole("button", { name: "3 How to find out" }).click();
     await page.locator("#m-0").selectOption("Watch patients and keep a diary");
 
-    await page.getByRole("button", { name: "4 Patient diary" }).click();
-    await page.locator("#diary-noticed").fill("Mrs Smith in bed 4 had pain easing when leaning forward");
+    await page.getByRole("button", { name: "4 Patient log" }).click();
+    await page.locator("#log-noticed").fill("Mrs Smith in bed 4 had pain easing when leaning forward");
     await expect(page.locator(".warn")).toContainText("could identify someone");
-    await expect(page.getByRole("button", { name: "Save to diary" })).toBeDisabled();
-    await page.locator("#diary-noticed").fill("A woman in her 50s whose pain eased when leaning forward");
-    await page.locator("#diary-tags").fill("leaning forward eases, gallstones");
-    await page.getByRole("button", { name: "Save to diary" }).click();
+    await expect(page.getByRole("button", { name: "Save to my log" })).toBeDisabled();
+    await page.locator("#log-noticed").fill("A woman in her 50s whose pain eased when leaning forward");
+    await page.locator("#log-tags").fill("leaning forward eases, gallstones");
+    await page.getByRole("button", { name: "Save to my log" }).click();
     await expect(page.locator(".diary-list li")).toHaveCount(1);
 
     await page.getByRole("button", { name: "5 Patterns and next step" }).click();
@@ -145,6 +145,27 @@ test.describe("gastroenterology explorer", () => {
     await page.reload();
     await page.getByRole("button", { name: "2 Your questions" }).click();
     await expect(page.locator(".my-questions li")).toHaveCount(2);
+  });
+
+  test("the Curiosity page logs a tagged patient and shows what goes together", async ({ page }) => {
+    await page.goto("/curiosity");
+    await expect(page.getByRole("heading", { level: 1, name: "Curiosity" })).toBeVisible();
+    for (const note of ["A man in his 60s with jaundice and weight loss", "A woman in her 70s, painless jaundice, palpable gallbladder"]) {
+      await page.locator("#log-noticed").fill(note);
+      const cond = page.getByLabel("Conditions");
+      await cond.fill("Pancreatic cancer");
+      await cond.press("Enter");
+      const pres = page.getByLabel("Presentations");
+      await pres.fill("Jaundice");
+      await pres.press("Enter");
+      await page.getByRole("button", { name: "Save to my log" }).click();
+    }
+    await expect(page.locator(".diary-list li")).toHaveCount(2);
+    await page.getByRole("button", { name: "2 Patterns" }).click();
+    await expect(page.locator(".pairs")).toContainText("Pancreatic cancer");
+    await expect(page.locator(".pairs")).toContainText("2 times");
+    await page.getByRole("button", { name: "4 How he learned" }).click();
+    await expect(page.locator(".habit")).toHaveCount(8);
   });
 
   test("a source marker opens its claim", async ({ page }) => {
@@ -210,7 +231,7 @@ test.describe("gastroenterology explorer", () => {
     await context.close();
   });
 
-  for (const path of ["/", "/gastro", "/gastro/jaundice", "/gastro/jaundice#mechanism", "/gastro/jaundice#practice", "/gastro/jaundice#enquiry", "/gastro/jaundice#mind-map", "/gastro/nausea", "/progress"]) {
+  for (const path of ["/", "/gastro", "/gastro/jaundice", "/gastro/jaundice#mechanism", "/gastro/jaundice#practice", "/gastro/jaundice#curiosity", "/gastro/jaundice#mind-map", "/gastro/nausea", "/curiosity", "/progress"]) {
     test(`no automated accessibility violations on ${path}`, async ({ page }) => {
       await page.goto(path);
       await page.waitForTimeout(1200);

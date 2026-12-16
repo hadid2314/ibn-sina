@@ -46,3 +46,15 @@ Write the next study page (suggested: variceal disease or chronic liver disease,
 - The Ibn Sina enquiry has five stages: puzzles; your own questions (starters, prompts generated from the mechanism map, optional AI partner); how to find out (route, what to record, what would prove you wrong); an anonymous patient diary; patterns and a next step. Stored in the browser under `ibnsina.enquiry.v1`. `identifierWarnings()` blocks saving diary text that looks like a name with title, NHS or record number, date of birth, full date, bed number or postcode. It is a guard, not a guarantee.
 - AI partner: `src/app/api/enquiry/route.ts`, using `@anthropic-ai/sdk` with structured output. Off unless the server has `ANTHROPIC_API_KEY` (model from `ENQUIRY_MODEL`, default `claude-opus-5-5`). Sends only the topic name, level and the learner's own questions, never the diary. Enabling it means paid API use: ask the editor first.
 - Look: centred layout, frosted glass surfaces over soft coloured light, glossy bubble icons, cards that tilt toward the pointer (`DepthField`, off for touch and reduced motion), a bubble cluster in the hero (`BubbleStage`), and a slot on each study page's Overview for the coming 3D patient model.
+
+## Round 4 changes (2026-12-16)
+
+- "Ibn Sina enquiry" is now **Curiosity**: the second tab on every topic, and a page of its own at `/curiosity` in the top bar.
+- `/curiosity` holds a global **patient log** (`ibnsina.log.v1`, browser only). Each entry is tagged with catalogue conditions, presentations and the learner's own tags. Patterns show the most frequent tags and the tags that occur together (pairs seen two or more times). Saving is blocked when text looks like a patient identifier. The topic Curiosity tab reads and writes the same log, filtered to that topic.
+- "How he learned: eight habits" (`src/content/curiosity/habits.ts`) was checked against Arberry's translation of the autobiography. Corrections are listed in the file header. Quotations are paraphrased until checked word for word against Gohlman 1974 (editorial task).
+- Tabs wrap instead of scrolling sideways; the level and tab bar is solid. Past the Overview the topic heading shrinks.
+- Beginner mechanism is a grid of numbered step cards with the explanation in a side pane on wide screens.
+- Mind map: one colour per branch, chips at Beginner (max 4 per branch) and Student, lists at Advanced plus "Where the model breaks".
+- Print: the mind map prints on one landscape page with a title strip per level; the mechanism prints every step (not only the ones revealed) plus "What each step means", and at Advanced the link table with claim IDs.
+- Findings are no longer underlined; small presentation chips link to the presentation pages.
+- On phones the first item of the Overview aside (the patient) comes before the vignette.
