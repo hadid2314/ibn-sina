@@ -25,3 +25,11 @@ Built 2026-12-15 after the editor asked to restructure the site as a browsable e
 
 ## Next testable task
 Write the next study page (suggested: variceal disease or chronic liver disease, which link to the GI bleeding page), then move GI claims into `content/evidence.json` and extend `check_refs.py` to GI- identifiers.
+
+## Changes from live review (2026-12-16)
+- Levels now differ in structure, not just wording. Beginner: the mechanism is a vertical chain in plain words, no claim codes, four reasoning steps first. Student: the map is built step by step, and reasoning answers are hidden until you press Show answer. Advanced: the whole map opens at once, with a table of every link, its kind and its claim, notes on where the model breaks down, and all reasoning answers open.
+- Why? opens in place under the finding (the path from the trigger plus the explanation). "See this step on the full map" opens Mechanism with a Back button that returns to the same finding.
+- The mechanism map is more compact, with the explanation beside it instead of over it. "Print map and key" prints the whole map and key on one landscape page, then every step written out.
+- The confidence scale uses three distinct cards (Confident, Unsure, Guessed), each with what it means.
+- The word UKMLA no longer appears on the site; topic pages say "Curriculum name".
+- Fixed the Next.js dev warning about `params` on `/gastro/[slug]` (`export const instant = false`).

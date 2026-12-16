@@ -222,7 +222,7 @@
 }
 @keyframes panel-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 .ex .panel > h2 { margin-bottom: 0.6rem; }
-.ex .panel-intro { color: var(--ink-2); max-width: var(--measure); margin-bottom: 1.75rem; }
+.ex .panel-intro { color: var(--ink-2); max-width: var(--measure); margin-bottom: 1.1rem; }
 .ex .reading { max-width: var(--measure); }
 .ex .split { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 2rem 3rem; align-items: start; }
 @media (max-width: 960px) { .ex .split { grid-template-columns: 1fr; } }
@@ -250,28 +250,28 @@
 
 /* Findings and tiered lists */
 .ex .tiers { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); }
-.ex .tier h3 { display: flex; align-items: center; gap: 0.6rem; font-size: 1.4rem; }
+.ex .tier h3 { display: flex; align-items: center; gap: 0.6rem; font-size: clamp(1.5rem, 1.3rem + 0.6vw, 1.85rem); font-weight: 800; }
 .ex .tier h3 .step { display: inline-grid; place-items: center; width: 2rem; height: 2rem; border-radius: 999px; background: var(--ink); color: var(--paper); font-size: 1rem; }
 .ex .tier.escalate { border: 2px solid var(--crimson); }
 .ex .tier.escalate h3 .step { background: var(--crimson); }
 .ex .items { list-style: none; padding: 0; margin: 0.75rem 0 0; display: grid; gap: 0.9rem; }
 .ex .items li { padding-top: 0.9rem; border-top: 1px solid var(--line); }
 .ex .items li:first-child { border-top: 0; padding-top: 0; }
-.ex .items .item-title { font-weight: 700; }
+.ex .items .item-title { font: 800 clamp(1.15rem, 1.05rem + 0.35vw, 1.35rem)/1.2 var(--display); color: var(--ink); margin-right: 0.35rem; }
 .ex .items .item-body { color: var(--ink-2); margin-top: 0.2rem; }
 .ex .why-btn { display: inline-flex; align-items: center; gap: 0.3rem; min-height: 36px; padding: 0.1rem 0.65rem; margin-left: 0.4rem; border: 1.5px solid var(--rose); border-radius: 999px; background: transparent; color: var(--rose); font: 700 0.9rem var(--body); cursor: pointer; vertical-align: middle; }
 .ex .why-btn:hover { background: var(--rose); color: #fff; }
 
 /* ---------- Causal map ---------- */
-.ex .legend { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; font-size: 0.95rem; margin-bottom: 1.25rem; padding: 0; list-style: none; }
+.ex .legend { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; font-size: 0.95rem; margin-bottom: 0.85rem; padding: 0; list-style: none; }
 .ex .legend li { display: inline-flex; align-items: center; gap: 0.45rem; }
 .ex .legend .sw { width: 1.4rem; height: 1rem; border-radius: 4px; }
 .ex .mech-controls { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; margin-bottom: 1.25rem; }
 .ex .mech-controls .count { font-size: var(--t-small); color: var(--ink-2); margin-left: auto; }
 .ex .mech-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; align-items: start; }
-.ex .map { position: relative; background: var(--card); border-radius: 22px; border: 1.5px solid var(--line); padding: 1.25rem; }
-.ex .map-rows { position: relative; z-index: 1; display: grid; gap: 4.25rem; }
-.ex .map-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.9rem 1.1rem; }
+.ex .map { position: relative; background: var(--card); border-radius: 22px; border: 1.5px solid var(--line); padding: 1rem; }
+.ex .map-rows { position: relative; z-index: 1; display: grid; gap: 2.3rem; }
+.ex .map-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem 0.8rem; }
 .ex .map svg.wires { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; overflow: visible; }
 .ex .wires path { fill: none; stroke: #7d8c86; stroke-width: 2; }
 .ex .wires path.compensates { stroke: var(--blue); stroke-dasharray: 7 5; }
@@ -288,8 +288,8 @@
 @keyframes node-in { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: none; } }
 
 .ex .node {
-  max-width: clamp(9.5rem, 5rem + 7vw, 13rem); min-height: 48px; padding: 0.55rem 0.8rem; border-radius: 12px; border: 2px solid var(--forest);
-  background: var(--green-tint); color: var(--ink); font: 700 1rem/1.25 var(--body); text-align: center; cursor: pointer;
+  max-width: 12.5rem; min-height: 44px; padding: 0.4rem 0.75rem; border-radius: 12px; border: 2px solid var(--forest);
+  background: var(--green-tint); color: var(--ink); font: 700 0.98rem/1.2 var(--display); text-align: center; cursor: pointer;
   transition: box-shadow 160ms, transform 160ms;
 }
 .ex .node:hover { transform: translateY(-1px); }
@@ -320,15 +320,14 @@
 .ex .chain .from b { color: var(--ink); }
 .ex .chain .node { max-width: none; width: 100%; text-align: left; }
 
-/* On wide screens the explanation rides along the bottom of the window while the map scrolls. */
-.ex .why-pane { position: sticky; bottom: 0.75rem; z-index: 4; }
-.ex .why-pane .explain { max-height: 36vh; padding-block: 1rem; overflow-y: auto; border: 2px solid var(--ink); box-shadow: 0 -10px 30px rgb(16 35 31 / 0.12); display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); column-gap: 2rem; }
-.ex .why-pane .explain > :not(.kind-label):not(h3) { grid-column: 2; }
-.ex .why-pane .explain .kind-label { grid-column: 1; grid-row: 1; }
-.ex .why-pane .explain h3 { grid-column: 1; grid-row: 2 / span 4; margin-top: 0.2rem; }
-@media (max-width: 900px) { .ex .why-pane .explain { display: block; } }
+/* On wide screens the explanation sits beside the map and stays in view while the map scrolls. */
+@media (min-width: 760px) {
+  .ex .mech-layout:has(.map) { grid-template-columns: minmax(0, 1fr) minmax(17rem, 23rem); gap: 1.25rem; }
+  .ex .mech-layout:has(.map) .why-pane { position: sticky; top: 8.5rem; max-height: calc(100vh - 9.5rem); overflow-y: auto; }
+}
+.ex .why-pane .explain { border: 2px solid var(--ink); }
 .ex .why-pane .kind-label { font-size: 0.95rem; font-weight: 700; color: var(--ink-2); }
-.ex .why-pane h3 { font-size: 1.6rem; margin: 0.2rem 0 0.75rem; }
+.ex .why-pane h3, .ex .chain .explain h3 { font-size: clamp(1.4rem, 1.25rem + 0.5vw, 1.7rem); font-weight: 800; margin: 0.2rem 0 0.75rem; }
 .ex .why-pane .because { font-size: 0.98rem; color: var(--ink-2); border-top: 1px solid var(--line); padding-top: 0.75rem; margin-top: 0.9rem; }
 .ex .predict { border: 2px dashed var(--rose); background: #fff; border-radius: 18px; padding: 1rem 1.2rem; display: grid; gap: 0.75rem; }
 .ex .predict .label { font-weight: 700; color: var(--rose); }
@@ -358,7 +357,8 @@
 .ex .reason-list { list-style: none; padding: 0; margin: 0; counter-reset: r; display: grid; gap: 0.75rem; max-width: 60rem; }
 .ex .reason-list li { counter-increment: r; display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: 1rem; background: var(--card); border-radius: 18px; padding: 1rem 1.2rem; border: 1.5px solid var(--line); }
 .ex .reason-list li::before { content: counter(r); font: 800 2rem/1 var(--display); color: var(--rose); }
-.ex .reason-list h3 { font-size: 1.2rem; margin-bottom: 0.3rem; }
+.ex .reason-list h3 { font-size: clamp(1.35rem, 1.2rem + 0.5vw, 1.6rem); font-weight: 800; margin-bottom: 0.45rem; }
+.ex .reason-list.dense { max-width: none; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); }
 .ex .twist { border: 2px solid var(--rose); }
 
 /* ---------- Practice ---------- */
@@ -385,9 +385,23 @@
 .ex .option .opt-why { grid-column: 2; font-size: 0.98rem; color: var(--ink-2); margin-top: 0.25rem; }
 .ex .confidence { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; border: 0; padding: 0; margin: 0; }
 .ex .confidence legend { font-weight: 700; margin-bottom: 0.4rem; width: 100%; }
-.ex .confidence label { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 44px; padding: 0.3rem 0.9rem; border: 2px solid var(--line); border-radius: 999px; cursor: pointer; background: var(--card); font-weight: 600; }
-.ex .confidence label:has(input:checked) { border-color: var(--ink); background: var(--ink); color: var(--paper); }
-.ex .confidence input { accent-color: var(--rose); }
+.ex .confidence { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 0.6rem; }
+.ex .confidence label { position: relative; display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); align-items: center; gap: 0.75rem; min-height: 44px; padding: 0.75rem 0.9rem; border: 2px solid var(--line); border-radius: 16px; cursor: pointer; background: var(--card); transition: border-color 140ms, background 140ms; }
+.ex .confidence input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.ex .confidence label:has(input:focus-visible) { outline: 3px solid var(--rose); outline-offset: 2px; }
+.ex .conf-mark { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 999px; font: 800 1.35rem/1 var(--display); border: 2px solid currentColor; }
+.ex .conf-name { display: block; font: 800 1.2rem/1.1 var(--display); }
+.ex .conf-meaning { display: block; font-size: 0.95rem; color: var(--ink-2); margin-top: 0.2rem; }
+.ex .conf-C .conf-mark { color: #1d6b45; }
+.ex .conf-U .conf-mark { color: #8a5a00; }
+.ex .conf-G .conf-mark { color: #5b6470; border-style: dashed; }
+.ex .conf-C:has(input:checked) { border-color: #1d6b45; background: #e3f3ea; }
+.ex .conf-U:has(input:checked) { border-color: #b07a10; background: #fbefd2; }
+.ex .conf-G:has(input:checked) { border-color: #5b6470; background: #eceef1; border-style: dashed; }
+.ex .conf-C:has(input:checked) .conf-mark { background: #1d6b45; border-color: #1d6b45; color: #fff; }
+.ex .conf-U:has(input:checked) .conf-mark { background: #8a5a00; border-color: #8a5a00; color: #fff; }
+.ex .conf-G:has(input:checked) .conf-mark { background: #5b6470; border-color: #5b6470; color: #fff; }
+.ex .conf-note { grid-column: 1 / -1; font-size: 0.95rem; color: var(--ink-2); margin: 0.2rem 0 0; }
 .ex .feedback { border-radius: 18px; padding: 1.1rem 1.25rem; background: var(--card); border: 2px solid var(--ink); display: grid; gap: 0.7rem; }
 .ex .feedback dl { margin: 0; display: grid; gap: 0.6rem; }
 .ex .feedback dt { font-weight: 700; font-size: 0.98rem; color: var(--ink-2); }
@@ -448,3 +462,55 @@
 @media (max-width: 380px) {
   .ex .level-switch button { padding-inline: 0.7rem; font-size: 0.95rem; }
 }
+
+/* Level-specific pieces */
+.ex .level-promise { max-width: 44rem; }
+.ex .level-promise b { color: var(--ink); }
+.ex .back-link { margin: 0 0 0.9rem; }
+.ex .card-title { font: 800 1.3rem/1.2 var(--display); margin-bottom: 0.4rem; }
+
+/* Why? answered in place */
+.ex .why-btn[aria-expanded="true"] { background: var(--rose); color: #fff; }
+.ex .why-inline { margin-top: 0.75rem; padding: 0.9rem 1rem; border-left: 4px solid var(--rose); background: var(--rose-tint); border-radius: 0 14px 14px 0; display: grid; gap: 0.6rem; }
+.ex .why-path { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.15rem; }
+.ex .why-path li { display: grid; gap: 0.1rem; }
+.ex .why-path .verb { font-size: 0.9rem; color: var(--ink-2); padding-left: 1.1rem; position: relative; }
+.ex .why-path .verb::before { content: "↓"; position: absolute; left: 0.15rem; }
+.ex .why-path .step-label { font-weight: 700; }
+.ex .why-path li:last-child .step-label { font: 800 1.1rem/1.2 var(--display); color: var(--rose); }
+.ex .why-text { margin: 0; }
+
+/* Advanced: every link as a table */
+.ex .link-table { margin-top: 1.5rem; }
+.ex .link-table h3 { font-size: clamp(1.4rem, 1.25rem + 0.5vw, 1.7rem); font-weight: 800; }
+.ex .link-table .table-wrap { overflow-x: auto; margin-top: 0.75rem; }
+.ex .link-table table { border-collapse: collapse; width: 100%; font-size: 0.98rem; background: var(--card); }
+.ex .link-table th, .ex .link-table td { text-align: left; padding: 0.55rem 0.7rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+.ex .link-table th { font-family: var(--display); font-weight: 800; }
+
+/* Printing the mechanism: the whole map, its key, and every step written out. */
+.ex .print-steps { display: none; }
+@page { size: A4 landscape; margin: 10mm; }
+@media print {
+  .ex .site-foot, .ex .crumbs, .ex .why-pane, .ex .back-link, .ex .panel-intro, .ex .link-table, .ex .chain .explain { display: none !important; }
+  .ex .mech-layout { display: block; }
+  .ex .map-frame { height: calc(var(--print-h, auto) * var(--print-zoom, 1)); overflow: hidden; break-inside: avoid; }
+  .ex .map { border: 1px solid #999; width: var(--print-w, auto); transform: scale(var(--print-zoom, 1)); transform-origin: top left; }
+  .ex h2 { font-size: 22pt; }
+  .ex .node { box-shadow: none !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .ex .legend .sw { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .ex .wires path { stroke: #333 !important; }
+  .ex .topic-head { display: block; padding-block: 0; }
+  .ex .topic-head .icon-well, .ex .topic-head .kind, .ex .topic-head .official { display: none; }
+  .ex .topic-head h1 { font-size: 20pt; }
+  .ex .panel h2 { font-size: 14pt; margin: 2mm 0; }
+  .ex .legend { font-size: 9pt; margin-bottom: 2mm; }
+  .ex .panel { padding-top: 0; }
+  .ex .print-steps { display: block; break-before: page; margin-top: 1.25rem; padding-left: 1.4rem; font-size: 11pt; line-height: 1.4; }
+  .ex .print-steps li { margin-bottom: 0.45rem; break-inside: avoid; }
+}
+.ex .why-path li { border: 0 !important; padding: 0 !important; }
+.ex .why-path .step-label { font: 700 1rem/1.3 var(--body); }
+.ex .why-path li:last-child .step-label { font: 800 1.1rem/1.25 var(--display); }
+.ex .mech.lvl-beginner .chain .node { font-size: 1.15rem; padding: 0.7rem 1rem; }
+.ex .mech.lvl-beginner .chain .from { font-size: 1.05rem; }

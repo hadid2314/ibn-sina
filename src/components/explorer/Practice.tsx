@@ -33,7 +33,13 @@ const qTitles = [
   "Q4. Management",
   "Q5. Discrimination or transfer",
 ];
-const confidenceLabels: Record<Confidence, string> = { C: "C, confident", U: "U, unsure", G: "G, guessed" };
+const confidenceLabels: Record<Confidence, string> = { C: "Confident", U: "Unsure", G: "Guessed" };
+const confidenceMeaning: Record<Confidence, string> = {
+  C: "I knew it and could explain why.",
+  U: "I narrowed it down, but I could be wrong.",
+  G: "I had no real reason for my answer.",
+};
+const confidenceMark: Record<Confidence, string> = { C: "✓", U: "~", G: "?" };
 const letters = ["A", "B", "C", "D", "E"];
 
 type Answer = {
@@ -241,11 +247,18 @@ export default function Practice({ topic }: { topic: TopicPage }) {
         <fieldset className="confidence" disabled={a.submitted}>
           <legend>How sure are you?</legend>
           {(["C", "U", "G"] as Confidence[]).map((c) => (
-            <label key={c}>
+            <label key={c} className={`conf-${c}`}>
               <input type="radio" name={`conf-${i}`} checked={a.confidence === c} onChange={() => set({ confidence: c })} />
-              {confidenceLabels[c]}
+              <span className="conf-mark" aria-hidden="true">
+                {confidenceMark[c]}
+              </span>
+              <span className="conf-text">
+                <span className="conf-name">{confidenceLabels[c]}</span>
+                <span className="conf-meaning">{confidenceMeaning[c]}</span>
+              </span>
             </label>
           ))}
+          <p className="conf-note">A guess that turns out right still counts as not yet secure. A confident wrong answer brings the topic back tomorrow.</p>
         </fieldset>
 
         {!a.submitted && (

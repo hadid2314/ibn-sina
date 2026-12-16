@@ -7,6 +7,9 @@ import TopicView from "@/components/explorer/TopicView";
 import SiteHeader, { SiteFoot } from "@/components/explorer/SiteHeader";
 import Icon from "@/components/explorer/Icon";
 
+/** Every topic page is built ahead of time, so the page can wait for its params without a loading placeholder. */
+export const instant = false;
+
 export function generateStaticParams() {
   return catalogue.map((e) => ({ slug: e.slug }));
 }
@@ -47,7 +50,7 @@ export default async function Page({ params }: PageProps<"/gastro/[slug]">) {
                 <span className="tag outline">{regionLabel(entry.region)}</span>
               </div>
               <h1>{displayName(entry)}</h1>
-              {entry.short && <p className="official">UKMLA content map: {entry.title}</p>}
+              {entry.short && <p className="official">Curriculum name: {entry.title}</p>}
             </div>
           </header>
           <div className="split">

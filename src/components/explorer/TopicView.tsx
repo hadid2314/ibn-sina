@@ -2,14 +2,14 @@
 
 import Link from "next/link";
 import { useState, useSyncExternalStore } from "react";
-import type { CatalogueEntry, Finding, TopicPage } from "@/content/gastro/types";
+import type { CatalogueEntry, Finding, Level, MechanismNode, TopicPage } from "@/content/gastro/types";
 import { displayName, regionLabel } from "@/content/gastro/catalogue";
 import { useLevel, useProgress } from "@/lib/useLocal";
 import { ragLabel } from "@/lib/progress";
 import Icon from "./Icon";
-import { LevelText, levelNames, levels } from "./Levelled";
+import { LevelText, levelNames, levels, pick } from "./Levelled";
 import ClaimChips from "./ClaimChips";
-import Mechanism from "./Mechanism";
+import Mechanism, { kindLabel } from "./Mechanism";
 import MindMap from "./MindMap";
 import Practice from "./Practice";
 
@@ -62,21 +62,102 @@ const reasoningQuestions = [
   "Why are the alternatives less appropriate?",
 ];
 
+const levelPromise: Record<Level, string> = {
+  beginner: "Plain words, one step at a time, no codes.",
+  student: "The full causal map built link by link, with the detail you are examined on.",
+  advanced: "The whole map at once, every link listed with its evidence, and where the model breaks down.",
+};
+
+/** The path from the trigger to a box, following the first arrow into each step. */
+function pathTo(nodes: MechanismNode[], id: string): MechanismNode[] {
+  const out: MechanismNode[] = [];
+  let cur = nodes.find((n) => n.id === id);
+  const seen = new Set<string>();
+  while (cur && !seen.has(cur.id)) {
+    seen.add(cur.id);
+    out.unshift(cur);
+    const parent = cur.from?.[0]?.id;
+    cur = parent ? nodes.find((n) => n.id === parent) : undefined;
+  }
+  return out;
+}
+
+/** A "Why?" answer opened in place, under the finding, so the reader never loses their spot. */
+function WhyInline({ nodes, id, level, onMap }: { nodes: MechanismNode[]; id: string; level: Level; onMap: () => void }) {
+  const path = pathTo(nodes, id);
+  const node = path[path.length - 1];
+  if (!node) return null;
+  return (
+    <div className="why-inline">
+      <ol className="why-path" aria-label="How we get here">
+        {path.map((n, i) => (
+          <li key={n.id} className={`k-${n.kind}`}>
+            {i > 0 && <span className="verb">{n.from?.[0]?.verb}</span>}
+            <span className="step-label">{n.label}</span>
+          </li>
+        ))}
+      </ol>
+      <p className="why-text">
+        <b>{kindLabel[node.kind]}.</b> {pick(node.why, level)}
+      </p>
+      <button type="button" className="linkish" onClick={onMap}>
+        See this step on the full map
+      </button>
+    </div>
+  );
+}
+
+const shownCount: Record<Level, number> = { beginner: 4, student: 8, advanced: 8 };
+
 export default function TopicView({ topic, entry }: { topic: TopicPage; entry: CatalogueEntry }) {
   const [level, setLevel] = useLevel();
   const [tab, setTab] = useTab();
   const [focus, setFocus] = useState<{ id?: string; nonce: number }>({ nonce: 0 });
   const [attempt, setAttempt] = useState("");
   const [revealed, setRevealed] = useState(false);
+  const [openWhys, setOpenWhys] = useState<Set<string>>(new Set());
+  const [cameFrom, setCameFrom] = useState<{ tab: TabId; anchor: string } | null>(null);
+  const [shownAnswers, setShownAnswers] = useState<Set<number>>(new Set());
+  const [allSteps, setAllSteps] = useState(false);
+  const showClaims = level !== "beginner";
+  const toggleWhy = (key: string) =>
+    setOpenWhys((s) => {
+      const n = new Set(s);
+      if (n.has(key)) n.delete(key);
+      else n.add(key);
+      return n;
+    });
   const progress = useProgress();
   const record = progress.topics[topic.slug];
 
-  const openWhy = (node?: string) => {
-    if (!node) return;
+  const openMap = (node: string, anchor: string) => {
+    setCameFrom({ tab, anchor });
     setFocus((f) => ({ id: node, nonce: f.nonce + 1 }));
     setTab("mechanism");
     requestAnimationFrame(() => document.getElementById("panel")?.scrollIntoView({ block: "start" }));
   };
+  const goBack = () => {
+    if (!cameFrom) return;
+    const { tab: t, anchor } = cameFrom;
+    setCameFrom(null);
+    setTab(t);
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => {
+        const el = document.getElementById(anchor);
+        el?.scrollIntoView({ block: "center" });
+        el?.focus();
+      }),
+    );
+  };
+  const whyButton = (node: string | undefined, key: string, text: string) =>
+    node ? (
+      <button type="button" className="why-btn" aria-expanded={openWhys.has(key)} onClick={() => toggleWhy(key)} aria-label={`${openWhys.has(key) ? "Hide why" : "Why?"} ${text}`}>
+        {openWhys.has(key) ? "Hide why" : "Why?"}
+      </button>
+    ) : null;
+  const whyBody = (node: string | undefined, key: string) =>
+    node && openWhys.has(key) ? <WhyInline nodes={topic.mechanism} id={node} level={level} onMap={() => openMap(node, key)} /> : null;
+  const anchorId = (s: string) => `f-${s.toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 48)}`;
   const openClaim = (id: string) => {
     setTab("sources");
     requestAnimationFrame(() => {
@@ -100,22 +181,22 @@ export default function TopicView({ topic, entry }: { topic: TopicPage; entry: C
       <section className="card tier">
         <h3>{title}</h3>
         <ul className="items">
-          {items.map((f) => (
-            <li key={f.text}>
-              <span className="item-title">{f.text}</span>
-              {f.node && (
-                <button type="button" className="why-btn" onClick={() => openWhy(f.node)} aria-label={`Why? ${f.text}`}>
-                  Why?
-                </button>
-              )}
-              <ClaimChips ids={f.claims} onOpen={openClaim} />
-              {f.detail && (
-                <div className="item-body">
-                  <LevelText text={f.detail} level={level} />
-                </div>
-              )}
-            </li>
-          ))}
+          {items.map((f) => {
+            const key = anchorId(f.text);
+            return (
+              <li key={f.text} id={key} tabIndex={-1}>
+                <span className="item-title">{f.text}</span>
+                {whyButton(f.node, key, f.text)}
+                {showClaims && <ClaimChips ids={f.claims} onOpen={openClaim} />}
+                {f.detail && (
+                  <div className="item-body">
+                    <LevelText text={f.detail} level={level} />
+                  </div>
+                )}
+                {whyBody(f.node, key)}
+              </li>
+            );
+          })}
         </ul>
       </section>
     ) : null;
@@ -146,7 +227,7 @@ export default function TopicView({ topic, entry }: { topic: TopicPage; entry: C
               )}
             </div>
             <h1>{displayName(entry)}</h1>
-            {entry.short && <p className="official">UKMLA content map: {entry.title}</p>}
+            {entry.short && <p className="official">Curriculum name: {entry.title}</p>}
           </div>
         </header>
       </div>
@@ -161,7 +242,9 @@ export default function TopicView({ topic, entry }: { topic: TopicPage; entry: C
                 </button>
               ))}
             </div>
-            <span className="level-hint when-wide">Changing level keeps your section, step and answers.</span>
+            <span className="level-hint level-promise" aria-live="polite">
+              <b>{levelNames[level]}:</b> {levelPromise[level]}
+            </span>
           </div>
           <div className="tabs" role="tablist" aria-label="Sections">
             {tabs.map((t, i) => (
@@ -173,7 +256,10 @@ export default function TopicView({ topic, entry }: { topic: TopicPage; entry: C
                 aria-selected={tab === t.id}
                 aria-controls="panel"
                 tabIndex={tab === t.id ? 0 : -1}
-                onClick={() => setTab(t.id)}
+                onClick={() => {
+                  setCameFrom(null);
+                  setTab(t.id);
+                }}
                 onKeyDown={(e) => onTabKey(e, i)}
               >
                 {t.label}
@@ -220,6 +306,20 @@ export default function TopicView({ topic, entry }: { topic: TopicPage; entry: C
                     </div>
                   )}
                 </div>
+                {level === "advanced" && topic.advanced?.length ? (
+                  <section className="stack">
+                    <h3>Where the simple model breaks down</h3>
+                    {topic.advanced.map((n) => (
+                      <div key={n.title} className="card">
+                        <h4 className="card-title">{n.title}</h4>
+                        <p>
+                          {n.body}
+                          <ClaimChips ids={n.claims} onOpen={openClaim} />
+                        </p>
+                      </div>
+                    ))}
+                  </section>
+                ) : null}
                 <section>
                   <h2 style={{ marginBottom: "0.75rem" }}>In short</h2>
                   <div className="reading">
@@ -232,26 +332,13 @@ export default function TopicView({ topic, entry }: { topic: TopicPage; entry: C
                     <LevelText text={topic.normal} level={level} />
                   </div>
                 </section>
-                {level === "advanced" && topic.advanced?.length ? (
-                  <section className="stack">
-                    <h3>Advanced notes</h3>
-                    {topic.advanced.map((n) => (
-                      <div key={n.title} className="card">
-                        <h3 style={{ fontSize: "1.25rem" }}>{n.title}</h3>
-                        <p>
-                          {n.body}
-                          <ClaimChips ids={n.claims} onOpen={openClaim} />
-                        </p>
-                      </div>
-                    ))}
-                  </section>
-                ) : topic.advanced?.length ? (
+                {level === "beginner" && topic.advanced?.length ? null : level === "student" && topic.advanced?.length ? (
                   <p className="level-hint">Advanced level adds {topic.advanced.length} notes on where the simple model breaks down.</p>
                 ) : null}
               </div>
               <aside className="stack">
                 <div className="card ink">
-                  <h3>Essentials for the exam</h3>
+                  <h3>Key points</h3>
                   <ul className="key-points">
                     {topic.keyPoints.map((k) => (
                       <li key={k}>{k}</li>
@@ -295,8 +382,21 @@ export default function TopicView({ topic, entry }: { topic: TopicPage; entry: C
           {tab === "mechanism" && (
             <>
               <h2>How it happens</h2>
-              <p className="panel-intro">Press Next step to add one causal link at a time. Where there is a question, predict before you reveal. Select any box to read why it follows; its arrows then show their verbs.</p>
-              <Mechanism key={focus.nonce} nodes={topic.mechanism} level={level} initialFocus={focus.id} onClaim={openClaim} />
+              <p className="panel-intro">
+                {level === "beginner"
+                  ? "One step at a time, in plain words. Press Next step, and read how each step leads to the next."
+                  : level === "student"
+                    ? "Press Next step to add one causal link at a time. Where there is a question, predict before you reveal. Select any box to read why it follows."
+                    : "The whole map is open. Select any box for its explanation, or use the table below it to check every link and its evidence."}
+              </p>
+              <Mechanism
+                key={`${focus.nonce}-${level === "advanced" ? "a" : "b"}`}
+                nodes={topic.mechanism}
+                level={level}
+                initialFocus={focus.id}
+                onClaim={openClaim}
+                back={cameFrom ? { label: tabs.find((t) => t.id === cameFrom.tab)?.label ?? "where you were", onBack: goBack } : undefined}
+              />
             </>
           )}
 
@@ -311,7 +411,7 @@ export default function TopicView({ topic, entry }: { topic: TopicPage; entry: C
           {tab === "presentation" && (
             <>
               <h2>How it presents</h2>
-              <p className="panel-intro">Each finding links back to the step in the mechanism that explains it. Press Why? to see it.</p>
+              <p className="panel-intro">Press Why? beside a finding to see the chain that produces it, right here.</p>
               <div className="tiers">
                 {findingList("What the patient notices", topic.presentation.symptoms)}
                 {findingList("What you find on examination", topic.presentation.signs)}
@@ -338,20 +438,20 @@ export default function TopicView({ topic, entry }: { topic: TopicPage; entry: C
                       {name}
                     </h3>
                     <ul className="items">
-                      {items.map((x) => (
-                        <li key={x.test}>
-                          <span className="item-title">{x.test}</span>
-                          {x.node && (
-                            <button type="button" className="why-btn" onClick={() => openWhy(x.node)} aria-label={`Why? ${x.test}`}>
-                              Why?
-                            </button>
-                          )}
-                          <ClaimChips ids={x.claims} onOpen={openClaim} />
-                          <div className="item-body">
-                            <LevelText text={x.shows} level={level} />
-                          </div>
-                        </li>
-                      ))}
+                      {items.map((x) => {
+                        const key = anchorId(x.test);
+                        return (
+                          <li key={x.test} id={key} tabIndex={-1}>
+                            <span className="item-title">{x.test}</span>
+                            {whyButton(x.node, key, x.test)}
+                            {showClaims && <ClaimChips ids={x.claims} onOpen={openClaim} />}
+                            <div className="item-body">
+                              <LevelText text={x.shows} level={level} />
+                            </div>
+                            {whyBody(x.node, key)}
+                          </li>
+                        );
+                      })}
                     </ul>
                   </section>
                 ))}
@@ -381,7 +481,7 @@ export default function TopicView({ topic, entry }: { topic: TopicPage; entry: C
                       {items.map((x) => (
                         <li key={x.action}>
                           <span className="item-title">{x.action}</span>
-                          <ClaimChips ids={x.claims} onOpen={openClaim} />
+                          {showClaims && <ClaimChips ids={x.claims} onOpen={openClaim} />}
                           {x.detail && (
                             <div className="item-body">
                               <LevelText text={x.detail} level={level} />
@@ -399,17 +499,43 @@ export default function TopicView({ topic, entry }: { topic: TopicPage; entry: C
           {tab === "reasoning" && (
             <>
               <h2>Clinical reasoning in eight steps</h2>
-              <p className="panel-intro">Cover each answer and say it aloud before you read it.</p>
-              <ol className="reason-list">
-                {topic.reasoning.map((r, n) => (
-                  <li key={n}>
-                    <div>
-                      <h3>{reasoningQuestions[n]}</h3>
-                      <LevelText text={r.answer} level={level} />
-                    </div>
-                  </li>
-                ))}
+              <p className="panel-intro">
+                {level === "advanced" ? "All eight answers are open for quick review." : "Say each answer aloud, then press Show answer to check it."}
+              </p>
+              {level === "student" && shownAnswers.size < 8 && (
+                <p style={{ marginBottom: "0.9rem" }}>
+                  <button type="button" className="btn ghost small" onClick={() => setShownAnswers(new Set([0, 1, 2, 3, 4, 5, 6, 7]))}>
+                    Show all answers
+                  </button>
+                </p>
+              )}
+              <ol className={`reason-list${level === "advanced" ? " dense" : ""}`}>
+                {topic.reasoning.slice(0, allSteps ? 8 : shownCount[level]).map((r, n) => {
+                  const open = level === "advanced" || shownAnswers.has(n);
+                  return (
+                    <li key={n}>
+                      <div>
+                        <h3>{reasoningQuestions[n]}</h3>
+                        {open ? (
+                          <LevelText text={r.answer} level={level} />
+                        ) : (
+                          <button type="button" className="btn ghost small" onClick={() => setShownAnswers((s) => new Set(s).add(n))}>
+                            Show answer
+                          </button>
+                        )}
+                      </div>
+                    </li>
+                  );
+                })}
               </ol>
+              {!allSteps && shownCount[level] < 8 && (
+                <div className="card" style={{ maxWidth: "60rem", marginTop: "1rem" }}>
+                  <p>These four steps explain what is going on. The next four are about telling it apart and deciding what to do.</p>
+                  <button type="button" className="btn small" style={{ marginTop: "0.6rem" }} onClick={() => setAllSteps(true)}>
+                    Show the other four steps
+                  </button>
+                </div>
+              )}
               <div className="card twist" style={{ maxWidth: "60rem", marginTop: "1.25rem" }}>
                 <h3>Change one detail</h3>
                 <p>{topic.twist.change}</p>
