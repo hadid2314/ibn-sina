@@ -1,0 +1,160 @@
+/* Stage plates: layered SVG figures that change one stage at a time. */
+
+.ex .plates-page { padding-block: 1.25rem 4rem; }
+.ex .plates-head h1 { font: 800 clamp(2.25rem, 1.4rem + 3.2vw, 4rem) / 1.05 var(--display); letter-spacing: -0.01em; margin: 0.4rem 0 0.5rem; }
+.ex .plates-head p { max-width: var(--measure); font-size: var(--t-body); margin: 0 0 1rem; }
+
+.ex .plate-bar { display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+.ex .plate-mode { display: inline-flex; flex-wrap: wrap; gap: 0.4rem; }
+.ex .plate-mode button { min-height: 44px; padding: 0.3rem 1rem; border-radius: 999px; border: 2px solid var(--ink); background: var(--card); font: 700 1rem var(--body); color: var(--ink); cursor: pointer; }
+.ex .plate-mode button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.ex .plate-mode button.ghost { border-color: var(--line); }
+
+/* Figure and text side by side. The figure stays in view while the text changes, so nobody scrolls back up after each step. */
+.ex .plate-stage { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(320px, 1fr); gap: 1.5rem; align-items: start; }
+.ex .plate-fig { position: sticky; top: 0.75rem; }
+.ex .plate-fig figure { margin: 0; background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 0.5rem; }
+.ex .plate-fig .plate-svg { display: block; width: 100%; height: auto; max-height: calc(100vh - 5rem); }
+.ex .plate-fig figcaption, .ex .storyboard figcaption { font-size: var(--t-small); padding: 0.4rem 0.4rem 0.2rem; color: var(--ink-2); }
+.ex .plate-text { display: grid; gap: 1rem; }
+.ex .plate-controls { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+.ex .plate-controls .count { font-weight: 700; margin-left: 0.25rem; }
+.ex .plate-controls button[aria-pressed="true"] { background: var(--green-tint); }
+.ex .plate-text .changed { background: var(--paper); border-left: 5px solid var(--rose); padding: 0.6rem 0.8rem; border-radius: 6px; }
+.ex .plate-text .explain h3 { font: 800 var(--t-h3) / 1.15 var(--display); margin: 0.1rem 0 0.6rem; }
+
+.ex .plate-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.3rem; }
+.ex .plate-steps button { width: 100%; text-align: left; min-height: 44px; padding: 0.35rem 0.7rem; border: 2px solid transparent; border-left-width: 6px; border-radius: 8px; background: transparent; font: 600 1rem/1.25 var(--body); color: var(--ink); cursor: pointer; }
+.ex .plate-steps button:hover { background: var(--green-tint); }
+.ex .plate-steps button[aria-current="step"] { border-color: var(--ink); background: var(--card); }
+.ex .plate-steps button .num { display: inline-block; min-width: 1.6em; font-weight: 800; }
+.ex .plate-steps .k-trigger { border-left-color: var(--ink); }
+.ex .plate-steps .k-process { border-left-color: var(--forest); }
+.ex .plate-steps .k-compensation { border-left-color: var(--blue); }
+.ex .plate-steps .k-symptom, .ex .plate-steps .k-sign { border-left-color: var(--rose); }
+.ex .plate-steps .k-lab { border-left-color: var(--ochre); }
+.ex .plate-steps .k-complication { border-left-color: var(--crimson); }
+
+.ex .storyboard h2, .ex .plate-notes h2 { font: 800 var(--t-h3) / 1.15 var(--display); margin: 1.5rem 0 0.75rem; }
+.ex .storyboard ol { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 1rem; }
+.ex .storyboard figure { margin: 0; background: var(--card); border: 2px solid var(--line); border-radius: 12px; padding: 0.4rem; break-inside: avoid; }
+.ex .storyboard figcaption span { display: block; margin-top: 0.25rem; color: var(--ink); }
+.ex .storyboard .plate-svg { display: block; width: 100%; height: auto; }
+.ex .print-only { display: none; }
+
+.ex .plate-notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 0 2rem; }
+.ex .plate-key { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.45rem; }
+.ex .plate-key li { display: flex; gap: 0.6rem; align-items: center; }
+.ex .plate-key svg { flex: none; }
+.ex .small-print { font-size: var(--t-small); color: var(--ink-2); }
+
+@media (max-width: 900px) {
+  .ex .plate-stage { grid-template-columns: minmax(0, 1fr); }
+  .ex .plate-fig { position: static; }
+  .ex .plate-fig .plate-svg { max-height: 64vh; margin-inline: auto; }
+  .ex .zoom-toggle { display: block; margin: 0.3rem auto 0; min-height: 44px; font-size: var(--t-small); }
+  .ex .plate-fig figcaption { display: none; }
+}
+
+/* ── SVG drawing ── */
+.plate-svg { font-family: var(--body); }
+.plate-svg .frame { fill: #fff; stroke: var(--line); stroke-width: 2; }
+.plate-svg .ptitle { font: 800 30px var(--display); fill: var(--ink); }
+.plate-svg .psub { font-size: 18px; fill: var(--ink-2); }
+.plate-svg .panel { opacity: 0.38; transition: opacity 300ms var(--ease); }
+.plate-svg .panel.focus { opacity: 1; }
+.plate-svg .labels text { font-size: 22px; font-weight: 700; fill: var(--ink); paint-order: stroke; stroke: #fff; stroke-width: 5px; stroke-linejoin: round; }
+.plate-svg text.small { font-size: 18px; font-weight: 600; fill: var(--ink-2); paint-order: stroke; stroke: #fff; stroke-width: 4px; }
+.plate-svg text.tiny { font-size: 17px; font-style: italic; fill: var(--ink-2); }
+.plate-svg text.note { font-size: 21px; font-weight: 600; fill: var(--forest); }
+.plate-svg text.callout { font-size: 22px; font-weight: 800; fill: var(--rose); paint-order: stroke; stroke: #fff; stroke-width: 5px; stroke-linejoin: round; }
+.plate-svg text.callout.comp { fill: var(--blue); }
+.plate-svg .leader { fill: none; stroke: var(--ink-2); stroke-width: 1.5; }
+.plate-svg .leader.rose { stroke: var(--rose); stroke-width: 2; }
+.plate-svg .fill-ink { fill: var(--ink); }
+.plate-svg .fill-rose { fill: var(--rose); }
+
+.plate-svg .bile-organ { fill: #d9e7b8; stroke: #5d6f2b; stroke-width: 3; }
+.plate-svg .duct { fill: none; stroke: #5d6f2b; stroke-width: 10; stroke-linecap: round; }
+.plate-svg .duct.thin { stroke: var(--forest-2); stroke-width: 14; opacity: 0.35; }
+.plate-svg .gut { fill: none; stroke: #e9c9b4; stroke-width: 40; stroke-linecap: round; }
+.plate-svg .gut-line { fill: none; stroke: #9b6a4d; stroke-width: 2; stroke-dasharray: 2 10; }
+.plate-svg .pancreas { fill: #f3dcc0; stroke: #9b6a4d; stroke-width: 3; }
+.plate-svg .pduct { fill: none; stroke: #9b6a4d; stroke-width: 5; stroke-linecap: round; }
+.plate-svg .ampulla { fill: #fff; stroke: var(--ink); stroke-width: 2.5; }
+.plate-svg .zoom { fill: none; stroke: var(--forest); stroke-width: 3; }
+.plate-svg .zoom-line { fill: none; stroke: var(--forest); stroke-width: 2; stroke-dasharray: 6 5; }
+
+.plate-svg .lumen { fill: #fff; stroke: var(--forest-2); stroke-width: 2.5; }
+.plate-svg .cell { fill: #f6efe6; stroke: #9b6a4d; stroke-width: 3; }
+.plate-svg .cell.faint, .plate-svg .nucleus.faint { opacity: 0.55; }
+.plate-svg .nucleus { fill: #d7deeb; stroke: #4d5f86; stroke-width: 2.5; }
+.plate-svg .granule { fill: #8cc3b8; stroke: var(--forest); stroke-width: 2; }
+.plate-svg .trypsin { fill: var(--rose); stroke: var(--crimson); stroke-width: 2; }
+.plate-svg .spark { stroke: #fff; stroke-width: 2.5; }
+.plate-svg .lysosome { fill: #8f7bbd; stroke: #4e3f7c; stroke-width: 2; }
+.plate-svg .enzyme { fill: #c8792d; stroke: #6b3a0b; stroke-width: 1.5; }
+.plate-svg .cyto { fill: #f2c04a; stroke: #7a5000; stroke-width: 1.5; }
+.plate-svg .broken { fill: none; stroke: var(--rose); stroke-width: 4; stroke-dasharray: 14 9; }
+.plate-svg .neutrophil { fill: #eef0f6; stroke: #4d5f86; stroke-width: 2; }
+.plate-svg .lobes { fill: none; stroke: #4d5f86; stroke-width: 2.5; }
+
+.plate-svg .vessel { fill: #fbeceb; }
+.plate-svg .wall { stroke: var(--crimson); stroke-width: 4; }
+.plate-svg .wall-gap { stroke: #fff; stroke-width: 6; stroke-dasharray: 10 34; stroke-dashoffset: -50; }
+.plate-svg .rbc { fill: #c0392b; stroke: #7d1d14; stroke-width: 1.5; }
+.plate-svg .flow { fill: none; stroke: var(--ink); stroke-width: 2; }
+.plate-svg .drop { fill: #7fb1de; stroke: var(--blue); stroke-width: 1.5; }
+.plate-svg .ca { fill: #fff; stroke: #6a6a6a; stroke-width: 2.5; }
+.plate-svg .organ { fill: #eceeec; stroke: #9aa39e; stroke-width: 2; }
+.plate-svg .organ-comp { fill: var(--blue-tint); stroke: var(--blue); stroke-width: 3; }
+.plate-svg .organ-fail { fill: var(--rose-tint); stroke: var(--crimson); stroke-width: 3; }
+.plate-svg .pulse { fill: none; stroke: var(--blue); stroke-width: 3; stroke-linejoin: round; }
+
+.plate-svg .stone { fill: #d4a52b; stroke: #5b4200; stroke-width: 2.5; }
+.plate-svg .force { fill: none; stroke: var(--rose); stroke-width: 3.5; }
+.plate-svg .dashed { stroke-dasharray: 7 6; }
+.plate-svg .tagbox { fill: #fff; stroke: var(--rose); stroke-width: 2; }
+.plate-svg .inflamed { fill: var(--rose); fill-opacity: 0.28; stroke: var(--rose); stroke-width: 5; stroke-dasharray: 3 7; stroke-linecap: round; }
+.plate-svg .pain { fill: none; stroke: var(--rose); stroke-width: 4; stroke-linejoin: round; }
+.plate-svg .gut-slow { fill: none; stroke: var(--rose); stroke-width: 4; stroke-dasharray: 10 8; }
+.plate-svg .fatblob { fill: #f4e3a1; stroke: #a98a1d; stroke-width: 2; }
+.plate-svg .soap { fill: #fff; stroke: #9a9a9a; stroke-width: 1.5; }
+.plate-svg .necrotic { fill: #4a3a35; fill-opacity: 0.85; }
+.plate-svg .collection { fill: var(--blue-tint); stroke: var(--blue); stroke-width: 3; stroke-dasharray: 8 6; }
+
+/* Overlays: hidden unless switched on. The newest fade in with a rose halo; nothing moves. */
+.plate-svg .ov { display: none; }
+.plate-svg .ov.on { display: inline; }
+.plate-svg .ov.on.fresh { animation: plate-in 700ms var(--ease) both; filter: drop-shadow(0 0 4px rgba(179, 48, 74, 0.55)); }
+@keyframes plate-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .plate-svg .ov.on.fresh { animation: none; }
+  .plate-svg .panel { transition: none; }
+}
+
+@media print {
+  .ex .plate-bar, .ex .plate-stage, .ex .plates-head p, .ex .crumbs { display: none !important; }
+  .ex .storyboard.print-only { display: block; }
+  .ex .storyboard ol { grid-template-columns: 1fr; }
+  .ex .storyboard .plate-svg { max-height: 92mm; margin-inline: auto; }
+  .ex .storyboard figure, .ex .plate-notes > div { break-inside: avoid; border-color: #888; }
+  .plate-svg .panel { opacity: 0.5; }
+  .plate-svg .panel.focus { opacity: 1; }
+  .ex .no-print { display: none; }
+  .plate-svg * { animation: none !important; transition: none !important; filter: none !important; }
+}
+
+/* ── Figure switch and 3D view ── */
+.ex .fig-switch { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.5rem; }
+.ex .fig-switch button { min-height: 44px; padding: 0.3rem 1rem; border-radius: 999px; border: 2px solid var(--ink); background: var(--card); font: 700 1rem var(--body); color: var(--ink); cursor: pointer; }
+.ex .fig-switch button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.ex .fig-switch button.ghost { border-color: var(--line); margin-left: auto; }
+.ex .fig-switch button.ghost[aria-pressed="true"] { background: var(--green-tint); color: var(--ink); }
+.ex figure.o3 { margin: 0; background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 0.5rem; }
+.ex .o3-canvas { height: min(62vh, 560px); border-radius: 10px; overflow: hidden; cursor: grab; touch-action: pan-y; }
+.ex .o3-loading { padding: 2rem; text-align: center; }
+
+@media print {
+  .ex .fig-switch { display: none; }
+}
