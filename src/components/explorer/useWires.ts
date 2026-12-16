@@ -22,11 +22,13 @@ export function useWires(container: RefObject<HTMLElement | null>, edges: Edge[]
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
         const box = root.getBoundingClientRect();
+        // The container may be drawn scaled (fit to screen). Work in its own, unscaled units.
+        const k = root.offsetWidth ? box.width / root.offsetWidth : 1;
         const rect = (id: string) => {
           const el = root.querySelector<HTMLElement>(`[data-wire="${CSS.escape(id)}"]`);
           if (!el || el.offsetParent === null) return null;
           const r = el.getBoundingClientRect();
-          return { x: r.left - box.left, y: r.top - box.top, w: r.width, h: r.height };
+          return { x: (r.left - box.left) / k, y: (r.top - box.top) / k, w: r.width / k, h: r.height / k };
         };
         const next: Wire[] = [];
         for (const e of edges) {

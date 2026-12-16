@@ -269,7 +269,9 @@
 .ex .mech-controls { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; margin-bottom: 1.25rem; }
 .ex .mech-controls .count { font-size: var(--t-small); color: var(--ink-2); margin-left: auto; }
 .ex .mech-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; align-items: start; }
-.ex .map { position: relative; background: var(--card); border-radius: 22px; border: 1.5px solid var(--line); padding: 1rem; }
+.ex .map { position: relative; background: var(--card); border-radius: 22px; border: 1.5px solid var(--line); padding: 0; }
+.ex .map.is-fit { overflow: hidden; }
+.ex .map-inner { position: relative; padding: 1rem; transform-origin: top center; }
 .ex .map-rows { position: relative; z-index: 1; display: grid; gap: 2.3rem; }
 .ex .map-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem 0.8rem; }
 .ex .map svg.wires { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; overflow: visible; }
@@ -494,6 +496,8 @@
 @media print {
   .ex .site-foot, .ex .crumbs, .ex .why-pane, .ex .back-link, .ex .panel-intro, .ex .link-table, .ex .chain .explain { display: none !important; }
   .ex .mech-layout { display: block; }
+  .ex .map { height: auto !important; overflow: visible !important; }
+  .ex .map-inner { transform: none !important; }
   .ex .map-frame { height: calc(var(--print-h, auto) * var(--print-zoom, 1)); overflow: hidden; break-inside: avoid; }
   .ex .map { border: 1px solid #999; width: var(--print-w, auto); transform: scale(var(--print-zoom, 1)); transform-origin: top left; }
   .ex h2 { font-size: 22pt; }
@@ -514,3 +518,20 @@
 .ex .why-path li:last-child .step-label { font: 800 1.1rem/1.25 var(--display); }
 .ex .mech.lvl-beginner .chain .node { font-size: 1.15rem; padding: 0.7rem 1rem; }
 .ex .mech.lvl-beginner .chain .from { font-size: 1.05rem; }
+
+/* Ibn Sina enquiry */
+.ex .enquiry { max-width: 62rem; }
+.ex .enquiry-opening { font: 700 clamp(1.2rem, 1.1rem + 0.4vw, 1.45rem)/1.35 var(--display); }
+.ex .settled-key { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.35rem; font-size: 0.95rem; color: var(--ink-2); }
+.ex .settled { display: inline-block; padding: 0.1rem 0.6rem; border-radius: 999px; font: 700 0.85rem/1.5 var(--body); border: 1.5px solid; white-space: nowrap; }
+.ex .settled.s-established { color: #1d6b45; background: #e3f3ea; }
+.ex .settled.s-emerging { color: #1f4f8a; background: #e2ecf8; }
+.ex .settled.s-debated { color: #8a5a00; background: #fbefd2; }
+.ex .settled.s-unknown { color: #5b6470; background: #eceef1; border-style: dashed; }
+.ex .enquiry-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; counter-reset: q; }
+.ex .enquiry-q { display: grid; gap: 0.7rem; }
+.ex .enquiry-q h3 { font-size: clamp(1.3rem, 1.15rem + 0.5vw, 1.6rem); font-weight: 800; }
+.ex .enquiry-answer { border-left: 4px solid var(--forest); padding-left: 1rem; display: grid; gap: 0.6rem; }
+.ex .discovery { background: var(--ink); color: var(--paper); }
+.ex .discovery h3, .ex .discovery .kind-label { color: var(--paper); }
+.ex .discovery h3 { font-size: clamp(1.3rem, 1.15rem + 0.5vw, 1.6rem); margin: 0.3rem 0 0.6rem; }

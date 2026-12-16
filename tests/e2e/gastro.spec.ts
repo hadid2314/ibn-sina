@@ -87,6 +87,30 @@ test.describe("gastroenterology explorer", () => {
     await expect(page.locator(".claim-chip, a[aria-label^='Source for this statement']")).toHaveCount(0);
   });
 
+  test("levels change the wording in the mind map and presentation", async ({ page }) => {
+    await page.goto("/gastro/acute-pancreatitis#mind-map");
+    await page.getByRole("button", { name: "Student" }).click();
+    await expect(page.locator("main")).toContainText("Ultrasound for gallstones");
+    await page.getByRole("button", { name: "Beginner" }).click();
+    await expect(page.locator("main")).toContainText("Scan for gallstones");
+    await expect(page.locator("main")).not.toContainText("Ultrasound for gallstones");
+    // The vignette reads as a presentation, with no "Fictional case" label.
+    await page.goto("/gastro/acute-pancreatitis");
+    await expect(page.locator("main")).not.toContainText("Fictional case");
+    await expect(page.locator("footer")).toContainText("made up for teaching");
+  });
+
+  test("the Ibn Sina enquiry saves a note and compares it with our explanation", async ({ page }) => {
+    await page.goto("/gastro/jaundice#enquiry");
+    await expect(page.getByRole("tab", { name: "Ibn Sina enquiry" })).toHaveAttribute("aria-selected", "true");
+    await expect(page.getByRole("list", { name: "How settled each answer is" })).toBeVisible();
+    await page.locator("#note-0").fill("conjugated bilirubin is water soluble");
+    await page.getByRole("button", { name: "Compare with our explanation" }).first().click();
+    await expect(page.locator(".enquiry-answer").first()).toBeVisible();
+    await page.reload();
+    await expect(page.locator("#note-0")).toHaveValue("conjugated bilirubin is water soluble");
+  });
+
   test("a source marker opens its claim", async ({ page }) => {
     await page.goto("/gastro/gi-bleeding#management");
     await page.getByRole("link", { name: "Source for this statement: claim GI-BLD-006" }).first().click();
@@ -150,7 +174,7 @@ test.describe("gastroenterology explorer", () => {
     await context.close();
   });
 
-  for (const path of ["/", "/gastro", "/gastro/jaundice", "/gastro/jaundice#mechanism", "/gastro/jaundice#practice", "/progress"]) {
+  for (const path of ["/", "/gastro", "/gastro/jaundice", "/gastro/jaundice#mechanism", "/gastro/jaundice#practice", "/gastro/jaundice#enquiry", "/gastro/jaundice#mind-map", "/progress"]) {
     test(`no automated accessibility violations on ${path}`, async ({ page }) => {
       await page.goto(path);
       await page.waitForTimeout(1200);

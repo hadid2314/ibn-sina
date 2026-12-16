@@ -33,3 +33,10 @@ Write the next study page (suggested: variceal disease or chronic liver disease,
 - The confidence scale uses three distinct cards (Confident, Unsure, Guessed), each with what it means.
 - The word UKMLA no longer appears on the site; topic pages say "Curriculum name".
 - Fixed the Next.js dev warning about `params` on `/gastro/[slug]` (`export const instant = false`).
+
+## Round 2 changes (2026-12-16)
+- Vignettes and question stems no longer start with "Fictional case." Cases are still invented; the footer says "Patient cases are made up for teaching and do not describe real people." `validateTopic` now guards against identifiers (NHS number, date of birth) instead.
+- Levels change wording everywhere. Each topic has `levels/<slug>.ts` with a `LevelOverlay` keyed by the Student wording, giving Beginner and Advanced versions of map labels, explanations, mind map items, findings, tests, management and key points. `LevelProvider` / `useLv()` apply it. The validator fails if an overlay key no longer matches on-page text.
+- The mechanism map fits the screen (CSS scale, "Actual size" toggle); wires are measured with the scale factor.
+- New "Ibn Sina enquiry" tab: questions labelled established, emerging, debated or unknown, a note box saved in this browser, a "Compare with our explanation" reveal, what would discriminate between explanations, and a discovery note. Questions are not attributed to the historical Ibn Sina. All of it is an unreviewed teaching draft.
+- `suppressHydrationWarning` on `<html>`/`<body>` for browser-extension attribute mismatches (the dev "1 issue" badge).

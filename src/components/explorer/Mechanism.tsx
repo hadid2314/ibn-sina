@@ -8,7 +8,8 @@ import {
   useSyncExternalStore,
 } from "react";
 import type { Level, MechanismNode, NodeKind } from "@/content/gastro/types";
-import { LevelText, pick } from "./Levelled";
+import { LevelText } from "./Levelled";
+import { useLv } from "./LevelContext";
 import ClaimChips from "./ClaimChips";
 import { useWires, type Edge } from "./useWires";
 
@@ -98,11 +99,14 @@ export default function Mechanism({
   const [predicting, setPredicting] = useState(false);
   const [prediction, setPrediction] = useState("");
   const [lastNew, setLastNew] = useState<string | null>(null);
+  const lv = useLv();
   const wideScreen = useWide();
   // Beginners always get the chain: one box under another, each arrow written as words.
   const wide = wideScreen && level !== "beginner";
   const showClaims = level !== "beginner";
   const mapRef = useRef<HTMLDivElement>(null);
+  const frameRef = useRef<HTMLDivElement>(null);
+  const [fit, setFit] = useState(true);
 
   const rows = useMemo(() => {
     const depth: Record<string, number> = {};
@@ -161,6 +165,24 @@ export default function Mechanism({
     const id = nodes[target - 1].id;
     requestAnimationFrame(() =>
       requestAnimationFrame(() => {
+        const smoothly = !window.matchMedia("(prefers-reduced-motion: reduce)")
+          .matches
+          ? "smooth"
+          : "auto";
+        if (wide && fit) {
+          // The map fits the window: line the controls up under the sticky bar once, then stay still.
+          const bar =
+            document
+              .querySelector<HTMLElement>(".level-bar")
+              ?.getBoundingClientRect().bottom ?? 0;
+          const ctl =
+            document
+              .querySelector<HTMLElement>(".mech .mech-controls")
+              ?.getBoundingClientRect().top ?? 0;
+          if (Math.abs(ctl - bar - 12) > 4)
+            window.scrollBy({ top: ctl - bar - 12, behavior: smoothly });
+          return;
+        }
         const el = document.querySelector<HTMLElement>(
           `.mech [data-wire="${CSS.escape(id)}"]`,
         );
@@ -184,8 +206,9 @@ export default function Mechanism({
       const map = mapRef.current;
       // Measure the on-screen layout only; once print styles apply the numbers would describe the page instead.
       if (!map || window.matchMedia("print").matches) return;
-      const { width: w, height: h } = map.getBoundingClientRect();
-      const host = map.parentElement ?? map;
+      const w = map.offsetWidth + 34;
+      const h = map.offsetHeight + 34;
+      const host = frameRef.current?.parentElement ?? map;
       host.style.setProperty("--print-w", `${w}px`);
       host.style.setProperty("--print-h", `${h}px`);
       host.style.setProperty(
@@ -196,6 +219,42 @@ export default function Mechanism({
     window.addEventListener("beforeprint", fit);
     return () => window.removeEventListener("beforeprint", fit);
   }, []);
+  // Fit the whole map into the window below the sticky bar, so nobody has to scroll to follow it.
+  useEffect(() => {
+    const inner = mapRef.current;
+    const frame = frameRef.current;
+    if (!inner || !frame) return;
+    const apply = () => {
+      if (window.matchMedia("print").matches) return;
+      const natural = inner.offsetHeight;
+      if (!fit) {
+        inner.style.transform = "";
+        frame.style.height = "";
+        return;
+      }
+      const bar =
+        document
+          .querySelector<HTMLElement>(".level-bar")
+          ?.getBoundingClientRect().height ?? 0;
+      const controls =
+        frame
+          .closest(".mech")
+          ?.querySelector<HTMLElement>(".mech-controls")
+          ?.getBoundingClientRect().height ?? 0;
+      const available = window.innerHeight - bar - controls - 48;
+      const k = Math.max(0.5, Math.min(1, available / natural));
+      inner.style.transform = k < 1 ? `scale(${k})` : "";
+      frame.style.height = k < 1 ? `${Math.ceil(natural * k) + 4}px` : "";
+    };
+    apply();
+    const ro = new ResizeObserver(apply);
+    ro.observe(inner);
+    window.addEventListener("resize", apply);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", apply);
+    };
+  }, [fit, wide]);
   const printMap = () => {
     setRevealed(nodes.length);
     setPrinting(true);
@@ -231,7 +290,7 @@ export default function Mechanism({
         onClick={() => setSelected(n.id)}
       >
         <span className="sr-only">{kindLabel[n.kind]}: </span>
-        {n.label}
+        {lv(n.label)}
       </button>
     );
   };
@@ -263,7 +322,7 @@ export default function Mechanism({
   const explanation = (
     <div className="card explain" aria-live="polite">
       <p className="kind-label">{kindLabel[current.kind]}</p>
-      <h3>{current.label}</h3>
+      <h3>{lv(current.label)}</h3>
       <LevelText text={current.why} level={level} />
       {current.uncertain && (
         <p className="uncertain-note">
@@ -281,7 +340,7 @@ export default function Mechanism({
                 className="linkish"
                 onClick={() => setSelected(f.id)}
               >
-                {nodes.find((m) => m.id === f.id)?.label}
+                {lv(nodes.find((m) => m.id === f.id)?.label)}
               </button>{" "}
               ({f.verb})
             </span>
@@ -298,7 +357,7 @@ export default function Mechanism({
     </div>
   );
 
-  const label = (id: string) => nodes.find((m) => m.id === id)?.label;
+  const label = (id: string) => lv(nodes.find((m) => m.id === id)?.label);
   const typeName = {
     causes: "causes",
     compensates: "compensation",
@@ -353,6 +412,16 @@ export default function Mechanism({
         >
           Start again
         </button>
+        {wide && (
+          <button
+            type="button"
+            className="btn ghost small"
+           
+            onClick={() => setFit((f) => !f)}
+          >
+            {fit ? "Actual size" : "Fit to screen"}
+          </button>
+        )}
         <button type="button" className="btn ghost small" onClick={printMap}>
           Print map and key
         </button>
@@ -364,67 +433,71 @@ export default function Mechanism({
       <div className="mech-layout">
         {wide ? (
           <div className="map-frame">
-            <div className="map" ref={mapRef}>
-              <svg className="wires" aria-hidden="true">
-                <defs>
-                  <marker
-                    id="arrowhead"
-                    viewBox="0 0 10 10"
-                    refX="8"
-                    refY="5"
-                    markerWidth="7"
-                    markerHeight="7"
-                    orient="auto-start-reverse"
-                  >
-                    <path d="M0,0 L10,5 L0,10 z" fill="currentColor" />
-                  </marker>
-                </defs>
-                {wires.map((w, wi) => {
-                  const meta = edgeMeta[w.key];
-                  const active = w.key.endsWith(`>${selected}`);
-                  const touching = active || w.key.startsWith(`${selected}>`);
-                  const isNew =
-                    lastNew !== null && w.key.endsWith(`>${lastNew}`);
-                  return (
-                    <g
-                      key={w.key}
-                      style={{ color: active ? "var(--rose)" : "var(--ink-2)" }}
+            <div className={`map${fit ? " is-fit" : ""}`} ref={frameRef}>
+              <div className="map-inner" ref={mapRef}>
+                <svg className="wires" aria-hidden="true">
+                  <defs>
+                    <marker
+                      id="arrowhead"
+                      viewBox="0 0 10 10"
+                      refX="8"
+                      refY="5"
+                      markerWidth="7"
+                      markerHeight="7"
+                      orient="auto-start-reverse"
                     >
-                      <path
-                        d={w.d}
-                        className={`${meta?.type ?? "causes"}${active ? " is-active" : ""}${isNew ? " is-new" : ""}`}
-                        markerEnd="url(#arrowhead)"
-                      />
-                      {meta && touching && (
-                        <text
-                          x={w.mx}
-                          y={
-                            w.my +
-                            (w.key.startsWith(`${selected}>`) &&
-                            wires.filter(
-                              (x, xi) =>
-                                xi < wi && x.key.startsWith(`${selected}>`),
-                            ).length % 2
-                              ? 15
-                              : 0)
-                          }
-                          textAnchor="middle"
-                          dominantBaseline="middle"
-                          className={active ? "is-active" : undefined}
-                        >
-                          {meta.verb}
-                        </text>
-                      )}
-                    </g>
-                  );
-                })}
-              </svg>
-              <div className="map-rows">
-                {rows.map((row, i) => (
-                  <div className="map-row" key={i}>
-                    {row.map((n) => nodeButton(n))}
-                  </div>
-                ))}
+                      <path d="M0,0 L10,5 L0,10 z" fill="currentColor" />
+                    </marker>
+                  </defs>
+                  {wires.map((w, wi) => {
+                    const meta = edgeMeta[w.key];
+                    const active = w.key.endsWith(`>${selected}`);
+                    const touching = active || w.key.startsWith(`${selected}>`);
+                    const isNew =
+                      lastNew !== null && w.key.endsWith(`>${lastNew}`);
+                    return (
+                      <g
+                        key={w.key}
+                        style={{
+                          color: active ? "var(--rose)" : "var(--ink-2)",
+                        }}
+                      >
+                        <path
+                          d={w.d}
+                          className={`${meta?.type ?? "causes"}${active ? " is-active" : ""}${isNew ? " is-new" : ""}`}
+                          markerEnd="url(#arrowhead)"
+                        />
+                        {meta && touching && (
+                          <text
+                            x={w.mx}
+                            y={
+                              w.my +
+                              (w.key.startsWith(`${selected}>`) &&
+                              wires.filter(
+                                (x, xi) =>
+                                  xi < wi && x.key.startsWith(`${selected}>`),
+                              ).length % 2
+                                ? 15
+                                : 0)
+                            }
+                            textAnchor="middle"
+                            dominantBaseline="middle"
+                            className={active ? "is-active" : undefined}
+                          >
+                            {meta.verb}
+                          </text>
+                        )}
+                      </g>
+                    );
+                  })}
+                </svg>
+                <div className="map-rows">
+                  {rows.map((row, i) => (
+                    <div className="map-row" key={i}>
+                      {row.map((n) => nodeButton(n))}
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
           </div>
@@ -445,10 +518,12 @@ export default function Mechanism({
                           {i > 0 && "; "}
                           {right ? (
                             <span className="sr-only">
-                              {nodes.find((m) => m.id === f.id)?.label}{" "}
+                              {lv(nodes.find((m) => m.id === f.id)?.label)}{" "}
                             </span>
                           ) : (
-                            <b>{nodes.find((m) => m.id === f.id)?.label} </b>
+                            <b>
+                              {lv(nodes.find((m) => m.id === f.id)?.label)}{" "}
+                            </b>
                           )}
                           {f.verb}
                         </span>
@@ -508,7 +583,7 @@ export default function Mechanism({
                           className="linkish"
                           onClick={() => setSelected(n.id)}
                         >
-                          {n.label}
+                          {lv(n.label)}
                         </button>
                       </td>
                       <td>
@@ -531,7 +606,7 @@ export default function Mechanism({
         {nodes.map((n) => (
           <li key={n.id}>
             <b>
-              {kindLabel[n.kind]}: {n.label}
+              {kindLabel[n.kind]}: {lv(n.label)}
             </b>
             {n.from?.length ? (
               <span>
@@ -540,7 +615,7 @@ export default function Mechanism({
                 {n.from.map((f) => `${label(f.id)}, ${f.verb}`).join("; ")})
               </span>
             ) : null}
-            <span className="print-why"> {pick(n.why, level)}</span>
+            <span className="print-why"> {lv(n.why)}</span>
           </li>
         ))}
       </ol>

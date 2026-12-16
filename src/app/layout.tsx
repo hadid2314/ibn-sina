@@ -28,8 +28,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-GB" className={`${serif.variable} ${sans.variable} ${display.variable}`}>
-      <body>{children}</body>
+    <html lang="en-GB" className={`${serif.variable} ${sans.variable} ${display.variable}`} suppressHydrationWarning>
+      <body suppressHydrationWarning>{children}</body>
     </html>
   );
 }

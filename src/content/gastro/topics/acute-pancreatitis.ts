@@ -8,7 +8,7 @@ export const acutePancreatitis: TopicPage = {
   slug: "acute-pancreatitis",
   vignette: {
     text:
-      "Fictional case. A 52-year-old woman has had 6 hours of severe, constant upper abdominal pain that goes straight through to her back. She has vomited three times. Pulse 112 beats per minute, blood pressure 104/66 mmHg, temperature 37.9 °C. Her upper abdomen is tender. Last year she had short pains after fatty meals.",
+      "A 52-year-old woman has had 6 hours of severe, constant upper abdominal pain that goes straight through to her back. She has vomited three times. Pulse 112 beats per minute, blood pressure 104/66 mmHg, temperature 37.9 °C. Her upper abdomen is tender. Last year she had short pains after fatty meals.",
     question: "What do you think is happening inside her abdomen, and which blood test would you send first to support it?",
     reveal:
       "Acute pancreatitis, probably caused by gallstones. Serum lipase or amylase supports the diagnosis, and an abdominal ultrasound looks for gallstones.",
@@ -347,7 +347,7 @@ export const acutePancreatitis: TopicPage = {
     q2: {
       kind: "recognition",
       stem:
-        "Fictional case. A 38-year-old man who drinks heavily has had 12 hours of constant upper abdominal pain boring through to his back. He has vomited repeatedly and is sitting forward on the trolley. Pulse 118 beats per minute, temperature 37.8 °C. His upper abdomen is tender without guarding.",
+        "A 38-year-old man who drinks heavily has had 12 hours of constant upper abdominal pain boring through to his back. He has vomited repeatedly and is sitting forward on the trolley. Pulse 118 beats per minute, temperature 37.8 °C. His upper abdomen is tender without guarding.",
       prompt: "What is the most likely diagnosis, and which blood test would you send first to support it?",
       keyPoints: ["Acute pancreatitis", "Serum lipase or amylase", "Still look for gallstones: drinking does not prove the cause"],
       model:
@@ -358,7 +358,7 @@ export const acutePancreatitis: TopicPage = {
     q3: {
       kind: "investigation",
       stem:
-        "Fictional case. A 47-year-old woman has acute pancreatitis confirmed by a serum lipase four times the upper limit of normal. She drinks 6 units of alcohol a week. Her ALT is raised.",
+        "A 47-year-old woman has acute pancreatitis confirmed by a serum lipase four times the upper limit of normal. She drinks 6 units of alcohol a week. Her ALT is raised.",
       lead: "Which investigation is most appropriate next to find the cause?",
       options: [
         { text: "Abdominal ultrasound", why: "Correct. Ultrasound is the first test for gallstones, the commonest cause, and her raised ALT points that way." },
@@ -375,7 +375,7 @@ export const acutePancreatitis: TopicPage = {
     q4: {
       kind: "management",
       stem:
-        "Fictional case. A 60-year-old man is on day 1 of acute pancreatitis. Temperature 37.8 °C, C-reactive protein 180 mg/L, no source of infection on examination, chest X-ray or urine. He is receiving intravenous fluids and analgesia. A colleague suggests starting meropenem to prevent infected necrosis.",
+        "A 60-year-old man is on day 1 of acute pancreatitis. Temperature 37.8 °C, C-reactive protein 180 mg/L, no source of infection on examination, chest X-ray or urine. He is receiving intravenous fluids and analgesia. A colleague suggests starting meropenem to prevent infected necrosis.",
       lead: "What is the most appropriate response?",
       options: [
         { text: "Do not start antibiotics; continue fluids and analgesia and reassess", why: "Correct. NICE says do not offer prophylactic antimicrobials in acute pancreatitis." },
@@ -393,7 +393,7 @@ export const acutePancreatitis: TopicPage = {
     q5: {
       kind: "discrimination",
       stem:
-        "Fictional case. A 70-year-old man has sudden severe epigastric pain that started 3 hours ago. He lies very still. His abdomen is rigid. Serum amylase is twice the upper limit of normal. An erect chest X-ray shows gas under the right hemidiaphragm.",
+        "A 70-year-old man has sudden severe epigastric pain that started 3 hours ago. He lies very still. His abdomen is rigid. Serum amylase is twice the upper limit of normal. An erect chest X-ray shows gas under the right hemidiaphragm.",
       lead: "What is the most likely diagnosis?",
       options: [
         { text: "Perforated peptic ulcer", why: "Correct. Free gas under the diaphragm means a hollow organ has perforated." },

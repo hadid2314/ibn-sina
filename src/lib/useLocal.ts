@@ -44,3 +44,36 @@ const never = () => () => {};
 export function useToday(): string | null {
   return useSyncExternalStore(never, () => new Date().toISOString().slice(0, 10), () => null);
 }
+
+const NOTES_KEY = "ibnsina.notebook.v1";
+function subscribeNotes(cb: () => void) {
+  window.addEventListener("storage", cb);
+  window.addEventListener("ibnsina-notes", cb);
+  return () => {
+    window.removeEventListener("storage", cb);
+    window.removeEventListener("ibnsina-notes", cb);
+  };
+}
+
+/** Enquiry notebook entries, keyed by topic and question, kept only in this browser. */
+export function useNotebook(): [Record<string, string>, (key: string, text: string) => void] {
+  const raw = useSyncExternalStore(subscribeNotes, read(NOTES_KEY), server);
+  const notes = useMemo<Record<string, string>>(() => {
+    try {
+      return raw ? JSON.parse(raw) : {};
+    } catch {
+      return {};
+    }
+  }, [raw]);
+  const set = useCallback((key: string, text: string) => {
+    let all: Record<string, string> = {};
+    try {
+      all = JSON.parse(window.localStorage.getItem(NOTES_KEY) ?? "{}");
+    } catch {}
+    if (text) all[key] = text;
+    else delete all[key];
+    window.localStorage.setItem(NOTES_KEY, JSON.stringify(all));
+    window.dispatchEvent(new Event("ibnsina-notes"));
+  }, []);
+  return [notes, set];
+}

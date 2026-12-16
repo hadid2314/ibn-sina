@@ -36,7 +36,7 @@ export function SiteFoot() {
     <footer className="site-foot">
       <div className="wrap">
         <p>
-          A private teaching draft. Not clinically reviewed, not medical advice. Cases are fictional. Your
+          A private teaching draft. Not clinically reviewed, not medical advice. Patient cases are made up for teaching and do not describe real people. Your
           progress is stored only in this browser.
         </p>
       </div>

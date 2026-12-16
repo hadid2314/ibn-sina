@@ -8,7 +8,7 @@ export const jaundice: TopicPage = {
   slug: "jaundice",
   vignette: {
     text:
-      "Fictional case. A 67-year-old man's wife noticed his eyes have turned yellow. He has been itching for 2 weeks, his urine is dark and his stools are pale. He has lost 6 kg in 3 months without trying. He has no abdominal pain and no fever.",
+      "A 67-year-old man's wife noticed his eyes have turned yellow. He has been itching for 2 weeks, his urine is dark and his stools are pale. He has lost 6 kg in 3 months without trying. He has no abdominal pain and no fever.",
     question: "Where along the bilirubin pathway is the problem, and what does that make you worry about?",
     reveal:
       "Bile cannot drain (post-hepatic, obstructive jaundice). Painless jaundice with weight loss in an older adult raises concern for cancer of the head of the pancreas. In primary care, NICE recommends a suspected cancer pathway referral for anyone aged 40 or over with jaundice.",
@@ -324,7 +324,7 @@ export const jaundice: TopicPage = {
     q2: {
       kind: "recognition",
       stem:
-        "Fictional case. A 21-year-old student noticed yellow eyes after 2 days of not eating during a flu-like illness. Bilirubin 48 micromol/L, almost all unconjugated. ALT, ALP, full blood count, reticulocytes and haptoglobin are normal. Urine dipstick shows no bilirubin.",
+        "A 21-year-old student noticed yellow eyes after 2 days of not eating during a flu-like illness. Bilirubin 48 micromol/L, almost all unconjugated. ALT, ALP, full blood count, reticulocytes and haptoglobin are normal. Urine dipstick shows no bilirubin.",
       prompt: "What is the most likely diagnosis?",
       keyPoints: ["Gilbert syndrome", "Isolated unconjugated rise, worse with fasting or illness", "No haemolysis and normal liver enzymes"],
       model: "Gilbert syndrome: reduced UGT1A1 activity gives a mild unconjugated rise when fasting or unwell, with no haemolysis and normal liver enzymes.",
@@ -334,7 +334,7 @@ export const jaundice: TopicPage = {
     q3: {
       kind: "investigation",
       stem:
-        "Fictional case. A 50-year-old woman in the medical admissions unit has jaundice. Bilirubin 110 micromol/L, mostly conjugated. ALP is four times the upper limit of normal; ALT is mildly raised.",
+        "A 50-year-old woman in the medical admissions unit has jaundice. Bilirubin 110 micromol/L, mostly conjugated. ALP is four times the upper limit of normal; ALT is mildly raised.",
       lead: "Which imaging test should be done first?",
       options: [
         { text: "Abdominal ultrasound", why: "Correct. It shows whether the ducts are dilated, which divides obstructive from non-obstructive causes." },
@@ -350,7 +350,7 @@ export const jaundice: TopicPage = {
     q4: {
       kind: "management",
       stem:
-        "Fictional case. A 67-year-old man sees his GP with jaundice he noticed a week ago. He has lost weight and has no pain or fever. He is otherwise well.",
+        "A 67-year-old man sees his GP with jaundice he noticed a week ago. He has lost weight and has no pain or fever. He is otherwise well.",
       lead: "What is the most appropriate next step?",
       options: [
         { text: "Refer on a suspected cancer pathway for pancreatic cancer", why: "Correct. NICE recommends this for anyone aged 40 and over with jaundice." },
@@ -366,7 +366,7 @@ export const jaundice: TopicPage = {
     },
     q5: {
       kind: "discrimination",
-      stem: "Fictional case. A jaundiced patient has an INR of 2.1 and is not taking an anticoagulant.",
+      stem: "A jaundiced patient has an INR of 2.1 and is not taking an anticoagulant.",
       lead: "Which finding best suggests the prolonged INR comes from biliary obstruction rather than liver failure?",
       options: [
         { text: "The INR corrects within a day of intravenous vitamin K", why: "Correct. Obstruction stops vitamin K absorption; replacing it restores clotting factor synthesis." },
