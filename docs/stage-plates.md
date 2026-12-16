@@ -22,3 +22,11 @@ Evidence for the image-model risk: Muhr et al., "Evaluating Text-to-Image Genera
 
 ## Review status
 Unreviewed draft drawing. A clinician or medical illustrator must check it before public use. Points to check: the common channel at the ampulla (anatomy varies); the lysosome-zymogen co-localisation drawn for a debated step; fat necrosis drawn round the body and tail only; organ pictograms are symbols, not anatomy.
+
+## Animated patient and 3D organ view (added 2026-12-16)
+Studied biomedexplorer.org (structure only): a React + Vite app using Framer Motion, SVG condition characters with mood variants per step, a three.js anatomy viewer loading gzipped mesh files (part IDs look like BodyParts3D, which is CC BY-SA), and pre-rendered MP4 lesson films. Its server handles sign-in, AI chat, feedback and analytics only.
+
+Ours, all original and free:
+- `src/components/plates/Patient.tsx`: cartoon patient whose pose, face, skin, breathing, pulse and props come from each stage's `patient` field. CSS motion only; "Pause motion" freezes it; off by default with reduced motion.
+- `src/components/plates/Organs3D.tsx`: pancreas, duodenum, ducts, gallbladder, kidneys and spine built from primitives (react-three-fiber, already a dependency), loaded only when "3D organs" is opened. Each stage's `organs` field picks the glowing parts. Schematic, not anatomical data.
+- Using BodyParts3D meshes would look more real, but its share-alike licence needs the editor's decision first.
