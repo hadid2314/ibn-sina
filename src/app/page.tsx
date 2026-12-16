@@ -25,7 +25,7 @@ export default function Home() {
         <div>
           <h1>See why the body does what it does.</h1>
           <p className="lede" style={{ marginTop: "1.25rem" }}>
-            Pick a condition or a presentation. Follow the mechanism one link at a time, then test yourself on unfamiliar cases. Built around the UKMLA content map.
+            Pick a condition or a presentation. Follow the mechanism one link at a time, then test yourself on unfamiliar cases.
           </p>
         </div>
         <ul className="specialties">

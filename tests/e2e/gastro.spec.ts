@@ -60,13 +60,31 @@ test.describe("gastroenterology explorer", () => {
     await expect(page.getByRole("button", { name: "Beginner" })).toHaveAttribute("aria-pressed", "true");
   });
 
-  test("Why? jumps from a finding to the step that explains it, and back returns", async ({ page }) => {
+  test("Why? opens in place, can open the map, and Back returns to the finding", async ({ page }) => {
     await page.goto("/gastro/acute-pancreatitis#presentation");
     await page.getByRole("button", { name: "Why? Low calcium" }).click();
+    // The answer opens under the finding, without leaving the section.
+    await expect(page.getByRole("tab", { name: "Presentation" })).toHaveAttribute("aria-selected", "true");
+    const why = page.locator(".why-inline");
+    await expect(why).toContainText("Low serum calcium");
+    await expect(why).toContainText("lipase splits fat");
+    await why.getByRole("button", { name: "See this step on the full map" }).click();
     await expect(page.getByRole("tab", { name: "Mechanism" })).toHaveAttribute("aria-selected", "true");
     await expect(page.getByRole("button", { name: /Test finding: Low serum calcium/ })).toHaveAttribute("aria-pressed", "true");
-    await page.goBack();
+    await page.getByRole("button", { name: /Back to Presentation/ }).click();
     await expect(page.getByRole("tab", { name: "Presentation" })).toHaveAttribute("aria-selected", "true");
+    await expect(page.locator("#f-low-calcium")).toBeFocused();
+  });
+
+  test("the three levels present the mechanism differently", async ({ page }) => {
+    await page.goto("/gastro/acute-pancreatitis#mechanism");
+    await page.getByRole("button", { name: "Advanced" }).click();
+    await expect(page.getByRole("heading", { name: "Every link in the map" })).toBeVisible();
+    await expect(page.locator(".mech-controls .count")).toHaveText("Step 13 of 13");
+    await page.getByRole("button", { name: "Beginner" }).click();
+    await expect(page.getByRole("heading", { name: "Every link in the map" })).toHaveCount(0);
+    await expect(page.locator(".chain")).toBeVisible();
+    await expect(page.locator(".claim-chip, a[aria-label^='Source for this statement']")).toHaveCount(0);
   });
 
   test("a source marker opens its claim", async ({ page }) => {
@@ -80,14 +98,14 @@ test.describe("gastroenterology explorer", () => {
     await page.goto("/gastro/coeliac-disease#practice");
     // Q1: self-marked, one key point.
     await page.locator("#ans-0").fill("gluten damages villi so less iron");
-    await page.getByText("G, guessed").click();
+    await page.getByText("Guessed", { exact: true }).click();
     await page.getByRole("button", { name: "Check my answer" }).click();
     await page.getByRole("button", { name: "0.5" }).click();
     await expect(page.getByText("The exact gap")).toBeVisible();
     await page.getByRole("button", { name: "Next question" }).click();
     // Q2: self-marked zero.
     await page.locator("#ans-1").fill("eczema");
-    await page.getByText("C, confident").click();
+    await page.getByText("Confident", { exact: true }).click();
     await page.getByRole("button", { name: "Check my answer" }).click();
     await page.getByRole("button", { name: "0", exact: true }).click();
     await page.getByRole("button", { name: "Next question" }).click();
@@ -98,7 +116,7 @@ test.describe("gastroenterology explorer", () => {
       ["An IgG-based test", true],
     ] as const) {
       await page.getByText(choice).click();
-      await page.getByText("U, unsure").click();
+      await page.getByText("Unsure", { exact: true }).click();
       await page.getByRole("button", { name: "Check my answer" }).click();
       await expect(page.locator(".verdict")).toContainText(right ? "Correct" : "Not quite");
       if (!right) await expect(page.getByText("The exact error")).toBeVisible();

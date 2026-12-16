@@ -108,7 +108,7 @@ export default function Explorer() {
             Gastro&shy;enterology
           </h1>
           <p className="lede" style={{ marginTop: "1rem" }}>
-            Every condition and presentation in the UKMLA content map for the gut, liver, gallbladder and pancreas. Open one to see how it works, how it presents and what to do.
+            Every condition of the gut, liver, gallbladder and pancreas that UK medical graduates are expected to know, plus the common ways they present. Open one to see how it works, how it presents and what to do.
           </p>
           <p className="meta">
             {catalogue.filter((e) => e.kind === "condition").length} conditions and {catalogue.filter((e) => e.kind === "presentation").length} presentations. {studySlugs.length} full study pages so far; the rest are outlines.
