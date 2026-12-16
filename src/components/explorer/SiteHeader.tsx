@@ -6,6 +6,7 @@ const nav = [
   { key: "curiosity", href: "/curiosity", label: "Curiosity" },
   { key: "progress", href: "/progress", label: "My progress" },
   { key: "renal", href: "/renal", label: "Kidney lesson" },
+  { key: "account", href: "/account", label: "Account" },
 ] as const;
 
 /** Shared header for the explorer pages. Only links to pages that exist. */
@@ -14,7 +15,7 @@ export default function SiteHeader({ current }: { current?: (typeof nav)[number]
     <header className="site-head">
       <DepthField />
       <div className="wrap">
-        <Link href="/" className="brand">
+        <Link href="/atlas" className="brand">
           <b>Ibn Sina</b>
           <span>Pathophysiology explorer</span>
         </Link>

@@ -1,0 +1,41 @@
+import { Suspense } from "react";
+import HeroScene from "@/components/landing/HeroScene";
+import LandingHeader from "@/components/landing/LandingHeader";
+import { DepthField } from "@/components/explorer/Depth";
+import AuthPanel from "./AuthPanel";
+
+/** Shared frame for the sign-up and sign-in screens: the night scene on one side, the form on the other. */
+export default function AuthShell({ mode }: { mode: "join" | "signin" }) {
+  const joining = mode === "join";
+  return (
+    <div className="cine">
+      <a href="#auth" className="cine-skip">
+        Skip to the form
+      </a>
+      <DepthField />
+      <LandingHeader />
+      <main className="cine-auth">
+        <section className="cine-auth-side" aria-labelledby="auth-h">
+          <HeroScene />
+          <div className="cine-scrim" aria-hidden="true" />
+          <div>
+            <h1 id="auth-h">
+              {joining ? "Learn the why," : "Your place"}
+              <em>{joining ? "not just the what." : "is kept."}</em>
+            </h1>
+            <p>
+              {joining
+                ? "One free account. Every chapter is still open to read without it."
+                : "Sign in to keep your place as the atlas grows. Your progress on this device stays in this browser."}
+            </p>
+          </div>
+        </section>
+        <section className="cine-auth-main" id="auth" aria-label={joining ? "Create an account" : "Sign in"}>
+          <Suspense fallback={null}>
+            <AuthPanel mode={mode} />
+          </Suspense>
+        </section>
+      </main>
+    </div>
+  );
+}
