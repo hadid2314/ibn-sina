@@ -25,6 +25,16 @@ export const S = {
     status: "read",
     note: "Sections 1.2 (upper GI) and 1.3 (lower GI) read. 'Suspected cancer pathway referral' is NICE's current wording.",
   },
+  ng83: {
+    id: "nice-ng83",
+    title: "Oesophago-gastric cancer: assessment and management in adults (NG83)",
+    issuer: "National Institute for Health and Care Excellence (NICE)",
+    url: "https://www.nice.org.uk/guidance/ng83/chapter/Recommendations",
+    version: "Published 24 January 2018, last updated 4 July 2023",
+    checked: "2026-12-16",
+    status: "read",
+    note: "Recommendations chapter read in full. Individual cancer medicines are covered by linked technology appraisals, not repeated here.",
+  },
   textbook: {
     id: "physiology-text",
     title: "Physiology and pathology textbook (edition to be chosen by the editor)",
