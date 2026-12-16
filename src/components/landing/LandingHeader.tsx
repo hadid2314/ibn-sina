@@ -27,7 +27,7 @@ export default function LandingHeader() {
         </Link>
         <nav aria-label="Main" className="cine-nav">
           <Link href="/systems">Systems</Link>
-          <Link href="/curiosity">Curiosity</Link>
+          <Link href="/patient-log">Patient log</Link>
           <Link href="/#problem">Why this exists</Link>
         </nav>
         <div className="cine-head-acts">

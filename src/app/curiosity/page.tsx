@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import SiteHeader, { SiteFoot } from "@/components/explorer/SiteHeader";
 import CuriosityView from "@/components/explorer/CuriosityView";
 
-export const metadata: Metadata = { title: "Curiosity: The Foundations of Pathophysiology", robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: "Patient log: The Foundations of Pathophysiology", robots: { index: false, follow: false } };
 
 export default function Page() {
   return (

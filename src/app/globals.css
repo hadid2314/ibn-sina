@@ -80,3 +80,8 @@ body {
 .sample-chapter .sample-title { font-family: var(--font-serif), serif; font-weight: 800; font-size: clamp(2.75rem, 1.5rem + 5vw, 5.5rem); line-height: 1; color: #153e39; margin-top: 2rem; }
 .sample-chapter .prose-col { margin-inline: 0; padding-inline: 0; max-width: 40rem; }
 .sample-chapter .figure { margin-inline: 0; padding-inline: 0; }
+
+/* Dark site: the page behind every view (print stays light). */
+@media screen {
+  body { background: #0b1210; color: #ecefe6; color-scheme: dark; }
+}

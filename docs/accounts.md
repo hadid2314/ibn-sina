@@ -4,7 +4,7 @@
 
 | Route | What it is |
 | --- | --- |
-| `/` | Dark landing page, centred: "Know the why. Master the what.", 3D glass red-cell scene, "The problem" with cited research, shelves of real topics, a "Now showing" billboard, the method, "Free". |
+| `/` | Dark landing page, centred: "Know the why. Master the what.", 3D glass red-cell scene, all 24 systems (hover lights up), "The problem" (screens go dark) with cited sources, placement pal (Patient log), videos coming soon, "Now showing", the method, education-only disclaimer. |
 | `/atlas` | The former home page (specialty list). The explorer header's brand link now goes here. |
 | `/join`, `/signin` | Sign-up and sign-in: Google, Apple, email and password, and an emailed sign-in link. |
 | `/account` | Signed-in reader: email, how they signed in, sign out. |
@@ -50,7 +50,7 @@ Sign in with Apple on the web needs a paid **Apple Developer Program** membershi
 
 ## Tests
 
-- `tests/e2e/landing.spec.ts`: anonymous route to the atlas, no "Ibn Sina" on the page, four DOI-linked sources and the caveat in "The problem", no prices or waitlist, pause and reduced motion, no sideways scrolling at 320 to 1440 px, axe checks on every new page, a bad link lands on `/auth/error`.
+- `tests/e2e/landing.spec.ts`: anonymous route to the atlas, no "Ibn Sina" on the page, 24 system cards that light up, four linked sources and the caveat in "The problem", placement pal, film cards, disclaimer, no prices or waitlist, pause and reduced motion, no sideways scrolling at 320 to 1440 px, axe checks on every new page, a bad link lands on `/auth/error`.
 - `tests/e2e/auth-local.spec.ts`: real email sign-up, confirmation from Mailpit, sign out, wrong password message, sign in. Runs only with a local stack:
 
 ```
@@ -70,13 +70,19 @@ Passed on 2026-12-16 against Supabase CLI 3.6.0 in the cloud session. Google and
 
 ## "The problem" section: sources
 
-Every figure is quoted from the paper's abstract, read through PubMed on 2026-12-16. Full texts were not read. Study size and setting sit beside each number on the page.
+Heading: "When the screens go dark, you are what is left." Figures checked 2026-12-16: the NHS England page was read in full; the papers through their PubMed abstracts only. Study size and setting sit beside each number on the page.
 
 | Claim on the page | Source |
 | --- | --- |
-| Basic science test scores: about 40% for students, 25–30% for doctors many years into practice; 15–20% for knowledge unused 25 years or more | Custers EJ, ten Cate OT. Very long-term retention of basic science knowledge in doctors after graduation. Med Educ. 2011;45(4):422-30. doi:10.1111/j.1365-2923.2010.03889.x |
-| Diagnostic accuracy one week after learning: 0.52 (mechanism) vs 0.43 (symptom and disease probabilities), 36 undergraduates | Woods NN, Brooks LR, Norman GR. The value of basic science in clinical diagnosis: creating coherence among signs and symptoms. Med Educ. 2005;39(1):107-12. doi:10.1111/j.1365-2929.2004.02036.x |
-| Learning new related diseases: 0.72 (basic science first) vs 0.63 (clinical only), 51 pre-clerkship students, randomised, p = 0.05 | Mylopoulos M, Woods N. Preparing medical students for future learning using basic science instruction. Med Educ. 2014;48(7):667-73. doi:10.1111/medu.12426 |
-| Wider review: biomedical knowledge helps novices build a coherent picture of disease | Woods NN. Science is fundamental: the role of biomedical knowledge in clinical reasoning. Med Educ. 2007;41(12):1173-7. doi:10.1111/j.1365-2923.2007.02911.x |
+| 814 planned operations and 900 outpatient appointments postponed in the week of 3–9 June 2024 after the Synnovis ransomware attack; south-east London pathology at about 10% of normal capacity | NHS England London, "Synnovis ransomware cyber attack: weekly data". https://www.england.nhs.uk/london/synnovis-ransomware-cyber-attack/weekly-data/ |
+| About 795,000 Americans die or are permanently disabled each year after diagnostic error (range 598,000 to 1,023,000); five diseases account for about 39% | Newman-Toker DE et al. Burden of serious harms from diagnostic error in the USA. BMJ Qual Saf. 2024;33(2):109-120. doi:10.1136/bmjqs-2021-014130 |
+| Cognitive factors in 74% of 100 diagnostic errors; premature closure commonest; faulty knowledge uncommon; system factors in 65% | Graber ML, Franklin N, Gordon R. Diagnostic error in internal medicine. Arch Intern Med. 2005;165(13):1493-9. doi:10.1001/archinte.165.13.1493 |
+| Learning new related diseases: 0.72 (basic science first) vs 0.63, 51 pre-clerkship students, randomised | Mylopoulos M, Woods N. Med Educ. 2014;48(7):667-73. doi:10.1111/medu.12426 |
 
-The page does not claim that medicine is drifting away from mechanisms over time: none of these papers measures a trend. It says guidelines come first in practice and that pathophysiology explains them, so the page does not suggest guidance is optional.
+The caveat on the page says these figures show what is at stake and do not prove the site prevents error. Guidelines are described as the best evidence, which we follow; the mechanism explains them and helps when the usual tools are unavailable. Never present guidance as optional.
+
+## Other landing sections (round 3)
+- Systems grid: all 24 MLA systems, each card lights up in copper on hover or keyboard focus.
+- Placement pal: free account plus the Patient log (`/patient-log`; `/curiosity` still works), with the no-identifiers rule.
+- Watch the mechanism: four "Coming soon" film cards for the condition videos the editor is making.
+- Footer: education-only disclaimer in fine print.

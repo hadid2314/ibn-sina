@@ -149,9 +149,10 @@ test.describe("gastroenterology explorer", () => {
     await expect(page.locator(".my-questions li")).toHaveCount(2);
   });
 
-  test("the Curiosity page logs a tagged patient and shows what goes together", async ({ page }) => {
-    await page.goto("/curiosity");
-    await expect(page.getByRole("heading", { level: 1, name: "Curiosity" })).toBeVisible();
+  test("the Patient log page logs a tagged patient and shows what goes together", async ({ page }) => {
+    await page.goto("/patient-log");
+    await expect(page.getByRole("heading", { level: 1, name: "Patient log" })).toBeVisible();
+    await expect(page.locator("main")).not.toContainText("Ibn Sina");
     for (const note of ["A man in his 60s with jaundice and weight loss", "A woman in her 70s, painless jaundice, palpable gallbladder"]) {
       await page.locator("#log-noticed").fill(note);
       const cond = page.getByLabel("Conditions");
@@ -166,8 +167,6 @@ test.describe("gastroenterology explorer", () => {
     await page.getByRole("button", { name: "2 Patterns" }).click();
     await expect(page.locator(".pairs")).toContainText("Pancreatic cancer");
     await expect(page.locator(".pairs")).toContainText("2 times");
-    await page.getByRole("button", { name: "4 How he learned" }).click();
-    await expect(page.locator(".habit")).toHaveCount(8);
   });
 
   test("a source marker opens its claim", async ({ page }) => {
@@ -233,7 +232,7 @@ test.describe("gastroenterology explorer", () => {
     await context.close();
   });
 
-  for (const path of ["/", "/atlas", "/gastro", "/gastro/jaundice", "/gastro/jaundice#mechanism", "/gastro/jaundice#practice", "/gastro/jaundice#curiosity", "/gastro/jaundice#mind-map", "/gastro/nausea", "/curiosity", "/progress"]) {
+  for (const path of ["/", "/atlas", "/gastro", "/gastro/jaundice", "/gastro/jaundice#mechanism", "/gastro/jaundice#practice", "/gastro/jaundice#curiosity", "/gastro/jaundice#mind-map", "/gastro/nausea", "/patient-log", "/progress"]) {
     test(`no automated accessibility violations on ${path}`, async ({ page }) => {
       await page.goto(path);
       await page.waitForTimeout(1200);

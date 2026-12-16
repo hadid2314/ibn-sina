@@ -150,7 +150,7 @@ export default function Enquiry({
         </section>
       )}
       <p className="level-hint">
-        Everything you write here stays in this browser. Part of The Foundations of Pathophysiology; the questions are this project&rsquo;s own and are not attributed to Ibn Sina.
+        Everything you write here stays in this browser.
       </p>
     </div>
   );
@@ -474,7 +474,7 @@ function Diary({ book, slug }: { book: BookProps["book"]; slug: string }) {
         <h4 className="card-title">Entries for this topic ({mine.length})</h4>
         <LogList entries={mine} onDelete={(id) => updateLog((l) => l.filter((x) => x.id !== id))} />
         <p className="level-hint" style={{ marginTop: "0.6rem" }}>
-          Your whole log, across every topic, is on the <Link href="/curiosity">Curiosity</Link> page.
+          Your whole log, across every topic, is on the <Link href="/patient-log">Patient log</Link> page.
         </p>
       </section>
     </>

@@ -14,6 +14,7 @@ test.describe("landing page", () => {
     await expect(page).toHaveTitle(/The Foundations of Pathophysiology/);
     await expect(page.getByRole("heading", { level: 1, name: /Know the why\.\s*Master the what\./ })).toBeVisible();
     await expect(page.getByText(/No account needed/)).toBeVisible();
+    await expect(page.getByText(/Illustrative, not to scale/)).toHaveCount(0);
     await expect(page.getByText("Ibn Sina")).toHaveCount(0);
     await page.getByRole("main").getByRole("link", { name: "Start learning" }).first().click();
     await expect(page).toHaveURL(/\/systems$/);
@@ -21,29 +22,37 @@ test.describe("landing page", () => {
     expect(errors).toEqual([]);
   });
 
-  test("shelves link to real study pages and counts come from the content", async ({ page }) => {
+  test("every system is on the front page and lights up on hover", async ({ page }) => {
     await page.goto("/");
-    const systemsRow = page.getByRole("region", { name: "Every body system" });
-    await expect(systemsRow.getByRole("link")).toHaveCount(24);
-    const start = page.getByRole("region", { name: "Start here" });
-    await expect(start.getByRole("link")).toHaveCount(4);
-    await start.getByRole("link", { name: /Acute pancreatitis/ }).click();
-    await expect(page).toHaveURL(/\/gastro\/acute-pancreatitis$/);
+    const grid = page.locator("#systems .sys-grid");
+    await expect(grid.getByRole("link")).toHaveCount(24);
+    await expect(page.getByText("Start here")).toHaveCount(0);
+    const card = grid.getByRole("link").nth(6);
+    const before = await card.evaluate((el) => getComputedStyle(el).borderColor);
+    await card.hover();
+    await expect.poll(() => card.evaluate((el) => getComputedStyle(el).borderColor)).not.toBe(before);
+    await grid.getByRole("link", { name: /Gastrointestinal tract/ }).click();
+    await expect(page).toHaveURL(/\/systems\/gi$/);
   });
 
-  test("the problem section cites real papers by DOI and says what they cannot show", async ({ page }) => {
+  test("the problem section links every figure to its source and says what it cannot show", async ({ page }) => {
     await page.goto("/#problem");
     const problem = page.locator("#problem");
-    await expect(problem.getByRole("heading", { name: "We learn the what. We forget the why." })).toBeVisible();
-    const dois = problem.locator('a[href^="https://doi.org/10."]');
-    await expect(dois).toHaveCount(4);
-    await expect(problem.getByText(/suggest, rather than prove/)).toBeVisible();
+    await expect(problem.getByRole("heading", { name: "When the screens go dark, you are what is left." })).toBeVisible();
+    await expect(problem.locator('a[href^="https://doi.org/10."]')).toHaveCount(3);
+    await expect(problem.locator('a[href^="https://www.england.nhs.uk/"]')).toHaveCount(1);
+    await expect(problem.getByText(/do not prove that this site prevents error/)).toBeVisible();
+    await expect(problem.getByText(/Guidelines distil the best evidence, and we follow them/)).toBeVisible();
   });
 
-  test("it is free: no prices anywhere on the page", async ({ page }) => {
+  test("it is free, has a placement pal, films and an education-only disclaimer", async ({ page }) => {
     await page.goto("/");
     await expect(page.locator("main")).not.toContainText(/£|\$|€|waitlist/i);
-    await expect(page.locator("#free").getByRole("heading", { name: "Every condition. Free to learn." })).toBeVisible();
+    await expect(page.locator("#placement").getByRole("heading", { name: "See a patient. Log it. Learn why." })).toBeVisible();
+    await expect(page.locator("#placement").getByRole("link", { name: "Open the patient log" })).toHaveAttribute("href", "/patient-log");
+    await expect(page.locator("#watch").getByText("Coming soon")).toHaveCount(4);
+    await expect(page.locator(".cine-disclaimer")).toContainText("For education only.");
+    await expect(page.locator(".cine-disclaimer")).toContainText("not medical advice");
   });
 
   test("the background can be paused, and starts still for reduced motion", async ({ page }) => {

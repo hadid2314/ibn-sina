@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useState } from "react";
 import { displayName, getEntry } from "@/content/gastro/catalogue";
-import { habits, habitSources } from "@/content/curiosity/habits";
 import { useAllQuestions, useLog } from "@/lib/useLocal";
 import { BubbleStage } from "./Depth";
 import { LogForm, LogList, LogPatterns, PrivacyNote, logKeyMatches, type LogKey } from "./PatientLog";
@@ -12,11 +11,10 @@ const sections = [
   { id: "log", label: "Patient log" },
   { id: "patterns", label: "Patterns" },
   { id: "questions", label: "Open questions" },
-  { id: "habits", label: "How he learned" },
 ] as const;
 type Section = (typeof sections)[number]["id"];
 
-/** The learner's own space for discovery, across every topic. Everything stays in this browser. */
+/** The learner's patient log across every topic. Everything stays in this browser. */
 export default function CuriosityView() {
   const [log, updateLog] = useLog();
   const questions = useAllQuestions();
@@ -27,7 +25,7 @@ export default function CuriosityView() {
     const blob = new Blob([JSON.stringify({ log, questions }, null, 2)], { type: "application/json" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = "curiosity-log.json";
+    a.download = "patient-log.json";
     a.click();
     URL.revokeObjectURL(a.href);
   };
@@ -36,11 +34,11 @@ export default function CuriosityView() {
     <main id="main" className="wrap curiosity">
       <header className="hero-centre cur-hero">
         <BubbleStage icon="eye" size="md" />
-        <h1>Curiosity</h1>
-        <p className="lede">Notice something. Ask why it is like that. Log what you see on the wards, tag it, and let the patterns show you the questions nobody has answered yet.</p>
+        <h1>Patient log</h1>
+        <p className="lede">Your placement pal. Log what you see on the wards, tag it to the conditions you are learning, and let the patterns show you what to read next.</p>
       </header>
 
-      <nav aria-label="Curiosity sections">
+      <nav aria-label="Patient log sections">
         <ol className="stage-bar">
           {sections.map((s, i) => (
             <li key={s.id}>
@@ -121,51 +119,6 @@ export default function CuriosityView() {
           </>
         )}
 
-        {section === "habits" && (
-          <>
-            <h2 className="stage-title">How he learned: eight habits</h2>
-            <p className="stage-lede">
-              Each habit is drawn from Ibn Sina&rsquo;s own account or al-Juzjani&rsquo;s biography of him. Open one to see the evidence and how you might use it today. The modern advice is our interpretation, not his words.
-            </p>
-            <ol className="habits">
-              {habits.map((h, i) => (
-                <li key={h.title}>
-                  <details className="card habit">
-                    <summary>
-                      <span className="stage-n">{i + 1}</span>
-                      <span>
-                        <b>{h.title}</b>
-                        <small>{h.hook}</small>
-                      </span>
-                    </summary>
-                    <div className="habit-body">
-                      <h4>The evidence</h4>
-                      <p>{h.evidence}</p>
-                      {h.paraphrase && <p className="level-hint">{h.paraphrase}</p>}
-                      <h4>Use it today</h4>
-                      <ul className="key-points">
-                        {h.today.map((t) => (
-                          <li key={t}>{t}</li>
-                        ))}
-                      </ul>
-                    </div>
-                  </details>
-                </li>
-              ))}
-            </ol>
-            <section className="card">
-              <h3 className="card-title">Sources</h3>
-              <ul className="key-points">
-                {habitSources.map((s) => (
-                  <li key={s}>{s}</li>
-                ))}
-              </ul>
-              <p className="level-hint" style={{ marginTop: "0.5rem" }}>
-                Accounts of his life are given as he and his pupil told them. Unreviewed teaching draft.
-              </p>
-            </section>
-          </>
-        )}
       </section>
     </main>
   );

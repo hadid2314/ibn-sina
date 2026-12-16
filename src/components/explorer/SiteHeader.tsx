@@ -3,7 +3,7 @@ import { DepthField } from "./Depth";
 
 const nav = [
   { key: "systems", href: "/systems", label: "Systems" },
-  { key: "curiosity", href: "/curiosity", label: "Curiosity" },
+  { key: "curiosity", href: "/patient-log", label: "Patient log" },
   { key: "progress", href: "/progress", label: "My progress" },
   { key: "renal", href: "/renal", label: "Kidney lesson" },
   { key: "account", href: "/account", label: "Account" },

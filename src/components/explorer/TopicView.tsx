@@ -612,7 +612,7 @@ export default function TopicView({ topic, entry }: { topic: TopicPage; entry: C
             <>
               <h2>Curiosity</h2>
               <p className="panel-intro">
-                Find what nobody has explained to you yet, then go and find out: watch patients, log what you see, and look for patterns. Your log for every topic lives on the <Link href="/curiosity">Curiosity</Link> page.
+                Find what nobody has explained to you yet, then go and find out: watch patients, log what you see, and look for patterns. Your log for every topic lives on the <Link href="/patient-log">Patient log</Link> page.
               </p>
               {topic.enquiry ? <Enquiry enquiry={topic.enquiry} slug={topic.slug} title={displayName(entry)} mechanism={topic.mechanism} onClaim={openClaim} /> : <p>No enquiry written for this topic yet.</p>}
             </>

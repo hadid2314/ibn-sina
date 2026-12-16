@@ -34,7 +34,7 @@
   font: inherit;
   font-size: var(--small);
   color: var(--charcoal);
-  background: #fffdf6;
+  background: var(--vellum);
   border: 1px solid var(--rule);
   border-radius: 3px;
   padding: 0.75rem;
@@ -106,7 +106,7 @@
 /* Why pane: one replaceable, in-flow detail pane. */
 .atlas .why { margin-block: 1rem 1.5rem; }
 .atlas .why-button { font-weight: 600; }
-.atlas .why-pane { margin-top: 0.75rem; padding: 1rem 1.25rem; border: 1px solid var(--ink); border-radius: 3px; background: #fffdf6; font-size: var(--small); }
+.atlas .why-pane { margin-top: 0.75rem; padding: 1rem 1.25rem; border: 1px solid var(--ink); border-radius: 3px; background: var(--vellum); font-size: var(--small); }
 .atlas .why-pane p { margin: 0.4rem 0; }
 .atlas .why-kind { font-family: var(--sans); font-weight: 600; color: var(--copper-deep); }
 .atlas .why-chain { list-style: none; padding: 0; margin: 0.5rem 0; counter-reset: link; }
@@ -176,7 +176,7 @@
 }
 .atlas .cite[aria-expanded="true"] { background: var(--copper-deep); color: var(--parchment); border-color: var(--copper-deep); }
 .atlas .cite-note-slot:empty { display: none; }
-.atlas .cite-note { display: block; margin: 0.6rem 0 0.4rem; padding: 0.85rem 1rem; border: 1px solid var(--rule); border-radius: 3px; background: #fffdf6; font-family: var(--sans); font-size: 0.9375rem; line-height: 1.5; }
+.atlas .cite-note { display: block; margin: 0.6rem 0 0.4rem; padding: 0.85rem 1rem; border: 1px solid var(--rule); border-radius: 3px; background: var(--vellum); font-family: var(--sans); font-size: 0.9375rem; line-height: 1.5; }
 .atlas .cite-note > span { display: block; }
 .atlas .cite-note-head { display: flex !important; justify-content: space-between; align-items: center; }
 .atlas .cite-id { font-family: var(--sans); font-weight: 700; font-size: 0.875rem; color: var(--copper-deep); }

@@ -109,7 +109,7 @@
   font: 700 1rem/1.1 var(--body); color: var(--forest, #153e39);
   background: rgba(255, 255, 255, 0.75); border: 2px solid var(--forest, #153e39);
 }
-.ex .pv-btn.strong { background: var(--forest, #153e39); color: #fff; }
+.ex .pv-btn.strong { background: var(--forest, #153e39); color: var(--on-strong, #fff); }
 .ex .pv-btn[aria-pressed="true"] { background: var(--rose-tint); border-color: var(--rose); color: var(--rose); }
 .ex .pv-btn:disabled { opacity: 0.4; cursor: default; }
 .ex .pv-note { margin: 0; font-size: 0.95rem; color: var(--ink-2); }

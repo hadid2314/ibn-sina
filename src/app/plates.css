@@ -7,7 +7,7 @@
 .ex .plate-bar { display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
 .ex .plate-mode { display: inline-flex; flex-wrap: wrap; gap: 0.4rem; }
 .ex .plate-mode button { min-height: 44px; padding: 0.3rem 1rem; border-radius: 999px; border: 2px solid var(--ink); background: var(--card); font: 700 1rem var(--body); color: var(--ink); cursor: pointer; }
-.ex .plate-mode button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.ex .plate-mode button[aria-pressed="true"] { background: var(--ink); color: var(--on-strong, #fff); }
 .ex .plate-mode button.ghost { border-color: var(--line); }
 
 /* Figure and text side by side. The figure stays in view while the text changes, so nobody scrolls back up after each step. */
@@ -148,7 +148,7 @@
 /* ── Figure switch and 3D view ── */
 .ex .fig-switch { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.5rem; }
 .ex .fig-switch button { min-height: 44px; padding: 0.3rem 1rem; border-radius: 999px; border: 2px solid var(--ink); background: var(--card); font: 700 1rem var(--body); color: var(--ink); cursor: pointer; }
-.ex .fig-switch button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.ex .fig-switch button[aria-pressed="true"] { background: var(--ink); color: var(--on-strong, #fff); }
 .ex .fig-switch button.ghost { border-color: var(--line); margin-left: auto; }
 .ex .fig-switch button.ghost[aria-pressed="true"] { background: var(--green-tint); color: var(--ink); }
 .ex figure.o3 { margin: 0; background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 0.5rem; }
