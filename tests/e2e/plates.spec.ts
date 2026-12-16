@@ -44,6 +44,33 @@ test.describe("stage plates", () => {
     await expect(page.locator(".plate-controls .count")).toHaveText("Stage 4 of 13");
   });
 
+  test("the patient changes with the stage, and motion can be paused", async ({ page }) => {
+    await page.goto(url);
+    const patient = page.locator(".patient-card .patient");
+    await expect(patient).toHaveClass(/face-calm/);
+    await page.getByRole("button", { name: "Start the disease" }).click();
+    for (let i = 2; i <= 6; i++) await page.getByRole("button", { name: "Next stage" }).click();
+    await expect(patient).toHaveClass(/pose-forward/);
+    await expect(page.locator(".patient-tags")).toContainText("Pain through to the back");
+    const toggle = page.getByRole("button", { name: /(Pause|Play) motion/ });
+    const wasPaused = /is-paused/.test((await patient.getAttribute("class")) ?? "");
+    await toggle.click();
+    if (wasPaused) await expect(patient).not.toHaveClass(/is-paused/);
+    else await expect(patient).toHaveClass(/is-paused/);
+    await page.getByRole("button", { name: "Healthy", exact: true }).click();
+    await expect(patient).toHaveClass(/face-calm/);
+  });
+
+  test("3D organ view loads and follows the stage", async ({ page }) => {
+    await page.goto(url);
+    await page.getByRole("button", { name: "Start the disease" }).click();
+    await page.getByRole("button", { name: "3D organs" }).click();
+    await expect(page.locator("figure.o3 canvas")).toBeVisible({ timeout: 15000 });
+    await expect(page.locator("figure.o3 figcaption")).toContainText("stone");
+    await page.getByRole("button", { name: "Stage drawing" }).click();
+    await expect(page.locator(".plate-fig svg.plate-svg")).toBeVisible();
+  });
+
   test("has no automatic accessibility violations", async ({ page }) => {
     await page.goto(url);
     await page.getByRole("button", { name: "Start the disease" }).click();

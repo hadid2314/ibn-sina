@@ -6,7 +6,21 @@ import type { Plate, PlateStage } from "@/content/gastro/plates/acute-pancreatit
 import { LevelText, levelNames, levels } from "@/components/explorer/Levelled";
 import { kindLabel } from "@/components/explorer/Mechanism";
 import { useLevel } from "@/lib/useLocal";
+import dynamic from "next/dynamic";
 import PancreatitisArt from "./PancreatitisArt";
+import Patient from "./Patient";
+
+const Organs3D = dynamic(() => import("./Organs3D"), {
+  ssr: false,
+  loading: () => <p className="o3-loading">Loading the 3D view…</p>,
+});
+const reducedQuery = "(prefers-reduced-motion: reduce)";
+const subscribeReduced = (cb: () => void) => {
+  const m = window.matchMedia(reducedQuery);
+  m.addEventListener("change", cb);
+  return () => m.removeEventListener("change", cb);
+};
+const useReduced = () => useSyncExternalStore(subscribeReduced, () => window.matchMedia(reducedQuery).matches, () => true);
 
 const PLAY_MS = 7000;
 const narrowQuery = "(max-width: 900px)";
@@ -69,6 +83,11 @@ export default function StagePlate({ plate, nodes }: Props) {
   const [board, setBoard] = useState(false);
   const [whole, setWhole] = useState(false);
   const narrow = useNarrow();
+  const reduced = useReduced();
+  const [view, setView] = useState<"drawing" | "3d">("drawing");
+  // Motion is off by default for people who prefer reduced motion; anyone can switch it.
+  const [motionChoice, setMotionChoice] = useState<boolean | null>(null);
+  const moving = motionChoice ?? !reduced;
   const figRef = useRef<HTMLDivElement>(null);
 
   const ordered = useMemo(
@@ -145,6 +164,27 @@ export default function StagePlate({ plate, nodes }: Props) {
       {!board && (
         <section className="plate-stage" aria-label="Stage plate" onKeyDown={onKey}>
           <div className="plate-fig" ref={figRef}>
+            <div className="fig-switch" role="group" aria-label="Figure">
+              <button type="button" aria-pressed={view === "drawing"} onClick={() => setView("drawing")}>
+                Stage drawing
+              </button>
+              <button type="button" aria-pressed={view === "3d"} onClick={() => setView("3d")}>
+                3D organs
+              </button>
+              <button type="button" className="ghost" aria-pressed={!moving} onClick={() => setMotionChoice(!moving)}>
+                {moving ? "Pause motion" : "Play motion"}
+              </button>
+            </div>
+            {view === "3d" ? (
+              <figure className="o3">
+                <div className="o3-canvas" aria-hidden="true">
+                  <Organs3D focus={stage.organs} turning={moving} />
+                </div>
+                <figcaption>
+                  <b>3D view.</b> Drag to turn it. Glowing: {stage.organs.length ? stage.organs.join(", ") : "nothing yet, this is the healthy state"}. Shapes are simplified, not anatomical data. The pancreas lies at the back, in front of the spine, which is why its pain is felt in the back.
+                </figcaption>
+              </figure>
+            ) : (
             <figure>
               <Frame stage={stage} prev={prev} label={`${figNo}: ${label}`} uid={`${uid}-main`} crop={narrow && !whole} />
               {narrow && (
@@ -156,6 +196,7 @@ export default function StagePlate({ plate, nodes }: Props) {
                 <b>Fig. {figNo}</b> {label}. Schematic, not to scale. Unreviewed draft.
               </figcaption>
             </figure>
+            )}
           </div>
 
           <div className="plate-text">
@@ -177,6 +218,9 @@ export default function StagePlate({ plate, nodes }: Props) {
               </span>
             </div>
 
+            <section className="patient-card" aria-label="The patient at this stage">
+              <Patient look={stage.patient} paused={!moving} label={`Cartoon patient: ${stage.patient.tags.join(", ") || "well"}`} />
+            </section>
             <div className="card explain" aria-live="polite">
               <p className="kind-label">{current ? kindLabel[current.node.kind] : "Normal physiology"}</p>
               <h3>{label}</h3>

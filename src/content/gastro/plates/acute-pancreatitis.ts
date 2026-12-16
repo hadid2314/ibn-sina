@@ -1,5 +1,20 @@
 import type { PancreatitisLayer, Panel } from "@/components/plates/PancreatitisArt";
 
+/** How the animated patient looks at a stage. Only signs the mechanism text supports. */
+export type PatientLook = {
+  pose: "upright" | "clutch" | "forward";
+  face: "calm" | "uneasy" | "wince" | "nausea" | "unwell" | "grave";
+  skin: "normal" | "flushed" | "pale";
+  breath: "normal" | "fast";
+  pulse: "normal" | "fast";
+  props: ("pain-back" | "bowl" | "sweat" | "oxygen" | "drip" | "thermometer")[];
+  /** Small labelled tags beside the patient, at most three. */
+  tags: string[];
+};
+
+/** Which parts glow in the 3D organ view. */
+export type OrganFocus = ("stone" | "pancreas" | "duct" | "spine" | "fat" | "necrosis" | "collection" | "kidneys" | "duodenum" | "gallbladder")[];
+
 export type PlateStage = {
   /** The mechanism node this frame illustrates, or "healthy". */
   node: string;
@@ -9,6 +24,8 @@ export type PlateStage = {
   show: PancreatitisLayer[];
   /** What changed in the picture, in one or two plain sentences. Also the frame's text alternative. */
   changed: string;
+  patient: PatientLook;
+  organs: OrganFocus;
 };
 
 export type Plate = {
@@ -37,6 +54,8 @@ export const pancreatitisPlate: Plate = {
     show: ["granules", "ca-normal"],
     changed:
       "Healthy state. Bile and pancreatic juice leave through the ampulla into the duodenum. Inside each acinar cell, digestive enzymes are stored switched off as trypsinogen in granules. Blood vessels hold their plasma.",
+    patient: { pose: "upright", face: "calm", skin: "normal", breath: "normal", pulse: "normal", props: [], tags: [] },
+    organs: [],
   },
   stages: [
     {
@@ -45,6 +64,8 @@ export const pancreatitisPlate: Plate = {
       show: ["stone", "pressure", "alcohol", "granules", "ca-normal"],
       changed:
         "A gallstone lodges at the ampulla and blocks the exit of the pancreatic duct, so pressure builds behind it. Alcohol, the other common cause, acts on the acinar cells directly.",
+      patient: { pose: "upright", face: "uneasy", skin: "normal", breath: "normal", pulse: "normal", props: [], tags: ["Gallstone or alcohol"] },
+      organs: ["stone", "duct", "gallbladder"],
     },
     {
       node: "activation",
@@ -52,72 +73,96 @@ export const pancreatitisPlate: Plate = {
       show: ["stone", "alcohol", "granules", "activation", "ca-normal"],
       changed:
         "Inside the acinar cell, some trypsinogen becomes active trypsin (marked with a cross) while still inside the gland, next to a lysosome. The exact order of these early events is debated.",
+      patient: { pose: "upright", face: "uneasy", skin: "normal", breath: "normal", pulse: "normal", props: [], tags: ["Inside the cells: no signs yet"] },
+      organs: ["pancreas"],
     },
     {
       node: "autodigestion",
       focus: ["B"],
       show: ["granules", "activation", "cascade", "ca-normal"],
       changed: "Trypsin switches on other enzymes (diamonds): lipase, elastase and phospholipase A₂. They begin to digest the cell.",
+      patient: { pose: "clutch", face: "uneasy", skin: "normal", breath: "normal", pulse: "normal", props: [], tags: ["Pain starting"] },
+      organs: ["pancreas"],
     },
     {
       node: "inflammation",
       focus: ["A", "B"],
       show: ["inflamed", "granules", "activation", "injury", "ca-normal"],
       changed: "The acinar cell membrane breaks and neutrophils arrive. At organ scale the whole gland swells and inflames.",
+      patient: { pose: "clutch", face: "wince", skin: "normal", breath: "normal", pulse: "normal", props: ["pain-back"], tags: ["Upper abdomen tender"] },
+      organs: ["pancreas"],
     },
     {
       node: "enzymes-blood",
       focus: ["B", "C"],
       show: ["inflamed", "granules", "activation", "injury", "leakout", "enzymes", "ca-normal"],
       changed: "Enzymes leak out of the broken cells and reach the blood, where lipase and amylase can be measured.",
+      patient: { pose: "clutch", face: "wince", skin: "normal", breath: "normal", pulse: "normal", props: ["pain-back"], tags: ["Blood test: lipase high"] },
+      organs: ["pancreas"],
     },
     {
       node: "pain",
       focus: ["A"],
       show: ["inflamed", "nerve", "granules", "ca-normal"],
       changed: "The inflamed gland, which lies at the back of the abdomen, irritates nearby nerves. Pain is felt in the upper abdomen and through to the back.",
+      patient: { pose: "forward", face: "wince", skin: "normal", breath: "normal", pulse: "normal", props: ["pain-back"], tags: ["Pain through to the back", "Sitting forward may ease it"] },
+      organs: ["pancreas", "spine"],
     },
     {
       node: "vomiting",
       focus: ["A"],
       show: ["inflamed", "gut", "granules", "ca-normal"],
       changed: "The duodenum and stomach next to the inflamed gland slow down (a local ileus), with nausea and vomiting.",
+      patient: { pose: "forward", face: "nausea", skin: "normal", breath: "normal", pulse: "normal", props: ["bowl"], tags: ["Nausea and vomiting"] },
+      organs: ["pancreas", "duodenum"],
     },
     {
       node: "systemic",
       focus: ["B", "C"],
       show: ["inflamed", "granules", "injury", "cytokine", "cytokine-c", "ca-normal"],
       changed: "Inflammatory cells release cytokines (triangles), which travel in the blood to vessels everywhere.",
+      patient: { pose: "clutch", face: "unwell", skin: "flushed", breath: "fast", pulse: "fast", props: ["thermometer", "sweat"], tags: ["Fever", "Pulse rising"] },
+      organs: ["pancreas"],
     },
     {
       node: "leak",
       focus: ["C"],
       show: ["granules", "cytokine-c", "leak", "ca-normal"],
       changed: "Vessel walls become leaky and plasma moves out into the tissues. Circulating volume falls although total body water has not.",
+      patient: { pose: "clutch", face: "unwell", skin: "pale", breath: "fast", pulse: "fast", props: ["sweat"], tags: ["Thirsty, dry", "Blood volume falling"] },
+      organs: ["pancreas", "collection"],
     },
     {
       node: "baroreflex",
       focus: ["C"],
       show: ["granules", "leak", "heart", "ca-normal"],
       changed: "The heart beats faster to hold blood pressure while circulating volume is low. This is compensation, not the cause.",
+      patient: { pose: "clutch", face: "unwell", skin: "pale", breath: "fast", pulse: "fast", props: ["sweat"], tags: ["Fast pulse", "Blood pressure held, for now"] },
+      organs: ["pancreas"],
     },
     {
       node: "organ-failure",
       focus: ["C"],
       show: ["granules", "cytokine-c", "leak", "heart", "organs", "ca-normal"],
       changed: "If the leak outruns compensation, or inflammation injures lung capillaries, the lungs, kidneys and circulation begin to fail.",
+      patient: { pose: "upright", face: "grave", skin: "pale", breath: "fast", pulse: "fast", props: ["oxygen", "drip", "sweat"], tags: ["Low oxygen", "Little urine", "Oxygen and IV fluids (treatment)"] },
+      organs: ["pancreas", "kidneys"],
     },
     {
       node: "calcium",
       focus: ["A", "C"],
       show: ["fat", "granules", "ca-low"],
       changed: "Lipase splits the fat round the pancreas. The fatty acids bind calcium as chalky soaps, so fewer free calcium ions remain in blood.",
+      patient: { pose: "clutch", face: "unwell", skin: "normal", breath: "normal", pulse: "normal", props: [], tags: ["Blood test: calcium low"] },
+      organs: ["pancreas", "fat"],
     },
     {
       node: "local",
       focus: ["A"],
       show: ["inflamed", "necrosis", "granules", "ca-normal"],
       changed: "In some people, parts of the gland die (dark patches) and a fluid collection forms beside it over days to weeks. Either can become infected.",
+      patient: { pose: "upright", face: "uneasy", skin: "normal", breath: "normal", pulse: "normal", props: [], tags: ["Days to weeks later", "Scan: collection or necrosis"] },
+      organs: ["necrosis", "collection"],
     },
   ],
   key: [
