@@ -47,6 +47,8 @@ test.describe("stage plates", () => {
   });
 
   test("the patient changes with the stage, and motion can be paused", async ({ page }) => {
+    // Start still (reduced motion) so software-rendered CI browsers stay responsive; the toggle is still tested.
+    await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto(url);
     const card = page.locator(".patient-card");
     // The server sends the 2D figure; browsers with WebGL swap in the 3D one after loading.
@@ -66,9 +68,11 @@ test.describe("stage plates", () => {
       const before = await inside.getAttribute("aria-pressed");
       await inside.click();
       await expect(inside).not.toHaveAttribute("aria-pressed", before ?? "");
-      const label = (await toggle.textContent()) ?? "";
+      await expect(toggle).toHaveText("Play motion");
       await toggle.click();
-      await expect(toggle).not.toHaveText(label);
+      await expect(toggle).toHaveText("Pause motion");
+      await toggle.click();
+      await expect(toggle).toHaveText("Play motion");
     } else {
       const patient = card.locator(".patient");
       await expect(patient).toHaveClass(/pose-forward/);
