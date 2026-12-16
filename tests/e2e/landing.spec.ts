@@ -27,6 +27,7 @@ test.describe("landing page", () => {
     await page.goto("/");
     const grid = page.locator("#systems .sys-grid");
     await expect(grid.getByRole("link")).toHaveCount(24);
+    await expect(grid).not.toContainText(/conditions|presentations/i);
     await expect(page.getByText("Start here")).toHaveCount(0);
     const card = grid.getByRole("link").nth(6);
     // Centre the card so the fixed header cannot sit between the pointer and the card.

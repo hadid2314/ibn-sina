@@ -148,6 +148,16 @@ test.describe("gastroenterology explorer", () => {
     await expect(bd).toContainText("Troponin");
     await expect(bd.locator(".lt")).toHaveText(["Breathlessness", "Chest pain"]);
     await expect(bd).not.toContainText("Anal fissure");
+
+    // Everyday phrasing and a typo still give tags and the patient details.
+    await page.locator("#log-noticed").fill("26 yr old male , adominal bloating , past 3 days , intermittent diffuse pain ,");
+    await expect(bd.locator(".lt")).toHaveText(["Abdominal distension", "Abdominal pain"]);
+    await expect(bd).toContainText("26 years");
+    await expect(bd).toContainText("3 days");
+    await expect(bd).toContainText("intermittent");
+
+    await page.locator("#log-noticed").fill("woman with sob cp, sats 91%, HR 118, trop 340");
+    await expect(bd.locator(".lt")).toHaveText(["Breathlessness", "Chest pain"]);
     await page.getByRole("button", { name: "Save to my log" }).click();
 
     for (const note of ["A man in his 60s with jaundice and weight loss, ?pancreatic cancer", "A woman in her 70s, painless jaundice, pancreatic cancer on CT"]) {

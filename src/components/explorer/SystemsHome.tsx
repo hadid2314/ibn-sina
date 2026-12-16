@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { allEntries, conditionsIn, entrySystems, getSystem, hasStudyPage, hrefFor, mlaName, presentationsIn, systems } from "@/content/mla";
+import { allEntries, entrySystems, getSystem, hrefFor, mlaName, systems } from "@/content/mla";
 import Icon from "./Icon";
 import { BubbleStage } from "./Depth";
 
@@ -16,8 +16,6 @@ export default function SystemsHome() {
       .filter((e) => q.split(/\s+/).every((w) => `${e.title} ${mlaName(e)}`.toLowerCase().includes(w)))
       .slice(0, 40);
   }, [q]);
-  const nConditions = allEntries.filter((e) => e.kind === "condition").length;
-  const nPresentations = allEntries.length - nConditions;
 
   return (
     <>
@@ -27,9 +25,6 @@ export default function SystemsHome() {
           <h1>Choose a system</h1>
           <p className="lede" style={{ marginTop: "1rem" }}>
             Every condition and presentation that UK medical graduates are expected to know, filed by body system. Pick a system, then start from a condition or from a presentation.
-          </p>
-          <p className="meta">
-            {systems.length} systems, {nConditions} conditions and {nPresentations} presentations. Pages without a full study page are outlines for now.
           </p>
         </div>
       </div>
@@ -79,9 +74,6 @@ export default function SystemsHome() {
         ) : (
           <ul className="systems-grid">
             {systems.map((s) => {
-              const c = conditionsIn(s.slug);
-              const p = presentationsIn(s.slug);
-              const studies = [...c, ...p].filter((e) => hasStudyPage(e.slug)).length;
               return (
                 <li key={s.slug}>
                   <Link href={`/systems/${s.slug}`} className="system-tile" data-tilt>
@@ -90,10 +82,6 @@ export default function SystemsHome() {
                     </span>
                     <span className="system-text">
                       <h2>{s.short}</h2>
-                      <small>
-                        {c.length} conditions, {p.length} presentations
-                        {studies ? `, ${studies} study pages` : ""}
-                      </small>
                     </span>
                   </Link>
                 </li>

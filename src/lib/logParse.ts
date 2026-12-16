@@ -8,7 +8,7 @@ import { allEntries, getMlaEntry, mlaName } from "@/content/mla";
 
 export type Reading = { label: string; value: string };
 export type Suggestion = { slug: string; kind: "condition" | "presentation"; name: string; because: string };
-export type Breakdown = { obs: Reading[]; bloods: Reading[]; seen: string; suggestions: Suggestion[] };
+export type Breakdown = { patient: Reading[]; obs: Reading[]; bloods: Reading[]; seen: string; suggestions: Suggestion[] };
 
 const num = String.raw`(\d+(?:\.\d+)?)`;
 
@@ -63,6 +63,14 @@ const WORD = "(?:very\\s+)?(?:high|low|raised|elevated|normal|deranged|up|down|p
 
 /** Common ward shorthand and words, mapped to content map slugs. Order does not matter. */
 const SHORTHAND: [RegExp, string][] = [
+  [/\b(bloat(ing|ed)?|distended|distension|swollen (abdomen|tummy|belly))\b/i, "abdominal-distension"],
+  [/\b(abdo(minal|men)?|tummy|stomach|belly)\b[^.;\n]{0,70}\bpains?\b/i, "abdominal-pain"],
+  [/\b(pains?|ache|cramps?)\b[^.;\n]{0,30}\b(abdo(minal|men)?|tummy|stomach|belly)\b/i, "abdominal-pain"],
+  [/\b(constipat(ed|ion)|not opened (his|her|their) bowels)\b/i, "constipation-presentation"],
+  [/\b(change in bowel habit|bowel habit change)\b/i, "bowel-habit-change"],
+  [/\b(dysuria|burning (when|on) (passing urine|peeing)|frequency|urgency)\b/i, "urinary-symptoms"],
+  [/\b(night sweats)\b/i, "night-sweats"],
+  [/\b(loss of appetite|reduced appetite|anorexia)\b/i, "appetite-change"],
   [/\b(sob|sobo[e]?|breathless(ness)?|short of breath|dyspno[e]?a)\b/i, "breathlessness"],
   [/\b(cp|chest pain|central chest pain|chest tightness)\b/i, "chest-pain"],
   [/\b(abdo(minal)? pain|epigastric pain|ruq pain|luq pain|rif pain|lif pain|abdo pain)\b/i, "abdominal-pain"],
@@ -132,6 +140,50 @@ const SHORTHAND: [RegExp, string][] = [
 
 const STOP = new Set(["shock", "falls", "cough", "fever", "labour", "anaemia", "jaundice", "vaccination", "burns", "abscess", "obesity"]);
 
+/** Clinical words, to read past typing slips such as "adominal" or "breathlesness". */
+const EXTRA = "abdominal abdomen bloating bloated distension distended breathless breathlessness vomiting nausea diarrhoea constipation jaundice haematemesis melaena palpitations headache confusion seizure dizziness weakness numbness tingling swelling oedema cough wheeze haemoptysis fever rigors sweats weight appetite fatigue lethargy chest epigastric tenderness guarding dysphagia dyspnoea syncope collapse pneumonia sepsis pancreatitis appendicitis cholecystitis gallstones diverticulitis obstruction haematuria dysuria frequency urgency retention itching pruritus tachycardia hypotension hypertension intermittent constant diffuse localised radiating sudden gradual";
+const VOCAB = new Set([...EXTRA.split(" "), ...allEntries.flatMap((e) => mlaName(e).toLowerCase().split(/[^a-z]+/))].filter((w) => w.length >= 5));
+function close(a: string, b: string, max: number) {
+  if (Math.abs(a.length - b.length) > max) return false;
+  const d = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
+  for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++)
+    for (let j = 1; j <= b.length; j++) {
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+    }
+  return d[a.length][b.length] <= max;
+}
+/** Replaces near-misses of clinical words with the word itself. Short words are left alone. */
+export function tidy(text: string) {
+  return text.replace(/[A-Za-z]{5,}/g, (w) => {
+    const lw = w.toLowerCase();
+    if (VOCAB.has(lw)) return w;
+    const max = lw.length >= 9 ? 2 : 1;
+    for (const v of VOCAB) if (v[0] === lw[0] && close(lw, v, max)) return v;
+    return w;
+  });
+}
+
+const NUMWORD: Record<string, string> = { a: "1", an: "1", one: "1", two: "2", three: "3", four: "4", five: "5", six: "6", seven: "7", few: "a few", several: "several" };
+function findPatient(text: string): Reading[] {
+  const out: Reading[] = [];
+  const age =
+    text.match(/\b(\d{1,3})\s*(?:-|\s)?(?:yrs?|years?|y)(?:\s*\/?\s*o(?:ld)?)?\b/i) ??
+    text.match(/\baged?\s*(\d{1,3})\b/i) ??
+    text.match(/\b(\d{1,3})\s*(?:m|f)\b/i);
+  const decade = text.match(/\bin (?:his|her|their) (\d0)s\b/i);
+  if (age) out.push({ label: "Age", value: `${age[1]} years` });
+  else if (decade) out.push({ label: "Age", value: `${decade[1]}s` });
+  const sex = text.match(/\b(male|man|gentleman|boy|female|woman|lady|girl)\b/i) ?? text.match(/\b\d{1,3}\s*(m|f)\b/i);
+  if (sex) out.push({ label: "Sex", value: /^(f|female|woman|lady|girl)$/i.test(sex[1]) ? "Female" : "Male" });
+  const dur = text.match(/\b(?:past|last|for|over)\s+(a|an|one|two|three|four|five|six|seven|few|several|\d+)\s+(hours?|hrs?|days?|weeks?|wks?|months?|years?)\b/i) ?? text.match(/\b(\d+)\s*(hours?|hrs?|days?|weeks?|wks?|months?)\s*(?:hx|history|ago)\b/i);
+  if (dur) out.push({ label: "Duration", value: `${NUMWORD[dur[1].toLowerCase()] ?? dur[1]} ${dur[2].replace(/^hrs?$/i, "hours").replace(/^wks?$/i, "weeks")}` });
+  const pattern = text.match(/\b(intermittent|constant|colicky|sudden(?: onset)?|gradual(?: onset)?|worse after food|after (?:a )?fatty meal|radiat(?:es|ing) to the back)\b/i);
+  if (pattern) out.push({ label: "Pattern", value: pattern[1].toLowerCase() });
+  return out;
+}
+
 function findObs(text: string): Reading[] {
   const out: Reading[] = [];
   for (const o of OBS) {
@@ -167,8 +219,10 @@ function findNamed(text: string): Suggestion[] {
 }
 
 export function breakdown(text: string): Breakdown {
-  const t = text.trim();
-  if (!t) return { obs: [], bloods: [], seen: "", suggestions: [] };
+  const raw = text.trim();
+  if (!raw) return { patient: [], obs: [], bloods: [], seen: "", suggestions: [] };
+  const t = tidy(raw);
+  const patient = findPatient(t);
   const obs = findObs(t);
   const bloods = findBloods(t);
   const seen = new Map<string, Suggestion>();
@@ -178,5 +232,5 @@ export function breakdown(text: string): Breakdown {
     if (m && e && !seen.has(slug)) seen.set(slug, { slug, kind: e.kind, name: mlaName(e), because: `you wrote "${m[0]}"` });
   }
   for (const s of findNamed(t)) if (!seen.has(s.slug)) seen.set(s.slug, s);
-  return { obs, bloods, seen: t, suggestions: [...seen.values()] };
+  return { patient, obs, bloods, seen: raw, suggestions: [...seen.values()] };
 }

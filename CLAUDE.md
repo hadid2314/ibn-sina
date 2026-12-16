@@ -1,6 +1,6 @@
 # The Foundations of Pathophysiology
 
-Site name since 2026-12-16 (formerly "The Ibn Sina Method"; the repo keeps the old name). The Curiosity page is now the Patient log (`/patient-log`, `/curiosity` kept as an alias) and no longer mentions Ibn Sina. The whole site uses a dark theme on screen (tokens at the end of `explorer.css` and `atlas.css`); drawings and 3D scenes keep their light paper, and print stays light.
+Site name since 2026-12-16 (formerly "The Ibn Sina Method"; the repo keeps the old name). The Curiosity page is now the Patient log (`/patient-log`; `/curiosity` redirects there) and no longer mentions Ibn Sina. The whole site uses a dark theme on screen (tokens in the "Calm (round 5)" blocks at the end of `explorer.css` and `landing.css`); drawings and 3D scenes keep their light paper, and print stays light.
 
 Private prototype of an interactive pathophysiology atlas and future illustrated textbook, by a final-year UK medical student (the founding editor). The full brief is `docs/brief.md`; read the sections relevant to a task before starting it.
 
