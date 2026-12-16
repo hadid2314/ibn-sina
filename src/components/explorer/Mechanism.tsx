@@ -70,6 +70,8 @@ type Props = {
   onClaim: (id: string) => void;
   /** Where the reader came from (a Why? link), so they can go straight back. */
   back?: { label: string; onBack: () => void };
+  /** Told which step is selected, so a figure elsewhere (the 3D patient) can follow it. */
+  onStep?: (nodeId: string) => void;
 };
 
 /**
@@ -84,6 +86,7 @@ export default function Mechanism({
   initialFocus,
   onClaim,
   back,
+  onStep,
 }: Props) {
   const focusIndex = initialFocus
     ? nodes.findIndex((n) => n.id === initialFocus)
@@ -151,6 +154,9 @@ export default function Mechanism({
   );
 
   const current = nodes.find((n) => n.id === selected) ?? nodes[0];
+  useEffect(() => {
+    onStep?.(selected);
+  }, [selected, onStep]);
   const next = nodes[revealed];
   const done = revealed >= nodes.length;
 

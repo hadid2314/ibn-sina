@@ -6,6 +6,7 @@ import type { Plate, PlateStage } from "@/content/gastro/plates/acute-pancreatit
 import { LevelText, levelNames, levels } from "@/components/explorer/Levelled";
 import { kindLabel } from "@/components/explorer/Mechanism";
 import { useLevel } from "@/lib/useLocal";
+import { useReduced, useWebgl } from "@/lib/browserCaps";
 import dynamic from "next/dynamic";
 import PancreatitisArt from "./PancreatitisArt";
 import Patient from "./Patient";
@@ -18,24 +19,6 @@ const Patient3D = dynamic(() => import("@/components/patient3d/Patient3D"), {
   ssr: false,
   loading: () => <p className="o3-loading">Loading the 3D patient…</p>,
 });
-const webglOk = () => {
-  try {
-    const c = document.createElement("canvas");
-    return !!(c.getContext("webgl2") || c.getContext("webgl"));
-  } catch {
-    return false;
-  }
-};
-const noop = () => () => {};
-const useWebgl = () => useSyncExternalStore(noop, webglOk, () => false);
-const reducedQuery = "(prefers-reduced-motion: reduce)";
-const subscribeReduced = (cb: () => void) => {
-  const m = window.matchMedia(reducedQuery);
-  m.addEventListener("change", cb);
-  return () => m.removeEventListener("change", cb);
-};
-const useReduced = () => useSyncExternalStore(subscribeReduced, () => window.matchMedia(reducedQuery).matches, () => true);
-
 const PLAY_MS = 7000;
 const narrowQuery = "(max-width: 900px)";
 const subscribeNarrow = (cb: () => void) => {

@@ -96,4 +96,24 @@ test.describe("stage plates", () => {
     await page.getByRole("button", { name: "Start the disease" }).click();
     await expectNoA11yViolations(page);
   });
+
+test.describe("3D patient on the study page", () => {
+  test("the Overview shows the patient with its own stage buttons, and the Mechanism tab follows the map", async ({ page }, info) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/gastro/acute-pancreatitis");
+    const viewer = page.locator(".patient-viewer").first();
+    await expect(viewer).toBeVisible();
+    await expect(viewer.locator(".pv-count")).toHaveText("Healthy");
+    await viewer.getByRole("button", { name: "Next stage of the patient" }).click();
+    await viewer.getByRole("button", { name: "Next stage of the patient" }).click();
+    await expect(viewer.locator(".pv-count")).toHaveText("Stage 2 of 13");
+    await viewer.getByRole("button", { name: "Healthy" }).click();
+    await expect(viewer.locator(".pv-count")).toHaveText("Healthy");
+    if (info.project.name === "mobile") return; // the map-side patient shows on wide screens only
+    await page.getByRole("button", { name: "Mechanism", exact: true }).first().click();
+    const side = page.locator(".pv-side .patient-viewer");
+    await expect(side.locator(".pv-count")).toHaveText("Stage 1 of 13");
+    await expect(side.getByRole("button", { name: "Next stage of the patient" })).toHaveCount(0);
+  });
+});
 });

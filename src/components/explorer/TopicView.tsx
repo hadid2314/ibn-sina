@@ -16,6 +16,7 @@ import Mechanism, { kindLabel } from "./Mechanism";
 import MindMap from "./MindMap";
 import Practice from "./Practice";
 import { plates } from "@/content/gastro/plates";
+import PatientViewer from "@/components/patient3d/PatientViewer";
 
 const tabs = [
   { id: "overview", label: "Overview" },
@@ -125,6 +126,7 @@ export default function TopicView({ topic, entry }: { topic: TopicPage; entry: C
   const [cameFrom, setCameFrom] = useState<{ tab: TabId; anchor: string } | null>(null);
   const [shownAnswers, setShownAnswers] = useState<Set<number>>(new Set());
   const [allSteps, setAllSteps] = useState(false);
+  const [mechStep, setMechStep] = useState<string | null>(null);
   const showClaims = level !== "beginner";
   const overlay = topic.levels ?? {};
   const lv = (t: string) => (level === "student" ? t : (overlay[t]?.[level] ?? t));
@@ -363,13 +365,17 @@ export default function TopicView({ topic, entry }: { topic: TopicPage; entry: C
                 ) : null}
               </div>
               <aside className="stack">
-                <figure className="patient-slot">
-                  <BubbleStage icon={entry.icon} size="md" />
-                  <figcaption>
-                    <b>The patient, in 3D</b>
-                    <span>A model of the patient you can turn, showing what changes in their body, will appear here.</span>
-                  </figcaption>
-                </figure>
+                {plates[topic.slug] ? (
+                  <PatientViewer plate={plates[topic.slug]} nodes={topic.mechanism} labelFor={lv} stagesHref={`/gastro/${topic.slug}/stages`} />
+                ) : (
+                  <figure className="patient-slot">
+                    <BubbleStage icon={entry.icon} size="md" />
+                    <figcaption>
+                      <b>The patient, in 3D</b>
+                      <span>A model of the patient you can turn, showing what changes in their body, will appear here.</span>
+                    </figcaption>
+                  </figure>
+                )}
                 <div className="card ink">
                   <h3>Key points</h3>
                   <ul className="key-points">
@@ -427,14 +433,33 @@ export default function TopicView({ topic, entry }: { topic: TopicPage; entry: C
                   <Link href={`/gastro/${topic.slug}/stages`}>See each stage drawn as a picture</Link>
                 </p>
               )}
-              <Mechanism
-                key={`${focus.nonce}-${level === "advanced" ? "a" : "b"}`}
-                nodes={topic.mechanism}
-                level={level}
-                initialFocus={focus.id}
-                onClaim={openClaim}
-                back={cameFrom ? { label: tabs.find((t) => t.id === cameFrom.tab)?.label ?? "where you were", onBack: goBack } : undefined}
-              />
+              {plates[topic.slug] ? (
+                <div className="mech-with-patient">
+                  <div>
+                  <Mechanism
+                    key={`${focus.nonce}-${level === "advanced" ? "a" : "b"}`}
+                    nodes={topic.mechanism}
+                    level={level}
+                    initialFocus={focus.id}
+                    onClaim={openClaim}
+                    onStep={setMechStep}
+                    back={cameFrom ? { label: tabs.find((t) => t.id === cameFrom.tab)?.label ?? "where you were", onBack: goBack } : undefined}
+                  />
+                  </div>
+                  <div className="pv-side">
+                    <PatientViewer plate={plates[topic.slug]} nodes={topic.mechanism} labelFor={lv} nodeId={mechStep} />
+                  </div>
+                </div>
+              ) : (
+                <Mechanism
+                  key={`${focus.nonce}-${level === "advanced" ? "a" : "b"}`}
+                  nodes={topic.mechanism}
+                  level={level}
+                  initialFocus={focus.id}
+                  onClaim={openClaim}
+                  back={cameFrom ? { label: tabs.find((t) => t.id === cameFrom.tab)?.label ?? "where you were", onBack: goBack } : undefined}
+                />
+              )}
             </>
           )}
 

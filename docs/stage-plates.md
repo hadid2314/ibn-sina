@@ -40,3 +40,5 @@ Ours, original and free:
 - Falls back to the 2D cartoon (`Patient.tsx`) where WebGL is missing. Motion pauses with "Pause motion" and is off by default with reduced motion (rendering then runs on demand only).
 - Reuse for another condition: add `patientOrgans` (organ id, label, colour, path points in body coordinates, radius, optional `onlyWhenFocused`) to the condition's plate, and give each stage a `patient` look and an `organs` list. No new drawing code is needed unless a new prop is.
 - Organ positions are schematic. A clinician or medical illustrator should check them before public use.
+- On study pages (`/gastro/<slug>`), `PatientViewer` shows the 3D patient in the Overview with its own Healthy/Back/Next buttons, and beside the map in the Mechanism tab (wide screens), where it follows the selected box through Mechanism's `onStep`. Topics without a plate keep the placeholder.
+- 3D labels go through `TagLayer` (`Tag3D` inside `TagStage`), not drei's `Html` directly: drei's default target is the canvas wrapper React owns, which threw "removeChild" on unmount in production builds.

@@ -1,0 +1,129 @@
+/* Patient figures (2D fallback and 3D), shared by the stages page and the study page. */
+.o3-tag { display: inline-block; white-space: nowrap; font: 700 14px var(--body); color: var(--ink); background: rgba(255, 255, 255, 0.88); border: 1.5px solid var(--line); border-radius: 999px; padding: 2px 8px; pointer-events: none; }
+.o3-tag.hot { color: #fff; background: var(--rose); border-color: var(--rose); }
+
+/* ── Animated patient ── */
+.ex .patient-card { background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 0.6rem 0.8rem; }
+.ex .patient { display: grid; grid-template-columns: minmax(150px, 210px) minmax(0, 1fr); gap: 0.8rem; align-items: center; }
+.ex .patient-turn { perspective: 700px; }
+.ex .patient svg { display: block; width: 100%; height: auto; transform-style: preserve-3d; animation: pt-sway 9s ease-in-out infinite; }
+.ex .patient-tags { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; }
+.ex .patient-tags li { font: 700 1.05rem/1.25 var(--body); padding: 0.35rem 0.7rem; border-left: 5px solid var(--rose); background: var(--rose-tint); border-radius: 6px; }
+.patient .pt-shadow { fill: rgba(16, 35, 31, 0.12); }
+.patient .pt-gown { fill: #7fb3ab; stroke: #2f6b62; stroke-width: 3; }
+.patient .pt-collar { fill: none; stroke: #2f6b62; stroke-width: 3; }
+.patient .pt-dot { fill: #2f6b62; opacity: 0.35; }
+.patient .pt-skin { fill: #c98e6b; stroke: #8a5a3c; stroke-width: 2.5; transition: fill 500ms; }
+.patient.skin-flushed .pt-skin { fill: #d27e62; }
+.patient.skin-pale .pt-skin { fill: #dcc3b2; }
+.patient .pt-hair { fill: #3a2a22; }
+.patient .pt-arm { fill: none; stroke: #c98e6b; stroke-width: 22; stroke-linecap: round; transition: stroke 500ms; }
+.patient.skin-pale .pt-arm { stroke: #dcc3b2; }
+.patient .pt-hand { fill: #c98e6b; stroke: #8a5a3c; stroke-width: 2; }
+.patient.skin-pale .pt-hand { fill: #dcc3b2; }
+.patient .pt-ink { fill: #241a16; }
+.patient .pt-line-ink { fill: none; stroke: #241a16; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+.patient .pt-green { fill: #8bbf6a; opacity: 0.7; }
+.patient .pt-flush { fill: #d8545f; opacity: 0; transition: opacity 500ms; }
+.patient.skin-flushed .pt-flush { opacity: 0.45; }
+.patient .pt-pain { fill: var(--rose); stroke: var(--crimson); stroke-width: 2; opacity: 0.6; animation: pt-throb 1.6s ease-in-out infinite; }
+.patient .pt-arrow { fill: none; stroke: var(--rose); stroke-width: 4; stroke-dasharray: 8 6; }
+.patient .pt-painlines { animation: pt-throb 1.6s ease-in-out infinite; }
+.patient .pt-bowl { fill: #b9c3c0; stroke: #5d6966; stroke-width: 3; }
+.patient .pt-mask { fill: rgba(150, 210, 190, 0.55); stroke: #2f6b62; stroke-width: 2.5; }
+.patient .pt-line { fill: none; stroke: #8fb3c9; stroke-width: 4; }
+.patient .pt-stand { fill: none; stroke: #8d9693; stroke-width: 5; }
+.patient .pt-bag { fill: #dbeef7; stroke: #5d8aa3; stroke-width: 3; }
+.patient .pt-therm { fill: #fff; stroke: #5d6966; stroke-width: 2; }
+.patient .pt-therm-bulb { fill: var(--rose); }
+.patient .pt-sweat path { fill: #8ec3ea; stroke: #2a5885; stroke-width: 1.5; animation: pt-drip 1.8s ease-in infinite; }
+.patient .pt-heart path { fill: var(--rose); transform-box: fill-box; transform-origin: center; animation: pt-beat 1s ease-in-out infinite; }
+.patient.pulse-fast .pt-heart path { animation-duration: 0.5s; }
+.patient .pt-backlabel { font: 800 17px var(--body); fill: var(--rose); paint-order: stroke; stroke: #fff; stroke-width: 4px; }
+.patient .pt-small { font: 700 14px var(--body); fill: var(--ink-2); }
+
+/* faces: only the current one shows */
+.patient [class^="f-"] { display: none; }
+.patient.face-calm .f-calm, .patient.face-uneasy .f-uneasy, .patient.face-wince .f-wince,
+.patient.face-nausea .f-nausea, .patient.face-unwell .f-unwell, .patient.face-grave .f-grave { display: inline; }
+
+/* posture */
+.patient .pt-arms-clutch { display: none; }
+.patient.pose-clutch .pt-arms-down, .patient.pose-forward .pt-arms-down { display: none; }
+.patient.pose-clutch .pt-arms-clutch, .patient.pose-forward .pt-arms-clutch { display: inline; }
+.patient .pt-body, .patient .pt-head { transform-box: view-box; transition: transform 600ms var(--ease); }
+.patient.pose-forward .pt-head { transform: translate(0, 18px); }
+.patient.pose-forward .pt-torso { transform: translate(0, 8px) scale(1, 0.97); transform-origin: 160px 370px; }
+.patient .pt-torso { transform-box: view-box; transform-origin: 160px 370px; animation: pt-breathe 4s ease-in-out infinite; }
+.patient.breath-fast .pt-torso { animation-duration: 1.5s; }
+.patient.pose-forward .pt-torso { animation-name: pt-breathe-forward; }
+
+@keyframes pt-breathe { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.012, 1.022); } }
+@keyframes pt-breathe-forward { 0%, 100% { transform: translate(0, 8px) scale(1, 0.97); } 50% { transform: translate(0, 8px) scale(1.012, 0.99); } }
+@keyframes pt-beat { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.22); } 30% { transform: scale(1); } }
+@keyframes pt-throb { 0%, 100% { opacity: 0.6; } 50% { opacity: 0.95; } }
+@keyframes pt-drip { 0% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(26px); opacity: 0; } }
+@keyframes pt-sway { 0%, 100% { transform: rotateY(-7deg); } 50% { transform: rotateY(7deg); } }
+
+.patient.is-paused *, .patient.is-paused svg { animation-play-state: paused !important; }
+@media (prefers-reduced-motion: reduce) {
+  .patient .pt-body, .patient .pt-head { transition: none; }
+}
+@media (max-width: 900px) {
+  .ex .patient { grid-template-columns: 140px minmax(0, 1fr); }
+}
+@media print {
+  .ex .patient-card, .ex .patient-viewer { display: none; }
+}
+
+/* ── 3D patient ── */
+.ex .patient3d { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 0.8rem; align-items: center; }
+.ex .p3-canvas { height: 400px; border-radius: 12px; background: radial-gradient(circle at 50% 40%, #fff 0%, #f1f4f0 70%); cursor: grab; touch-action: pan-y; }
+.ex .p3-side { display: grid; gap: 0.6rem; align-content: start; }
+@media (max-width: 900px) {
+  .ex .patient3d { grid-template-columns: minmax(0, 1fr); }
+  .ex .p3-canvas { height: 340px; }
+}
+
+/* ── Compact patient viewer for study pages ── */
+.ex .patient-viewer {
+  margin: 0; padding: 1rem 1rem 1.1rem; border-radius: 28px;
+  background: var(--glass, #fff); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
+  border: 1px solid var(--glass-edge, #ddd); box-shadow: var(--lift);
+  display: grid; gap: 0.55rem;
+}
+.ex .pv-head { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; }
+.ex .pv-head b { font: 800 1.35rem/1.1 var(--display); }
+.ex .pv-count { font: 700 0.95rem var(--body); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.ex .pv-title { margin: 0; font: 700 1.05rem/1.3 var(--body); min-height: 2.6em; }
+.ex .pv-canvas { height: 340px; border-radius: 20px; overflow: hidden; background: radial-gradient(circle at 50% 38%, #fff 0%, #eef3f0 72%); cursor: grab; touch-action: pan-y; }
+.ex .pv-canvas:active { cursor: grabbing; }
+.ex .pv-loading { display: grid; place-items: center; height: 100%; margin: 0; color: var(--ink-2); }
+.ex .patient-viewer .patient { grid-template-columns: minmax(120px, 180px); justify-content: center; }
+.ex .patient-viewer .patient .patient-tags { display: none; }
+.ex .pv-tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.ex .pv-tags li { font: 700 0.95rem/1.2 var(--body); padding: 0.3rem 0.65rem; border-radius: 999px; background: var(--rose-tint); color: var(--crimson, #7a1f33); }
+.ex .pv-controls { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.ex .pv-btn {
+  min-height: 44px; padding: 0.4rem 0.9rem; border-radius: 999px; cursor: pointer;
+  font: 700 1rem/1.1 var(--body); color: var(--forest, #153e39);
+  background: rgba(255, 255, 255, 0.75); border: 2px solid var(--forest, #153e39);
+}
+.ex .pv-btn.strong { background: var(--forest, #153e39); color: #fff; }
+.ex .pv-btn[aria-pressed="true"] { background: var(--rose-tint); border-color: var(--rose); color: var(--rose); }
+.ex .pv-btn:disabled { opacity: 0.4; cursor: default; }
+.ex .pv-note { margin: 0; font-size: 0.95rem; color: var(--ink-2); }
+
+/* In the Mechanism tab: the patient sits beside the map and stays in view on wide screens. */
+.ex .mech-with-patient { display: grid; gap: 1rem; }
+/* Narrow screens: the map alone (the Overview has the patient), to keep scrolling down. */
+.ex .mech-with-patient > .pv-side { display: none; }
+@media (min-width: 1100px) {
+  .ex .mech-with-patient { grid-template-columns: minmax(0, 1fr) 290px; align-items: start; }
+  .ex .mech-with-patient > .pv-side { display: block; position: sticky; top: 1rem; }
+  .ex .mech-with-patient .pv-canvas { height: 280px; }
+  .ex .mech-with-patient .pv-title { min-height: 0; }
+}
+@media print {
+  .ex .patient-viewer { display: none !important; }
+}

@@ -1,5 +1,6 @@
 "use client";
 
+import "@/components/patient3d/patient.css";
 import type { PatientLook } from "@/content/gastro/plates/acute-pancreatitis";
 
 /**
