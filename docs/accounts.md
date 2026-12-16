@@ -86,3 +86,6 @@ The caveat on the page says these figures show what is at stake and do not prove
 - Placement pal: free account plus the Patient log (`/patient-log`; `/curiosity` still works), with the no-identifiers rule.
 - Watch the mechanism: four "Coming soon" film cards for the condition videos the editor is making.
 - Footer: education-only disclaimer in fine print.
+
+## Saving progress and the patient log to an account
+Signed-in readers' progress, patient log, Curiosity notebook and level are copied to the `user_store` table (one row per item, row-level security so each reader sees only their own). Migration: `supabase/migrations/20261216230000_user_store.sql`; apply it to the hosted project before switching accounts on (`npx supabase db push`). Logic in `src/lib/sync.ts`: an item untouched in this browser since the last sync takes the account copy; otherwise the two are merged (log entries by id, progress topics by latest review). Tested end to end against a local stack in `tests/e2e/auth-local.spec.ts`.
