@@ -13,6 +13,7 @@
     "check:refs:fixture": "python3 tools/evidence/check_refs.py tests/fixtures/evidence-broken.json"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.21.0",
     "@citation-js/core": "^0.9.0",
     "@citation-js/plugin-bibtex": "^0.9.0",
     "@citation-js/plugin-csl": "^0.9.0",

@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import { Alegreya, Atkinson_Hyperlegible_Next } from "next/font/google";
+import { Alegreya, Atkinson_Hyperlegible_Next, League_Spartan } from "next/font/google";
 import "katex/dist/katex.min.css";
 import "./globals.css";
 import "./atlas.css";
+import "./explorer.css";
 
 /*
  * Type, chosen for this atlas (both SIL Open Font License 1.1, self-hosted by next/font at build time):
@@ -11,9 +12,12 @@ import "./atlas.css";
  *   Latin and Greek subsets cover π, σ and Δ in the text.
  * - Atkinson Hyperlegible Next (Braille Institute): drawn so that 1, l and I, and 0 and O, never collide.
  *   Used for controls, plate labels and laboratory values, where a misread character changes meaning.
+ * - League Spartan (The League of Moveable Type, SIL Open Font License 1.1): a heavy geometric sans for
+ *   the explorer's titles, tabs and scores, chosen by the editor for big, bold, readable headings.
  */
 const serif = Alegreya({ variable: "--font-serif", subsets: ["latin", "latin-ext", "greek"], weight: "variable", style: ["normal", "italic"] });
 // next/font has no fallback metrics for this family yet, so it skips the size-adjusted fallback.
+const display = League_Spartan({ variable: "--font-display", subsets: ["latin", "latin-ext"], weight: "variable" });
 const sans = Atkinson_Hyperlegible_Next({ variable: "--font-sans", subsets: ["latin", "latin-ext"], weight: "variable", style: ["normal", "italic"], adjustFontFallback: false });
 
 export const metadata: Metadata = {
@@ -24,8 +28,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-GB" className={`${serif.variable} ${sans.variable}`}>
-      <body>{children}</body>
+    <html lang="en-GB" className={`${serif.variable} ${sans.variable} ${display.variable}`} suppressHydrationWarning>
+      <body suppressHydrationWarning>{children}</body>
     </html>
   );
 }
