@@ -2,7 +2,7 @@ import Link from "next/link";
 import { DepthField } from "./Depth";
 
 const nav = [
-  { key: "gastro", href: "/gastro", label: "Gastroenterology" },
+  { key: "systems", href: "/systems", label: "Systems" },
   { key: "curiosity", href: "/curiosity", label: "Curiosity" },
   { key: "progress", href: "/progress", label: "My progress" },
   { key: "renal", href: "/renal", label: "Kidney lesson" },
@@ -10,7 +10,9 @@ const nav = [
 ] as const;
 
 /** Shared header for the explorer pages. Only links to pages that exist. */
-export default function SiteHeader({ current }: { current?: (typeof nav)[number]["key"] }) {
+export default function SiteHeader({ current: given }: { current?: (typeof nav)[number]["key"] | "gastro" }) {
+  // The gastroenterology explorer sits inside Systems.
+  const current = given === "gastro" ? "systems" : given;
   return (
     <header className="site-head">
       <DepthField />
