@@ -4,6 +4,7 @@ import { catalogue } from "@/content/gastro/catalogue";
 import { studySlugs } from "@/content/gastro/topics";
 import SiteHeader, { SiteFoot } from "@/components/explorer/SiteHeader";
 import Icon from "@/components/explorer/Icon";
+import { conditions as mlaConditions, presentations as mlaPresentations, systems as mlaSystems } from "@/content/mla";
 import { BubbleStage } from "@/components/explorer/Depth";
 
 export const metadata: Metadata = {
@@ -32,7 +33,17 @@ export default function AtlasHome() {
         </div>
         <ul className="specialties">
           <li>
-            <Link href="/gastro" className="specialty main" data-tilt>
+            <Link href="/systems" className="specialty main" data-tilt>
+              <Icon name="blood" size={64} />
+              <h2>Every body system</h2>
+              <p>
+                All {mlaSystems.length} systems on the UKMLA content map, with search across {mlaConditions.length} conditions and {mlaPresentations.length}{" "}
+                presentations.
+              </p>
+            </Link>
+          </li>
+          <li>
+            <Link href="/gastro" className="specialty" data-tilt>
               <Icon name="stomach" size={64} />
               <h2>Gastroenterology</h2>
               <p>

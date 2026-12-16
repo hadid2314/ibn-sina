@@ -92,7 +92,7 @@ export default function AuthPanel({ mode }: { mode: Mode }) {
       {off ? (
         <p className="cine-msg" role="status" style={{ marginTop: "1.5rem" }}>
           <b>Accounts are not switched on in this preview yet.</b> Everything in the atlas works without one.{" "}
-          <Link href="/atlas" style={{ color: "var(--copper-2)", fontWeight: 700 }}>
+          <Link href="/systems" style={{ color: "var(--copper-2)", fontWeight: 700 }}>
             Enter the atlas
           </Link>
         </p>

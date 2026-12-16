@@ -3,6 +3,7 @@ import Link from "next/link";
 import { catalogue, displayName, getEntry, regionLabel } from "@/content/gastro/catalogue";
 import { studySlugs } from "@/content/gastro/topics";
 import type { CatalogueEntry } from "@/content/gastro/types";
+import { conditions as mlaConditions, conditionsIn, presentations as mlaPresentations, systems } from "@/content/mla";
 import Icon from "@/components/explorer/Icon";
 import { DepthField } from "@/components/explorer/Depth";
 import HeroScene from "@/components/landing/HeroScene";
@@ -22,6 +23,26 @@ const presentations = catalogue.filter((e) => e.kind === "presentation");
 const full = new Set(studySlugs);
 const startHere = studySlugs.map((s) => getEntry(s)).filter((e): e is CatalogueEntry => Boolean(e));
 const byFullFirst = (list: CatalogueEntry[]) => [...list].sort((a, b) => Number(full.has(b.slug)) - Number(full.has(a.slug)));
+
+function SystemTile({ slug, short, icon, blurb }: { slug: string; short: string; icon: CatalogueEntry["icon"]; blurb: string }) {
+  const n = conditionsIn(slug).length;
+  return (
+    <li className="cine-tile-li">
+      <Link href={`/systems/${slug}`} className="cine-tile" data-tilt>
+        <span className="cine-tile-art" aria-hidden="true">
+          <span className="cine-orb">
+            <Icon name={icon} size={56} />
+          </span>
+        </span>
+        <span className="cine-tile-body">
+          <span className="cine-badge">{n} conditions</span>
+          <b>{short}</b>
+          <span className="cine-tile-hook">{blurb}</span>
+        </span>
+      </Link>
+    </li>
+  );
+}
 
 function Tile({ e, rank }: { e: CatalogueEntry; rank?: number }) {
   const isFull = full.has(e.slug);
@@ -101,18 +122,21 @@ export default function Landing() {
             </p>
             <ul className="cine-meta" aria-label="At a glance">
               <li>Free</li>
-              <li>Mapped to the UKMLA</li>
+              <li>{mlaConditions.length} UKMLA conditions</li>
+              <li>{mlaPresentations.length} presentations</li>
               <li>Beginner, Student and Advanced</li>
             </ul>
             <div className="cine-acts centre">
-              <Link href="/atlas" className="cine-btn lg">
+              <Link href="/systems" className="cine-btn lg">
                 Start learning
               </Link>
               <a href="#problem" className="cine-btn glass lg">
                 Why this exists
               </a>
             </div>
-            <p className="cine-fine">No account needed. Gastroenterology is open now, with more body systems added as they are written.</p>
+            <p className="cine-fine">
+              No account needed. Every condition has its page; full study pages are written one at a time, gastroenterology first.
+            </p>
           </div>
           <p className="cine-caption" aria-hidden="true">
             Red cells drawn as glass. Illustrative, not to scale.
@@ -166,6 +190,11 @@ export default function Landing() {
           <Row id="start" title="Start here" note="Full study pages, in a sensible order.">
             {startHere.map((e, i) => (
               <Tile key={e.slug} e={e} rank={i + 1} />
+            ))}
+          </Row>
+          <Row id="systems" title="Every body system" note={`${systems.length} systems from the UKMLA content map.`}>
+            {systems.map((x) => (
+              <SystemTile key={x.slug} slug={x.slug} short={x.short} icon={x.icon} blurb={x.blurb} />
             ))}
           </Row>
           <Row id="conditions" title="Gastroenterology: conditions" note={`${conditions.length} from the UKMLA content map.`}>
@@ -236,13 +265,14 @@ export default function Landing() {
             <p className="cine-kicker">Free</p>
             <h2 id="free-h">Every condition. Free to learn.</h2>
             <p className="cine-sub centre">
-              Built around the conditions on the UKMLA content map, one body system at a time. New conditions and systems are added as they are written and checked.
+              All {mlaConditions.length} conditions and {mlaPresentations.length} presentations on the UKMLA content map, across {systems.length} body systems. Full
+              study pages are added as they are written and checked.
             </p>
             <ul className="cine-free-list">
               <li className="cine-glass" data-tilt>
                 <h3>Read</h3>
                 <p>Every chapter, mechanism map, Why? link and practice question. No account. Your progress stays in this browser.</p>
-                <Link href="/atlas" className="cine-btn">
+                <Link href="/systems" className="cine-btn">
                   Start learning
                 </Link>
               </li>
@@ -264,7 +294,7 @@ export default function Landing() {
               <span className="hl"> Then you can act on it.</span>
             </h2>
             <div className="cine-acts centre">
-              <Link href="/atlas" className="cine-btn lg">
+              <Link href="/systems" className="cine-btn lg">
                 Start learning
               </Link>
               <Link href="/join" className="cine-btn glass lg">
@@ -282,7 +312,7 @@ export default function Landing() {
             guidance and local protocols.
           </p>
           <nav aria-label="Footer">
-            <Link href="/atlas">Atlas</Link>
+            <Link href="/systems">Systems</Link>
             <Link href="/progress">My progress</Link>
             <Link href="/account">Account</Link>
           </nav>

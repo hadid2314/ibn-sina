@@ -32,7 +32,7 @@ export default function AccountView() {
               </Link>
             </>
           ) : (
-            <Link href="/atlas" className="cine-btn">
+            <Link href="/systems" className="cine-btn">
               Enter the atlas
             </Link>
           )}
@@ -68,7 +68,7 @@ export default function AccountView() {
           </div>
         </dl>
         <div className="cine-acts">
-          <Link href="/atlas" className="cine-btn">
+          <Link href="/systems" className="cine-btn">
             Enter the atlas
           </Link>
           <button type="button" className="cine-btn glass" onClick={signOut}>

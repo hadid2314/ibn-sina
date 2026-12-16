@@ -26,7 +26,7 @@ export default function LandingHeader() {
           </span>
         </Link>
         <nav aria-label="Main" className="cine-nav">
-          <Link href="/atlas">Atlas</Link>
+          <Link href="/systems">Systems</Link>
           <Link href="/curiosity">Curiosity</Link>
           <Link href="/#problem">Why this exists</Link>
         </nav>

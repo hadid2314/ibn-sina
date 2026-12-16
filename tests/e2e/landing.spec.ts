@@ -16,13 +16,15 @@ test.describe("landing page", () => {
     await expect(page.getByText(/No account needed/)).toBeVisible();
     await expect(page.getByText("Ibn Sina")).toHaveCount(0);
     await page.getByRole("main").getByRole("link", { name: "Start learning" }).first().click();
-    await expect(page).toHaveURL(/\/atlas$/);
-    await expect(page.getByRole("link", { name: /Gastroenterology/ }).first()).toBeVisible();
+    await expect(page).toHaveURL(/\/systems$/);
+    await expect(page.getByRole("link", { name: /Gastro/ }).first()).toBeVisible();
     expect(errors).toEqual([]);
   });
 
   test("shelves link to real study pages and counts come from the content", async ({ page }) => {
     await page.goto("/");
+    const systemsRow = page.getByRole("region", { name: "Every body system" });
+    await expect(systemsRow.getByRole("link")).toHaveCount(24);
     const start = page.getByRole("region", { name: "Start here" });
     await expect(start.getByRole("link")).toHaveCount(4);
     await start.getByRole("link", { name: /Acute pancreatitis/ }).click();
