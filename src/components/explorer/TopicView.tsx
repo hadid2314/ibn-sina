@@ -12,6 +12,7 @@ import ClaimChips from "./ClaimChips";
 import Mechanism from "./Mechanism";
 import MindMap from "./MindMap";
 import Practice from "./Practice";
+import { plates } from "@/content/gastro/plates";
 
 const tabs = [
   { id: "overview", label: "Overview" },
@@ -296,6 +297,11 @@ export default function TopicView({ topic, entry }: { topic: TopicPage; entry: C
             <>
               <h2>How it happens</h2>
               <p className="panel-intro">Press Next step to add one causal link at a time. Where there is a question, predict before you reveal. Select any box to read why it follows; its arrows then show their verbs.</p>
+              {plates[topic.slug] && (
+                <p className="panel-intro">
+                  <Link href={`/gastro/${topic.slug}/stages`}>See each stage drawn as a picture</Link>
+                </p>
+              )}
               <Mechanism key={focus.nonce} nodes={topic.mechanism} level={level} initialFocus={focus.id} onClaim={openClaim} />
             </>
           )}
