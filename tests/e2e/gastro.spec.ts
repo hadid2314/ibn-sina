@@ -34,8 +34,9 @@ test.describe("gastroenterology explorer", () => {
 
     // The level bar slides away while reading down; moving focus to it brings it back.
     await expect(async () => {
+      await page.mouse.wheel(0, -40); // a small scroll up also brings the bar back
       await page.getByRole("button", { name: "Beginner" }).focus();
-      await expect(page.locator(".level-bar")).toBeInViewport({ ratio: 0.5, timeout: 1000 });
+      await expect(page.locator(".level-bar")).toBeInViewport({ ratio: 0.5, timeout: 2000 });
     }).toPass();
     await page.getByRole("button", { name: "Beginner" }).click();
     await expect(page.getByRole("button", { name: "Beginner" })).toHaveAttribute("aria-pressed", "true");

@@ -24,6 +24,8 @@ test.describe("landing page", () => {
   });
 
   test("every system is on the front page and lights up on hover", async ({ page }) => {
+    // Start the 3D background still so software-rendered CI browsers stay responsive.
+    await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/");
     const grid = page.locator("#systems .sys-grid");
     await expect(grid.getByRole("link")).toHaveCount(24);
