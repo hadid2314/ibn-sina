@@ -224,6 +224,8 @@ export default function TopicView({ topic, entry }: { topic: TopicPage; entry: C
     <LevelProvider level={level} overlay={overlay}>
       <div className="wrap">
         <nav className="crumbs" aria-label="Breadcrumb">
+          <Link href="/systems">All systems</Link>
+          <span aria-hidden="true">/</span>
           <Link href="/gastro">Gastroenterology</Link>
           <span aria-hidden="true">/</span>
           <span>{entry.kind === "condition" ? "Conditions" : "Presentations"}</span>

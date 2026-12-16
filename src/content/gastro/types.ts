@@ -47,7 +47,27 @@ export type IconName =
   | "scale"
   | "allergen"
   | "lump"
-  | "nausea";
+  | "nausea"
+  // Body systems (all-systems explorer)
+  | "skin"
+  | "gland"
+  | "heart"
+  | "lungs"
+  | "dna"
+  | "uterus"
+  | "pregnancy"
+  | "male"
+  | "brain"
+  | "nerve"
+  | "mind"
+  | "ear"
+  | "child"
+  | "breast"
+  | "kidney"
+  | "bone"
+  | "pill"
+  | "body"
+  | "book";
 
 export type CatalogueEntry = {
   slug: string;

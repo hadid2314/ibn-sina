@@ -104,6 +104,9 @@ export default function Explorer() {
   return (
     <>
       <div className="wrap ex-hero">
+        <nav className="crumbs" aria-label="Breadcrumb">
+          <Link href="/systems">All systems</Link>
+        </nav>
         <div className="hero-centre">
           <BubbleStage icon="stomach" size="md" />
           <h1>
