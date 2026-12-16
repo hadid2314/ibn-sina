@@ -1,5 +1,5 @@
 /*
- * The Ibn Sina Method: the codex.
+ * The Foundations of Pathophysiology: the codex.
  *
  * Bone structure. Every page is a bound book lying open:
  *   spine   a fixed left column on wide screens (the atlas contents, the open
@@ -197,4 +197,40 @@
 }
 @media (max-width: 359px) {
   .atlas .destinations { gap: 0 0.8rem; font-size: 1rem; }
+}
+
+/* Dark theme (screen only; print keeps parchment). Matches the explorer and the front door. */
+@media screen {
+  .atlas {
+    color-scheme: dark;
+    --parchment: #0b1210;
+    --parchment-deep: #131d1a;
+    --vellum: #131d1a;
+    --ink: #ecefe6;
+    --copper: #f0a07a;
+    --copper-deep: #f0a07a;
+    --charcoal: #d6dbd2;
+    --muted: #b4bcb3;
+    --gold: #e7b84a;
+    --sage: #9fb39c;
+    --rule: #2b3a35;
+    --blood: #f07a86;
+    --filtrate: #8fd1c1;
+    --filtrate-wash: rgb(143 209 193 / 0.08);
+    --filtrate-wash-strong: rgb(143 209 193 / 0.2);
+  }
+  .atlas .spine { background: #070b0a; color: #ecefe6; border-bottom: 1px solid #2b3a35; }
+  .atlas .spine a, .atlas .spine .text-button, .atlas .spine button.contents-toggle { color: #ecefe6; }
+  .atlas .spine-bar .wordmark-sub { font-style: normal; }
+  .atlas .specimen { background: #131d1a; color: #e9ecf2; border-block: 1px solid #2b3a35; }
+  .atlas .sample-chapter .sample-note { color: #b4bcb3; border-left-color: #f0a07a; }
+  .atlas .sample-chapter .sample-title { color: #ecefe6; }
+  .atlas .figure figcaption { color: #b4bcb3; }
+  /* The drawings keep their own paper and ink */
+  .atlas .plate-svg, .atlas .plate-wrap svg {
+    --parchment: #f8f5eb; --parchment-deep: #efe9d6; --vellum: #fffdf6; --ink: #153e39; --copper: #a7472d; --copper-deep: #8a3822;
+    --charcoal: #242724; --muted: #4d5a54; --gold: #a87f22; --rule: #c9c1a6; --blood: #8f2a21; --filtrate: #0f6e66;
+    --filtrate-wash: rgb(15 110 102 / 0.07); --filtrate-wash-strong: rgb(15 110 102 / 0.2);
+    background: #f8f5eb; border-radius: 12px;
+  }
 }

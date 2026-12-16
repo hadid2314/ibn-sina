@@ -16,7 +16,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/gastro/[slug]/stages">): Promise<Metadata> {
   const { slug } = await params;
   const entry = getEntry(slug);
-  return { title: entry ? `${displayName(entry)}, stage by stage: The Ibn Sina Method` : "Not found", robots: { index: false, follow: false } };
+  return { title: entry ? `${displayName(entry)}, stage by stage: The Foundations of Pathophysiology` : "Not found", robots: { index: false, follow: false } };
 }
 
 export default async function Page({ params }: PageProps<"/gastro/[slug]/stages">) {
@@ -35,7 +35,7 @@ export default async function Page({ params }: PageProps<"/gastro/[slug]/stages"
       <SiteHeader current="gastro" />
       <main id="main" className="wrap plates-page">
         <nav className="crumbs" aria-label="Breadcrumb">
-          <Link href="/gastro">Gastroenterology</Link> <span aria-hidden="true">/</span> <Link href={`/gastro/${slug}`}>{displayName(entry)}</Link>
+          <Link href="/systems/gi">Gastroenterology</Link> <span aria-hidden="true">/</span> <Link href={`/gastro/${slug}`}>{displayName(entry)}</Link>
         </nav>
         <header className="plates-head">
           <h1>{displayName(entry)}, stage by stage</h1>

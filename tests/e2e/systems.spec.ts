@@ -6,7 +6,7 @@ test.describe("all-systems explorer", () => {
     await page.goto("/systems");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Choose a system");
     await expect(page.locator(".system-tile")).toHaveCount(24);
-    await expect(page.getByText("429 conditions and 220 presentations")).toBeVisible();
+    await expect(page.locator("main")).not.toContainText("429 conditions");
     await expect(page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Systems", exact: true })).toHaveAttribute("aria-current", "page");
   });
 
@@ -29,7 +29,6 @@ test.describe("all-systems explorer", () => {
     await page.locator(".mtile", { hasText: "Heart failure" }).click();
     await expect(page).toHaveURL(/\/topics\/heart-failure$/);
     await expect(page.getByRole("heading", { name: "Outline only" })).toBeVisible();
-    await expect(page.getByRole("link", { name: "The heart failure sample chapter" })).toBeVisible();
     await page.getByRole("link", { name: /Hypertension/ }).click();
     await expect(page).toHaveURL(/\/topics\/hypertension/);
   });

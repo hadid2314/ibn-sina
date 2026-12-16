@@ -20,7 +20,6 @@ import PatientViewer from "@/components/patient3d/PatientViewer";
 
 const tabs = [
   { id: "overview", label: "Overview" },
-  { id: "curiosity", label: "Curiosity" },
   { id: "mechanism", label: "Mechanism" },
   { id: "mind-map", label: "Mind map" },
   { id: "presentation", label: "Presentation" },
@@ -29,6 +28,7 @@ const tabs = [
   { id: "reasoning", label: "Reasoning" },
   { id: "practice", label: "Practice" },
   { id: "sources", label: "Sources" },
+  { id: "curiosity", label: "Curiosity" },
 ] as const;
 type TabId = (typeof tabs)[number]["id"];
 const isTab = (s: string): s is TabId => tabs.some((t) => t.id === s);
@@ -229,7 +229,7 @@ export default function TopicView({ topic, entry }: { topic: TopicPage; entry: C
         <nav className="crumbs" aria-label="Breadcrumb">
           <Link href="/systems">All systems</Link>
           <span aria-hidden="true">/</span>
-          <Link href="/gastro">Gastroenterology</Link>
+          <Link href="/systems/gi">Gastroenterology</Link>
           <span aria-hidden="true">/</span>
           <span>{entry.kind === "condition" ? "Conditions" : "Presentations"}</span>
         </nav>
@@ -612,7 +612,7 @@ export default function TopicView({ topic, entry }: { topic: TopicPage; entry: C
             <>
               <h2>Curiosity</h2>
               <p className="panel-intro">
-                Find what nobody has explained to you yet, then go and find out: watch patients, log what you see, and look for patterns. Your log for every topic lives on the <Link href="/curiosity">Curiosity</Link> page.
+                Find what nobody has explained to you yet, then go and find out: watch patients, log what you see, and look for patterns. Your log for every topic lives on the <Link href="/patient-log">Patient log</Link> page.
               </p>
               {topic.enquiry ? <Enquiry enquiry={topic.enquiry} slug={topic.slug} title={displayName(entry)} mechanism={topic.mechanism} onClaim={openClaim} /> : <p>No enquiry written for this topic yet.</p>}
             </>

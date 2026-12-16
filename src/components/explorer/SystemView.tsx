@@ -15,7 +15,6 @@ export default function SystemView({ system }: { system: MlaSystem }) {
   const match = (e: Row) => !q || q.split(/\s+/).every((w) => `${e.title} ${mlaName(e)}`.toLowerCase().includes(w));
   const conds = useMemo(() => conditionsIn(system.slug).filter(match), [system.slug, q]); // eslint-disable-line react-hooks/exhaustive-deps
   const pres = useMemo(() => presentationsIn(system.slug).filter(match), [system.slug, q]); // eslint-disable-line react-hooks/exhaustive-deps
-  const gastroSystem = system.slug === "gi" || system.slug === "liver";
 
   const list = (rows: Row[], k: "condition" | "presentation") => (
     <ul className="mtiles">
@@ -48,11 +47,6 @@ export default function SystemView({ system }: { system: MlaSystem }) {
             {system.blurb}
           </p>
           {system.short !== system.label && <p className="meta">Content map heading: {system.label}</p>}
-          {gastroSystem && (
-            <p className="meta">
-              <Link href="/gastro">Open the gastroenterology explorer</Link> for regions, progress and review dates.
-            </p>
-          )}
         </div>
       </div>
 

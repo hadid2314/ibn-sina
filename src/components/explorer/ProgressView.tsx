@@ -47,7 +47,7 @@ export default function ProgressView() {
         <div className="empty">
           <h2 style={{ fontSize: "1.75rem" }}>No attempts yet</h2>
           <p style={{ marginTop: "0.5rem" }}>Open a study page and finish its five questions to see your rating and review dates here.</p>
-          <Link className="btn" href="/gastro" style={{ marginTop: "1rem" }}>
+          <Link className="btn" href="/systems" style={{ marginTop: "1rem" }}>
             Go to the explorer
           </Link>
         </div>

@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { Alegreya, Atkinson_Hyperlegible_Next, League_Spartan } from "next/font/google";
 import "katex/dist/katex.min.css";
+import ScrollDirection from "@/components/site/ScrollDirection";
+import AccountSync from "@/components/auth/AccountSync";
 import "./globals.css";
-import "./atlas.css";
 import "./explorer.css";
 
 /*
@@ -21,7 +22,7 @@ const display = League_Spartan({ variable: "--font-display", subsets: ["latin", 
 const sans = Atkinson_Hyperlegible_Next({ variable: "--font-sans", subsets: ["latin", "latin-ext"], weight: "variable", style: ["normal", "italic"], adjustFontFallback: false });
 
 export const metadata: Metadata = {
-  title: "The Ibn Sina Method: An Atlas of Pathophysiology",
+  title: "The Foundations of Pathophysiology",
   description: "A private teaching draft of an interactive pathophysiology atlas. Not clinically reviewed.",
   robots: { index: false, follow: false },
 };
@@ -29,7 +30,11 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en-GB" className={`${serif.variable} ${sans.variable} ${display.variable}`} suppressHydrationWarning>
-      <body suppressHydrationWarning>{children}</body>
+      <body suppressHydrationWarning>
+        <ScrollDirection />
+        <AccountSync />
+        {children}
+      </body>
     </html>
   );
 }

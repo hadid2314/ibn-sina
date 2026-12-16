@@ -13,7 +13,7 @@ export type ChapterEntry = {
 
 export const atlasChapters: ChapterEntry[] = [
   { numeral: "I", slug: "renal", href: "/renal", title: "The kidney", question: "Why does creatinine rise?", status: "Teaching draft" },
-  { numeral: "II", slug: "heart-failure", href: "/heart-failure", title: "Heart failure", question: "How does a failing heart rescue itself?", status: "Early sample, not yet in the Ibn Sina format" },
+  { numeral: "II", slug: "heart-failure", href: "/heart-failure", title: "Heart failure", question: "How does a failing heart rescue itself?", status: "Early sample, not yet in the current format" },
 ];
 
 /** The four masthead destinations. They point into the renal chapter, the only chapter with practice, discovery and sources so far. */

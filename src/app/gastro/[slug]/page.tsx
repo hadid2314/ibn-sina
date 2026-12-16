@@ -17,7 +17,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/gastro/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const entry = getEntry(slug);
-  return { title: entry ? `${displayName(entry)}: The Ibn Sina Method` : "Not found", robots: { index: false, follow: false } };
+  return { title: entry ? `${displayName(entry)}: The Foundations of Pathophysiology` : "Not found", robots: { index: false, follow: false } };
 }
 
 export default async function Page({ params }: PageProps<"/gastro/[slug]">) {
@@ -53,7 +53,7 @@ export default async function Page({ params }: PageProps<"/gastro/[slug]">) {
       ) : (
         <main id="main" className="wrap" style={{ paddingBlock: "1.5rem 5rem" }}>
           <nav className="crumbs" aria-label="Breadcrumb">
-            <Link href="/gastro">Gastroenterology</Link>
+            <Link href="/systems/gi">Gastroenterology</Link>
           </nav>
           <header className="topic-head">
             <div className="icon-well">

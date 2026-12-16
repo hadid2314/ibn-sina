@@ -3,7 +3,7 @@ import ProgressView from "@/components/explorer/ProgressView";
 import SiteHeader, { SiteFoot } from "@/components/explorer/SiteHeader";
 
 export const metadata: Metadata = {
-  title: "My progress: The Ibn Sina Method",
+  title: "My progress: The Foundations of Pathophysiology",
   robots: { index: false, follow: false },
 };
 
