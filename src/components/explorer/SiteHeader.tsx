@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { DepthField } from "./Depth";
 
 const nav = [
   { key: "gastro", href: "/gastro", label: "Gastroenterology" },
@@ -10,6 +11,7 @@ const nav = [
 export default function SiteHeader({ current }: { current?: (typeof nav)[number]["key"] }) {
   return (
     <header className="site-head">
+      <DepthField />
       <div className="wrap">
         <Link href="/" className="brand">
           <b>Ibn Sina</b>

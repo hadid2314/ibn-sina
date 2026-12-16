@@ -99,6 +99,8 @@ export type Finding = {
   node?: string;
   detail?: Levelled;
   claims?: string[];
+  /** Presentation pages this finding opens (catalogue slugs of kind "presentation"). */
+  presents?: string[];
 };
 
 export type Investigation = {

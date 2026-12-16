@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { catalogue, displayName, getEntry, regionLabel } from "@/content/gastro/catalogue";
-import { topicPages, validateTopic } from "@/content/gastro/topics";
+import { causesOf, topicPages, validateTopic } from "@/content/gastro/topics";
 import TopicView from "@/components/explorer/TopicView";
 import SiteHeader, { SiteFoot } from "@/components/explorer/SiteHeader";
 import Icon from "@/components/explorer/Icon";
@@ -26,6 +26,21 @@ export default async function Page({ params }: PageProps<"/gastro/[slug]">) {
   if (!entry) notFound();
   const topic = topicPages[slug];
   const problems = topic ? validateTopic(topic) : [];
+  const causes =
+    entry.kind === "presentation"
+      ? (() => {
+          const fromPages = causesOf(slug);
+          const slugs = new Set([
+            ...fromPages.map((c) => c.slug),
+            ...(entry.related ?? []).filter((s) => getEntry(s)?.kind === "condition"),
+            ...catalogue.filter((e) => e.kind === "condition" && e.related?.includes(slug)).map((e) => e.slug),
+          ]);
+          return [...slugs]
+            .map((s) => ({ entry: getEntry(s)!, via: fromPages.find((c) => c.slug === s)?.via ?? [] }))
+            .filter((c) => c.entry)
+            .sort((a, b) => Number(!!topicPages[b.entry.slug]) - Number(!!topicPages[a.entry.slug]) || displayName(a.entry).localeCompare(displayName(b.entry)));
+        })()
+      : [];
 
   return (
     <div className="ex">
@@ -66,6 +81,33 @@ export default async function Page({ params }: PageProps<"/gastro/[slug]">) {
                   </ul>
                 </div>
               ) : (
+                <>
+                {causes.length > 0 && (
+                  <section className="card causes" aria-labelledby="causes-h">
+                    <h2 id="causes-h" style={{ fontSize: "1.75rem" }}>
+                      Conditions that can cause this
+                    </h2>
+                    <p className="level-hint" style={{ marginTop: "0.4rem" }}>
+                      Start with the ones that have a full study page. This list is a starting set, not every cause.
+                    </p>
+                    <ul className="cause-list">
+                      {causes.map(({ entry: c, via }) => (
+                        <li key={c.slug}>
+                          <Link href={`/gastro/${c.slug}${via.length ? "#presentation" : ""}`} className="cause">
+                            <span className="icon-well">
+                              <Icon name={c.icon} size={34} />
+                            </span>
+                            <span>
+                              <b>{displayName(c)}</b>
+                              <small>{via.length ? `Seen there as: ${via.join("; ")}` : c.hook}</small>
+                            </span>
+                            {topicPages[c.slug] && <span className="tag">Study page</span>}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                )}
                 <div className="card">
                   <h2 style={{ fontSize: "1.75rem" }}>Outline only</h2>
                   <p style={{ marginTop: "0.6rem", fontSize: "1.25rem" }}>{entry.hook}</p>
@@ -73,6 +115,7 @@ export default async function Page({ params }: PageProps<"/gastro/[slug]">) {
                     The full study page (mechanism, mind map, reasoning and five questions) has not been written yet. This one-line summary is an unreviewed draft.
                   </p>
                 </div>
+                </>
               )}
             </div>
             {entry.related?.length ? (

@@ -164,9 +164,9 @@ export const coeliacDisease: TopicPage = {
   ],
   presentation: {
     symptoms: [
-      { text: "Persistent unexplained abdominal or bowel symptoms: bloating, diarrhoea, pain", node: "stools", claims: ["GI-COE-001"] },
+      { text: "Persistent unexplained abdominal or bowel symptoms: bloating, diarrhoea, pain", presents: ["diarrhoea", "abdominal-pain", "abdominal-distension", "bowel-habit-change"], node: "stools", claims: ["GI-COE-001"] },
       { text: "Prolonged fatigue", node: "weight", claims: ["GI-COE-001"] },
-      { text: "Unexpected weight loss, or faltering growth in children", node: "weight", claims: ["GI-COE-001"] },
+      { text: "Unexpected weight loss, or faltering growth in children", presents: ["weight-loss"], node: "weight", claims: ["GI-COE-001"] },
       { text: "Severe or persistent mouth ulcers", claims: ["GI-COE-001"] },
     ],
     signs: [

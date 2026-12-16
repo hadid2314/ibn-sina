@@ -213,15 +213,15 @@ export const jaundice: TopicPage = {
     symptoms: [
       { text: "Yellow eyes or skin noticed by the person or others", node: "yellow" },
       { text: "Dark urine", node: "dark-urine" },
-      { text: "Pale stools", node: "pale-stool" },
+      { text: "Pale stools", presents: ["stool-colour-change"], node: "pale-stool" },
       { text: "Itching", node: "itch" },
-      { text: "Clues: weight loss, alcohol, travel, new medicines, fasting with illness, fever and pain", node: "posthepatic" },
+      { text: "Clues: weight loss, alcohol, travel, new medicines, fasting with illness, fever and pain", presents: ["weight-loss", "abdominal-pain"], node: "posthepatic" },
     ],
     signs: [
       { text: "Scleral icterus", node: "yellow" },
-      { text: "Palpable gallbladder in painless jaundice", node: "posthepatic", detail: { student: "Courvoisier's law: a palpable gallbladder with painless jaundice is unlikely to be from stones. Textbook check pending." } },
+      { text: "Palpable gallbladder in painless jaundice", presents: ["abdominal-mass"], node: "posthepatic", detail: { student: "Courvoisier's law: a palpable gallbladder with painless jaundice is unlikely to be from stones. Textbook check pending." } },
       { text: "Signs of chronic liver disease or encephalopathy", node: "hepatic" },
-      { text: "Fever with right upper quadrant tenderness", node: "cholangitis" },
+      { text: "Fever with right upper quadrant tenderness", presents: ["abdominal-pain"], node: "cholangitis" },
     ],
     labs: [
       { text: "Bilirubin: unconjugated or conjugated", node: "conjugated" },

@@ -202,8 +202,8 @@ export const acutePancreatitis: TopicPage = {
   ],
   presentation: {
     symptoms: [
-      { text: "Sudden severe upper abdominal pain, often going through to the back", node: "pain", claims: ["GI-PAN-001"] },
-      { text: "Nausea and vomiting", node: "vomiting", claims: ["GI-PAN-001"] },
+      { text: "Sudden severe upper abdominal pain, often going through to the back", presents: ["abdominal-pain"], node: "pain", claims: ["GI-PAN-001"] },
+      { text: "Nausea and vomiting", presents: ["nausea", "vomiting"], node: "vomiting", claims: ["GI-PAN-001"] },
       { text: "A history of gallstones or heavy alcohol use", node: "trigger", claims: ["GI-PAN-001"] },
     ],
     signs: [

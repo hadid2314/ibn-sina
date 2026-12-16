@@ -158,8 +158,8 @@ export const giBleeding: TopicPage = {
   ],
   presentation: {
     symptoms: [
-      { text: "Vomiting blood, fresh or like coffee grounds", node: "haematemesis" },
-      { text: "Black, tarry stools", node: "melaena" },
+      { text: "Vomiting blood, fresh or like coffee grounds", presents: ["haematemesis", "vomiting"], node: "haematemesis" },
+      { text: "Black, tarry stools", presents: ["melaena", "stool-colour-change"], node: "melaena" },
       { text: "Light-headedness or fainting", node: "volume" },
       {
         text: "Clues to the cause: NSAIDs or aspirin, alcohol, known liver disease, retching before the bleed",
@@ -170,8 +170,8 @@ export const giBleeding: TopicPage = {
     signs: [
       { text: "Tachycardia, pallor, cool peripheries", node: "compensation" },
       { text: "Hypotension or a postural drop", node: "shock" },
-      { text: "Signs of chronic liver disease, such as ascites or spider naevi", node: "varix" },
-      { text: "Melaena on rectal examination", node: "melaena" },
+      { text: "Signs of chronic liver disease, such as ascites or spider naevi", presents: ["abdominal-distension"], node: "varix" },
+      { text: "Melaena on rectal examination", presents: ["melaena"], node: "melaena" },
     ],
     labs: [
       { text: "Urea raised out of proportion to creatinine", node: "urea" },

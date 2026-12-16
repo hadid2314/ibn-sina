@@ -1,4 +1,5 @@
 import type { Levelled, TopicPage } from "../types";
+import { getEntry } from "../catalogue";
 import { acutePancreatitis } from "./acute-pancreatitis";
 import { giBleeding } from "./gi-bleeding";
 import { coeliacDisease } from "./coeliac-disease";
@@ -63,6 +64,11 @@ export function validateTopic(t: TopicPage): string[] {
   });
   Object.values(t.management).flat().forEach((x) => collectClaims(`management "${x.action}"`, x.claims));
   t.advanced?.forEach((a) => collectClaims(`advanced "${a.title}"`, a.claims));
+  [...t.presentation.symptoms, ...t.presentation.signs, ...(t.presentation.labs ?? [])].forEach((f) =>
+    f.presents?.forEach((s) => {
+      if (getEntry(s)?.kind !== "presentation") problems.push(`finding "${f.text}": ${s} is not a presentation page`);
+    }),
+  );
   if (t.reasoning.length !== 8) problems.push(`reasoning has ${t.reasoning.length} steps, expected 8`);
   for (const q of [t.questions.q3, t.questions.q4, t.questions.q5]) {
     if (q.options.length !== 5) problems.push(`question "${q.lead}" has ${q.options.length} options, expected 5`);
@@ -110,4 +116,21 @@ export function validateTopic(t: TopicPage): string[] {
     if (us.test(allText)) problems.push(`American spelling found: ${us}`);
   }
   return problems;
+}
+
+/**
+ * Reverse index: for a presentation, every condition known to cause it, from the
+ * findings of study pages and from the catalogue's related links.
+ */
+export function causesOf(presentation: string): { slug: string; via: string[] }[] {
+  const out = new Map<string, Set<string>>();
+  const add = (slug: string, via: string) => {
+    if (slug === presentation) return;
+    if (!out.has(slug)) out.set(slug, new Set());
+    if (via) out.get(slug)!.add(via);
+  };
+  for (const t of Object.values(topicPages))
+    for (const f of [...t.presentation.symptoms, ...t.presentation.signs, ...(t.presentation.labs ?? [])])
+      if (f.presents?.includes(presentation)) add(t.slug, f.text);
+  return [...out].map(([slug, via]) => ({ slug, via: [...via] }));
 }

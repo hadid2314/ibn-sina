@@ -77,3 +77,62 @@ export function useNotebook(): [Record<string, string>, (key: string, text: stri
   }, []);
   return [notes, set];
 }
+
+export type MyQuestion = { id: string; text: string; guess: "known" | "unsure" | "unknown"; method?: string; data?: string; disprove?: string };
+export type DiaryEntry = { id: string; date: string; setting: string; noticed: string; tags: string[]; question?: string };
+export type EnquiryBook = { questions: MyQuestion[]; diary: DiaryEntry[]; commit: string };
+const BOOK_KEY = "ibnsina.enquiry.v1";
+const emptyBook: EnquiryBook = { questions: [], diary: [], commit: "" };
+
+/** The learner's own enquiry for one topic: questions, plans, an anonymous diary and a next step. Browser only. */
+export function useEnquiryBook(slug: string): [EnquiryBook, (fn: (b: EnquiryBook) => EnquiryBook) => void, () => void] {
+  const raw = useSyncExternalStore(subscribeNotes, read(BOOK_KEY), server);
+  const book = useMemo<EnquiryBook>(() => {
+    try {
+      const all = raw ? JSON.parse(raw) : {};
+      return { ...emptyBook, ...(all[slug] ?? {}) };
+    } catch {
+      return emptyBook;
+    }
+  }, [raw, slug]);
+  const write = useCallback(
+    (next: EnquiryBook | null) => {
+      let all: Record<string, EnquiryBook> = {};
+      try {
+        all = JSON.parse(window.localStorage.getItem(BOOK_KEY) ?? "{}");
+      } catch {}
+      if (next) all[slug] = next;
+      else delete all[slug];
+      window.localStorage.setItem(BOOK_KEY, JSON.stringify(all));
+      window.dispatchEvent(new Event("ibnsina-notes"));
+    },
+    [slug],
+  );
+  const update = useCallback(
+    (fn: (b: EnquiryBook) => EnquiryBook) => {
+      let all: Record<string, EnquiryBook> = {};
+      try {
+        all = JSON.parse(window.localStorage.getItem(BOOK_KEY) ?? "{}");
+      } catch {}
+      write(fn({ ...emptyBook, ...(all[slug] ?? {}) }));
+    },
+    [slug, write],
+  );
+  return [book, update, () => write(null)];
+}
+
+/**
+ * Words that suggest a diary entry could identify a patient. Returns the reasons, or an empty list.
+ * A guard, not a guarantee: the learner is still responsible for what they write.
+ */
+export function identifierWarnings(text: string): string[] {
+  const out: string[] = [];
+  if (/\b\d{3}[\s-]?\d{3}[\s-]?\d{4}\b/.test(text)) out.push("a 10-digit number (looks like an NHS number)");
+  if (/\b(NHS|hospital|MRN|CHI)\s*(no|number|#)\b/i.test(text)) out.push("a record number");
+  if (/\b(DOB|date of birth|born on)\b/i.test(text)) out.push("a date of birth");
+  if (/\b\d{1,2}[/.-]\d{1,2}[/.-](19|20)\d{2}\b/.test(text)) out.push("a full date");
+  if (/\b(Mr|Mrs|Ms|Miss|Mx)\.?\s+[A-Z][a-z]+/.test(text)) out.push("a title and name");
+  if (/\b(bed|bay|room)\s*\d+/i.test(text)) out.push("a bed or bay number");
+  if (/\b[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}\b/.test(text)) out.push("a postcode");
+  return out;
+}

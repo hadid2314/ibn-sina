@@ -3,10 +3,11 @@
 import Link from "next/link";
 import { useState, useSyncExternalStore } from "react";
 import type { CatalogueEntry, Finding, Level, MechanismNode, TopicPage } from "@/content/gastro/types";
-import { displayName, regionLabel } from "@/content/gastro/catalogue";
+import { displayName, getEntry, regionLabel } from "@/content/gastro/catalogue";
 import { useLevel, useProgress } from "@/lib/useLocal";
 import { ragLabel } from "@/lib/progress";
 import Icon from "./Icon";
+import { BubbleStage } from "./Depth";
 import { LevelText, levelNames, levels } from "./Levelled";
 import { LevelProvider, useLv } from "./LevelContext";
 import Enquiry from "./Enquiry";
@@ -191,8 +192,26 @@ export default function TopicView({ topic, entry }: { topic: TopicPage; entry: C
             const key = anchorId(f.text);
             return (
               <li key={f.text} id={key} tabIndex={-1}>
-                <span className="item-title">{lv(f.text)}</span>
+                {f.presents?.length ? (
+                  <Link className="item-title pres-link" href={`/gastro/${f.presents[0]}`}>
+                    {lv(f.text)}
+                  </Link>
+                ) : (
+                  <span className="item-title">{lv(f.text)}</span>
+                )}
                 {whyButton(f.node, key, lv(f.text))}
+                {f.presents && f.presents.length > 1 && (
+                  <span className="pres-also">
+                    {f.presents.map((s) => {
+                      const e = getEntry(s);
+                      return e ? (
+                        <Link key={s} href={`/gastro/${s}`} className="pres-pill">
+                          {displayName(e)}
+                        </Link>
+                      ) : null;
+                    })}
+                  </span>
+                )}
                 {showClaims && <ClaimChips ids={f.claims} onOpen={openClaim} />}
                 {f.detail && (
                   <div className="item-body">
@@ -343,6 +362,13 @@ export default function TopicView({ topic, entry }: { topic: TopicPage; entry: C
                 ) : null}
               </div>
               <aside className="stack">
+                <figure className="patient-slot">
+                  <BubbleStage icon={entry.icon} size="md" />
+                  <figcaption>
+                    <b>The patient, in 3D</b>
+                    <span>A model of the patient you can turn, showing what changes in their body, will appear here.</span>
+                  </figcaption>
+                </figure>
                 <div className="card ink">
                   <h3>Key points</h3>
                   <ul className="key-points">
@@ -417,7 +443,7 @@ export default function TopicView({ topic, entry }: { topic: TopicPage; entry: C
           {tab === "presentation" && (
             <>
               <h2>How it presents</h2>
-              <p className="panel-intro">Press Why? beside a finding to see the chain that produces it, right here.</p>
+              <p className="panel-intro">Press Why? beside a finding to see the chain that produces it, right here. Underlined findings open their own presentation page, with the other conditions that cause them.</p>
               <div className="tiers">
                 {findingList("What the patient notices", topic.presentation.symptoms)}
                 {findingList("What you find on examination", topic.presentation.signs)}
@@ -556,9 +582,9 @@ export default function TopicView({ topic, entry }: { topic: TopicPage; entry: C
             <>
               <h2>Ibn Sina enquiry</h2>
               <p className="panel-intro">
-                Question what you see. Each puzzle says how settled the answer is: established, emerging, debated or still unknown. Try your own explanation before you open ours.
+                Question what you see, find the questions nobody has answered for you, then go and find out: watch patients, keep a diary, look for patterns.
               </p>
-              {topic.enquiry ? <Enquiry enquiry={topic.enquiry} slug={topic.slug} onClaim={openClaim} /> : <p>No enquiry written for this topic yet.</p>}
+              {topic.enquiry ? <Enquiry enquiry={topic.enquiry} slug={topic.slug} title={displayName(entry)} mechanism={topic.mechanism} onClaim={openClaim} /> : <p>No enquiry written for this topic yet.</p>}
             </>
           )}
 
