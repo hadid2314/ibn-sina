@@ -53,7 +53,7 @@ export default async function Page({ params }: PageProps<"/gastro/[slug]">) {
       ) : (
         <main id="main" className="wrap" style={{ paddingBlock: "1.5rem 5rem" }}>
           <nav className="crumbs" aria-label="Breadcrumb">
-            <Link href="/gastro">Gastroenterology</Link>
+            <Link href="/systems/gi">Gastroenterology</Link>
           </nav>
           <header className="topic-head">
             <div className="icon-well">

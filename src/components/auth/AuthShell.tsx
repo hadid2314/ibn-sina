@@ -25,8 +25,8 @@ export default function AuthShell({ mode }: { mode: "join" | "signin" }) {
             </h1>
             <p>
               {joining
-                ? "One free account. Every chapter is still open to read without it."
-                : "Sign in to keep your place as the atlas grows. Your progress on this device stays in this browser."}
+                ? "One free account keeps your progress and your patient log safe, on any device. Every page is still open to read without it."
+                : "Sign in to keep your progress and your patient log safe, on any device."}
             </p>
           </div>
         </section>

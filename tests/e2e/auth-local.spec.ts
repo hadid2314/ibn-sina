@@ -54,3 +54,33 @@ test("email sign-up, confirmation, sign-out and sign-in", async ({ page }, info)
   await expect(page).toHaveURL(/\/account$/);
   await expect(page.getByText(email)).toBeVisible();
 });
+
+test("signing in keeps the patient log and progress in the account, across browsers", async ({ page, browser }, info) => {
+  const email = `sync-${info.project.name}-${Date.now()}@example.test`;
+  const password = "correct horse battery";
+  await page.goto("/join");
+  await page.getByLabel("Email").fill(email);
+  await page.getByLabel("Password").fill(password);
+  await page.getByRole("button", { name: "Create free account" }).click();
+  await page.goto(await confirmationLink(email));
+  await expect(page).toHaveURL(/\/account$/);
+
+  await page.goto("/patient-log");
+  await page.locator("#log-noticed").fill("Man in his 60s, sob, sats 90%");
+  await page.getByRole("button", { name: "Save to my log" }).click();
+  await expect(page.locator(".diary-list > li")).toHaveCount(1);
+  await page.waitForTimeout(2000); // the save to the account is debounced
+
+  // A fresh browser with nothing stored: sign in and the log comes back.
+  const other = await browser.newContext();
+  const p2 = await other.newPage();
+  await p2.goto("/signin");
+  await p2.getByLabel("Email").fill(email);
+  await p2.getByLabel("Password").fill(password);
+  await p2.getByRole("button", { name: "Sign in", exact: true }).click();
+  await expect(p2).toHaveURL(/\/account$/);
+  await p2.goto("/patient-log");
+  await expect(p2.locator(".diary-list > li")).toHaveCount(1);
+  await expect(p2.locator(".diary-list > li")).toContainText("sats 90%");
+  await other.close();
+});

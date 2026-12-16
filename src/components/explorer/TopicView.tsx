@@ -20,7 +20,6 @@ import PatientViewer from "@/components/patient3d/PatientViewer";
 
 const tabs = [
   { id: "overview", label: "Overview" },
-  { id: "curiosity", label: "Curiosity" },
   { id: "mechanism", label: "Mechanism" },
   { id: "mind-map", label: "Mind map" },
   { id: "presentation", label: "Presentation" },
@@ -29,6 +28,7 @@ const tabs = [
   { id: "reasoning", label: "Reasoning" },
   { id: "practice", label: "Practice" },
   { id: "sources", label: "Sources" },
+  { id: "curiosity", label: "Curiosity" },
 ] as const;
 type TabId = (typeof tabs)[number]["id"];
 const isTab = (s: string): s is TabId => tabs.some((t) => t.id === s);
@@ -229,7 +229,7 @@ export default function TopicView({ topic, entry }: { topic: TopicPage; entry: C
         <nav className="crumbs" aria-label="Breadcrumb">
           <Link href="/systems">All systems</Link>
           <span aria-hidden="true">/</span>
-          <Link href="/gastro">Gastroenterology</Link>
+          <Link href="/systems/gi">Gastroenterology</Link>
           <span aria-hidden="true">/</span>
           <span>{entry.kind === "condition" ? "Conditions" : "Presentations"}</span>
         </nav>

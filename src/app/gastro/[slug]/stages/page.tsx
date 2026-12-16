@@ -35,7 +35,7 @@ export default async function Page({ params }: PageProps<"/gastro/[slug]/stages"
       <SiteHeader current="gastro" />
       <main id="main" className="wrap plates-page">
         <nav className="crumbs" aria-label="Breadcrumb">
-          <Link href="/gastro">Gastroenterology</Link> <span aria-hidden="true">/</span> <Link href={`/gastro/${slug}`}>{displayName(entry)}</Link>
+          <Link href="/systems/gi">Gastroenterology</Link> <span aria-hidden="true">/</span> <Link href={`/gastro/${slug}`}>{displayName(entry)}</Link>
         </nav>
         <header className="plates-head">
           <h1>{displayName(entry)}, stage by stage</h1>

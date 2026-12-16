@@ -79,7 +79,7 @@ export default function AccountView() {
       <section className="cine-glass" aria-labelledby="data-h">
         <h2 id="data-h">Your data</h2>
         <p>
-          Your account holds your email, and how you signed in. Your progress, notes and patient log are still kept only in this browser.
+          Your account holds your email, how you signed in, and a copy of your progress, notes and patient log, so they are safe if you clear this browser and follow you to another device. Only you can see them.
           Never enter real patient details anywhere on this site.
         </p>
       </section>

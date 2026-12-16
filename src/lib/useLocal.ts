@@ -143,7 +143,10 @@ export type LogEntry = {
   date: string;
   setting: string;
   noticed: string;
-  /** Catalogue slugs. */
+  /** Observations and results read from the note when it was saved. */
+  obs?: { label: string; value: string }[];
+  bloods?: { label: string; value: string }[];
+  /** Content map slugs. */
   conditions: string[];
   presentations: string[];
   /** Free tags, lower case. */

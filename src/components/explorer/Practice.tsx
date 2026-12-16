@@ -155,7 +155,7 @@ export default function Practice({ topic }: { topic: TopicPage }) {
               Next up: {displayName(nextEntry)}
             </Link>
           ) : (
-            <Link className="btn" href="/gastro">
+            <Link className="btn" href="/systems">
               Back to the explorer
             </Link>
           )}

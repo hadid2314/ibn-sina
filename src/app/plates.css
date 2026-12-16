@@ -1,12 +1,12 @@
 /* Stage plates: layered SVG figures that change one stage at a time. */
 
 .ex .plates-page { padding-block: 1.25rem 4rem; }
-.ex .plates-head h1 { font: 800 clamp(2.25rem, 1.4rem + 3.2vw, 4rem) / 1.05 var(--display); letter-spacing: -0.01em; margin: 0.4rem 0 0.5rem; }
+.ex .plates-head h1 { font: 700 clamp(2.25rem, 1.4rem + 3.2vw, 4rem) / 1.05 var(--display); letter-spacing: -0.01em; margin: 0.4rem 0 0.5rem; }
 .ex .plates-head p { max-width: var(--measure); font-size: var(--t-body); margin: 0 0 1rem; }
 
 .ex .plate-bar { display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
 .ex .plate-mode { display: inline-flex; flex-wrap: wrap; gap: 0.4rem; }
-.ex .plate-mode button { min-height: 44px; padding: 0.3rem 1rem; border-radius: 999px; border: 2px solid var(--ink); background: var(--card); font: 700 1rem var(--body); color: var(--ink); cursor: pointer; }
+.ex .plate-mode button { min-height: 44px; padding: 0.3rem 1rem; border-radius: 999px; border: 2px solid var(--ink); background: var(--card); font: 600 1rem var(--body); color: var(--ink); cursor: pointer; }
 .ex .plate-mode button[aria-pressed="true"] { background: var(--ink); color: var(--on-strong, #fff); }
 .ex .plate-mode button.ghost { border-color: var(--line); }
 
@@ -18,16 +18,16 @@
 .ex .plate-fig figcaption, .ex .storyboard figcaption { font-size: var(--t-small); padding: 0.4rem 0.4rem 0.2rem; color: var(--ink-2); }
 .ex .plate-text { display: grid; gap: 1rem; }
 .ex .plate-controls { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
-.ex .plate-controls .count { font-weight: 700; margin-left: 0.25rem; }
+.ex .plate-controls .count { font-weight: 600; margin-left: 0.25rem; }
 .ex .plate-controls button[aria-pressed="true"] { background: var(--green-tint); }
 .ex .plate-text .changed { background: var(--paper); border-left: 5px solid var(--rose); padding: 0.6rem 0.8rem; border-radius: 6px; }
-.ex .plate-text .explain h3 { font: 800 var(--t-h3) / 1.15 var(--display); margin: 0.1rem 0 0.6rem; }
+.ex .plate-text .explain h3 { font: 700 var(--t-h3) / 1.15 var(--display); margin: 0.1rem 0 0.6rem; }
 
 .ex .plate-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.3rem; }
 .ex .plate-steps button { width: 100%; text-align: left; min-height: 44px; padding: 0.35rem 0.7rem; border: 2px solid transparent; border-left-width: 6px; border-radius: 8px; background: transparent; font: 600 1rem/1.25 var(--body); color: var(--ink); cursor: pointer; }
 .ex .plate-steps button:hover { background: var(--green-tint); }
 .ex .plate-steps button[aria-current="step"] { border-color: var(--ink); background: var(--card); }
-.ex .plate-steps button .num { display: inline-block; min-width: 1.6em; font-weight: 800; }
+.ex .plate-steps button .num { display: inline-block; min-width: 1.6em; font-weight: 600; }
 .ex .plate-steps .k-trigger { border-left-color: var(--ink); }
 .ex .plate-steps .k-process { border-left-color: var(--forest); }
 .ex .plate-steps .k-compensation { border-left-color: var(--blue); }
@@ -35,7 +35,7 @@
 .ex .plate-steps .k-lab { border-left-color: var(--ochre); }
 .ex .plate-steps .k-complication { border-left-color: var(--crimson); }
 
-.ex .storyboard h2, .ex .plate-notes h2 { font: 800 var(--t-h3) / 1.15 var(--display); margin: 1.5rem 0 0.75rem; }
+.ex .storyboard h2, .ex .plate-notes h2 { font: 700 var(--t-h3) / 1.15 var(--display); margin: 1.5rem 0 0.75rem; }
 .ex .storyboard ol { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 1rem; }
 .ex .storyboard figure { margin: 0; background: var(--card); border: 2px solid var(--line); border-radius: 12px; padding: 0.4rem; break-inside: avoid; }
 .ex .storyboard figcaption span { display: block; margin-top: 0.25rem; color: var(--ink); }
@@ -59,15 +59,15 @@
 /* ── SVG drawing ── */
 .plate-svg { font-family: var(--body); }
 .plate-svg .frame { fill: #fff; stroke: var(--line); stroke-width: 2; }
-.plate-svg .ptitle { font: 800 30px var(--display); fill: var(--ink); }
+.plate-svg .ptitle { font: 700 30px var(--display); fill: var(--ink); }
 .plate-svg .psub { font-size: 18px; fill: var(--ink-2); }
 .plate-svg .panel { opacity: 0.38; transition: opacity 300ms var(--ease); }
 .plate-svg .panel.focus { opacity: 1; }
-.plate-svg .labels text { font-size: 22px; font-weight: 700; fill: var(--ink); paint-order: stroke; stroke: #fff; stroke-width: 5px; stroke-linejoin: round; }
+.plate-svg .labels text { font-size: 22px; font-weight: 600; fill: var(--ink); paint-order: stroke; stroke: #fff; stroke-width: 5px; stroke-linejoin: round; }
 .plate-svg text.small { font-size: 18px; font-weight: 600; fill: var(--ink-2); paint-order: stroke; stroke: #fff; stroke-width: 4px; }
 .plate-svg text.tiny { font-size: 17px; font-style: italic; fill: var(--ink-2); }
 .plate-svg text.note { font-size: 21px; font-weight: 600; fill: var(--forest); }
-.plate-svg text.callout { font-size: 22px; font-weight: 800; fill: var(--rose); paint-order: stroke; stroke: #fff; stroke-width: 5px; stroke-linejoin: round; }
+.plate-svg text.callout { font-size: 22px; font-weight: 600; fill: var(--rose); paint-order: stroke; stroke: #fff; stroke-width: 5px; stroke-linejoin: round; }
 .plate-svg text.callout.comp { fill: var(--blue); }
 .plate-svg .leader { fill: none; stroke: var(--ink-2); stroke-width: 1.5; }
 .plate-svg .leader.rose { stroke: var(--rose); stroke-width: 2; }
@@ -147,7 +147,7 @@
 
 /* ── Figure switch and 3D view ── */
 .ex .fig-switch { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.5rem; }
-.ex .fig-switch button { min-height: 44px; padding: 0.3rem 1rem; border-radius: 999px; border: 2px solid var(--ink); background: var(--card); font: 700 1rem var(--body); color: var(--ink); cursor: pointer; }
+.ex .fig-switch button { min-height: 44px; padding: 0.3rem 1rem; border-radius: 999px; border: 2px solid var(--ink); background: var(--card); font: 600 1rem var(--body); color: var(--ink); cursor: pointer; }
 .ex .fig-switch button[aria-pressed="true"] { background: var(--ink); color: var(--on-strong, #fff); }
 .ex .fig-switch button.ghost { border-color: var(--line); margin-left: auto; }
 .ex .fig-switch button.ghost[aria-pressed="true"] { background: var(--green-tint); color: var(--ink); }

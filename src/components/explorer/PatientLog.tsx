@@ -2,72 +2,84 @@
 
 import Link from "next/link";
 import { useId, useMemo, useState } from "react";
-import { catalogue, displayName, getEntry } from "@/content/gastro/catalogue";
+import { allEntries, getMlaEntry, hrefFor, mlaName } from "@/content/mla";
+import { breakdown, type Reading } from "@/lib/logParse";
 import { identifierWarnings, useToday, type LogEntry } from "@/lib/useLocal";
 
 const settings = ["Ward", "Clinic", "GP surgery", "Emergency department", "Theatre or endoscopy", "Other"];
 const uid = () => Math.random().toString(36).slice(2, 10);
-const conditions = catalogue.filter((e) => e.kind === "condition");
-const presentations = catalogue.filter((e) => e.kind === "presentation");
+const short = (name: string) => name.split(" (")[0];
+const entryName = (slug: string) => {
+  const e = getMlaEntry(slug);
+  return e ? short(mlaName(e)) : slug;
+};
+const optionLabel = (e: (typeof allEntries)[number]) => `${short(mlaName(e))} (${e.kind})`;
 
 export function PrivacyNote() {
   return (
     <div className="card privacy" role="note">
       <b>Never record anything that could identify a patient.</b> No names, initials, dates of birth, NHS or hospital numbers, bed numbers, postcodes or rare details that point to one person.
-      Write &ldquo;a man in his 60s&rdquo;, not who he is. Follow your medical school&rsquo;s confidentiality rules. The log stays in this browser only.
+      Write &ldquo;a man in his 60s&rdquo;, not who he is. Follow your medical school&rsquo;s confidentiality rules.
     </div>
   );
 }
-
-/** Pick catalogue entries by typing; each pick becomes a removable chip. */
-function Picker({ label, options, value, onChange, tone }: { label: string; options: typeof catalogue; value: string[]; onChange: (v: string[]) => void; tone: "cond" | "pres" }) {
+/** Add any condition or presentation from the content map by typing its name. Only an exact choice from the list is added. */
+function AddTag({ onAdd }: { onAdd: (slug: string) => void }) {
   const id = useId();
   const [text, setText] = useState("");
   const add = (t: string) => {
-    const hit = options.find((o) => displayName(o).toLowerCase() === t.trim().toLowerCase() || o.title.toLowerCase() === t.trim().toLowerCase());
-    if (hit && !value.includes(hit.slug)) onChange([...value, hit.slug]);
-    if (hit) setText("");
+    const hit = allEntries.find((o) => optionLabel(o).toLowerCase() === t.trim().toLowerCase());
+    if (hit) {
+      onAdd(hit.slug);
+      setText("");
+    }
   };
   return (
     <div className="picker">
       <label htmlFor={id} className="field-label">
-        {label}
+        Add a condition or presentation yourself
       </label>
-      <div className="picker-row">
-        <input
-          id={id}
-          type="text"
-          list={`${id}-list`}
-          value={text}
-          onChange={(e) => {
-            setText(e.target.value);
-            if (options.some((o) => displayName(o) === e.target.value)) add(e.target.value);
-          }}
-          onKeyDown={(e) => {
-            if (e.key === "Enter") {
-              e.preventDefault();
-              add(text);
-            }
-          }}
-          placeholder="Start typing, then choose"
-        />
-        <datalist id={`${id}-list`}>
-          {options.map((o) => (
-            <option key={o.slug} value={displayName(o)} />
+      <input
+        id={id}
+        type="text"
+        list={`${id}-list`}
+        value={text}
+        onChange={(e) => {
+          setText(e.target.value);
+          if (allEntries.some((o) => optionLabel(o) === e.target.value)) add(e.target.value);
+        }}
+        onKeyDown={(e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            add(text);
+          }
+        }}
+        placeholder="Start typing, then choose from the list"
+      />
+      <datalist id={`${id}-list`}>
+        {allEntries.map((o) => (
+          <option key={`${o.kind}-${o.slug}`} value={optionLabel(o)} />
+        ))}
+      </datalist>
+    </div>
+  );
+}
+
+function Readings({ title, items }: { title: string; items: Reading[] }) {
+  return (
+    <div className="bd-group">
+      <h4>{title}</h4>
+      {items.length ? (
+        <dl>
+          {items.map((r) => (
+            <div key={r.label}>
+              <dt>{r.label}</dt>
+              <dd className="num">{r.value}</dd>
+            </div>
           ))}
-        </datalist>
-      </div>
-      {value.length > 0 && (
-        <ul className="picked">
-          {value.map((s) => (
-            <li key={s}>
-              <span className={`lt ${tone}`}>{getEntry(s) ? displayName(getEntry(s)!) : s}</span>
-              <button type="button" className="x" aria-label={`Remove ${getEntry(s) ? displayName(getEntry(s)!) : s}`} onClick={() => onChange(value.filter((v) => v !== s))}>
-                ×
-              </button>
-            </li>
-          ))}
-        </ul>
+        </dl>
+      ) : (
+        <p className="level-hint">None found yet.</p>
       )}
     </div>
   );
@@ -88,12 +100,17 @@ export function LogForm({
   const [date, setDate] = useState("");
   const [setting, setSetting] = useState(settings[0]);
   const [noticed, setNoticed] = useState("");
-  const [conds, setConds] = useState<string[]>(defaultConditions);
-  const [pres, setPres] = useState<string[]>([]);
+  const [removed, setRemoved] = useState<string[]>([]);
+  const [added, setAdded] = useState<string[]>(defaultConditions);
   const [tags, setTags] = useState("");
   const [question, setQuestion] = useState("");
   const [tried, setTried] = useState(false);
   const warnings = identifierWarnings(`${noticed} ${tags}`);
+  const parsed = useMemo(() => breakdown(noticed), [noticed]);
+  const picked = useMemo(() => {
+    const slugs = [...parsed.suggestions.map((x) => x.slug), ...added].filter((s, i, a) => a.indexOf(s) === i && !removed.includes(s));
+    return slugs.map((slug) => ({ slug, kind: getMlaEntry(slug)?.kind ?? "condition", because: parsed.suggestions.find((x) => x.slug === slug)?.because }));
+  }, [parsed, added, removed]);
 
   const save = () => {
     setTried(true);
@@ -103,8 +120,10 @@ export function LogForm({
       date: date || today || "",
       setting,
       noticed: noticed.trim(),
-      conditions: conds,
-      presentations: pres,
+      obs: parsed.obs,
+      bloods: parsed.bloods,
+      conditions: picked.filter((p) => p.kind === "condition").map((p) => p.slug),
+      presentations: picked.filter((p) => p.kind === "presentation").map((p) => p.slug),
       tags: tags
         .split(",")
         .map((t) => t.trim().toLowerCase())
@@ -114,13 +133,13 @@ export function LogForm({
     });
     setNoticed("");
     setTags("");
-    setPres([]);
-    setConds(defaultConditions);
+    setRemoved([]);
+    setAdded(defaultConditions);
     setTried(false);
   };
 
   return (
-    <div className="card stack log-form" style={{ gap: "0.75rem" }}>
+    <div className="card stack log-form">
       <div className="form-row">
         <label className="field-label">
           Date
@@ -149,23 +168,66 @@ export function LogForm({
         )}
       </div>
       <label className="field-label" htmlFor="log-noticed">
-        What did you notice?
+        What did you see?
       </label>
-      <textarea id="log-noticed" rows={3} value={noticed} onChange={(e) => setNoticed(e.target.value)} placeholder="A woman in her 40s with epigastric pain for 6 hours; it eased when she leant forward; lipase came back high." />
-      <div className="form-row">
-        <Picker label="Conditions" options={conditions} value={conds} onChange={setConds} tone="cond" />
-        <Picker label="Presentations" options={presentations} value={pres} onChange={setPres} tone="pres" />
-      </div>
-      <label className="field-label" htmlFor="log-tags">
-        Your own tags, separated by commas
-      </label>
-      <input id="log-tags" type="text" value={tags} onChange={(e) => setTags(e.target.value)} placeholder="leaning forward eases, after a fatty meal" />
+      <p className="level-hint" id="log-noticed-hint">
+        Write it as you would say it on the ward. Shorthand works: &ldquo;sob&rdquo;, &ldquo;cp&rdquo;, &ldquo;sats 92%&rdquo;, &ldquo;HR 110&rdquo;, &ldquo;CRP 150&rdquo;.
+      </p>
+      <textarea
+        id="log-noticed"
+        aria-describedby="log-noticed-hint"
+        rows={4}
+        value={noticed}
+        onChange={(e) => setNoticed(e.target.value)}
+        placeholder="Woman in her 40s, epigastric pain for 6 hours, eased leaning forward. HR 112, BP 104/66, sats 96%. Lipase high, CRP 150."
+      />
+
+      {noticed.trim() && (
+        <section className="breakdown" aria-label="Your note, broken down">
+          <Readings title="Observations" items={parsed.obs} />
+          <Readings title="Bloods and tests" items={parsed.bloods} />
+          <div className="bd-group bd-tags">
+            <h4>Tags</h4>
+            {picked.length ? (
+              <ul className="picked">
+                {picked.map((p) => (
+                  <li key={p.slug}>
+                    <span className={`lt ${p.kind === "condition" ? "cond" : "pres"}`} title={p.because}>
+                      {entryName(p.slug)}
+                    </span>
+                    <button type="button" className="x" aria-label={`Remove tag ${entryName(p.slug)}`} onClick={() => setRemoved((r) => [...r, p.slug])}>
+                      ×
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="level-hint">No tags found. Add one below.</p>
+            )}
+            <p className="level-hint">Suggested from your words. They are starting points to read about, not a diagnosis. Remove any that do not fit.</p>
+          </div>
+        </section>
+      )}
+
+      <details className="more-tags">
+        <summary>Add more tags</summary>
+        <AddTag
+          onAdd={(slug) => {
+            setAdded((a) => (a.includes(slug) ? a : [...a, slug]));
+            setRemoved((r) => r.filter((x) => x !== slug));
+          }}
+        />
+        <label className="field-label" htmlFor="log-tags">
+          Your own tags, separated by commas
+        </label>
+        <input id="log-tags" type="text" value={tags} onChange={(e) => setTags(e.target.value)} placeholder="leaning forward eases, after a fatty meal" />
+      </details>
       {warnings.length > 0 && (
         <p className="warn" role="status">
           This looks like it could identify someone: {warnings.join(", ")}. Remove it before saving.
         </p>
       )}
-      {tried && !noticed.trim() && <p className="warn">Write what you noticed first.</p>}
+      {tried && !noticed.trim() && <p className="warn">Write what you saw first.</p>}
       <div>
         <button type="button" className="btn" onClick={save} disabled={warnings.length > 0}>
           Save to my log
@@ -179,7 +241,7 @@ type Key = `c:${string}` | `p:${string}` | `t:${string}`;
 const keysOf = (e: LogEntry): Key[] => [...e.conditions.map((s) => `c:${s}` as Key), ...e.presentations.map((s) => `p:${s}` as Key), ...e.tags.map((t) => `t:${t}` as Key)];
 const nameOf = (k: Key) => {
   const v = k.slice(2);
-  return k.startsWith("t:") ? v : getEntry(v) ? displayName(getEntry(v)!) : v;
+  return k.startsWith("t:") ? v : entryName(v);
 };
 const toneOf = (k: Key) => (k.startsWith("c:") ? "cond" : k.startsWith("p:") ? "pres" : "own");
 
@@ -193,35 +255,88 @@ function KeyChip({ k, onPick, active }: { k: Key; onPick?: (k: Key) => void; act
   );
 }
 
-export function LogList({ entries, onDelete, onPick, active }: { entries: LogEntry[]; onDelete: (id: string) => void; onPick?: (k: Key) => void; active?: Key | null }) {
+function DeleteMenu({ onDelete }: { onDelete: () => void }) {
+  const [ask, setAsk] = useState(false);
+  return (
+    <details className="entry-menu" onToggle={(e) => !(e.currentTarget as HTMLDetailsElement).open && setAsk(false)}>
+      <summary aria-label="Entry options">
+        <span aria-hidden="true">•••</span>
+      </summary>
+      <div className="entry-menu-pop">
+        {ask ? (
+          <>
+            <p>Delete this entry for good? It cannot be undone.</p>
+            <div className="entry-menu-acts">
+              <button type="button" className="btn danger sm" onClick={onDelete}>
+                Delete
+              </button>
+              <button type="button" className="btn ghost sm" onClick={() => setAsk(false)}>
+                Keep it
+              </button>
+            </div>
+          </>
+        ) : (
+          <button type="button" className="menu-item" onClick={() => setAsk(true)}>
+            Delete entry…
+          </button>
+        )}
+      </div>
+    </details>
+  );
+}
+
+export function LogList({ entries, onDelete, onPick, active }: { entries: LogEntry[]; onDelete?: (id: string) => void; onPick?: (k: Key) => void; active?: Key | null }) {
   if (!entries.length) return <p className="level-hint">No entries yet.</p>;
   return (
     <ul className="diary-list">
-      {entries.map((d) => (
-        <li key={d.id} className="card">
-          <p className="level-hint">
-            {d.date} at {d.setting}
-            {d.topic && getEntry(d.topic) ? (
-              <>
-                {", from "}
-                <Link href={`/gastro/${d.topic}#curiosity`}>{displayName(getEntry(d.topic)!)}</Link>
-              </>
+      {entries.map((d) => {
+        const from = d.topic ? getMlaEntry(d.topic) : undefined;
+        return (
+          <li key={d.id} className="card log-entry">
+            <div className="log-entry-head">
+              <p className="level-hint">
+                {d.date} at {d.setting}
+                {from ? (
+                  <>
+                    {", from "}
+                    <Link href={`${hrefFor(from)}#curiosity`}>{entryName(from.slug)}</Link>
+                  </>
+                ) : null}
+              </p>
+              {onDelete && <DeleteMenu onDelete={() => onDelete(d.id)} />}
+            </div>
+            <p className="log-seen">{d.noticed}</p>
+            {(d.obs?.length || d.bloods?.length) ? (
+              <div className="log-readings">
+                {d.obs?.length ? (
+                  <p>
+                    <b>Obs</b> {d.obs.map((r) => `${r.label} ${r.value}`).join(" · ")}
+                  </p>
+                ) : null}
+                {d.bloods?.length ? (
+                  <p>
+                    <b>Bloods</b> {d.bloods.map((r) => `${r.label} ${r.value}`).join(" · ")}
+                  </p>
+                ) : null}
+              </div>
             ) : null}
-          </p>
-          <p>{d.noticed}</p>
-          {d.question && <p className="level-hint">Question: {d.question}</p>}
-          {keysOf(d).length > 0 && (
-            <p className="tag-row">
-              {keysOf(d).map((k) => (
-                <KeyChip key={k} k={k} onPick={onPick} active={active === k} />
-              ))}
-            </p>
-          )}
-          <button type="button" className="linkish" onClick={() => onDelete(d.id)}>
-            Delete entry
-          </button>
-        </li>
-      ))}
+            {d.question && <p className="level-hint">Question: {d.question}</p>}
+            {keysOf(d).length > 0 && (
+              <p className="tag-row">
+                {keysOf(d).map((k) =>
+                  k.startsWith("t:") || onPick ? (
+                    <KeyChip key={k} k={k} onPick={onPick} active={active === k} />
+                  ) : (
+                    <Link key={k} className={`lt ${toneOf(k)}`} href={getMlaEntry(k.slice(2)) ? hrefFor(getMlaEntry(k.slice(2))!) : "/systems"}>
+                      {nameOf(k)}
+                    </Link>
+                  ),
+                )}
+              </p>
+            )}
+          </li>
+        );
+      })}
     </ul>
   );
 }

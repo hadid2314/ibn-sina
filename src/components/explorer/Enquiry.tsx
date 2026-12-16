@@ -150,7 +150,7 @@ export default function Enquiry({
         </section>
       )}
       <p className="level-hint">
-        Everything you write here stays in this browser.
+        Everything you write here stays in this browser, and in your account if you are signed in.
       </p>
     </div>
   );
@@ -493,7 +493,7 @@ function Patterns({ book, update, slug, onClear }: BookProps & { slug: string; o
       {active && (
         <section>
           <h4 className="card-title">Entries with this tag</h4>
-          <LogList entries={mine.filter((e) => logKeyMatches(e, active))} onDelete={() => {}} />
+          <LogList entries={mine.filter((e) => logKeyMatches(e, active))} />
         </section>
       )}
       <div className="card stack" style={{ gap: "0.6rem" }}>

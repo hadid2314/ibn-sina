@@ -5,7 +5,6 @@ const nav = [
   { key: "systems", href: "/systems", label: "Systems" },
   { key: "curiosity", href: "/patient-log", label: "Patient log" },
   { key: "progress", href: "/progress", label: "My progress" },
-  { key: "renal", href: "/renal", label: "Kidney lesson" },
   { key: "account", href: "/account", label: "Account" },
 ] as const;
 
@@ -17,7 +16,7 @@ export default function SiteHeader({ current: given }: { current?: (typeof nav)[
     <header className="site-head">
       <DepthField />
       <div className="wrap">
-        <Link href="/atlas" className="brand">
+        <Link href="/" className="brand">
           <b>The Foundations</b>
           <span>of Pathophysiology</span>
         </Link>
@@ -42,8 +41,8 @@ export function SiteFoot() {
     <footer className="site-foot">
       <div className="wrap">
         <p>
-          A private teaching draft. Not clinically reviewed, not medical advice. Patient cases are made up for teaching and do not describe real people. Your
-          progress and your patient log are stored only in this browser.
+          For education only. Not medical advice and not clinically reviewed. Patient cases are invented for teaching. Your progress and patient log stay in
+          this browser, and in your account if you sign in.
         </p>
       </div>
     </footer>

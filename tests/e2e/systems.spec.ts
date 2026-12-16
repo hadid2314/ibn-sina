@@ -29,7 +29,6 @@ test.describe("all-systems explorer", () => {
     await page.locator(".mtile", { hasText: "Heart failure" }).click();
     await expect(page).toHaveURL(/\/topics\/heart-failure$/);
     await expect(page.getByRole("heading", { name: "Outline only" })).toBeVisible();
-    await expect(page.getByRole("link", { name: "The heart failure sample chapter" })).toBeVisible();
     await page.getByRole("link", { name: /Hypertension/ }).click();
     await expect(page).toHaveURL(/\/topics\/hypertension/);
   });

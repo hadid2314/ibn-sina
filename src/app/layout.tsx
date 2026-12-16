@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { Alegreya, Atkinson_Hyperlegible_Next, League_Spartan } from "next/font/google";
 import "katex/dist/katex.min.css";
+import ScrollDirection from "@/components/site/ScrollDirection";
+import AccountSync from "@/components/auth/AccountSync";
 import "./globals.css";
-import "./atlas.css";
 import "./explorer.css";
 
 /*
@@ -29,7 +30,11 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en-GB" className={`${serif.variable} ${sans.variable} ${display.variable}`} suppressHydrationWarning>
-      <body suppressHydrationWarning>{children}</body>
+      <body suppressHydrationWarning>
+        <ScrollDirection />
+        <AccountSync />
+        {children}
+      </body>
     </html>
   );
 }

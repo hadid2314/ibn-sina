@@ -8,11 +8,7 @@ import Icon from "@/components/explorer/Icon";
 export const instant = false;
 
 /** Lessons built before the explorer that already teach part of a topic. */
-const earlier: Record<string, { href: string; label: string }> = {
-  "heart-failure": { href: "/heart-failure", label: "The heart failure sample chapter" },
-  "acute-kidney-injury": { href: "/renal", label: "The kidney lesson: why does creatinine rise?" },
-  "acute-kidney-injury-presentation": { href: "/renal", label: "The kidney lesson: why does creatinine rise?" },
-};
+const earlier: Record<string, { href: string; label: string }> = {};
 
 /** Outline pages for every content map entry that the gastro explorer does not already cover. */
 export function generateStaticParams() {

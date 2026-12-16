@@ -21,7 +21,7 @@ export default function AuthError() {
             <Link href="/signin" className="cine-btn">
               Try signing in again
             </Link>
-            <Link href="/atlas" className="cine-btn glass">
+            <Link href="/systems" className="cine-btn glass">
               Enter the atlas
             </Link>
           </div>

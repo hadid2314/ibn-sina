@@ -13,7 +13,8 @@ test.describe("landing page", () => {
     await page.goto("/");
     await expect(page).toHaveTitle(/The Foundations of Pathophysiology/);
     await expect(page.getByRole("heading", { level: 1, name: /Know the why\.\s*Master the what\./ })).toBeVisible();
-    await expect(page.getByText(/No account needed/)).toBeVisible();
+    await expect(page.getByText("Reading is free, with no account.")).toBeVisible();
+    await expect(page.getByText("When the screens go dark")).toHaveCount(0);
     await expect(page.getByText(/Illustrative, not to scale/)).toHaveCount(0);
     await expect(page.getByText("Ibn Sina")).toHaveCount(0);
     await page.getByRole("main").getByRole("link", { name: "Start learning" }).first().click();
@@ -38,24 +39,17 @@ test.describe("landing page", () => {
     await expect(page).toHaveURL(/\/systems\/gi$/);
   });
 
-  test("the problem section links every figure to its source and says what it cannot show", async ({ page }) => {
-    await page.goto("/#problem");
-    const problem = page.locator("#problem");
-    await expect(problem.getByRole("heading", { name: "When the screens go dark, you are what is left." })).toBeVisible();
-    await expect(problem.locator('a[href^="https://doi.org/10."]')).toHaveCount(3);
-    await expect(problem.locator('a[href^="https://www.england.nhs.uk/"]')).toHaveCount(1);
-    await expect(problem.getByText(/do not prove that this site prevents error/)).toBeVisible();
-    await expect(problem.getByText(/Guidelines distil the best evidence, and we follow them/)).toBeVisible();
-  });
-
   test("it is free, has a placement pal, films and an education-only disclaimer", async ({ page }) => {
     await page.goto("/");
     await expect(page.locator("main")).not.toContainText(/£|\$|€|waitlist/i);
-    await expect(page.locator("#placement").getByRole("heading", { name: "See a patient. Log it. Learn why." })).toBeVisible();
+    await expect(page.locator("#placement").getByRole("heading", { name: "Your placement pal" })).toBeVisible();
+    await expect(page.locator("#placement")).toContainText("Sign in to keep your progress and your patient log safe");
     await expect(page.locator("#placement").getByRole("link", { name: "Open the patient log" })).toHaveAttribute("href", "/patient-log");
     await expect(page.locator("#watch").getByText("Coming soon")).toHaveCount(4);
     await expect(page.locator(".cine-disclaimer")).toContainText("For education only.");
     await expect(page.locator(".cine-disclaimer")).toContainText("not medical advice");
+    await expect(page.locator("#about").getByRole("heading", { name: "About" })).toBeVisible();
+    await expect(page.locator("#about")).toContainText("Seven and a half years of medical school");
   });
 
   test("the background can be paused, and starts still for reduced motion", async ({ page }) => {
