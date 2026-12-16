@@ -429,7 +429,7 @@ export default function Mechanism({
           </button>
         )}
         <button type="button" className="btn ghost small" onClick={printMap}>
-          Print map and key
+          {level === "beginner" ? "Print the steps" : "Print map and key"}
         </button>
         <span className="count num" aria-live="polite">
           Step {revealed} of {nodes.length}
@@ -509,8 +509,8 @@ export default function Mechanism({
           </div>
         ) : (
           <ol className="chain" aria-label="Causal chain">
-            {nodes.slice(0, revealed).map((n, idx) => (
-              <li key={n.id}>
+            {nodes.map((n, idx) => (
+              <li key={n.id} className={idx < revealed ? undefined : "chain-later"}>
                 {n.from?.length ? (
                   <p className="from">
                     <span aria-hidden="true">↓ </span>
@@ -537,8 +537,11 @@ export default function Mechanism({
                     })}
                   </p>
                 ) : null}
+                <span className="chain-n num" aria-hidden="true">
+                  {idx + 1}
+                </span>
                 {nodeButton(n)}
-                {selected === n.id && (
+                {selected === n.id && !wideScreen && (
                   <div style={{ marginTop: "0.6rem" }}>{explanation}</div>
                 )}
               </li>
@@ -546,13 +549,13 @@ export default function Mechanism({
           </ol>
         )}
 
-        {(wide || predicting) && (
+        {(wideScreen || predicting) && (
           <aside
             className="why-pane stack"
             aria-label="Explanation of the selected step"
           >
             {predicting && next?.predict && predictBox}
-            {wide && explanation}
+            {wideScreen && explanation}
           </aside>
         )}
       </div>
@@ -608,11 +611,14 @@ export default function Mechanism({
         </section>
       )}
 
+      <h3 className="print-only print-steps-title">
+        {level === "beginner" ? "What each step means" : level === "advanced" ? "Every step, with its evidence" : "Every step explained"}
+      </h3>
       <ol className="print-steps" aria-hidden="true">
         {nodes.map((n) => (
           <li key={n.id}>
             <b>
-              {kindLabel[n.kind]}: {lv(n.label)}
+              {level === "beginner" ? lv(n.label) : `${kindLabel[n.kind]}: ${lv(n.label)}`}
             </b>
             {n.from?.length ? (
               <span>
@@ -622,6 +628,7 @@ export default function Mechanism({
               </span>
             ) : null}
             <span className="print-why"> {lv(n.why)}</span>
+            {level === "advanced" && n.claims?.length ? <span className="print-claims"> [{n.claims.join(", ")}]</span> : null}
           </li>
         ))}
       </ol>

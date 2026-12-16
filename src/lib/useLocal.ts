@@ -136,3 +136,58 @@ export function identifierWarnings(text: string): string[] {
   if (/\b[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}\b/.test(text)) out.push("a postcode");
   return out;
 }
+
+/** One observation in the learner's patient log. Anonymous by design. */
+export type LogEntry = {
+  id: string;
+  date: string;
+  setting: string;
+  noticed: string;
+  /** Catalogue slugs. */
+  conditions: string[];
+  presentations: string[];
+  /** Free tags, lower case. */
+  tags: string[];
+  /** The study page it was written from, if any. */
+  topic?: string;
+  /** Text of a linked question from that topic's curiosity list. */
+  question?: string;
+};
+const LOG_KEY = "ibnsina.log.v1";
+
+/** The patient log across every topic, kept only in this browser. */
+export function useLog(): [LogEntry[], (fn: (l: LogEntry[]) => LogEntry[]) => void] {
+  const raw = useSyncExternalStore(subscribeNotes, read(LOG_KEY), server);
+  const log = useMemo<LogEntry[]>(() => {
+    try {
+      const v = raw ? JSON.parse(raw) : [];
+      return Array.isArray(v) ? v : [];
+    } catch {
+      return [];
+    }
+  }, [raw]);
+  const update = useCallback((fn: (l: LogEntry[]) => LogEntry[]) => {
+    let cur: LogEntry[] = [];
+    try {
+      cur = JSON.parse(window.localStorage.getItem(LOG_KEY) ?? "[]");
+    } catch {}
+    window.localStorage.setItem(LOG_KEY, JSON.stringify(fn(Array.isArray(cur) ? cur : [])));
+    window.dispatchEvent(new Event("ibnsina-notes"));
+  }, []);
+  return [log, update];
+}
+
+/** Every topic's own curiosity questions, for the Curiosity page. */
+export function useAllQuestions(): { slug: string; questions: MyQuestion[] }[] {
+  const raw = useSyncExternalStore(subscribeNotes, read(BOOK_KEY), server);
+  return useMemo(() => {
+    try {
+      const all: Record<string, EnquiryBook> = raw ? JSON.parse(raw) : {};
+      return Object.entries(all)
+        .map(([slug, b]) => ({ slug, questions: b.questions ?? [] }))
+        .filter((x) => x.questions.length);
+    } catch {
+      return [];
+    }
+  }, [raw]);
+}

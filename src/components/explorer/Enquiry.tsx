@@ -2,7 +2,10 @@
 
 import { useEffect, useMemo, useState } from "react";
 import type { Enquiry as EnquiryData, MechanismNode, Settledness } from "@/content/gastro/types";
-import { identifierWarnings, useEnquiryBook, useNotebook, useToday, type DiaryEntry, type MyQuestion } from "@/lib/useLocal";
+import { getEntry } from "@/content/gastro/catalogue";
+import { useEnquiryBook, useLog, useNotebook, type MyQuestion } from "@/lib/useLocal";
+import Link from "next/link";
+import { LogForm, LogList, LogPatterns, PrivacyNote, logKeyMatches, type LogKey } from "./PatientLog";
 import { useLevelCtx, useLv } from "./LevelContext";
 import { LevelText } from "./Levelled";
 import ClaimChips from "./ClaimChips";
@@ -24,13 +27,12 @@ const stages = [
   { id: "puzzles", label: "Puzzles" },
   { id: "ask", label: "Your questions" },
   { id: "plan", label: "How to find out" },
-  { id: "diary", label: "Patient diary" },
+  { id: "diary", label: "Patient log" },
   { id: "patterns", label: "Patterns and next step" },
 ] as const;
 type Stage = (typeof stages)[number]["id"];
 
 const methods = ["Read the evidence", "Watch patients and keep a diary", "Measure or compare results", "Ask someone who knows", "Test a prediction"];
-const settings = ["Ward", "Clinic", "GP surgery", "Emergency department", "Theatre or endoscopy", "Other"];
 const starters = ["Why does", "Why doesn't", "What happens first when", "Who doesn't fit the pattern of", "What would change if", "How would I know that"];
 const guessName: Record<MyQuestion["guess"], string> = { known: "Someone knows", unsure: "Not sure", unknown: "Maybe nobody knows" };
 const nextSteps = [
@@ -120,8 +122,8 @@ export default function Enquiry({
         {stage === "puzzles" && <Puzzles enquiry={enquiry} slug={slug} showClaims={showClaims} onClaim={onClaim} />}
         {stage === "ask" && <Ask book={book} update={update} slug={slug} title={title} prompts={promptsFrom(mechanism, title, lv)} level={level} />}
         {stage === "plan" && <Plan book={book} update={update} onNeedQuestions={() => go("ask")} />}
-        {stage === "diary" && <Diary book={book} update={update} />}
-        {stage === "patterns" && <Patterns book={book} update={update} onClear={clearBook} />}
+        {stage === "diary" && <Diary book={book} slug={slug} />}
+        {stage === "patterns" && <Patterns book={book} update={update} slug={slug} onClear={clearBook} />}
       </section>
 
       <div className="stage-nav">
@@ -447,170 +449,52 @@ function Plan({ book, update, onNeedQuestions }: BookProps & { onNeedQuestions: 
   );
 }
 
-function Diary({ book, update }: BookProps) {
-  const today = useToday();
-  const [date, setDate] = useState("");
-  const [setting, setSetting] = useState(settings[0]);
-  const [noticed, setNoticed] = useState("");
-  const [tags, setTags] = useState("");
-  const [question, setQuestion] = useState("");
-  const [tried, setTried] = useState(false);
-  const warnings = identifierWarnings(noticed + " " + tags);
+function useTopicLog(slug: string) {
+  const [log, updateLog] = useLog();
+  const mine = useMemo(() => log.filter((e) => e.topic === slug || e.conditions.includes(slug) || e.presentations.includes(slug)), [log, slug]);
+  return { mine, updateLog };
+}
 
-  const save = () => {
-    setTried(true);
-    if (!noticed.trim() || warnings.length) return;
-    const entry: DiaryEntry = {
-      id: uid(),
-      date: date || today || "",
-      setting,
-      noticed: noticed.trim(),
-      tags: tags
-        .split(",")
-        .map((t) => t.trim().toLowerCase())
-        .filter(Boolean),
-      question: question || undefined,
-    };
-    update((b) => ({ ...b, diary: [entry, ...b.diary] }));
-    setNoticed("");
-    setTags("");
-    setTried(false);
-  };
-
-  const exportDiary = () => {
-    const blob = new Blob([JSON.stringify(book, null, 2)], { type: "application/json" });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = "enquiry-diary.json";
-    a.click();
-    URL.revokeObjectURL(a.href);
-  };
-
+function Diary({ book, slug }: { book: BookProps["book"]; slug: string }) {
+  const { mine, updateLog } = useTopicLog(slug);
   return (
     <>
-      <h3 className="stage-title">Keep a patient diary</h3>
-      <p className="stage-lede">Spend time with patients and write down what you notice, in the same way each time. Patterns appear only when you have the data.</p>
-      <div className="card privacy" role="note">
-        <b>Never record anything that could identify a patient.</b> No names, initials, dates of birth, NHS or hospital numbers, bed numbers, postcodes or rare details that point to one person. Write &ldquo;a man in his 60s&rdquo;, not who he is. Follow your medical school&rsquo;s confidentiality rules. The diary stays in this browser only.
-      </div>
-      <div className="card stack" style={{ gap: "0.7rem" }}>
-        <div className="form-row">
-          <label className="field-label">
-            Date
-            <input type="date" value={date || today || ""} onChange={(e) => setDate(e.target.value)} />
-          </label>
-          <label className="field-label">
-            Where
-            <select value={setting} onChange={(e) => setSetting(e.target.value)}>
-              {settings.map((s) => (
-                <option key={s}>{s}</option>
-              ))}
-            </select>
-          </label>
-          {book.questions.length > 0 && (
-            <label className="field-label">
-              Linked question
-              <select value={question} onChange={(e) => setQuestion(e.target.value)}>
-                <option value="">None</option>
-                {book.questions.map((q) => (
-                  <option key={q.id} value={q.id}>
-                    {q.text.slice(0, 60)}
-                  </option>
-                ))}
-              </select>
-            </label>
-          )}
-        </div>
-        <label className="field-label" htmlFor="diary-noticed">
-          What did you notice?
-        </label>
-        <textarea id="diary-noticed" rows={3} value={noticed} onChange={(e) => setNoticed(e.target.value)} placeholder="A woman in her 40s with epigastric pain for 6 hours; pain eased leaning forward; lipase came back high." />
-        <label className="field-label" htmlFor="diary-tags">
-          Tags, separated by commas
-        </label>
-        <input id="diary-tags" type="text" value={tags} onChange={(e) => setTags(e.target.value)} placeholder="leaning forward eases, gallstones, high lipase" />
-        {warnings.length > 0 && (
-          <p className="warn" role="alert">
-            This looks like it could identify someone: {warnings.join(", ")}. Remove it before saving.
-          </p>
-        )}
-        {tried && !noticed.trim() && <p className="warn">Write what you noticed first.</p>}
-        <div>
-          <button type="button" className="btn" onClick={save} disabled={warnings.length > 0}>
-            Save to diary
-          </button>
-        </div>
-      </div>
+      <h3 className="stage-title">Keep a patient log</h3>
+      <p className="stage-lede">
+        Spend time with patients and write down what you notice, the same way each time. Tag each entry with conditions and presentations so patterns can show across topics.
+      </p>
+      <PrivacyNote />
+      <LogForm
+        topic={slug}
+        defaultConditions={getEntry(slug)?.kind === "condition" ? [slug] : []}
+        questions={book.questions.map((q) => q.text)}
+        onSave={(e) => updateLog((l) => [e, ...l])}
+      />
       <section>
-        <h4 className="card-title">Entries ({book.diary.length})</h4>
-        {book.diary.length === 0 ? (
-          <p className="level-hint">No entries yet.</p>
-        ) : (
-          <ul className="diary-list">
-            {book.diary.map((d) => (
-              <li key={d.id} className="card">
-                <p className="level-hint">
-                  {d.date} at {d.setting}
-                </p>
-                <p>{d.noticed}</p>
-                {d.tags.length > 0 && (
-                  <p className="tag-row">
-                    {d.tags.map((t) => (
-                      <span key={t} className="tag">
-                        {t}
-                      </span>
-                    ))}
-                  </p>
-                )}
-                <button type="button" className="linkish" onClick={() => update((b) => ({ ...b, diary: b.diary.filter((x) => x.id !== d.id) }))}>
-                  Delete entry
-                </button>
-              </li>
-            ))}
-          </ul>
-        )}
-        {book.diary.length > 0 && (
-          <button type="button" className="btn ghost small" onClick={exportDiary} style={{ marginTop: "0.75rem" }}>
-            Download my enquiry (JSON)
-          </button>
-        )}
+        <h4 className="card-title">Entries for this topic ({mine.length})</h4>
+        <LogList entries={mine} onDelete={(id) => updateLog((l) => l.filter((x) => x.id !== id))} />
+        <p className="level-hint" style={{ marginTop: "0.6rem" }}>
+          Your whole log, across every topic, is on the <Link href="/curiosity">Curiosity</Link> page.
+        </p>
       </section>
     </>
   );
 }
 
-function Patterns({ book, update, onClear }: BookProps & { onClear: () => void }) {
-  const tagCounts = useMemo(() => {
-    const m = new Map<string, number>();
-    book.diary.forEach((d) => d.tags.forEach((t) => m.set(t, (m.get(t) ?? 0) + 1)));
-    return [...m].sort((a, b) => b[1] - a[1]);
-  }, [book.diary]);
-  const max = tagCounts[0]?.[1] ?? 1;
+function Patterns({ book, update, slug, onClear }: BookProps & { slug: string; onClear: () => void }) {
+  const { mine } = useTopicLog(slug);
+  const [active, setActive] = useState<LogKey | null>(null);
   const [confirm, setConfirm] = useState(false);
   return (
     <>
       <h3 className="stage-title">Look for patterns, then act</h3>
-      <p className="stage-lede">What keeps coming up? A tag seen three or more times is worth turning into a question and checking against the evidence.</p>
-      {tagCounts.length === 0 ? (
-        <div className="card">
-          <p>No diary entries with tags yet. Patterns show here once you have a few.</p>
-        </div>
-      ) : (
-        <div className="card">
-          <h4 className="card-title">What you have noticed most</h4>
-          <ul className="bars" aria-label="Tags by how often you recorded them">
-            {tagCounts.map(([t, n]) => (
-              <li key={t}>
-                <span className="bar-label">{t}</span>
-                <span className="bar" style={{ width: `${(n / max) * 100}%` }} aria-hidden="true" />
-                <span className="num">{n}</span>
-              </li>
-            ))}
-          </ul>
-          <p className="level-hint" style={{ marginTop: "0.6rem" }}>
-            These are your own counts from {book.diary.length} {book.diary.length === 1 ? "entry" : "entries"}. They show what you noticed, which is not the same as what is common.
-          </p>
-        </div>
+      <p className="stage-lede">What keeps coming up? Something seen three or more times is worth turning into a question and checking against the evidence.</p>
+      <LogPatterns entries={mine} onPick={setActive} active={active} />
+      {active && (
+        <section>
+          <h4 className="card-title">Entries with this tag</h4>
+          <LogList entries={mine.filter((e) => logKeyMatches(e, active))} onDelete={() => {}} />
+        </section>
       )}
       <div className="card stack" style={{ gap: "0.6rem" }}>
         <label className="field-label" htmlFor="commit">
@@ -628,11 +512,11 @@ function Patterns({ book, update, onClear }: BookProps & { onClear: () => void }
       <div>
         {!confirm ? (
           <button type="button" className="linkish" onClick={() => setConfirm(true)}>
-            Clear my questions, diary and next step for this topic
+            Clear my questions and next step for this topic
           </button>
         ) : (
           <p>
-            This deletes them from this browser and cannot be undone.{" "}
+            This deletes them from this browser and cannot be undone. Your patient log is kept.{" "}
             <button type="button" className="btn small" onClick={onClear}>
               Delete
             </button>{" "}
