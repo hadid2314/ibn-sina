@@ -8,6 +8,7 @@ import * as pancreatitisLevels from "./levels/acute-pancreatitis";
 import * as bleedingLevels from "./levels/gi-bleeding";
 import * as coeliacLevels from "./levels/coeliac-disease";
 import * as jaundiceLevels from "./levels/jaundice";
+import { pages } from "./pages";
 
 /** Study pages written so far. Every other catalogue entry shows an outline. */
 export const topicPages: Record<string, TopicPage> = Object.fromEntries(
@@ -16,6 +17,7 @@ export const topicPages: Record<string, TopicPage> = Object.fromEntries(
     { ...giBleeding, ...bleedingLevels },
     { ...coeliacDisease, ...coeliacLevels },
     { ...jaundice, ...jaundiceLevels },
+    ...pages,
   ].map((t) => [t.slug, t]),
 );
 
