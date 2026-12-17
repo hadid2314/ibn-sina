@@ -105,6 +105,16 @@ export const S = {
     status: "read",
     note: "Recommendations 1.1.1 to 1.9.11 read (re-read 2026-12-17). Several chemotherapy uses were off-label when published.",
   },
+  ng151: {
+    id: "nice-ng151",
+    title: "Colorectal cancer (NG151)",
+    issuer: "National Institute for Health and Care Excellence (NICE)",
+    url: "https://www.nice.org.uk/guidance/ng151/chapter/Recommendations",
+    version: "Published 29 January 2020, last updated 15 December 2021",
+    checked: "2026-12-17",
+    status: "read",
+    note: "Recommendations 1.1 to 1.5.11 read. Some adjuvant regimens were off-label in August 2025.",
+  },
   textbook: {
     id: "physiology-text",
     title: "Physiology and pathology textbook (edition to be chosen by the editor)",
