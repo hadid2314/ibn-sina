@@ -21,7 +21,8 @@ test.describe("all-systems explorer", () => {
   test("a system lists its conditions first, then presentations, and opens an outline", async ({ page }) => {
     await page.goto("/systems/heart");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Heart and vessels");
-    await expect(page.locator("#h-conditions")).toContainText("30");
+    await expect(page.locator("#h-conditions")).toHaveText("Conditions"); // no counts in headings (editor asked 2026-12-16)
+    await expect(page.locator("section[aria-labelledby=h-conditions] .mtile")).toHaveCount(30);
     await page.getByRole("button", { name: "Presentations" }).click();
     await expect(page.locator("#h-conditions")).toHaveCount(0);
     await expect(page.locator(".mtile", { hasText: "Palpitations" })).toBeVisible();
