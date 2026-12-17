@@ -16,7 +16,7 @@ test.describe("gastroenterology explorer", () => {
   });
 
   test("an outline topic says it is an outline", async ({ page }) => {
-    await page.goto("/gastro/appendicitis");
+    await page.goto("/gastro/diarrhoea"); // every gastro condition now has a full page; presentations are still outlines
     await expect(page.getByRole("heading", { name: "Outline only" })).toBeVisible();
   });
 
