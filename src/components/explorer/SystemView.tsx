@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { conditionsIn, hasStudyPage, hrefFor, mlaHook, mlaName, presentationsIn, type MlaSystem } from "@/content/mla";
+import { conditionsIn, hasStudyPage, hrefFor, mlaName, presentationsIn, type MlaSystem } from "@/content/mla";
 import { BubbleStage } from "./Depth";
 
 type Row = { slug: string; title: string; gastro?: boolean };
@@ -20,13 +20,11 @@ export default function SystemView({ system }: { system: MlaSystem }) {
     <ul className="mtiles">
       {rows.map((e) => {
         const study = hasStudyPage(e.slug);
-        const hook = mlaHook(e);
         return (
           <li key={e.slug}>
             <Link href={hrefFor(e)} className={`mtile${study ? " is-study" : ""}${k === "presentation" ? " pres" : ""}`}>
               <b>{mlaName(e)}</b>
-              {hook && <small>{hook}</small>}
-              <span className={study ? "tag" : "tag outline"}>{study ? "Study page" : "Outline"}</span>
+              {!study && <span className="mtile-note">Outline</span>}
             </Link>
           </li>
         );
