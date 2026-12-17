@@ -285,6 +285,14 @@ export const S = {
     status: "read",
     note: "Recommendations 1.1.1 to 1.8.3 read in full. Diagnosis is delegated to the NICE guideline on recent-onset chest pain (CG95), not read on this check. The page carries MHRA safety notes on ivabradine and nicorandil, not followed up here.",
   },
+  ukGuidance: {
+    id: "uk-guidance-unchecked",
+    title: "UK guidance for this topic (not yet read for this page)",
+    issuer: "To be confirmed",
+    url: "",
+    status: "not-yet-read",
+    note: "Investigation and management points on this page come from general UK teaching. They have not yet been checked against NICE or another UK guideline. Treat every threshold, time limit and medicine choice as unverified until this entry is replaced by a guideline that was read.",
+  },
   textbook: {
     id: "physiology-text",
     title: "Physiology and pathology textbook (edition to be chosen by the editor)",
