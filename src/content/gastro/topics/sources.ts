@@ -155,6 +155,16 @@ export const S = {
     status: "read",
     note: "Recommendations 1.1.1 to 1.3.26 and table 2 read. Fluoroquinolone restrictions per MHRA January 2024 noted in table 2.",
   },
+  ng199: {
+    id: "nice-ng199",
+    title: "Clostridioides difficile infection: antimicrobial prescribing (NG199)",
+    issuer: "National Institute for Health and Care Excellence (NICE)",
+    url: "https://www.nice.org.uk/guidance/ng199/chapter/Recommendations",
+    version: "Published 23 July 2021",
+    checked: "2026-12-17",
+    status: "read",
+    note: "Recommendations 1.1.1 to 1.3.4, table 1 and terms (severity definitions from Public Health England 2013) read. Diagnosis defers to UKHSA (formerly PHE) guidance, not yet read.",
+  },
   textbook: {
     id: "physiology-text",
     title: "Physiology and pathology textbook (edition to be chosen by the editor)",
