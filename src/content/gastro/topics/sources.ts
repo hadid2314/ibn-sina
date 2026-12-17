@@ -135,6 +135,16 @@ export const S = {
     status: "read",
     note: "Recommendations 1.1 to 1.3.4 read; later sections (post-surgery, surgery, bone, pregnancy) not yet read.",
   },
+  cg61: {
+    id: "nice-cg61",
+    title: "Irritable bowel syndrome in adults: diagnosis and management (CG61)",
+    issuer: "National Institute for Health and Care Excellence (NICE)",
+    url: "https://www.nice.org.uk/guidance/cg61/chapter/Recommendations",
+    version: "Published 23 February 2008, last updated 4 April 2017",
+    checked: "2026-12-17",
+    status: "read",
+    note: "Recommendations 1.1.1.1 to 1.2.5.1 read. TCAs and SSRIs were off-label for IBS in 2015.",
+  },
   textbook: {
     id: "physiology-text",
     title: "Physiology and pathology textbook (edition to be chosen by the editor)",
