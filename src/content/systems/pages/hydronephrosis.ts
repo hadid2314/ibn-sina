@@ -44,7 +44,7 @@ export const hydronephrosis: TopicPage = {
         beginner: "Something blocks the passage: a stone, a narrowing, a growth pressing from outside, or an enlarged prostate.",
         student: "Within the lumen (stone, clot, sloughed papilla), in the wall (PUJ obstruction, stricture, urothelial tumour) or outside it (prostate, pelvic tumour, retroperitoneal fibrosis, the gravid uterus); or functional, as in neurogenic bladder.",
       },
-      claims: ["REN-HYD-010"],
+      claims: ["KID-HYD-010"],
     },
     {
       id: "pressure",
@@ -55,7 +55,7 @@ export const hydronephrosis: TopicPage = {
         beginner: "The kidney keeps making urine, which has nowhere to go, so pressure builds up behind the block.",
         student: "Continued urine production against an obstruction raises pressure in the ureter and pelvis. Below the bladder, the block affects both sides once bladder pressure exceeds what the vesicoureteric junctions can resist.",
       },
-      claims: ["REN-HYD-010"],
+      claims: ["KID-HYD-010"],
     },
     {
       id: "dilate",
@@ -63,7 +63,7 @@ export const hydronephrosis: TopicPage = {
       label: "Dilated pelvis and calyces on ultrasound",
       from: [{ id: "pressure", verb: "stretches the collecting system, seen as", type: "reveals" }],
       why: "The compliant pelvis and calyces dilate and the calyces lose their cupped shape. A dilated ureter places the block lower down.",
-      claims: ["REN-HYD-010"],
+      claims: ["KID-HYD-010"],
     },
     {
       id: "pain",
@@ -74,7 +74,7 @@ export const hydronephrosis: TopicPage = {
         beginner: "A sudden block stretches the kidney quickly and causes severe pain in the side. A block that develops over months stretches it slowly and may not hurt at all.",
         student: "Rapid distension of the pelvis and capsule, with ureteric spasm, gives severe loin to groin pain. Gradual obstruction allows accommodation and is often painless.",
       },
-      claims: ["REN-HYD-010"],
+      claims: ["KID-HYD-010"],
     },
     {
       id: "gfr",
@@ -86,7 +86,7 @@ export const hydronephrosis: TopicPage = {
         beginner: "Back-pressure pushes against the filters, and the kidney then reduces its own blood supply, so it filters less.",
         student: "Raised intratubular pressure lowers net filtration pressure; within hours renal blood flow also falls through afferent vasoconstriction.",
       },
-      claims: ["REN-HYD-010"],
+      claims: ["KID-HYD-010"],
     },
     {
       id: "creatinine",
@@ -94,7 +94,7 @@ export const hydronephrosis: TopicPage = {
       label: "Creatinine rises if both kidneys are affected",
       from: [{ id: "gfr", verb: "when bilateral, or in a single kidney, is shown by", type: "reveals" }],
       why: "With one healthy kidney the creatinine stays near normal, so renal impairment implies bilateral obstruction, a single functioning kidney or pre-existing disease.",
-      claims: ["REN-HYD-010"],
+      claims: ["KID-HYD-010"],
     },
     {
       id: "infection",
@@ -105,7 +105,7 @@ export const hydronephrosis: TopicPage = {
         beginner: "Stagnant urine is easily infected, and the infection is trapped under pressure and spills into the blood.",
         student: "Stasis promotes infection; pus under pressure (pyonephrosis) seeds the bloodstream, and antibiotics penetrate poorly until the system is drained.",
       },
-      claims: ["REN-HYD-010"],
+      claims: ["KID-HYD-010"],
     },
     {
       id: "atrophy",
@@ -113,7 +113,7 @@ export const hydronephrosis: TopicPage = {
       label: "Cortical thinning and permanent loss of function",
       from: [{ id: "gfr", verb: "if prolonged leads to", type: "risk" }],
       why: "Sustained pressure and ischaemia cause tubular atrophy and interstitial fibrosis; the cortex thins on imaging.",
-      claims: ["REN-HYD-010"],
+      claims: ["KID-HYD-010"],
     },
     {
       id: "diuresis",
@@ -124,7 +124,7 @@ export const hydronephrosis: TopicPage = {
         beginner: "Once the block is released, the kidneys can pour out very large amounts of urine for a day or two and the person can become dry.",
         student: "Retained urea, sodium and water are excreted, and the injured tubules cannot concentrate urine. Usually self-limiting, but can cause hypovolaemia and electrolyte loss.",
       },
-      claims: ["REN-HYD-010"],
+      claims: ["KID-HYD-010"],
     },
   ],
   mindMap: [
@@ -163,33 +163,33 @@ export const hydronephrosis: TopicPage = {
           student: "Confirms dilatation, whether it is unilateral or bilateral, cortical thickness and the bladder residual volume. First-line in pregnancy and children.",
         },
         node: "dilate",
-        claims: ["REN-HYD-020"],
+        claims: ["KID-HYD-020"],
       },
-      { test: "Urea and electrolytes, inflammatory markers, urinalysis and culture; blood cultures if febrile", shows: "Kidney function, potassium and evidence of infection.", node: "creatinine", claims: ["REN-HYD-020"] },
+      { test: "Urea and electrolytes, inflammatory markers, urinalysis and culture; blood cultures if febrile", shows: "Kidney function, potassium and evidence of infection.", node: "creatinine", claims: ["KID-HYD-020"] },
     ],
     confirmatory: [
-      { test: "Non-contrast CT of kidneys, ureters and bladder", shows: "The level of obstruction and almost all stones; the usual test for suspected renal colic in adults.", node: "block", claims: ["REN-HYD-020"] },
-      { test: "CT urogram or other contrast imaging when kidney function allows", shows: "Tumours, strictures and external compression.", node: "block", claims: ["REN-HYD-020"] },
+      { test: "Non-contrast CT of kidneys, ureters and bladder", shows: "The level of obstruction and almost all stones; the usual test for suspected renal colic in adults.", node: "block", claims: ["KID-HYD-020"] },
+      { test: "CT urogram or other contrast imaging when kidney function allows", shows: "Tumours, strictures and external compression.", node: "block", claims: ["KID-HYD-020"] },
     ],
     definitive: [
-      { test: "Diuretic renogram (MAG3)", shows: "Each kidney's share of function and whether tracer drains after a diuretic: separates true obstruction from a dilated, unobstructed system, for example in suspected PUJ obstruction.", node: "gfr", claims: ["REN-HYD-020"] },
+      { test: "Diuretic renogram (MAG3)", shows: "Each kidney's share of function and whether tracer drains after a diuretic: separates true obstruction from a dilated, unobstructed system, for example in suspected PUJ obstruction.", node: "gfr", claims: ["KID-HYD-020"] },
     ],
   },
   management: {
     immediate: [
-      { action: "Infected obstructed kidney: resuscitate, give intravenous antibiotics and arrange urgent decompression by nephrostomy or ureteric stent", claims: ["REN-HYD-020"] },
-      { action: "Bladder outflow obstruction: urethral catheter, recording the volume drained; treat hyperkalaemia", claims: ["REN-HYD-020"] },
+      { action: "Infected obstructed kidney: resuscitate, give intravenous antibiotics and arrange urgent decompression by nephrostomy or ureteric stent", claims: ["KID-HYD-020"] },
+      { action: "Bladder outflow obstruction: urethral catheter, recording the volume drained; treat hyperkalaemia", claims: ["KID-HYD-020"] },
     ],
     firstLine: [
-      { action: "Upper tract obstruction with renal impairment, a single kidney or uncontrolled pain: drain with a percutaneous nephrostomy or retrograde ureteric stent", claims: ["REN-HYD-020"] },
-      { action: "After relief, monitor urine output, weight, fluid balance and electrolytes for post-obstructive diuresis, replacing fluid as needed", claims: ["REN-HYD-020"] },
-      { action: "Analgesia for renal colic", claims: ["REN-HYD-020"] },
+      { action: "Upper tract obstruction with renal impairment, a single kidney or uncontrolled pain: drain with a percutaneous nephrostomy or retrograde ureteric stent", claims: ["KID-HYD-020"] },
+      { action: "After relief, monitor urine output, weight, fluid balance and electrolytes for post-obstructive diuresis, replacing fluid as needed", claims: ["KID-HYD-020"] },
+      { action: "Analgesia for renal colic", claims: ["KID-HYD-020"] },
     ],
     definitive: [
-      { action: "Treat the cause: stone removal, prostate surgery or medical treatment of prostatic enlargement, pyeloplasty for PUJ obstruction, dilatation or repair of strictures, oncological treatment or long-term stents for malignant obstruction", claims: ["REN-HYD-020"] },
+      { action: "Treat the cause: stone removal, prostate surgery or medical treatment of prostatic enlargement, pyeloplasty for PUJ obstruction, dilatation or repair of strictures, oncological treatment or long-term stents for malignant obstruction", claims: ["KID-HYD-020"] },
     ],
     escalation: [
-      { action: "Critical care and renal replacement therapy for sepsis or kidney failure that does not recover; follow-up imaging and kidney function to detect permanent damage", claims: ["REN-HYD-020"] },
+      { action: "Critical care and renal replacement therapy for sepsis or kidney failure that does not recover; follow-up imaging and kidney function to detect permanent damage", claims: ["KID-HYD-020"] },
     ],
   },
   reasoning: [
@@ -295,13 +295,13 @@ export const hydronephrosis: TopicPage = {
         },
         discriminate: "Does renographic function measured after a period of drainage predict long-term outcome better than imaging appearances before drainage?",
         limits: "There are no controlled human data, since obstruction cannot ethically be left untreated.",
-        claims: ["REN-HYD-010"],
+        claims: ["KID-HYD-010"],
       },
     ],
   },
   sources: [S.ukGuidance, S.textbook],
   claims: [
-    { id: "REN-HYD-010", text: "Normal urine drainage, causes of unilateral and bilateral obstruction by level, pressure effects on glomerular filtration and renal blood flow, acute versus chronic presentation, chronic high-pressure retention, dilatation without obstruction, complications (infection and pyonephrosis, parenchymal atrophy, post-obstructive diuresis) and the uncertainty about recovery after relief. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "REN-HYD-020", text: "Ultrasound and bladder scan as first tests, renal function, urinalysis and cultures, non-contrast CT for suspected stones, contrast imaging for other causes, diuretic renography; catheterisation for bladder outflow obstruction; nephrostomy or ureteric stent for upper tract obstruction; urgent decompression with antibiotics for an infected obstructed kidney; monitoring for post-obstructive diuresis; treatment of the underlying cause. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "KID-HYD-010", text: "Normal urine drainage, causes of unilateral and bilateral obstruction by level, pressure effects on glomerular filtration and renal blood flow, acute versus chronic presentation, chronic high-pressure retention, dilatation without obstruction, complications (infection and pyonephrosis, parenchymal atrophy, post-obstructive diuresis) and the uncertainty about recovery after relief. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "KID-HYD-020", text: "Ultrasound and bladder scan as first tests, renal function, urinalysis and cultures, non-contrast CT for suspected stones, contrast imaging for other causes, diuretic renography; catheterisation for bladder outflow obstruction; nephrostomy or ureteric stent for upper tract obstruction; urgent decompression with antibiotics for an infected obstructed kidney; monitoring for post-obstructive diuresis; treatment of the underlying cause. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

@@ -45,7 +45,7 @@ export const hypercalcaemiaHypocalcaemia: TopicPage = {
         beginner: "An overactive parathyroid gland, or a cancer that either imitates its hormone or eats into bone.",
         student: "Parathyroid adenoma; tumour secretion of PTH-related protein (classically squamous cell cancers); osteolytic metastases and myeloma; or excess active vitamin D in granulomatous disease and lymphoma.",
       },
-      claims: ["REN-CAL-010"],
+      claims: ["KID-CAL-010"],
     },
     {
       id: "influx",
@@ -56,7 +56,7 @@ export const hypercalcaemiaHypocalcaemia: TopicPage = {
         beginner: "Calcium is pulled out of bone and the kidneys hold on to more of it.",
         student: "Osteoclastic bone resorption and increased distal tubular reabsorption; active vitamin D adds gut absorption.",
       },
-      claims: ["REN-CAL-010"],
+      claims: ["KID-CAL-010"],
     },
     {
       id: "level",
@@ -67,7 +67,7 @@ export const hypercalcaemiaHypocalcaemia: TopicPage = {
         beginner: "A blood test confirms the high calcium, and the parathyroid hormone level shows whether the glands are to blame.",
         student: "PTH raised or inappropriately normal: parathyroid-driven. PTH suppressed: malignancy, vitamin D or another non-parathyroid cause.",
       },
-      claims: ["REN-CAL-010"],
+      claims: ["KID-CAL-010"],
     },
     {
       id: "polyuria",
@@ -79,7 +79,7 @@ export const hypercalcaemiaHypocalcaemia: TopicPage = {
         beginner: "High calcium stops the kidneys saving water, so large amounts of urine are passed and thirst follows.",
         student: "Calcium acting on the loop of Henle and collecting duct reduces sodium reabsorption and the response to antidiuretic hormone: a nephrogenic diabetes insipidus.",
       },
-      claims: ["REN-CAL-010"],
+      claims: ["KID-CAL-010"],
     },
     {
       id: "aki",
@@ -90,7 +90,7 @@ export const hypercalcaemiaHypocalcaemia: TopicPage = {
         beginner: "As he dries out the kidneys filter less and hold on to even more calcium, so the level climbs: a vicious circle.",
         student: "Volume depletion lowers glomerular filtration and increases proximal sodium and calcium reabsorption, so calcium excretion falls. This is why saline comes first.",
       },
-      claims: ["REN-CAL-010"],
+      claims: ["KID-CAL-010"],
     },
     {
       id: "neuro",
@@ -101,7 +101,7 @@ export const hypercalcaemiaHypocalcaemia: TopicPage = {
         beginner: "High calcium calms nerves and muscles too much, so the gut slows, muscles weaken and thinking becomes muddled.",
         student: "Extracellular calcium stabilises excitable membranes: smooth muscle hypomotility, proximal weakness, low mood, drowsiness and eventually coma.",
       },
-      claims: ["REN-CAL-010"],
+      claims: ["KID-CAL-010"],
     },
     {
       id: "heart",
@@ -109,7 +109,7 @@ export const hypercalcaemiaHypocalcaemia: TopicPage = {
       label: "Short QT interval and arrhythmia",
       from: [{ id: "influx", verb: "shortens repolarisation, risking", type: "risk" }],
       why: "The plateau of the cardiac action potential shortens; severe hypercalcaemia can cause heart block and cardiac arrest.",
-      claims: ["REN-CAL-010"],
+      claims: ["KID-CAL-010"],
     },
     {
       id: "stones",
@@ -120,7 +120,7 @@ export const hypercalcaemiaHypocalcaemia: TopicPage = {
         beginner: "Over months to years, extra calcium in the urine forms stones and bones become thin.",
         student: "Hypercalciuria causes stones and nephrocalcinosis; sustained PTH excess causes osteoporosis and bone pain, mainly in chronic primary hyperparathyroidism.",
       },
-      claims: ["REN-CAL-010"],
+      claims: ["KID-CAL-010"],
     },
   ],
   mindMap: [
@@ -136,18 +136,18 @@ export const hypercalcaemiaHypocalcaemia: TopicPage = {
       { text: "Constipation, nausea, weakness and confusion", node: "neuro", presents: ["constipation-presentation", "confusion-acute-and-chronic", "nausea"] },
       { text: "Abdominal pain, low mood and fatigue", node: "neuro", presents: ["abdominal-pain", "fatigue"] },
       { text: "Loin pain from stones; bone pain", node: "stones", presents: ["loin-pain", "bone-pain"] },
-      { text: "Low calcium: tingling round the mouth and in the fingers, muscle cramps and spasms", presents: ["altered-sensation-numbness-and-tingling", "muscle-pain-myalgia"], detail: "Low extracellular calcium lowers the threshold of nerve and muscle membranes, so they fire spontaneously.", claims: ["REN-CAL-010"] },
+      { text: "Low calcium: tingling round the mouth and in the fingers, muscle cramps and spasms", presents: ["altered-sensation-numbness-and-tingling", "muscle-pain-myalgia"], detail: "Low extracellular calcium lowers the threshold of nerve and muscle membranes, so they fire spontaneously.", claims: ["KID-CAL-010"] },
     ],
     signs: [
       { text: "Dehydration; often few other signs", node: "aki", presents: ["dehydration"] },
       { text: "Signs of malignancy: weight loss, lymph nodes, a mass", node: "source", presents: ["weight-loss"] },
-      { text: "Low calcium: Chvostek sign (facial twitch on tapping the facial nerve) and Trousseau sign (carpal spasm with an inflated cuff)", claims: ["REN-CAL-010"] },
-      { text: "Low calcium: seizures, stridor from laryngospasm", presents: ["fits-seizures", "stridor"], claims: ["REN-CAL-010"] },
+      { text: "Low calcium: Chvostek sign (facial twitch on tapping the facial nerve) and Trousseau sign (carpal spasm with an inflated cuff)", claims: ["KID-CAL-010"] },
+      { text: "Low calcium: seizures, stridor from laryngospasm", presents: ["fits-seizures", "stridor"], claims: ["KID-CAL-010"] },
     ],
     labs: [
       { text: "Raised adjusted calcium; PTH shows the cause", node: "level", presents: ["electrolyte-abnormalities"] },
       { text: "Short QT interval when calcium is high; long QT interval when it is low", node: "heart" },
-      { text: "Low calcium with high phosphate: hypoparathyroidism or kidney disease; with low phosphate: vitamin D deficiency", claims: ["REN-CAL-010"] },
+      { text: "Low calcium with high phosphate: hypoparathyroidism or kidney disease; with low phosphate: vitamin D deficiency", claims: ["KID-CAL-010"] },
     ],
   },
   investigations: {
@@ -159,35 +159,35 @@ export const hypercalcaemiaHypocalcaemia: TopicPage = {
           student: "Confirms the abnormality on an uncuffed repeat sample, shows renal impairment, and gives the phosphate and magnesium needed to interpret the cause.",
         },
         node: "level",
-        claims: ["REN-CAL-020"],
+        claims: ["KID-CAL-020"],
       },
-      { test: "PTH", shows: "The branch point for both high and low calcium: appropriate or inappropriate for the calcium level.", node: "level", claims: ["REN-CAL-020"] },
-      { test: "ECG", shows: "QT interval and arrhythmia.", node: "heart", claims: ["REN-CAL-020"] },
+      { test: "PTH", shows: "The branch point for both high and low calcium: appropriate or inappropriate for the calcium level.", node: "level", claims: ["KID-CAL-020"] },
+      { test: "ECG", shows: "QT interval and arrhythmia.", node: "heart", claims: ["KID-CAL-020"] },
     ],
     confirmatory: [
-      { test: "If PTH is suppressed: chest radiograph, myeloma screen, vitamin D, serum ACE, thyroid function and further imaging for malignancy", shows: "The non-parathyroid cause.", node: "source", claims: ["REN-CAL-020"] },
-      { test: "If PTH is not suppressed: vitamin D and urinary calcium excretion", shows: "Separates primary hyperparathyroidism from familial hypocalciuric hypercalcaemia.", node: "source", claims: ["REN-CAL-020"] },
+      { test: "If PTH is suppressed: chest radiograph, myeloma screen, vitamin D, serum ACE, thyroid function and further imaging for malignancy", shows: "The non-parathyroid cause.", node: "source", claims: ["KID-CAL-020"] },
+      { test: "If PTH is not suppressed: vitamin D and urinary calcium excretion", shows: "Separates primary hyperparathyroidism from familial hypocalciuric hypercalcaemia.", node: "source", claims: ["KID-CAL-020"] },
     ],
     definitive: [
-      { test: "Parathyroid localisation (ultrasound and sestamibi scan) before surgery; bone density scan and renal imaging", shows: "The site of an adenoma for the surgeon, and end-organ damage that supports the decision to operate.", node: "stones", claims: ["REN-CAL-020"] },
+      { test: "Parathyroid localisation (ultrasound and sestamibi scan) before surgery; bone density scan and renal imaging", shows: "The site of an adenoma for the surgeon, and end-organ damage that supports the decision to operate.", node: "stones", claims: ["KID-CAL-020"] },
     ],
   },
   management: {
     immediate: [
-      { action: "Severe or symptomatic hypercalcaemia: intravenous 0.9% sodium chloride to restore volume and urine output, with monitoring for fluid overload", detail: "Standard UK teaching treats an adjusted calcium above 3.5 mmol/L, or lower levels with significant symptoms, as an emergency.", claims: ["REN-CAL-020"] },
-      { action: "Severe or symptomatic hypocalcaemia (tetany, seizures, laryngospasm, long QT interval): slow intravenous calcium gluconate with ECG monitoring, followed by an infusion if needed", claims: ["REN-CAL-020"] },
+      { action: "Severe or symptomatic hypercalcaemia: intravenous 0.9% sodium chloride to restore volume and urine output, with monitoring for fluid overload", detail: "Standard UK teaching treats an adjusted calcium above 3.5 mmol/L, or lower levels with significant symptoms, as an emergency.", claims: ["KID-CAL-020"] },
+      { action: "Severe or symptomatic hypocalcaemia (tetany, seizures, laryngospasm, long QT interval): slow intravenous calcium gluconate with ECG monitoring, followed by an infusion if needed", claims: ["KID-CAL-020"] },
     ],
     firstLine: [
-      { action: "Hypercalcaemia after rehydration: intravenous bisphosphonate (for example zoledronic acid); stop thiazides, lithium if possible, and calcium or vitamin D supplements", detail: "Bisphosphonates inhibit osteoclasts; the calcium falls over two to four days.", claims: ["REN-CAL-020"] },
-      { action: "Hypocalcaemia: correct magnesium, replace vitamin D, and give oral calcium", claims: ["REN-CAL-020"] },
+      { action: "Hypercalcaemia after rehydration: intravenous bisphosphonate (for example zoledronic acid); stop thiazides, lithium if possible, and calcium or vitamin D supplements", detail: "Bisphosphonates inhibit osteoclasts; the calcium falls over two to four days.", claims: ["KID-CAL-020"] },
+      { action: "Hypocalcaemia: correct magnesium, replace vitamin D, and give oral calcium", claims: ["KID-CAL-020"] },
     ],
     definitive: [
-      { action: "Primary hyperparathyroidism: parathyroidectomy for symptoms, end-organ damage or marked hypercalcaemia; otherwise monitoring", claims: ["REN-CAL-020"] },
-      { action: "Malignancy: treat the cancer; corticosteroids for hypercalcaemia of sarcoidosis, myeloma and lymphoma", claims: ["REN-CAL-020"] },
-      { action: "Hypoparathyroidism: long-term activated vitamin D (alfacalcidol or calcitriol) with calcium", claims: ["REN-CAL-020"] },
+      { action: "Primary hyperparathyroidism: parathyroidectomy for symptoms, end-organ damage or marked hypercalcaemia; otherwise monitoring", claims: ["KID-CAL-020"] },
+      { action: "Malignancy: treat the cancer; corticosteroids for hypercalcaemia of sarcoidosis, myeloma and lymphoma", claims: ["KID-CAL-020"] },
+      { action: "Hypoparathyroidism: long-term activated vitamin D (alfacalcidol or calcitriol) with calcium", claims: ["KID-CAL-020"] },
     ],
     escalation: [
-      { action: "Resistant hypercalcaemia: calcitonin for a rapid short-lived effect, denosumab, or dialysis in kidney failure, with specialist advice; palliative care discussion where the cause is advanced cancer", claims: ["REN-CAL-020"] },
+      { action: "Resistant hypercalcaemia: calcitonin for a rapid short-lived effect, denosumab, or dialysis in kidney failure, with specialist advice; palliative care discussion where the cause is advanced cancer", claims: ["KID-CAL-020"] },
     ],
   },
   reasoning: [
@@ -291,13 +291,13 @@ export const hypercalcaemiaHypocalcaemia: TopicPage = {
         },
         discriminate: "In people randomised to surgery or observation, do fracture rates and patient-reported outcomes diverge over long follow-up?",
         limits: "Trials are small relative to the rarity of hard outcomes, and thresholds for surgery differ between guidelines.",
-        claims: ["REN-CAL-010", "REN-CAL-020"],
+        claims: ["KID-CAL-010", "KID-CAL-020"],
       },
     ],
   },
   sources: [S.ukGuidance, S.textbook],
   claims: [
-    { id: "REN-CAL-010", text: "Calcium homeostasis by PTH and vitamin D, ionised and protein-bound calcium and the effect of pH, causes of hypercalcaemia and hypocalcaemia and their sorting by PTH, renal effects of hypercalcaemia and the dehydration cycle, neuromuscular and cardiac effects of high and low calcium, Chvostek and Trousseau signs, phosphate patterns, hypomagnesaemia and PTH, myeloma, familial hypocalciuric hypercalcaemia, and the evidence on surgery for symptomless primary hyperparathyroidism. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "REN-CAL-020", text: "Adjusted calcium with PTH as first tests and cause-directed further tests; emergency treatment of hypercalcaemia above 3.5 mmol/L or with significant symptoms using intravenous 0.9% sodium chloride followed by an intravenous bisphosphonate; stopping contributing medicines; indications for parathyroidectomy; corticosteroids, calcitonin and denosumab in selected cases; intravenous calcium gluconate with ECG monitoring for severe hypocalcaemia; magnesium, vitamin D and oral calcium replacement; activated vitamin D in hypoparathyroidism. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "KID-CAL-010", text: "Calcium homeostasis by PTH and vitamin D, ionised and protein-bound calcium and the effect of pH, causes of hypercalcaemia and hypocalcaemia and their sorting by PTH, renal effects of hypercalcaemia and the dehydration cycle, neuromuscular and cardiac effects of high and low calcium, Chvostek and Trousseau signs, phosphate patterns, hypomagnesaemia and PTH, myeloma, familial hypocalciuric hypercalcaemia, and the evidence on surgery for symptomless primary hyperparathyroidism. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "KID-CAL-020", text: "Adjusted calcium with PTH as first tests and cause-directed further tests; emergency treatment of hypercalcaemia above 3.5 mmol/L or with significant symptoms using intravenous 0.9% sodium chloride followed by an intravenous bisphosphonate; stopping contributing medicines; indications for parathyroidectomy; corticosteroids, calcitonin and denosumab in selected cases; intravenous calcium gluconate with ECG monitoring for severe hypocalcaemia; magnesium, vitamin D and oral calcium replacement; activated vitamin D in hypoparathyroidism. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

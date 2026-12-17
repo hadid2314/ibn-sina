@@ -46,7 +46,7 @@ export const renalCancer: TopicPage = {
         beginner: "These raise the chance that a kidney tube cell picks up cancer-causing damage.",
         student: "Also long-term dialysis with acquired cystic disease, and hereditary syndromes including VHL disease, which gives multiple bilateral tumours at a young age.",
       },
-      claims: ["REN-RCC-010"],
+      claims: ["KID-RCC-010"],
     },
     {
       id: "vhl",
@@ -57,7 +57,7 @@ export const renalCancer: TopicPage = {
         beginner: "A gene that normally acts as a brake is lost, and the cell behaves as though it is starved of oxygen.",
         student: "Both copies of VHL are inactivated in most clear cell tumours; hypoxia-inducible factor accumulates and drives growth and angiogenesis.",
       },
-      claims: ["REN-RCC-010"],
+      claims: ["KID-RCC-010"],
     },
     {
       id: "tumour",
@@ -68,7 +68,7 @@ export const renalCancer: TopicPage = {
         beginner: "A lump with many fragile blood vessels grows in the kidney, often silently because the kidney has room around it.",
         student: "A well-vascularised cortical mass with lipid- and glycogen-rich clear cells. It is asymptomatic until large because the kidney lies in the retroperitoneum.",
       },
-      claims: ["REN-RCC-010"],
+      claims: ["KID-RCC-010"],
     },
     {
       id: "haematuria",
@@ -76,7 +76,7 @@ export const renalCancer: TopicPage = {
       label: "Painless visible haematuria",
       from: [{ id: "tumour", verb: "erodes into the collecting system, causing", type: "causes" }],
       why: "Bleeding occurs when the tumour breaches the calyces or pelvis; clots passing down the ureter can cause colic.",
-      claims: ["REN-RCC-010"],
+      claims: ["KID-RCC-010"],
     },
     {
       id: "mass",
@@ -84,7 +84,7 @@ export const renalCancer: TopicPage = {
       label: "Loin pain and flank mass",
       from: [{ id: "tumour", verb: "enlarges and stretches the capsule, causing", type: "causes" }],
       why: "A late feature: by the time a renal mass can be felt it is large.",
-      claims: ["REN-RCC-010"],
+      claims: ["KID-RCC-010"],
     },
     {
       id: "paraneoplastic",
@@ -96,7 +96,7 @@ export const renalCancer: TopicPage = {
         beginner: "The tumour releases chemical messengers that push up the red cell count or the calcium level.",
         student: "Erythropoietin causes polycythaemia (anaemia of chronic disease is in fact commoner); parathyroid hormone-related peptide causes hypercalcaemia; renin causes hypertension; cytokines cause fever and cholestatic liver tests.",
       },
-      claims: ["REN-RCC-010"],
+      claims: ["KID-RCC-010"],
     },
     {
       id: "vein",
@@ -107,7 +107,7 @@ export const renalCancer: TopicPage = {
         beginner: "The tumour can grow along the kidney's main vein like a plug. On the left this blocks the vein from the testicle.",
         student: "Tumour thrombus can extend to the inferior vena cava and right atrium. Left renal vein occlusion blocks the left testicular vein, giving a varicocele that does not empty on lying down; caval obstruction causes bilateral leg oedema.",
       },
-      claims: ["REN-RCC-010"],
+      claims: ["KID-RCC-010"],
     },
     {
       id: "mets",
@@ -115,7 +115,7 @@ export const renalCancer: TopicPage = {
       label: "Metastases to lung, bone, liver, brain",
       from: [{ id: "vein", verb: "allows blood-borne spread, causing", type: "risk" }],
       why: "Haematogenous spread gives rounded 'cannonball' lung metastases and lytic bone lesions with pain, fracture and hypercalcaemia. A proportion of patients have metastases at diagnosis.",
-      claims: ["REN-RCC-010"],
+      claims: ["KID-RCC-010"],
     },
   ],
   mindMap: [
@@ -127,7 +127,7 @@ export const renalCancer: TopicPage = {
   ],
   presentation: {
     symptoms: [
-      { text: "Visible blood in the urine without pain", node: "haematuria", presents: ["haematuria"], claims: ["REN-RCC-010"] },
+      { text: "Visible blood in the urine without pain", node: "haematuria", presents: ["haematuria"], claims: ["KID-RCC-010"] },
       { text: "Dull loin pain", node: "mass", presents: ["loin-pain"] },
       { text: "Weight loss, tiredness, night sweats or unexplained fever", node: "paraneoplastic", presents: ["weight-loss", "fatigue", "night-sweats"] },
       { text: "No symptoms: a mass found on imaging for another reason", node: "tumour", presents: ["incidental-findings"] },
@@ -154,34 +154,34 @@ export const renalCancer: TopicPage = {
           student: "Excludes infection as a cause of haematuria, gives baseline renal function before contrast and surgery, and identifies paraneoplastic abnormalities.",
         },
         node: "paraneoplastic",
-        claims: ["REN-RCC-020"],
+        claims: ["KID-RCC-020"],
       },
-      { test: "Renal tract ultrasound", shows: "Distinguishes a solid mass from a simple cyst; often the test that first finds the tumour.", node: "tumour", claims: ["REN-RCC-020"] },
+      { test: "Renal tract ultrasound", shows: "Distinguishes a solid mass from a simple cyst; often the test that first finds the tumour.", node: "tumour", claims: ["KID-RCC-020"] },
     ],
     confirmatory: [
-      { test: "Contrast-enhanced CT of the abdomen and pelvis", shows: "An enhancing renal mass is renal cell carcinoma until proven otherwise. Shows size, renal vein and caval involvement, nodes and the other kidney.", node: "tumour", claims: ["REN-RCC-020"] },
-      { test: "CT of the chest", shows: "Completes staging by looking for lung metastases.", node: "mets", claims: ["REN-RCC-020"] },
-      { test: "Cystoscopy as part of haematuria assessment", shows: "Looks for a bladder source, since bladder cancer is a commoner cause of visible haematuria.", node: "haematuria", claims: ["REN-RCC-020"] },
+      { test: "Contrast-enhanced CT of the abdomen and pelvis", shows: "An enhancing renal mass is renal cell carcinoma until proven otherwise. Shows size, renal vein and caval involvement, nodes and the other kidney.", node: "tumour", claims: ["KID-RCC-020"] },
+      { test: "CT of the chest", shows: "Completes staging by looking for lung metastases.", node: "mets", claims: ["KID-RCC-020"] },
+      { test: "Cystoscopy as part of haematuria assessment", shows: "Looks for a bladder source, since bladder cancer is a commoner cause of visible haematuria.", node: "haematuria", claims: ["KID-RCC-020"] },
     ],
     definitive: [
-      { test: "Histology from the nephrectomy specimen, or percutaneous biopsy in selected cases", shows: "Confirms subtype and grade. Biopsy is used before ablation, surveillance or systemic therapy; many resectable masses go straight to surgery on imaging alone.", node: "vhl", claims: ["REN-RCC-020"] },
+      { test: "Histology from the nephrectomy specimen, or percutaneous biopsy in selected cases", shows: "Confirms subtype and grade. Biopsy is used before ablation, surveillance or systemic therapy; many resectable masses go straight to surgery on imaging alone.", node: "vhl", claims: ["KID-RCC-020"] },
     ],
   },
   management: {
     immediate: [
-      { action: "Urgent suspected cancer referral for unexplained visible haematuria in an older adult, or when imaging shows a solid renal mass", claims: ["REN-RCC-020"] },
-      { action: "Treat symptomatic hypercalcaemia with intravenous fluids, and heavy bleeding or clot retention as emergencies", claims: ["REN-RCC-020"] },
+      { action: "Urgent suspected cancer referral for unexplained visible haematuria in an older adult, or when imaging shows a solid renal mass", claims: ["KID-RCC-020"] },
+      { action: "Treat symptomatic hypercalcaemia with intravenous fluids, and heavy bleeding or clot retention as emergencies", claims: ["KID-RCC-020"] },
     ],
     firstLine: [
-      { action: "Localised small tumour: partial nephrectomy (nephron-sparing surgery) where technically possible", claims: ["REN-RCC-020"] },
-      { action: "Larger localised tumour: radical nephrectomy, usually laparoscopic or robot-assisted", claims: ["REN-RCC-020"] },
+      { action: "Localised small tumour: partial nephrectomy (nephron-sparing surgery) where technically possible", claims: ["KID-RCC-020"] },
+      { action: "Larger localised tumour: radical nephrectomy, usually laparoscopic or robot-assisted", claims: ["KID-RCC-020"] },
     ],
     definitive: [
-      { action: "Small tumour in a frail or comorbid patient: thermal ablation (cryotherapy or radiofrequency) or active surveillance with interval imaging", claims: ["REN-RCC-020"] },
-      { action: "Decisions are made by a specialist urological cancer multidisciplinary team; follow-up imaging after surgery looks for recurrence", claims: ["REN-RCC-020"] },
+      { action: "Small tumour in a frail or comorbid patient: thermal ablation (cryotherapy or radiofrequency) or active surveillance with interval imaging", claims: ["KID-RCC-020"] },
+      { action: "Decisions are made by a specialist urological cancer multidisciplinary team; follow-up imaging after surgery looks for recurrence", claims: ["KID-RCC-020"] },
     ],
     escalation: [
-      { action: "Advanced or metastatic disease: systemic treatment with immune checkpoint inhibitors and tyrosine kinase inhibitors that block vascular endothelial growth factor signalling; palliative radiotherapy for painful bone metastases; early palliative care", claims: ["REN-RCC-020"] },
+      { action: "Advanced or metastatic disease: systemic treatment with immune checkpoint inhibitors and tyrosine kinase inhibitors that block vascular endothelial growth factor signalling; palliative radiotherapy for painful bone metastases; early palliative care", claims: ["KID-RCC-020"] },
     ],
   },
   reasoning: [
@@ -285,13 +285,13 @@ export const renalCancer: TopicPage = {
         },
         discriminate: "Long-term comparison of metastasis-free survival between surveillance and immediate treatment in comparable patients, and a marker that predicts aggressive behaviour at baseline, would settle who can safely wait.",
         limits: "Most evidence is from observational series in older patients selected for surveillance, so it cannot be applied directly to young, fit people.",
-        claims: ["REN-RCC-010"],
+        claims: ["KID-RCC-010"],
       },
     ],
   },
   sources: [S.ukGuidance, S.textbook],
   claims: [
-    { id: "REN-RCC-010", text: "Types of renal cancer and risk factors; VHL loss and hypoxia-inducible factor signalling in clear cell carcinoma; clinical features including the classic triad, incidental presentation and paraneoplastic syndromes; venous anatomy explaining left varicocele; renal vein and caval invasion and patterns of metastasis; natural history of small renal masses; Wilms tumour in children. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "REN-RCC-020", text: "Urgent suspected cancer referral for unexplained visible haematuria or a solid renal mass; initial blood and urine tests and ultrasound; contrast-enhanced CT for diagnosis and staging; cystoscopy in haematuria assessment; role of biopsy; partial or radical nephrectomy for localised disease; ablation or active surveillance for small tumours in selected patients; multidisciplinary team decisions; immunotherapy and targeted therapy for advanced disease. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "KID-RCC-010", text: "Types of renal cancer and risk factors; VHL loss and hypoxia-inducible factor signalling in clear cell carcinoma; clinical features including the classic triad, incidental presentation and paraneoplastic syndromes; venous anatomy explaining left varicocele; renal vein and caval invasion and patterns of metastasis; natural history of small renal masses; Wilms tumour in children. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "KID-RCC-020", text: "Urgent suspected cancer referral for unexplained visible haematuria or a solid renal mass; initial blood and urine tests and ultrasound; contrast-enhanced CT for diagnosis and staging; cystoscopy in haematuria assessment; role of biopsy; partial or radical nephrectomy for localised disease; ablation or active surveillance for small tumours in selected patients; multidisciplinary team decisions; immunotherapy and targeted therapy for advanced disease. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

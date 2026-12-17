@@ -45,7 +45,7 @@ export const acidBaseAbnormality: TopicPage = {
         beginner: "Either the body makes extra acid (as in a diabetic emergency or poor blood supply to tissues), or it loses its acid-neutraliser in diarrhoea, or the kidneys stop clearing acid.",
         student: "Added acid (lactate, ketoacids, toxins), failure of renal acid excretion, or loss of bicarbonate from the gut or the renal tubule.",
       },
-      claims: ["REN-ABA-010"],
+      claims: ["KID-ABA-010"],
     },
     {
       id: "buffer",
@@ -56,7 +56,7 @@ export const acidBaseAbnormality: TopicPage = {
         beginner: "Bicarbonate mops up the acid and is used up doing so.",
         student: "Hydrogen ions combine with bicarbonate to form carbon dioxide and water, so plasma bicarbonate falls.",
       },
-      claims: ["REN-ABA-010"],
+      claims: ["KID-ABA-010"],
     },
     {
       id: "ph",
@@ -68,7 +68,7 @@ export const acidBaseAbnormality: TopicPage = {
         beginner: "With less neutraliser the blood becomes more acidic.",
         student: "pH follows the ratio of bicarbonate to PaCO2; a lower bicarbonate with unchanged PaCO2 lowers pH.",
       },
-      claims: ["REN-ABA-010"],
+      claims: ["KID-ABA-010"],
     },
     {
       id: "resp",
@@ -79,7 +79,7 @@ export const acidBaseAbnormality: TopicPage = {
         beginner: "The brain senses the acid and makes breathing deeper and faster to blow off carbon dioxide, which is itself an acid.",
         student: "Peripheral then central chemoreceptors increase ventilation within minutes; PaCO2 falls and pH moves back towards, but not to, normal.",
       },
-      claims: ["REN-ABA-010"],
+      claims: ["KID-ABA-010"],
     },
     {
       id: "kussmaul",
@@ -87,7 +87,7 @@ export const acidBaseAbnormality: TopicPage = {
       label: "Deep sighing (Kussmaul) breathing",
       from: [{ id: "resp", verb: "is seen as", type: "causes" }],
       why: "Deep, regular, laboured breathing with clear lungs and normal oxygen saturation points to a metabolic acidosis rather than lung disease.",
-      claims: ["REN-ABA-010"],
+      claims: ["KID-ABA-010"],
     },
     {
       id: "gas",
@@ -101,7 +101,7 @@ export const acidBaseAbnormality: TopicPage = {
         beginner: "The blood gas shows acid blood, a low level of neutraliser and low carbon dioxide from the hard breathing.",
         student: "Primary fall in bicarbonate with a secondary fall in PaCO2. A PaCO2 that is normal or high in this setting means the patient is tiring or has a second, respiratory problem.",
       },
-      claims: ["REN-ABA-010"],
+      claims: ["KID-ABA-010"],
     },
     {
       id: "gap",
@@ -112,7 +112,7 @@ export const acidBaseAbnormality: TopicPage = {
         beginner: "A simple sum on the blood salts shows whether an unmeasured acid has been added.",
         student: "Added acids bring unmeasured anions (lactate, ketones, toxins, retained sulphate and phosphate) and raise the gap. Bicarbonate loss is matched by chloride retention, so the gap stays normal.",
       },
-      claims: ["REN-ABA-010"],
+      claims: ["KID-ABA-010"],
     },
     {
       id: "potassium",
@@ -120,7 +120,7 @@ export const acidBaseAbnormality: TopicPage = {
       label: "Hyperkalaemia",
       from: [{ id: "ph", verb: "shifts potassium out of cells, risking", type: "risk" }],
       why: "Acidaemia, insulin lack and renal failure raise plasma potassium even when total body potassium is low; it falls quickly with treatment.",
-      claims: ["REN-ABA-010"],
+      claims: ["KID-ABA-010"],
     },
     {
       id: "collapse",
@@ -131,7 +131,7 @@ export const acidBaseAbnormality: TopicPage = {
         beginner: "Very acid blood stops the heart and brain working properly.",
         student: "Severe acidaemia depresses myocardial contractility, blunts the response to catecholamines, causes vasodilatation and impairs consciousness.",
       },
-      claims: ["REN-ABA-010"],
+      claims: ["KID-ABA-010"],
     },
   ],
   mindMap: [
@@ -168,33 +168,33 @@ export const acidBaseAbnormality: TopicPage = {
           student: "pH, PaCO2, bicarbonate and lactate. A venous gas is adequate for pH and bicarbonate; an arterial sample is needed to assess oxygenation and PaCO2 accurately.",
         },
         node: "gas",
-        claims: ["REN-ABA-020"],
+        claims: ["KID-ABA-020"],
       },
-      { test: "Urea and electrolytes, chloride, glucose and ketones", shows: "Renal function, potassium, the anion gap, and ketoacidosis.", node: "gap", claims: ["REN-ABA-020"] },
+      { test: "Urea and electrolytes, chloride, glucose and ketones", shows: "Renal function, potassium, the anion gap, and ketoacidosis.", node: "gap", claims: ["KID-ABA-020"] },
     ],
     confirmatory: [
-      { test: "Tests for the suspected cause: salicylate and paracetamol levels, osmolar gap, urinary pH and electrolytes", shows: "Toxic alcohols raise the osmolar gap; an inappropriately alkaline urine in a normal gap acidosis suggests renal tubular acidosis.", node: "cause", claims: ["REN-ABA-020"] },
+      { test: "Tests for the suspected cause: salicylate and paracetamol levels, osmolar gap, urinary pH and electrolytes", shows: "Toxic alcohols raise the osmolar gap; an inappropriately alkaline urine in a normal gap acidosis suggests renal tubular acidosis.", node: "cause", claims: ["KID-ABA-020"] },
     ],
     definitive: [
-      { test: "Repeat gases after treatment", shows: "The trend in pH, PaCO2 and lactate shows whether treatment of the cause is working and whether the patient is tiring.", node: "gas", claims: ["REN-ABA-020"] },
+      { test: "Repeat gases after treatment", shows: "The trend in pH, PaCO2 and lactate shows whether treatment of the cause is working and whether the patient is tiring.", node: "gas", claims: ["KID-ABA-020"] },
     ],
   },
   management: {
     immediate: [
-      { action: "Assess airway, breathing and circulation; give oxygen and intravenous fluid as needed and get senior help early in severe acidaemia", claims: ["REN-ABA-020"] },
-      { action: "Check and treat potassium", claims: ["REN-ABA-020"] },
+      { action: "Assess airway, breathing and circulation; give oxygen and intravenous fluid as needed and get senior help early in severe acidaemia", claims: ["KID-ABA-020"] },
+      { action: "Check and treat potassium", claims: ["KID-ABA-020"] },
     ],
     firstLine: [
-      { action: "Treat the cause: fluid and insulin in ketoacidosis, restoring perfusion and treating sepsis in lactic acidosis, stopping the responsible medicine", claims: ["REN-ABA-020"] },
-      { action: "Respiratory acidosis in COPD: controlled oxygen aiming for saturations of 88 to 92%, bronchodilators and steroids", claims: ["REN-ABA-020"] },
-      { action: "Metabolic alkalosis from vomiting: replace volume, chloride and potassium with 0.9% sodium chloride and potassium", claims: ["REN-ABA-020"] },
+      { action: "Treat the cause: fluid and insulin in ketoacidosis, restoring perfusion and treating sepsis in lactic acidosis, stopping the responsible medicine", claims: ["KID-ABA-020"] },
+      { action: "Respiratory acidosis in COPD: controlled oxygen aiming for saturations of 88 to 92%, bronchodilators and steroids", claims: ["KID-ABA-020"] },
+      { action: "Metabolic alkalosis from vomiting: replace volume, chloride and potassium with 0.9% sodium chloride and potassium", claims: ["KID-ABA-020"] },
     ],
     definitive: [
-      { action: "Non-invasive ventilation for a respiratory acidosis that persists despite standard treatment", claims: ["REN-ABA-020"] },
-      { action: "Oral sodium bicarbonate for the chronic acidosis of kidney disease or renal tubular acidosis, under specialist advice", claims: ["REN-ABA-020"] },
+      { action: "Non-invasive ventilation for a respiratory acidosis that persists despite standard treatment", claims: ["KID-ABA-020"] },
+      { action: "Oral sodium bicarbonate for the chronic acidosis of kidney disease or renal tubular acidosis, under specialist advice", claims: ["KID-ABA-020"] },
     ],
     escalation: [
-      { action: "Critical care for worsening acidaemia, falling consciousness or tiring; renal replacement therapy for severe acidosis with kidney failure or a dialysable toxin; intravenous bicarbonate only for specific indications under senior guidance", claims: ["REN-ABA-020"] },
+      { action: "Critical care for worsening acidaemia, falling consciousness or tiring; renal replacement therapy for severe acidosis with kidney failure or a dialysable toxin; intravenous bicarbonate only for specific indications under senior guidance", claims: ["KID-ABA-020"] },
     ],
   },
   reasoning: [
@@ -300,13 +300,13 @@ export const acidBaseAbnormality: TopicPage = {
         },
         discriminate: "Does outcome improve when pH is raised with bicarbonate while the cause and its treatment are held constant?",
         limits: "Patients with the most severe acidaemia are the hardest to study, so the evidence is thinnest where the question matters most.",
-        claims: ["REN-ABA-010", "REN-ABA-020"],
+        claims: ["KID-ABA-010", "KID-ABA-020"],
       },
     ],
   },
   sources: [S.ukGuidance, S.textbook],
   claims: [
-    { id: "REN-ABA-010", text: "Buffering, respiratory and renal compensation, the Henderson-Hasselbalch relationship, the anion gap and its causes, causes of the four primary disturbances, potassium and ionised calcium shifts with pH, effects of severe acidaemia, and mixed disorders. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "REN-ABA-020", text: "Blood gas, electrolytes, lactate, glucose and ketones as first tests with cause-directed further tests; treatment directed at the cause; controlled oxygen with a saturation target of 88 to 92% and non-invasive ventilation for persisting respiratory acidosis in COPD; saline and potassium for the alkalosis of vomiting; oral bicarbonate in chronic kidney disease; restricted use of intravenous bicarbonate; renal replacement therapy and critical care for severe cases. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "KID-ABA-010", text: "Buffering, respiratory and renal compensation, the Henderson-Hasselbalch relationship, the anion gap and its causes, causes of the four primary disturbances, potassium and ionised calcium shifts with pH, effects of severe acidaemia, and mixed disorders. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "KID-ABA-020", text: "Blood gas, electrolytes, lactate, glucose and ketones as first tests with cause-directed further tests; treatment directed at the cause; controlled oxygen with a saturation target of 88 to 92% and non-invasive ventilation for persisting respiratory acidosis in COPD; saline and potassium for the alkalosis of vomiting; oral bicarbonate in chronic kidney disease; restricted use of intravenous bicarbonate; renal replacement therapy and critical care for severe cases. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

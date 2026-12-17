@@ -46,7 +46,7 @@ export const urinaryRetentionObstructiveUropathy: TopicPage = {
         beginner: "Something blocks the way out, most often an enlarged prostate, or the bladder muscle or its nerves stop working properly.",
         student: "Obstructive: BPE, prostate cancer, stricture, clot, stone, constipation, pelvic mass or prolapse. Detrusor failure: antimuscarinics, opioids, anaesthesia, pain, diabetic neuropathy, cauda equina or spinal cord disease. Bladder neck tone is raised by sympathomimetics. Upper tract: stones, tumours, strictures, retroperitoneal fibrosis.",
       },
-      claims: ["REN-URO-010"],
+      claims: ["KID-URO-010"],
     },
     {
       id: "retention",
@@ -57,7 +57,7 @@ export const urinaryRetentionObstructiveUropathy: TopicPage = {
         beginner: "The squeeze of the bladder cannot beat the resistance of the outlet, and urine stays behind.",
         student: "Acute retention follows a sudden rise in resistance or fall in contractility; chronic retention develops as the detrusor decompensates against long-standing obstruction and the residual volume climbs.",
       },
-      claims: ["REN-URO-010"],
+      claims: ["KID-URO-010"],
     },
     {
       id: "pain",
@@ -65,7 +65,7 @@ export const urinaryRetentionObstructiveUropathy: TopicPage = {
       label: "Suprapubic pain and inability to void",
       from: [{ id: "retention", verb: "when sudden stretches the bladder wall, causing", type: "causes" }],
       why: "Rapid distension is intensely painful. In chronic retention the bladder has stretched slowly, sensation is blunted and there is no pain.",
-      claims: ["REN-URO-010"],
+      claims: ["KID-URO-010"],
     },
     {
       id: "bladder",
@@ -76,7 +76,7 @@ export const urinaryRetentionObstructiveUropathy: TopicPage = {
         beginner: "The full bladder can be felt as a smooth swelling rising out of the pelvis.",
         student: "A midline suprapubic mass that is dull to percussion and that you cannot get below. Tender in acute retention; non-tender, often very large, in chronic retention.",
       },
-      claims: ["REN-URO-010"],
+      claims: ["KID-URO-010"],
     },
     {
       id: "pressure",
@@ -88,7 +88,7 @@ export const urinaryRetentionObstructiveUropathy: TopicPage = {
         beginner: "Pressure builds up behind the blockage, all the way back to the kidneys, and they swell.",
         student: "A high-pressure bladder prevents ureteric drainage on both sides; an upper tract obstruction does the same on one side. The ureter and pelvicalyceal system dilate and pressure in Bowman's space rises.",
       },
-      claims: ["REN-URO-010"],
+      claims: ["KID-URO-010"],
     },
     {
       id: "hydro",
@@ -99,7 +99,7 @@ export const urinaryRetentionObstructiveUropathy: TopicPage = {
         beginner: "A scan shows swollen kidneys and a blood test shows that they are not clearing waste.",
         student: "Dilated calyces and renal pelvis on ultrasound. Creatinine rises only when both kidneys, or a single functioning kidney, are obstructed; potassium may be high with a metabolic acidosis.",
       },
-      claims: ["REN-URO-010"],
+      claims: ["KID-URO-010"],
     },
     {
       id: "aki",
@@ -107,7 +107,7 @@ export const urinaryRetentionObstructiveUropathy: TopicPage = {
       label: "Post-renal kidney injury and permanent scarring",
       from: [{ id: "pressure", verb: "if not relieved causes", type: "risk" }],
       why: "Filtration falls as tubular pressure rises and renal blood flow drops; prolonged obstruction causes tubular atrophy and fibrosis. Early relief allows recovery, late relief may not.",
-      claims: ["REN-URO-010"],
+      claims: ["KID-URO-010"],
     },
     {
       id: "sepsis",
@@ -115,7 +115,7 @@ export const urinaryRetentionObstructiveUropathy: TopicPage = {
       label: "Infection of stagnant urine and urosepsis",
       from: [{ id: "retention", verb: "stagnant urine predisposes to", type: "risk" }],
       why: "Stasis allows bacteria to multiply; an infected obstructed system cannot be cleared by antibiotics alone and can cause severe sepsis.",
-      claims: ["REN-URO-010"],
+      claims: ["KID-URO-010"],
     },
     {
       id: "diuresis",
@@ -126,7 +126,7 @@ export const urinaryRetentionObstructiveUropathy: TopicPage = {
         beginner: "Once the blockage is relieved the kidneys can pour out huge amounts of urine for a day or two and the body runs dry.",
         student: "Retained urea and sodium drive an osmotic diuresis, and damaged tubules cannot concentrate urine. Usually self-limiting; a pathological diuresis causes hypovolaemia and loss of sodium and potassium.",
       },
-      claims: ["REN-URO-010"],
+      claims: ["KID-URO-010"],
     },
   ],
   mindMap: [
@@ -137,7 +137,7 @@ export const urinaryRetentionObstructiveUropathy: TopicPage = {
   ],
   presentation: {
     symptoms: [
-      { text: "Sudden inability to pass urine with severe lower abdominal pain", node: "pain", presents: ["abdominal-pain", "oliguria-anuria"], claims: ["REN-URO-010"] },
+      { text: "Sudden inability to pass urine with severe lower abdominal pain", node: "pain", presents: ["abdominal-pain", "oliguria-anuria"], claims: ["KID-URO-010"] },
       { text: "Preceding weak stream, hesitancy, straining, dribbling and nocturia", node: "cause", presents: ["urinary-symptoms"] },
       { text: "Painless dribbling or bed-wetting at night (chronic retention with overflow)", node: "retention", presents: ["nocturnal-enuresis"] },
       { text: "Loin pain when the upper tract is obstructed", node: "pressure", presents: ["loin-pain"] },
@@ -163,39 +163,39 @@ export const urinaryRetentionObstructiveUropathy: TopicPage = {
           student: "Confirms retention and estimates the volume. In a patient in pain with an obviously palpable bladder, catheterisation should not be delayed for it.",
         },
         node: "bladder",
-        claims: ["REN-URO-020"],
+        claims: ["KID-URO-020"],
       },
-      { test: "Urea and electrolytes, urinalysis and urine culture, full blood count and inflammatory markers", shows: "Renal impairment and hyperkalaemia, infection and haematuria.", node: "hydro", claims: ["REN-URO-020"] },
-      { test: "Examination including rectal examination and lower limb and perineal neurology", shows: "Prostate size, constipation, pelvic mass and signs of cauda equina syndrome.", node: "cause", claims: ["REN-URO-020"] },
+      { test: "Urea and electrolytes, urinalysis and urine culture, full blood count and inflammatory markers", shows: "Renal impairment and hyperkalaemia, infection and haematuria.", node: "hydro", claims: ["KID-URO-020"] },
+      { test: "Examination including rectal examination and lower limb and perineal neurology", shows: "Prostate size, constipation, pelvic mass and signs of cauda equina syndrome.", node: "cause", claims: ["KID-URO-020"] },
     ],
     confirmatory: [
-      { test: "Renal tract ultrasound", shows: "Hydronephrosis, bladder wall thickening, residual volume and prostate size. Arranged promptly when renal function is impaired or the residual is large, and in any unexplained AKI.", node: "hydro", claims: ["REN-URO-020"] },
+      { test: "Renal tract ultrasound", shows: "Hydronephrosis, bladder wall thickening, residual volume and prostate size. Arranged promptly when renal function is impaired or the residual is large, and in any unexplained AKI.", node: "hydro", claims: ["KID-URO-020"] },
     ],
     definitive: [
-      { test: "CT of the kidneys, ureters and bladder, or CT urogram", shows: "Level and cause of upper tract obstruction: stone, tumour or external compression.", node: "pressure", claims: ["REN-URO-020"] },
-      { test: "Urgent MRI of the lumbosacral spine if cauda equina syndrome is suspected", shows: "Compression of the cauda equina needing emergency decompression.", node: "cause", claims: ["REN-URO-020"] },
-      { test: "Prostate-specific antigen, deferred", shows: "Retention, catheterisation and infection all raise the level, so it is measured later when the acute episode has settled.", node: "cause", claims: ["REN-URO-020"] },
+      { test: "CT of the kidneys, ureters and bladder, or CT urogram", shows: "Level and cause of upper tract obstruction: stone, tumour or external compression.", node: "pressure", claims: ["KID-URO-020"] },
+      { test: "Urgent MRI of the lumbosacral spine if cauda equina syndrome is suspected", shows: "Compression of the cauda equina needing emergency decompression.", node: "cause", claims: ["KID-URO-020"] },
+      { test: "Prostate-specific antigen, deferred", shows: "Retention, catheterisation and infection all raise the level, so it is measured later when the acute episode has settled.", node: "cause", claims: ["KID-URO-020"] },
     ],
   },
   management: {
     immediate: [
-      { action: "Acute retention: urethral catheterisation with aseptic technique and analgesia; record the volume drained in the first 15 minutes or so", claims: ["REN-URO-020"] },
-      { action: "If a urethral catheter cannot be passed, call urology for a suprapubic catheter; do not force it", claims: ["REN-URO-020"] },
-      { action: "Infected obstructed kidney: intravenous antibiotics and emergency decompression by percutaneous nephrostomy or retrograde ureteric stent", claims: ["REN-URO-020"] },
+      { action: "Acute retention: urethral catheterisation with aseptic technique and analgesia; record the volume drained in the first 15 minutes or so", claims: ["KID-URO-020"] },
+      { action: "If a urethral catheter cannot be passed, call urology for a suprapubic catheter; do not force it", claims: ["KID-URO-020"] },
+      { action: "Infected obstructed kidney: intravenous antibiotics and emergency decompression by percutaneous nephrostomy or retrograde ureteric stent", claims: ["KID-URO-020"] },
     ],
     firstLine: [
-      { action: "Treat precipitants: relieve constipation, stop or reduce culprit medicines, treat infection, control pain", claims: ["REN-URO-020"] },
-      { action: "Men with benign prostatic enlargement: start an alpha-blocker such as tamsulosin and arrange a trial without catheter after a short period", claims: ["REN-URO-020"] },
-      { action: "After relieving chronic or high-pressure retention: monitor urine output, weight, blood pressure and electrolytes for post-obstructive diuresis, and replace fluid if output is excessive", claims: ["REN-URO-020"] },
+      { action: "Treat precipitants: relieve constipation, stop or reduce culprit medicines, treat infection, control pain", claims: ["KID-URO-020"] },
+      { action: "Men with benign prostatic enlargement: start an alpha-blocker such as tamsulosin and arrange a trial without catheter after a short period", claims: ["KID-URO-020"] },
+      { action: "After relieving chronic or high-pressure retention: monitor urine output, weight, blood pressure and electrolytes for post-obstructive diuresis, and replace fluid if output is excessive", claims: ["KID-URO-020"] },
     ],
     definitive: [
-      { action: "Treat the cause: transurethral resection of the prostate or another bladder outflow procedure, stone removal, stricture surgery, or treatment of a tumour", claims: ["REN-URO-020"] },
-      { action: "A 5-alpha reductase inhibitor may be added for a large prostate to reduce the risk of further retention", claims: ["REN-URO-020"] },
+      { action: "Treat the cause: transurethral resection of the prostate or another bladder outflow procedure, stone removal, stricture surgery, or treatment of a tumour", claims: ["KID-URO-020"] },
+      { action: "A 5-alpha reductase inhibitor may be added for a large prostate to reduce the risk of further retention", claims: ["KID-URO-020"] },
     ],
     escalation: [
-      { action: "High-pressure chronic retention with renal impairment: keep the catheter until definitive surgery; no trial without catheter", claims: ["REN-URO-020"] },
-      { action: "Failed trial without catheter or unfit for surgery: clean intermittent self-catheterisation or a long-term catheter", claims: ["REN-URO-020"] },
-      { action: "Life-threatening hyperkalaemia or fluid overload not improving after relief of obstruction: nephrology review for renal replacement therapy", claims: ["REN-URO-020"] },
+      { action: "High-pressure chronic retention with renal impairment: keep the catheter until definitive surgery; no trial without catheter", claims: ["KID-URO-020"] },
+      { action: "Failed trial without catheter or unfit for surgery: clean intermittent self-catheterisation or a long-term catheter", claims: ["KID-URO-020"] },
+      { action: "Life-threatening hyperkalaemia or fluid overload not improving after relief of obstruction: nephrology review for renal replacement therapy", claims: ["KID-URO-020"] },
     ],
   },
   reasoning: [
@@ -300,13 +300,13 @@ export const urinaryRetentionObstructiveUropathy: TopicPage = {
         },
         discriminate: "A randomised comparison of free against clamped drainage with enough patients to detect a difference in significant haematuria or hypotension would settle it.",
         limits: "Existing trials are small and events requiring intervention are uncommon, so a modest benefit or harm cannot be excluded.",
-        claims: ["REN-URO-010"],
+        claims: ["KID-URO-010"],
       },
     ],
   },
   sources: [S.ukGuidance, S.textbook],
   claims: [
-    { id: "REN-URO-010", text: "Physiology of voiding and filtration pressures; causes of acute and chronic retention and of upper tract obstruction; low- and high-pressure chronic retention; effect of back pressure on glomerular filtration and the time course of renal damage; clinical features; infection above an obstruction; post-obstructive diuresis and decompression haematuria; cauda equina syndrome as a cause; evidence on rapid versus gradual bladder drainage. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "REN-URO-020", text: "Bladder scan, renal function, urinalysis and examination including neurology; renal tract ultrasound for hydronephrosis and in unexplained AKI; CT for upper tract obstruction; urgent MRI for suspected cauda equina syndrome; deferring PSA; immediate catheterisation with recorded residual volume and suprapubic route if needed; emergency decompression of an infected obstructed kidney; treating precipitants; alpha-blocker and trial without catheter; monitoring for post-obstructive diuresis; definitive surgery; long-term catheter options. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "KID-URO-010", text: "Physiology of voiding and filtration pressures; causes of acute and chronic retention and of upper tract obstruction; low- and high-pressure chronic retention; effect of back pressure on glomerular filtration and the time course of renal damage; clinical features; infection above an obstruction; post-obstructive diuresis and decompression haematuria; cauda equina syndrome as a cause; evidence on rapid versus gradual bladder drainage. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "KID-URO-020", text: "Bladder scan, renal function, urinalysis and examination including neurology; renal tract ultrasound for hydronephrosis and in unexplained AKI; CT for upper tract obstruction; urgent MRI for suspected cauda equina syndrome; deferring PSA; immediate catheterisation with recorded residual volume and suprapubic route if needed; emergency decompression of an infected obstructed kidney; treating precipitants; alpha-blocker and trial without catheter; monitoring for post-obstructive diuresis; definitive surgery; long-term catheter options. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

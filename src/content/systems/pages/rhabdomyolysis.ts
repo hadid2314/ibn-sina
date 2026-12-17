@@ -46,7 +46,7 @@ export const rhabdomyolysis: TopicPage = {
         beginner: "Muscle is squashed, starved of blood, overworked or poisoned.",
         student: "Direct trauma or pressure ischaemia, excessive energy demand (exertion, seizures, hyperthermia), toxins and medicines (statins, alcohol, stimulants), infection, electrolyte depletion or an inherited metabolic myopathy.",
       },
-      claims: ["REN-RHAB-010"],
+      claims: ["KID-RHAB-010"],
     },
     {
       id: "necrosis",
@@ -57,7 +57,7 @@ export const rhabdomyolysis: TopicPage = {
         beginner: "The muscle cells run out of energy, their walls fail and the cells die.",
         student: "Pump failure lets calcium accumulate in the cytosol, activating proteases and phospholipases that destroy the cell. Reperfusion adds oxidant injury.",
       },
-      claims: ["REN-RHAB-010"],
+      claims: ["KID-RHAB-010"],
     },
     {
       id: "release",
@@ -69,7 +69,7 @@ export const rhabdomyolysis: TopicPage = {
         beginner: "Everything that was inside the muscle cells leaks into the bloodstream.",
         student: "Potassium, phosphate, urate precursors, organic acids, myoglobin and enzymes enter the circulation; water and sodium move the other way into the injured muscle.",
       },
-      claims: ["REN-RHAB-010"],
+      claims: ["KID-RHAB-010"],
     },
     {
       id: "pain",
@@ -77,7 +77,7 @@ export const rhabdomyolysis: TopicPage = {
       label: "Muscle pain, swelling and weakness",
       from: [{ id: "necrosis", verb: "is felt as", type: "causes" }],
       why: "Affected muscles are tender, swollen and weak, though many patients have few muscle symptoms, especially when drowsy or after a long lie.",
-      claims: ["REN-RHAB-010"],
+      claims: ["KID-RHAB-010"],
     },
     {
       id: "ck",
@@ -88,7 +88,7 @@ export const rhabdomyolysis: TopicPage = {
         beginner: "A blood test for a muscle enzyme is many times higher than normal.",
         student: "CK rises within hours, peaks over the first few days and falls steadily if injury has stopped. A level that keeps rising suggests continuing muscle damage such as compartment syndrome.",
       },
-      claims: ["REN-RHAB-010"],
+      claims: ["KID-RHAB-010"],
     },
     {
       id: "urine",
@@ -96,7 +96,7 @@ export const rhabdomyolysis: TopicPage = {
       label: "Dark urine: myoglobinuria",
       from: [{ id: "release", verb: "myoglobin is filtered, giving", type: "causes" }],
       why: "Myoglobin is small enough to be filtered. It colours the urine red-brown and reacts with the dipstick haem pad, but there are no red cells on microscopy.",
-      claims: ["REN-RHAB-010"],
+      claims: ["KID-RHAB-010"],
     },
     {
       id: "potassium",
@@ -107,7 +107,7 @@ export const rhabdomyolysis: TopicPage = {
         beginner: "Potassium from the muscle floods the blood and can stop the heart. Calcium drops because it gets stuck in the damaged muscle.",
         student: "Potassium and phosphate are released from cells; calcium precipitates with phosphate in injured muscle, giving early hypocalcaemia. Metabolic acidosis with a raised anion gap worsens hyperkalaemia.",
       },
-      claims: ["REN-RHAB-010"],
+      claims: ["KID-RHAB-010"],
     },
     {
       id: "aki",
@@ -121,7 +121,7 @@ export const rhabdomyolysis: TopicPage = {
         beginner: "The pigment blocks and damages the kidney's tubes, and the kidneys are also short of blood because fluid has moved into the injured muscle.",
         student: "Hypovolaemia and renal vasoconstriction, direct haem toxicity to proximal tubules and cast obstruction in acidic urine cause acute tubular injury.",
       },
-      claims: ["REN-RHAB-010"],
+      claims: ["KID-RHAB-010"],
     },
     {
       id: "arrhythmia",
@@ -132,7 +132,7 @@ export const rhabdomyolysis: TopicPage = {
         { id: "aki", verb: "stops potassium excretion, worsening", type: "worsens" },
       ],
       why: "Hyperkalaemia, made worse by acidosis, hypocalcaemia and failing renal excretion, causes peaked T waves, broad QRS complexes and ventricular arrhythmia.",
-      claims: ["REN-RHAB-010"],
+      claims: ["KID-RHAB-010"],
     },
   ],
   mindMap: [
@@ -143,7 +143,7 @@ export const rhabdomyolysis: TopicPage = {
   ],
   presentation: {
     symptoms: [
-      { text: "Muscle pain, tenderness and weakness", node: "pain", presents: ["muscle-pain-myalgia", "limb-weakness"], claims: ["REN-RHAB-010"] },
+      { text: "Muscle pain, tenderness and weakness", node: "pain", presents: ["muscle-pain-myalgia", "limb-weakness"], claims: ["KID-RHAB-010"] },
       { text: "Dark red-brown urine", node: "urine", presents: ["haematuria", "urinary-symptoms"] },
       { text: "Reduced urine output", node: "aki", presents: ["oliguria-anuria"] },
       { text: "Found on the floor after a fall, or collapsed after exertion, a seizure or drug use", node: "insult", presents: ["falls"] },
@@ -169,35 +169,35 @@ export const rhabdomyolysis: TopicPage = {
           student: "Hyperkalaemia, acidosis and renal function; ECG for peaked T waves, flattened P waves and broad QRS complexes. Repeated frequently in the first day.",
         },
         node: "potassium",
-        claims: ["REN-RHAB-020"],
+        claims: ["KID-RHAB-020"],
       },
-      { test: "Creatine kinase", shows: "Confirms muscle breakdown; a level many times the upper limit of normal supports the diagnosis and serial values show whether injury is continuing.", node: "ck", claims: ["REN-RHAB-020"] },
-      { test: "Urine dipstick and microscopy", shows: "Positive for blood on dipstick with no red cells seen points to myoglobin.", node: "urine", claims: ["REN-RHAB-020"] },
+      { test: "Creatine kinase", shows: "Confirms muscle breakdown; a level many times the upper limit of normal supports the diagnosis and serial values show whether injury is continuing.", node: "ck", claims: ["KID-RHAB-020"] },
+      { test: "Urine dipstick and microscopy", shows: "Positive for blood on dipstick with no red cells seen points to myoglobin.", node: "urine", claims: ["KID-RHAB-020"] },
     ],
     confirmatory: [
-      { test: "Calcium, phosphate, urate, liver enzymes, full blood count and clotting", shows: "Early hypocalcaemia, hyperphosphataemia and hyperuricaemia; raised transaminases of muscle origin; clotting abnormalities if disseminated intravascular coagulation develops.", node: "potassium", claims: ["REN-RHAB-020"] },
-      { test: "Look for the cause: medicine and drug history, toxicology, infection screen, thyroid function and core temperature as indicated", shows: "Identifies a trigger that can be removed.", node: "insult", claims: ["REN-RHAB-020"] },
+      { test: "Calcium, phosphate, urate, liver enzymes, full blood count and clotting", shows: "Early hypocalcaemia, hyperphosphataemia and hyperuricaemia; raised transaminases of muscle origin; clotting abnormalities if disseminated intravascular coagulation develops.", node: "potassium", claims: ["KID-RHAB-020"] },
+      { test: "Look for the cause: medicine and drug history, toxicology, infection screen, thyroid function and core temperature as indicated", shows: "Identifies a trigger that can be removed.", node: "insult", claims: ["KID-RHAB-020"] },
     ],
     definitive: [
-      { test: "Compartment pressure measurement when clinical signs are equivocal; specialist tests for inherited myopathy after recurrent or unexplained episodes", shows: "Confirms compartment syndrome needing fasciotomy, or an underlying metabolic muscle disease.", node: "necrosis", claims: ["REN-RHAB-020"] },
+      { test: "Compartment pressure measurement when clinical signs are equivocal; specialist tests for inherited myopathy after recurrent or unexplained episodes", shows: "Confirms compartment syndrome needing fasciotomy, or an underlying metabolic muscle disease.", node: "necrosis", claims: ["KID-RHAB-020"] },
     ],
   },
   management: {
     immediate: [
-      { action: "Treat hyperkalaemia with ECG changes at once: intravenous calcium to protect the heart, insulin with glucose and nebulised salbutamol to shift potassium into cells, with continuous cardiac monitoring", claims: ["REN-RHAB-020"] },
-      { action: "Start intravenous crystalloid early and generously, guided by volume status and hourly urine output through a catheter", claims: ["REN-RHAB-020"] },
+      { action: "Treat hyperkalaemia with ECG changes at once: intravenous calcium to protect the heart, insulin with glucose and nebulised salbutamol to shift potassium into cells, with continuous cardiac monitoring", claims: ["KID-RHAB-020"] },
+      { action: "Start intravenous crystalloid early and generously, guided by volume status and hourly urine output through a catheter", claims: ["KID-RHAB-020"] },
     ],
     firstLine: [
-      { action: "Remove the cause: stop the statin or other culprit medicine, cool hyperthermia, control seizures, relieve pressure", claims: ["REN-RHAB-020"] },
-      { action: "Monitor potassium, creatinine, CK and fluid balance frequently; avoid nephrotoxic medicines such as NSAIDs", claims: ["REN-RHAB-020"] },
-      { action: "Do not replace calcium for asymptomatic hypocalcaemia; treat only if symptomatic or to protect the heart in hyperkalaemia", claims: ["REN-RHAB-020"] },
+      { action: "Remove the cause: stop the statin or other culprit medicine, cool hyperthermia, control seizures, relieve pressure", claims: ["KID-RHAB-020"] },
+      { action: "Monitor potassium, creatinine, CK and fluid balance frequently; avoid nephrotoxic medicines such as NSAIDs", claims: ["KID-RHAB-020"] },
+      { action: "Do not replace calcium for asymptomatic hypocalcaemia; treat only if symptomatic or to protect the heart in hyperkalaemia", claims: ["KID-RHAB-020"] },
     ],
     definitive: [
-      { action: "Continue fluids until CK is falling and urine has cleared, watching for fluid overload in older patients and those who are oliguric", claims: ["REN-RHAB-020"] },
-      { action: "Urgent orthopaedic or surgical review for suspected compartment syndrome; fasciotomy if confirmed", claims: ["REN-RHAB-020"] },
+      { action: "Continue fluids until CK is falling and urine has cleared, watching for fluid overload in older patients and those who are oliguric", claims: ["KID-RHAB-020"] },
+      { action: "Urgent orthopaedic or surgical review for suspected compartment syndrome; fasciotomy if confirmed", claims: ["KID-RHAB-020"] },
     ],
     escalation: [
-      { action: "Refer to critical care and nephrology for renal replacement therapy when hyperkalaemia or acidosis does not respond to treatment, or there is fluid overload or anuria", claims: ["REN-RHAB-020"] },
+      { action: "Refer to critical care and nephrology for renal replacement therapy when hyperkalaemia or acidosis does not respond to treatment, or there is fluid overload or anuria", claims: ["KID-RHAB-020"] },
     ],
   },
   reasoning: [
@@ -303,13 +303,13 @@ export const rhabdomyolysis: TopicPage = {
         },
         discriminate: "A randomised comparison of crystalloid alone with crystalloid plus bicarbonate, matched for volume and timing and measuring dialysis requirement, would answer the question.",
         limits: "Patients are heterogeneous, treatment starts at very different times after injury, and the outcome of interest is uncommon enough to need large trials.",
-        claims: ["REN-RHAB-010"],
+        claims: ["KID-RHAB-010"],
       },
     ],
   },
   sources: [S.ukGuidance, S.textbook],
   claims: [
-    { id: "REN-RHAB-010", text: "Causes of rhabdomyolysis; energy failure, calcium entry and muscle necrosis; release of potassium, phosphate, myoglobin and creatine kinase; fluid sequestration; three mechanisms of myoglobin kidney injury; biphasic calcium changes; clinical features; distinction of myoglobinuria from haemoglobinuria and haematuria; statin interactions; uncertainty over alkalinisation and mannitol. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "REN-RHAB-020", text: "Urgent potassium, blood gas and ECG; creatine kinase and urine dipstick with microscopy for diagnosis; further bloods and a search for the cause; emergency treatment of hyperkalaemia with intravenous calcium, insulin with glucose and salbutamol; early generous intravenous crystalloid titrated to urine output; avoiding calcium replacement for asymptomatic hypocalcaemia; monitoring; surgical review for compartment syndrome; indications for renal replacement therapy. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "KID-RHAB-010", text: "Causes of rhabdomyolysis; energy failure, calcium entry and muscle necrosis; release of potassium, phosphate, myoglobin and creatine kinase; fluid sequestration; three mechanisms of myoglobin kidney injury; biphasic calcium changes; clinical features; distinction of myoglobinuria from haemoglobinuria and haematuria; statin interactions; uncertainty over alkalinisation and mannitol. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "KID-RHAB-020", text: "Urgent potassium, blood gas and ECG; creatine kinase and urine dipstick with microscopy for diagnosis; further bloods and a search for the cause; emergency treatment of hyperkalaemia with intravenous calcium, insulin with glucose and salbutamol; early generous intravenous crystalloid titrated to urine output; avoiding calcium replacement for asymptomatic hypocalcaemia; monitoring; surgical review for compartment syndrome; indications for renal replacement therapy. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

@@ -46,7 +46,7 @@ export const igaVasculitis: TopicPage = {
         beginner: "A cold or sore throat a week or two earlier sets the immune system off.",
         student: "A mucosal infection often precedes onset; no single organism is responsible, and medicines or vaccines are occasionally implicated.",
       },
-      claims: ["REN-IGAV-010"],
+      claims: ["KID-IGAV-010"],
     },
     {
       id: "iga",
@@ -57,7 +57,7 @@ export const igaVasculitis: TopicPage = {
         beginner: "The body makes a slightly faulty version of the IgA antibody, which clumps together in the blood.",
         student: "Galactose-deficient IgA1 is recognised by other antibodies and forms circulating immune complexes.",
       },
-      claims: ["REN-IGAV-010"],
+      claims: ["KID-IGAV-010"],
     },
     {
       id: "vasculitis",
@@ -69,7 +69,7 @@ export const igaVasculitis: TopicPage = {
         beginner: "The clumps stick in the walls of tiny blood vessels. The walls become inflamed and leaky.",
         student: "Complement activation and neutrophil infiltration give a leucocytoclastic vasculitis of capillaries, venules and arterioles in skin, synovium, gut and glomeruli.",
       },
-      claims: ["REN-IGAV-010"],
+      claims: ["KID-IGAV-010"],
     },
     {
       id: "purpura",
@@ -80,7 +80,7 @@ export const igaVasculitis: TopicPage = {
         beginner: "Blood leaks into the skin, so the spots do not fade under pressure. They are raised because the vessel wall itself is swollen.",
         student: "Non-blanching and palpable because of vessel-wall inflammation; distribution is dependent and over pressure areas. Platelet count and clotting are normal.",
       },
-      claims: ["REN-IGAV-010"],
+      claims: ["KID-IGAV-010"],
     },
     {
       id: "joints",
@@ -88,7 +88,7 @@ export const igaVasculitis: TopicPage = {
       label: "Painful swollen knees and ankles",
       from: [{ id: "vasculitis", verb: "around joints causes", type: "causes" }],
       why: "Periarticular oedema and synovial vasculitis give a transient, non-erosive arthritis of the large lower-limb joints.",
-      claims: ["REN-IGAV-010"],
+      claims: ["KID-IGAV-010"],
     },
     {
       id: "gut",
@@ -99,7 +99,7 @@ export const igaVasculitis: TopicPage = {
         beginner: "The bowel wall becomes swollen and bruised, which causes cramps and sometimes blood in the stool.",
         student: "Submucosal oedema and haemorrhage cause colic, vomiting and occult or frank gastrointestinal bleeding.",
       },
-      claims: ["REN-IGAV-010"],
+      claims: ["KID-IGAV-010"],
     },
     {
       id: "intussusception",
@@ -107,7 +107,7 @@ export const igaVasculitis: TopicPage = {
       label: "Intussusception",
       from: [{ id: "gut", verb: "swollen bowel wall acts as a lead point for", type: "risk" }],
       why: "A bruised, oedematous segment can be drawn into the next segment. In this condition it is often ileo-ileal, so ultrasound is the test of choice.",
-      claims: ["REN-IGAV-010"],
+      claims: ["KID-IGAV-010"],
     },
     {
       id: "urine",
@@ -118,7 +118,7 @@ export const igaVasculitis: TopicPage = {
         beginner: "The kidney's filters are inflamed and let blood and protein through into the urine.",
         student: "Mesangial IgA deposition causes glomerulonephritis: usually microscopic haematuria with mild proteinuria, sometimes nephritic or nephrotic syndrome.",
       },
-      claims: ["REN-IGAV-010"],
+      claims: ["KID-IGAV-010"],
     },
     {
       id: "ckd",
@@ -126,7 +126,7 @@ export const igaVasculitis: TopicPage = {
       label: "Persistent nephritis and chronic kidney disease",
       from: [{ id: "urine", verb: "if heavy or persistent can progress to", type: "risk" }],
       why: "Most renal involvement resolves. Heavy proteinuria, hypertension, impaired function at onset or crescents on biopsy predict lasting damage.",
-      claims: ["REN-IGAV-010"],
+      claims: ["KID-IGAV-010"],
     },
   ],
   mindMap: [
@@ -137,7 +137,7 @@ export const igaVasculitis: TopicPage = {
   ],
   presentation: {
     symptoms: [
-      { text: "Raised purple rash over buttocks and legs", node: "purpura", presents: ["purpuric-petechial-rash", "skin-rash-acute-and-chronic"], claims: ["REN-IGAV-010"] },
+      { text: "Raised purple rash over buttocks and legs", node: "purpura", presents: ["purpuric-petechial-rash", "skin-rash-acute-and-chronic"], claims: ["KID-IGAV-010"] },
       { text: "Pain and swelling of knees and ankles, sometimes a limp", node: "joints", presents: ["joint-pain-swelling-stiffness-acute-and-chronic", "limping-child"] },
       { text: "Colicky abdominal pain, vomiting, blood in the stool", node: "gut", presents: ["abdominal-pain", "bleeding-per-rectum"] },
       { text: "Visible blood in the urine (less often)", node: "urine", presents: ["haematuria"] },
@@ -163,38 +163,38 @@ export const igaVasculitis: TopicPage = {
           student: "Screens for nephritis at presentation; repeated at every review because renal involvement can appear weeks after the rash.",
         },
         node: "urine",
-        claims: ["REN-IGAV-020"],
+        claims: ["KID-IGAV-020"],
       },
       {
         test: "Full blood count, clotting, urea and electrolytes",
         shows: "A normal platelet count and clotting screen separate vasculitic purpura from thrombocytopenia, leukaemia and coagulopathy; creatinine gives a renal baseline.",
         node: "purpura",
-        claims: ["REN-IGAV-020"],
+        claims: ["KID-IGAV-020"],
       },
     ],
     confirmatory: [
-      { test: "Urine protein:creatinine ratio (early morning sample)", shows: "Quantifies proteinuria when the dipstick is positive; heavy or persistent proteinuria prompts nephrology referral.", node: "urine", claims: ["REN-IGAV-020"] },
-      { test: "Abdominal ultrasound if pain is severe or there is bleeding", shows: "Looks for intussusception and bowel-wall thickening.", node: "intussusception", claims: ["REN-IGAV-020"] },
+      { test: "Urine protein:creatinine ratio (early morning sample)", shows: "Quantifies proteinuria when the dipstick is positive; heavy or persistent proteinuria prompts nephrology referral.", node: "urine", claims: ["KID-IGAV-020"] },
+      { test: "Abdominal ultrasound if pain is severe or there is bleeding", shows: "Looks for intussusception and bowel-wall thickening.", node: "intussusception", claims: ["KID-IGAV-020"] },
     ],
     definitive: [
-      { test: "Renal biopsy (selected patients)", shows: "Mesangial IgA deposition; the proportion of crescents guides treatment. Reserved for nephrotic or nephritic presentations, impaired function or persistent significant proteinuria.", node: "ckd", claims: ["REN-IGAV-020"] },
+      { test: "Renal biopsy (selected patients)", shows: "Mesangial IgA deposition; the proportion of crescents guides treatment. Reserved for nephrotic or nephritic presentations, impaired function or persistent significant proteinuria.", node: "ckd", claims: ["KID-IGAV-020"] },
     ],
   },
   management: {
     immediate: [
-      { action: "Any unwell child with a non-blanching rash is treated as meningococcal sepsis until excluded", claims: ["REN-IGAV-020"] },
-      { action: "Urgent surgical review for severe abdominal pain, bilious vomiting or bloody stools", claims: ["REN-IGAV-020"] },
+      { action: "Any unwell child with a non-blanching rash is treated as meningococcal sepsis until excluded", claims: ["KID-IGAV-020"] },
+      { action: "Urgent surgical review for severe abdominal pain, bilious vomiting or bloody stools", claims: ["KID-IGAV-020"] },
     ],
     firstLine: [
-      { action: "Supportive care: rest, fluids and simple analgesia (paracetamol; non-steroidal anti-inflammatory drugs are avoided when there is renal involvement or gastrointestinal bleeding)", claims: ["REN-IGAV-020"] },
-      { action: "Explain the usual course: most children recover within weeks, and about a third have a recurrence", claims: ["REN-IGAV-010"] },
+      { action: "Supportive care: rest, fluids and simple analgesia (paracetamol; non-steroidal anti-inflammatory drugs are avoided when there is renal involvement or gastrointestinal bleeding)", claims: ["KID-IGAV-020"] },
+      { action: "Explain the usual course: most children recover within weeks, and about a third have a recurrence", claims: ["KID-IGAV-010"] },
     ],
     definitive: [
-      { action: "Regular urine dipstick and blood pressure checks for at least six months, even if the first tests are normal", claims: ["REN-IGAV-020"] },
-      { action: "Oral corticosteroids are considered for severe abdominal or joint pain once a surgical cause is excluded", claims: ["REN-IGAV-020"] },
+      { action: "Regular urine dipstick and blood pressure checks for at least six months, even if the first tests are normal", claims: ["KID-IGAV-020"] },
+      { action: "Oral corticosteroids are considered for severe abdominal or joint pain once a surgical cause is excluded", claims: ["KID-IGAV-020"] },
     ],
     escalation: [
-      { action: "Refer to paediatric nephrology for hypertension, macroscopic haematuria, significant or persistent proteinuria, or a raised creatinine; treatment may include an ACE inhibitor and immunosuppression", claims: ["REN-IGAV-020"] },
+      { action: "Refer to paediatric nephrology for hypertension, macroscopic haematuria, significant or persistent proteinuria, or a raised creatinine; treatment may include an ACE inhibitor and immunosuppression", claims: ["KID-IGAV-020"] },
     ],
   },
   reasoning: [
@@ -300,13 +300,13 @@ export const igaVasculitis: TopicPage = {
         },
         discriminate: "Would a marker measured at presentation, such as the level of galactose-deficient IgA1, identify the children who go on to develop nephritis and who might benefit from early treatment?",
         limits: "Trials are small, most children recover whatever is done, and severe nephritis is uncommon, so studies are underpowered for the outcome that matters.",
-        claims: ["REN-IGAV-010"],
+        claims: ["KID-IGAV-010"],
       },
     ],
   },
   sources: [S.ukGuidance, S.textbook],
   claims: [
-    { id: "REN-IGAV-010", text: "IgA1 immune complex deposition and leucocytoclastic vasculitis; involvement of skin, joints, gut and kidney; purpura with a normal platelet count; intussusception as a complication; mesangial IgA nephritis and its relation to IgA nephropathy; usual self-limiting course with recurrence in a minority; evidence on early corticosteroids. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "REN-IGAV-020", text: "Urinalysis and blood pressure at presentation and for at least six months; blood count, clotting and renal function to exclude other causes of purpura; ultrasound for suspected intussusception; supportive care and analgesia with caution over non-steroidal anti-inflammatory drugs; corticosteroids for severe abdominal or joint pain; criteria for nephrology referral and renal biopsy; treating an unwell child with purpura as sepsis. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "KID-IGAV-010", text: "IgA1 immune complex deposition and leucocytoclastic vasculitis; involvement of skin, joints, gut and kidney; purpura with a normal platelet count; intussusception as a complication; mesangial IgA nephritis and its relation to IgA nephropathy; usual self-limiting course with recurrence in a minority; evidence on early corticosteroids. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "KID-IGAV-020", text: "Urinalysis and blood pressure at presentation and for at least six months; blood count, clotting and renal function to exclude other causes of purpura; ultrasound for suspected intussusception; supportive care and analgesia with caution over non-steroidal anti-inflammatory drugs; corticosteroids for severe abdominal or joint pain; criteria for nephrology referral and renal biopsy; treating an unwell child with purpura as sepsis. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

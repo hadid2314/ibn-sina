@@ -46,7 +46,7 @@ export const hyponatraemiaHypernatraemia: TopicPage = {
         beginner: "A medicine, a tumour, or disease in the chest or brain makes the body release its water-saving hormone when it is not needed.",
         student: "Non-osmotic ADH secretion: medicines (SSRIs, carbamazepine, thiazides), ectopic production by small cell lung cancer, pneumonia, intracranial disease, pain and nausea.",
       },
-      claims: ["REN-SOD-010"],
+      claims: ["KID-SOD-010"],
     },
     {
       id: "water",
@@ -57,7 +57,7 @@ export const hyponatraemiaHypernatraemia: TopicPage = {
         beginner: "The kidneys keep back water that should have been passed.",
         student: "Aquaporin-2 channels in the collecting duct allow water to follow the medullary gradient; free water cannot be excreted.",
       },
-      claims: ["REN-SOD-010"],
+      claims: ["KID-SOD-010"],
     },
     {
       id: "sodium",
@@ -68,7 +68,7 @@ export const hyponatraemiaHypernatraemia: TopicPage = {
         beginner: "The same amount of salt is now dissolved in more water, so the reading is low.",
         student: "Dilutional hyponatraemia. The slight volume expansion triggers natriuresis, so the patient looks euvolaemic and the urine sodium is not low.",
       },
-      claims: ["REN-SOD-010"],
+      claims: ["KID-SOD-010"],
     },
     {
       id: "urine",
@@ -76,7 +76,7 @@ export const hyponatraemiaHypernatraemia: TopicPage = {
       label: "Inappropriately concentrated urine with sodium in it",
       from: [{ id: "water", verb: "is confirmed by", type: "reveals" }],
       why: "With dilute plasma the urine should be maximally dilute. A urine osmolality above 100 mOsm/kg shows ADH is acting, and a urine sodium above about 30 mmol/L argues against hypovolaemia.",
-      claims: ["REN-SOD-010"],
+      claims: ["KID-SOD-010"],
     },
     {
       id: "swelling",
@@ -88,7 +88,7 @@ export const hyponatraemiaHypernatraemia: TopicPage = {
         beginner: "Water moves from the dilute blood into brain cells, which swell inside the skull.",
         student: "Extracellular fluid becomes hypotonic to cells and water enters them. In the brain the skull limits expansion, so pressure rises.",
       },
-      claims: ["REN-SOD-010"],
+      claims: ["KID-SOD-010"],
     },
     {
       id: "symptoms",
@@ -96,7 +96,7 @@ export const hyponatraemiaHypernatraemia: TopicPage = {
       label: "Nausea, headache, unsteadiness and confusion",
       from: [{ id: "swelling", verb: "causes", type: "causes" }],
       why: "Symptoms depend on speed as much as depth: a slow fall may cause only falls and poor concentration.",
-      claims: ["REN-SOD-010"],
+      claims: ["KID-SOD-010"],
     },
     {
       id: "coning",
@@ -107,7 +107,7 @@ export const hyponatraemiaHypernatraemia: TopicPage = {
         beginner: "If the sodium falls quickly the swelling can cause fits, unconsciousness and death.",
         student: "Acute hyponatraemia (developing within 48 hours) outpaces adaptation and causes cerebral oedema with raised intracranial pressure.",
       },
-      claims: ["REN-SOD-010"],
+      claims: ["KID-SOD-010"],
     },
     {
       id: "adapt",
@@ -118,7 +118,7 @@ export const hyponatraemiaHypernatraemia: TopicPage = {
         beginner: "Over a couple of days brain cells get rid of some of their own contents so that they stop swelling.",
         student: "Cells export electrolytes and then organic osmolytes, restoring volume within about 48 hours. They are then vulnerable if the outside concentration rises quickly.",
       },
-      claims: ["REN-SOD-010"],
+      claims: ["KID-SOD-010"],
     },
     {
       id: "demyelination",
@@ -129,7 +129,7 @@ export const hyponatraemiaHypernatraemia: TopicPage = {
         beginner: "If the sodium is pushed up too quickly, the adapted brain cells shrink and are damaged, causing permanent disability some days later.",
         student: "Rapid correction of chronic hyponatraemia dehydrates adapted cells and damages myelin, classically in the pons: dysarthria, dysphagia, quadriparesis or locked-in syndrome appearing days later. Risk is higher with alcohol excess, malnutrition, hypokalaemia and very low starting sodium.",
       },
-      claims: ["REN-SOD-010"],
+      claims: ["KID-SOD-010"],
     },
   ],
   mindMap: [
@@ -144,8 +144,8 @@ export const hyponatraemiaHypernatraemia: TopicPage = {
       { text: "Nausea, headache, unsteadiness and confusion", node: "symptoms", presents: ["confusion-acute-and-chronic", "nausea", "headache", "unsteadiness"] },
       { text: "Falls and poor concentration when the fall has been slow", node: "symptoms", presents: ["falls"] },
       { text: "Seizures or reduced consciousness", node: "coning", presents: ["fits-seizures", "decreased-loss-of-consciousness"] },
-      { text: "High sodium: thirst, weakness, irritability, then drowsiness", presents: ["polydipsia-thirst"], detail: "Brain cells shrink as water leaves them. Thirst may be absent in older or unwell people, which is how the problem arises.", claims: ["REN-SOD-010"] },
-      { text: "High sodium with large volumes of dilute urine: diabetes insipidus", presents: ["urinary-symptoms"], claims: ["REN-SOD-010"] },
+      { text: "High sodium: thirst, weakness, irritability, then drowsiness", presents: ["polydipsia-thirst"], detail: "Brain cells shrink as water leaves them. Thirst may be absent in older or unwell people, which is how the problem arises.", claims: ["KID-SOD-010"] },
+      { text: "High sodium with large volumes of dilute urine: diabetes insipidus", presents: ["urinary-symptoms"], claims: ["KID-SOD-010"] },
     ],
     signs: [
       { text: "Volume status: dry with postural hypotension, normal, or oedematous", node: "sodium", presents: ["dehydration", "peripheral-oedema-and-ankle-swelling"], detail: "This sorts the causes, though bedside assessment is imperfect." },
@@ -155,7 +155,7 @@ export const hyponatraemiaHypernatraemia: TopicPage = {
     labs: [
       { text: "Low sodium and low serum osmolality", node: "sodium", presents: ["electrolyte-abnormalities"] },
       { text: "Inappropriately concentrated urine with sodium in it", node: "urine" },
-      { text: "High sodium: raised serum osmolality; urine concentrated in dehydration, dilute in diabetes insipidus", claims: ["REN-SOD-010"] },
+      { text: "High sodium: raised serum osmolality; urine concentrated in dehydration, dilute in diabetes insipidus", claims: ["KID-SOD-010"] },
     ],
   },
   investigations: {
@@ -167,35 +167,35 @@ export const hyponatraemiaHypernatraemia: TopicPage = {
           student: "Low osmolality confirms true hyponatraemia. A normal or high osmolality suggests hyperglycaemia, or an artefact from very high lipids or protein.",
         },
         node: "sodium",
-        claims: ["REN-SOD-020"],
+        claims: ["KID-SOD-020"],
       },
-      { test: "Paired urine osmolality and urine sodium, with clinical assessment of volume status", shows: "Urine osmolality shows whether ADH is acting; urine sodium separates renal from extra-renal loss and supports SIADH when it is not low. Interpret with care on diuretics.", node: "urine", claims: ["REN-SOD-020"] },
+      { test: "Paired urine osmolality and urine sodium, with clinical assessment of volume status", shows: "Urine osmolality shows whether ADH is acting; urine sodium separates renal from extra-renal loss and supports SIADH when it is not low. Interpret with care on diuretics.", node: "urine", claims: ["KID-SOD-020"] },
     ],
     confirmatory: [
-      { test: "Thyroid function and morning cortisol", shows: "Hypothyroidism and adrenal insufficiency must be excluded before diagnosing SIADH.", node: "adh", claims: ["REN-SOD-020"] },
-      { test: "Medicines review and chest radiograph; further imaging of chest or brain as indicated", shows: "The cause of SIADH.", node: "adh", claims: ["REN-SOD-020"] },
+      { test: "Thyroid function and morning cortisol", shows: "Hypothyroidism and adrenal insufficiency must be excluded before diagnosing SIADH.", node: "adh", claims: ["KID-SOD-020"] },
+      { test: "Medicines review and chest radiograph; further imaging of chest or brain as indicated", shows: "The cause of SIADH.", node: "adh", claims: ["KID-SOD-020"] },
     ],
     definitive: [
-      { test: "Frequent repeat sodium during correction", shows: "The rate of rise, so that over-correction is caught and reversed early.", node: "demyelination", claims: ["REN-SOD-020"] },
-      { test: "In hypernatraemia with polyuria: water deprivation test with desmopressin, in a specialist setting", shows: "Urine that concentrates only after desmopressin indicates cranial diabetes insipidus; no response indicates nephrogenic.", claims: ["REN-SOD-020"] },
+      { test: "Frequent repeat sodium during correction", shows: "The rate of rise, so that over-correction is caught and reversed early.", node: "demyelination", claims: ["KID-SOD-020"] },
+      { test: "In hypernatraemia with polyuria: water deprivation test with desmopressin, in a specialist setting", shows: "Urine that concentrates only after desmopressin indicates cranial diabetes insipidus; no response indicates nephrogenic.", claims: ["KID-SOD-020"] },
     ],
   },
   management: {
     immediate: [
-      { action: "Hyponatraemia with seizures, coma or other severe symptoms: get senior or critical care help and give boluses of hypertonic sodium chloride, rechecking sodium after each", detail: "The aim is a small early rise to relieve cerebral oedema, not a normal sodium.", claims: ["REN-SOD-020"] },
-      { action: "Hypernatraemia with shock: restore circulating volume with isotonic fluid first, then correct the water deficit", claims: ["REN-SOD-020"] },
+      { action: "Hyponatraemia with seizures, coma or other severe symptoms: get senior or critical care help and give boluses of hypertonic sodium chloride, rechecking sodium after each", detail: "The aim is a small early rise to relieve cerebral oedema, not a normal sodium.", claims: ["KID-SOD-020"] },
+      { action: "Hypernatraemia with shock: restore circulating volume with isotonic fluid first, then correct the water deficit", claims: ["KID-SOD-020"] },
     ],
     firstLine: [
-      { action: "Treat by cause. Hypovolaemic: 0.9% sodium chloride. SIADH: stop the causative medicine, treat the underlying illness and restrict fluid. Hypervolaemic: fluid and salt restriction and treatment of the underlying condition", claims: ["REN-SOD-020"] },
-      { action: "Limit the rise in sodium to about 10 mmol/L in the first 24 hours, with a lower limit for those at high risk of demyelination", claims: ["REN-SOD-020"] },
-      { action: "Hypernatraemia: replace water by mouth or enterally where possible, otherwise with hypotonic intravenous fluid, lowering sodium by no more than about 10 mmol/L in 24 hours", claims: ["REN-SOD-020"] },
+      { action: "Treat by cause. Hypovolaemic: 0.9% sodium chloride. SIADH: stop the causative medicine, treat the underlying illness and restrict fluid. Hypervolaemic: fluid and salt restriction and treatment of the underlying condition", claims: ["KID-SOD-020"] },
+      { action: "Limit the rise in sodium to about 10 mmol/L in the first 24 hours, with a lower limit for those at high risk of demyelination", claims: ["KID-SOD-020"] },
+      { action: "Hypernatraemia: replace water by mouth or enterally where possible, otherwise with hypotonic intravenous fluid, lowering sodium by no more than about 10 mmol/L in 24 hours", claims: ["KID-SOD-020"] },
     ],
     definitive: [
-      { action: "SIADH not responding to fluid restriction: specialist options such as tolvaptan, urea or sodium chloride tablets", claims: ["REN-SOD-020"] },
-      { action: "Adrenal insufficiency: hydrocortisone. Cranial diabetes insipidus: desmopressin", claims: ["REN-SOD-020"] },
+      { action: "SIADH not responding to fluid restriction: specialist options such as tolvaptan, urea or sodium chloride tablets", claims: ["KID-SOD-020"] },
+      { action: "Adrenal insufficiency: hydrocortisone. Cranial diabetes insipidus: desmopressin", claims: ["KID-SOD-020"] },
     ],
     escalation: [
-      { action: "If sodium is rising too fast: stop active treatment and seek urgent specialist advice about re-lowering it with hypotonic fluid or desmopressin; critical care for reduced consciousness", claims: ["REN-SOD-020"] },
+      { action: "If sodium is rising too fast: stop active treatment and seek urgent specialist advice about re-lowering it with hypotonic fluid or desmopressin; critical care for reduced consciousness", claims: ["KID-SOD-020"] },
     ],
   },
   reasoning: [
@@ -302,13 +302,13 @@ export const hyponatraemiaHypernatraemia: TopicPage = {
         },
         discriminate: "Does raising sodium in mild chronic hyponatraemia reduce falls and improve cognition compared with leaving it alone?",
         limits: "Most trials use the sodium level as the endpoint and are short.",
-        claims: ["REN-SOD-010", "REN-SOD-020"],
+        claims: ["KID-SOD-010", "KID-SOD-020"],
       },
     ],
   },
   sources: [S.ukGuidance, S.textbook],
   claims: [
-    { id: "REN-SOD-010", text: "Osmoregulation by thirst and ADH versus volume regulation, non-osmotic ADH release, causes of hyponatraemia by volume status, causes and laboratory features of SIADH, cerebral cell swelling and adaptation, acute versus chronic hyponatraemia, osmotic demyelination and its risk factors, adrenal insufficiency, causes and features of hypernatraemia, cranial and nephrogenic diabetes insipidus, and uncertainty over second-line treatment of SIADH. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "REN-SOD-020", text: "Assessment with serum osmolality, glucose, paired urine osmolality and sodium, volume status, thyroid function and cortisol; hypertonic saline boluses with senior support for severe symptoms; cause-based treatment (isotonic saline in hypovolaemia, stopping causative medicines and fluid restriction in SIADH, fluid restriction in hypervolaemia); limiting correction to about 10 mmol/L in the first 24 hours with frequent monitoring and specialist advice on over-correction; second-line agents for SIADH; slow water replacement in hypernatraemia; water deprivation test and desmopressin. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "KID-SOD-010", text: "Osmoregulation by thirst and ADH versus volume regulation, non-osmotic ADH release, causes of hyponatraemia by volume status, causes and laboratory features of SIADH, cerebral cell swelling and adaptation, acute versus chronic hyponatraemia, osmotic demyelination and its risk factors, adrenal insufficiency, causes and features of hypernatraemia, cranial and nephrogenic diabetes insipidus, and uncertainty over second-line treatment of SIADH. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "KID-SOD-020", text: "Assessment with serum osmolality, glucose, paired urine osmolality and sodium, volume status, thyroid function and cortisol; hypertonic saline boluses with senior support for severe symptoms; cause-based treatment (isotonic saline in hypovolaemia, stopping causative medicines and fluid restriction in SIADH, fluid restriction in hypervolaemia); limiting correction to about 10 mmol/L in the first 24 hours with frequent monitoring and specialist advice on over-correction; second-line agents for SIADH; slow water replacement in hypernatraemia; water deprivation test and desmopressin. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

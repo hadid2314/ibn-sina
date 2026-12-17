@@ -45,7 +45,7 @@ export const glomerulonephritis: TopicPage = {
         beginner: "After an infection, or in an autoimmune disease, antibodies or clumps of antibody lodge in the kidney filters.",
         student: "Circulating immune complexes deposit (IgA nephropathy, post-infectious GN, lupus), antibodies bind the basement membrane directly (anti-GBM disease), or ANCA activates neutrophils with little deposition (pauci-immune vasculitis).",
       },
-      claims: ["REN-GN-010"],
+      claims: ["KID-GN-010"],
     },
     {
       id: "inflammation",
@@ -56,7 +56,7 @@ export const glomerulonephritis: TopicPage = {
         beginner: "The deposits set off the body's alarm system. White cells arrive and the filter's own cells multiply.",
         student: "Complement and Fc receptor activation recruit neutrophils and macrophages; mesangial and endothelial cells proliferate. Complement consumption lowers serum C3 in some types.",
       },
-      claims: ["REN-GN-010"],
+      claims: ["KID-GN-010"],
     },
     {
       id: "barrier",
@@ -67,7 +67,7 @@ export const glomerulonephritis: TopicPage = {
         beginner: "The inflamed filter wall develops breaks.",
         student: "Gaps in the basement membrane let red cells through; podocyte injury lets protein through.",
       },
-      claims: ["REN-GN-010"],
+      claims: ["KID-GN-010"],
     },
     {
       id: "haematuria",
@@ -78,7 +78,7 @@ export const glomerulonephritis: TopicPage = {
         beginner: "Red cells leak into the urine. They are battered on the way through the kidney, which turns the urine brown instead of bright red.",
         student: "Glomerular bleeding is painless and brown, without clots. Red cells are dysmorphic and may form casts in the tubules.",
       },
-      claims: ["REN-GN-010"],
+      claims: ["KID-GN-010"],
     },
     {
       id: "urine",
@@ -86,7 +86,7 @@ export const glomerulonephritis: TopicPage = {
       label: "Blood and protein on dipstick; red cell casts",
       from: [{ id: "barrier", verb: "is shown by", type: "reveals" }],
       why: "Haematuria with proteinuria together localise the problem to the glomerulus; red cell casts on microscopy confirm it.",
-      claims: ["REN-GN-010"],
+      claims: ["KID-GN-010"],
     },
     {
       id: "gfr",
@@ -98,7 +98,7 @@ export const glomerulonephritis: TopicPage = {
         beginner: "Swollen, crowded filters let less fluid through, so the kidney keeps hold of salt and water.",
         student: "Cellular proliferation and swelling reduce the filtering surface. Tubular reabsorption continues, so sodium and water are retained and creatinine rises.",
       },
-      claims: ["REN-GN-010"],
+      claims: ["KID-GN-010"],
     },
     {
       id: "pressure",
@@ -109,7 +109,7 @@ export const glomerulonephritis: TopicPage = {
         beginner: "The extra salt and water raise the blood pressure and cause puffiness, often around the eyes.",
         student: "Volume expansion gives hypertension and oedema with a raised jugular venous pressure; in nephrotic states oedema instead follows heavy protein loss.",
       },
-      claims: ["REN-GN-010"],
+      claims: ["KID-GN-010"],
     },
     {
       id: "crescents",
@@ -120,7 +120,7 @@ export const glomerulonephritis: TopicPage = {
         beginner: "In the worst cases the filters are crushed by scar-forming cells within days to weeks.",
         student: "Rupture of capillary loops lets fibrin and cells into Bowman's space, where epithelial cells and macrophages form crescents that compress the tuft. Kidney function is lost over days to weeks.",
       },
-      claims: ["REN-GN-010"],
+      claims: ["KID-GN-010"],
     },
     {
       id: "ckd",
@@ -131,7 +131,7 @@ export const glomerulonephritis: TopicPage = {
         { id: "crescents", verb: "heal as", type: "risk" },
       ],
       why: "Glomerulosclerosis and interstitial fibrosis follow sustained or severe injury; persistent proteinuria and hypertension predict progression.",
-      claims: ["REN-GN-010"],
+      claims: ["KID-GN-010"],
     },
   ],
   mindMap: [
@@ -169,33 +169,33 @@ export const glomerulonephritis: TopicPage = {
           student: "Haematuria with proteinuria; dysmorphic red cells and red cell casts on microscopy; quantified proteinuria for diagnosis and follow-up.",
         },
         node: "urine",
-        claims: ["REN-GN-020"],
+        claims: ["KID-GN-020"],
       },
-      { test: "Urea and electrolytes, full blood count, albumin, CRP; blood pressure", shows: "Kidney function and its trend, fluid retention and systemic inflammation.", node: "gfr", claims: ["REN-GN-020"] },
+      { test: "Urea and electrolytes, full blood count, albumin, CRP; blood pressure", shows: "Kidney function and its trend, fluid retention and systemic inflammation.", node: "gfr", claims: ["KID-GN-020"] },
     ],
     confirmatory: [
-      { test: "Immunology screen: ANCA, anti-GBM antibody, ANA, anti-dsDNA, C3 and C4, immunoglobulins and electrophoresis, antistreptolysin O titre, hepatitis B, hepatitis C and HIV serology", shows: "Points to the specific cause; sent urgently when kidney function is falling.", node: "immune", claims: ["REN-GN-020"] },
-      { test: "Renal ultrasound", shows: "Kidney size and number before biopsy; excludes obstruction.", node: "gfr", claims: ["REN-GN-020"] },
+      { test: "Immunology screen: ANCA, anti-GBM antibody, ANA, anti-dsDNA, C3 and C4, immunoglobulins and electrophoresis, antistreptolysin O titre, hepatitis B, hepatitis C and HIV serology", shows: "Points to the specific cause; sent urgently when kidney function is falling.", node: "immune", claims: ["KID-GN-020"] },
+      { test: "Renal ultrasound", shows: "Kidney size and number before biopsy; excludes obstruction.", node: "gfr", claims: ["KID-GN-020"] },
     ],
     definitive: [
-      { test: "Renal biopsy with light microscopy, immunofluorescence and electron microscopy", shows: "Pattern of injury, type and site of deposits (for example mesangial IgA, linear IgG in anti-GBM disease, little or none in ANCA vasculitis) and the extent of crescents and scarring.", node: "crescents", claims: ["REN-GN-020"] },
+      { test: "Renal biopsy with light microscopy, immunofluorescence and electron microscopy", shows: "Pattern of injury, type and site of deposits (for example mesangial IgA, linear IgG in anti-GBM disease, little or none in ANCA vasculitis) and the extent of crescents and scarring.", node: "crescents", claims: ["KID-GN-020"] },
     ],
   },
   management: {
     immediate: [
-      { action: "Falling kidney function with haematuria and proteinuria, or any lung haemorrhage: same-day nephrology referral; do not wait for antibody results to refer", claims: ["REN-GN-020"] },
-      { action: "Treat hyperkalaemia, fluid overload and severe hypertension", claims: ["REN-GN-020"] },
+      { action: "Falling kidney function with haematuria and proteinuria, or any lung haemorrhage: same-day nephrology referral; do not wait for antibody results to refer", claims: ["KID-GN-020"] },
+      { action: "Treat hyperkalaemia, fluid overload and severe hypertension", claims: ["KID-GN-020"] },
     ],
     firstLine: [
-      { action: "Supportive care for all: blood pressure control, an ACE inhibitor or angiotensin receptor blocker for proteinuria, salt restriction, diuretics for oedema, avoidance of nephrotoxic medicines", claims: ["REN-GN-020"] },
-      { action: "Post-streptococcal GN: supportive treatment and antibiotics if infection persists; most children recover fully", claims: ["REN-GN-020"] },
+      { action: "Supportive care for all: blood pressure control, an ACE inhibitor or angiotensin receptor blocker for proteinuria, salt restriction, diuretics for oedema, avoidance of nephrotoxic medicines", claims: ["KID-GN-020"] },
+      { action: "Post-streptococcal GN: supportive treatment and antibiotics if infection persists; most children recover fully", claims: ["KID-GN-020"] },
     ],
     definitive: [
-      { action: "Immunosuppression chosen by biopsy diagnosis under specialist care: corticosteroids with cyclophosphamide or rituximab for ANCA vasculitis and severe lupus nephritis; selected patients with progressive IgA nephropathy", claims: ["REN-GN-020"] },
-      { action: "Anti-GBM disease: plasma exchange with corticosteroids and cyclophosphamide", claims: ["REN-GN-020"] },
+      { action: "Immunosuppression chosen by biopsy diagnosis under specialist care: corticosteroids with cyclophosphamide or rituximab for ANCA vasculitis and severe lupus nephritis; selected patients with progressive IgA nephropathy", claims: ["KID-GN-020"] },
+      { action: "Anti-GBM disease: plasma exchange with corticosteroids and cyclophosphamide", claims: ["KID-GN-020"] },
     ],
     escalation: [
-      { action: "Renal replacement therapy for kidney failure; long-term follow-up of blood pressure, proteinuria and kidney function, since relapse and chronic kidney disease are common", claims: ["REN-GN-020"] },
+      { action: "Renal replacement therapy for kidney failure; long-term follow-up of blood pressure, proteinuria and kidney function, since relapse and chronic kidney disease are common", claims: ["KID-GN-020"] },
     ],
   },
   reasoning: [
@@ -301,13 +301,13 @@ export const glomerulonephritis: TopicPage = {
         },
         discriminate: "Among people with galactose-deficient IgA1, what distinguishes those who develop nephropathy from those who do not?",
         limits: "Levels of the abnormal IgA1 overlap between patients and healthy people, so it is not a diagnostic test.",
-        claims: ["REN-GN-010"],
+        claims: ["KID-GN-010"],
       },
     ],
   },
   sources: [S.ukGuidance, S.textbook],
   claims: [
-    { id: "REN-GN-010", text: "Structure of the filtration barrier, immune mechanisms of glomerular injury, the nephritic to nephrotic spectrum and how site of injury relates to presentation, features and timing of IgA nephropathy and post-streptococcal GN, complement patterns, pulmonary-renal syndromes, crescent formation in rapidly progressive GN, progression to chronic kidney disease, and the multi-hit model of IgA nephropathy. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "REN-GN-020", text: "Urinalysis with quantified proteinuria, renal function, immunology screen, ultrasound and renal biopsy; same-day nephrology referral for suspected rapidly progressive GN or pulmonary haemorrhage; supportive treatment with blood pressure control, renin-angiotensin blockade, salt restriction and diuretics; supportive care for post-streptococcal GN; immunosuppression by biopsy diagnosis, including corticosteroids with cyclophosphamide or rituximab for ANCA vasculitis and plasma exchange for anti-GBM disease; renal replacement therapy and long-term follow-up. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "KID-GN-010", text: "Structure of the filtration barrier, immune mechanisms of glomerular injury, the nephritic to nephrotic spectrum and how site of injury relates to presentation, features and timing of IgA nephropathy and post-streptococcal GN, complement patterns, pulmonary-renal syndromes, crescent formation in rapidly progressive GN, progression to chronic kidney disease, and the multi-hit model of IgA nephropathy. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "KID-GN-020", text: "Urinalysis with quantified proteinuria, renal function, immunology screen, ultrasound and renal biopsy; same-day nephrology referral for suspected rapidly progressive GN or pulmonary haemorrhage; supportive treatment with blood pressure control, renin-angiotensin blockade, salt restriction and diuretics; supportive care for post-streptococcal GN; immunosuppression by biopsy diagnosis, including corticosteroids with cyclophosphamide or rituximab for ANCA vasculitis and plasma exchange for anti-GBM disease; renal replacement therapy and long-term follow-up. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

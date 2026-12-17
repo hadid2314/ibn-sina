@@ -46,7 +46,7 @@ export const pyelonephritis: TopicPage = {
         beginner: "Bacteria from the gut reach the opening of the urethra and travel up into the bladder.",
         student: "Periurethral colonisation by uropathogenic E. coli, helped by a short female urethra, sexual intercourse, catheters, pregnancy, diabetes, stones and incomplete emptying.",
       },
-      claims: ["REN-PYE-010"],
+      claims: ["KID-PYE-010"],
     },
     {
       id: "ascend",
@@ -57,7 +57,7 @@ export const pyelonephritis: TopicPage = {
         beginner: "Some bacteria can cling to the lining and climb against the flow of urine.",
         student: "Adhesins such as P fimbriae allow ascent; vesicoureteric reflux, obstruction and the ureteric dilatation of pregnancy make it easier.",
       },
-      claims: ["REN-PYE-010"],
+      claims: ["KID-PYE-010"],
     },
     {
       id: "parenchyma",
@@ -69,7 +69,7 @@ export const pyelonephritis: TopicPage = {
         beginner: "The infection now sits in the kidney tissue, where there is a rich blood supply.",
         student: "Neutrophils infiltrate the tubules and interstitium, with oedema and microabscesses, typically patchy and wedge shaped.",
       },
-      claims: ["REN-PYE-010"],
+      claims: ["KID-PYE-010"],
     },
     {
       id: "systemic",
@@ -77,7 +77,7 @@ export const pyelonephritis: TopicPage = {
       label: "Fever, rigors, vomiting",
       from: [{ id: "parenchyma", verb: "releases cytokines and bacteria to blood, causing", type: "causes" }],
       why: "Tissue invasion produces a systemic inflammatory response; bacteraemia is common. Cystitis alone does not cause high fever or rigors.",
-      claims: ["REN-PYE-010"],
+      claims: ["KID-PYE-010"],
     },
     {
       id: "loin",
@@ -88,7 +88,7 @@ export const pyelonephritis: TopicPage = {
         beginner: "The swollen kidney stretches its tight covering, which hurts in the side of the back.",
         student: "Capsular stretch gives constant loin pain and tenderness at the costovertebral angle, usually unilateral.",
       },
-      claims: ["REN-PYE-010"],
+      claims: ["KID-PYE-010"],
     },
     {
       id: "urine",
@@ -96,7 +96,7 @@ export const pyelonephritis: TopicPage = {
       label: "Pyuria, positive culture, raised CRP",
       from: [{ id: "parenchyma", verb: "is shown by", type: "reveals" }],
       why: "White cells and bacteria in the urine, sometimes white cell casts; raised white cell count and C-reactive protein (CRP). Culture identifies the organism and sensitivities.",
-      claims: ["REN-PYE-010"],
+      claims: ["KID-PYE-010"],
     },
     {
       id: "sepsis",
@@ -104,7 +104,7 @@ export const pyelonephritis: TopicPage = {
       label: "Sepsis",
       from: [{ id: "systemic", verb: "can progress to", type: "risk" }],
       why: "Gram-negative bacteraemia can cause hypotension and organ dysfunction; the urinary tract is one of the commonest sources of sepsis.",
-      claims: ["REN-PYE-010"],
+      claims: ["KID-PYE-010"],
     },
     {
       id: "abscess",
@@ -115,7 +115,7 @@ export const pyelonephritis: TopicPage = {
         beginner: "Pus can collect in or around the kidney, especially if urine cannot drain, and repeated infections leave scars.",
         student: "Obstruction turns infection into pyonephrosis; microabscesses coalesce into renal or perinephric abscess; gas-forming infection (emphysematous pyelonephritis) occurs mainly in diabetes. Recurrent childhood infection with reflux causes scarring and later hypertension or chronic kidney disease.",
       },
-      claims: ["REN-PYE-010"],
+      claims: ["KID-PYE-010"],
     },
   ],
   mindMap: [
@@ -126,7 +126,7 @@ export const pyelonephritis: TopicPage = {
   ],
   presentation: {
     symptoms: [
-      { text: "Fever and shaking chills", node: "systemic", presents: ["fever"], claims: ["REN-PYE-010"] },
+      { text: "Fever and shaking chills", node: "systemic", presents: ["fever"], claims: ["KID-PYE-010"] },
       { text: "Constant loin or flank pain, usually one-sided", node: "loin", presents: ["loin-pain"] },
       { text: "Nausea and vomiting", node: "systemic", presents: ["vomiting", "nausea"] },
       { text: "Dysuria, frequency and urgency (may be absent)", node: "colonise", presents: ["urinary-symptoms"] },
@@ -151,34 +151,34 @@ export const pyelonephritis: TopicPage = {
           student: "Confirms infection and guides a change of antibiotic if the organism is resistant. Dipstick supports the diagnosis but does not replace culture.",
         },
         node: "urine",
-        claims: ["REN-PYE-020"],
+        claims: ["KID-PYE-020"],
       },
-      { test: "Observations and sepsis screen: full blood count, urea and electrolytes, CRP, lactate and blood cultures if unwell", shows: "Severity, renal function and bacteraemia.", node: "sepsis", claims: ["REN-PYE-020"] },
-      { test: "Pregnancy test in women of childbearing age", shows: "Pregnancy changes the choice of antibiotic and the threshold for admission.", node: "ascend", claims: ["REN-PYE-020"] },
+      { test: "Observations and sepsis screen: full blood count, urea and electrolytes, CRP, lactate and blood cultures if unwell", shows: "Severity, renal function and bacteraemia.", node: "sepsis", claims: ["KID-PYE-020"] },
+      { test: "Pregnancy test in women of childbearing age", shows: "Pregnancy changes the choice of antibiotic and the threshold for admission.", node: "ascend", claims: ["KID-PYE-020"] },
     ],
     confirmatory: [
-      { test: "Renal tract ultrasound", shows: "Hydronephrosis, stones or a collection. Arranged urgently if obstruction is suspected or there is acute kidney injury, and when there is no response to treatment.", node: "abscess", claims: ["REN-PYE-020"] },
+      { test: "Renal tract ultrasound", shows: "Hydronephrosis, stones or a collection. Arranged urgently if obstruction is suspected or there is acute kidney injury, and when there is no response to treatment.", node: "abscess", claims: ["KID-PYE-020"] },
     ],
     definitive: [
-      { test: "CT of the kidneys, ureters and bladder (contrast-enhanced for abscess; non-contrast for stones)", shows: "Defines obstruction, abscess or gas in the kidney when the patient is very unwell or not improving.", node: "abscess", claims: ["REN-PYE-020"] },
+      { test: "CT of the kidneys, ureters and bladder (contrast-enhanced for abscess; non-contrast for stones)", shows: "Defines obstruction, abscess or gas in the kidney when the patient is very unwell or not improving.", node: "abscess", claims: ["KID-PYE-020"] },
     ],
   },
   management: {
     immediate: [
-      { action: "Recognise and treat sepsis: cultures, prompt intravenous antibiotics, intravenous fluids, oxygen if needed and monitoring of urine output and lactate", claims: ["REN-PYE-020"] },
-      { action: "Fever with an obstructed kidney: urgent urology referral for decompression by nephrostomy or ureteric stent", claims: ["REN-PYE-020"] },
+      { action: "Recognise and treat sepsis: cultures, prompt intravenous antibiotics, intravenous fluids, oxygen if needed and monitoring of urine output and lactate", claims: ["KID-PYE-020"] },
+      { action: "Fever with an obstructed kidney: urgent urology referral for decompression by nephrostomy or ureteric stent", claims: ["KID-PYE-020"] },
     ],
     firstLine: [
-      { action: "Empirical antibiotic according to local guidance and previous culture results; oral cefalexin is a common first choice in adults well enough for community treatment, for a longer course than for cystitis", claims: ["REN-PYE-020"] },
-      { action: "Paracetamol for pain and fever, and good oral fluid intake", claims: ["REN-PYE-020"] },
-      { action: "Review within 48 hours, or sooner if worse, and adjust the antibiotic to the culture result", claims: ["REN-PYE-020"] },
+      { action: "Empirical antibiotic according to local guidance and previous culture results; oral cefalexin is a common first choice in adults well enough for community treatment, for a longer course than for cystitis", claims: ["KID-PYE-020"] },
+      { action: "Paracetamol for pain and fever, and good oral fluid intake", claims: ["KID-PYE-020"] },
+      { action: "Review within 48 hours, or sooner if worse, and adjust the antibiotic to the culture result", claims: ["KID-PYE-020"] },
     ],
     definitive: [
-      { action: "Admit for intravenous antibiotics when there is sepsis, persistent vomiting, dehydration, pregnancy, significant comorbidity or failure of oral treatment; switch to oral when improving", claims: ["REN-PYE-020"] },
-      { action: "After recovery, look for a correctable cause in men, in recurrent infection and in children (stones, obstruction, reflux, incomplete emptying)", claims: ["REN-PYE-020"] },
+      { action: "Admit for intravenous antibiotics when there is sepsis, persistent vomiting, dehydration, pregnancy, significant comorbidity or failure of oral treatment; switch to oral when improving", claims: ["KID-PYE-020"] },
+      { action: "After recovery, look for a correctable cause in men, in recurrent infection and in children (stones, obstruction, reflux, incomplete emptying)", claims: ["KID-PYE-020"] },
     ],
     escalation: [
-      { action: "No improvement after 48 hours of appropriate antibiotics: image for abscess or obstruction, involve urology and microbiology, and drain collections", claims: ["REN-PYE-020"] },
+      { action: "No improvement after 48 hours of appropriate antibiotics: image for abscess or obstruction, involve urology and microbiology, and drain collections", claims: ["KID-PYE-020"] },
     ],
   },
   reasoning: [
@@ -283,13 +283,13 @@ export const pyelonephritis: TopicPage = {
         },
         discriminate: "Comparing the virulence genes of isolates from cystitis and pyelonephritis in people with and without structural abnormalities shows how much the organism contributes compared with the host.",
         limits: "Most genetic association studies are small and in children; findings have not yet changed clinical practice.",
-        claims: ["REN-PYE-010"],
+        claims: ["KID-PYE-010"],
       },
     ],
   },
   sources: [S.ukGuidance, S.textbook],
   claims: [
-    { id: "REN-PYE-010", text: "Normal urinary tract defences; ascending infection with uropathogenic E. coli and the role of adhesins; risk factors; pathology of acute pyelonephritis; clinical features and how they differ from cystitis and from ureteric colic; complications including sepsis, abscess, pyonephrosis, emphysematous pyelonephritis and scarring. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "REN-PYE-020", text: "Midstream urine culture before antibiotics; sepsis assessment and blood tests; pregnancy testing; indications for ultrasound and CT; empirical antibiotic choice by local guidance with oral cefalexin as a common first choice and a longer course than cystitis; review at 48 hours; criteria for admission and intravenous treatment; urgent decompression of an infected obstructed kidney; looking for an underlying cause after recovery. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "KID-PYE-010", text: "Normal urinary tract defences; ascending infection with uropathogenic E. coli and the role of adhesins; risk factors; pathology of acute pyelonephritis; clinical features and how they differ from cystitis and from ureteric colic; complications including sepsis, abscess, pyonephrosis, emphysematous pyelonephritis and scarring. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "KID-PYE-020", text: "Midstream urine culture before antibiotics; sepsis assessment and blood tests; pregnancy testing; indications for ultrasound and CT; empirical antibiotic choice by local guidance with oral cefalexin as a common first choice and a longer course than cystitis; review at 48 hours; criteria for admission and intravenous treatment; urgent decompression of an infected obstructed kidney; looking for an underlying cause after recovery. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

@@ -45,7 +45,7 @@ export const chronicKidneyDisease: TopicPage = {
         beginner: "High sugar and high pressure slowly damage the kidney's filters; some inherited and immune diseases do the same.",
         student: "Diabetic kidney disease and hypertensive nephrosclerosis are the commonest causes; others are glomerulonephritis, polycystic kidney disease, chronic obstruction and reflux, and repeated acute kidney injury.",
       },
-      claims: ["REN-CKD-010"],
+      claims: ["KID-CKD-010"],
     },
     {
       id: "loss",
@@ -56,7 +56,7 @@ export const chronicKidneyDisease: TopicPage = {
         beginner: "Damaged filters scar over and stop working. They are not replaced.",
         student: "Glomerulosclerosis and tubulointerstitial fibrosis reduce the number of working nephrons irreversibly.",
       },
-      claims: ["REN-CKD-010"],
+      claims: ["KID-CKD-010"],
     },
     {
       id: "hyperfiltration",
@@ -68,7 +68,7 @@ export const chronicKidneyDisease: TopicPage = {
         beginner: "The filters that are left work harder to keep up. This hides the problem for years but wears them out faster.",
         student: "Single-nephron GFR rises through raised glomerular capillary pressure, driven partly by angiotensin II. Total GFR is maintained at first, but the pressure injures the remaining glomeruli, so loss accelerates.",
       },
-      claims: ["REN-CKD-010"],
+      claims: ["KID-CKD-010"],
     },
     {
       id: "albumin",
@@ -79,7 +79,7 @@ export const chronicKidneyDisease: TopicPage = {
         beginner: "Protein leaks into the urine through the strained filters. It is an early warning sign.",
         student: "Raised intraglomerular pressure and podocyte injury let albumin through. A raised ACR marks kidney damage, predicts progression and cardiovascular risk, and is itself toxic to the tubules.",
       },
-      claims: ["REN-CKD-010"],
+      claims: ["KID-CKD-010"],
     },
     {
       id: "egfr",
@@ -90,7 +90,7 @@ export const chronicKidneyDisease: TopicPage = {
         { id: "hyperfiltration", verb: "speeds the decline in", type: "worsens" },
       ],
       why: "Once reserve is exhausted, measured filtration falls steadily. Sustained over 3 months, this defines CKD.",
-      claims: ["REN-CKD-010"],
+      claims: ["KID-CKD-010"],
     },
     {
       id: "anaemia",
@@ -101,7 +101,7 @@ export const chronicKidneyDisease: TopicPage = {
         beginner: "The kidneys make less of the hormone that tells the marrow to produce red cells, so the blood count falls.",
         student: "Normochromic normocytic anaemia from erythropoietin deficiency, often with functional iron deficiency from inflammation.",
       },
-      claims: ["REN-CKD-010"],
+      claims: ["KID-CKD-010"],
     },
     {
       id: "bone",
@@ -112,7 +112,7 @@ export const chronicKidneyDisease: TopicPage = {
         beginner: "Phosphate builds up and vitamin D is not activated, so calcium falls and the parathyroid glands overwork, weakening bone.",
         student: "Phosphate retention and reduced 1-alpha hydroxylation lower calcium and stimulate parathyroid hormone: secondary hyperparathyroidism, renal bone disease and vascular calcification.",
       },
-      claims: ["REN-CKD-010"],
+      claims: ["KID-CKD-010"],
     },
     {
       id: "fluid",
@@ -120,7 +120,7 @@ export const chronicKidneyDisease: TopicPage = {
       label: "Hypertension and oedema",
       from: [{ id: "egfr", verb: "retains salt and water, causing", type: "causes" }],
       why: "Sodium retention and renin release raise blood pressure, which in turn damages the kidney further.",
-      claims: ["REN-CKD-010"],
+      claims: ["KID-CKD-010"],
     },
     {
       id: "cvd",
@@ -134,7 +134,7 @@ export const chronicKidneyDisease: TopicPage = {
         beginner: "Heart attacks, strokes and heart failure are much more common with kidney disease. A minority go on to need dialysis or a transplant.",
         student: "Hypertension, left ventricular hypertrophy, calcification, anaemia and dyslipidaemia make cardiovascular death more likely than reaching kidney failure for most people with CKD.",
       },
-      claims: ["REN-CKD-010"],
+      claims: ["KID-CKD-010"],
     },
   ],
   mindMap: [
@@ -173,37 +173,37 @@ export const chronicKidneyDisease: TopicPage = {
           student: "A new eGFR below 60 is repeated within two weeks to exclude acute kidney injury, and again after 3 months to confirm chronicity. Interpret with care at extremes of muscle mass.",
         },
         node: "egfr",
-        claims: ["REN-CKD-020"],
+        claims: ["KID-CKD-020"],
       },
-      { test: "Early morning urine ACR and dipstick for haematuria", shows: "Quantifies albuminuria for staging and treatment decisions; haematuria suggests glomerular or urological disease.", node: "albumin", claims: ["REN-CKD-020"] },
-      { test: "Blood pressure, HbA1c, lipids, full blood count", shows: "Cause, cardiovascular risk and anaemia.", node: "cause", claims: ["REN-CKD-020"] },
+      { test: "Early morning urine ACR and dipstick for haematuria", shows: "Quantifies albuminuria for staging and treatment decisions; haematuria suggests glomerular or urological disease.", node: "albumin", claims: ["KID-CKD-020"] },
+      { test: "Blood pressure, HbA1c, lipids, full blood count", shows: "Cause, cardiovascular risk and anaemia.", node: "cause", claims: ["KID-CKD-020"] },
     ],
     confirmatory: [
-      { test: "Renal tract ultrasound in selected patients", shows: "Small scarred kidneys in long-standing disease, cysts, or obstruction. Used for rapid progression, haematuria, obstructive symptoms, a family history of polycystic kidney disease or before biopsy.", node: "loss", claims: ["REN-CKD-020"] },
-      { test: "Calcium, phosphate, parathyroid hormone, vitamin D and bicarbonate in G4 and G5", shows: "Mineral and bone disorder and acidosis.", node: "bone", claims: ["REN-CKD-020"] },
+      { test: "Renal tract ultrasound in selected patients", shows: "Small scarred kidneys in long-standing disease, cysts, or obstruction. Used for rapid progression, haematuria, obstructive symptoms, a family history of polycystic kidney disease or before biopsy.", node: "loss", claims: ["KID-CKD-020"] },
+      { test: "Calcium, phosphate, parathyroid hormone, vitamin D and bicarbonate in G4 and G5", shows: "Mineral and bone disorder and acidosis.", node: "bone", claims: ["KID-CKD-020"] },
     ],
     definitive: [
-      { test: "Renal biopsy when the cause is unclear and would change treatment", shows: "Histological diagnosis, for example glomerulonephritis. Not needed for typical diabetic or hypertensive disease.", node: "cause", claims: ["REN-CKD-020"] },
+      { test: "Renal biopsy when the cause is unclear and would change treatment", shows: "Histological diagnosis, for example glomerulonephritis. Not needed for typical diabetic or hypertensive disease.", node: "cause", claims: ["KID-CKD-020"] },
     ],
   },
   management: {
     immediate: [
-      { action: "Exclude acute kidney injury and obstruction when a low eGFR is new; review medicines and stop nephrotoxic ones such as NSAIDs", claims: ["REN-CKD-020"] },
+      { action: "Exclude acute kidney injury and obstruction when a low eGFR is new; review medicines and stop nephrotoxic ones such as NSAIDs", claims: ["KID-CKD-020"] },
     ],
     firstLine: [
-      { action: "Control blood pressure; use an ACE inhibitor or ARB when albuminuria is significant, particularly with diabetes or hypertension", detail: "Check potassium and creatinine before and one to two weeks after starting or increasing the dose. A fall in eGFR of less than 25% or a creatinine rise of less than 30% is accepted; a larger change prompts a search for another cause such as volume depletion or renal artery stenosis.", claims: ["REN-CKD-020"] },
-      { action: "Add an SGLT2 inhibitor where indicated, and optimise glycaemic control in diabetes", claims: ["REN-CKD-020"] },
-      { action: "Reduce cardiovascular risk: statin, stopping smoking, exercise, healthy weight and diet", claims: ["REN-CKD-020"] },
-      { action: "Monitor eGFR and ACR at a frequency set by stage; adjust renally cleared medicines; give 'sick day' advice about withholding certain medicines in dehydrating illness", claims: ["REN-CKD-020"] },
+      { action: "Control blood pressure; use an ACE inhibitor or ARB when albuminuria is significant, particularly with diabetes or hypertension", detail: "Check potassium and creatinine before and one to two weeks after starting or increasing the dose. A fall in eGFR of less than 25% or a creatinine rise of less than 30% is accepted; a larger change prompts a search for another cause such as volume depletion or renal artery stenosis.", claims: ["KID-CKD-020"] },
+      { action: "Add an SGLT2 inhibitor where indicated, and optimise glycaemic control in diabetes", claims: ["KID-CKD-020"] },
+      { action: "Reduce cardiovascular risk: statin, stopping smoking, exercise, healthy weight and diet", claims: ["KID-CKD-020"] },
+      { action: "Monitor eGFR and ACR at a frequency set by stage; adjust renally cleared medicines; give 'sick day' advice about withholding certain medicines in dehydrating illness", claims: ["KID-CKD-020"] },
     ],
     definitive: [
-      { action: "Renal anaemia: exclude other causes, correct iron deficiency first, then consider an erythropoiesis-stimulating agent", claims: ["REN-CKD-020"] },
-      { action: "Mineral and bone disorder: dietary phosphate advice, phosphate binders, and vitamin D (active forms under specialist guidance)", claims: ["REN-CKD-020"] },
-      { action: "Oral sodium bicarbonate for metabolic acidosis; dietary advice and medicines review for hyperkalaemia; diuretics for fluid overload", claims: ["REN-CKD-020"] },
+      { action: "Renal anaemia: exclude other causes, correct iron deficiency first, then consider an erythropoiesis-stimulating agent", claims: ["KID-CKD-020"] },
+      { action: "Mineral and bone disorder: dietary phosphate advice, phosphate binders, and vitamin D (active forms under specialist guidance)", claims: ["KID-CKD-020"] },
+      { action: "Oral sodium bicarbonate for metabolic acidosis; dietary advice and medicines review for hyperkalaemia; diuretics for fluid overload", claims: ["KID-CKD-020"] },
     ],
     escalation: [
-      { action: "Refer to nephrology: eGFR below 30, a rapid or sustained fall in eGFR, heavy albuminuria (ACR 70 mg/mmol or more) not explained by diabetes, albuminuria with haematuria, hypertension uncontrolled on four agents, or a suspected genetic or rare cause", claims: ["REN-CKD-020"] },
-      { action: "Prepare in good time for renal replacement therapy or conservative care as kidney failure approaches", claims: ["REN-CKD-020"] },
+      { action: "Refer to nephrology: eGFR below 30, a rapid or sustained fall in eGFR, heavy albuminuria (ACR 70 mg/mmol or more) not explained by diabetes, albuminuria with haematuria, hypertension uncontrolled on four agents, or a suspected genetic or rare cause", claims: ["KID-CKD-020"] },
+      { action: "Prepare in good time for renal replacement therapy or conservative care as kidney failure approaches", claims: ["KID-CKD-020"] },
     ],
   },
   reasoning: [
@@ -308,13 +308,13 @@ export const chronicKidneyDisease: TopicPage = {
         },
         discriminate: "Does the size of the early eGFR dip in an individual predict how much long-term protection they gain?",
         limits: "The mechanisms are inferred largely from physiology and animal work; glomerular pressure cannot be measured directly in patients.",
-        claims: ["REN-CKD-010", "REN-CKD-020"],
+        claims: ["KID-CKD-010", "KID-CKD-020"],
       },
     ],
   },
   sources: [S.ukGuidance, S.textbook],
   claims: [
-    { id: "REN-CKD-010", text: "Functions of the kidney, causes of CKD, nephron loss with adaptive hyperfiltration and progressive glomerulosclerosis, albuminuria as a marker of damage and risk, renal anaemia, mineral and bone disorder with secondary hyperparathyroidism, salt and water retention, cardiovascular risk, limits of creatinine-based eGFR, and the proposed mechanisms of renin-angiotensin blockade and SGLT2 inhibition. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "REN-CKD-020", text: "Definition of CKD by abnormalities for more than 3 months; G and A staging thresholds; eGFR and ACR testing and repeat intervals; indications for ultrasound; blood pressure control, ACE inhibitor or ARB with albuminuria and acceptable changes in creatinine and eGFR after starting; SGLT2 inhibitor; statin; monitoring; treatment of anaemia (iron before erythropoiesis-stimulating agents), mineral and bone disorder, acidosis; criteria for nephrology referral. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "KID-CKD-010", text: "Functions of the kidney, causes of CKD, nephron loss with adaptive hyperfiltration and progressive glomerulosclerosis, albuminuria as a marker of damage and risk, renal anaemia, mineral and bone disorder with secondary hyperparathyroidism, salt and water retention, cardiovascular risk, limits of creatinine-based eGFR, and the proposed mechanisms of renin-angiotensin blockade and SGLT2 inhibition. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "KID-CKD-020", text: "Definition of CKD by abnormalities for more than 3 months; G and A staging thresholds; eGFR and ACR testing and repeat intervals; indications for ultrasound; blood pressure control, ACE inhibitor or ARB with albuminuria and acceptable changes in creatinine and eGFR after starting; SGLT2 inhibitor; statin; monitoring; treatment of anaemia (iron before erythropoiesis-stimulating agents), mineral and bone disorder, acidosis; criteria for nephrology referral. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

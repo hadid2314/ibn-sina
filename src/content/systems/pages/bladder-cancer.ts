@@ -44,7 +44,7 @@ export const bladderCancer: TopicPage = {
         beginner: "Chemicals from cigarette smoke and some industrial dyes pass into the urine and sit against the bladder lining.",
         student: "Carcinogens are filtered and concentrated in urine. Other triggers are chronic inflammation (schistosomiasis, long-term catheter, stones), cyclophosphamide and pelvic radiotherapy.",
       },
-      claims: ["REN-BLC-010"],
+      claims: ["KID-BLC-010"],
     },
     {
       id: "field",
@@ -55,7 +55,7 @@ export const bladderCancer: TopicPage = {
         beginner: "The lining cells collect genetic damage. Because all of the lining is exposed, more than one patch can be affected.",
         student: "Mutations accumulate throughout the exposed urothelium (field change), so tumours are often multifocal and new ones appear after treatment.",
       },
-      claims: ["REN-BLC-010"],
+      claims: ["KID-BLC-010"],
     },
     {
       id: "tumour",
@@ -66,7 +66,7 @@ export const bladderCancer: TopicPage = {
         beginner: "A growth forms on the surface, either like a small frond of seaweed or as a flat red patch.",
         student: "Low-grade tumours are usually papillary and confined to the urothelium (Ta). Carcinoma in situ is flat, high grade and prone to invade.",
       },
-      claims: ["REN-BLC-010"],
+      claims: ["KID-BLC-010"],
     },
     {
       id: "bleed",
@@ -78,7 +78,7 @@ export const bladderCancer: TopicPage = {
         beginner: "The growth has thin, fragile blood vessels that bleed into the urine now and then. It does not hurt because nothing is stretched or blocked.",
         student: "Intermittent bleeding from friable tumour vessels. Pain is absent unless there is clot retention, obstruction or invasion; carcinoma in situ may instead cause frequency, urgency and dysuria.",
       },
-      claims: ["REN-BLC-010"],
+      claims: ["KID-BLC-010"],
     },
     {
       id: "cystoscopy",
@@ -86,7 +86,7 @@ export const bladderCancer: TopicPage = {
       label: "Tumour seen at cystoscopy",
       from: [{ id: "tumour", verb: "is shown by", type: "reveals" }],
       why: "Direct vision finds lesions too small or flat for imaging, and allows biopsy or resection.",
-      claims: ["REN-BLC-010"],
+      claims: ["KID-BLC-010"],
     },
     {
       id: "invasion",
@@ -97,7 +97,7 @@ export const bladderCancer: TopicPage = {
         beginner: "Aggressive tumours grow down through the lining into the muscle of the bladder wall, where they can reach blood and lymph vessels.",
         student: "Through the lamina propria (T1) into detrusor (T2) and beyond. Muscle invasion gives access to lymphatics and vessels and marks the change to radical treatment.",
       },
-      claims: ["REN-BLC-010"],
+      claims: ["KID-BLC-010"],
     },
     {
       id: "obstruction",
@@ -105,7 +105,7 @@ export const bladderCancer: TopicPage = {
       label: "Ureteric obstruction and hydronephrosis",
       from: [{ id: "invasion", verb: "at the ureteric orifice causes", type: "risk" }],
       why: "Tumour at the trigone blocks one or both ureters, causing loin pain and kidney injury.",
-      claims: ["REN-BLC-010"],
+      claims: ["KID-BLC-010"],
     },
     {
       id: "spread",
@@ -113,7 +113,7 @@ export const bladderCancer: TopicPage = {
       label: "Spread to pelvic nodes, lung, liver and bone",
       from: [{ id: "invasion", verb: "allows", type: "risk" }],
       why: "Lymphatic spread to pelvic nodes and blood-borne spread to distant organs.",
-      claims: ["REN-BLC-010"],
+      claims: ["KID-BLC-010"],
     },
     {
       id: "recurrence",
@@ -124,7 +124,7 @@ export const bladderCancer: TopicPage = {
         beginner: "Removing one growth does not repair the rest of the damaged lining, so new growths are common.",
         student: "Field change and tumour cell implantation at resection explain frequent recurrence, which is the reason for intravesical treatment and cystoscopic surveillance.",
       },
-      claims: ["REN-BLC-010"],
+      claims: ["KID-BLC-010"],
     },
   ],
   mindMap: [
@@ -136,7 +136,7 @@ export const bladderCancer: TopicPage = {
   ],
   presentation: {
     symptoms: [
-      { text: "Painless visible haematuria", node: "bleed", presents: ["haematuria"], claims: ["REN-BLC-010"] },
+      { text: "Painless visible haematuria", node: "bleed", presents: ["haematuria"], claims: ["KID-BLC-010"] },
       { text: "Frequency, urgency and dysuria with sterile urine", node: "tumour", presents: ["urinary-symptoms"], detail: "Irritative symptoms without infection suggest carcinoma in situ." },
       { text: "Recurrent or persistent 'urinary tract infection' that does not clear", node: "tumour" },
       { text: "Loin pain", node: "obstruction", presents: ["loin-pain"] },
@@ -162,33 +162,33 @@ export const bladderCancer: TopicPage = {
           student: "Excludes infection as the explanation, though haematuria that persists or recurs after treated infection still needs referral. Renal function is needed before contrast imaging.",
         },
         node: "bleed",
-        claims: ["REN-BLC-020"],
+        claims: ["KID-BLC-020"],
       },
-      { test: "Urgent suspected cancer referral", shows: "Standard UK teaching: refer people aged 45 and over with unexplained visible haematuria without infection, or that persists or recurs after treated infection; and people aged 60 and over with unexplained non-visible haematuria plus dysuria or a raised white cell count.", node: "bleed", claims: ["REN-BLC-020"] },
+      { test: "Urgent suspected cancer referral", shows: "Standard UK teaching: refer people aged 45 and over with unexplained visible haematuria without infection, or that persists or recurs after treated infection; and people aged 60 and over with unexplained non-visible haematuria plus dysuria or a raised white cell count.", node: "bleed", claims: ["KID-BLC-020"] },
     ],
     confirmatory: [
-      { test: "Flexible cystoscopy", shows: "Direct view of the bladder under local anaesthetic; the key diagnostic test.", node: "cystoscopy", claims: ["REN-BLC-020"] },
-      { test: "Upper tract imaging: CT urogram or renal ultrasound", shows: "Renal and ureteric tumours, stones and hydronephrosis as other sources of bleeding.", node: "obstruction", claims: ["REN-BLC-020"] },
+      { test: "Flexible cystoscopy", shows: "Direct view of the bladder under local anaesthetic; the key diagnostic test.", node: "cystoscopy", claims: ["KID-BLC-020"] },
+      { test: "Upper tract imaging: CT urogram or renal ultrasound", shows: "Renal and ureteric tumours, stones and hydronephrosis as other sources of bleeding.", node: "obstruction", claims: ["KID-BLC-020"] },
     ],
     definitive: [
-      { test: "TURBT with histology", shows: "Grade and depth of invasion; detrusor muscle must be in the specimen to stage reliably.", node: "invasion", claims: ["REN-BLC-020"] },
-      { test: "Staging CT or MRI for muscle-invasive or high-risk disease", shows: "Local extent, nodes and distant spread.", node: "spread", claims: ["REN-BLC-020"] },
+      { test: "TURBT with histology", shows: "Grade and depth of invasion; detrusor muscle must be in the specimen to stage reliably.", node: "invasion", claims: ["KID-BLC-020"] },
+      { test: "Staging CT or MRI for muscle-invasive or high-risk disease", shows: "Local extent, nodes and distant spread.", node: "spread", claims: ["KID-BLC-020"] },
     ],
   },
   management: {
     immediate: [
-      { action: "Heavy bleeding with clot retention: resuscitate, insert a three-way catheter and start bladder washout and irrigation", claims: ["REN-BLC-020"] },
+      { action: "Heavy bleeding with clot retention: resuscitate, insert a three-way catheter and start bladder washout and irrigation", claims: ["KID-BLC-020"] },
     ],
     firstLine: [
-      { action: "TURBT, with a single dose of intravesical chemotherapy (mitomycin C) at the time of resection", claims: ["REN-BLC-020"] },
-      { action: "Help to stop smoking", claims: ["REN-BLC-020"] },
+      { action: "TURBT, with a single dose of intravesical chemotherapy (mitomycin C) at the time of resection", claims: ["KID-BLC-020"] },
+      { action: "Help to stop smoking", claims: ["KID-BLC-020"] },
     ],
     definitive: [
-      { action: "Non-muscle-invasive disease: treatment set by risk group, with a course of intravesical chemotherapy for intermediate risk and intravesical BCG for high risk, followed by cystoscopic surveillance", claims: ["REN-BLC-020"] },
-      { action: "Muscle-invasive disease: radical cystectomy with urinary diversion (ileal conduit or bladder reconstruction) or radical radiotherapy with a radiosensitiser, usually with cisplatin-based chemotherapy beforehand", claims: ["REN-BLC-020"] },
+      { action: "Non-muscle-invasive disease: treatment set by risk group, with a course of intravesical chemotherapy for intermediate risk and intravesical BCG for high risk, followed by cystoscopic surveillance", claims: ["KID-BLC-020"] },
+      { action: "Muscle-invasive disease: radical cystectomy with urinary diversion (ileal conduit or bladder reconstruction) or radical radiotherapy with a radiosensitiser, usually with cisplatin-based chemotherapy beforehand", claims: ["KID-BLC-020"] },
     ],
     escalation: [
-      { action: "Locally advanced or metastatic disease: systemic chemotherapy or immunotherapy through the specialist multidisciplinary team, relief of ureteric obstruction where appropriate, palliative radiotherapy for bleeding or pain, and palliative care", claims: ["REN-BLC-020"] },
+      { action: "Locally advanced or metastatic disease: systemic chemotherapy or immunotherapy through the specialist multidisciplinary team, relief of ureteric obstruction where appropriate, palliative radiotherapy for bleeding or pain, and palliative care", claims: ["KID-BLC-020"] },
     ],
   },
   reasoning: [
@@ -293,13 +293,13 @@ export const bladderCancer: TopicPage = {
         },
         discriminate: "Do responders and non-responders differ in the immune cells and cytokines found in their urine or tumour before and after treatment?",
         limits: "Much of the mechanistic evidence comes from animal models and small human studies.",
-        claims: ["REN-BLC-010", "REN-BLC-020"],
+        claims: ["KID-BLC-010", "KID-BLC-020"],
       },
     ],
   },
   sources: [S.ukGuidance, S.textbook],
   claims: [
-    { id: "REN-BLC-010", text: "Risk factors and histological types of bladder cancer, urinary carcinogen exposure and field change, papillary tumours and carcinoma in situ, painless haematuria and irritative symptoms, staging by depth of invasion, complications (ureteric obstruction, metastasis, recurrence), schistosomiasis and squamous carcinoma, and the immunological action of intravesical BCG. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "REN-BLC-020", text: "Urgent suspected cancer referral criteria for haematuria (age 45 and over with unexplained visible haematuria; age 60 and over with non-visible haematuria plus dysuria or raised white cell count); flexible cystoscopy and upper tract imaging; TURBT with single-dose intravesical mitomycin C; risk-based intravesical chemotherapy or BCG and cystoscopic surveillance; radical cystectomy or radiotherapy with chemotherapy for muscle-invasive disease; systemic and palliative treatment for advanced disease; management of clot retention. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "KID-BLC-010", text: "Risk factors and histological types of bladder cancer, urinary carcinogen exposure and field change, papillary tumours and carcinoma in situ, painless haematuria and irritative symptoms, staging by depth of invasion, complications (ureteric obstruction, metastasis, recurrence), schistosomiasis and squamous carcinoma, and the immunological action of intravesical BCG. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "KID-BLC-020", text: "Urgent suspected cancer referral criteria for haematuria (age 45 and over with unexplained visible haematuria; age 60 and over with non-visible haematuria plus dysuria or raised white cell count); flexible cystoscopy and upper tract imaging; TURBT with single-dose intravesical mitomycin C; risk-based intravesical chemotherapy or BCG and cystoscopic surveillance; radical cystectomy or radiotherapy with chemotherapy for muscle-invasive disease; systemic and palliative treatment for advanced disease; management of clot retention. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

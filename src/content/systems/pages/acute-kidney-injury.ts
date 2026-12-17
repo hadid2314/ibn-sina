@@ -45,7 +45,7 @@ export const acuteKidneyInjury: TopicPage = {
         beginner: "An illness drains fluid or drops the blood pressure, and some common medicines stop the kidney protecting itself.",
         student: "Hypovolaemia, sepsis or low cardiac output reduce renal perfusion; NSAIDs prevent afferent dilatation and ACE inhibitors or angiotensin receptor blockers prevent efferent constriction.",
       },
-      claims: ["REN-AKI-010"],
+      claims: ["KID-AKI-010"],
     },
     {
       id: "perfusion",
@@ -56,7 +56,7 @@ export const acuteKidneyInjury: TopicPage = {
         beginner: "Less blood, at lower pressure, reaches the filters.",
         student: "Below the autoregulatory range, or with autoregulation blocked by medicines, glomerular capillary pressure falls with systemic pressure.",
       },
-      claims: ["REN-AKI-010"],
+      claims: ["KID-AKI-010"],
     },
     {
       id: "gfr",
@@ -68,7 +68,7 @@ export const acuteKidneyInjury: TopicPage = {
         beginner: "With too little pressure the filters slow down. The kidney also holds on to salt and water to restore the circulation.",
         student: "Filtration falls while tubular function is still intact: sodium and water are avidly reabsorbed under aldosterone and antidiuretic hormone, giving a small volume of concentrated, low-sodium urine.",
       },
-      claims: ["REN-AKI-010"],
+      claims: ["KID-AKI-010"],
     },
     {
       id: "creatinine",
@@ -79,7 +79,7 @@ export const acuteKidneyInjury: TopicPage = {
         beginner: "Waste products that the kidneys normally clear build up in the blood.",
         student: "Creatinine rises over one to two days after GFR falls. Urea rises disproportionately in prerenal states because it is reabsorbed with sodium and water.",
       },
-      claims: ["REN-AKI-010"],
+      claims: ["KID-AKI-010"],
     },
     {
       id: "oliguria",
@@ -87,7 +87,7 @@ export const acuteKidneyInjury: TopicPage = {
       label: "Oliguria",
       from: [{ id: "gfr", verb: "is seen as", type: "causes" }],
       why: "Less filtrate and more reabsorption mean less urine. Complete anuria suggests obstruction or a vascular catastrophe instead.",
-      claims: ["REN-AKI-010"],
+      claims: ["KID-AKI-010"],
     },
     {
       id: "atn",
@@ -98,7 +98,7 @@ export const acuteKidneyInjury: TopicPage = {
         beginner: "If the kidney is starved of blood for too long, the cells lining its tubes are damaged. Fluid alone no longer fixes it, but the cells can regrow over days to weeks.",
         student: "Ischaemic or toxic tubular cell injury: cells slough and form casts that block tubules, and filtrate leaks back. Function no longer improves with fluid; recovery takes days to weeks and may begin with a polyuric phase.",
       },
-      claims: ["REN-AKI-010"],
+      claims: ["KID-AKI-010"],
     },
     {
       id: "potassium",
@@ -109,7 +109,7 @@ export const acuteKidneyInjury: TopicPage = {
         beginner: "Potassium and acid are no longer passed in the urine. High potassium can stop the heart.",
         student: "Reduced distal flow and filtration impair potassium and hydrogen ion excretion; acidosis shifts more potassium out of cells. Arrhythmia is the main early cause of death.",
       },
-      claims: ["REN-AKI-010"],
+      claims: ["KID-AKI-010"],
     },
     {
       id: "overload",
@@ -117,7 +117,7 @@ export const acuteKidneyInjury: TopicPage = {
       label: "Fluid overload and pulmonary oedema",
       from: [{ id: "oliguria", verb: "with continued fluid intake leads to", type: "risk" }],
       why: "Salt and water that cannot be excreted expand the circulation, particularly when fluid is given without reassessment.",
-      claims: ["REN-AKI-010"],
+      claims: ["KID-AKI-010"],
     },
     {
       id: "uraemia",
@@ -125,7 +125,7 @@ export const acuteKidneyInjury: TopicPage = {
       label: "Uraemia: pericarditis, encephalopathy",
       from: [{ id: "creatinine", verb: "when severe causes", type: "risk" }],
       why: "Retained solutes cause nausea, confusion, a pericardial rub and bleeding from platelet dysfunction.",
-      claims: ["REN-AKI-010"],
+      claims: ["KID-AKI-010"],
     },
   ],
   mindMap: [
@@ -164,34 +164,34 @@ export const acuteKidneyInjury: TopicPage = {
           student: "Confirms and stages AKI by the size of the creatinine rise from baseline; identifies hyperkalaemia. Add bicarbonate or a venous gas for acidosis.",
         },
         node: "creatinine",
-        claims: ["REN-AKI-020"],
+        claims: ["KID-AKI-020"],
       },
-      { test: "Urine dipstick", shows: "Blood and protein suggest glomerulonephritis; leucocytes and nitrites suggest infection. Do it as soon as AKI is suspected.", node: "atn", claims: ["REN-AKI-020"] },
-      { test: "ECG if potassium is raised; fluid status, urine output chart and medicines review", shows: "Signs of hyperkalaemia, the likely cause and the medicines to withhold.", node: "potassium", claims: ["REN-AKI-020"] },
+      { test: "Urine dipstick", shows: "Blood and protein suggest glomerulonephritis; leucocytes and nitrites suggest infection. Do it as soon as AKI is suspected.", node: "atn", claims: ["KID-AKI-020"] },
+      { test: "ECG if potassium is raised; fluid status, urine output chart and medicines review", shows: "Signs of hyperkalaemia, the likely cause and the medicines to withhold.", node: "potassium", claims: ["KID-AKI-020"] },
     ],
     confirmatory: [
-      { test: "Renal tract ultrasound", shows: "Hydronephrosis from obstruction, and small kidneys if the disease is chronic. Standard UK teaching is to scan within 24 hours when no cause is identified or obstruction is possible, and sooner if an infected obstructed kidney is suspected.", node: "oliguria", claims: ["REN-AKI-020"] },
+      { test: "Renal tract ultrasound", shows: "Hydronephrosis from obstruction, and small kidneys if the disease is chronic. Standard UK teaching is to scan within 24 hours when no cause is identified or obstruction is possible, and sooner if an infected obstructed kidney is suspected.", node: "oliguria", claims: ["KID-AKI-020"] },
     ],
     definitive: [
-      { test: "Immunology screen and renal biopsy in selected patients", shows: "ANCA, anti-GBM antibody, ANA, complement, immunoglobulins and creatine kinase when intrinsic disease is suspected; biopsy when the cause is unclear and the result would change treatment.", node: "atn", claims: ["REN-AKI-020"] },
+      { test: "Immunology screen and renal biopsy in selected patients", shows: "ANCA, anti-GBM antibody, ANA, complement, immunoglobulins and creatine kinase when intrinsic disease is suspected; biopsy when the cause is unclear and the result would change treatment.", node: "atn", claims: ["KID-AKI-020"] },
     ],
   },
   management: {
     immediate: [
-      { action: "Treat life-threatening hyperkalaemia and pulmonary oedema first", claims: ["REN-AKI-020"] },
-      { action: "Restore perfusion: intravenous crystalloid boluses if hypovolaemic, reassessing after each; treat sepsis promptly", claims: ["REN-AKI-020"] },
+      { action: "Treat life-threatening hyperkalaemia and pulmonary oedema first", claims: ["KID-AKI-020"] },
+      { action: "Restore perfusion: intravenous crystalloid boluses if hypovolaemic, reassessing after each; treat sepsis promptly", claims: ["KID-AKI-020"] },
     ],
     firstLine: [
-      { action: "Withhold nephrotoxic medicines and those that lower glomerular pressure (NSAIDs, ACE inhibitors, angiotensin receptor blockers, diuretics, aminoglycosides); review metformin and adjust renally cleared doses", claims: ["REN-AKI-020"] },
-      { action: "Relieve obstruction: bladder catheter for outflow obstruction, urgent urology referral for upper tract obstruction", claims: ["REN-AKI-020"] },
-      { action: "Monitor fluid balance, urine output, daily weight and daily urea and electrolytes", claims: ["REN-AKI-020"] },
+      { action: "Withhold nephrotoxic medicines and those that lower glomerular pressure (NSAIDs, ACE inhibitors, angiotensin receptor blockers, diuretics, aminoglycosides); review metformin and adjust renally cleared doses", claims: ["KID-AKI-020"] },
+      { action: "Relieve obstruction: bladder catheter for outflow obstruction, urgent urology referral for upper tract obstruction", claims: ["KID-AKI-020"] },
+      { action: "Monitor fluid balance, urine output, daily weight and daily urea and electrolytes", claims: ["KID-AKI-020"] },
     ],
     definitive: [
-      { action: "Treat the specific cause, for example immunosuppression for vasculitis or stopping the medicine responsible for interstitial nephritis", claims: ["REN-AKI-020"] },
-      { action: "On recovery, plan when to restart withheld medicines and recheck kidney function", claims: ["REN-AKI-020"] },
+      { action: "Treat the specific cause, for example immunosuppression for vasculitis or stopping the medicine responsible for interstitial nephritis", claims: ["KID-AKI-020"] },
+      { action: "On recovery, plan when to restart withheld medicines and recheck kidney function", claims: ["KID-AKI-020"] },
     ],
     escalation: [
-      { action: "Discuss with nephrology or critical care for renal replacement therapy when hyperkalaemia, acidosis, fluid overload or uraemic complications do not respond to medical treatment; refer also for severe AKI, suspected glomerulonephritis or vasculitis, a kidney transplant, or no clear cause", claims: ["REN-AKI-020"] },
+      { action: "Discuss with nephrology or critical care for renal replacement therapy when hyperkalaemia, acidosis, fluid overload or uraemic complications do not respond to medical treatment; refer also for severe AKI, suspected glomerulonephritis or vasculitis, a kidney transplant, or no clear cause", claims: ["KID-AKI-020"] },
     ],
   },
   reasoning: [
@@ -297,13 +297,13 @@ export const acuteKidneyInjury: TopicPage = {
         },
         discriminate: "Do people with AKI and matched people without it, starting from the same measured kidney function and albuminuria, differ in their later decline?",
         limits: "Baseline kidney function before the episode is often unknown, and creatinine is an insensitive measure of lost reserve.",
-        claims: ["REN-AKI-010"],
+        claims: ["KID-AKI-010"],
       },
     ],
   },
   sources: [S.ukGuidance, S.textbook],
   claims: [
-    { id: "REN-AKI-010", text: "Renal autoregulation and the effects of NSAIDs and renin-angiotensin blockade, prerenal, intrinsic and postrenal causes, acute tubular necrosis and its recovery, the delay in creatinine rise, complications of AKI (hyperkalaemia, acidosis, fluid overload, uraemia) and the association of AKI with later chronic kidney disease. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "REN-AKI-020", text: "Detection of AKI by creatinine rise (26 micromol/L or more in 48 hours, or 50% or more in 7 days) or urine output below 0.5 mL/kg/hour for more than 6 hours; urine dipstick, baseline comparison and ultrasound within 24 hours when no cause is found or obstruction is suspected; fluid resuscitation, treatment of sepsis, withholding nephrotoxic medicines, relief of obstruction, fluid balance monitoring; no routine loop diuretic; indications for renal replacement therapy and nephrology referral. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "KID-AKI-010", text: "Renal autoregulation and the effects of NSAIDs and renin-angiotensin blockade, prerenal, intrinsic and postrenal causes, acute tubular necrosis and its recovery, the delay in creatinine rise, complications of AKI (hyperkalaemia, acidosis, fluid overload, uraemia) and the association of AKI with later chronic kidney disease. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "KID-AKI-020", text: "Detection of AKI by creatinine rise (26 micromol/L or more in 48 hours, or 50% or more in 7 days) or urine output below 0.5 mL/kg/hour for more than 6 hours; urine dipstick, baseline comparison and ultrasound within 24 hours when no cause is found or obstruction is suspected; fluid resuscitation, treatment of sepsis, withholding nephrotoxic medicines, relief of obstruction, fluid balance monitoring; no routine loop diuretic; indications for renal replacement therapy and nephrology referral. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

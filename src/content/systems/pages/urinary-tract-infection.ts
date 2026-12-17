@@ -47,7 +47,7 @@ export const urinaryTractInfection: TopicPage = {
         beginner: "Bacteria from the gut live on the skin nearby and reach the opening of the urethra.",
         student: "Helped by a short female urethra, sexual intercourse, spermicides, the menopause, pregnancy, diabetes, catheters, incomplete emptying, stones and constipation in children.",
       },
-      claims: ["REN-UTI-010"],
+      claims: ["KID-UTI-010"],
     },
     {
       id: "ascend",
@@ -58,7 +58,7 @@ export const urinaryTractInfection: TopicPage = {
         beginner: "The bacteria travel up into the bladder and cling to its lining so that they are not washed out.",
         student: "Type 1 fimbriae bind uroplakins on superficial bladder cells; infrequent or incomplete voiding gives time to multiply.",
       },
-      claims: ["REN-UTI-010"],
+      claims: ["KID-UTI-010"],
     },
     {
       id: "cystitis",
@@ -70,7 +70,7 @@ export const urinaryTractInfection: TopicPage = {
         beginner: "The body sends white cells to fight the bacteria, and the bladder lining becomes red, swollen and sore.",
         student: "Urothelial cytokine release recruits neutrophils; the mucosa becomes oedematous and hyperaemic and sensory afferents are sensitised.",
       },
-      claims: ["REN-UTI-010"],
+      claims: ["KID-UTI-010"],
     },
     {
       id: "symptoms",
@@ -78,7 +78,7 @@ export const urinaryTractInfection: TopicPage = {
       label: "Dysuria, frequency, urgency, suprapubic pain",
       from: [{ id: "cystitis", verb: "sensitises bladder and urethral nerves, causing", type: "causes" }],
       why: "The irritated bladder signals fullness at small volumes and contracts early; urine passing over the inflamed urethra stings. Mucosal bleeding can make the urine pink.",
-      claims: ["REN-UTI-010"],
+      claims: ["KID-UTI-010"],
     },
     {
       id: "dipstick",
@@ -89,7 +89,7 @@ export const urinaryTractInfection: TopicPage = {
         beginner: "A test strip detects a chemical made by the bacteria and an enzyme from the white cells.",
         student: "Many Gram-negative organisms reduce nitrate to nitrite, which is specific but needs time in the bladder; leucocyte esterase reflects pyuria. Some organisms, such as enterococci, do not produce nitrite.",
       },
-      claims: ["REN-UTI-010"],
+      claims: ["KID-UTI-010"],
     },
     {
       id: "culture",
@@ -97,7 +97,7 @@ export const urinaryTractInfection: TopicPage = {
       label: "Bacterial growth on urine culture",
       from: [{ id: "ascend", verb: "is confirmed by", type: "reveals" }],
       why: "Culture identifies the organism and its antibiotic sensitivities. A mixed growth suggests contamination, and bacteria without symptoms is colonisation, not infection.",
-      claims: ["REN-UTI-010"],
+      claims: ["KID-UTI-010"],
     },
     {
       id: "upper",
@@ -108,7 +108,7 @@ export const urinaryTractInfection: TopicPage = {
         beginner: "If the bacteria travel on up to the kidney, the person gets a fever, back pain and can become seriously ill.",
         student: "Ascent to the renal pelvis and parenchyma causes fever, rigors and loin pain and can progress to sepsis; more likely with obstruction, reflux, pregnancy, diabetes and catheters.",
       },
-      claims: ["REN-UTI-010"],
+      claims: ["KID-UTI-010"],
     },
     {
       id: "recurrent",
@@ -116,7 +116,7 @@ export const urinaryTractInfection: TopicPage = {
       label: "Recurrent infection; renal scarring in children",
       from: [{ id: "cystitis", verb: "may be followed by", type: "risk" }],
       why: "Recurrence reflects reinfection from the bowel reservoir or persistence in the bladder wall. In young children with vesicoureteric reflux, repeated upper tract infection can scar the growing kidney.",
-      claims: ["REN-UTI-010"],
+      claims: ["KID-UTI-010"],
     },
   ],
   mindMap: [
@@ -128,7 +128,7 @@ export const urinaryTractInfection: TopicPage = {
   ],
   presentation: {
     symptoms: [
-      { text: "Stinging or burning on passing urine", node: "symptoms", presents: ["urinary-symptoms"], claims: ["REN-UTI-010"] },
+      { text: "Stinging or burning on passing urine", node: "symptoms", presents: ["urinary-symptoms"], claims: ["KID-UTI-010"] },
       { text: "Frequency, urgency, new nocturia or new incontinence", node: "symptoms", presents: ["urinary-symptoms"] },
       { text: "Lower abdominal pain; cloudy, offensive or bloodstained urine", node: "cystitis", presents: ["abdominal-pain", "haematuria"] },
       { text: "Fever, rigors, loin pain or vomiting (upper tract)", node: "upper", presents: ["fever", "loin-pain"] },
@@ -153,36 +153,36 @@ export const urinaryTractInfection: TopicPage = {
           student: "Dysuria with frequency and no vaginal discharge makes UTI very likely. Positive nitrite, or leucocytes with blood, supports it; a wholly negative dipstick makes it less likely. Dipstick is not used for diagnosis in older adults or with a catheter.",
         },
         node: "dipstick",
-        claims: ["REN-UTI-020"],
+        claims: ["KID-UTI-020"],
       },
-      { test: "Pregnancy test where relevant", shows: "Pregnancy changes antibiotic choice and duration and requires culture.", node: "risk", claims: ["REN-UTI-020"] },
+      { test: "Pregnancy test where relevant", shows: "Pregnancy changes antibiotic choice and duration and requires culture.", node: "risk", claims: ["KID-UTI-020"] },
     ],
     confirmatory: [
-      { test: "Midstream urine for culture and sensitivities, before antibiotics", shows: "Sent for pregnant women, men, children, people over 65, catheterised patients (from the sampling port after changing the catheter if it has been in long), recurrent or persistent infection, treatment failure and visible haematuria.", node: "culture", claims: ["REN-UTI-020"] },
-      { test: "In infants and children: clean-catch urine for microscopy and culture", shows: "Any infant with unexplained fever needs a urine sample; children under 3 months with suspected UTI are referred urgently to paediatrics.", node: "culture", claims: ["REN-UTI-020"] },
+      { test: "Midstream urine for culture and sensitivities, before antibiotics", shows: "Sent for pregnant women, men, children, people over 65, catheterised patients (from the sampling port after changing the catheter if it has been in long), recurrent or persistent infection, treatment failure and visible haematuria.", node: "culture", claims: ["KID-UTI-020"] },
+      { test: "In infants and children: clean-catch urine for microscopy and culture", shows: "Any infant with unexplained fever needs a urine sample; children under 3 months with suspected UTI are referred urgently to paediatrics.", node: "culture", claims: ["KID-UTI-020"] },
     ],
     definitive: [
-      { test: "Renal tract ultrasound and urology or paediatric assessment in selected patients", shows: "Looks for residual urine, stones, obstruction or structural abnormality in men with recurrent or upper tract infection, in women with frequent recurrence and in children with atypical or recurrent infection.", node: "recurrent", claims: ["REN-UTI-020"] },
-      { test: "Urgent suspected cancer referral for haematuria that persists or recurs after treatment in older adults", shows: "Haematuria should clear with the infection; if it does not, bladder cancer must be excluded.", node: "symptoms", claims: ["REN-UTI-020"] },
+      { test: "Renal tract ultrasound and urology or paediatric assessment in selected patients", shows: "Looks for residual urine, stones, obstruction or structural abnormality in men with recurrent or upper tract infection, in women with frequent recurrence and in children with atypical or recurrent infection.", node: "recurrent", claims: ["KID-UTI-020"] },
+      { test: "Urgent suspected cancer referral for haematuria that persists or recurs after treatment in older adults", shows: "Haematuria should clear with the infection; if it does not, bladder cancer must be excluded.", node: "symptoms", claims: ["KID-UTI-020"] },
     ],
   },
   management: {
     immediate: [
-      { action: "Assess for sepsis and for pyelonephritis (fever, rigors, loin pain, vomiting); these need a different antibiotic plan and sometimes admission", claims: ["REN-UTI-020"] },
-      { action: "Infants under 3 months with suspected UTI: urgent paediatric referral for intravenous antibiotics", claims: ["REN-UTI-020"] },
+      { action: "Assess for sepsis and for pyelonephritis (fever, rigors, loin pain, vomiting); these need a different antibiotic plan and sometimes admission", claims: ["KID-UTI-020"] },
+      { action: "Infants under 3 months with suspected UTI: urgent paediatric referral for intravenous antibiotics", claims: ["KID-UTI-020"] },
     ],
     firstLine: [
-      { action: "Non-pregnant women: a three-day course of nitrofurantoin (if renal function is adequate) or trimethoprim (if resistance risk is low), following local guidance; a back-up prescription is an option for mild symptoms", claims: ["REN-UTI-020"] },
-      { action: "Paracetamol or ibuprofen for pain and a good fluid intake; advise return if no better in 48 hours or if fever or loin pain develops", claims: ["REN-UTI-020"] },
+      { action: "Non-pregnant women: a three-day course of nitrofurantoin (if renal function is adequate) or trimethoprim (if resistance risk is low), following local guidance; a back-up prescription is an option for mild symptoms", claims: ["KID-UTI-020"] },
+      { action: "Paracetamol or ibuprofen for pain and a good fluid intake; advise return if no better in 48 hours or if fever or loin pain develops", claims: ["KID-UTI-020"] },
     ],
     definitive: [
-      { action: "Men: a seven-day course after sending culture; consider prostatitis if there is perineal pain or fever", claims: ["REN-UTI-020"] },
-      { action: "Pregnancy: culture and a seven-day course; nitrofurantoin is avoided near term and trimethoprim in the first trimester; treat asymptomatic bacteriuria and confirm clearance", claims: ["REN-UTI-020"] },
-      { action: "Catheter-associated infection: treat only if symptomatic, send culture, change or remove the catheter and give a longer course", claims: ["REN-UTI-020"] },
+      { action: "Men: a seven-day course after sending culture; consider prostatitis if there is perineal pain or fever", claims: ["KID-UTI-020"] },
+      { action: "Pregnancy: culture and a seven-day course; nitrofurantoin is avoided near term and trimethoprim in the first trimester; treat asymptomatic bacteriuria and confirm clearance", claims: ["KID-UTI-020"] },
+      { action: "Catheter-associated infection: treat only if symptomatic, send culture, change or remove the catheter and give a longer course", claims: ["KID-UTI-020"] },
     ],
     escalation: [
-      { action: "Recurrent infection: behavioural and hydration advice, vaginal oestrogen for postmenopausal women, then single-dose prophylaxis for an identifiable trigger or a trial of daily prophylaxis with review; investigate for an underlying cause", claims: ["REN-UTI-020"] },
-      { action: "Treatment failure: review the culture, switch antibiotic according to sensitivities and reconsider the diagnosis", claims: ["REN-UTI-020"] },
+      { action: "Recurrent infection: behavioural and hydration advice, vaginal oestrogen for postmenopausal women, then single-dose prophylaxis for an identifiable trigger or a trial of daily prophylaxis with review; investigate for an underlying cause", claims: ["KID-UTI-020"] },
+      { action: "Treatment failure: review the culture, switch antibiotic according to sensitivities and reconsider the diagnosis", claims: ["KID-UTI-020"] },
     ],
   },
   reasoning: [
@@ -286,13 +286,13 @@ export const urinaryTractInfection: TopicPage = {
         },
         discriminate: "Genome sequencing of paired urinary and faecal isolates over time, with sampling of bladder tissue between episodes, would show whether a recurrent strain persisted in the bladder or re-entered from the bowel.",
         limits: "Most mechanistic evidence comes from mouse models; bladder biopsy between episodes is rarely justified in otherwise well women.",
-        claims: ["REN-UTI-010"],
+        claims: ["KID-UTI-010"],
       },
     ],
   },
   sources: [S.ukGuidance, S.textbook],
   claims: [
-    { id: "REN-UTI-010", text: "Host defences of the urinary tract; ascending infection with bowel organisms and bacterial adhesion; risk factors by sex and age; mechanism of irritative symptoms; basis of the nitrite and leucocyte esterase tests and their limits; colonisation versus infection in older adults; progression to pyelonephritis; recurrence and renal scarring in children; intracellular bacterial persistence. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "REN-UTI-020", text: "Clinical diagnosis with dipstick in women under 65; no dipstick diagnosis in older adults or with catheters; who needs a urine culture; urine sampling and urgent referral in infants; three-day nitrofurantoin or trimethoprim for non-pregnant women with renal function and resistance caveats; seven-day courses and culture for men and in pregnancy with trimester cautions; treating asymptomatic bacteriuria only in pregnancy; catheter-associated infection; management of recurrent infection; imaging and suspected cancer referral for persistent haematuria. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "KID-UTI-010", text: "Host defences of the urinary tract; ascending infection with bowel organisms and bacterial adhesion; risk factors by sex and age; mechanism of irritative symptoms; basis of the nitrite and leucocyte esterase tests and their limits; colonisation versus infection in older adults; progression to pyelonephritis; recurrence and renal scarring in children; intracellular bacterial persistence. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "KID-UTI-020", text: "Clinical diagnosis with dipstick in women under 65; no dipstick diagnosis in older adults or with catheters; who needs a urine culture; urine sampling and urgent referral in infants; three-day nitrofurantoin or trimethoprim for non-pregnant women with renal function and resistance caveats; seven-day courses and culture for men and in pregnancy with trimester cautions; treating asymptomatic bacteriuria only in pregnancy; catheter-associated infection; management of recurrent infection; imaging and suspected cancer referral for persistent haematuria. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
