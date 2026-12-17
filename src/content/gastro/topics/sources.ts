@@ -245,6 +245,16 @@ export const S = {
     status: "read",
     note: "Recommendations 1.1.1 to 1.12.5 read in full. Acute heart failure is a separate guideline (CG187), not yet read.",
   },
+  ng185: {
+    id: "nice-ng185",
+    title: "Acute coronary syndromes (NG185)",
+    issuer: "National Institute for Health and Care Excellence (NICE)",
+    url: "https://www.nice.org.uk/guidance/ng185",
+    version: "Published 18 November 2020",
+    checked: "2026-12-17",
+    status: "read",
+    note: "Recommendations 1.1.1 to 1.8.22 read. Diagnosis of acute chest pain is CG95, not yet read.",
+  },
   textbook: {
     id: "physiology-text",
     title: "Physiology and pathology textbook (edition to be chosen by the editor)",
