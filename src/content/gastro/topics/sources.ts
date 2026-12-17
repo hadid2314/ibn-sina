@@ -165,6 +165,16 @@ export const S = {
     status: "read",
     note: "Recommendations 1.1.1 to 1.3.4, table 1 and terms (severity definitions from Public Health England 2013) read. Diagnosis defers to UKHSA (formerly PHE) guidance, not yet read.",
   },
+  cksGastro: {
+    id: "cks-gastroenteritis",
+    title: "Gastroenteritis (Clinical Knowledge Summary)",
+    issuer: "NICE CKS (developed by Agilio Software)",
+    url: "https://cks.nice.org.uk/topics/gastroenteritis/",
+    version: "Last revised November 2026",
+    checked: "2026-12-17",
+    status: "read",
+    note: "Summary page read; detailed adult and child scenarios and exclusion periods not yet read.",
+  },
   textbook: {
     id: "physiology-text",
     title: "Physiology and pathology textbook (edition to be chosen by the editor)",
