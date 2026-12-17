@@ -275,6 +275,16 @@ export const S = {
     status: "read",
     note: "Recommendations 1.1.1 to 1.5.3 read in full. The stage definitions in the guideline's 'terms used' section were not re-read on this check. Adults only; hypertension in pregnancy is NG133 (not read).",
   },
+  cg126: {
+    id: "nice-cg126",
+    title: "Stable angina: management (CG126)",
+    issuer: "National Institute for Health and Care Excellence (NICE)",
+    url: "https://www.nice.org.uk/guidance/cg126",
+    version: "Published 23 July 2011, last updated 25 August 2016",
+    checked: "2026-12-17",
+    status: "read",
+    note: "Recommendations 1.1.1 to 1.8.3 read in full. Diagnosis is delegated to the NICE guideline on recent-onset chest pain (CG95), not read on this check. The page carries MHRA safety notes on ivabradine and nicorandil, not followed up here.",
+  },
   textbook: {
     id: "physiology-text",
     title: "Physiology and pathology textbook (edition to be chosen by the editor)",
