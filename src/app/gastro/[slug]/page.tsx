@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { catalogue, displayName, getEntry, regionLabel } from "@/content/gastro/catalogue";
 import { causesOf, topicPages, validateTopic } from "@/content/gastro/topics";
 import TopicView from "@/components/explorer/TopicView";
+import { graphFor } from "@/content/links";
 import SiteHeader, { SiteFoot } from "@/components/explorer/SiteHeader";
 import Icon from "@/components/explorer/Icon";
 
@@ -49,7 +50,7 @@ export default async function Page({ params }: PageProps<"/gastro/[slug]">) {
       </a>
       <SiteHeader current="gastro" />
       {topic && problems.length === 0 ? (
-        <TopicView topic={topic} entry={entry} />
+        <TopicView topic={topic} entry={entry} graph={graphFor(slug)} />
       ) : (
         <main id="main" className="wrap" style={{ paddingBlock: "1.5rem 5rem" }}>
           <nav className="crumbs" aria-label="Breadcrumb">

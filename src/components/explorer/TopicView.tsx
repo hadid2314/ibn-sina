@@ -17,10 +17,13 @@ import MindMap from "./MindMap";
 import Practice from "./Practice";
 import { plates } from "@/content/gastro/plates";
 import PatientViewer from "@/components/patient3d/PatientViewer";
+import LinkingMechanisms from "./LinkingMechanisms";
+import type { LinkGraph } from "@/content/links";
 
 const tabs = [
   { id: "overview", label: "Overview" },
   { id: "mechanism", label: "Mechanism" },
+  { id: "links", label: "Linking mechanisms" },
   { id: "mind-map", label: "Mind map" },
   { id: "presentation", label: "Presentation" },
   { id: "investigations", label: "Investigations" },
@@ -116,7 +119,7 @@ function WhyInline({ nodes, id, onMap }: { nodes: MechanismNode[]; id: string; o
 
 const shownCount: Record<Level, number> = { beginner: 4, student: 8, advanced: 8 };
 
-export default function TopicView({ topic, entry }: { topic: TopicPage; entry: CatalogueEntry }) {
+export default function TopicView({ topic, entry, graph }: { topic: TopicPage; entry: CatalogueEntry; graph?: LinkGraph }) {
   const [level, setLevel] = useLevel();
   const [tab, setTab] = useTab();
   const [focus, setFocus] = useState<{ id?: string; nonce: number }>({ nonce: 0 });
@@ -458,6 +461,17 @@ export default function TopicView({ topic, entry }: { topic: TopicPage; entry: C
                   onClaim={openClaim}
                   back={cameFrom ? { label: tabs.find((t) => t.id === cameFrom.tab)?.label ?? "where you were", onBack: goBack } : undefined}
                 />
+              )}
+            </>
+          )}
+
+          {tab === "links" && (
+            <>
+              <h2>Linking mechanisms</h2>
+              {graph && graph.links.length > 0 ? (
+                <LinkingMechanisms graph={graph} level={level} />
+              ) : (
+                <p className="panel-intro">No links written for this condition yet.</p>
               )}
             </>
           )}

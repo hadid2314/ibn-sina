@@ -15,6 +15,38 @@ test.describe("gastroenterology explorer", () => {
     await expect(page.getByRole("tab").last()).toHaveText("Curiosity");
   });
 
+  test("Linking mechanisms: pick a step, follow the chain, walk back, and keep the place when the level changes", async ({ page }) => {
+    await page.goto("/gastro/gallstones#links");
+    await expect(page.getByRole("heading", { name: "Linking mechanisms", level: 2 })).toBeVisible();
+    await page.getByRole("button", { name: /Common bile duct stones/ }).click();
+    const out = page.locator(".lk-targets");
+    await expect(out.getByRole("heading", { name: "Acute cholangitis" })).toBeVisible();
+    await expect(out).toContainText("Needs clinical review");
+    // Each kind filter narrows the list; causation from this step is obstructive jaundice.
+    await page.getByRole("button", { name: "Causes" }).click();
+    await expect(out.locator(".lk-card")).toHaveCount(1);
+    await page.getByRole("button", { name: "All links" }).click();
+    await page.getByRole("button", { name: "Follow on from Acute cholangitis" }).click();
+    await expect(page.getByRole("heading", { name: "Steps in Acute cholangitis" })).toBeVisible();
+    await expect(page.locator(".lk-into")).toContainText("Gallstones and biliary colic");
+    // Changing level keeps the chain and the condition in view.
+    await page.getByRole("button", { name: "Advanced" }).click();
+    await expect(page.getByRole("heading", { name: "Steps in Acute cholangitis" })).toBeVisible();
+    await expect(page.locator(".lk-all")).toBeVisible();
+    await page.getByRole("navigation", { name: "Your chain so far" }).getByRole("button", { name: "Gallstones and biliary colic" }).click();
+    await expect(page.getByRole("heading", { name: "Steps in this condition" })).toBeVisible();
+    await expect(page.locator(".lk-step[aria-pressed=true]")).toContainText("Common bile duct stones");
+  });
+
+  test("predict mode hides where a link leads until revealed", async ({ page }) => {
+    await page.goto("/gastro/chronic-liver-disease#links");
+    await page.getByLabel("Predict before I look").check();
+    const card = page.locator(".lk-targets .lk-card").first();
+    await expect(card.locator(".lk-name")).toHaveCount(0);
+    await card.getByRole("button", { name: "Reveal" }).click();
+    await expect(card.locator(".lk-name")).toBeVisible();
+  });
+
   test("an outline topic says it is an outline", async ({ page }) => {
     await page.goto("/gastro/diarrhoea"); // every gastro condition now has a full page; presentations are still outlines
     await expect(page.getByRole("heading", { name: "Outline only" })).toBeVisible();
@@ -24,7 +56,7 @@ test.describe("gastroenterology explorer", () => {
     // Start the 3D patient still (reduced motion) so software-rendered CI browsers stay responsive; motion has its own test in plates.spec.ts.
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/gastro/acute-pancreatitis");
-    await page.getByRole("tab", { name: "Mechanism" }).click();
+    await page.getByRole("tab", { name: "Mechanism", exact: true }).click();
     await expect(page).toHaveURL(/#mechanism$/);
     await page.getByRole("button", { name: "Next step" }).click(); // step 2 has a prediction prompt
     await expect(page.locator(".predict")).toBeVisible();
@@ -39,7 +71,7 @@ test.describe("gastroenterology explorer", () => {
     }).toPass();
     await page.getByRole("button", { name: "Beginner" }).click();
     await expect(page.getByRole("button", { name: "Beginner" })).toHaveAttribute("aria-pressed", "true");
-    await expect(page.getByRole("tab", { name: "Mechanism" })).toHaveAttribute("aria-selected", "true");
+    await expect(page.getByRole("tab", { name: "Mechanism", exact: true })).toHaveAttribute("aria-selected", "true");
     await expect(page.locator(".mech-controls .count")).toHaveText("Step 3 of 13");
     await expect(page.locator(".explain").first()).toContainText("One switched-on enzyme switches on the others");
 
@@ -57,7 +89,7 @@ test.describe("gastroenterology explorer", () => {
     await expect(why).toContainText("Low serum calcium");
     await expect(why).toContainText("lipase splits fat");
     await why.getByRole("button", { name: "See this step on the full map" }).click();
-    await expect(page.getByRole("tab", { name: "Mechanism" })).toHaveAttribute("aria-selected", "true");
+    await expect(page.getByRole("tab", { name: "Mechanism", exact: true })).toHaveAttribute("aria-selected", "true");
     await expect(page.getByRole("button", { name: /Test finding: Low serum calcium/ })).toHaveAttribute("aria-pressed", "true");
     await page.getByRole("button", { name: /Back to Presentation/ }).click();
     await expect(page.getByRole("tab", { name: "Presentation" })).toHaveAttribute("aria-selected", "true");
@@ -236,7 +268,7 @@ test.describe("gastroenterology explorer", () => {
     await expect(page.getByRole("table")).toContainText("Red");
   });
 
-  for (const path of ["/", "/systems/gi", "/gastro/jaundice", "/gastro/jaundice#mechanism", "/gastro/jaundice#practice", "/gastro/jaundice#curiosity", "/gastro/jaundice#mind-map", "/gastro/nausea", "/patient-log", "/progress"]) {
+  for (const path of ["/", "/systems/gi", "/gastro/jaundice", "/gastro/jaundice#mechanism", "/gastro/jaundice#practice", "/gastro/jaundice#curiosity", "/gastro/jaundice#mind-map", "/gastro/gallstones#links", "/gastro/nausea", "/patient-log", "/progress"]) {
     test(`no automated accessibility violations on ${path}`, async ({ page }) => {
       await page.goto(path);
       await page.waitForTimeout(1200);
