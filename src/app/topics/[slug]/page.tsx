@@ -4,6 +4,10 @@ import { notFound, redirect } from "next/navigation";
 import { allEntries, conditionsIn, contentMapEdition, entrySystems, getMlaEntry, getSystem, hrefFor, mlaName, presentationsIn } from "@/content/mla";
 import SiteHeader, { SiteFoot } from "@/components/explorer/SiteHeader";
 import Icon from "@/components/explorer/Icon";
+import TopicView from "@/components/explorer/TopicView";
+import { graphFor } from "@/content/links";
+import { topicPages, validateTopic } from "@/content/gastro/topics";
+import { shortNames } from "@/content/systems/names";
 
 export const instant = false;
 
@@ -33,6 +37,21 @@ export default async function Page({ params }: PageProps<"/topics/[slug]">) {
   const prev = i > 0 ? siblings[i - 1] : undefined;
   const next = i < siblings.length - 1 ? siblings[i + 1] : undefined;
   const isCondition = entry.kind === "condition";
+  const topic = topicPages[entry.slug];
+
+  if (topic && validateTopic(topic).length === 0) {
+    const asEntry = { slug: entry.slug, title: entry.title, short: shortNames[entry.slug], kind: entry.kind, region: "whole-gut" as const, icon: home.icon, hook: "" };
+    return (
+      <div className="ex">
+        <a href="#main" className="skip">
+          Skip to the content
+        </a>
+        <SiteHeader current="systems" />
+        <TopicView topic={topic} entry={asEntry} place={{ systemLabel: home.short, systemHref: `/systems/${home.slug}`, tag: home.short }} graph={graphFor(entry.slug)} />
+        <SiteFoot />
+      </div>
+    );
+  }
 
   return (
     <div className="ex">

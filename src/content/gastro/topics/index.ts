@@ -1,5 +1,5 @@
 import type { Levelled, TopicPage } from "../types";
-import { getEntry } from "../catalogue";
+import { presentations as mlaPresentations } from "@/content/mla/contentMap";
 import { acutePancreatitis } from "./acute-pancreatitis";
 import { giBleeding } from "./gi-bleeding";
 import { coeliacDisease } from "./coeliac-disease";
@@ -9,6 +9,7 @@ import * as bleedingLevels from "./levels/gi-bleeding";
 import * as coeliacLevels from "./levels/coeliac-disease";
 import * as jaundiceLevels from "./levels/jaundice";
 import { pages } from "./pages";
+import { systemPages } from "@/content/systems/pages";
 
 /** Study pages written so far. Every other catalogue entry shows an outline. */
 export const topicPages: Record<string, TopicPage> = Object.fromEntries(
@@ -18,10 +19,13 @@ export const topicPages: Record<string, TopicPage> = Object.fromEntries(
     { ...coeliacDisease, ...coeliacLevels },
     { ...jaundice, ...jaundiceLevels },
     ...pages,
+    ...systemPages,
   ].map((t) => [t.slug, t]),
 );
 
 export const studySlugs = Object.keys(topicPages);
+
+const presentationSlugs = new Set(mlaPresentations.map((p) => p.slug));
 
 const texts = (l: Levelled | undefined) => (l === undefined ? [] : typeof l === "string" ? [l] : [l.beginner, l.student, l.advanced].filter(Boolean));
 
@@ -68,7 +72,7 @@ export function validateTopic(t: TopicPage): string[] {
   t.advanced?.forEach((a) => collectClaims(`advanced "${a.title}"`, a.claims));
   [...t.presentation.symptoms, ...t.presentation.signs, ...(t.presentation.labs ?? [])].forEach((f) =>
     f.presents?.forEach((s) => {
-      if (getEntry(s)?.kind !== "presentation") problems.push(`finding "${f.text}": ${s} is not a presentation page`);
+      if (!presentationSlugs.has(s)) problems.push(`finding "${f.text}": ${s} is not a presentation page`);
     }),
   );
   if (t.reasoning.length !== 8) problems.push(`reasoning has ${t.reasoning.length} steps, expected 8`);

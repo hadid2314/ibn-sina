@@ -2,6 +2,7 @@ import { conditions, presentations, systems, contentMapEdition } from "./content
 import type { MlaEntry, MlaSystem } from "./types";
 import { getEntry as getGastroEntry } from "@/content/gastro/catalogue";
 import { studySlugs } from "@/content/gastro/topics";
+import { shortNames } from "@/content/systems/names";
 
 export { conditions, presentations, systems, contentMapEdition };
 export type { MlaEntry, MlaSystem };
@@ -27,7 +28,7 @@ export const hasStudyPage = (slug: string) => study.has(slug);
 /** Short display name: the gastro explorer's short name where it has one, else the content map wording. */
 export const mlaName = (e: { slug: string; title: string; gastro?: boolean }) => {
   const g = e.gastro ? getGastroEntry(e.slug) : undefined;
-  return g?.short ?? e.title;
+  return g?.short ?? shortNames[e.slug] ?? e.title;
 };
 
 /** Hook sentence, where the gastro explorer has written one. */
