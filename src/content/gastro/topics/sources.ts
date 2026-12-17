@@ -175,6 +175,16 @@ export const S = {
     status: "read",
     note: "Summary page read; detailed adult and child scenarios and exclusion periods not yet read.",
   },
+  cksAppendicitis: {
+    id: "cks-appendicitis",
+    title: "Appendicitis (Clinical Knowledge Summary)",
+    issuer: "NICE CKS (developed by Agilio Software)",
+    url: "https://cks.nice.org.uk/topics/appendicitis/",
+    version: "Last revised July 2025",
+    checked: "2026-12-17",
+    status: "read",
+    note: "Summary page read. No NICE guideline covers appendicitis; scoring systems and imaging choices not checked.",
+  },
   textbook: {
     id: "physiology-text",
     title: "Physiology and pathology textbook (edition to be chosen by the editor)",
