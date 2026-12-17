@@ -55,3 +55,19 @@ general UK teaching and **flagged as unchecked** until a later checking pass. Th
   the main causes; investigations and management cover the first-hour approach and red flags; questions test telling
   causes apart.
 - Nothing on a page may say or hint that it was written by an AI.
+
+## Working rules for a writer on the fast pass
+- Read this file, then `src/content/systems/pages/ischaemic-heart-disease.ts` (a complete valid example), and skim
+  `src/content/gastro/types.ts`. Look up each slug's official title in `src/content/mla/contentMap.ts` so the page
+  covers what the title names.
+- Only create the files you were given. Do not edit any other file; do not run register.py, tsc, the build or git.
+  Other writers are creating other files in the same folder at the same time; ignore files that are not yours.
+- Write each file with a Bash heredoc (`cat > file <<'EOF'`). Keep each to about 250 to 290 lines, one enquiry question.
+- After each file run `npx tsx tools/content/check-one.ts src/content/systems/pages/<slug>.ts` and fix everything it
+  reports until it prints ok.
+- Accurate medicine above all. When unsure of a number, leave the number out.
+- Psychiatric and behavioural topics: build the mechanism on the biopsychosocial model and mark uncertain links
+  `uncertain: true`. Self-harm, suicide and overdose are written clinically (assessment, safety, treatment principles)
+  with no method detail or quantities.
+- Final reply, briefly: the files that pass the check, any slug not completed and why, and a short list of the
+  specific numbers or doses included from memory (to be verified later).
