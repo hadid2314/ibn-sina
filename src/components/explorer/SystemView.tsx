@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { conditionsIn, hasStudyPage, hrefFor, mlaHook, mlaName, presentationsIn, type MlaSystem } from "@/content/mla";
+import { conditionsIn, hasStudyPage, hrefFor, mlaName, presentationsIn, type MlaSystem } from "@/content/mla";
 import { BubbleStage } from "./Depth";
 
 type Row = { slug: string; title: string; gastro?: boolean };
@@ -20,13 +20,11 @@ export default function SystemView({ system }: { system: MlaSystem }) {
     <ul className="mtiles">
       {rows.map((e) => {
         const study = hasStudyPage(e.slug);
-        const hook = mlaHook(e);
         return (
           <li key={e.slug}>
             <Link href={hrefFor(e)} className={`mtile${study ? " is-study" : ""}${k === "presentation" ? " pres" : ""}`}>
               <b>{mlaName(e)}</b>
-              {hook && <small>{hook}</small>}
-              <span className={study ? "tag" : "tag outline"}>{study ? "Study page" : "Outline"}</span>
+              {!study && <span className="mtile-note">Outline</span>}
             </Link>
           </li>
         );
@@ -36,18 +34,18 @@ export default function SystemView({ system }: { system: MlaSystem }) {
 
   return (
     <>
-      <div className="wrap ex-hero">
+      <div className="wrap ex-hero sys-hero">
         <nav className="crumbs" aria-label="Breadcrumb">
           <Link href="/systems">All systems</Link>
         </nav>
-        <div className="hero-centre">
-          <BubbleStage icon={system.icon} size="md" />
-          <h1>{system.short}</h1>
-          <p className="lede" style={{ marginTop: "1rem" }}>
-            {system.blurb}
-          </p>
-          {system.short !== system.label && <p className="meta">Content map heading: {system.label}</p>}
+        <div className="sys-head">
+          <BubbleStage icon={system.icon} size="sm" />
+          <div>
+            <h1>{system.short}</h1>
+            <p className="lede">{system.blurb}</p>
+          </div>
         </div>
+        {system.short !== system.label && <p className="meta">Content map heading: {system.label}</p>}
       </div>
 
       <div className="controls">
