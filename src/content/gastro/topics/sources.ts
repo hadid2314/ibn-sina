@@ -103,7 +103,7 @@ export const S = {
     version: "Published 7 February 2018",
     checked: "2026-12-16",
     status: "read",
-    note: "Recommendations 1.1 to 1.9.7 read. Several chemotherapy uses were off-label when published.",
+    note: "Recommendations 1.1.1 to 1.9.11 read (re-read 2026-12-17). Several chemotherapy uses were off-label when published.",
   },
   textbook: {
     id: "physiology-text",
