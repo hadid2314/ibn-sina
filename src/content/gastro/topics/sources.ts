@@ -265,6 +265,16 @@ export const S = {
     status: "read",
     note: "Recommendations 1.1.1 to 1.11.2 read in full. Other tachyarrhythmias are not covered by a NICE guideline read so far.",
   },
+  ng136: {
+    id: "nice-ng136",
+    title: "Hypertension in adults: diagnosis and management (NG136)",
+    issuer: "National Institute for Health and Care Excellence (NICE)",
+    url: "https://www.nice.org.uk/guidance/ng136",
+    version: "Published 28 August 2019, last updated 26 February 2026",
+    checked: "2026-12-17",
+    status: "read",
+    note: "Recommendations 1.1.1 to 1.5.3 read in full. The stage definitions in the guideline's 'terms used' section were not re-read on this check. Adults only; hypertension in pregnancy is NG133 (not read).",
+  },
   textbook: {
     id: "physiology-text",
     title: "Physiology and pathology textbook (edition to be chosen by the editor)",
