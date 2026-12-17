@@ -1,0 +1,57 @@
+# Writing a study page (fast pass, 2026-12-17)
+
+The editor asked for every content map condition and presentation to have a study page quickly. Big exam topics get
+their management checked against NICE (read through the editor's laptop browser); everything else is written from
+general UK teaching and **flagged as unchecked** until a later checking pass. This file is the brief for that fast pass.
+
+## Where and what
+- One file per entry: `src/content/systems/pages/<slug>.ts`, where `<slug>` is the content map slug exactly
+  (see `src/content/mla/contentMap.ts`). Export one `TopicPage` constant in camelCase of the slug.
+- Copy the shape of `src/content/systems/pages/ischaemic-heart-disease.ts` (a complete, valid example). Types are in
+  `src/content/gastro/types.ts`. Aim for the same depth and length (roughly 230 to 280 lines).
+- Do **not** edit any other file (no `sources.ts`, no `index.ts`, no `names.ts`), do not run `register.py`, and do not
+  use git. Another process integrates the pages.
+- Check each file with `npx tsx tools/content/check-one.ts src/content/systems/pages/<slug>.ts` and fix every problem
+  it prints. Do not run `tsc` or the build (other pages are being written at the same time).
+
+## Sources and claims (the honesty rules)
+- `sources: [S.ukGuidance, S.textbook]` unless told otherwise.
+- Claim IDs are `<SYS>-<CODE>-NNN` (SYS is given in your task; CODE is 2 to 4 capitals you choose for the condition).
+  Every claim has `review: "unreviewed"`. Every claim must be used somewhere, and every claim used must exist.
+- `<SYS>-<CODE>-010`: `source: "physiology-text"`. Text lists what mechanism and clinical teaching the page relies on and
+  ends "Textbook verification pending."
+- `<SYS>-<CODE>-020`: `source: "uk-guidance-unchecked"`, no `locator`. Text summarises the investigation and management
+  points the page makes and ends "Not yet checked against NICE or other UK guidance." Attach this claim to every
+  investigation and management item that reflects guideline-type advice.
+- Never write a guideline number, recommendation number, page number, trial name with results, reviewer or approval
+  from memory. Never write "NICE recommends" on these pages: say "standard UK teaching" or just state the point.
+- Prefer principles to numbers. Give a threshold, time window or dose only when it is core exam knowledge you are
+  confident of, and no drug doses beyond a universally taught emergency dose (for example adrenaline in anaphylaxis).
+  When unsure, describe the step without the number.
+- Enquiry (Curiosity) questions: label honestly as established, emerging, debated or unknown. No invented studies,
+  quotations or history.
+
+## Content rules
+- British English and UK terms (oesophagus, anaemia, haemorrhage, oedema, paracetamol, adrenaline), generic medicine
+  names, SI units. Define abbreviations on first use in the summary.
+- The vignette is an invented patient with no "fictional" label, no identifiers, and it must not name the diagnosis.
+- `summary`, `normal`: all three levels (beginner in everyday words, student exam-ready, advanced adds where the simple
+  model breaks down).
+- `mechanism`: 7 to 9 steps, Calgary style. The first step is a `trigger`. Every non-trigger step has `from` pointing
+  at an earlier step, with a verb. Include at least one symptom or sign, one lab or test finding and one complication.
+  Give `why` as `{ beginner, student }` for most steps. One step has a `predict` question.
+- `presentation`: findings link to a mechanism `node`. `presents` may only contain presentation slugs that exist in
+  `src/content/mla/contentMap.ts` (the `presentations` list, for example "chest-pain", "breathlessness"); grep to check.
+- `investigations` (initial, confirmatory, definitive) and `management` (immediate, firstLine, definitive, escalation):
+  at least one item in each.
+- `reasoning`: exactly 8 answers, in this order: 1 normal function; 2 what goes wrong; 3 consequences; 4 how it
+  presents; 5 differentials; 6 red flags or emergencies; 7 management logic; 8 what changes the plan.
+- `questions`: q1 mechanism (open), q2 recognition (open), q3 to q5 single best answer with exactly 5 options; every
+  wrong option needs an `errorType` (knowledge, mechanism, discrimination, sequencing, threshold, reading, application,
+  guessing) and a `why`. Put the correct option at index 0.
+- `levels`: a beginner label for every mechanism step, keyed by the step's exact `label`.
+- `enquiry`: an opening line and one or two questions with `status`, three-level `answer`, `discriminate`, `limits`.
+- Presentations (pages for a symptom or sign): the mechanism explains how the symptom is produced and branches to
+  the main causes; investigations and management cover the first-hour approach and red flags; questions test telling
+  causes apart.
+- Nothing on a page may say or hint that it was written by an AI.
