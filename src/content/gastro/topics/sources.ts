@@ -235,6 +235,16 @@ export const S = {
     status: "read",
     note: "Summary page read.",
   },
+  ng106: {
+    id: "nice-ng106",
+    title: "Chronic heart failure in adults: diagnosis and management (NG106)",
+    issuer: "National Institute for Health and Care Excellence (NICE)",
+    url: "https://www.nice.org.uk/guidance/ng106",
+    version: "Published 12 September 2018, last updated 3 September 2025",
+    checked: "2026-12-17",
+    status: "read",
+    note: "Recommendations 1.1.1 to 1.12.5 read in full. Acute heart failure is a separate guideline (CG187), not yet read.",
+  },
   textbook: {
     id: "physiology-text",
     title: "Physiology and pathology textbook (edition to be chosen by the editor)",

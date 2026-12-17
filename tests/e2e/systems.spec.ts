@@ -29,9 +29,11 @@ test.describe("all-systems explorer", () => {
     await page.getByRole("button", { name: "Both" }).click();
     await page.locator(".mtile", { hasText: "Heart failure" }).click();
     await expect(page).toHaveURL(/\/topics\/heart-failure$/);
+    // Heart failure now has a full study page; topics without one still show an outline.
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Heart failure");
+    await expect(page.getByRole("tab", { name: "Mechanism" })).toBeVisible();
+    await page.goto("/topics/aortic-dissection");
     await expect(page.getByRole("heading", { name: "Outline only" })).toBeVisible();
-    await page.getByRole("link", { name: /Hypertension/ }).click();
-    await expect(page).toHaveURL(/\/topics\/hypertension/);
   });
 
   test("gastro topics keep their study pages", async ({ page }) => {
