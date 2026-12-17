@@ -1399,6 +1399,8 @@
 @media print {
   .ex .lk-bar, .ex .lk-wires, .ex .lk-acts, .ex .lk-into .btn, .ex .lk-predict { display: none !important; }
   .ex .lk-layout { grid-template-columns: 1fr; }
+}
+
 /* Glass topic tiles (2026-12-17, editor feedback): name only, centred, a soft glass lift on hover. */
 @media screen {
   .ex .mtiles { grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 1rem; justify-items: stretch; }
