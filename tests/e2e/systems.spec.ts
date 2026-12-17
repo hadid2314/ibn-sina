@@ -32,7 +32,7 @@ test.describe("all-systems explorer", () => {
     // Heart failure now has a full study page; topics without one still show an outline.
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Heart failure");
     await expect(page.getByRole("tab", { name: "Mechanism" })).toBeVisible();
-    await page.goto("/topics/aortic-dissection");
+    await page.goto("/topics/chest-pain");
     await expect(page.getByRole("heading", { name: "Outline only" })).toBeVisible();
   });
 
