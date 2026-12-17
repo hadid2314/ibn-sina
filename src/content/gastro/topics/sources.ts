@@ -75,6 +75,16 @@ export const S = {
     status: "read",
     note: "All four recommendation chapters read. Pioglitazone and vitamin E were off-label in July 2016.",
   },
+  cg188: {
+    id: "nice-cg188",
+    title: "Gallstone disease: diagnosis and management (CG188)",
+    issuer: "National Institute for Health and Care Excellence (NICE)",
+    url: "https://www.nice.org.uk/guidance/cg188/chapter/Recommendations",
+    version: "Published 29 October 2014",
+    checked: "2026-12-16",
+    status: "read",
+    note: "Recommendations chapter read in full. The page shows no last-updated date.",
+  },
   textbook: {
     id: "physiology-text",
     title: "Physiology and pathology textbook (edition to be chosen by the editor)",
