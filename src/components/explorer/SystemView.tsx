@@ -86,7 +86,7 @@ export default function SystemView({ system }: { system: MlaSystem }) {
           {kind !== "presentation" && (
             <section aria-labelledby="h-conditions">
               <h2 id="h-conditions">
-                Conditions <small>{conds.length}</small>
+                Conditions
               </h2>
               {conds.length ? list(conds, "condition") : <p className="empty-line">No conditions match.</p>}
             </section>
@@ -94,7 +94,7 @@ export default function SystemView({ system }: { system: MlaSystem }) {
           {kind !== "condition" && (
             <section aria-labelledby="h-presentations">
               <h2 id="h-presentations">
-                Presentations <small>{pres.length}. Our grouping: the content map lists presentations A to Z, not by system, so some appear under more than one.</small>
+                Presentations <small>Our grouping: the content map lists presentations A to Z, not by system, so some appear under more than one.</small>
               </h2>
               {pres.length ? list(pres, "presentation") : <p className="empty-line">No presentations match.</p>}
             </section>

@@ -202,7 +202,7 @@ export default function Explorer() {
             {conditions.length > 0 && (
               <section aria-labelledby="h-conditions">
                 <h2 id="h-conditions">
-                  Conditions <small>{conditions.length}</small>
+                  Conditions
                 </h2>
                 {tiles(conditions, 0)}
               </section>
@@ -210,7 +210,7 @@ export default function Explorer() {
             {presentations.length > 0 && (
               <section aria-labelledby="h-presentations">
                 <h2 id="h-presentations">
-                  Presentations <small>{presentations.length}. Our selection: the content map does not group presentations by system.</small>
+                  Presentations <small>Our selection: the content map does not group presentations by system.</small>
                 </h2>
                 {tiles(presentations, conditions.length)}
               </section>
