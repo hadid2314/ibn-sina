@@ -145,6 +145,16 @@ export const S = {
     status: "read",
     note: "Recommendations 1.1.1.1 to 1.2.5.1 read. TCAs and SSRIs were off-label for IBS in 2015.",
   },
+  ng147: {
+    id: "nice-ng147",
+    title: "Diverticular disease: diagnosis and management (NG147)",
+    issuer: "National Institute for Health and Care Excellence (NICE)",
+    url: "https://www.nice.org.uk/guidance/ng147/chapter/Recommendations",
+    version: "Published 27 November 2019",
+    checked: "2026-12-17",
+    status: "read",
+    note: "Recommendations 1.1.1 to 1.3.26 and table 2 read. Fluoroquinolone restrictions per MHRA January 2024 noted in table 2.",
+  },
   textbook: {
     id: "physiology-text",
     title: "Physiology and pathology textbook (edition to be chosen by the editor)",
