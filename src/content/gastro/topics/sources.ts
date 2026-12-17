@@ -255,6 +255,16 @@ export const S = {
     status: "read",
     note: "Recommendations 1.1.1 to 1.8.22 read. Diagnosis of acute chest pain is CG95, not yet read.",
   },
+  ng196: {
+    id: "nice-ng196",
+    title: "Atrial fibrillation: diagnosis and management (NG196)",
+    issuer: "National Institute for Health and Care Excellence (NICE)",
+    url: "https://www.nice.org.uk/guidance/ng196",
+    version: "Published 27 April 2021, last updated 30 June 2021",
+    checked: "2026-12-17",
+    status: "read",
+    note: "Recommendations 1.1.1 to 1.11.2 read in full. Other tachyarrhythmias are not covered by a NICE guideline read so far.",
+  },
   textbook: {
     id: "physiology-text",
     title: "Physiology and pathology textbook (edition to be chosen by the editor)",
