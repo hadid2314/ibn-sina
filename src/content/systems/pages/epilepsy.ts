@@ -154,26 +154,26 @@ export const epilepsy: TopicPage = {
           student: "Triggers, warning, appearance, duration, colour, tongue biting and recovery time distinguish seizure from syncope and from functional seizures. Ask about earlier unrecognised events: absences, myoclonic jerks, auras.",
         },
         node: "gtcs",
-        claims: ["NEU-EPI-020"],
+        claims: ["NEU-EPI-001"],
       },
-      { test: "12-lead ECG, capillary and laboratory glucose, electrolytes including calcium and magnesium; pregnancy test where relevant", shows: "Identifies cardiac causes of collapse (long QT, heart block) and provoked seizures from metabolic causes, alcohol or drugs.", node: "predisposition", claims: ["NEU-EPI-020"] },
+      { test: "12-lead ECG, capillary and laboratory glucose, electrolytes including calcium and magnesium; pregnancy test where relevant", shows: "Identifies cardiac causes of collapse (long QT, heart block) and provoked seizures from metabolic causes, alcohol or drugs.", node: "predisposition", claims: ["NEU-EPI-001", "NEU-EPI-020"] },
     ],
     confirmatory: [
-      { test: "Urgent referral to a first seizure or epilepsy clinic; EEG to support the diagnosis and classify the syndrome", shows: "An EEG is used when the history suggests epilepsy, not to exclude it. Sleep-deprived or prolonged recordings increase the yield.", node: "eeg", claims: ["NEU-EPI-020"] },
+      { test: "Urgent referral (seen within 2 weeks) to a first seizure specialist; EEG to support the diagnosis and classify the syndrome", shows: "An EEG is considered when the history suggests epilepsy, ideally within 72 hours of a first seizure, and is never used to exclude it. Sleep-deprived, then ambulatory (up to 48 hours) recordings if the routine EEG is normal and doubt remains.", node: "eeg", claims: ["NEU-EPI-001"] },
     ],
     definitive: [
-      { test: "MRI brain", shows: "Structural cause, particularly with focal onset, onset in adulthood, or seizures that continue despite treatment. CT is used acutely when a bleed or other urgent pathology is suspected.", node: "eeg", claims: ["NEU-EPI-020"] },
+      { test: "MRI brain within 6 weeks of referral", shows: "Offered to everyone diagnosed with epilepsy except idiopathic generalised epilepsy and self-limited epilepsy with centrotemporal spikes; CT if MRI is contraindicated. No CT in the emergency department after a typical seizure in known epilepsy unless there are other concerns.", node: "eeg", claims: ["NEU-EPI-001"] },
       { test: "Video-EEG telemetry when the diagnosis is uncertain or surgery is being considered", shows: "Records typical events to separate epileptic from functional seizures and to localise onset.", node: "discharge", claims: ["NEU-EPI-020"] },
     ],
   },
   management: {
     immediate: [
       { action: "During a seizure: protect from injury, note the time, do not restrain or put anything in the mouth; afterwards place in the recovery position and maintain the airway", claims: ["NEU-EPI-020"] },
-      { action: "Convulsion lasting 5 minutes or more: call for help, give oxygen, check glucose, and give a benzodiazepine (intravenous lorazepam in hospital; buccal midazolam or rectal diazepam without intravenous access); repeat once if the seizure continues", claims: ["NEU-EPI-020"] },
+      { action: "Convulsion lasting 5 minutes or more (status epilepticus): resuscitate and follow the person's emergency plan if there is one; otherwise give buccal midazolam or rectal diazepam in the community, or intravenous lorazepam if there is access; give a second dose if it has not stopped 5 to 10 minutes after the first", detail: "Look for hypoglycaemia, eclampsia, alcohol withdrawal and missed medicines.", claims: ["NEU-EPI-001"] },
     ],
     firstLine: [
-      { action: "After diagnosis by a specialist, start a single anti-seizure medicine chosen by seizure type, age, sex, other medicines and the person's preferences: lamotrigine or levetiracetam for focal seizures; ethosuximide for absence seizures", claims: ["NEU-EPI-020"] },
-      { action: "Generalised tonic-clonic and myoclonic seizures: sodium valproate is the most effective option but must not be used in women and girls able to have children unless there is no suitable alternative and a pregnancy prevention programme is in place; lamotrigine or levetiracetam are used instead", detail: "UK regulatory restrictions on starting valproate, including in men, have been tightened in recent years. Check current MHRA advice before any prescribing decision.", claims: ["NEU-EPI-020"] },
+      { action: "After diagnosis by a specialist, start a single anti-seizure medicine chosen by seizure type, age, sex, other medicines and the person's preferences: lamotrigine or levetiracetam for focal seizures (then carbamazepine, oxcarbazepine or zonisamide); ethosuximide for absence seizures", claims: ["NEU-EPI-001"] },
+      { action: "Generalised tonic-clonic seizures: a choice of lamotrigine, levetiracetam or sodium valproate; myoclonic seizures: levetiracetam or sodium valproate", detail: "MHRA rules: do not start valproate in anyone under 55 unless two specialists independently agree there is no other effective, tolerated treatment (or reproductive risks do not apply); in women and girls who could become pregnant, only with the Pregnancy Prevention Programme. Carbamazepine, phenytoin and similar medicines can worsen absence and myoclonic seizures.", claims: ["NEU-EPI-001"] },
       { action: "Information and safety: driving (must stop and tell the DVLA), bathing, heights and water, sleep and alcohol, adherence, SUDEP, and an agreed care plan", claims: ["NEU-EPI-020"] },
     ],
     definitive: [
@@ -181,7 +181,7 @@ export const epilepsy: TopicPage = {
       { action: "Women of childbearing age: review contraception (enzyme-inducing medicines reduce the effectiveness of hormonal methods), plan pregnancy with the specialist team, and give high-dose folic acid before conception", claims: ["NEU-EPI-020"] },
     ],
     escalation: [
-      { action: "Status epilepticus not controlled by two doses of benzodiazepine: intravenous levetiracetam, phenytoin or sodium valproate; if still fitting, general anaesthesia and intensive care", claims: ["NEU-EPI-020"] },
+      { action: "Status epilepticus not controlled by two doses of benzodiazepine: intravenous levetiracetam, phenytoin or sodium valproate (levetiracetam may be quicker with fewer adverse effects); then another second-line option, then phenobarbital or general anaesthesia under expert guidance", claims: ["NEU-EPI-001"] },
       { action: "Seizures uncontrolled after two appropriate medicines: referral to a tertiary epilepsy centre for assessment for surgery, vagus nerve stimulation or ketogenic diet", claims: ["NEU-EPI-020"] },
     ],
   },
@@ -292,9 +292,10 @@ export const epilepsy: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng217, S.ukGuidance, S.textbook],
   claims: [
     { id: "NEU-EPI-010", text: "Definition of epilepsy; classification of seizures by onset; causes; balance of glutamatergic excitation and GABAergic inhibition and the targets of anti-seizure medicines; focal semiology by lobe; phases of a tonic-clonic seizure and the post-ictal state; thalamocortical basis of absence seizures; strengths and limits of EEG and MRI; harms of prolonged seizures, drug-resistant epilepsy and SUDEP; features that separate seizure from syncope. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "NEU-EPI-020", text: "Diagnosis from patient and witness history; ECG and blood tests after a first seizure; urgent specialist referral, EEG, MRI and video telemetry; seizure first aid; benzodiazepine for convulsive seizures of 5 minutes or more, then intravenous levetiracetam, phenytoin or valproate, then anaesthesia; monotherapy chosen by seizure type (lamotrigine or levetiracetam for focal seizures, ethosuximide for absences) and the restrictions on sodium valproate; safety, driving and DVLA notification; contraception, pregnancy planning and folic acid; stepwise escalation and referral for drug-resistant epilepsy. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "NEU-EPI-001", text: "Urgent referral within 2 weeks after a first seizure; history with eyewitness or video and examination; 12-lead ECG; be aware of metabolic causes; EEG considered to support (never exclude) the diagnosis, ideally within 72 hours, then sleep-deprived and ambulatory EEG; MRI within 6 weeks for most people with epilepsy, CT if MRI contraindicated, no routine CT after a typical seizure; first-line medicines by seizure type (generalised tonic-clonic: lamotrigine, levetiracetam or valproate; focal: lamotrigine or levetiracetam; absence: ethosuximide; myoclonic: levetiracetam or valproate) with MHRA valproate rules; status epilepticus at 5 minutes: benzodiazepine, second dose at 5 to 10 minutes, then IV levetiracetam, phenytoin or valproate, then phenobarbital or general anaesthesia.", source: "nice-ng217", locator: "Recommendations 1.1.1, 1.2.1 to 1.2.10, 1.3.1, 1.3.2, 1.3.7, box 2, 5.1.1, 5.1.4, 5.2.1, 5.2.2, 5.3.1, 5.4.2, 7.1.1 to 7.1.11", review: "unreviewed" },
+    { id: "NEU-EPI-020", text: "Blood tests after a first seizure; video-EEG telemetry; seizure first aid; driving and DVLA rules; contraception and folic acid; dose adjustment and tertiary referral for drug-resistant epilepsy (NG217 chapters 2 to 4 and 8 not yet read). Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
