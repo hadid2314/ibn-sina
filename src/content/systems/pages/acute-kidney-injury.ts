@@ -164,13 +164,13 @@ export const acuteKidneyInjury: TopicPage = {
           student: "Confirms and stages AKI by the size of the creatinine rise from baseline; identifies hyperkalaemia. Add bicarbonate or a venous gas for acidosis.",
         },
         node: "creatinine",
-        claims: ["KID-AKI-020"],
+        claims: ["KID-AKI-001"],
       },
-      { test: "Urine dipstick", shows: "Blood and protein suggest glomerulonephritis; leucocytes and nitrites suggest infection. Do it as soon as AKI is suspected.", node: "atn", claims: ["KID-AKI-020"] },
+      { test: "Urine dipstick", shows: "Blood and protein suggest glomerulonephritis; leucocytes and nitrites suggest infection. Do it as soon as AKI is suspected.", node: "atn", claims: ["KID-AKI-001"] },
       { test: "ECG if potassium is raised; fluid status, urine output chart and medicines review", shows: "Signs of hyperkalaemia, the likely cause and the medicines to withhold.", node: "potassium", claims: ["KID-AKI-020"] },
     ],
     confirmatory: [
-      { test: "Renal tract ultrasound", shows: "Hydronephrosis from obstruction, and small kidneys if the disease is chronic. Standard UK teaching is to scan within 24 hours when no cause is identified or obstruction is possible, and sooner if an infected obstructed kidney is suspected.", node: "oliguria", claims: ["KID-AKI-020"] },
+      { test: "Renal tract ultrasound", shows: "Hydronephrosis from obstruction, and small kidneys if the disease is chronic. NICE: scan within 24 hours when no cause is identified or obstruction is a risk, within 6 hours if an infected obstructed kidney (pyonephrosis) is suspected, and not routinely once the cause is known.", node: "oliguria", claims: ["KID-AKI-001"] },
     ],
     definitive: [
       { test: "Immunology screen and renal biopsy in selected patients", shows: "ANCA, anti-GBM antibody, ANA, complement, immunoglobulins and creatine kinase when intrinsic disease is suspected; biopsy when the cause is unclear and the result would change treatment.", node: "atn", claims: ["KID-AKI-020"] },
@@ -183,15 +183,16 @@ export const acuteKidneyInjury: TopicPage = {
     ],
     firstLine: [
       { action: "Withhold nephrotoxic medicines and those that lower glomerular pressure (NSAIDs, ACE inhibitors, angiotensin receptor blockers, diuretics, aminoglycosides); review metformin and adjust renally cleared doses", claims: ["KID-AKI-020"] },
-      { action: "Relieve obstruction: bladder catheter for outflow obstruction, urgent urology referral for upper tract obstruction", claims: ["KID-AKI-020"] },
+      { action: "Relieve obstruction: bladder catheter for outflow obstruction; refer upper tract obstruction to urology (immediately if the kidney is infected, solitary or both sides are blocked), with nephrostomy or stenting within 12 hours of diagnosis", claims: ["KID-AKI-001"] },
       { action: "Monitor fluid balance, urine output, daily weight and daily urea and electrolytes", claims: ["KID-AKI-020"] },
+      { action: "Do not routinely give loop diuretics to treat AKI (consider them only for fluid overload while awaiting dialysis or during recovery), and do not give low-dose dopamine", claims: ["KID-AKI-001"] },
     ],
     definitive: [
       { action: "Treat the specific cause, for example immunosuppression for vasculitis or stopping the medicine responsible for interstitial nephritis", claims: ["KID-AKI-020"] },
       { action: "On recovery, plan when to restart withheld medicines and recheck kidney function", claims: ["KID-AKI-020"] },
     ],
     escalation: [
-      { action: "Discuss with nephrology or critical care for renal replacement therapy when hyperkalaemia, acidosis, fluid overload or uraemic complications do not respond to medical treatment; refer also for severe AKI, suspected glomerulonephritis or vasculitis, a kidney transplant, or no clear cause", claims: ["KID-AKI-020"] },
+      { action: "Discuss with nephrology or critical care for renal replacement therapy when hyperkalaemia, acidosis, fluid overload or uraemic complications do not respond to medical treatment; refer also for severe AKI, suspected glomerulonephritis or vasculitis, a kidney transplant, or no clear cause", claims: ["KID-AKI-001"] },
     ],
   },
   reasoning: [
@@ -301,9 +302,10 @@ export const acuteKidneyInjury: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng148, S.ukGuidance, S.textbook],
   claims: [
     { id: "KID-AKI-010", text: "Renal autoregulation and the effects of NSAIDs and renin-angiotensin blockade, prerenal, intrinsic and postrenal causes, acute tubular necrosis and its recovery, the delay in creatinine rise, complications of AKI (hyperkalaemia, acidosis, fluid overload, uraemia) and the association of AKI with later chronic kidney disease. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "KID-AKI-020", text: "Detection of AKI by creatinine rise (26 micromol/L or more in 48 hours, or 50% or more in 7 days) or urine output below 0.5 mL/kg/hour for more than 6 hours; urine dipstick, baseline comparison and ultrasound within 24 hours when no cause is found or obstruction is suspected; fluid resuscitation, treatment of sepsis, withholding nephrotoxic medicines, relief of obstruction, fluid balance monitoring; no routine loop diuretic; indications for renal replacement therapy and nephrology referral. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "KID-AKI-001", text: "Detect AKI by a creatinine rise of 26 micromol/L or more within 48 hours, a 50% or more rise known or presumed within 7 days, or urine output below 0.5 mL/kg/hour for more than 6 hours in adults (8 hours in children; children also a 25% fall in eGFR in 7 days); monitor creatinine, typically daily in hospital. Urine dipstick for blood, protein, leucocytes, nitrites and glucose as soon as AKI is suspected; think of nephritis if haematuria and proteinuria without infection or catheter trauma. Ultrasound not routinely when the cause is identified; within 6 hours if pyonephrosis suspected; within 24 hours if no cause found or at risk of obstruction. Refer upper tract obstruction to urology (immediately for pyonephrosis, obstructed solitary kidney, bilateral obstruction or complications); nephrostomy or stenting within 12 hours. Do not routinely offer loop diuretics (consider for fluid overload awaiting RRT or during recovery); do not offer low-dose dopamine. Refer immediately for RRT if hyperkalaemia, metabolic acidosis, uraemic complications, fluid overload or pulmonary oedema do not respond to medical management; discuss with nephrology within 24 hours for possible vasculitis, glomerulonephritis, interstitial nephritis or myeloma, no clear cause, inadequate response, complications, stage 3 AKI, a transplant, or CKD stage 4 or 5.", source: "nice-ng148", locator: "Recommendations 1.3.1, 1.3.2, 1.4.2 to 1.4.6, 1.5.1 to 1.5.5, 1.5.8, 1.5.11, 1.5.15", review: "unreviewed" },
+    { id: "KID-AKI-020", text: "Treating hyperkalaemia and pulmonary oedema first, fluid resuscitation and sepsis care, withholding nephrotoxic medicines (NG148 1.2.14 says consider temporarily stopping ACE inhibitors and ARBs in diarrhoea, vomiting or sepsis), fluid balance monitoring, treating the specific cause, the immunology screen and biopsy, and restarting medicines on recovery. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

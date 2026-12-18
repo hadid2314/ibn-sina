@@ -202,7 +202,7 @@ export const lowBloodPressure: TopicPage = {
       { action: "Tension pneumothorax: immediate needle or finger decompression without waiting for imaging", claims: ["CVP-LBP-020"] },
     ],
     firstLine: [
-      { action: "If hypovolaemic or septic: crystalloid fluid bolus (commonly 500 mL) and reassess after each bolus; cautious in suspected cardiogenic shock", claims: ["CVP-LBP-020"] },
+      { action: "If hypovolaemic: crystalloid fluid bolus (commonly 500 mL; in suspected sepsis NICE uses 250 mL boluses up to 1,000 mL) and reassess after each bolus; cautious in suspected cardiogenic shock", claims: ["CVP-LBP-020"] },
       { action: "Suspected sepsis: cultures, lactate, antibiotics and fluids within the first hour; monitor urine output", claims: ["CVP-LBP-020"] },
       { action: "Haemorrhage: stop the bleeding, activate the major haemorrhage protocol and give blood products rather than large volumes of crystalloid", claims: ["CVP-LBP-020"] },
       { action: "Hold antihypertensives, diuretics and sedatives; review the drug chart", claims: ["CVP-LBP-020"] },

@@ -182,7 +182,7 @@ export const shockPresentation: TopicPage = {
   management: {
     immediate: [
       { action: "ABCDE, high-flow oxygen, two wide-bore intravenous cannulas, call for senior help early", claims: ["GMP-SHK-020"] },
-      { action: "Fluid bolus of crystalloid (500 mL in adults over less than 15 minutes) and reassess; smaller boluses and caution if cardiogenic shock or heart failure", claims: ["GMP-SHK-020"] },
+      { action: "Fluid bolus of crystalloid (500 mL in adults over less than 15 minutes; in suspected sepsis NICE uses 250 mL boluses up to 1,000 mL) and reassess; smaller boluses and caution if cardiogenic shock or heart failure", claims: ["GMP-SHK-020"] },
       { action: "Anaphylaxis: intramuscular adrenaline 500 micrograms (0.5 mL of 1 mg/mL) in adults, repeated after 5 minutes if needed", claims: ["GMP-SHK-020"] },
     ],
     firstLine: [

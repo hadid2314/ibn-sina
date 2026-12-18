@@ -173,7 +173,7 @@ export const shock: TopicPage = {
   management: {
     immediate: [
       { action: "Call for senior help, give high-flow oxygen, secure two wide-bore cannulae, attach monitoring and insert a urinary catheter", claims: ["CV-SHK-020"] },
-      { action: "Fluid bolus: 500 mL of crystalloid over less than 15 minutes, then reassess; repeat according to response", detail: "Use smaller boluses and extra caution in heart failure. Withhold fluid if shock is cardiogenic with pulmonary oedema.", claims: ["CV-SHK-020"] },
+      { action: "Fluid bolus: 500 mL of crystalloid over less than 15 minutes, then reassess; repeat according to response. In suspected sepsis, NICE now uses 250 mL boluses up to 1,000 mL (see the sepsis page)", detail: "Use smaller boluses and extra caution in heart failure. Withhold fluid if shock is cardiogenic with pulmonary oedema.", claims: ["CV-SHK-020"] },
       { action: "Anaphylaxis: intramuscular adrenaline 500 micrograms (0.5 mL of 1 in 1000) into the anterolateral thigh for an adult, remove the trigger, lie flat with legs raised; repeat after 5 minutes if no better", claims: ["CV-SHK-020"] },
       { action: "Tension pneumothorax: immediate decompression without waiting for a chest X-ray", claims: ["CV-SHK-020"] },
     ],
