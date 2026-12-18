@@ -46,7 +46,7 @@ export const urinaryIncontinence: TopicPage = {
         beginner: "These weaken the supports of the bladder outlet or disturb the nerves and muscle that control the bladder.",
         student: "Vaginal delivery, oestrogen deficiency, obesity, chronic cough and constipation damage pelvic floor support; ageing, neurological disease, bladder irritants and outlet obstruction disturb detrusor control.",
       },
-      claims: ["REN-UI-010"],
+      claims: ["KID-UI-010"],
     },
     {
       id: "support",
@@ -57,7 +57,7 @@ export const urinaryIncontinence: TopicPage = {
         beginner: "The muscles and tissues that hold the outlet shut are stretched or weak.",
         student: "Urethral hypermobility from loss of fascial support, or intrinsic sphincter deficiency, lowers urethral closure pressure. In men the usual cause is sphincter injury after prostate surgery.",
       },
-      claims: ["REN-UI-010"],
+      claims: ["KID-UI-010"],
     },
     {
       id: "stress",
@@ -69,7 +69,7 @@ export const urinaryIncontinence: TopicPage = {
         beginner: "A cough squeezes the bladder from outside and the weak outlet cannot hold, so a small amount escapes.",
         student: "A sudden rise in intra-abdominal pressure is transmitted to the bladder but not equally to the poorly supported urethra; small-volume leaks occur without urgency.",
       },
-      claims: ["REN-UI-010"],
+      claims: ["KID-UI-010"],
     },
     {
       id: "detrusor",
@@ -80,7 +80,7 @@ export const urinaryIncontinence: TopicPage = {
         beginner: "The bladder muscle squeezes when it should be relaxed, before the bladder is full.",
         student: "Detrusor overactivity is usually idiopathic; neurogenic causes include stroke, multiple sclerosis, Parkinson's disease and spinal cord disease. Infection, stones and tumours irritate the bladder and mimic it.",
       },
-      claims: ["REN-UI-010"],
+      claims: ["KID-UI-010"],
     },
     {
       id: "urge",
@@ -88,7 +88,7 @@ export const urinaryIncontinence: TopicPage = {
       label: "Urgency, frequency, nocturia and urge leaks",
       from: [{ id: "detrusor", verb: "produce", type: "causes" }],
       why: "A sudden compelling desire to void that is hard to defer, often with larger leaks on the way to the toilet, triggered by running water or arriving home.",
-      claims: ["REN-UI-010"],
+      claims: ["KID-UI-010"],
     },
     {
       id: "overflow",
@@ -99,7 +99,7 @@ export const urinaryIncontinence: TopicPage = {
         beginner: "The bladder cannot empty, fills to the brim and spills over in a constant dribble.",
         student: "Chronic retention from prostatic obstruction, a large prolapse, constipation, anticholinergic medicines or neuropathy. Pressure in the overfull bladder eventually exceeds outlet resistance.",
       },
-      claims: ["REN-UI-010"],
+      claims: ["KID-UI-010"],
     },
     {
       id: "tests",
@@ -111,7 +111,7 @@ export const urinaryIncontinence: TopicPage = {
         { id: "overflow", verb: "is confirmed by", type: "reveals" },
       ],
       why: "The diary shows frequency, voided volumes, fluid intake and what provokes leaks. A large post-void residual on bladder scan indicates incomplete emptying; urodynamic studies demonstrate leak with raised abdominal pressure or detrusor contractions during filling.",
-      claims: ["REN-UI-010"],
+      claims: ["KID-UI-010"],
     },
     {
       id: "impact",
@@ -125,7 +125,7 @@ export const urinaryIncontinence: TopicPage = {
         beginner: "Wet skin becomes sore, rushing to the toilet at night causes falls, and people stop going out.",
         student: "Incontinence-associated dermatitis, pressure damage and infection; falls and fractures from urgency and nocturia; social withdrawal, depression, sexual dysfunction and carer strain. It is a common reason for moving into residential care.",
       },
-      claims: ["REN-UI-010"],
+      claims: ["KID-UI-010"],
     },
   ],
   mindMap: [
@@ -136,7 +136,7 @@ export const urinaryIncontinence: TopicPage = {
   ],
   presentation: {
     symptoms: [
-      { text: "Small leaks with coughing, laughing, lifting or exercise", node: "stress", presents: ["urinary-symptoms"], claims: ["REN-UI-010"] },
+      { text: "Small leaks with coughing, laughing, lifting or exercise", node: "stress", presents: ["urinary-symptoms"], claims: ["KID-UI-010"] },
       { text: "Sudden urgency with leaks before reaching the toilet, frequency and nocturia", node: "urge", presents: ["urinary-symptoms"] },
       { text: "Constant dribbling, poor stream, sensation of incomplete emptying", node: "overflow" },
       { text: "Bed-wetting in an older man with chronic retention", node: "overflow", presents: ["nocturnal-enuresis"] },
@@ -163,36 +163,36 @@ export const urinaryIncontinence: TopicPage = {
           student: "Separates stress, urgency and mixed symptoms, quantifies frequency, nocturia and voided volumes, and reveals excessive fluid or caffeine intake. Covers working and leisure days.",
         },
         node: "tests",
-        claims: ["REN-UI-020"],
+        claims: ["KID-UI-020"],
       },
-      { test: "Urine dipstick, with culture if positive or symptomatic", shows: "Infection, haematuria or glycosuria that would change the plan.", node: "detrusor", claims: ["REN-UI-020"] },
-      { test: "Abdominal and pelvic examination, including pelvic floor contraction, prolapse and a cough test; rectal examination in men", shows: "Palpable bladder, prolapse, atrophy, pelvic mass, prostate size and ability to contract the pelvic floor.", node: "support", claims: ["REN-UI-020"] },
+      { test: "Urine dipstick, with culture if positive or symptomatic", shows: "Infection, haematuria or glycosuria that would change the plan.", node: "detrusor", claims: ["KID-UI-020"] },
+      { test: "Abdominal and pelvic examination, including pelvic floor contraction, prolapse and a cough test; rectal examination in men", shows: "Palpable bladder, prolapse, atrophy, pelvic mass, prostate size and ability to contract the pelvic floor.", node: "support", claims: ["KID-UI-020"] },
     ],
     confirmatory: [
-      { test: "Post-void residual volume by bladder scan", shows: "Incomplete emptying when there are voiding symptoms, recurrent infection or a palpable bladder.", node: "overflow", claims: ["REN-UI-020"] },
+      { test: "Post-void residual volume by bladder scan", shows: "Incomplete emptying when there are voiding symptoms, recurrent infection or a palpable bladder.", node: "overflow", claims: ["KID-UI-020"] },
     ],
     definitive: [
-      { test: "Urodynamic studies (filling and voiding cystometry)", shows: "Used when the diagnosis is unclear or before surgery in selected women: demonstrates urodynamic stress incontinence, detrusor overactivity or voiding dysfunction. Not needed before starting conservative treatment.", node: "tests", claims: ["REN-UI-020"] },
+      { test: "Urodynamic studies (filling and voiding cystometry)", shows: "Used when the diagnosis is unclear or before surgery in selected women: demonstrates urodynamic stress incontinence, detrusor overactivity or voiding dysfunction. Not needed before starting conservative treatment.", node: "tests", claims: ["KID-UI-020"] },
     ],
   },
   management: {
     immediate: [
-      { action: "Look for and treat reversible contributors: infection, constipation, medicines, high caffeine intake, delirium and difficulty reaching the toilet", claims: ["REN-UI-020"] },
-      { action: "Refer urgently when there is visible haematuria, a pelvic mass, a palpable bladder after voiding, suspected fistula or new neurological signs", claims: ["REN-UI-020"] },
+      { action: "Look for and treat reversible contributors: infection, constipation, medicines, high caffeine intake, delirium and difficulty reaching the toilet", claims: ["KID-UI-020"] },
+      { action: "Refer urgently when there is visible haematuria, a pelvic mass, a palpable bladder after voiding, suspected fistula or new neurological signs", claims: ["KID-UI-020"] },
     ],
     firstLine: [
-      { action: "Lifestyle changes for all types: reduce caffeine, adjust fluid intake that is too high or too low, lose weight if body mass index is 30 kg/m² or more, stop smoking", claims: ["REN-UI-020"] },
-      { action: "Stress or mixed incontinence: supervised pelvic floor muscle training for at least three months", claims: ["REN-UI-020"] },
-      { action: "Urgency or mixed incontinence: bladder training for at least six weeks", claims: ["REN-UI-020"] },
+      { action: "Lifestyle changes for all types: reduce caffeine, adjust fluid intake that is too high or too low, lose weight if body mass index is 30 kg/m² or more, stop smoking", claims: ["KID-UI-020"] },
+      { action: "Stress or mixed incontinence: supervised pelvic floor muscle training for at least three months", claims: ["KID-UI-020"] },
+      { action: "Urgency or mixed incontinence: bladder training for at least six weeks", claims: ["KID-UI-020"] },
     ],
     definitive: [
-      { action: "Overactive bladder not controlled by bladder training: an antimuscarinic (for example solifenacin or tolterodine; immediate-release oxybutynin is avoided in frail older people), or mirabegron if antimuscarinics are unsuitable; review after about four weeks", claims: ["REN-UI-020"] },
-      { action: "Vaginal oestrogen for postmenopausal women with overactive bladder symptoms and vaginal atrophy", claims: ["REN-UI-020"] },
-      { action: "Overflow incontinence: treat the cause of retention; intermittent or indwelling catheterisation if it cannot be relieved", claims: ["REN-UI-020"] },
+      { action: "Overactive bladder not controlled by bladder training: an antimuscarinic (for example solifenacin or tolterodine; immediate-release oxybutynin is avoided in frail older people), or mirabegron if antimuscarinics are unsuitable; review after about four weeks", claims: ["KID-UI-020"] },
+      { action: "Vaginal oestrogen for postmenopausal women with overactive bladder symptoms and vaginal atrophy", claims: ["KID-UI-020"] },
+      { action: "Overflow incontinence: treat the cause of retention; intermittent or indwelling catheterisation if it cannot be relieved", claims: ["KID-UI-020"] },
     ],
     escalation: [
-      { action: "Stress incontinence after failed conservative treatment: specialist discussion of surgery (colposuspension, autologous rectus fascial sling, urethral bulking injection) after full counselling; duloxetine only if surgery is declined or unsuitable", claims: ["REN-UI-020"] },
-      { action: "Refractory overactive bladder: bladder wall injection of botulinum toxin A, percutaneous sacral nerve stimulation, and rarely augmentation or diversion", claims: ["REN-UI-020"] },
+      { action: "Stress incontinence after failed conservative treatment: specialist discussion of surgery (colposuspension, autologous rectus fascial sling, urethral bulking injection) after full counselling; duloxetine only if surgery is declined or unsuitable", claims: ["KID-UI-020"] },
+      { action: "Refractory overactive bladder: bladder wall injection of botulinum toxin A, percutaneous sacral nerve stimulation, and rarely augmentation or diversion", claims: ["KID-UI-020"] },
     ],
   },
   reasoning: [
@@ -296,13 +296,13 @@ export const urinaryIncontinence: TopicPage = {
         },
         discriminate: "Recording afferent nerve activity or urothelial mediator release during bladder filling in people with urgency, with and without detrusor overactivity on urodynamics, would show which component is abnormal.",
         limits: "Direct measurement in humans is difficult, animal models differ from human bladders, and symptom scores are subjective.",
-        claims: ["REN-UI-010"],
+        claims: ["KID-UI-010"],
       },
     ],
   },
   sources: [S.ukGuidance, S.textbook],
   claims: [
-    { id: "REN-UI-010", text: "Neural control of storage and voiding; urethral support and closure pressure; mechanisms and causes of stress, urgency, overflow and functional incontinence; clinical features that distinguish the types; consequences including skin damage, falls and psychosocial harm; fistula as a cause of continuous leakage; central effects of antimuscarinics in older people; myogenic and afferent theories of overactive bladder. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "REN-UI-020", text: "Classification by history; bladder diary for at least three days; urine dipstick; examination; post-void residual; limited role of urodynamics; referral red flags; lifestyle measures; supervised pelvic floor muscle training for at least three months; bladder training for at least six weeks; antimuscarinic or mirabegron with review at about four weeks and avoidance of immediate-release oxybutynin in frail older people; vaginal oestrogen; surgical and specialist options; duloxetine as second line. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "KID-UI-010", text: "Neural control of storage and voiding; urethral support and closure pressure; mechanisms and causes of stress, urgency, overflow and functional incontinence; clinical features that distinguish the types; consequences including skin damage, falls and psychosocial harm; fistula as a cause of continuous leakage; central effects of antimuscarinics in older people; myogenic and afferent theories of overactive bladder. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "KID-UI-020", text: "Classification by history; bladder diary for at least three days; urine dipstick; examination; post-void residual; limited role of urodynamics; referral red flags; lifestyle measures; supervised pelvic floor muscle training for at least three months; bladder training for at least six weeks; antimuscarinic or mirabegron with review at about four weeks and avoidance of immediate-release oxybutynin in frail older people; vaginal oestrogen; surgical and specialist options; duloxetine as second line. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

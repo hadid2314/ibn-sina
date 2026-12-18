@@ -46,7 +46,7 @@ export const polycysticKidneyDisease: TopicPage = {
         beginner: "A faulty gene is passed on from one parent, or occasionally arises new.",
         student: "Autosomal dominant inheritance with high penetrance; a minority have no family history because of a new mutation or undiagnosed relatives.",
       },
-      claims: ["REN-PKD-010"],
+      claims: ["KID-PKD-010"],
     },
     {
       id: "cilia",
@@ -57,7 +57,7 @@ export const polycysticKidneyDisease: TopicPage = {
         beginner: "The tube cells lose a sensor that tells them when to stop growing.",
         student: "Loss of polycystin function at the primary cilium lowers intracellular calcium and raises cyclic AMP.",
       },
-      claims: ["REN-PKD-010"],
+      claims: ["KID-PKD-010"],
     },
     {
       id: "cysts",
@@ -69,7 +69,7 @@ export const polycysticKidneyDisease: TopicPage = {
         beginner: "Cells multiply and pump fluid into pouches that bud off the tubes and slowly grow.",
         student: "Cysts arise from any nephron segment, detach from the tubule and expand by epithelial proliferation and chloride-driven secretion. Remaining nephrons hyperfilter, masking loss of function.",
       },
-      claims: ["REN-PKD-010"],
+      claims: ["KID-PKD-010"],
     },
     {
       id: "masses",
@@ -77,7 +77,7 @@ export const polycysticKidneyDisease: TopicPage = {
       label: "Bilateral ballotable kidneys",
       from: [{ id: "cysts", verb: "enlarge the kidneys, felt as", type: "causes" }],
       why: "Large, irregular kidneys can be felt in both flanks and may cause abdominal fullness; an enlarged cystic liver may be palpable too.",
-      claims: ["REN-PKD-010"],
+      claims: ["KID-PKD-010"],
     },
     {
       id: "htn",
@@ -88,7 +88,7 @@ export const polycysticKidneyDisease: TopicPage = {
         beginner: "The cysts squeeze nearby blood vessels. The kidney reads this as low blood flow and raises the blood pressure.",
         student: "Local ischaemia from cyst expansion activates the renin-angiotensin system; hypertension is early, accelerates loss of function and adds cardiovascular risk.",
       },
-      claims: ["REN-PKD-010"],
+      claims: ["KID-PKD-010"],
     },
     {
       id: "pain",
@@ -96,7 +96,7 @@ export const polycysticKidneyDisease: TopicPage = {
       label: "Loin pain and haematuria",
       from: [{ id: "cysts", verb: "bleed, become infected or stretch the capsule, causing", type: "causes" }],
       why: "Acute pain follows cyst haemorrhage, infection or a stone; chronic ache reflects kidney size. Bleeding into a cyst that communicates with the collecting system gives visible haematuria.",
-      claims: ["REN-PKD-010"],
+      claims: ["KID-PKD-010"],
     },
     {
       id: "ckd",
@@ -110,7 +110,7 @@ export const polycysticKidneyDisease: TopicPage = {
         beginner: "Blood tests of kidney function stay normal for a long time and then fall as the cysts crowd out healthy tissue.",
         student: "Compression, fibrosis and loss of nephrons eventually outstrip compensatory hyperfiltration. Estimated glomerular filtration rate (eGFR) then declines steadily.",
       },
-      claims: ["REN-PKD-010"],
+      claims: ["KID-PKD-010"],
     },
     {
       id: "eskd",
@@ -118,7 +118,7 @@ export const polycysticKidneyDisease: TopicPage = {
       label: "End-stage kidney disease",
       from: [{ id: "ckd", verb: "progresses to", type: "risk" }],
       why: "Many people with PKD1 mutations reach kidney failure in middle age, later with PKD2. Anaemia is often milder than in other causes of CKD because cyst walls produce erythropoietin.",
-      claims: ["REN-PKD-010"],
+      claims: ["KID-PKD-010"],
     },
     {
       id: "aneurysm",
@@ -126,7 +126,7 @@ export const polycysticKidneyDisease: TopicPage = {
       label: "Intracranial aneurysm and subarachnoid haemorrhage",
       from: [{ id: "gene", verb: "weakens arterial walls, risking", type: "risk" }],
       why: "Polycystins are expressed in vascular smooth muscle. Berry aneurysms cluster in families, and hypertension adds to the risk of rupture.",
-      claims: ["REN-PKD-010"],
+      claims: ["KID-PKD-010"],
     },
   ],
   mindMap: [
@@ -137,7 +137,7 @@ export const polycysticKidneyDisease: TopicPage = {
   ],
   presentation: {
     symptoms: [
-      { text: "Loin or abdominal pain, acute or a chronic ache", node: "pain", presents: ["loin-pain", "abdominal-pain"], claims: ["REN-PKD-010"] },
+      { text: "Loin or abdominal pain, acute or a chronic ache", node: "pain", presents: ["loin-pain", "abdominal-pain"], claims: ["KID-PKD-010"] },
       { text: "Visible haematuria, often after exertion or minor trauma", node: "pain", presents: ["haematuria"] },
       { text: "Recurrent urinary tract infection or fever with loin pain", node: "pain", presents: ["urinary-symptoms", "fever"] },
       { text: "No symptoms: found on family screening or incidental imaging", node: "cysts", presents: ["incidental-findings", "family-history-of-possible-genetic-disorder"] },
@@ -163,34 +163,34 @@ export const polycysticKidneyDisease: TopicPage = {
           student: "First-line test. In someone with a family history, the number of cysts needed for diagnosis rises with age, and a normal scan in a young adult does not fully exclude the disease. Liver cysts support the diagnosis.",
         },
         node: "cysts",
-        claims: ["REN-PKD-020"],
+        claims: ["KID-PKD-020"],
       },
-      { test: "Blood pressure, urea and electrolytes with eGFR, urine dipstick and albumin:creatinine ratio", shows: "Baseline for hypertension, renal function and proteinuria; repeated at regular review.", node: "ckd", claims: ["REN-PKD-020"] },
+      { test: "Blood pressure, urea and electrolytes with eGFR, urine dipstick and albumin:creatinine ratio", shows: "Baseline for hypertension, renal function and proteinuria; repeated at regular review.", node: "ckd", claims: ["KID-PKD-020"] },
     ],
     confirmatory: [
-      { test: "CT or MRI of the kidneys", shows: "Used when ultrasound is equivocal, to measure total kidney volume as a guide to prognosis, and to look for cyst haemorrhage, infection or stones.", node: "cysts", claims: ["REN-PKD-020"] },
-      { test: "MR angiography of the cerebral vessels (selected people)", shows: "Screens for intracranial aneurysm in those with a family history of aneurysm or subarachnoid haemorrhage; not routine for everyone.", node: "aneurysm", claims: ["REN-PKD-020"] },
+      { test: "CT or MRI of the kidneys", shows: "Used when ultrasound is equivocal, to measure total kidney volume as a guide to prognosis, and to look for cyst haemorrhage, infection or stones.", node: "cysts", claims: ["KID-PKD-020"] },
+      { test: "MR angiography of the cerebral vessels (selected people)", shows: "Screens for intracranial aneurysm in those with a family history of aneurysm or subarachnoid haemorrhage; not routine for everyone.", node: "aneurysm", claims: ["KID-PKD-020"] },
     ],
     definitive: [
-      { test: "Genetic testing for PKD1 and PKD2", shows: "Used when imaging is inconclusive, there is no family history, disease is unusually early or severe, or a younger relative is being assessed as a living kidney donor.", node: "gene", claims: ["REN-PKD-020"] },
+      { test: "Genetic testing for PKD1 and PKD2", shows: "Used when imaging is inconclusive, there is no family history, disease is unusually early or severe, or a younger relative is being assessed as a living kidney donor.", node: "gene", claims: ["KID-PKD-020"] },
     ],
   },
   management: {
     immediate: [
-      { action: "Sudden severe headache: urgent assessment for subarachnoid haemorrhage", claims: ["REN-PKD-020"] },
-      { action: "Fever with loin pain: blood and urine cultures and antibiotics that penetrate cysts, chosen with microbiology advice", claims: ["REN-PKD-020"] },
+      { action: "Sudden severe headache: urgent assessment for subarachnoid haemorrhage", claims: ["KID-PKD-020"] },
+      { action: "Fever with loin pain: blood and urine cultures and antibiotics that penetrate cysts, chosen with microbiology advice", claims: ["KID-PKD-020"] },
     ],
     firstLine: [
-      { action: "Control blood pressure, with an ACE inhibitor or angiotensin receptor blocker as the usual first choice", claims: ["REN-PKD-020"] },
-      { action: "General CKD care: cardiovascular risk reduction, good fluid intake, avoidance of nephrotoxic medicines such as NSAIDs", claims: ["REN-PKD-020"] },
-      { action: "Analgesia for cyst pain; visible haematuria from cyst bleeding usually settles with rest and fluids", claims: ["REN-PKD-020"] },
+      { action: "Control blood pressure, with an ACE inhibitor or angiotensin receptor blocker as the usual first choice", claims: ["KID-PKD-020"] },
+      { action: "General CKD care: cardiovascular risk reduction, good fluid intake, avoidance of nephrotoxic medicines such as NSAIDs", claims: ["KID-PKD-020"] },
+      { action: "Analgesia for cyst pain; visible haematuria from cyst bleeding usually settles with rest and fluids", claims: ["KID-PKD-020"] },
     ],
     definitive: [
-      { action: "Tolvaptan (a vasopressin V2 receptor antagonist) is offered by specialists to selected adults with rapidly progressing disease to slow cyst growth; it causes marked polyuria and needs liver function monitoring", claims: ["REN-PKD-020"] },
-      { action: "Genetic counselling and an offer of screening to adult first-degree relatives, with discussion of the implications of a positive result", claims: ["REN-PKD-020"] },
+      { action: "Tolvaptan (a vasopressin V2 receptor antagonist) is offered by specialists to selected adults with rapidly progressing disease to slow cyst growth; it causes marked polyuria and needs liver function monitoring", claims: ["KID-PKD-020"] },
+      { action: "Genetic counselling and an offer of screening to adult first-degree relatives, with discussion of the implications of a positive result", claims: ["KID-PKD-020"] },
     ],
     escalation: [
-      { action: "Approaching kidney failure: prepare for dialysis or transplantation, ideally pre-emptive; nephrectomy is occasionally needed for size, recurrent infection or bleeding", claims: ["REN-PKD-020"] },
+      { action: "Approaching kidney failure: prepare for dialysis or transplantation, ideally pre-emptive; nephrectomy is occasionally needed for size, recurrent infection or bleeding", claims: ["KID-PKD-020"] },
     ],
   },
   reasoning: [
@@ -295,13 +295,13 @@ export const polycysticKidneyDisease: TopicPage = {
         },
         discriminate: "Sequencing single cysts for somatic mutations, compared with measuring polycystin levels in non-cystic tubules from the same kidney, tests the two accounts against each other.",
         limits: "Human tissue comes mostly from end-stage kidneys, and animal models do not reproduce the slow course of the human disease.",
-        claims: ["REN-PKD-010"],
+        claims: ["KID-PKD-010"],
       },
     ],
   },
   sources: [S.ukGuidance, S.textbook],
   claims: [
-    { id: "REN-PKD-010", text: "Genetics of autosomal dominant and recessive polycystic kidney disease; polycystin and ciliary signalling; cyst formation and growth; mechanism of hypertension; renal and extrarenal clinical features; hyperfiltration and late fall in eGFR; relative preservation of haemoglobin; two-hit and dosage models. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "REN-PKD-020", text: "Ultrasound with age-related criteria as the first-line and screening test; CT or MRI and total kidney volume; selective MR angiography for intracranial aneurysm; indications for genetic testing; blood pressure control with ACE inhibitor or ARB; tolvaptan for selected rapidly progressing disease with monitoring; treatment of cyst infection and pain; counselling and screening of relatives; planning renal replacement therapy. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "KID-PKD-010", text: "Genetics of autosomal dominant and recessive polycystic kidney disease; polycystin and ciliary signalling; cyst formation and growth; mechanism of hypertension; renal and extrarenal clinical features; hyperfiltration and late fall in eGFR; relative preservation of haemoglobin; two-hit and dosage models. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "KID-PKD-020", text: "Ultrasound with age-related criteria as the first-line and screening test; CT or MRI and total kidney volume; selective MR angiography for intracranial aneurysm; indications for genetic testing; blood pressure control with ACE inhibitor or ARB; tolvaptan for selected rapidly progressing disease with monitoring; treatment of cyst infection and pain; counselling and screening of relatives; planning renal replacement therapy. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

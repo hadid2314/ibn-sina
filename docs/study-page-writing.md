@@ -55,3 +55,38 @@ general UK teaching and **flagged as unchecked** until a later checking pass. Th
   the main causes; investigations and management cover the first-hour approach and red flags; questions test telling
   causes apart.
 - Nothing on a page may say or hint that it was written by an AI.
+
+## Working rules for a writer on the fast pass
+- Read this file, then `src/content/systems/pages/ischaemic-heart-disease.ts` (a complete valid example), and skim
+  `src/content/gastro/types.ts`. Look up each slug's official title in `src/content/mla/contentMap.ts` so the page
+  covers what the title names.
+- Only create the files you were given. Do not edit any other file; do not run register.py, tsc, the build or git.
+  Other writers are creating other files in the same folder at the same time; ignore files that are not yours.
+- Write each file with a Bash heredoc (`cat > file <<'EOF'`). Keep each to about 250 to 290 lines, one enquiry question.
+- After each file run `npx tsx tools/content/check-one.ts src/content/systems/pages/<slug>.ts` and fix everything it
+  reports until it prints ok.
+- Accurate medicine above all. When unsure of a number, leave the number out.
+- Psychiatric and behavioural topics: build the mechanism on the biopsychosocial model and mark uncertain links
+  `uncertain: true`. Self-harm, suicide and overdose are written clinically (assessment, safety, treatment principles)
+  with no method detail or quantities.
+- Final reply, briefly: the files that pass the check, any slug not completed and why, and a short list of the
+  specific numbers or doses included from memory (to be verified later).
+
+## Presentation pages (symptoms, signs, results, situations)
+- Same file location, shape and rules; the slug is the presentation slug from the `presentations` list.
+- Vignette: a patient with the presentation; the question asks what is causing it and what to do first.
+- `mechanism`: start with the normal physiology that produces the symptom or sign (trigger), then branch into the
+  main mechanisms or causes (3 to 5 branches, as `process` steps with verbs), each ending at a finding that tells them
+  apart, plus one or two dangerous complications. 7 to 9 steps in all.
+- `presentation`: what to ask, look for and find; use `presents` only for other presentation slugs.
+- `investigations` and `management`: the first-hour approach, red flags, and when to escalate or refer.
+- `mindMap`: causes grouped by system or mechanism, red flags, key tests.
+- `reasoning`: the same eight steps, with step 5 listing the differential in order of likelihood and danger.
+- `questions`: q1 explains how the symptom arises; q2 recognises the most dangerous cause; q3 to q5 test telling the
+  causes apart, the first investigation and the first management step.
+- Situational presentations (for example fit notes, fitness to drive, death and dying, wellbeing checks): build the
+  `mechanism` as the decision pathway (what triggers the encounter, what must be assessed, the decision points and
+  outcomes, and what goes wrong if missed), keeping the same node kinds. Legal and regulatory points are stated in
+  general terms and attached to the -020 unchecked claim.
+- Safeguarding presentations (child abuse, domestic abuse, elder abuse, sexual abuse): clinical recognition, safe
+  enquiry, documentation, safeguarding referral and support, in general UK terms. No graphic detail.

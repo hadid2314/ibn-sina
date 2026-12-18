@@ -46,7 +46,7 @@ export const nephroticSyndrome: TopicPage = {
         beginner: "The cells that seal the kidney's filters are damaged, by the immune system or by a disease such as diabetes.",
         student: "Minimal change disease and FSGS injure podocytes directly; membranous nephropathy is caused by antibodies against podocyte antigens; diabetes, amyloid and lupus damage the barrier secondarily.",
       },
-      claims: ["REN-NEPH-010"],
+      claims: ["KID-NEPH-010"],
     },
     {
       id: "leak",
@@ -57,7 +57,7 @@ export const nephroticSyndrome: TopicPage = {
         beginner: "The filter loses its seal and protein pours through.",
         student: "Foot process effacement and loss of slit-diaphragm integrity remove the size and charge barrier to albumin.",
       },
-      claims: ["REN-NEPH-010"],
+      claims: ["KID-NEPH-010"],
     },
     {
       id: "proteinuria",
@@ -65,7 +65,7 @@ export const nephroticSyndrome: TopicPage = {
       label: "Heavy proteinuria, frothy urine",
       from: [{ id: "leak", verb: "is measured as", type: "reveals" }],
       why: "Urine protein:creatinine ratio is in the nephrotic range. There is typically little or no haematuria, which separates it from nephritic syndrome.",
-      claims: ["REN-NEPH-010"],
+      claims: ["KID-NEPH-010"],
     },
     {
       id: "albumin",
@@ -77,7 +77,7 @@ export const nephroticSyndrome: TopicPage = {
         beginner: "More protein is lost than the liver can replace, so the level in the blood falls.",
         student: "Urinary loss plus tubular catabolism of filtered albumin exceeds hepatic synthesis.",
       },
-      claims: ["REN-NEPH-010"],
+      claims: ["KID-NEPH-010"],
     },
     {
       id: "sodium",
@@ -91,7 +91,7 @@ export const nephroticSyndrome: TopicPage = {
         beginner: "The kidneys hold on to salt and water, and with less protein in the blood the fluid moves out into the tissues.",
         student: "Reduced plasma oncotic pressure shifts fluid into the interstitium (underfill, with secondary renin-angiotensin-aldosterone activation), and the collecting duct retains sodium independently of volume (overfill).",
       },
-      claims: ["REN-NEPH-010"],
+      claims: ["KID-NEPH-010"],
     },
     {
       id: "oedema",
@@ -99,7 +99,7 @@ export const nephroticSyndrome: TopicPage = {
       label: "Periorbital and dependent oedema, ascites",
       from: [{ id: "sodium", verb: "produces", type: "causes" }],
       why: "Fluid collects where tissue is loose (eyelids on waking, scrotum or vulva) and where gravity takes it (ankles, sacrum). Pleural effusions and ascites follow.",
-      claims: ["REN-NEPH-010"],
+      claims: ["KID-NEPH-010"],
     },
     {
       id: "lipids",
@@ -107,7 +107,7 @@ export const nephroticSyndrome: TopicPage = {
       label: "Raised cholesterol",
       from: [{ id: "albumin", verb: "drives hepatic lipoprotein synthesis, causing", type: "causes" }],
       why: "The liver increases synthesis of lipoproteins along with albumin, and clearance of lipids falls.",
-      claims: ["REN-NEPH-010"],
+      claims: ["KID-NEPH-010"],
     },
     {
       id: "clot",
@@ -118,7 +118,7 @@ export const nephroticSyndrome: TopicPage = {
         beginner: "Proteins that stop blood clotting are lost in the urine, so clots form more easily in the legs, lungs or kidney veins.",
         student: "Urinary loss of antithrombin and raised hepatic synthesis of clotting factors and fibrinogen create a prothrombotic state: deep vein thrombosis, pulmonary embolism and renal vein thrombosis, especially in membranous nephropathy and when albumin is very low.",
       },
-      claims: ["REN-NEPH-010"],
+      claims: ["KID-NEPH-010"],
     },
     {
       id: "infection",
@@ -126,7 +126,7 @@ export const nephroticSyndrome: TopicPage = {
       label: "Infection",
       from: [{ id: "leak", verb: "loses immunoglobulin and complement, risking", type: "risk" }],
       why: "Loss of IgG and complement factors, oedema fluid and immunosuppressive treatment predispose to pneumococcal peritonitis, cellulitis and sepsis.",
-      claims: ["REN-NEPH-010"],
+      claims: ["KID-NEPH-010"],
     },
   ],
   mindMap: [
@@ -137,7 +137,7 @@ export const nephroticSyndrome: TopicPage = {
   ],
   presentation: {
     symptoms: [
-      { text: "Puffy eyes on waking, swollen ankles and abdomen", node: "oedema", presents: ["facial-periorbital-swelling", "peripheral-oedema-and-ankle-swelling"], claims: ["REN-NEPH-010"] },
+      { text: "Puffy eyes on waking, swollen ankles and abdomen", node: "oedema", presents: ["facial-periorbital-swelling", "peripheral-oedema-and-ankle-swelling"], claims: ["KID-NEPH-010"] },
       { text: "Frothy urine", node: "proteinuria", presents: ["urinary-symptoms"] },
       { text: "Weight gain, tiredness, poor appetite", node: "sodium", presents: ["weight-gain", "fatigue"] },
       { text: "Breathlessness from pleural effusion or pulmonary embolism", node: "clot", presents: ["breathlessness"] },
@@ -162,35 +162,35 @@ export const nephroticSyndrome: TopicPage = {
           student: "Confirms and quantifies proteinuria on a spot sample; marked haematuria or red cell casts suggest a nephritic or mixed process.",
         },
         node: "proteinuria",
-        claims: ["REN-NEPH-020"],
+        claims: ["KID-NEPH-020"],
       },
-      { test: "Serum albumin, urea and electrolytes, lipids, full blood count", shows: "Low albumin completes the triad; creatinine may be normal; cholesterol is raised; a high haematocrit suggests intravascular depletion.", node: "albumin", claims: ["REN-NEPH-020"] },
+      { test: "Serum albumin, urea and electrolytes, lipids, full blood count", shows: "Low albumin completes the triad; creatinine may be normal; cholesterol is raised; a high haematocrit suggests intravascular depletion.", node: "albumin", claims: ["KID-NEPH-020"] },
     ],
     confirmatory: [
-      { test: "Screen for secondary causes: HbA1c, antinuclear antibody and complement, hepatitis B, hepatitis C and HIV serology, serum and urine electrophoresis with free light chains, anti-phospholipase A2 receptor antibody", shows: "Finds diabetes, lupus, infection, myeloma or amyloid, and antibody-positive primary membranous nephropathy.", node: "podocyte", claims: ["REN-NEPH-020"] },
-      { test: "Imaging for thrombosis when suspected", shows: "Leg vein Doppler, CT pulmonary angiography or renal vein imaging according to symptoms.", node: "clot", claims: ["REN-NEPH-020"] },
+      { test: "Screen for secondary causes: HbA1c, antinuclear antibody and complement, hepatitis B, hepatitis C and HIV serology, serum and urine electrophoresis with free light chains, anti-phospholipase A2 receptor antibody", shows: "Finds diabetes, lupus, infection, myeloma or amyloid, and antibody-positive primary membranous nephropathy.", node: "podocyte", claims: ["KID-NEPH-020"] },
+      { test: "Imaging for thrombosis when suspected", shows: "Leg vein Doppler, CT pulmonary angiography or renal vein imaging according to symptoms.", node: "clot", claims: ["KID-NEPH-020"] },
     ],
     definitive: [
-      { test: "Renal biopsy", shows: "Gives the histological diagnosis in adults. In children it is reserved for atypical features (age outside the typical range, haematuria, hypertension, impaired function, low complement) or steroid resistance.", node: "podocyte", claims: ["REN-NEPH-020"] },
+      { test: "Renal biopsy", shows: "Gives the histological diagnosis in adults. In children it is reserved for atypical features (age outside the typical range, haematuria, hypertension, impaired function, low complement) or steroid resistance.", node: "podocyte", claims: ["KID-NEPH-020"] },
     ],
   },
   management: {
     immediate: [
-      { action: "Assess circulating volume: abdominal pain, cool peripheries and a high haematocrit in an oedematous child suggest hypovolaemia, which needs senior review before any diuretic", claims: ["REN-NEPH-020"] },
-      { action: "Treat suspected infection or thrombosis promptly", claims: ["REN-NEPH-020"] },
+      { action: "Assess circulating volume: abdominal pain, cool peripheries and a high haematocrit in an oedematous child suggest hypovolaemia, which needs senior review before any diuretic", claims: ["KID-NEPH-020"] },
+      { action: "Treat suspected infection or thrombosis promptly", claims: ["KID-NEPH-020"] },
     ],
     firstLine: [
-      { action: "Children with a typical presentation: oral prednisolone under paediatric care, with response judged by remission of proteinuria", claims: ["REN-NEPH-020"] },
-      { action: "Salt restriction, and a loop diuretic for troublesome oedema with monitoring of weight and renal function", claims: ["REN-NEPH-020"] },
-      { action: "Adults: ACE inhibitor or ARB to reduce proteinuria and control blood pressure", claims: ["REN-NEPH-020"] },
+      { action: "Children with a typical presentation: oral prednisolone under paediatric care, with response judged by remission of proteinuria", claims: ["KID-NEPH-020"] },
+      { action: "Salt restriction, and a loop diuretic for troublesome oedema with monitoring of weight and renal function", claims: ["KID-NEPH-020"] },
+      { action: "Adults: ACE inhibitor or ARB to reduce proteinuria and control blood pressure", claims: ["KID-NEPH-020"] },
     ],
     definitive: [
-      { action: "Treat the cause shown by biopsy or the secondary screen (for example immunosuppression for primary glomerular disease, glycaemic control in diabetes)", claims: ["REN-NEPH-020"] },
-      { action: "Consider a statin for persistent hyperlipidaemia and prophylactic anticoagulation when albumin is very low and bleeding risk allows", claims: ["REN-NEPH-020"] },
-      { action: "Pneumococcal and annual influenza vaccination; avoid live vaccines during high-dose immunosuppression", claims: ["REN-NEPH-020"] },
+      { action: "Treat the cause shown by biopsy or the secondary screen (for example immunosuppression for primary glomerular disease, glycaemic control in diabetes)", claims: ["KID-NEPH-020"] },
+      { action: "Consider a statin for persistent hyperlipidaemia and prophylactic anticoagulation when albumin is very low and bleeding risk allows", claims: ["KID-NEPH-020"] },
+      { action: "Pneumococcal and annual influenza vaccination; avoid live vaccines during high-dose immunosuppression", claims: ["KID-NEPH-020"] },
     ],
     escalation: [
-      { action: "Steroid-resistant, frequently relapsing or steroid-dependent disease: specialist review, biopsy and second-line immunosuppression", claims: ["REN-NEPH-020"] },
+      { action: "Steroid-resistant, frequently relapsing or steroid-dependent disease: specialist review, biopsy and second-line immunosuppression", claims: ["KID-NEPH-020"] },
     ],
   },
   reasoning: [
@@ -295,13 +295,13 @@ export const nephroticSyndrome: TopicPage = {
         },
         discriminate: "Measured plasma volume, renin and aldosterone, and the response to blocking the epithelial sodium channel compared with a loop diuretic, would separate the two states in an individual.",
         limits: "Plasma volume is hard to measure at the bedside, patients may move between states during an illness, and trials of channel blockade are small.",
-        claims: ["REN-NEPH-010"],
+        claims: ["KID-NEPH-010"],
       },
     ],
   },
   sources: [S.ukGuidance, S.textbook],
   claims: [
-    { id: "REN-NEPH-010", text: "Structure of the glomerular filtration barrier; podocyte injury and causes of nephrotic syndrome by age; the triad and hyperlipidaemia; underfill and overfill accounts of oedema; mechanisms of thrombosis and infection; clinical features in children and adults. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "REN-NEPH-020", text: "Urine protein:creatinine ratio, albumin and renal function as first tests; the secondary-cause screen; indications for renal biopsy in adults and in atypical or steroid-resistant children; a trial of prednisolone for typical childhood disease; salt restriction, diuretics, ACE inhibitor or ARB, statin, thromboprophylaxis and vaccination; assessing for hypovolaemia before diuretics; specialist referral for steroid-resistant or relapsing disease. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "KID-NEPH-010", text: "Structure of the glomerular filtration barrier; podocyte injury and causes of nephrotic syndrome by age; the triad and hyperlipidaemia; underfill and overfill accounts of oedema; mechanisms of thrombosis and infection; clinical features in children and adults. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "KID-NEPH-020", text: "Urine protein:creatinine ratio, albumin and renal function as first tests; the secondary-cause screen; indications for renal biopsy in adults and in atypical or steroid-resistant children; a trial of prednisolone for typical childhood disease; salt restriction, diuretics, ACE inhibitor or ARB, statin, thromboprophylaxis and vaccination; assessing for hypovolaemia before diuretics; specialist referral for steroid-resistant or relapsing disease. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

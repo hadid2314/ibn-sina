@@ -46,7 +46,7 @@ export const urinaryTractCalculi: TopicPage = {
         beginner: "Not drinking enough, a salty diet, or the body putting too much calcium or other salts into the urine.",
         student: "Low urine volume, hypercalciuria, hyperoxaluria, hyperuricosuria, low citrate, abnormal urinary pH, infection with urease-producing bacteria, and stasis from anatomical abnormalities.",
       },
-      claims: ["REN-CALC-010"],
+      claims: ["KID-CALC-010"],
     },
     {
       id: "crystal",
@@ -57,7 +57,7 @@ export const urinaryTractCalculi: TopicPage = {
         beginner: "The salts can no longer stay dissolved, so crystals form and stick together.",
         student: "Supersaturation leads to nucleation, growth and aggregation, often anchored on the renal papilla. Urease splits urea to ammonia, alkalinising urine and precipitating struvite as a staghorn calculus.",
       },
-      claims: ["REN-CALC-010"],
+      claims: ["KID-CALC-010"],
     },
     {
       id: "lodge",
@@ -69,7 +69,7 @@ export const urinaryTractCalculi: TopicPage = {
         beginner: "The stone leaves the kidney and gets stuck in the narrow tube to the bladder.",
         student: "Stones arrest at the pelviureteric junction, the pelvic brim or, most often for small stones, the vesicoureteric junction.",
       },
-      claims: ["REN-CALC-010"],
+      claims: ["KID-CALC-010"],
     },
     {
       id: "pressure",
@@ -80,7 +80,7 @@ export const urinaryTractCalculi: TopicPage = {
         beginner: "The tube squeezes hard to push the stone on, and pressure builds up behind it in the kidney.",
         student: "Hyperperistalsis against the obstruction, with prostaglandin-driven increases in renal blood flow and urine production, raises collecting system pressure and stretches the renal capsule.",
       },
-      claims: ["REN-CALC-010"],
+      claims: ["KID-CALC-010"],
     },
     {
       id: "colic",
@@ -88,7 +88,7 @@ export const urinaryTractCalculi: TopicPage = {
       label: "Colicky loin-to-groin pain, vomiting",
       from: [{ id: "pressure", verb: "is felt as", type: "causes" }],
       why: "Visceral pain entering at T10 to L2 is referred to the loin, iliac fossa, groin, testis or labium as the stone descends. Shared autonomic pathways cause nausea and vomiting. The patient writhes because no position relieves it.",
-      claims: ["REN-CALC-010"],
+      claims: ["KID-CALC-010"],
     },
     {
       id: "haematuria",
@@ -99,7 +99,7 @@ export const urinaryTractCalculi: TopicPage = {
         beginner: "The stone scratches the lining and a little blood appears in the urine.",
         student: "Present in most but not all patients; its absence does not exclude a stone. Nitrites and leucocytes raise concern about infection.",
       },
-      claims: ["REN-CALC-010"],
+      claims: ["KID-CALC-010"],
     },
     {
       id: "hydro",
@@ -107,7 +107,7 @@ export const urinaryTractCalculi: TopicPage = {
       label: "Renal angle tenderness and hydronephrosis",
       from: [{ id: "pressure", verb: "dilates the kidney, causing", type: "causes" }],
       why: "The obstructed kidney is tender to percussion; imaging shows a dilated ureter and collecting system above the stone.",
-      claims: ["REN-CALC-010"],
+      claims: ["KID-CALC-010"],
     },
     {
       id: "infected",
@@ -118,7 +118,7 @@ export const urinaryTractCalculi: TopicPage = {
         beginner: "Bacteria trapped behind the stone turn the kidney into an abscess that antibiotics cannot reach.",
         student: "Pyonephrosis under pressure seeds the bloodstream. Antibiotics penetrate poorly without drainage, so urgent nephrostomy or stenting is required.",
       },
-      claims: ["REN-CALC-010"],
+      claims: ["KID-CALC-010"],
     },
     {
       id: "renal",
@@ -126,7 +126,7 @@ export const urinaryTractCalculi: TopicPage = {
       label: "Kidney injury and recurrent stones",
       from: [{ id: "pressure", verb: "if prolonged or bilateral causes", type: "risk" }],
       why: "Prolonged obstruction scars the kidney; obstruction of a single functioning kidney or both sides causes acute kidney injury. Without prevention about half of people form another stone within several years.",
-      claims: ["REN-CALC-010"],
+      claims: ["KID-CALC-010"],
     },
   ],
   mindMap: [
@@ -138,7 +138,7 @@ export const urinaryTractCalculi: TopicPage = {
   ],
   presentation: {
     symptoms: [
-      { text: "Sudden severe loin pain in waves, radiating to the groin, testis or labium", node: "colic", presents: ["loin-pain", "abdominal-pain"], claims: ["REN-CALC-010"] },
+      { text: "Sudden severe loin pain in waves, radiating to the groin, testis or labium", node: "colic", presents: ["loin-pain", "abdominal-pain"], claims: ["KID-CALC-010"] },
       { text: "Nausea and vomiting", node: "colic", presents: ["vomiting", "nausea"] },
       { text: "Visible or dipstick haematuria", node: "haematuria", presents: ["haematuria"] },
       { text: "Urgency, frequency and strangury as the stone nears the bladder", node: "lodge", presents: ["urinary-symptoms"] },
@@ -164,33 +164,33 @@ export const urinaryTractCalculi: TopicPage = {
           student: "Haematuria supports the diagnosis; nitrites, leucocytes or a positive culture with obstruction signal an emergency. Pregnancy changes the imaging choice.",
         },
         node: "haematuria",
-        claims: ["REN-CALC-020"],
+        claims: ["KID-CALC-020"],
       },
-      { test: "Urea and electrolytes, full blood count, C-reactive protein, calcium and urate", shows: "Renal function before NSAIDs and to detect obstruction of a single kidney; infection; an underlying metabolic cause.", node: "renal", claims: ["REN-CALC-020"] },
+      { test: "Urea and electrolytes, full blood count, C-reactive protein, calcium and urate", shows: "Renal function before NSAIDs and to detect obstruction of a single kidney; infection; an underlying metabolic cause.", node: "renal", claims: ["KID-CALC-020"] },
     ],
     confirmatory: [
-      { test: "Non-contrast CT of the kidneys, ureters and bladder, done urgently", shows: "Shows almost all stones with their size, position and density, hydronephrosis, and alternative diagnoses. Ultrasound is used first in pregnant women, children and young people.", node: "lodge", claims: ["REN-CALC-020"] },
+      { test: "Non-contrast CT of the kidneys, ureters and bladder, done urgently", shows: "Shows almost all stones with their size, position and density, hydronephrosis, and alternative diagnoses. Ultrasound is used first in pregnant women, children and young people.", node: "lodge", claims: ["KID-CALC-020"] },
     ],
     definitive: [
-      { test: "Stone analysis, and metabolic assessment in recurrent or high-risk stone formers", shows: "Stone composition and, where indicated, serum parathyroid hormone and 24-hour urine chemistry guide prevention.", node: "crystal", claims: ["REN-CALC-020"] },
+      { test: "Stone analysis, and metabolic assessment in recurrent or high-risk stone formers", shows: "Stone composition and, where indicated, serum parathyroid hormone and 24-hour urine chemistry guide prevention.", node: "crystal", claims: ["KID-CALC-020"] },
     ],
   },
   management: {
     immediate: [
-      { action: "Analgesia with an NSAID by any route (commonly rectal or intramuscular diclofenac); intravenous paracetamol if NSAIDs are contraindicated or insufficient, then an opioid; antiemetic", claims: ["REN-CALC-020"] },
-      { action: "Fever or sepsis with an obstructing stone: intravenous antibiotics and emergency decompression by nephrostomy or ureteric stent", claims: ["REN-CALC-020"] },
+      { action: "Analgesia with an NSAID by any route (commonly rectal or intramuscular diclofenac); intravenous paracetamol if NSAIDs are contraindicated or insufficient, then an opioid; antiemetic", claims: ["KID-CALC-020"] },
+      { action: "Fever or sepsis with an obstructing stone: intravenous antibiotics and emergency decompression by nephrostomy or ureteric stent", claims: ["KID-CALC-020"] },
     ],
     firstLine: [
-      { action: "Small ureteric stone with controlled pain, no infection and normal renal function: watchful waiting, as most stones under 5 mm pass spontaneously; sieve the urine and arrange follow-up imaging", claims: ["REN-CALC-020"] },
-      { action: "An alpha-blocker such as tamsulosin may be offered to help passage of a small distal ureteric stone", claims: ["REN-CALC-020"] },
+      { action: "Small ureteric stone with controlled pain, no infection and normal renal function: watchful waiting, as most stones under 5 mm pass spontaneously; sieve the urine and arrange follow-up imaging", claims: ["KID-CALC-020"] },
+      { action: "An alpha-blocker such as tamsulosin may be offered to help passage of a small distal ureteric stone", claims: ["KID-CALC-020"] },
     ],
     definitive: [
-      { action: "Stones that are larger, do not pass or cause persistent pain: shockwave lithotripsy or ureteroscopy with laser fragmentation, chosen by size and site", claims: ["REN-CALC-020"] },
-      { action: "Large renal and staghorn stones: percutaneous nephrolithotomy", claims: ["REN-CALC-020"] },
-      { action: "Prevent recurrence: drink enough to keep urine pale (about 2.5 to 3 litres of fluid a day), reduce salt, keep a normal calcium intake, and consider potassium citrate or a thiazide for recurrent calcium stones; treat hyperparathyroidism, gout or infection", claims: ["REN-CALC-020"] },
+      { action: "Stones that are larger, do not pass or cause persistent pain: shockwave lithotripsy or ureteroscopy with laser fragmentation, chosen by size and site", claims: ["KID-CALC-020"] },
+      { action: "Large renal and staghorn stones: percutaneous nephrolithotomy", claims: ["KID-CALC-020"] },
+      { action: "Prevent recurrence: drink enough to keep urine pale (about 2.5 to 3 litres of fluid a day), reduce salt, keep a normal calcium intake, and consider potassium citrate or a thiazide for recurrent calcium stones; treat hyperparathyroidism, gout or infection", claims: ["KID-CALC-020"] },
     ],
     escalation: [
-      { action: "Admit under urology for uncontrolled pain, a solitary or transplanted kidney, bilateral stones, acute kidney injury, pregnancy or any sign of infection", claims: ["REN-CALC-020"] },
+      { action: "Admit under urology for uncontrolled pain, a solitary or transplanted kidney, bilateral stones, acute kidney injury, pregnancy or any sign of infection", claims: ["KID-CALC-020"] },
     ],
   },
   reasoning: [
@@ -295,13 +295,13 @@ export const urinaryTractCalculi: TopicPage = {
         },
         discriminate: "Measuring 24-hour urinary oxalate and calcium on controlled diets of differing calcium content shows directly which change dominates.",
         limits: "Dietary studies rely on adherence and on urinary chemistry as a stand-in for stone events, and results in men with hypercalciuria may not apply to everyone.",
-        claims: ["REN-CALC-010"],
+        claims: ["KID-CALC-010"],
       },
     ],
   },
   sources: [S.ukGuidance, S.textbook],
   claims: [
-    { id: "REN-CALC-010", text: "Stone types and their associations; supersaturation, inhibitors and urinary pH; risk factors; sites of ureteric narrowing; mechanism and referral of colic pain and the role of prostaglandins; haematuria; hydronephrosis; infected obstructed kidney; recurrence; relation between dietary calcium, intestinal oxalate absorption and stone risk. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "REN-CALC-020", text: "Urinalysis, renal function, calcium and urate; urgent non-contrast CT KUB with ultrasound first in pregnancy, children and young people; NSAID as first-line analgesia, then intravenous paracetamol and opioids; watchful waiting for small ureteric stones and alpha-blocker for distal stones; shockwave lithotripsy, ureteroscopy and percutaneous nephrolithotomy by size and site; emergency decompression for infection with obstruction; admission criteria; stone analysis and prevention advice including fluid intake, salt, calcium, potassium citrate and thiazides. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "KID-CALC-010", text: "Stone types and their associations; supersaturation, inhibitors and urinary pH; risk factors; sites of ureteric narrowing; mechanism and referral of colic pain and the role of prostaglandins; haematuria; hydronephrosis; infected obstructed kidney; recurrence; relation between dietary calcium, intestinal oxalate absorption and stone risk. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "KID-CALC-020", text: "Urinalysis, renal function, calcium and urate; urgent non-contrast CT KUB with ultrasound first in pregnancy, children and young people; NSAID as first-line analgesia, then intravenous paracetamol and opioids; watchful waiting for small ureteric stones and alpha-blocker for distal stones; shockwave lithotripsy, ureteroscopy and percutaneous nephrolithotomy by size and site; emergency decompression for infection with obstruction; admission criteria; stone analysis and prevention advice including fluid intake, salt, calcium, potassium citrate and thiazides. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

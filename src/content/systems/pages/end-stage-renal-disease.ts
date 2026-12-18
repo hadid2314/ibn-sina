@@ -46,7 +46,7 @@ export const endStageRenalDisease: TopicPage = {
         beginner: "Years of damage from diabetes, high blood pressure, inherited cysts or inflammation destroy most of the kidney's filters.",
         student: "Diabetic kidney disease is the leading cause; others are glomerulonephritis, polycystic kidney disease, hypertension and renovascular disease, and chronic obstruction or reflux.",
       },
-      claims: ["REN-ESRD-010"],
+      claims: ["KID-ESRD-010"],
     },
     {
       id: "failure",
@@ -57,7 +57,7 @@ export const endStageRenalDisease: TopicPage = {
         beginner: "The remaining filters cannot keep up with the body's daily load of waste, salt, water and acid.",
         student: "At eGFR below about 15, excretion of nitrogenous waste, potassium, phosphate, hydrogen ions, sodium and water falls behind intake and production.",
       },
-      claims: ["REN-ESRD-010"],
+      claims: ["KID-ESRD-010"],
     },
     {
       id: "uraemia",
@@ -68,7 +68,7 @@ export const endStageRenalDisease: TopicPage = {
         beginner: "Built-up waste causes sickness, loss of appetite, itching, tiredness and muddled thinking.",
         student: "Anorexia, nausea, itch, fatigue, restless legs and poor concentration; late features are pericarditis, encephalopathy, neuropathy and bleeding.",
       },
-      claims: ["REN-ESRD-010"],
+      claims: ["KID-ESRD-010"],
     },
     {
       id: "bloods",
@@ -76,7 +76,7 @@ export const endStageRenalDisease: TopicPage = {
       label: "High potassium, phosphate and urea; low bicarbonate and haemoglobin",
       from: [{ id: "failure", verb: "is shown by", type: "reveals" }],
       why: "Retained solutes and acid, with erythropoietin deficiency and raised parathyroid hormone.",
-      claims: ["REN-ESRD-010"],
+      claims: ["KID-ESRD-010"],
     },
     {
       id: "overload",
@@ -87,7 +87,7 @@ export const endStageRenalDisease: TopicPage = {
         beginner: "Salt and water stay in the body, raising blood pressure and causing swelling and breathlessness.",
         student: "Oedema, raised jugular venous pressure, hypertension and pulmonary oedema as urine output falls.",
       },
-      claims: ["REN-ESRD-010"],
+      claims: ["KID-ESRD-010"],
     },
     {
       id: "rrt",
@@ -99,7 +99,7 @@ export const endStageRenalDisease: TopicPage = {
         beginner: "Dialysis filters the blood across an artificial membrane or the lining of the abdomen. A transplanted kidney does the whole job, but the immune system has to be held back.",
         student: "Dialysis removes solute by diffusion across a semipermeable membrane and water by a pressure or osmotic gradient; it does not replace erythropoietin or vitamin D activation. A transplant restores all functions at the cost of lifelong immunosuppression.",
       },
-      claims: ["REN-ESRD-010"],
+      claims: ["KID-ESRD-010"],
     },
     {
       id: "access",
@@ -110,7 +110,7 @@ export const endStageRenalDisease: TopicPage = {
         beginner: "The fistula or tube that makes dialysis possible can clot or become infected.",
         student: "Haemodialysis: fistula thrombosis or stenosis, line sepsis, hypotension and cramps during sessions. Peritoneal dialysis: peritonitis, exit-site infection, catheter failure and, rarely, encapsulating peritoneal sclerosis.",
       },
-      claims: ["REN-ESRD-010"],
+      claims: ["KID-ESRD-010"],
     },
     {
       id: "graft",
@@ -121,7 +121,7 @@ export const endStageRenalDisease: TopicPage = {
         beginner: "The body may attack the new kidney. The medicines that prevent this also lower defences against infections and some cancers.",
         student: "Rejection (hyperacute, acute, chronic), opportunistic infection (cytomegalovirus, Pneumocystis, BK virus), skin cancer and post-transplant lymphoproliferative disorder, new-onset diabetes and calcineurin inhibitor nephrotoxicity.",
       },
-      claims: ["REN-ESRD-010"],
+      claims: ["KID-ESRD-010"],
     },
     {
       id: "cvd",
@@ -132,7 +132,7 @@ export const endStageRenalDisease: TopicPage = {
         { id: "bloods", verb: "adds arrhythmia risk to", type: "risk" },
       ],
       why: "Left ventricular hypertrophy, vascular calcification, fluid and potassium shifts make cardiovascular disease the commonest cause of death on dialysis and after transplantation.",
-      claims: ["REN-ESRD-010"],
+      claims: ["KID-ESRD-010"],
     },
   ],
   mindMap: [
@@ -169,34 +169,34 @@ export const endStageRenalDisease: TopicPage = {
           student: "Severity of kidney failure and its complications: hyperkalaemia, acidosis, anaemia and mineral and bone disorder. The trend with symptoms guides the timing of RRT.",
         },
         node: "bloods",
-        claims: ["REN-ESRD-020"],
+        claims: ["KID-ESRD-020"],
       },
-      { test: "ECG and chest radiograph when unwell", shows: "Hyperkalaemic changes, pericarditis, pulmonary oedema.", node: "overload", claims: ["REN-ESRD-020"] },
+      { test: "ECG and chest radiograph when unwell", shows: "Hyperkalaemic changes, pericarditis, pulmonary oedema.", node: "overload", claims: ["KID-ESRD-020"] },
     ],
     confirmatory: [
-      { test: "Assessment for dialysis access and transplantation", shows: "Vein mapping for a fistula; blood group, tissue typing, virology, cardiovascular fitness and a search for cancer and infection before transplant listing or living donation.", node: "rrt", claims: ["REN-ESRD-020"] },
+      { test: "Assessment for dialysis access and transplantation", shows: "Vein mapping for a fistula; blood group, tissue typing, virology, cardiovascular fitness and a search for cancer and infection before transplant listing or living donation.", node: "rrt", claims: ["KID-ESRD-020"] },
     ],
     definitive: [
-      { test: "Peritoneal dialysis fluid cell count and culture when the fluid is cloudy", shows: "A raised white cell count with neutrophils confirms peritonitis and culture guides antibiotics.", node: "access", claims: ["REN-ESRD-020"] },
-      { test: "In a transplant recipient with rising creatinine: immunosuppressant level, urine culture, graft ultrasound with Doppler, viral tests and biopsy", shows: "Separates rejection from obstruction, vascular thrombosis, infection and drug toxicity.", node: "graft", claims: ["REN-ESRD-020"] },
+      { test: "Peritoneal dialysis fluid cell count and culture when the fluid is cloudy", shows: "A raised white cell count with neutrophils confirms peritonitis and culture guides antibiotics.", node: "access", claims: ["KID-ESRD-020"] },
+      { test: "In a transplant recipient with rising creatinine: immunosuppressant level, urine culture, graft ultrasound with Doppler, viral tests and biopsy", shows: "Separates rejection from obstruction, vascular thrombosis, infection and drug toxicity.", node: "graft", claims: ["KID-ESRD-020"] },
     ],
   },
   management: {
     immediate: [
-      { action: "Treat hyperkalaemia and pulmonary oedema as emergencies and arrange urgent dialysis if they do not respond", claims: ["REN-ESRD-020"] },
-      { action: "Suspected line sepsis, peritoneal dialysis peritonitis or an unwell transplant recipient: take cultures, start treatment and contact the renal unit the same day", claims: ["REN-ESRD-020"] },
+      { action: "Treat hyperkalaemia and pulmonary oedema as emergencies and arrange urgent dialysis if they do not respond", claims: ["KID-ESRD-020"] },
+      { action: "Suspected line sepsis, peritoneal dialysis peritonitis or an unwell transplant recipient: take cultures, start treatment and contact the renal unit the same day", claims: ["KID-ESRD-020"] },
     ],
     firstLine: [
-      { action: "Prepare early: education and shared decision about transplant, haemodialysis, peritoneal dialysis or conservative care; form a fistula well before it is needed; assess for transplant, including living donors", claims: ["REN-ESRD-020"] },
-      { action: "Continue managing anaemia, mineral and bone disorder, acidosis, blood pressure and diet (potassium, phosphate, salt and fluid)", claims: ["REN-ESRD-020"] },
-      { action: "Preserve arm veins and protect the fistula arm from cannulas, venepuncture and blood pressure cuffs", claims: ["REN-ESRD-020"] },
+      { action: "Prepare early: education and shared decision about transplant, haemodialysis, peritoneal dialysis or conservative care; form a fistula well before it is needed; assess for transplant, including living donors", claims: ["KID-ESRD-020"] },
+      { action: "Continue managing anaemia, mineral and bone disorder, acidosis, blood pressure and diet (potassium, phosphate, salt and fluid)", claims: ["KID-ESRD-020"] },
+      { action: "Preserve arm veins and protect the fistula arm from cannulas, venepuncture and blood pressure cuffs", claims: ["KID-ESRD-020"] },
     ],
     definitive: [
-      { action: "Kidney transplantation for those fit enough, ideally before dialysis is needed, with lifelong immunosuppression (commonly tacrolimus, mycophenolate and prednisolone)", detail: "Tacrolimus levels are raised by medicines that inhibit its metabolism, such as clarithromycin and azole antifungals, and lowered by enzyme inducers; check before prescribing.", claims: ["REN-ESRD-020"] },
-      { action: "Haemodialysis or peritoneal dialysis, chosen by the patient's preference, home circumstances and medical suitability", claims: ["REN-ESRD-020"] },
+      { action: "Kidney transplantation for those fit enough, ideally before dialysis is needed, with lifelong immunosuppression (commonly tacrolimus, mycophenolate and prednisolone)", detail: "Tacrolimus levels are raised by medicines that inhibit its metabolism, such as clarithromycin and azole antifungals, and lowered by enzyme inducers; check before prescribing.", claims: ["KID-ESRD-020"] },
+      { action: "Haemodialysis or peritoneal dialysis, chosen by the patient's preference, home circumstances and medical suitability", claims: ["KID-ESRD-020"] },
     ],
     escalation: [
-      { action: "Conservative (non-dialytic) management with symptom control and advance care planning for those who choose it or are unlikely to benefit from dialysis; palliative care when dialysis is withdrawn", claims: ["REN-ESRD-020"] },
+      { action: "Conservative (non-dialytic) management with symptom control and advance care planning for those who choose it or are unlikely to benefit from dialysis; palliative care when dialysis is withdrawn", claims: ["KID-ESRD-020"] },
     ],
   },
   reasoning: [
@@ -302,13 +302,13 @@ export const endStageRenalDisease: TopicPage = {
         },
         discriminate: "In similar frail patients followed from the same level of kidney function, how do survival, days at home and symptom burden compare between the two approaches?",
         limits: "Mostly non-randomised data; quality of life is measured inconsistently.",
-        claims: ["REN-ESRD-010", "REN-ESRD-020"],
+        claims: ["KID-ESRD-010", "KID-ESRD-020"],
       },
     ],
   },
   sources: [S.ukGuidance, S.textbook],
   claims: [
-    { id: "REN-ESRD-010", text: "Causes and pathophysiology of kidney failure, uraemic features, biochemical pattern, fluid overload, principles of haemodialysis and peritoneal dialysis (diffusion and ultrafiltration), what dialysis does not replace, complications of dialysis access, transplant rejection and complications of immunosuppression, tacrolimus interactions, cardiovascular mortality, and observational comparisons of dialysis with conservative care. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "REN-ESRD-020", text: "Definition of ESRD as eGFR below 15 or RRT; starting RRT for symptoms or uncontrolled complications; early preparation with education, fistula formation and transplant assessment; transplantation as treatment of choice for suitable patients, pre-emptive where possible; choice between haemodialysis and peritoneal dialysis; conservative management; investigation and same-day renal unit management of peritoneal dialysis peritonitis, line sepsis and graft dysfunction; protection of the fistula arm; indications for urgent dialysis. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "KID-ESRD-010", text: "Causes and pathophysiology of kidney failure, uraemic features, biochemical pattern, fluid overload, principles of haemodialysis and peritoneal dialysis (diffusion and ultrafiltration), what dialysis does not replace, complications of dialysis access, transplant rejection and complications of immunosuppression, tacrolimus interactions, cardiovascular mortality, and observational comparisons of dialysis with conservative care. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "KID-ESRD-020", text: "Definition of ESRD as eGFR below 15 or RRT; starting RRT for symptoms or uncontrolled complications; early preparation with education, fistula formation and transplant assessment; transplantation as treatment of choice for suitable patients, pre-emptive where possible; choice between haemodialysis and peritoneal dialysis; conservative management; investigation and same-day renal unit management of peritoneal dialysis peritonitis, line sepsis and graft dysfunction; protection of the fistula arm; indications for urgent dialysis. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
