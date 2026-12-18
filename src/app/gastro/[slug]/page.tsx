@@ -6,6 +6,7 @@ import { causesOf, topicPages, validateTopic } from "@/content/gastro/topics";
 import TopicView from "@/components/explorer/TopicView";
 import SiteHeader, { SiteFoot } from "@/components/explorer/SiteHeader";
 import Icon from "@/components/explorer/Icon";
+import CausesList from "@/components/explorer/CausesList";
 
 /** Every topic page is built ahead of time, so the page can wait for its params without a loading placeholder. */
 export const instant = false;
@@ -49,7 +50,12 @@ export default async function Page({ params }: PageProps<"/gastro/[slug]">) {
       </a>
       <SiteHeader current="gastro" />
       {topic && problems.length === 0 ? (
-        <TopicView topic={topic} entry={entry} />
+        <>
+          <TopicView topic={topic} entry={entry} />
+          <CausesList
+            causes={causes.map(({ entry: c, via }) => ({ slug: c.slug, name: displayName(c), href: `/gastro/${c.slug}`, via, note: c.hook, study: !!topicPages[c.slug] }))}
+          />
+        </>
       ) : (
         <main id="main" className="wrap" style={{ paddingBlock: "1.5rem 5rem" }}>
           <nav className="crumbs" aria-label="Breadcrumb">

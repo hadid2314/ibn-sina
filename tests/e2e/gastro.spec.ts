@@ -15,9 +15,9 @@ test.describe("gastroenterology explorer", () => {
     await expect(page.getByRole("tab").last()).toHaveText("Curiosity");
   });
 
-  test("an outline topic says it is an outline", async ({ page }) => {
-    await page.goto("/gastro/diarrhoea"); // every gastro condition now has a full page; presentations are still outlines
-    await expect(page.getByRole("heading", { name: "Outline only" })).toBeVisible();
+  test("a gastro presentation has a full study page", async ({ page }) => {
+    await page.goto("/gastro/diarrhoea"); // every gastro condition and presentation now has a full page
+    await expect(page.getByRole("tab", { name: "Mechanism" })).toBeVisible();
   });
 
   test("changing level keeps the section and the mechanism step", async ({ page }) => {
