@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useRef, useState } from "react";
+import { Component, useEffect, useRef, useState, type ReactNode } from "react";
 
 const GlassScene = dynamic(() => import("./GlassScene"), { ssr: false });
 
@@ -11,6 +11,24 @@ function webglAvailable() {
     return Boolean(c.getContext("webgl2") || c.getContext("webgl"));
   } catch {
     return false;
+  }
+}
+
+/**
+ * Catches any failure in the decorative scene (a phone running out of graphics
+ * memory, a lost WebGL context, a chunk that fails to load) so the page itself
+ * keeps working on the plain dark backdrop instead of showing an error screen.
+ */
+class SceneBoundary extends Component<{ children: ReactNode; onFail: () => void }, { failed: boolean }> {
+  state = { failed: false };
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  componentDidCatch() {
+    this.props.onFail();
+  }
+  render() {
+    return this.state.failed ? null : this.props.children;
   }
 }
 
@@ -45,7 +63,11 @@ export default function HeroScene() {
   return (
     <>
       <div ref={box} className={`cine-scene${ready ? " is-ready" : ""}`} aria-hidden="true" data-testid="hero-scene">
-        {gl ? <GlassScene moving={moving} onReady={() => setReady(true)} /> : null}
+        {gl ? (
+          <SceneBoundary onFail={() => setGl(false)}>
+            <GlassScene moving={moving} onReady={() => setReady(true)} onLost={() => setGl(false)} />
+          </SceneBoundary>
+        ) : null}
       </div>
       {gl ? (
         <button type="button" className="cine-motion" onClick={() => setUserPaused(!paused)}>
