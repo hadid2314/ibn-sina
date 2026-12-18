@@ -331,7 +331,7 @@
 .cine-small a { color: var(--ivory); }
 @media (max-width: 900px) {
   .cine-auth { grid-template-columns: 1fr; }
-  .cine-auth-side { position: relative; height: auto; min-height: 46svh; padding-top: 100px; }
+  .cine-auth-side { position: relative; height: auto; min-height: 46svh; padding-top: 152px; }
   .cine-auth-main { border-left: 0; padding-top: 2.5rem; }
 }
 
