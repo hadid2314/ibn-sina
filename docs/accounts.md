@@ -4,7 +4,7 @@
 
 | Route | What it is |
 | --- | --- |
-| `/` | Dark landing page, centred: "Know the why. Master the what.", 3D glass red-cell scene, all 24 systems (hover lights up), "The problem" (screens go dark) with cited sources, placement pal (Patient log), videos coming soon, "Now showing", the method, education-only disclaimer. |
+| `/` | Dark landing page, centred: "Know the what. Master the why.", 3D glass red-cell scene, all 24 systems (hover lights up), "The problem" (screens go dark) with cited sources, placement pal (Patient log), videos coming soon, "Now showing", the method, education-only disclaimer. |
 | `/atlas` | The former home page (specialty list). The explorer header's brand link now goes here. |
 | `/join`, `/signin` | Sign-up and sign-in: Google, Apple, email and password, and an emailed sign-in link. |
 | `/account` | Signed-in reader: email, how they signed in, sign out. |
