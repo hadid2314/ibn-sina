@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { catalogue, displayName, regionLabel, regions } from "@/content/gastro/catalogue";
-import { studySlugs } from "@/content/gastro/topics";
+import { studySlugs } from "@/content/gastro/topics/slugs";
 import type { CatalogueEntry, Region } from "@/content/gastro/types";
 import { useProgress, useToday } from "@/lib/useLocal";
 import { nextTopic, ragLabel, isDue } from "@/lib/progress";

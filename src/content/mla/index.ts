@@ -1,7 +1,7 @@
 import { conditions, presentations, systems, contentMapEdition } from "./contentMap";
 import type { MlaEntry, MlaSystem } from "./types";
 import { getEntry as getGastroEntry } from "@/content/gastro/catalogue";
-import { studySlugs } from "@/content/gastro/topics";
+import { studySlugs } from "@/content/gastro/topics/slugs";
 import { shortNames } from "@/content/systems/names";
 
 export { conditions, presentations, systems, contentMapEdition };
