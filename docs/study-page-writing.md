@@ -71,3 +71,22 @@ general UK teaching and **flagged as unchecked** until a later checking pass. Th
   with no method detail or quantities.
 - Final reply, briefly: the files that pass the check, any slug not completed and why, and a short list of the
   specific numbers or doses included from memory (to be verified later).
+
+## Presentation pages (symptoms, signs, results, situations)
+- Same file location, shape and rules; the slug is the presentation slug from the `presentations` list.
+- Vignette: a patient with the presentation; the question asks what is causing it and what to do first.
+- `mechanism`: start with the normal physiology that produces the symptom or sign (trigger), then branch into the
+  main mechanisms or causes (3 to 5 branches, as `process` steps with verbs), each ending at a finding that tells them
+  apart, plus one or two dangerous complications. 7 to 9 steps in all.
+- `presentation`: what to ask, look for and find; use `presents` only for other presentation slugs.
+- `investigations` and `management`: the first-hour approach, red flags, and when to escalate or refer.
+- `mindMap`: causes grouped by system or mechanism, red flags, key tests.
+- `reasoning`: the same eight steps, with step 5 listing the differential in order of likelihood and danger.
+- `questions`: q1 explains how the symptom arises; q2 recognises the most dangerous cause; q3 to q5 test telling the
+  causes apart, the first investigation and the first management step.
+- Situational presentations (for example fit notes, fitness to drive, death and dying, wellbeing checks): build the
+  `mechanism` as the decision pathway (what triggers the encounter, what must be assessed, the decision points and
+  outcomes, and what goes wrong if missed), keeping the same node kinds. Legal and regulatory points are stated in
+  general terms and attached to the -020 unchecked claim.
+- Safeguarding presentations (child abuse, domestic abuse, elder abuse, sexual abuse): clinical recognition, safe
+  enquiry, documentation, safeguarding referral and support, in general UK terms. No graphic detail.
