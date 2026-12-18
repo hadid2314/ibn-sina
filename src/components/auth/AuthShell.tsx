@@ -20,8 +20,8 @@ export default function AuthShell({ mode }: { mode: "join" | "signin" }) {
           <div className="cine-scrim" aria-hidden="true" />
           <div>
             <h1 id="auth-h">
-              {joining ? "Learn the why," : "Your place"}
-              <span className="hl">{joining ? "not just the what." : "is kept."}</span>
+              {joining ? "Know the what." : "Your place"}
+              <span className="hl">{joining ? "Master the why." : "is kept."}</span>
             </h1>
             <p>
               {joining

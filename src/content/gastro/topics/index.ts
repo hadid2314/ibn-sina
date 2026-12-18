@@ -23,7 +23,7 @@ export const topicPages: Record<string, TopicPage> = Object.fromEntries(
   ].map((t) => [t.slug, t]),
 );
 
-export const studySlugs = Object.keys(topicPages);
+export { studySlugs } from "./slugs";
 
 const presentationSlugs = new Set(mlaPresentations.map((p) => p.slug));
 

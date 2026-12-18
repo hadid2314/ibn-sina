@@ -45,8 +45,8 @@ export default function Landing() {
           <div className="cine-wrap cine-hero-in">
             <p className="cine-eyebrow">The Foundations of Pathophysiology</p>
             <h1 id="hero-h">
-              Know the why.
-              <span className="hl">Master the what.</span>
+              Know the what.
+              <span className="hl">Master the why.</span>
             </h1>
             <p className="cine-lede">
               Every condition on the UKMLA content map, explained from the cell to the bedside. Free, and updated as we go.
