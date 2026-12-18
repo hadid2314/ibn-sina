@@ -68,10 +68,12 @@ function seeded(seed: number) {
   return () => ((s = (s * 16807) % 2147483647) - 1) / 2147483646;
 }
 
-function Cells({ count }: { count: number }) {
+function Cells({ count, light }: { count: number; light: boolean }) {
   const geometry = useMemo(() => cellGeometry(), []);
   const material = useMemo(
     () =>
+      // Phones get the same glass without iridescence and clearcoat, the two
+      // most expensive extras, so the scene fits in their graphics memory.
       new THREE.MeshPhysicalMaterial({
         color: new THREE.Color("#ffe3da"),
         transmission: 1,
@@ -80,14 +82,14 @@ function Cells({ count }: { count: number }) {
         ior: 1.42,
         attenuationColor: new THREE.Color("#9c1426"),
         attenuationDistance: 1.6,
-        clearcoat: 1,
+        clearcoat: light ? 0 : 1,
         clearcoatRoughness: 0.08,
-        iridescence: 0.35,
+        iridescence: light ? 0 : 0.35,
         iridescenceIOR: 1.3,
         specularIntensity: 1,
         envMapIntensity: 1.25,
       }),
-    [],
+    [light],
   );
   const cells = useMemo<Cell[]>(() => {
     const rnd = seeded(7);
@@ -167,14 +169,31 @@ function Parallax({ moving }: { moving: boolean }) {
   return null;
 }
 
-export default function GlassScene({ moving, onReady }: { moving: boolean; onReady?: () => void }) {
+/** Phones and small tablets: touch screens, or narrow windows. */
+function isLightDevice() {
+  return window.matchMedia("(pointer: coarse), (max-width: 760px)").matches;
+}
+
+export default function GlassScene({
+  moving,
+  onReady,
+  onLost,
+}: {
+  moving: boolean;
+  onReady?: () => void;
+  onLost?: () => void;
+}) {
+  const light = useMemo(() => isLightDevice(), []);
   return (
     <Canvas
-      dpr={[1, 1.75]}
+      dpr={light ? 1 : [1, 1.75]}
       frameloop={moving ? "always" : "demand"}
       camera={{ position: [0, 0, 9], fov: 34 }}
-      gl={{ antialias: true, alpha: false, powerPreference: "high-performance" }}
+      gl={{ antialias: !light, alpha: false, powerPreference: light ? "default" : "high-performance" }}
       onCreated={({ gl, camera }) => {
+        // If the browser takes the graphics context back (common on iPhones under
+        // memory pressure), drop the scene and keep the dark backdrop.
+        gl.domElement.addEventListener("webglcontextlost", () => onLost?.(), { once: true });
         gl.toneMapping = THREE.ACESFilmicToneMapping;
         gl.toneMappingExposure = 1.05;
         camera.lookAt(1.2, 0, 0);
@@ -184,9 +203,9 @@ export default function GlassScene({ moving, onReady }: { moving: boolean; onRea
       <color attach="background" args={["#040706"]} />
       <fog attach="fog" args={["#040706", 10, 16]} />
       <Backdrop />
-      <Cells count={16} />
+      <Cells count={light ? 8 : 16} light={light} />
       <Parallax moving={moving} />
-      <Environment resolution={256} frames={1}>
+      <Environment resolution={light ? 64 : 256} frames={1}>
         <Lightformer form="rect" intensity={3} color="#f6d3c0" position={[4, 4, 3]} scale={[6, 2, 1]} />
         <Lightformer form="rect" intensity={1.6} color="#d56a3e" position={[-5, -2, 2]} scale={[4, 6, 1]} />
         <Lightformer form="ring" intensity={2.2} color="#ffffff" position={[0, 0, 8]} scale={3} />
