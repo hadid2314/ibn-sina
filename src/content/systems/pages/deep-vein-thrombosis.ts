@@ -171,35 +171,35 @@ export const deepVeinThrombosis: TopicPage = {
           student: "2 points or more: DVT likely. 1 point or less: DVT unlikely. An alternative diagnosis at least as likely as DVT subtracts 2 points.",
         },
         node: "signs",
-        claims: ["CV-DVT-020"],
+        claims: ["CV-DVT-001"],
       },
-      { test: "D-dimer when DVT is unlikely", shows: "A negative result with a low score makes DVT very unlikely, so no scan is needed. A positive result leads to ultrasound.", node: "tests", claims: ["CV-DVT-020"] },
-      { test: "FBC, renal and liver function, clotting screen", shows: "Baseline before anticoagulation and to guide the choice of medicine.", node: "virchow", claims: ["CV-DVT-020"] },
+      { test: "D-dimer when DVT is unlikely", shows: "A negative result with a low score makes DVT very unlikely, so no scan is needed. A positive result leads to ultrasound.", node: "tests", claims: ["CV-DVT-001"] },
+      { test: "FBC, renal and liver function, clotting screen", shows: "Baseline before anticoagulation and to guide the choice of medicine.", node: "virchow", claims: ["CV-DVT-001"] },
     ],
     confirmatory: [
-      { test: "Proximal leg vein ultrasound", shows: "A vein that will not compress confirms DVT. Offered within 4 hours when DVT is likely; otherwise D-dimer, interim anticoagulation and a scan within 24 hours.", node: "tests", claims: ["CV-DVT-020"] },
+      { test: "Proximal leg vein ultrasound", shows: "A vein that will not compress confirms DVT. Offered within 4 hours when DVT is likely; otherwise D-dimer, interim anticoagulation and a scan within 24 hours.", node: "tests", claims: ["CV-DVT-001"] },
     ],
     definitive: [
-      { test: "Repeat ultrasound 6 to 8 days later if the first scan is negative but the D-dimer is raised and DVT is likely", shows: "Catches a calf clot that has extended since the first scan.", node: "extend", claims: ["CV-DVT-020"] },
-      { test: "Unprovoked DVT: review the history, examine fully and check baseline bloods for an underlying cause", shows: "Looks for undiagnosed cancer. Further imaging is guided by symptoms and signs rather than done routinely.", node: "virchow", claims: ["CV-DVT-020"] },
+      { test: "Repeat ultrasound 6 to 8 days later if the first scan is negative but the D-dimer is raised and DVT is likely", shows: "Catches a calf clot that has extended since the first scan.", node: "extend", claims: ["CV-DVT-001"] },
+      { test: "Unprovoked DVT: review the history, examine fully and check baseline bloods for an underlying cause", shows: "Looks for undiagnosed cancer. NICE advises no further tests for cancer unless there are relevant symptoms or signs.", node: "virchow", claims: ["CV-DVT-001"] },
     ],
   },
   management: {
     immediate: [
-      { action: "Interim therapeutic anticoagulation if the scan or its result will be delayed", claims: ["CV-DVT-020"] },
+      { action: "Interim therapeutic anticoagulation if the scan or its result will be delayed", claims: ["CV-DVT-001"] },
       { action: "Any features of pulmonary embolism or a threatened limb: same-day hospital assessment", claims: ["CV-DVT-020"] },
     ],
     firstLine: [
-      { action: "Confirmed proximal DVT: a direct oral anticoagulant, usually apixaban or rivaroxaban, taking account of renal function, weight, bleeding risk, other medicines and preference", claims: ["CV-DVT-020"] },
-      { action: "If these are unsuitable: low molecular weight heparin followed by dabigatran or edoxaban, or low molecular weight heparin with warfarin", claims: ["CV-DVT-020"] },
+      { action: "Confirmed proximal DVT: a direct oral anticoagulant, usually apixaban or rivaroxaban, taking account of renal function, weight, bleeding risk, other medicines and preference", claims: ["CV-DVT-001"] },
+      { action: "If these are unsuitable: low molecular weight heparin followed by dabigatran or edoxaban, or low molecular weight heparin with warfarin", claims: ["CV-DVT-001"] },
     ],
     definitive: [
-      { action: "Treat for at least 3 months. Provoked DVT: usually stop at 3 months if the provoking factor has gone. Unprovoked DVT: consider continuing, weighing recurrence against bleeding risk", claims: ["CV-DVT-020"] },
+      { action: "Treat for at least 3 months. Provoked DVT: usually stop at 3 months if the provoking factor has gone. Unprovoked DVT: consider continuing, weighing recurrence against bleeding risk", claims: ["CV-DVT-001"] },
       { action: "Pregnancy: low molecular weight heparin, as DOACs and warfarin are avoided", claims: ["CV-DVT-020"] },
     ],
     escalation: [
-      { action: "Symptomatic iliofemoral DVT with a short history and low bleeding risk: consider catheter-directed thrombolysis", claims: ["CV-DVT-020"] },
-      { action: "Anticoagulation contraindicated in proximal DVT: consider a temporary inferior vena cava filter", claims: ["CV-DVT-020"] },
+      { action: "Symptomatic iliofemoral DVT for under 14 days, with good functional status, life expectancy of a year or more and low bleeding risk: consider catheter-directed thrombolysis", claims: ["CV-DVT-001"] },
+      { action: "Anticoagulation contraindicated in proximal DVT: consider a temporary inferior vena cava filter", claims: ["CV-DVT-001"] },
     ],
   },
   reasoning: [
@@ -320,9 +320,10 @@ export const deepVeinThrombosis: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng158, S.ukGuidance, S.textbook],
   claims: [
     { id: "CV-DVT-010", text: "Virchow's triad and risk factors; composition and site of origin of venous thrombi; proximal extension; mechanism of swelling; clinical features used in the Wells score; D-dimer and compression ultrasound; pulmonary embolism; post-thrombotic syndrome; differentials including ruptured Baker's cyst; proposed role of valve-pocket hypoxia. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "CV-DVT-020", text: "Two-level Wells score with a threshold of 2 points; D-dimer when DVT is unlikely; proximal leg vein ultrasound within 4 hours when likely, or interim anticoagulation and a scan within 24 hours; repeat scan at 6 to 8 days after a negative scan with a raised D-dimer; baseline bloods; apixaban or rivaroxaban first, with alternatives; at least 3 months of treatment and longer considered if unprovoked; low molecular weight heparin in pregnancy; assessment for cancer in unprovoked DVT; catheter-directed thrombolysis and vena cava filters in selected cases. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "CV-DVT-001", text: "Two-level Wells score (DVT likely at 2 points or more); proximal leg vein ultrasound within 4 hours when likely, or D-dimer with interim anticoagulation and a scan within 24 hours; repeat scan at 6 to 8 days after a negative scan with a raised D-dimer; D-dimer first when unlikely; baseline bloods; no further cancer tests without symptoms or signs; apixaban or rivaroxaban first, else LMWH then dabigatran or edoxaban, or LMWH with a vitamin K antagonist; at least 3 months, longer considered if unprovoked; catheter-directed thrombolysis for selected iliofemoral DVT under 14 days; vena cava filter if anticoagulation is contraindicated.", source: "nice-ng158", locator: "Recommendations 1.1.1 to 1.9.5 (diagnosis, treatment, duration, thrombolysis, filters)", review: "unreviewed" },
+    { id: "CV-DVT-020", text: "Same-day assessment for features of PE or a threatened limb; LMWH in pregnancy. Not in NICE NG158 and not yet checked against other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

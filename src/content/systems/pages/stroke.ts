@@ -167,10 +167,10 @@ export const stroke: TopicPage = {
         node: "deficit",
         claims: ["NEU-STR-020"],
       },
-      { test: "Immediate non-contrast CT head", shows: "Haemorrhage or its absence, which decides every later step. Early signs of infarction may be subtle or absent.", node: "ct", claims: ["NEU-STR-020"] },
+      { test: "Immediate non-contrast CT head", shows: "Haemorrhage or its absence, which decides every later step. NICE: within 1 hour if thrombolysis or thrombectomy may be indicated, the person is anticoagulated or has a bleeding tendency, GCS is below 13, or there is severe headache, fluctuating symptoms, papilloedema, neck stiffness or fever; otherwise within 24 hours. Early signs of infarction may be subtle or absent.", node: "ct", claims: ["NEU-STR-001"] },
     ],
     confirmatory: [
-      { test: "CT angiography (with perfusion imaging in selected patients)", shows: "A proximal large-vessel occlusion suitable for thrombectomy, and salvageable tissue in those presenting late.", node: "penumbra", claims: ["NEU-STR-020"] },
+      { test: "CT angiography (with perfusion imaging in selected patients)", shows: "A proximal large-vessel occlusion suitable for thrombectomy; CT perfusion (or MRI equivalent) is added beyond 6 hours to show salvageable tissue.", node: "penumbra", claims: ["NEU-STR-001"] },
       { test: "ECG, full blood count, clotting, renal function, lipids, HbA1c", shows: "AF, a contraindication to thrombolysis, and vascular risk.", node: "risk", claims: ["NEU-STR-020"] },
     ],
     definitive: [
@@ -179,18 +179,18 @@ export const stroke: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Emergency transfer to a hyperacute stroke unit; ABCDE; oxygen only if saturations are low; correct hypoglycaemia; nil by mouth until a swallow screen", claims: ["NEU-STR-020"] },
-      { action: "Ischaemic stroke within 4.5 hours of known onset and haemorrhage excluded: intravenous thrombolysis (alteplase or tenecteplase) if there are no contraindications", claims: ["NEU-STR-020"] },
-      { action: "Proximal anterior circulation occlusion on CT angiography: mechanical thrombectomy as soon as possible, with or without thrombolysis", claims: ["NEU-STR-020"] },
-      { action: "Intracerebral haemorrhage: reverse anticoagulation urgently, lower a high systolic blood pressure promptly, and discuss with neurosurgery", claims: ["NEU-STR-020"] },
+      { action: "Emergency transfer to a hyperacute stroke unit; ABCDE; oxygen only if saturation is below 95%; exclude hypoglycaemia and keep glucose 4 to 11 mmol/L; nothing by mouth until a swallow screen", claims: ["NEU-STR-001"] },
+      { action: "Ischaemic stroke within 4.5 hours of known onset and haemorrhage excluded: intravenous thrombolysis (alteplase or tenecteplase) if there are no contraindications, in an organised stroke service; consider lowering blood pressure to 185/110 mmHg or below first", claims: ["NEU-STR-001"] },
+      { action: "Proximal anterior circulation occlusion on CT angiography: thrombectomy as soon as possible within 6 hours (with thrombolysis if eligible), or from 6 to 24 hours if imaging shows salvageable brain; usually NIHSS above 5 and pre-stroke modified Rankin score below 3", claims: ["NEU-STR-001"] },
+      { action: "Intracerebral haemorrhage: reverse warfarin with prothrombin complex concentrate and IV vitamin K; within 6 hours with systolic 150 to 220 mmHg consider rapid lowering to 140 or below (no more than a 60 mmHg fall in the first hour), unless GCS is below 6, there is a structural cause, early surgery or a massive haematoma", claims: ["NEU-STR-001"] },
     ],
     firstLine: [
-      { action: "Ischaemic stroke: aspirin 300 mg daily once haemorrhage is excluded (delayed for 24 hours after thrombolysis), by rectum or tube if the swallow is unsafe", claims: ["NEU-STR-020"] },
+      { action: "Ischaemic stroke: aspirin 300 mg as soon as possible and within 24 hours once haemorrhage is excluded (by rectum or tube if the swallow is unsafe), daily for 2 weeks, then long-term antithrombotic treatment; no routine anticoagulation for acute stroke. Local practice delays aspirin for 24 hours after thrombolysis", claims: ["NEU-STR-001", "NEU-STR-020"] },
       { action: "Stroke unit care: positioning, hydration, glucose and temperature control, intermittent pneumatic compression for immobile patients, early mobilisation and therapy", claims: ["NEU-STR-020"] },
     ],
     definitive: [
       { action: "Secondary prevention: long-term clopidogrel after about two weeks of aspirin, or an anticoagulant instead if AF is present (timing set by infarct size); high-intensity statin; blood pressure control; lifestyle change", claims: ["NEU-STR-020"] },
-      { action: "Carotid endarterectomy for significant symptomatic carotid stenosis in a person who has recovered well", claims: ["NEU-STR-020"] },
+      { action: "Urgent carotid endarterectomy for symptomatic stenosis of 50 to 99% (NASCET) or 70 to 99% (ECST) after a non-disabling stroke or TIA, with best medical treatment", claims: ["NEU-STR-001"] },
       { action: "Multidisciplinary rehabilitation: physiotherapy, occupational therapy, speech and language therapy, mood and cognition screening, early supported discharge", claims: ["NEU-STR-020"] },
     ],
     escalation: [
@@ -303,9 +303,10 @@ export const stroke: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng128, S.ukGuidance, S.textbook],
   claims: [
     { id: "NEU-STR-010", text: "Cerebral arterial supply and autoregulation, causes of ischaemic stroke and intracerebral haemorrhage and their approximate proportions, the ischaemic core and penumbra, clinical syndromes by vascular territory, stroke mimics, dysphagia and aspiration, and cerebral oedema after large infarcts. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "NEU-STR-001", text: "Over 16s: exclude hypoglycaemia; non-enhanced CT immediately (within 1 hour) if thrombolysis or thrombectomy indicated, anticoagulated, bleeding tendency, GCS below 13, progressive or fluctuating symptoms, papilloedema, neck stiffness, fever or severe headache, otherwise within 24 hours; CT angiography if thrombectomy possible, plus perfusion beyond 6 hours. Thrombolysis (alteplase or tenecteplase, per technology appraisals) within 4.5 hours with haemorrhage excluded; consider BP 185/110 or lower before thrombolysis. Thrombectomy within 6 hours for proximal anterior occlusion (with thrombolysis if eligible), 6 to 24 hours if salvageable tissue; select NIHSS above 5 and mRS below 3. Aspirin 300 mg within 24 hours once haemorrhage excluded, daily for 2 weeks; no routine anticoagulation. Oxygen only if saturation below 95%; glucose 4 to 11 mmol/L. ICH: reverse warfarin with PCC and IV vitamin K; consider rapid BP lowering if within 6 hours and systolic 150 to 220 (target 140 or lower, fall no more than 60 mmHg in 1 hour), not if GCS below 6, structural cause, early surgery or massive haematoma. Swallow screen before oral intake. Urgent endarterectomy for 50 to 99% NASCET (70 to 99% ECST) symptomatic stenosis. Consider decompressive hemicraniectomy within 48 hours for malignant MCA infarction meeting criteria.", source: "nice-ng128", locator: "Recommendations 1.1.2, 1.2.4, 1.3.2, 1.3.3, 1.4.1, 1.4.5 to 1.4.9, 1.4.12, 1.4.16, 1.5.1, 1.5.2, 1.5.4 to 1.5.7, 1.5.10, 1.6.1, 1.9.5", review: "unreviewed" },
     { id: "NEU-STR-020", text: "Recognition scores and glucose check; immediate non-contrast CT head and CT angiography; thrombolysis within 4.5 hours of onset; thrombectomy for proximal large-vessel occlusion; aspirin 300 mg after haemorrhage is excluded and delayed 24 hours after thrombolysis, then long-term clopidogrel or anticoagulation for atrial fibrillation; statin and blood pressure control; reversal of anticoagulation and blood pressure lowering in haemorrhage; swallow screening and stroke unit care; carotid endarterectomy; decompressive hemicraniectomy. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
