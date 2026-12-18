@@ -169,9 +169,21 @@ function Parallax({ moving }: { moving: boolean }) {
   return null;
 }
 
-/** Phones and small tablets: touch screens, or narrow windows. */
+/** Graphics drawn by the processor instead of a graphics card (no GPU, or one that is blocked). */
+function softwareRenderer() {
+  try {
+    const gl = document.createElement("canvas").getContext("webgl");
+    const info = gl?.getExtension("WEBGL_debug_renderer_info");
+    const name = info && gl ? String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL)) : "";
+    return /swiftshader|llvmpipe|software/i.test(name);
+  } catch {
+    return false;
+  }
+}
+
+/** Phones, small tablets and machines without a usable graphics card get the lighter scene. */
 function isLightDevice() {
-  return window.matchMedia("(pointer: coarse), (max-width: 760px)").matches;
+  return window.matchMedia("(pointer: coarse), (max-width: 760px)").matches || softwareRenderer();
 }
 
 export default function GlassScene({
