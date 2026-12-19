@@ -167,15 +167,15 @@ export const familyHistoryOfPossibleGeneticDisorder: TopicPage = {
           student: "Identifies inheritance pattern and red flags; confirm relatives' diagnoses (with their consent) where possible.",
         },
         node: "pedigree",
-        claims: ["GEP-FHX-020"],
+        claims: ["GEP-FHX-001", "GEP-FHX-020"],
       },
       { test: "Targeted tests in the patient where relevant: lipid profile, ECG, blood count and haemoglobinopathy screen", shows: "Familial hypercholesterolaemia, inherited cardiac conditions, carrier states.", node: "ad", claims: ["GEP-FHX-020"] },
     ],
     confirmatory: [
-      { test: "Clinical genetics or specialist familial service assessment (familial cancer, inherited cardiac conditions, lipid clinic)", shows: "Risk estimate and eligibility for genetic testing.", node: "pedigree", claims: ["GEP-FHX-020"] },
+      { test: "Clinical genetics or specialist familial service assessment (familial cancer, inherited cardiac conditions, lipid clinic)", shows: "Risk estimate and eligibility for genetic testing.", node: "pedigree", claims: ["GEP-FHX-001", "GEP-FHX-020"] },
     ],
     definitive: [
-      { test: "Diagnostic genetic test in an affected relative, then predictive or carrier testing in the patient after counselling", shows: "Whether the patient carries the family variant.", node: "test", claims: ["GEP-FHX-020"] },
+      { test: "Diagnostic genetic test in an affected relative, then predictive or carrier testing in the patient after counselling", shows: "Whether the patient carries the family variant.", node: "test", claims: ["GEP-FHX-001", "GEP-FHX-020"] },
     ],
   },
   management: {
@@ -183,8 +183,8 @@ export const familyHistoryOfPossibleGeneticDisorder: TopicPage = {
       { action: "Assess any current symptoms on their own merits (for example a breast lump or exertional syncope) and refer urgently if needed, regardless of genetic status", claims: ["GEP-FHX-020"] },
     ],
     firstLine: [
-      { action: "Refer to clinical genetics or the relevant specialist familial service when the pedigree suggests a single-gene condition; reassure and give general advice when it suggests common clustering", claims: ["GEP-FHX-020"] },
-      { action: "Pre-test counselling: what the test can and cannot show, implications for relatives, insurance and employment questions, and the right to decline", claims: ["GEP-FHX-020"] },
+      { action: "Refer to clinical genetics or the relevant specialist familial service when the pedigree suggests a single-gene condition; reassure and give general advice when it suggests common clustering", claims: ["GEP-FHX-001", "GEP-FHX-020"] },
+      { action: "Pre-test counselling: what the test can and cannot show, implications for relatives, insurance and employment questions, and the right to decline", claims: ["GEP-FHX-001", "GEP-FHX-020"] },
     ],
     definitive: [
       { action: "Carriers: condition-specific surveillance and prevention (for example enhanced breast screening or risk-reducing surgery, colonoscopy, lipid-lowering treatment, cardiac surveillance), and reproductive options", claims: ["GEP-FHX-020"] },
@@ -298,9 +298,10 @@ export const familyHistoryOfPossibleGeneticDisorder: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cg164, S.ukGuidance, S.textbook],
   claims: [
     { id: "GEP-FHX-010", text: "Mendelian inheritance patterns and recurrence risks (autosomal dominant, autosomal recessive, X-linked recessive) and multifactorial clustering; examples including BRCA1/2, Lynch syndrome, familial hypercholesterolaemia, inherited cardiac conditions, Huntington disease, cystic fibrosis, haemoglobinopathies, Duchenne muscular dystrophy and haemophilia; pedigree red flags; penetrance and expressivity; uninformative negative results; harms of unsupported testing; modifiers of penetrance. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "GEP-FHX-001", text: "NICE CG164 (familial breast cancer, women and men): take a first- and second-degree family history (maternal and paternal) in primary care, third-degree in secondary and genetic clinics, including ages at diagnosis, tumour sites, bilateral or multiple cancers and Jewish ancestry. Care stays in primary care with standard written information if only 1 first- or second-degree relative had breast cancer over 40 and there are no extra features (bilateral or male breast cancer, ovarian cancer, Jewish ancestry, sarcoma under 45, glioma or childhood adrenocortical carcinoma, multiple young cancers, 2 or more paternal relatives). Refer to secondary care for, for example, 1 first-degree female relative under 40, any first-degree male relative, 2 first-degree relatives, breast plus ovarian cancer in the family, or 3 relatives at any age; refer directly to genetics when a BRCA1, BRCA2 or TP53 mutation is known. Use a validated carrier probability tool (CanRisk/BOADICEA or Manchester score). Genetic testing: pre-test counselling (preferably 2 sessions) by a trained professional, explain what positive, negative and uncertain results mean, test an affected relative first where possible, offered when carrier probability is 10% or more.", source: "nice-cg164", locator: "Recommendations 1.1.1 to 1.1.21, 1.3.1 to 1.3.8, 1.5.1 to 1.5.11", review: "unreviewed" },
     { id: "GEP-FHX-020", text: "Three-generation pedigree and confirmation of diagnoses; targeted tests (lipids, ECG, haemoglobinopathy screen); referral to clinical genetics or specialist familial services; testing an affected relative first; pre-test counselling and informed consent for predictive testing; condition-specific surveillance, prevention and reproductive options for carriers; cascade testing with confidentiality; deferring testing of children for adult-onset conditions; assessing current symptoms on their own merits. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

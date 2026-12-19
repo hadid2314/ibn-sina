@@ -197,9 +197,9 @@ export const bronchopulmonaryDysplasiaChronicLungDiseaseOfPrematurity: TopicPage
       { action: "Acute deterioration: look for infection, aspiration, airway collapse, a shunt or pulmonary hypertensive crisis and treat the cause", claims: ["PAED-BPD-020"] },
     ],
     firstLine: [
-      { action: "Prevention from birth: antenatal corticosteroids for threatened preterm labour, surfactant for respiratory distress syndrome, early nasal CPAP or high-flow in place of mechanical ventilation where possible, volume-targeted ventilation when needed, and caffeine", claims: ["PAED-BPD-020"] },
+      { action: "Prevention from birth: antenatal corticosteroids for threatened preterm labour, surfactant for respiratory distress syndrome, early nasal CPAP or high-flow in place of mechanical ventilation where possible, volume-targeted ventilation when needed, and caffeine", claims: ["PAED-BPD-001", "PAED-BPD-020"] },
       { action: "Nutrition: energy-dense feeds, breast milk with fortification where used, and treatment of reflux or unsafe swallowing", claims: ["PAED-BPD-020"] },
-      { action: "Gradual weaning of support, guided by saturations, work of breathing and growth", claims: ["PAED-BPD-020"] },
+      { action: "Gradual weaning of support, guided by saturations, work of breathing and growth", claims: ["PAED-BPD-001", "PAED-BPD-020"] },
     ],
     definitive: [
       { action: "Discharge planning with a multidisciplinary team: home oxygen with parent training, community nursing and follow-up; the oxygen is weaned as the lungs grow", claims: ["PAED-BPD-020"] },
@@ -207,7 +207,7 @@ export const bronchopulmonaryDysplasiaChronicLungDiseaseOfPrematurity: TopicPage
       { action: "Neurodevelopmental and growth follow-up for all very preterm infants", claims: ["PAED-BPD-020"] },
     ],
     escalation: [
-      { action: "Infants who cannot be weaned from the ventilator: a specialist may give a short, low-dose course of systemic corticosteroid (dexamethasone) after weighing the benefit against the risk to neurodevelopment, and discussing it with the parents", claims: ["PAED-BPD-020"] },
+      { action: "Infants who cannot be weaned from the ventilator: a specialist may give a short, low-dose course of systemic corticosteroid (dexamethasone) after weighing the benefit against the risk to neurodevelopment, and discussing it with the parents", claims: ["PAED-BPD-001", "PAED-BPD-020"] },
       { action: "Diuretics are used in selected infants with fluid-sensitive lung disease; pulmonary hypertension needs specialist cardiac and respiratory management; a few need long-term ventilation", claims: ["PAED-BPD-020"] },
     ],
   },
@@ -317,9 +317,10 @@ export const bronchopulmonaryDysplasiaChronicLungDiseaseOfPrematurity: TopicPage
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng124, S.ukGuidance, S.textbook],
   claims: [
     { id: "PAED-BPD-010", text: "Stages of fetal lung development, surfactant deficiency, injury from ventilation, oxygen and infection, inflammation and disordered repair, arrested alveolar and vascular development in modern bronchopulmonary dysplasia, clinical and radiological features, faltering growth, pulmonary hypertension, vulnerability to viral infection and later wheeze, and the balance of lung benefit and neurodevelopmental risk with postnatal corticosteroids. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "PAED-BPD-001", text: "NICE NG124: risk factors for bronchopulmonary dysplasia (BPD) in babies born before 32 weeks include lower gestational age and birthweight, small for gestational age, male sex, admission temperature below 35 °C, invasive ventilation within 24 hours, sepsis, formula feeding, surfactant and treated PDA (the last two reflect severity); CPR at birth adds risk before 30 weeks. Use CPAP rather than invasive ventilation for stabilisation where appropriate; give surfactant to babies needing invasive ventilation, by a minimally invasive technique if not ventilated; nasal CPAP or high-flow for non-invasive support; volume-targeted synchronised ventilation if invasive ventilation is needed; no routine inhaled nitric oxide. Consider dexamethasone from 8 days of age for babies still ventilated, discussing benefits (less BPD) and harms with parents; not with NSAIDs; monitor blood pressure. Routine caffeine citrate for babies born at or before 30 weeks, started early (ideally before day 3); do not treat a PDA unless it causes a significant clinical problem.", source: "nice-ng124", locator: "Recommendations 1.1.1, 1.2.1 to 1.2.10, 1.3.1 to 1.3.9", review: "unreviewed" },
     { id: "PAED-BPD-020", text: "Definition by need for oxygen or respiratory support at 36 weeks' postmenstrual age; saturation monitoring, chest X-ray, blood gas, echocardiography and overnight oximetry; prevention with antenatal corticosteroids, surfactant, non-invasive support, volume-targeted ventilation and caffeine; oxygen saturation targets; nutrition; selective postnatal dexamethasone and diuretics; home oxygen and discharge planning; immunisation on schedule and RSV immunoprophylaxis; follow-up. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
