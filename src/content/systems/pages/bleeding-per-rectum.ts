@@ -184,7 +184,7 @@ export const bleedingPerRectum: TopicPage = {
       { test: "FBC, ferritin, U&E, LFT, clotting, group and crossmatch", shows: "Blood loss, chronicity, upper GI clue from urea, liver disease and coagulopathy.", node: "labs", claims: ["GIP-BPR-020"] },
     ],
     confirmatory: [
-      { test: "Faecal immunochemical test (FIT) in primary care when cancer is possible", shows: "Occult blood; a positive result (at or above 10 micrograms of haemoglobin per gram of faeces) supports suspected-cancer referral.", node: "labs", claims: ["GIP-BPR-020"] },
+      { test: "Faecal immunochemical test (FIT) in primary care when cancer is possible", shows: "Occult blood; a positive result (at or above 10 micrograms of haemoglobin per gram of faeces) supports suspected-cancer referral.", node: "labs", claims: ["GIP-BPR-001"] },
       { test: "CT angiography in an unstable patient", shows: "Locates active bleeding for embolisation.", node: "diverticular", claims: ["GIP-BPR-020"] },
     ],
     definitive: [
@@ -204,7 +204,7 @@ export const bleedingPerRectum: TopicPage = {
       { action: "Treat the source: radiological embolisation, endoscopic therapy, banding of haemorrhoids, colitis treatment, or cancer pathway", claims: ["GIP-BPR-020"] },
     ],
     escalation: [
-      { action: "Ongoing bleeding despite embolisation or endoscopy: surgery; suspected cancer features: urgent suspected-cancer referral", claims: ["GIP-BPR-020"] },
+      { action: "Ongoing bleeding despite embolisation or endoscopy: surgery; suspected cancer features: urgent suspected-cancer referral", claims: ["GIP-BPR-001", "GIP-BPR-020"] },
     ],
   },
   reasoning: [
@@ -314,9 +314,10 @@ export const bleedingPerRectum: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng12, S.ukGuidance, S.textbook],
   claims: [
     { id: "GIP-BPR-010", text: "Blood supply of the colon and anal canal; the dentate line and pain; mechanisms and patterns of haemorrhoidal, fissure, diverticular, angiodysplasia, neoplastic, inflammatory and ischaemic bleeding; colour of blood by level; raised urea with upper GI bleeding; shock and the effect of anticoagulants; diverticular bleeding recurrence. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "GIP-BPR-001", text: "NICE NG12 (read 2026-12-19): offer quantitative FIT to guide referral for suspected colorectal cancer in adults with an abdominal mass, change in bowel habit, iron-deficiency anaemia, age 40 and over with unexplained weight loss and abdominal pain, under 50 with rectal bleeding and unexplained abdominal pain or weight loss, 50 and over with unexplained rectal bleeding, abdominal pain or weight loss, or 60 and over with anaemia even without iron deficiency, even after a previous negative screening FIT. Refer on a suspected cancer pathway if FIT is at least 10 micrograms haemoglobin per gram of faeces; safety-net below 10 and do not delay referral if concern persists. Consider referral for a rectal mass, and for an unexplained anal mass or ulceration, without FIT.", source: "nice-ng12", locator: "Recommendations 1.3.1 to 1.3.6", review: "unreviewed" },
     { id: "GIP-BPR-020", text: "Observations and shock index; examination including digital rectal examination; FBC, ferritin, U&E, clotting and crossmatch; FIT with a positive result at or above 10 micrograms of haemoglobin per gram of faeces supporting suspected-cancer referral; risk scoring of stable bleeds; CT angiography for unstable bleeding; colonoscopy and upper GI endoscopy; restrictive transfusion and major haemorrhage protocol; withholding and reversing anticoagulation; conservative and topical treatment of haemorrhoids and fissure; embolisation, endoscopic therapy and surgery. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

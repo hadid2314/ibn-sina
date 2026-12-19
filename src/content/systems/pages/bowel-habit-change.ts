@@ -167,7 +167,7 @@ export const bowelHabitChange: TopicPage = {
     ],
     labs: [
       { text: "Iron deficiency anaemia", node: "redflags", presents: ["anaemia-presentation"] },
-      { text: "Positive FIT or raised calprotectin", node: "faecal", claims: ["GIP-BHC-020"] },
+      { text: "Positive FIT or raised calprotectin", node: "faecal", claims: ["GIP-BHC-001", "GIP-BHC-020"] },
       { text: "Positive tissue transglutaminase antibodies", node: "faecal" },
     ],
   },
@@ -185,7 +185,7 @@ export const bowelHabitChange: TopicPage = {
       { test: "FBC, ferritin, CRP, U&E, LFT, calcium, TFT, coeliac serology", shows: "Anaemia, inflammation, metabolic and thyroid causes, coeliac disease.", node: "faecal", claims: ["GIP-BHC-020"] },
     ],
     confirmatory: [
-      { test: "FIT", shows: "Occult blood to triage colorectal cancer risk in primary care.", node: "faecal", claims: ["GIP-BHC-020"] },
+      { test: "FIT", shows: "Occult blood to triage colorectal cancer risk in primary care.", node: "faecal", claims: ["GIP-BHC-001"] },
       { test: "Faecal calprotectin in younger adults when IBS or inflammatory bowel disease is being considered", shows: "Raised in intestinal inflammation.", node: "inflammation", claims: ["GIP-BHC-020"] },
       { test: "Stool culture and microscopy if acute or travel-related", shows: "Infection.", node: "inflammation", claims: ["GIP-BHC-020"] },
     ],
@@ -195,7 +195,7 @@ export const bowelHabitChange: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Red flags (rectal bleeding, iron deficiency anaemia, mass, weight loss, positive FIT): urgent suspected-cancer referral", claims: ["GIP-BHC-020"] },
+      { action: "Red flags (rectal bleeding, iron deficiency anaemia, mass, weight loss, positive FIT): urgent suspected-cancer referral", claims: ["GIP-BHC-001", "GIP-BHC-020"] },
     ],
     firstLine: [
       { action: "Stop or change causative medicines; treat thyroid disease, hypercalcaemia or infection", claims: ["GIP-BHC-020"] },
@@ -316,9 +316,10 @@ export const bowelHabitChange: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng12, S.ukGuidance, S.textbook],
   claims: [
     { id: "GIP-BHC-010", text: "Colonic water absorption and transit; structural, inflammatory, malabsorptive, functional, endocrine and drug causes of altered bowel habit; red flags for organic disease; pathophysiology of IBS and coeliac diarrhoea; complications of colorectal cancer and colitis. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "GIP-BHC-001", text: "NICE NG12 (read 2026-12-19): offer quantitative FIT to guide referral for suspected colorectal cancer in adults with a change in bowel habit, an abdominal mass, iron-deficiency anaemia, age 40 and over with unexplained weight loss and abdominal pain, rectal bleeding with abdominal pain or weight loss under 50, any of rectal bleeding, abdominal pain or weight loss at 50 and over, or anaemia at 60 and over. Refer on a suspected cancer pathway if FIT is at least 10 micrograms haemoglobin per gram of faeces; safety-net results below 10 and refer anyway if strong concern persists.", source: "nice-ng12", locator: "Recommendations 1.3.1 to 1.3.3", review: "unreviewed" },
     { id: "GIP-BHC-020", text: "History, medicine review, abdominal and rectal examination; FBC, ferritin, CRP, U&E, LFT, calcium, TFT and coeliac serology; FIT for cancer triage; faecal calprotectin in younger adults; stool culture if acute; colonoscopy or CT colonography; urgent suspected-cancer referral for red flags or positive FIT; IBS as a positive diagnosis with dietary and symptom-directed treatment; coeliac confirmation by biopsy before a gluten-free diet; same-day assessment for obstruction or severe colitis. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

@@ -181,7 +181,7 @@ export const breastLump: TopicPage = {
         node: "benignsign",
         claims: ["BRP-LMP-020"],
       },
-      { test: "Urgent suspected cancer referral to a breast clinic when the lump is unexplained or suspicious", shows: "Gives same-visit triple assessment at a one-stop clinic.", node: "malsign", claims: ["BRP-LMP-020"] },
+      { test: "Urgent suspected cancer referral to a breast clinic when the lump is unexplained or suspicious", shows: "Gives same-visit triple assessment at a one-stop clinic.", node: "malsign", claims: ["BRP-LMP-001"] },
     ],
     confirmatory: [
       { test: "Ultrasound (first imaging in younger women); mammography plus ultrasound in older women", shows: "Solid or cystic; benign or suspicious features; axillary nodes.", node: "triple", claims: ["BRP-LMP-020"] },
@@ -193,7 +193,7 @@ export const breastLump: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Take a focused history and examine both breasts and axillae; refer urgently to a breast clinic if the lump is unexplained or has suspicious features", claims: ["BRP-LMP-020"] },
+      { action: "Take a focused history and examine both breasts and axillae; refer urgently to a breast clinic if the lump is unexplained or has suspicious features", claims: ["BRP-LMP-001", "BRP-LMP-020"] },
       { action: "Suspected abscess with systemic illness: same-day surgical or breast assessment for drainage and antibiotics", claims: ["BRP-LMP-020"] },
     ],
     firstLine: [
@@ -314,9 +314,10 @@ export const breastLump: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng12, S.ukGuidance, S.textbook],
   claims: [
     { id: "BRP-LMP-010", text: "Breast terminal duct lobular unit structure and hormonal responsiveness; mechanisms and clinical features of fibroadenoma, phyllodes tumour, cysts, fat necrosis, abscess and invasive carcinoma; skin tethering and peau d'orange; lymphatic and haematogenous spread; hormonal dependence of fibroadenoma and stromal mutations in fibroepithelial lesions. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "BRP-LMP-001", text: "NICE NG12 (read 2026-12-19): refer on a suspected cancer pathway for breast cancer at 30 and over with an unexplained breast lump with or without pain, or at 50 and over with discharge, retraction or other concerning change in one nipple only; consider suspected cancer referral for skin changes suggesting breast cancer or an unexplained axillary lump at 30 and over; consider non-urgent referral under 30 with an unexplained breast lump.", source: "nice-ng12", locator: "Recommendations 1.4.1 to 1.4.3", review: "unreviewed" },
     { id: "BRP-LMP-020", text: "Bilateral breast and axillary examination; urgent suspected cancer referral for an unexplained or suspicious lump; one-stop triple assessment with ultrasound in younger women and mammography plus ultrasound in older women; image-guided core biopsy and cyst aspiration; multidisciplinary review and staging; management of fibroadenoma, cysts and abscess; multidisciplinary cancer treatment by stage and receptor status; genetic referral for significant family history. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

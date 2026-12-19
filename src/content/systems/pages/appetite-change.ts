@@ -182,7 +182,7 @@ export const appetiteChange: TopicPage = {
       { test: "FBC, ferritin, U&E, LFT, calcium, CRP, TSH, glucose and HbA1c", shows: "Anaemia, organ failure, hypercalcaemia, thyroid disease and diabetes.", node: "bloods", claims: ["GIP-APP-020"] },
     ],
     confirmatory: [
-      { test: "Targeted tests: chest X-ray, HIV test, coeliac serology, depression screening questions", shows: "Infection, lung cancer, malabsorption and mood disorder.", node: "cytokines", claims: ["GIP-APP-020"] },
+      { test: "Targeted tests: chest X-ray, HIV test, coeliac serology, depression screening questions", shows: "Infection, lung cancer, malabsorption and mood disorder.", node: "cytokines", claims: ["GIP-APP-001", "GIP-APP-020"] },
     ],
     definitive: [
       { test: "Upper GI endoscopy or CT when red flags are present", shows: "Upper gastrointestinal and other cancers.", node: "gut", claims: ["GIP-APP-020"] },
@@ -190,7 +190,7 @@ export const appetiteChange: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Look for red flags: weight loss with dysphagia, upper abdominal mass, anaemia, persistent vomiting; refer on the urgent suspected-cancer pathway when present", claims: ["GIP-APP-020"] },
+      { action: "Look for red flags: weight loss with dysphagia, upper abdominal mass, anaemia, persistent vomiting; refer on the urgent suspected-cancer pathway when present", claims: ["GIP-APP-001", "GIP-APP-020"] },
     ],
     firstLine: [
       { action: "Treat the cause and stop or change medicines that alter appetite where possible", claims: ["GIP-APP-020"] },
@@ -310,9 +310,10 @@ export const appetiteChange: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng12, S.ukGuidance, S.textbook],
   claims: [
     { id: "GIP-APP-010", text: "Hypothalamic regulation of appetite (ghrelin, leptin, insulin, gut peptides, NPY/AgRP and POMC neurones); cytokine-mediated anorexia and cancer cachexia; gastrointestinal, psychological, endocrine, metabolic and drug causes of reduced and increased appetite; malnutrition and refeeding syndrome physiology. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "GIP-APP-001", text: "NICE NG12 (read 2026-12-19): unexplained appetite loss is a symptom of several cancers (lung, oesophageal, stomach, colorectal, pancreatic, bladder, renal); assess for additional symptoms and signs, and offer urgent investigation, a suspected cancer pathway referral or a non-specific symptoms pathway referral. At 40 and over, appetite loss counts towards an urgent chest X-ray for lung cancer (with one other symptom, or alone if they have ever smoked).", source: "nice-ng12", locator: "Recommendations 1.13.3, 1.1.2", review: "unreviewed" },
     { id: "GIP-APP-020", text: "History with collateral, medicine review, serial weight and nutritional screening (for example MUST); initial bloods FBC, ferritin, U&E, LFT, calcium, CRP, TSH, glucose and HbA1c; targeted chest X-ray, HIV, coeliac serology and mood screening; endoscopy or CT and urgent suspected-cancer referral for red flags; dietetic support; cautious refeeding with electrolyte monitoring and thiamine; eating disorder referral. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

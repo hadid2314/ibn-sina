@@ -179,7 +179,7 @@ export const haemoptysis: TopicPage = {
   },
   investigations: {
     initial: [
-      { test: "Chest radiograph", shows: "Mass, cavity, consolidation or diffuse shadowing; may be normal.", node: "film", claims: ["RSP-HMP-020"] },
+      { test: "Chest radiograph", shows: "Mass, cavity, consolidation or diffuse shadowing; may be normal.", node: "film", claims: ["RSP-HMP-001", "RSP-HMP-020"] },
       { test: "Bloods: FBC, clotting, group and save, U&E, CRP", shows: "Blood loss, coagulopathy or anticoagulant effect, renal involvement, infection.", node: "massive", claims: ["RSP-HMP-020"] },
       { test: "Urinalysis", shows: "Blood and protein suggest a pulmonary-renal syndrome.", node: "vascular", claims: ["RSP-HMP-020"] },
       { test: "Oxygen saturation and, if unwell, arterial blood gas", shows: "Severity of gas exchange impairment.", node: "massive", claims: ["RSP-HMP-020"] },
@@ -207,7 +207,7 @@ export const haemoptysis: TopicPage = {
       { action: "Stop anticoagulants and correct clotting; tranexamic acid is commonly used", claims: ["RSP-HMP-020"] },
     ],
     firstLine: [
-      { action: "Stable patient aged 40 or over with unexplained haemoptysis, or with cancer risk factors: refer on the suspected lung cancer pathway", claims: ["RSP-HMP-020"] },
+      { action: "Stable patient aged 40 or over with unexplained haemoptysis, or with cancer risk factors: refer on the suspected lung cancer pathway", claims: ["RSP-HMP-001", "RSP-HMP-020"] },
       { action: "Treat the cause: antibiotics for infection, anticoagulation for PE once bleeding is judged acceptable, anti-tuberculous therapy with isolation for TB", claims: ["RSP-HMP-020"] },
     ],
     definitive: [
@@ -325,9 +325,10 @@ export const haemoptysis: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng12, S.ukGuidance, S.textbook],
   claims: [
     { id: "RSP-HMP-010", text: "Bronchial and pulmonary circulations; mucosal, neoplastic, destructive, vascular and immune mechanisms of haemoptysis; distinguishing haemoptysis from haematemesis; examination clues; chest radiograph findings and limitations; massive haemoptysis and asphyxiation; cryptogenic haemoptysis. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "RSP-HMP-001", text: "NICE NG12 (read 2026-12-19): refer on a suspected cancer pathway for lung cancer if the chest X-ray suggests lung cancer or the person is 40 or over with unexplained haemoptysis; offer an urgent direct access chest X-ray at 40 and over with 2 or more unexplained symptoms (cough, fatigue, breathlessness, chest pain, weight loss, appetite loss), or 1 or more if they have ever smoked; consider one at 40 and over for persistent or recurrent chest infection, clubbing, supraclavicular or persistent cervical lymphadenopathy, chest signs of lung cancer or thrombocytosis.", source: "nice-ng12", locator: "Recommendations 1.1.1 to 1.1.3", review: "unreviewed" },
     { id: "RSP-HMP-020", text: "Chest radiograph, bloods, urinalysis and oxygen assessment; contrast CT or CT pulmonary angiography; sputum testing for TB; bronchoscopy; ANCA and anti-GBM testing; suspected lung cancer pathway referral for unexplained haemoptysis at age 40 or over; massive haemoptysis care with bleeding side down, oxygen, access, crossmatch, reversal of anticoagulation and tranexamic acid; treating the cause; bronchial artery embolisation; airway protection, bronchoscopy and surgery. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

@@ -181,10 +181,10 @@ export const weightLoss: TopicPage = {
         claims: ["GIP-WTLS-020"],
       },
       { test: "FBC, U&E, LFTs, calcium, glucose or HbA1c, TSH, CRP or ESR, coeliac serology, urinalysis", shows: "Diabetes, thyroid disease, inflammation, anaemia, hypercalcaemia, liver or kidney disease, coeliac disease.", node: "labs", claims: ["GIP-WTLS-020"] },
-      { test: "Chest X-ray", shows: "Lung cancer, tuberculosis, lymphadenopathy.", node: "catabolic", claims: ["GIP-WTLS-020"] },
+      { test: "Chest X-ray", shows: "Lung cancer, tuberculosis, lymphadenopathy.", node: "catabolic", claims: ["GIP-WTLS-001", "GIP-WTLS-020"] },
     ],
     confirmatory: [
-      { test: "Targeted tests: OGD for dysphagia or upper GI symptoms, faecal immunochemical test (FIT) or colonoscopy for lower GI features, HIV test, PSA after counselling, ultrasound", shows: "The suspected cause guided by symptoms and baseline results.", node: "catabolic", claims: ["GIP-WTLS-020"] },
+      { test: "Targeted tests: OGD for dysphagia or upper GI symptoms, faecal immunochemical test (FIT) or colonoscopy for lower GI features, HIV test, PSA after counselling, ultrasound", shows: "The suspected cause guided by symptoms and baseline results.", node: "catabolic", claims: ["GIP-WTLS-001", "GIP-WTLS-020"] },
     ],
     definitive: [
       { test: "CT chest, abdomen and pelvis and biopsy of any lesion", shows: "Occult malignancy and staging when red flags or abnormal results point to cancer.", node: "catabolic", claims: ["GIP-WTLS-020"] },
@@ -200,7 +200,7 @@ export const weightLoss: TopicPage = {
       { action: "Dietitian review; food fortification and oral nutritional supplements; address social, dental and access-to-food problems", claims: ["GIP-WTLS-020"] },
     ],
     definitive: [
-      { action: "Cancer: refer on the suspected cancer pathway that matches the symptoms; MDT-led treatment", claims: ["GIP-WTLS-020"] },
+      { action: "Cancer: refer on the suspected cancer pathway that matches the symptoms; MDT-led treatment", claims: ["GIP-WTLS-001"] },
       { action: "No cause after appropriate tests: arrange planned follow-up with repeat weights rather than open-ended scanning", claims: ["GIP-WTLS-020"] },
     ],
     escalation: [
@@ -315,9 +315,10 @@ export const weightLoss: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng12, S.ukGuidance, S.textbook],
   claims: [
     { id: "GIP-WTLS-010", text: "Energy balance and appetite regulation, mechanisms of weight loss (reduced intake, malabsorption, catabolism, glycosuria), definition of significant unintentional weight loss, cancer cachexia biology, hypercalcaemia of malignancy, sarcopenia, refeeding syndrome physiology, and the yield of investigation in unexplained weight loss. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "GIP-WTLS-001", text: "NICE NG12 (updated 2026, read 2026-12-19): at 60 and over with unexplained weight loss of more than 5% within 6 months, assess for other symptoms and signs pointing to a cancer site and offer urgent investigation, a suspected cancer pathway referral or a non-specific symptoms pathway referral. FIT guides colorectal referral at 40 and over with unexplained weight loss and abdominal pain, and at 50 and over with unexplained weight loss; an urgent chest X-ray is offered at 40 and over with weight loss plus another unexplained chest symptom, or alone if they have ever smoked.", source: "nice-ng12", locator: "Recommendations 1.13.2, 1.3.1, 1.1.2", review: "unreviewed" },
     { id: "GIP-WTLS-020", text: "Confirm loss with weights; history and examination; baseline FBC, U&E, LFTs, calcium, glucose or HbA1c, TSH, CRP or ESR, coeliac serology, urinalysis and chest X-ray; targeted endoscopy, FIT, HIV test, PSA and imaging; CT and biopsy for suspected cancer; MUST screening, dietitian and supplements; treat the cause; suspected cancer pathways; follow-up when no cause is found; refeeding precautions with thiamine and electrolyte replacement. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

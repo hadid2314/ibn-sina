@@ -203,7 +203,7 @@ export const lymphadenopathy: TopicPage = {
       { action: "Avoid steroids before a diagnosis is made when lymphoma is possible", claims: ["HAP-LAD-020"] },
     ],
     definitive: [
-      { action: "Unexplained persistent or enlarging nodes, or nodes with red flag features: urgent suspected cancer referral (haematology, head and neck or the relevant team)", claims: ["HAP-LAD-020"] },
+      { action: "Unexplained persistent or enlarging nodes, or nodes with red flag features: urgent suspected cancer referral (haematology, head and neck or the relevant team)", claims: ["HAP-LAD-001", "HAP-LAD-020"] },
     ],
     escalation: [
       { action: "Confirmed lymphoma or cancer: multidisciplinary team care; confirmed HIV or TB: specialist infection services and contact tracing", claims: ["HAP-LAD-020"] },
@@ -315,9 +315,10 @@ export const lymphadenopathy: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng12, S.ukGuidance, S.textbook],
   claims: [
     { id: "HAP-LAD-010", text: "Lymph node structure and drainage, reactive hyperplasia, systemic infectious and inflammatory causes, lymphoma and metastatic spread, clinical features distinguishing reactive from malignant nodes, Virchow node, superior vena cava obstruction, glandular fever features and amoxicillin rash, limits of fine-needle aspiration in lymphoma, and the Reed-Sternberg cell environment. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "HAP-LAD-001", text: "NICE NG12 (read 2026-12-19): consider a very urgent full blood count for leukaemia in adults with generalised lymphadenopathy, pallor, persistent fatigue, unexplained fever, infection, bruising, bleeding, petechiae or hepatosplenomegaly (offer it in children and young people). Consider a suspected cancer pathway referral for non-Hodgkin or Hodgkin lymphoma in adults with unexplained lymphadenopathy (or splenomegaly for non-Hodgkin), taking account of fever, night sweats, breathlessness, pruritus or weight loss; in children and young people consider a very urgent referral (within 48 hours). Children with unexplained petechiae or hepatosplenomegaly need immediate assessment for leukaemia.", source: "nice-ng12", locator: "Recommendations 1.10.1 to 1.10.8", review: "unreviewed" },
     { id: "HAP-LAD-020", text: "Initial tests (FBC, film, EBV and HIV testing, CRP, LDH, chest X-ray, ultrasound), tissue diagnosis by excision or core biopsy, staging imaging, emergency assessment of suspected superior vena cava or airway obstruction, same-day FBC in children with nodes and pallor or bruising, treat-and-review for reactive nodes, avoiding steroids before diagnosis, and urgent suspected cancer referral for unexplained persistent nodes or red flag features. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
