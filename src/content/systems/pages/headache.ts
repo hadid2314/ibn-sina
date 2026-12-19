@@ -194,15 +194,15 @@ export const headache: TopicPage = {
     ],
     firstLine: [
       { action: "Suspected giant cell arteritis: start high-dose corticosteroid the same day, before biopsy, and refer urgently; same-day ophthalmology review if vision is affected", claims: ["NEP-HEAD-020"] },
-      { action: "Primary headache: explain the diagnosis, simple analgesia or a triptan for migraine attacks, and a headache diary", claims: ["NEP-HEAD-020"] },
+      { action: "Primary headache: explain the diagnosis, a triptan with an NSAID or paracetamol for migraine attacks, simple analgesia for tension-type headache, no opioids, and a headache diary for 8 weeks; no imaging solely for reassurance", claims: ["NEP-HEAD-001", "NEP-HEAD-020"] },
     ],
     definitive: [
       { action: "Treat the cause: aneurysm coiling or clipping, antimicrobials, tumour surgery, anticoagulation for venous sinus thrombosis, steroids for GCA", claims: ["NEP-HEAD-020"] },
-      { action: "Medication overuse headache: withdraw the overused painkillers and treat the underlying headache", claims: ["NEP-HEAD-020"] },
+      { action: "Medication overuse headache: stop the overused painkillers abruptly for at least 1 month and consider prophylaxis for the underlying headache", claims: ["NEP-HEAD-001", "NEP-HEAD-020"] },
     ],
     escalation: [
       { action: "Falling conscious level, new focal deficit or signs of herniation: senior and critical care help, neurosurgical opinion", claims: ["NEP-HEAD-020"] },
-      { action: "Frequent migraine despite treatment: preventive treatment and neurology referral", claims: ["NEP-HEAD-020"] },
+      { action: "Frequent or disabling migraine: consider propranolol, topiramate or amitriptyline, reviewed at 3 to 6 months; specialist options after 3 preventives fail", claims: ["NEP-HEAD-001", "NEP-HEAD-020"] },
     ],
   },
   reasoning: [
@@ -311,9 +311,10 @@ export const headache: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cg150, S.ukGuidance, S.textbook],
   claims: [
     { id: "NEP-HEAD-010", text: "Pain-sensitive intracranial structures and trigeminocervical convergence; trigeminovascular mechanism of migraine and cortical spreading depression; clinical features of migraine, tension-type and cluster headache; mechanisms and features of subarachnoid haemorrhage, meningitis, raised intracranial pressure and giant cell arteritis including CSF findings and ischaemic optic neuropathy. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "NEP-HEAD-001", text: "Red flag features in headache needing evaluation or referral; headache diary; no imaging solely for reassurance in primary headache; acute migraine and tension-type headache treatment; no opioids; abrupt withdrawal for medication overuse headache; migraine preventives and review.", source: "nice-cg150", locator: "Recommendations 1.1.1, 1.1.4, 1.3.3, 1.3.7, 1.3.8, 1.3.10, 1.3.16, 1.3.18, 1.3.27, 1.3.43, 1.3.45", review: "unreviewed" },
     { id: "NEP-HEAD-020", text: "Red flag screening in headache; urgent non-contrast CT for thunderclap headache with lumbar puncture for xanthochromia if CT is normal; immediate antibiotics in suspected bacterial meningitis without delay for imaging or lumbar puncture; ESR, CRP and same-day high-dose corticosteroid before biopsy in suspected giant cell arteritis with urgent ophthalmology review for visual symptoms; acute migraine treatment with analgesia or a triptan; withdrawal of overused medicines in medication overuse headache; referral and escalation criteria. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

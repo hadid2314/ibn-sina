@@ -179,34 +179,34 @@ export const bronchiolitis: TopicPage = {
           student: "Diagnosis is clinical: coryzal prodrome then cough with tachypnoea or recession and wheeze or crackles in a child under 2. Feeding is commonly judged against the baby's usual volume; an intake of roughly half to three-quarters of normal or less is a reason to consider admission.",
         },
         node: "work",
-        claims: ["PAED-BRO-020"],
+        claims: ["PAED-BRO-001"],
       },
-      { test: "Pulse oximetry in every child", shows: "Persistently low saturations in air indicate the need for hospital assessment and oxygen.", node: "sats", claims: ["PAED-BRO-020"] },
+      { test: "Pulse oximetry in every child", shows: "Consider referral below 92% in air; admit and give oxygen if persistently below 90% from 6 weeks of age, or below 92% under 6 weeks or with an underlying condition.", node: "sats", claims: ["PAED-BRO-001"] },
     ],
     confirmatory: [
       { test: "Nasopharyngeal sample for respiratory viruses (hospital)", shows: "Identifies RSV for cohorting on the ward; it does not change treatment and is not needed to make the diagnosis.", node: "rsv", claims: ["PAED-BRO-020"] },
-      { test: "Capillary blood gas when distress is severe or worsening", shows: "Rising carbon dioxide indicates exhaustion and the need for respiratory support.", node: "failure", claims: ["PAED-BRO-020"] },
+      { test: "Capillary blood gas (not routine) when distress is severe and worsening on more than 50% oxygen, or respiratory failure is suspected", shows: "Rising carbon dioxide indicates exhaustion and the need for respiratory support.", node: "failure", claims: ["PAED-BRO-001"] },
     ],
     definitive: [
-      { test: "Chest X-ray only when intensive care is being considered or the diagnosis is in doubt", shows: "Hyperinflation and patchy collapse, which can be mistaken for pneumonia and lead to unnecessary antibiotics. Routine bloods and X-rays are not indicated.", node: "trapping", claims: ["PAED-BRO-020"] },
+      { test: "Chest X-ray only when intensive care is being considered", shows: "Hyperinflation and patchy collapse, which can be mistaken for pneumonia and lead to unnecessary antibiotics. Routine bloods and X-rays are not indicated.", node: "trapping", claims: ["PAED-BRO-001"] },
     ],
   },
   management: {
     immediate: [
-      { action: "Emergency transfer to hospital for apnoea, central cyanosis, grunting, marked recession, a very high respiratory rate or a baby who looks seriously unwell", claims: ["PAED-BRO-020"] },
-      { action: "Humidified oxygen for persistently low saturations; gentle upper airway suction if secretions are causing distress or feeding difficulty", claims: ["PAED-BRO-020"] },
+      { action: "Emergency (999) referral for apnoea, central cyanosis, severe distress (grunting, marked recession, respiratory rate over 70) or a child who looks seriously unwell; consider referral for a rate over 60, intake 50 to 75% of usual, dehydration or saturation persistently below 92%, weighing risk factors (prematurity under 32 weeks, age under 3 months, chronic lung or significant heart disease, neuromuscular disease, immunodeficiency)", claims: ["PAED-BRO-001"] },
+      { action: "Oxygen for saturation persistently below 90% (below 92% under 6 weeks or with an underlying condition); upper airway suction only if secretions cause distress or feeding difficulty, or with apnoea; no routine chest physiotherapy", claims: ["PAED-BRO-001"] },
     ],
     firstLine: [
-      { action: "Most infants are managed at home: small frequent feeds, no smoking in the home, and clear safety-net advice (worsening work of breathing, apnoea or cyanosis, intake falling to about half of normal, no wet nappy for 12 hours, exhaustion)", claims: ["PAED-BRO-020"] },
-      { action: "In hospital, fluids by nasogastric or orogastric tube if oral intake is inadequate; intravenous fluids if tube feeds are not tolerated or respiratory failure is impending", claims: ["PAED-BRO-020"] },
-      { action: "Do not give antibiotics, salbutamol, ipratropium, corticosteroids, nebulised adrenaline or montelukast", claims: ["PAED-BRO-020"] },
+      { action: "Most infants are managed at home: small frequent feeds, no smoking in the home, and clear safety-net advice (worsening work of breathing, apnoea or cyanosis, intake 50 to 75% of normal, no wet nappy for 12 hours, exhaustion)", claims: ["PAED-BRO-001"] },
+      { action: "In hospital, fluids by nasogastric or orogastric tube if oral intake is inadequate; intravenous isotonic fluids if tube feeds are not tolerated or respiratory failure is impending", claims: ["PAED-BRO-001"] },
+      { action: "Do not give antibiotics, hypertonic saline, salbutamol, ipratropium, corticosteroids, nebulised adrenaline or montelukast", claims: ["PAED-BRO-001"] },
     ],
     definitive: [
-      { action: "There is no antiviral cure: support until the infection resolves; discharge when feeding adequately and saturations are stable in air", claims: ["PAED-BRO-020"] },
+      { action: "There is no antiviral cure: support until the infection resolves; discharge when clinically stable, feeding adequately and saturation has stayed above 90% in air (above 92% under 6 weeks or with an underlying condition) for 4 hours including sleep", claims: ["PAED-BRO-001"] },
       { action: "Prevention: passive immunisation with an RSV monoclonal antibody for high-risk infants and RSV vaccination in pregnancy, as set out in the UK immunisation programme", claims: ["PAED-BRO-020"] },
     ],
     escalation: [
-      { action: "Impending respiratory failure (exhaustion, recurrent apnoea, failure to maintain saturations despite oxygen, rising carbon dioxide): high-flow oxygen or continuous positive airway pressure (CPAP), and discussion with paediatric intensive care", claims: ["PAED-BRO-020"] },
+      { action: "Impending respiratory failure (exhaustion, recurrent apnoea, failure to maintain saturations despite oxygen): consider continuous positive airway pressure (CPAP), high-flow oxygen as local practice, and discuss with paediatric intensive care", claims: ["PAED-BRO-001", "PAED-BRO-020"] },
     ],
   },
   reasoning: [
@@ -315,9 +315,10 @@ export const bronchiolitis: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng9, S.ukGuidance, S.textbook],
   claims: [
     { id: "PAED-BRO-010", text: "Infant small airway anatomy and physiology, RSV and other causal viruses, epithelial necrosis with oedema and mucus plugging, air trapping, atelectasis and ventilation-perfusion mismatch, clinical features and time course, apnoea in young infants, risk factors for severe disease, distinction from viral-induced wheeze and pneumonia, why bronchodilators do not work, and the association with later wheeze. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "PAED-BRO-020", text: "Clinical diagnosis with pulse oximetry and no routine bloods or chest X-ray; capillary gas and viral testing in selected hospital cases; criteria for hospital assessment including apnoea, low saturations, feeding of about half to three-quarters of usual or less, and no wet nappy for 12 hours; supportive care with oxygen, suction, nasogastric or intravenous fluids, high-flow oxygen or CPAP; no antibiotics, bronchodilators, corticosteroids, adrenaline or montelukast; safety-net advice; RSV immunisation. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "PAED-BRO-001", text: "Diagnosis under 2 years after a 1 to 3 day coryzal prodrome with cough, tachypnoea or recession, and wheeze or crackles; pulse oximetry for every child; emergency and routine referral criteria and risk factors; admission saturation thresholds (below 90% from 6 weeks, below 92% under 6 weeks or with comorbidity); no routine bloods, X-ray or blood gas; no antibiotics, hypertonic saline, bronchodilators, steroids, adrenaline or montelukast; oxygen thresholds; CPAP for impending failure; suction rules; tube then intravenous isotonic fluids; discharge criteria; safety-net advice.", source: "nice-ng9", locator: "Recommendations 1.1.3, 1.1.8, 1.1.10, 1.2.1 to 1.2.3, 1.3.2, 1.3.6 to 1.3.8, 1.4.1 to 1.4.12, 1.5.1, 1.6.1", review: "unreviewed" },
+    { id: "PAED-BRO-020", text: "Nasopharyngeal viral testing for cohorting; high-flow oxygen; RSV monoclonal antibody and maternal RSV vaccination in the UK immunisation programme. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

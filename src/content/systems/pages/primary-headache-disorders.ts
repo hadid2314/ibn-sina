@@ -168,35 +168,35 @@ export const primaryHeadacheDisorders: TopicPage = {
           student: "Classifies the headache by site, character, duration, associated features and behaviour during an attack, and screens for red flags.",
         },
         node: "normal",
-        claims: ["NEU-HA-020"],
+        claims: ["NEU-HA-001", "NEU-HA-020"],
       },
-      { test: "Headache diary for at least eight weeks", shows: "Frequency, duration, severity, triggers, relation to menstruation and the number of days on which acute medicines are taken.", node: "moh", claims: ["NEU-HA-020"] },
+      { test: "Headache diary for at least 8 weeks (2 cycles for menstrual migraine)", shows: "Frequency, duration, severity, triggers, relation to menstruation and the number of days on which acute medicines are taken.", node: "moh", claims: ["NEU-HA-001"] },
     ],
     confirmatory: [
-      { test: "No imaging when the history is typical and examination normal", shows: "Scanning for reassurance alone is not advised; incidental findings are common and cause anxiety.", node: "normal", claims: ["NEU-HA-020"] },
+      { test: "No imaging when the history is typical and examination normal", shows: "Do not refer for neuroimaging solely for reassurance once a primary headache or medication overuse headache is diagnosed; incidental findings are common and cause anxiety.", node: "normal", claims: ["NEU-HA-001", "NEU-HA-020"] },
     ],
     definitive: [
-      { test: "Urgent investigation directed by red flags", shows: "CT head for thunderclap headache; erythrocyte sedimentation rate or C-reactive protein for suspected giant cell arteritis; brain imaging for focal signs, papilloedema or a progressive headache. A first bout of cluster headache is referred, and specialists often arrange imaging.", node: "normal", claims: ["NEU-HA-020"] },
+      { test: "Urgent investigation directed by red flags", shows: "CT head for thunderclap headache; erythrocyte sedimentation rate or C-reactive protein for suspected giant cell arteritis; brain imaging for focal signs, papilloedema or a progressive headache. The need for imaging in a first bout of cluster headache is discussed with a neurologist or GP with a special interest.", node: "normal", claims: ["NEU-HA-001", "NEU-HA-020"] },
     ],
   },
   management: {
     immediate: [
-      { action: "Any red flag: same-day assessment for a secondary cause before labelling a primary headache", claims: ["NEU-HA-020"] },
-      { action: "Acute cluster attack: high-flow 100% oxygen through a non-rebreathing mask and a subcutaneous or nasal triptan; oral triptans and simple analgesics act too slowly", claims: ["NEU-HA-020"] },
+      { action: "Any red flag (fever, maximum intensity within 5 minutes, new deficit, cognitive or personality change, reduced consciousness, head injury within 3 months, cough, exertion or posture triggers, giant cell arteritis or acute glaucoma features, a big change in pattern): evaluate for a secondary cause and consider investigation or referral", claims: ["NEU-HA-001"] },
+      { action: "Acute cluster attack: 100% oxygen at 12 L/min or more through a non-rebreathing mask (with home and ambulatory supply) and/or a subcutaneous or nasal triptan; no paracetamol, NSAIDs, opioids, ergots or oral triptans", claims: ["NEU-HA-001"] },
     ],
     firstLine: [
-      { action: "Acute migraine: an oral triptan with an NSAID or paracetamol, taken early in the headache phase, with an antiemetic such as metoclopramide or prochlorperazine if needed", claims: ["NEU-HA-020"] },
-      { action: "Tension-type headache: aspirin, paracetamol or an NSAID, with explanation and attention to sleep, stress and posture", claims: ["NEU-HA-020"] },
-      { action: "Do not offer opioids for primary headaches; limit acute treatment to no more than two days a week", claims: ["NEU-HA-020"] },
+      { action: "Acute migraine: offer an oral triptan with an NSAID or paracetamol (nasal triptan at 12 to 17 years), or one drug alone if preferred (triptan, NSAID, aspirin 900 mg or paracetamol); consider an antiemetic even without nausea, and non-oral metoclopramide or prochlorperazine if oral treatment fails. Paracetamol first in pregnancy", claims: ["NEU-HA-001", "NEU-HA-020"] },
+      { action: "Tension-type headache: consider aspirin (not under 16), paracetamol or an NSAID; consider up to 10 acupuncture sessions for chronic tension-type headache; with explanation and attention to sleep, stress and posture", claims: ["NEU-HA-001", "NEU-HA-020"] },
+      { action: "No opioids or ergots for migraine or tension-type headache. Medication overuse headache is likely with triptans, opioids, ergots or combination analgesics on 10 or more days a month, or simple analgesics on 15 or more days a month, for 3 months", claims: ["NEU-HA-001"] },
     ],
     definitive: [
-      { action: "Migraine prophylaxis when attacks are frequent or disabling: propranolol, amitriptyline or topiramate, chosen by comorbidity and reviewed after a trial of a few months", detail: "Topiramate causes fetal malformations and reduces the effectiveness of hormonal contraception; it is used in women of childbearing potential only with a pregnancy prevention programme. Propranolol is avoided in asthma.", claims: ["NEU-HA-020"] },
-      { action: "Cluster prophylaxis during a bout: verapamil with ECG monitoring, started under specialist advice", claims: ["NEU-HA-020"] },
-      { action: "Medication overuse headache: explain, then stop the overused medicine abruptly; the headache worsens before it improves", claims: ["NEU-HA-020"] },
+      { action: "Migraine prophylaxis after discussing impact and risks: consider propranolol, topiramate or amitriptyline, trying the others in turn if needed; no gabapentin; riboflavin 400 mg daily may help; review the need 3 to 6 months after starting", detail: "Topiramate causes fetal malformations and reduces the effectiveness of hormonal contraception; it is used in women of childbearing potential only with a pregnancy prevention programme. Propranolol is avoided in asthma and used with caution in depression because of its danger in overdose.", claims: ["NEU-HA-001", "NEU-HA-020"] },
+      { action: "Cluster prophylaxis during a bout: consider verapamil, taking specialist advice on ECG monitoring if unfamiliar; specialist advice if it fails", claims: ["NEU-HA-001"] },
+      { action: "Medication overuse headache: stop all overused acute medicines abruptly for at least 1 month (not routinely as an inpatient); the headache worsens before it improves; consider prophylaxis for the underlying headache and review at 4 to 8 weeks", claims: ["NEU-HA-001"] },
     ],
     escalation: [
-      { action: "Refractory or chronic migraine: specialist referral for options such as CGRP-targeted treatments or botulinum toxin type A", claims: ["NEU-HA-020"] },
-      { action: "Migraine with aura: advise against combined hormonal contraception and offer an alternative method", claims: ["NEU-HA-020"] },
+      { action: "After 3 preventive medicines have failed or are unsuitable: CGRP inhibitors (at least 4 migraine days a month) or, for chronic migraine, botulinum toxin type A, under NICE technology appraisals", claims: ["NEU-HA-001"] },
+      { action: "Migraine with aura: do not routinely offer combined hormonal contraception; offer an alternative method", claims: ["NEU-HA-001"] },
     ],
   },
   reasoning: [
@@ -305,9 +305,10 @@ export const primaryHeadacheDisorders: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cg150, S.ukGuidance, S.textbook],
   claims: [
     { id: "NEU-HA-010", text: "Pain-sensitive intracranial structures and trigeminal innervation, cortical spreading depression and aura, trigeminovascular activation and CGRP, the trigeminal-autonomic reflex and hypothalamic involvement in cluster headache, clinical features distinguishing the three primary headaches, the association of migraine with aura and stroke, and the move away from the vascular theory. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "NEU-HA-020", text: "Diagnosis from history and examination with a headache diary; no imaging for reassurance alone; red flags and their urgent investigation; triptan with NSAID or paracetamol and antiemetic for migraine; simple analgesia for tension-type headache; avoidance of opioids; oxygen and subcutaneous or nasal triptan for cluster attacks with verapamil prophylaxis; propranolol, amitriptyline or topiramate for migraine prophylaxis with topiramate pregnancy precautions; medication overuse thresholds and abrupt withdrawal; avoidance of combined hormonal contraception in migraine with aura; specialist options. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "NEU-HA-001", text: "Red flag features needing evaluation; headache diary for 8 weeks; diagnostic features of tension-type, migraine and cluster headache; aura criteria; medication overuse thresholds; no imaging solely for reassurance; acute treatment of tension-type headache, migraine and cluster headache; no opioids or ergots; migraine prophylaxis with propranolol, topiramate or amitriptyline, review at 3 to 6 months; CGRP inhibitors and botulinum toxin after 3 preventives; no routine combined hormonal contraception in migraine with aura; verapamil for cluster prophylaxis; abrupt withdrawal for medication overuse headache.", source: "nice-cg150", locator: "Recommendations 1.1.1, 1.1.4, 1.2.1 to 1.2.7, table 1, 1.3.3, 1.3.7 to 1.3.30, 1.3.32, 1.3.34 to 1.3.48", review: "unreviewed" },
+    { id: "NEU-HA-020", text: "Examination elements (fundoscopy, blood pressure, temperature); specific tests for each red flag; contraindications of individual preventives. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
