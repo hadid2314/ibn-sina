@@ -178,12 +178,12 @@ export const sjogrenSyndrome: TopicPage = {
       { action: "New persistent parotid swelling, lymphadenopathy or B symptoms: urgent assessment for lymphoma", claims: ["MSK-SJO-020"] },
     ],
     firstLine: [
-      { action: "Artificial tears and lubricating ointments; saliva substitutes, sugar-free gum or lozenges, frequent sips of water", claims: ["MSK-SJO-020"] },
+      { action: "Artificial tears and lubricating ointments; saliva substitutes, sugar-free gum or lozenges, frequent sips of water", claims: ["MSK-SJO-001", "MSK-SJO-020"] },
       { action: "Regular dental review with fluoride; treat oral candidiasis; avoid drugs with anticholinergic effects where possible", claims: ["MSK-SJO-020"] },
     ],
     definitive: [
       { action: "Pilocarpine for dryness if some gland function remains (watch for sweating and flushing); hydroxychloroquine for arthralgia and fatigue", claims: ["MSK-SJO-020"] },
-      { action: "Ophthalmology for persistent eye disease (for example punctal plugs or topical ciclosporin)", claims: ["MSK-SJO-020"] },
+      { action: "Ophthalmology for persistent eye disease (for example punctal plugs or topical ciclosporin)", claims: ["MSK-SJO-001", "MSK-SJO-020"] },
     ],
     escalation: [
       { action: "Major organ involvement (lung, kidney, nerve, vasculitis): corticosteroids and immunosuppression, including rituximab, under specialist care; pregnancy with anti-Ro needs fetal heart monitoring", claims: ["MSK-SJO-020"] },
@@ -295,9 +295,10 @@ export const sjogrenSyndrome: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksDryEye, S.ukGuidance, S.textbook],
   claims: [
     { id: "MSK-SJO-010", text: "Lymphocytic infiltration of exocrine glands in Sjogren syndrome; primary and secondary forms; sicca features and their consequences (caries, candidiasis, corneal damage); B-cell hyperactivity with anti-Ro, anti-La, rheumatoid factor and hypergammaglobulinaemia; extraglandular features (interstitial lung disease, renal tubular acidosis, neuropathy, vasculitis); MALT lymphoma risk and warning features; anti-Ro and congenital heart block; proposed role of anti-M3 antibodies. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "MSK-SJO-001", text: "Dry eye disease (CKS): causes include Meibomian gland dysfunction, blepharitis, ageing, primary or secondary Sjögren syndrome, rosacea, contact lenses, long-term eye drops and systemic medicines. Manage with lid hygiene and warm compresses where relevant, environmental changes, reducing contributory drugs, treating associated conditions and tear substitutes. Refer same day to ophthalmology for red flags, urgently for a suspected serious cause or complication, and routinely for an uncertain diagnosis, a suspected systemic condition such as Sjögren syndrome, abnormal lid anatomy, or symptoms not responding after 4 to 12 weeks.", source: "nice-cks-dry-eye-disease", locator: "Summary", review: "unreviewed" },
     { id: "MSK-SJO-020", text: "Antibody testing (ANA, anti-Ro, anti-La, rheumatoid factor), immunoglobulins and inflammatory markers; Schirmer test; lip biopsy when antibodies are negative; salivary ultrasound; assessment for lymphoma when glands stay swollen; artificial tears, saliva substitutes and dental care; pilocarpine for residual function; hydroxychloroquine for arthralgia and fatigue; specialist immunosuppression for organ disease; fetal heart monitoring with anti-Ro in pregnancy. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

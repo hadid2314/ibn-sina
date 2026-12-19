@@ -199,7 +199,7 @@ export const ptosis: TopicPage = {
   management: {
     immediate: [
       { action: "Painful Horner syndrome or pupil-involving third nerve palsy: same-day vascular imaging with stroke or neurosurgical referral", claims: ["EYP-PTO-020"] },
-      { action: "Suspected myasthenia with swallowing or breathing difficulty: measure forced vital capacity and involve neurology urgently", claims: ["EYP-PTO-020"] },
+      { action: "Suspected myasthenia with swallowing or breathing difficulty: measure forced vital capacity and involve neurology urgently", claims: ["EYP-PTO-001", "EYP-PTO-020"] },
     ],
     firstLine: [
       { action: "Carotid dissection: antithrombotic treatment as directed by the stroke team", claims: ["EYP-PTO-020"] },
@@ -210,7 +210,7 @@ export const ptosis: TopicPage = {
       { action: "Apical lung tumour or aneurysm: treatment of the cause through the relevant specialist team", claims: ["EYP-PTO-020"] },
     ],
     escalation: [
-      { action: "Child with ptosis covering the pupil, new Horner syndrome or a squint: early paediatric ophthalmology referral; urgent referral for adults with new Horner syndrome or third nerve palsy", claims: ["EYP-PTO-020"] },
+      { action: "Child with ptosis covering the pupil, new Horner syndrome or a squint: early paediatric ophthalmology referral; urgent referral for adults with new Horner syndrome or third nerve palsy", claims: ["EYP-PTO-002", "EYP-PTO-020"] },
     ],
   },
   reasoning: [
@@ -320,9 +320,11 @@ export const ptosis: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng127, S.ukGuidance, S.textbook],
   claims: [
     { id: "EYP-PTO-010", text: "Levator palpebrae (third nerve) and Müller's muscle (sympathetic) and their relative contributions; aponeurotic and congenital ptosis; third nerve palsy with compressive versus microvascular pupil patterns; three-neurone sympathetic pathway and causes of Horner syndrome; myasthenia and myopathies; pupil-based localisation and anisocoria in light and dark; pseudoptosis; complications including stroke, aneurysm rupture, apical lung cancer, neuroblastoma, myasthenic crisis and amblyopia; sweat-based localisation. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "EYP-PTO-001", text: "NICE NG127: for adults with slowly progressive limb or neck weakness, or progressive slurred speech, refer for neuromuscular assessment; refer urgently if there is any swallowing impairment and immediately if there is breathlessness at rest or when lying flat.", source: "nice-ng127", locator: "Recommendations 1.7.5, 1.13.2", review: "unreviewed" },
+    { id: "EYP-PTO-002", text: "NICE NG127 (children): refer immediately a child with new-onset squint and loss of the red reflex (ophthalmology) or with ataxia, vomiting or headache (acute paediatrics); refer urgently a paralytic squint for neurological assessment even without other signs of raised intracranial pressure; refer non-paralytic squint to ophthalmology. Adults with progressive bulbar or limb weakness: neuromuscular referral, immediately if breathless at rest or lying flat.", source: "nice-ng127", locator: "Recommendations 1.30.1 to 1.30.4, 1.7.5, 1.13.2", review: "unreviewed" },
     { id: "EYP-PTO-020", text: "Pupils in light and dark, eye movements, levator function and fatigability; neurological, neck and chest examination; same-day CT or MR angiography for painful Horner syndrome or pupil-involving third nerve palsy; chest imaging for Horner syndrome; acetylcholine receptor antibodies, neurophysiology and thymus imaging; forced vital capacity and urgent neurology for bulbar myasthenia; antithrombotic treatment for dissection directed by the stroke team; acetylcholinesterase inhibitors and immunotherapy for myasthenia; oculoplastic surgery; treatment of the cause; early paediatric referral and urgent referral for new Horner syndrome or third nerve palsy; urgent suspected lung cancer pathway. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

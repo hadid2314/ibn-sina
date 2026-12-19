@@ -184,7 +184,7 @@ export const epiglottitis: TopicPage = {
       { action: "Stable adults with mild swelling on nasendoscopy: intravenous antibiotics and steroid with close observation in a high-dependency area and a low threshold to intubate", claims: ["ENT-EPI-020"] },
     ],
     escalation: [
-      { action: "Failed intubation or sudden obstruction: emergency front-of-neck access (cricothyroidotomy or tracheostomy)", claims: ["ENT-EPI-020"] },
+      { action: "Failed intubation or sudden obstruction: emergency front-of-neck access (cricothyroidotomy or tracheostomy)", claims: ["ENT-EPI-001", "ENT-EPI-020"] },
       { action: "Drain an epiglottic abscess; in confirmed Hib disease inform the health protection team, who advise on antibiotic prophylaxis for close contacts and vaccination", claims: ["ENT-EPI-020"] },
     ],
   },
@@ -294,9 +294,10 @@ export const epiglottitis: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.rcukAls2025, S.ukGuidance, S.textbook],
   claims: [
     { id: "ENT-EPI-010", text: "Anatomy and function of the epiglottis, causative organisms and the effect of Hib vaccination, supraglottic oedema and the ball-valve effect, clinical features in children and adults, differences from croup, why distress and lying flat provoke obstruction, laboratory and radiographic findings, and complications. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "ENT-EPI-001", text: "RCUK 2025 adult ALS (airway and ventilation in cardiac arrest): start with basic airway techniques and progress stepwise according to skill; highest feasible inspired oxygen; optimise bag-mask seal, using a two-person technique if needed, each breath over 1 second to visible chest rise, avoiding hypo- and hyperventilation. Tracheal intubation only by rescuers with a high success rate (over 95% within two attempts), with continuous waveform capnography (a sustained ETCO2 trace excludes oesophageal placement); videolaryngoscopy is preferred where immediately available. With a tracheal tube or supraglottic airway ventilate at 10 per minute without pausing compressions. If standard airway strategies fail, trained rescuers should perform surgical cricothyroidotomy.", source: "rcuk-als-2025", locator: "Airway and ventilation", review: "unreviewed" },
     { id: "ENT-EPI-020", text: "Clinical diagnosis without throat examination; early senior anaesthetic, ENT and paediatric involvement; upright posture and avoidance of distress; oxygen and nebulised adrenaline as temporising measures; securing the airway in theatre with a surgical airway ready; investigations after the airway is secure; intravenous third-generation cephalosporin and corticosteroid; nasendoscopy and observation in stable adults; critical care; contact prophylaxis and notification for Hib through the health protection team. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

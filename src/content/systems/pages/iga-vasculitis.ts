@@ -182,7 +182,7 @@ export const igaVasculitis: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Any unwell child with a non-blanching rash is treated as meningococcal sepsis until excluded", claims: ["KID-IGAV-020"] },
+      { action: "Any unwell child with a non-blanching rash is treated as meningococcal sepsis until excluded", claims: ["KID-IGAV-001", "KID-IGAV-020"] },
       { action: "Urgent surgical review for severe abdominal pain, bilious vomiting or bloody stools", claims: ["KID-IGAV-020"] },
     ],
     firstLine: [
@@ -304,9 +304,10 @@ export const igaVasculitis: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng240, S.ukGuidance, S.textbook],
   claims: [
     { id: "KID-IGAV-010", text: "IgA1 immune complex deposition and leucocytoclastic vasculitis; involvement of skin, joints, gut and kidney; purpura with a normal platelet count; intussusception as a complication; mesangial IgA nephritis and its relation to IgA nephropathy; usual self-limiting course with recurrence in a minority; evidence on early corticosteroids. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "KID-IGAV-001", text: "Emergency transfer; pre-hospital IV or IM ceftriaxone or benzylpenicillin for strongly suspected meningococcal disease unless it delays transfer, and for meningitis only if transfer is significantly delayed; senior assessment; antibiotics within 1 hour of arrival after bloods and, if safe and not delaying, LP; blood tests including whole-blood PCR and HIV test; throat swab; no routine imaging before LP, imaging criteria and LP contraindications; CSF tests within 4 hours; ceftriaxone (cefotaxime if contraindicated), amoxicillin for Listeria risk, no routine aciclovir; organism-specific durations; IV ceftriaxone 5 days for meningococcal disease; dexamethasone over 3 months, continued only for pneumococcus or Hib; no routine steroids in meningococcal disease.", source: "nice-ng240", locator: "Recommendations 1.2.1 to 1.8.7", review: "unreviewed" },
     { id: "KID-IGAV-020", text: "Urinalysis and blood pressure at presentation and for at least six months; blood count, clotting and renal function to exclude other causes of purpura; ultrasound for suspected intussusception; supportive care and analgesia with caution over non-steroidal anti-inflammatory drugs; corticosteroids for severe abdominal or joint pain; criteria for nephrology referral and renal biopsy; treating an unwell child with purpura as sepsis. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

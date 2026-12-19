@@ -192,7 +192,7 @@ export const congenitalAbnormalities: TopicPage = {
     ],
     definitive: [
       { action: "Specialist surgical repair where needed, multidisciplinary follow-up (paediatrics, surgery, therapies) and early developmental support", claims: ["GEP-CON-020"] },
-      { action: "Clinical genetics referral for multiple anomalies or a suspected syndrome: diagnosis, recurrence risk and options in future pregnancies", claims: ["GEP-CON-020"] },
+      { action: "Clinical genetics referral for multiple anomalies or a suspected syndrome: diagnosis, recurrence risk and options in future pregnancies", claims: ["GEP-CON-001", "GEP-CON-020"] },
     ],
     escalation: [
       { action: "Prevention and counselling for future pregnancies: folic acid before conception (higher dose for those at higher risk), review of teratogenic medicines, preconception diabetes care; sensitive communication and support for parents", claims: ["GEP-CON-020"] },
@@ -304,9 +304,10 @@ export const congenitalAbnormalities: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng127, S.ukGuidance, S.textbook],
   claims: [
     { id: "GEP-CON-010", text: "Timing of organogenesis in the embryonic period; chromosomal, single-gene, teratogenic, multifactorial and mechanical mechanisms of congenital anomalies; malformation, deformation, disruption, sequence, syndrome and association including VACTERL; specific teratogens and their effects; neonatal emergencies from structural anomalies including oesophageal atresia and duct-dependent heart disease; reasons many anomalies are unexplained. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "GEP-CON-001", text: "NICE NG127: refer urgently to paediatric services children with dysmorphic features and developmental delay.", source: "nice-ng127", locator: "Recommendation 1.22.1", review: "unreviewed" },
     { id: "GEP-CON-020", text: "Newborn physical examination and search for further anomalies; pulse oximetry; feeding tube, radiographs and glucose; echocardiogram, renal, cranial and spinal ultrasound; genetic testing through clinical genetics; airway stabilisation, nil by mouth and pouch suction, covering open defects; prostaglandin for duct-dependent heart disease; transfer to specialist centres; multidisciplinary follow-up; genetics referral and recurrence counselling; folic acid, medicine review and diabetes control before conception. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

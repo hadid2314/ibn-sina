@@ -167,7 +167,7 @@ export const polymyositisAndDermatomyositis: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Dysphagia, respiratory muscle weakness, rapidly progressive ILD or myocarditis: admit; swallow assessment, monitor respiratory function, high-dose (often intravenous) corticosteroids and specialist immunosuppression", claims: ["MSK-MYO-020"] },
+      { action: "Dysphagia, respiratory muscle weakness, rapidly progressive ILD or myocarditis: admit; swallow assessment, monitor respiratory function, high-dose (often intravenous) corticosteroids and specialist immunosuppression", claims: ["MSK-MYO-001", "MSK-MYO-020"] },
     ],
     firstLine: [
       { action: "Corticosteroids to induce remission, with bone protection and monitoring for steroid side effects", claims: ["MSK-MYO-020"] },
@@ -286,9 +286,10 @@ export const polymyositisAndDermatomyositis: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng127, S.ukGuidance, S.textbook],
   claims: [
     { id: "MSK-MYO-010", text: "Pathology of dermatomyositis (complement-mediated capillary injury, perifascicular atrophy, interferon signature) and polymyositis (CD8 T cells, MHC class I); clinical features including proximal weakness, heliotrope rash, Gottron papules, mechanic's hands; extramuscular features (ILD, dysphagia, myocarditis); antibody associations (anti-Jo-1, anti-Mi-2, anti-TIF1-gamma, anti-MDA5, anti-HMGCR, anti-SRP); cancer association; inclusion body myositis and necrotising myopathy as mimics; steroid myopathy. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "MSK-MYO-001", text: "NICE NG127: for adults with slowly progressive limb or neck weakness, or progressive slurred speech, refer for neuromuscular assessment; refer urgently if there is any swallowing impairment and immediately if there is breathlessness at rest or when lying flat.", source: "nice-ng127", locator: "Recommendations 1.7.5, 1.13.2", review: "unreviewed" },
     { id: "MSK-MYO-020", text: "CK, thyroid function, inflammatory markers, ANA and myositis antibodies, ECG; MRI and EMG; muscle biopsy; malignancy screening with cross-sectional imaging; lung function, HRCT and swallow assessment; corticosteroids with bone protection plus early methotrexate, azathioprine or mycophenolate; physiotherapy; IVIG, rituximab or cyclophosphamide for refractory or severe disease; admission for dysphagia, respiratory weakness, rapidly progressive ILD or myocarditis. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

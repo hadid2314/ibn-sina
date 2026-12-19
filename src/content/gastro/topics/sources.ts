@@ -2963,6 +2963,16 @@ export const S = {
     status: "read",
     note: "Summary page read: classification, complications, initial and refractory management, referral criteria.",
   },
+  cksDryEye: {
+    id: "nice-cks-dry-eye-disease",
+    title: "Dry eye disease (Clinical Knowledge Summary)",
+    issuer: "National Institute for Health and Care Excellence (NICE) Clinical Knowledge Summaries",
+    url: "https://cks.nice.org.uk/topics/dry-eye-disease/",
+    version: "Last revised January 2023",
+    checked: "2026-12-19",
+    status: "read",
+    note: "Summary page read: types, causes including Sjogren syndrome, assessment, management and referral criteria.",
+  },
   textbook: {
     id: "physiology-text",
     title: "Physiology and pathology textbook (edition to be chosen by the editor)",

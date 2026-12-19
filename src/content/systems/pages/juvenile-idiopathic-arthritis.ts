@@ -176,10 +176,10 @@ export const juvenileIdiopathicArthritis: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Exclude septic arthritis and malignancy; urgent paediatric review for a febrile child with suspected systemic JIA or macrophage activation syndrome", claims: ["MSK-JIA-020"] },
+      { action: "Exclude septic arthritis and malignancy; urgent paediatric review for a febrile child with suspected systemic JIA or macrophage activation syndrome", claims: ["MSK-JIA-001", "MSK-JIA-020"] },
     ],
     firstLine: [
-      { action: "Refer to paediatric rheumatology; NSAIDs for symptom relief; intra-articular corticosteroid injection for affected joints", claims: ["MSK-JIA-020"] },
+      { action: "Refer to paediatric rheumatology; NSAIDs for symptom relief; intra-articular corticosteroid injection for affected joints", claims: ["MSK-JIA-001", "MSK-JIA-020"] },
       { action: "Physiotherapy and occupational therapy; support for school and family", claims: ["MSK-JIA-020"] },
     ],
     definitive: [
@@ -296,9 +296,10 @@ export const juvenileIdiopathicArthritis: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksLimp, S.ukGuidance, S.textbook],
   claims: [
     { id: "MSK-JIA-010", text: "Definition of JIA (onset before 16, arthritis at least six weeks, other causes excluded); subtypes and their HLA and antibody associations; autoimmune versus autoinflammatory (systemic) mechanisms; synovitis and gelling; ANA-associated chronic anterior uveitis; features of systemic JIA and macrophage activation syndrome; growth disturbance; differentials; classification debate. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "MSK-JIA-001", text: "Red flags in a limping child: night pain, a red swollen or stiff joint, weight loss, fever, night sweats or fatigue, unexplained rash or bruising, morning stiffness, inability to bear weight, severe pain after trauma, a palpable mass. Urgent specialist assessment for fever or red flags, possible maltreatment, age under 3 years (transient synovitis is rare, septic arthritis commoner) or age over 9 with painful or restricted hip movement (possible SUFE). Transient synovitis is managed in primary care with rest, analgesia and safety-netting; if improving within 48 hours, review at 1 week; worsening or not resolving needs urgent hospital assessment. X-ray for trauma or focal bony tenderness; persistent limp with a normal X-ray goes to paediatric orthopaedics or rheumatology.", source: "nice-cks-acute-childhood-limp", locator: "Summary", review: "unreviewed" },
     { id: "MSK-JIA-020", text: "FBC, film and inflammatory markers to exclude malignancy and infection; aspiration if septic arthritis possible; ANA, RF, anti-CCP and HLA-B27 to classify; imaging of joints; slit-lamp uveitis screening by risk; referral to paediatric rheumatology; NSAIDs, intra-articular corticosteroid, physiotherapy; methotrexate; biologics (anti-TNF, IL-6 or IL-1 blockade) for inadequate response or systemic disease; emergency treatment of macrophage activation syndrome. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
