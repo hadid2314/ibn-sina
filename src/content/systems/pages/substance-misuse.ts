@@ -175,12 +175,12 @@ export const substanceMisuse: TopicPage = {
           student: "Grades dependence and withdrawal risk (past seizures or delirium tremens), co-existing mental illness, suicide risk, injecting risks and safeguarding concerns.",
         },
         node: "pattern",
-        claims: ["PSP-SUB-020"],
+        claims: ["PSP-SUB-001", "PSP-SUB-020"],
       },
       { test: "Capillary glucose, full blood count, liver and renal function, clotting, electrolytes including magnesium and phosphate", shows: "Hypoglycaemia, macrocytosis, liver injury and electrolyte problems that worsen withdrawal.", node: "tests", claims: ["PSP-SUB-020"] },
     ],
     confirmatory: [
-      { test: "Urine drug screen", shows: "Recent use of opioids, benzodiazepines, cocaine, amfetamines or cannabis; supports, but does not replace, the history.", node: "tests", claims: ["PSP-SUB-020"] },
+      { test: "Urine drug screen", shows: "Recent use of opioids, benzodiazepines, cocaine, amfetamines or cannabis; supports, but does not replace, the history.", node: "tests", claims: ["PSP-SUB-002", "PSP-SUB-020"] },
       { test: "Hepatitis B and C and HIV testing", shows: "Blood-borne virus infection in people who inject.", node: "overdose", claims: ["PSP-SUB-020"] },
     ],
     definitive: [
@@ -190,14 +190,14 @@ export const substanceMisuse: TopicPage = {
   management: {
     immediate: [
       { action: "ABCDE; reduced consciousness with slow breathing and small pupils: naloxone and airway support, observing for recurrence", claims: ["PSP-SUB-020"] },
-      { action: "Alcohol withdrawal: parenteral thiamine, benzodiazepine reducing or symptom-triggered regimen, monitoring with a withdrawal scale, treat electrolyte problems", claims: ["PSP-SUB-020"] },
+      { action: "Alcohol withdrawal: parenteral thiamine, benzodiazepine reducing or symptom-triggered regimen, monitoring with a withdrawal scale, treat electrolyte problems", claims: ["PSP-SUB-001", "PSP-SUB-020"] },
     ],
     firstLine: [
       { action: "Brief intervention and motivational interviewing; harm reduction advice, take-home naloxone, needle and syringe programmes", claims: ["PSP-SUB-020"] },
-      { action: "Refer to drug and alcohol services; opioid substitution treatment (methadone or buprenorphine) for opioid dependence", claims: ["PSP-SUB-020"] },
+      { action: "Refer to drug and alcohol services; opioid substitution treatment (methadone or buprenorphine) for opioid dependence", claims: ["PSP-SUB-002", "PSP-SUB-020"] },
     ],
     definitive: [
-      { action: "Planned assisted withdrawal and relapse prevention (psychosocial support, mutual aid, relapse-prevention medicines where indicated)", claims: ["PSP-SUB-020"] },
+      { action: "Planned assisted withdrawal and relapse prevention (psychosocial support, mutual aid, relapse-prevention medicines where indicated)", claims: ["PSP-SUB-001", "PSP-SUB-020"] },
       { action: "Treat co-existing mental illness and physical complications; hepatitis B vaccination; driving advice", claims: ["PSP-SUB-020"] },
     ],
     escalation: [
@@ -310,9 +310,11 @@ export const substanceMisuse: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cg52, S.cg115, S.ukGuidance, S.textbook],
   claims: [
     { id: "PSP-SUB-010", text: "Mesolimbic dopamine reward pathway and incentive salience; neuroadaptation to alcohol (GABA-A and NMDA), opioid mu-receptor effects, tolerance and withdrawal; stimulant and cannabis effects including association with psychosis; features of dependence; alcohol withdrawal seizures, delirium tremens, Wernicke encephalopathy and Korsakoff syndrome; overdose, blood-borne viruses and liver disease; risk factors for dependence. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "PSP-SUB-001", text: "NICE CG115: use AUDIT to identify harmful drinking and dependence, with a comprehensive assessment if the AUDIT score is above 15; SADQ for severity and CIWA-Ar for withdrawal. Offer community-based assisted withdrawal to people drinking more than 15 units a day or scoring 20 or more on AUDIT; consider inpatient or residential withdrawal if they drink more than 30 units a day, score above 30 on SADQ, or have a history of epilepsy, withdrawal seizures or delirium tremens. Use a fixed-dose regimen reducing to zero over 7 to 10 days in the community, preferably chlordiazepoxide or diazepam, dispensing no more than 2 days of medicine at a time; do not offer clomethiazole in the community; consider lorazepam if there is liver impairment. After withdrawal, offer acamprosate or oral naltrexone with a psychological intervention; consider disulfiram as an alternative.", source: "nice-cg115", locator: "Recommendations 1.2 and 1.3", review: "unreviewed" },
+    { id: "PSP-SUB-002", text: "NICE CG52: confirm opioid use with urinalysis at assessment. Offer methadone or buprenorphine as first-line treatment for opioid detoxification; consider lofexidine for some people; do not routinely use clonidine or dihydrocodeine, and do not offer ultra-rapid detoxification. Detoxification normally lasts up to 4 weeks as an inpatient and up to 12 weeks in the community.", source: "nice-cg52", locator: "Recommendations 1.2 and 1.3", review: "unreviewed" },
     { id: "PSP-SUB-020", text: "AUDIT-C and AUDIT screening; substance history, mental state and physical examination; glucose, blood count, liver and renal tests, electrolytes; urine drug screen; blood-borne virus testing; naloxone and airway support for opioid toxicity; parenteral thiamine and benzodiazepine regimens with monitoring for alcohol withdrawal; brief intervention, motivational interviewing and harm reduction including take-home naloxone and needle programmes; opioid substitution treatment; assisted withdrawal and relapse prevention; hepatitis B vaccination; driving advice; escalation and safeguarding. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

@@ -113,7 +113,7 @@ export const smallForGestationalAgeLargeForGestationalAge: TopicPage = {
         { id: "glucose", verb: "is suggested by", type: "reveals" },
       ],
       why: "SFH below the 10th centile or static growth on serial measurements suggests SGA; SFH above the expected range suggests LGA or polyhydramnios. SFH is less reliable with high body mass index, fibroids or multiple pregnancy.",
-      claims: ["OBP-SGA-020"],
+      claims: ["OBP-SGA-001", "OBP-SGA-020"],
     },
     {
       id: "scan",
@@ -173,7 +173,7 @@ export const smallForGestationalAgeLargeForGestationalAge: TopicPage = {
           student: "Women with major risk factors for SGA, or in whom SFH is unreliable, are offered serial growth scans instead of relying on SFH.",
         },
         node: "sfh",
-        claims: ["OBP-SGA-020"],
+        claims: ["OBP-SGA-001"],
       },
       { test: "Ultrasound biometry, estimated fetal weight, amniotic fluid and umbilical artery Doppler", shows: "Confirms SGA or LGA and, with serial scans, the growth trajectory; Doppler identifies placental insufficiency.", node: "scan", claims: ["OBP-SGA-020"] },
     ],
@@ -187,10 +187,10 @@ export const smallForGestationalAgeLargeForGestationalAge: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Suspected SGA on fundal height: arrange ultrasound for growth, liquor and umbilical artery Doppler; check maternal blood pressure and urine", claims: ["OBP-SGA-020"] },
+      { action: "Suspected SGA on fundal height: arrange ultrasound for growth, liquor and umbilical artery Doppler; check maternal blood pressure and urine", claims: ["OBP-SGA-001"] },
     ],
     firstLine: [
-      { action: "Prevention and risk reduction: smoking cessation support; aspirin for women at high risk of pre-eclampsia; serial scans for women at high risk of SGA", claims: ["OBP-SGA-020"] },
+      { action: "Prevention and risk reduction: smoking cessation support; aspirin for women at high risk of pre-eclampsia; serial scans for women at high risk of SGA", claims: ["OBP-SGA-001", "OBP-SGA-020"] },
       { action: "SGA with normal Doppler: continued surveillance with serial growth and Doppler scans; advise on reduced fetal movements", claims: ["OBP-SGA-020"] },
     ],
     definitive: [
@@ -308,9 +308,10 @@ export const smallForGestationalAgeLargeForGestationalAge: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng201, S.ukGuidance, S.textbook],
   claims: [
     { id: "OBP-SGA-010", text: "Determinants of fetal growth; definitions of SGA, LGA, macrosomia and fetal growth restriction; constitutional smallness; placental insufficiency and its risk factors; fetal causes including aneuploidy and congenital infection; maternal hyperglycaemia and fetal hyperinsulinaemia (Pedersen hypothesis); brain-sparing redistribution and asymmetric growth; neonatal and obstetric complications; developmental programming; debate over customised charts. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "OBP-SGA-001", text: "NICE NG201: first (booking) appointment by 10+0 weeks, within 2 weeks if contact is after 9+0 weeks; plan 10 routine appointments for nulliparous and 7 for parous women. Assess gestational diabetes risk at booking and offer an oral glucose tolerance test at 24+0 to 28+0 weeks if at risk. Assess pre-eclampsia risk at booking and in the second trimester and advise aspirin for those at risk; measure blood pressure and dipstick urine for protein at every routine appointment; over 20+0 weeks, first hypertension of 140/90 mmHg or more needs secondary care within 24 hours, and 160/110 mmHg or more the same day. Assess fetal growth restriction risk at booking and in the second trimester; symphysis fundal height at each appointment after 24+0 weeks (not more than every 2 weeks), plotted on a chart; scan if small (offer) or large (consider) for dates; no routine scans after 28 weeks in uncomplicated singleton pregnancies. After 24+0 weeks ask about fetal movements and advise contacting maternity services at any time with concerns.", source: "nice-ng201", locator: "NG201 1.1.4 to 1.1.8, 1.2.21 to 1.2.34", review: "unreviewed" },
     { id: "OBP-SGA-020", text: "Risk assessment at booking; symphysis-fundal height on a growth chart from 24 weeks; serial growth scans for high-risk women or when fundal height is unreliable; ultrasound biometry, liquor and umbilical artery Doppler; anatomy scan, karyotyping and infection screening in severe early SGA; middle cerebral artery and ductus venosus Doppler in early FGR; smoking cessation and aspirin for high pre-eclampsia risk; surveillance and senior-led timed delivery with corticosteroids and magnesium sulfate when preterm; glucose tolerance testing and birth planning in LGA; neonatal glucose and temperature monitoring. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

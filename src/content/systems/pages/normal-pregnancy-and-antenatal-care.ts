@@ -155,15 +155,15 @@ export const normalPregnancyAndAntenatalCare: TopicPage = {
       { text: "Bleeding, pain, headache, visual change or reduced movements", node: "unmask", presents: ["bleeding-antepartum", "headache", "reduced-change-in-foetal-movements"] },
     ],
     signs: [
-      { text: "Blood pressure dips in mid-pregnancy; a rise or new proteinuria suggests pre-eclampsia", node: "circ", presents: ["high-blood-pressure"], claims: ["OBP-NPA-020"] },
-      { text: "Symphysis-fundal height in centimetres roughly matching gestation in weeks from 24 weeks", node: "screen", presents: ["small-for-gestational-age-large-for-gestational-age"], claims: ["OBP-NPA-020"] },
+      { text: "Blood pressure dips in mid-pregnancy; a rise or new proteinuria suggests pre-eclampsia", node: "circ", presents: ["high-blood-pressure"], claims: ["OBP-NPA-001"] },
+      { text: "Symphysis-fundal height in centimetres roughly matching gestation in weeks from 24 weeks", node: "screen", presents: ["small-for-gestational-age-large-for-gestational-age"], claims: ["OBP-NPA-001"] },
       { text: "Mild ankle oedema; one-sided calf swelling is not normal", node: "unmask", presents: ["peripheral-oedema-and-ankle-swelling", "swollen-limb-s"] },
       { text: "Flow murmur and a faster resting heart rate", node: "circ", presents: ["heart-murmurs"] },
     ],
     labs: [
       { text: "Dilutional fall in haemoglobin; true anaemia treated with iron", node: "labs", presents: ["anaemia-presentation"], claims: ["OBP-NPA-020"] },
       { text: "Low urea and creatinine; raised alkaline phosphatase", node: "labs" },
-      { text: "Raised glucose on a glucose tolerance test in women at risk", node: "unmask", claims: ["OBP-NPA-020"] },
+      { text: "Raised glucose on a glucose tolerance test in women at risk", node: "unmask", claims: ["OBP-NPA-001"] },
     ],
   },
   investigations: {
@@ -175,14 +175,14 @@ export const normalPregnancyAndAntenatalCare: TopicPage = {
           student: "Previous obstetric history, medical conditions, medicines, mental health, social and safeguarding needs; risk of pre-eclampsia, gestational diabetes, VTE and fetal growth restriction; urine culture for asymptomatic bacteriuria.",
         },
         node: "screen",
-        claims: ["OBP-NPA-020"],
+        claims: ["OBP-NPA-001", "OBP-NPA-020"],
       },
       { test: "Booking bloods: full blood count, blood group and red cell antibodies, screening for HIV, hepatitis B and syphilis, haemoglobinopathy screening", shows: "Anaemia, RhD status and antibodies that risk fetal haemolysis, treatable infections that can pass to the baby, carrier status.", node: "labs", claims: ["OBP-NPA-020"] },
       { test: "Dating ultrasound in the first trimester, with combined screening for trisomies if chosen", shows: "Viability, number of fetuses, gestational age; nuchal translucency and serum markers give a screening risk.", node: "screen", claims: ["OBP-NPA-020"] },
     ],
     confirmatory: [
       { test: "Mid-pregnancy fetal anomaly scan", shows: "Major structural anomalies and placental position.", node: "screen", claims: ["OBP-NPA-020"] },
-      { test: "Oral glucose tolerance test for women with risk factors, usually at 24 to 28 weeks", shows: "Gestational diabetes.", node: "unmask", claims: ["OBP-NPA-020"] },
+      { test: "Oral glucose tolerance test at 24+0 to 28+0 weeks for women with risk factors", shows: "Gestational diabetes.", node: "unmask", claims: ["OBP-NPA-001"] },
     ],
     definitive: [
       { test: "Diagnostic testing (chorionic villus sampling or amniocentesis) after a higher-chance screening result, if the woman chooses", shows: "Fetal karyotype; carries a small risk of miscarriage.", node: "screen", claims: ["OBP-NPA-020"] },
@@ -190,14 +190,14 @@ export const normalPregnancyAndAntenatalCare: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Confirm pregnancy, refer for midwife booking, review medicines for safety in pregnancy, and give advice on when to seek urgent help", claims: ["OBP-NPA-020"] },
+      { action: "Confirm pregnancy, refer for midwife booking, review medicines for safety in pregnancy, and give advice on when to seek urgent help", claims: ["OBP-NPA-001", "OBP-NPA-020"] },
     ],
     firstLine: [
       { action: "Folic acid until 12 weeks (higher dose for women at higher risk of neural tube defects), vitamin D, healthy diet, food safety, stopping smoking and alcohol", claims: ["OBP-NPA-020"] },
       { action: "Common symptoms: reassurance and lifestyle measures; antiemetics for troublesome nausea, antacids for heartburn, fibre and fluids for constipation", claims: ["OBP-NPA-020"] },
     ],
     definitive: [
-      { action: "Schedule of antenatal contacts with blood pressure, urine and fundal height; aspirin for women at high risk of pre-eclampsia; anti-D prophylaxis for RhD-negative women; pertussis and flu vaccination", claims: ["OBP-NPA-020"] },
+      { action: "Schedule of antenatal contacts with blood pressure, urine and fundal height; aspirin for women at high risk of pre-eclampsia; anti-D prophylaxis for RhD-negative women; pertussis and flu vaccination", claims: ["OBP-NPA-001", "OBP-NPA-020"] },
       { action: "Discuss birth options and plans, infant feeding and postnatal care in the third trimester", claims: ["OBP-NPA-020"] },
     ],
     escalation: [
@@ -311,9 +311,10 @@ export const normalPregnancyAndAntenatalCare: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng201, S.ukGuidance, S.textbook],
   claims: [
     { id: "OBP-NPA-010", text: "Hormonal basis of pregnancy (hCG, progesterone, oestrogen, human placental lactogen); cardiovascular, respiratory, renal, gastrointestinal, metabolic and haematological adaptations; growth of the uterus and its pressure effects; common symptoms of pregnancy; altered laboratory ranges; how adaptations unmask pre-eclampsia, gestational diabetes, VTE and heart disease; the possible role of GDF15 in pregnancy nausea. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "OBP-NPA-001", text: "NICE NG201: first (booking) appointment by 10+0 weeks, within 2 weeks if contact is after 9+0 weeks; plan 10 routine appointments for nulliparous and 7 for parous women. Assess gestational diabetes risk at booking and offer an oral glucose tolerance test at 24+0 to 28+0 weeks if at risk. Assess pre-eclampsia risk at booking and in the second trimester and advise aspirin for those at risk; measure blood pressure and dipstick urine for protein at every routine appointment; over 20+0 weeks, first hypertension of 140/90 mmHg or more needs secondary care within 24 hours, and 160/110 mmHg or more the same day. Assess fetal growth restriction risk at booking and in the second trimester; symphysis fundal height at each appointment after 24+0 weeks (not more than every 2 weeks), plotted on a chart; scan if small (offer) or large (consider) for dates; no routine scans after 28 weeks in uncomplicated singleton pregnancies. After 24+0 weeks ask about fetal movements and advise contacting maternity services at any time with concerns.", source: "nice-ng201", locator: "NG201 1.1.4 to 1.1.8, 1.2.21 to 1.2.34", review: "unreviewed" },
     { id: "OBP-NPA-020", text: "Booking ideally by 10 weeks with risk assessment; booking bloods including blood group, antibodies, infection and haemoglobinopathy screening; urine culture; first-trimester dating scan and combined screening; mid-pregnancy anomaly scan; diagnostic testing after higher-chance results; blood pressure and urine at every visit; symphysis-fundal height from 24 weeks; glucose tolerance test at 24 to 28 weeks for women at risk; pregnancy-specific haemoglobin thresholds; folic acid until 12 weeks with higher dose for higher risk, vitamin D; aspirin for high risk of pre-eclampsia; anti-D prophylaxis; pertussis and flu vaccination; management of common symptoms; referral to specialist care for risk factors or complications. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

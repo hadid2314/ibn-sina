@@ -175,7 +175,7 @@ export const unintendedPregnancyAndTermination: TopicPage = {
     ],
     confirmatory: [
       { test: "Ultrasound if gestation is uncertain or ectopic pregnancy is suspected", shows: "Intrauterine pregnancy and gestational age, or pregnancy of unknown location needing serial hCG.", node: "test", claims: ["GYP-UPT-020"] },
-      { test: "Blood group and Rhesus status; STI screening", shows: "Need for anti-D according to local protocol; chlamydia and gonorrhoea to treat before or alongside the procedure.", node: "abortion", claims: ["GYP-UPT-020"] },
+      { test: "Blood group and Rhesus status; STI screening", shows: "Anti-D is not offered before 12 weeks and is available from 12 weeks if RhD negative; chlamydia and gonorrhoea to treat before or alongside the procedure.", node: "abortion", claims: ["GYP-UPT-001", "GYP-UPT-020"] },
     ],
     definitive: [
       { test: "Follow-up pregnancy test after medical abortion", shows: "Confirms completion; a positive result raises a continuing pregnancy or retained tissue.", node: "after", claims: ["GYP-UPT-020"] },
@@ -187,12 +187,12 @@ export const unintendedPregnancyAndTermination: TopicPage = {
       { action: "Recent UPSI: offer emergency contraception (copper IUD first choice where acceptable, otherwise ulipristal or levonorgestrel within their time windows) and start ongoing contraception", claims: ["GYP-UPT-020"] },
     ],
     firstLine: [
-      { action: "Confidential, non-directive options counselling; provide information on self-referral to an abortion service or booking antenatal care", claims: ["GYP-UPT-020"] },
+      { action: "Confidential, non-directive options counselling; provide information on self-referral to an abortion service or booking antenatal care", claims: ["GYP-UPT-001", "GYP-UPT-020"] },
       { action: "Conscientious objection: say so, and refer promptly to a colleague or service without delay or judgement", claims: ["GYP-UPT-020"] },
     ],
     definitive: [
-      { action: "Abortion: medical (mifepristone then misoprostol) or surgical (vacuum aspiration, or dilatation and evacuation later), chosen by gestation and preference, with two doctors certifying the legal grounds", claims: ["GYP-UPT-020"] },
-      { action: "Aftercare: contraception (an implant or intrauterine method can be fitted at the time), STI treatment, anti-D per protocol, advice on warning symptoms and follow-up pregnancy testing", claims: ["GYP-UPT-020"] },
+      { action: "Abortion: medical (mifepristone then misoprostol) or surgical (vacuum aspiration, or dilatation and evacuation later), chosen by gestation and preference, with two doctors certifying the legal grounds", claims: ["GYP-UPT-001", "GYP-UPT-020"] },
+      { action: "Aftercare: contraception (an implant or intrauterine method can be fitted at the time), STI treatment, anti-D from 12 weeks if RhD negative, advice on warning symptoms and follow-up pregnancy testing", claims: ["GYP-UPT-001", "GYP-UPT-020"] },
     ],
     escalation: [
       { action: "Heavy bleeding, sepsis or suspected ectopic: emergency gynaecology. Safeguarding concern: follow local safeguarding procedures. Later gestations or complex medical history: specialist abortion service", claims: ["GYP-UPT-020"] },
@@ -305,9 +305,10 @@ export const unintendedPregnancyAndTermination: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng140, S.ukGuidance, S.textbook],
   claims: [
     { id: "GYP-UPT-010", text: "Ovulation, the fertile window, fertilisation, implantation and hCG; how emergency contraceptives act; early pregnancy symptoms; progesterone dependence of early pregnancy and the actions of mifepristone and misoprostol; ectopic pregnancy risk and rupture; complications of abortion; the evidence debate on remote early medical abortion. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "GYP-UPT-001", text: "NICE NG140 (England): allow self-referral; personal beliefs must not delay access; assessment ideally within 1 week of the request and the abortion within 1 week of assessment, with no compulsory counselling; no anti-D prophylaxis up to 11+6 weeks (2025, following WHO) and anti-D available at the time from 12 weeks; offer an HIV test; no routine antibiotic prophylaxis for medical abortion, but offer it for surgical abortion; offer a choice of medical or surgical abortion up to 23+6 weeks; abortion can be considered before ultrasound shows a yolk sac if there are no features of ectopic pregnancy, with follow-up; home expulsion up to 10+0 weeks; mifepristone then misoprostol usually 24 to 48 hours later up to 10+0 weeks, simultaneous use an option up to 9+0 weeks; cervical priming before surgical abortion; self-assessment with a low-sensitivity or multi-level urine pregnancy test after early medical abortion; implant on the day of surgery or mifepristone, intrauterine method at surgery or soon after expulsion.", source: "nice-ng140", locator: "Recommendations 1.1.1-1.1.8, 1.3.1-1.3.2, 1.4.1-1.4.5, 1.6.1, 1.7.1-1.7.2, 1.8.1-1.8.2, 1.9.1-1.9.2, 1.12.1-1.12.8, 1.14.1-1.14.2, 1.15.1-1.15.5", review: "unreviewed" },
     { id: "GYP-UPT-020", text: "Emergency contraception (copper IUD most effective, up to 5 days after UPSI or earliest expected ovulation; ulipristal up to 120 hours; levonorgestrel up to 72 hours) and starting ongoing contraception; pregnancy testing and dating; ultrasound when gestation is uncertain or ectopic is suspected; same-day assessment for pain or bleeding; non-directive options counselling and self-referral; safeguarding, capacity and competence; the Abortion Act framework in Great Britain with two doctors certifying grounds and a usual 24-week limit for most grounds, different law in Northern Ireland; conscientious objection with a duty to refer; medical and surgical methods; Rhesus status and anti-D per local protocol; STI screening; aftercare and follow-up pregnancy testing; escalation. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

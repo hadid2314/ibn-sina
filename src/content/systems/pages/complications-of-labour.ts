@@ -185,7 +185,7 @@ export const complicationsOfLabour: TopicPage = {
       { action: "Shoulder dystocia: emergency call; stop pushing; McRoberts manoeuvre (hips hyperflexed and abducted) with suprapubic pressure; routine axial traction only; no fundal pressure", claims: ["OB-LAB-020"] },
     ],
     firstLine: [
-      { action: "Preterm labour: antenatal corticosteroids; magnesium sulfate for neuroprotection when birth is expected very preterm (particularly before 30 weeks); nifedipine tocolysis to gain time for steroids or transfer; intrapartum antibiotic prophylaxis for GBS; birth in a unit with suitable neonatal care", claims: ["OB-LAB-020"] },
+      { action: "Preterm labour: antenatal corticosteroids; magnesium sulfate for neuroprotection when birth is expected very preterm (particularly before 30 weeks); nifedipine tocolysis to gain time for steroids or transfer; intrapartum antibiotic prophylaxis for GBS; birth in a unit with suitable neonatal care", claims: ["OB-LAB-001", "OB-LAB-020"] },
       { action: "Breech near term: offer external cephalic version (from 36 weeks in a first pregnancy), with anti-D afterwards if RhD negative", claims: ["OB-LAB-020"] },
     ],
     definitive: [
@@ -303,9 +303,10 @@ export const complicationsOfLabour: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng25, S.ukGuidance, S.textbook],
   claims: [
     { id: "OB-LAB-010", text: "Normal mechanism of labour; risk factors and mechanics of malpresentation, preterm labour, cord prolapse and shoulder dystocia; cord compression and vasospasm; brachial plexus injury; complications of prematurity; poor predictability of shoulder dystocia. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "OB-LAB-001", text: "NICE NG25: offer vaginal progesterone or cerclage to women with a previous spontaneous preterm birth or mid-trimester loss and a cervical length of 25 mm or less at 16+0 to 24+0 weeks; erythromycin for up to 10 days after preterm prelabour rupture of membranes; nifedipine for tocolysis (offered at 26+0 to 33+6 weeks, considered at 24+0 to 25+6), oxytocin receptor antagonists if contraindicated, no betamimetics; maternal corticosteroids offered at 24+0 to 33+6 weeks and considered at 34+0 to 35+6, no more than 2 courses; intravenous magnesium sulfate for neuroprotection offered at 24+0 to 29+6 weeks and considered at 30+0 to 33+6 (4 g bolus over 15 minutes then 1 g per hour for up to 24 hours, monitoring for toxicity); no fetal blood sampling before 34+0 weeks; wait at least 60 seconds before clamping the cord of a preterm baby.", source: "nice-ng25", locator: "Recommendations 1.2.1-1.2.5, 1.4.1-1.4.4, 1.7.3-1.7.6, 1.8.1-1.8.5, 1.9.2-1.9.7, 1.10.1-1.10.6, 1.12.2-1.12.10, 1.14.1", review: "unreviewed" },
     { id: "OB-LAB-020", text: "Assessment of lie, presentation and CTG; cervical length and fetal fibronectin in suspected preterm labour; corticosteroids, magnesium sulfate, nifedipine tocolysis and GBS prophylaxis; external cephalic version from 36 weeks and mode of birth for breech and transverse lie; emergency steps for cord prolapse; sequence of manoeuvres for shoulder dystocia and avoidance of fundal pressure; cord gases and documentation. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

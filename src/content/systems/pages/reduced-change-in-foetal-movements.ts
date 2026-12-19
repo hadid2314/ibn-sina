@@ -180,8 +180,8 @@ export const reducedChangeInFoetalMovements: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Advise the woman to contact maternity services immediately about reduced movements, not to wait until the next day, and not to rely on a home Doppler device", claims: ["OBP-RFM-020"] },
-      { action: "Assess the same day: confirm the fetal heart, then CTG; if no heart is heard, urgent ultrasound", claims: ["OBP-RFM-020"] },
+      { action: "Advise the woman to contact maternity services immediately about reduced movements, not to wait until the next day, and not to rely on a home Doppler device", claims: ["OBP-RFM-001", "OBP-RFM-020"] },
+      { action: "Assess the same day: confirm the fetal heart, then CTG; if no heart is heard, urgent ultrasound", claims: ["OBP-RFM-001", "OBP-RFM-020"] },
     ],
     firstLine: [
       { action: "Normal CTG, no risk factors and movements now felt: reassure, explain that normal movements continue to term, and advise returning at once if they reduce again", claims: ["OBP-RFM-020"] },
@@ -300,9 +300,10 @@ export const reducedChangeInFoetalMovements: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng201, S.ukGuidance, S.textbook],
   claims: [
     { id: "OBP-RFM-010", text: "Normal fetal movement and sleep-wake cycles; timing of first perceived movements; fetal adaptation to chronic hypoxaemia by reduced movement and redistribution; acute causes (abruption, cord compression, infection, fetomaternal haemorrhage); factors reducing maternal perception; association of reduced movements with growth restriction and stillbirth; evidence on awareness strategies. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "OBP-RFM-001", text: "NICE NG201: first (booking) appointment by 10+0 weeks, within 2 weeks if contact is after 9+0 weeks; plan 10 routine appointments for nulliparous and 7 for parous women. Assess gestational diabetes risk at booking and offer an oral glucose tolerance test at 24+0 to 28+0 weeks if at risk. Assess pre-eclampsia risk at booking and in the second trimester and advise aspirin for those at risk; measure blood pressure and dipstick urine for protein at every routine appointment; over 20+0 weeks, first hypertension of 140/90 mmHg or more needs secondary care within 24 hours, and 160/110 mmHg or more the same day. Assess fetal growth restriction risk at booking and in the second trimester; symphysis fundal height at each appointment after 24+0 weeks (not more than every 2 weeks), plotted on a chart; scan if small (offer) or large (consider) for dates; no routine scans after 28 weeks in uncomplicated singleton pregnancies. After 24+0 weeks ask about fetal movements and advise contacting maternity services at any time with concerns.", source: "nice-ng201", locator: "NG201 1.1.4 to 1.1.8, 1.2.21 to 1.2.34", review: "unreviewed" },
     { id: "OBP-RFM-020", text: "No formal kick count; advise women to report reduced movements immediately and not to use home Doppler devices; history and stillbirth risk assessment; auscultation of the fetal heart first, then CTG from 28 weeks; urgent ultrasound if no heart is heard; ultrasound for growth, liquor and Doppler when there are risk factors, small fundal height or recurrent episodes; reassurance with return advice when normal; senior review and delivery planning with corticosteroids and magnesium sulfate when preterm; Kleihauer testing when fetomaternal haemorrhage is suspected. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
