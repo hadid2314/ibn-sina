@@ -147,7 +147,7 @@ export const endometriosis: TopicPage = {
       { text: "Tender adnexal mass (endometrioma)", node: "endometrioma", presents: ["pelvic-mass"] },
     ],
     labs: [
-      { text: "Transvaginal ultrasound: endometrioma with ground-glass contents, or normal", node: "endometrioma", claims: ["GYN-ENDO-020"] },
+      { text: "Transvaginal ultrasound: endometrioma with ground-glass contents, or normal", node: "endometrioma", claims: ["GYN-ENDO-001"] },
       { text: "CA125 may be mildly raised; it is not a diagnostic test for endometriosis", node: "endometrioma" },
     ],
   },
@@ -160,41 +160,41 @@ export const endometriosis: TopicPage = {
           student: "Cyclical pattern, bowel and bladder symptoms, effect on life and fertility wishes. Examination looks for a fixed uterus, nodules and masses; it is often normal.",
         },
         node: "pain",
-        claims: ["GYN-ENDO-020"],
+        claims: ["GYN-ENDO-001"],
       },
       {
         test: "Transvaginal ultrasound",
         shows: {
           beginner: "Looks for blood-filled cysts on the ovaries and deep patches. A normal scan does not rule it out.",
-          student: "Identifies endometriomas and deep disease involving bowel, bladder or ureter. Superficial peritoneal disease is not seen, so a normal scan does not exclude endometriosis.",
+          student: "Identifies endometriomas and deep disease involving bowel, bladder or ureter. Superficial peritoneal disease is not seen, so a normal scan does not exclude endometriosis. NICE offers it to everyone with suspected endometriosis, arranged by the GP.",
         },
         node: "endometrioma",
-        claims: ["GYN-ENDO-020"],
+        claims: ["GYN-ENDO-001"],
       },
     ],
     confirmatory: [
-      { test: "Pelvic MRI in specialist care", shows: "Maps deep endometriosis of bowel, bladder or ureter before surgery. Not a first-line diagnostic test.", node: "fibrosis", claims: ["GYN-ENDO-020"] },
+      { test: "Specialist transvaginal ultrasound or pelvic MRI", shows: "Diagnoses and maps deep endometriosis of bowel, bladder or ureter before operative laparoscopy. CA125 is not used for diagnosis.", node: "fibrosis", claims: ["GYN-ENDO-001"] },
     ],
     definitive: [
-      { test: "Diagnostic laparoscopy, with biopsy of suspicious lesions", shows: "Direct view of implants, endometriomas and adhesions, and allows treatment at the same operation.", node: "implants", claims: ["GYN-ENDO-020"] },
+      { test: "Diagnostic laparoscopy, with biopsy of suspicious lesions", shows: "Considered even when imaging is normal; a systematic inspection with recorded images; a normal laparoscopy makes endometriosis unlikely, and a negative biopsy does not exclude it. Treatment can be given at the same operation.", node: "implants", claims: ["GYN-ENDO-001"] },
     ],
   },
   management: {
     immediate: [
-      { action: "Analgesia: a short trial of paracetamol, a non-steroidal anti-inflammatory drug (NSAID) or both", claims: ["GYN-ENDO-020"] },
-      { action: "Do not wait for a confirmed diagnosis before treating symptoms; ask about fertility plans first", claims: ["GYN-ENDO-020"] },
+      { action: "Analgesia: consider a short trial (for example 3 months) of paracetamol, an NSAID or both", claims: ["GYN-ENDO-001"] },
+      { action: "Start treatment while ultrasound and any referral proceed in parallel, without waiting for a diagnosis; ask about fertility plans first", claims: ["GYN-ENDO-001"] },
     ],
     firstLine: [
-      { action: "Hormonal suppression if pregnancy is not wanted: combined oral contraceptive or a progestogen (oral, injectable, implant or levonorgestrel intrauterine system)", claims: ["GYN-ENDO-020"] },
-      { action: "Refer to gynaecology if symptoms are severe, persistent or recurrent, if examination or scan is abnormal, or if initial treatment fails", claims: ["GYN-ENDO-020"] },
+      { action: "Offer hormonal treatment if pregnancy is not wanted: combined oral contraceptive or a progestogen (oral, injectable, implant or levonorgestrel intrauterine system); it reduces pain with no lasting effect on fertility", claims: ["GYN-ENDO-001", "GYN-ENDO-020"] },
+      { action: "Refer to gynaecology if initial treatment fails or is unsuitable, symptoms affect daily life or persist or recur, or there are pelvic signs; refer to a specialist endometriosis centre for an endometrioma, deep or extrapelvic disease; under 18s to paediatric and adolescent gynaecology", claims: ["GYN-ENDO-001"] },
     ],
     definitive: [
-      { action: "Laparoscopic excision or ablation of endometriosis, with cystectomy for endometriomas; hormonal treatment afterwards reduces recurrence", claims: ["GYN-ENDO-020"] },
-      { action: "GnRH analogues in specialist care, with add-back hormone replacement to protect bone and relieve menopausal symptoms", claims: ["GYN-ENDO-020"] },
+      { action: "Laparoscopic excision or ablation of endometriosis, with excision rather than ablation for endometriomas (weighing ovarian reserve); consider hormonal treatment afterwards to prolong benefit", claims: ["GYN-ENDO-001"] },
+      { action: "Consider 3 months of a GnRH agonist before surgery for deep disease; GnRH antagonists with add-back therapy after medical or surgical treatment under NICE technology appraisals", claims: ["GYN-ENDO-001", "GYN-ENDO-020"] },
     ],
     escalation: [
-      { action: "Deep disease of bowel, bladder or ureter: specialist endometriosis centre with a multidisciplinary team", claims: ["GYN-ENDO-020"] },
-      { action: "Subfertility: hormonal treatment does not help; offer surgical treatment and refer for assisted conception. Hysterectomy with removal of the ovaries is a last resort when the family is complete", claims: ["GYN-ENDO-020"] },
+      { action: "Deep disease of bowel, bladder or ureter: specialist endometriosis centre with a multidisciplinary team", claims: ["GYN-ENDO-001"] },
+      { action: "Subfertility: no hormonal treatment, alone or with surgery; offer excision or ablation with adhesiolysis, and cystectomy or drainage and ablation of endometriomas, to improve spontaneous pregnancy, with fertility specialist input. If hysterectomy is done, excise all visible disease at the same time", claims: ["GYN-ENDO-001", "GYN-ENDO-020"] },
     ],
   },
   reasoning: [
@@ -302,9 +302,10 @@ export const endometriosis: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng73, S.ukGuidance, S.textbook],
   claims: [
     { id: "GYN-ENDO-010", text: "Endometrial cycle, theories of origin including retrograde menstruation, sites of disease, hormone dependence, inflammatory and neural mechanisms of pain, fibrosis and adhesions, examination findings, mechanisms of subfertility, the distinction from adenomyosis, and the poor correlation between extent and symptoms. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "GYN-ENDO-020", text: "Pelvic examination and transvaginal ultrasound as first tests, with a normal result not excluding disease; MRI for deep disease in specialist care; laparoscopy as the definitive test; a trial of paracetamol or NSAID; combined pill or progestogens as first-line hormonal treatment; referral criteria; laparoscopic excision or ablation with post-operative hormonal treatment; GnRH analogues with add-back therapy; specialist centres for deep disease; hormonal treatment not used for fertility; hysterectomy as a last resort. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "GYN-ENDO-001", text: "Suspect with chronic pelvic pain, dysmenorrhoea affecting life, deep dyspareunia, cyclical bowel or urinary symptoms, or infertility with these; abdominal and pelvic examination; transvaginal ultrasound for all, a normal scan not excluding disease; no CA125; specialist ultrasound or MRI for deep disease; laparoscopy even with normal imaging; trial of paracetamol or NSAID; hormonal treatment; referral routes; laparoscopic surgery choices; GnRH agonist before deep surgery; no hormones when trying to conceive; fertility-sparing surgery.", source: "nice-ng73", locator: "Recommendations 1.3.1 to 1.3.6, 1.4.2 to 1.4.7, 1.5.1 to 1.5.15, 1.9.3 to 1.9.10, 1.10.1 to 1.10.4", review: "unreviewed" },
+    { id: "GYN-ENDO-020", text: "Laparoscopic oophorectomy decisions and hysterectomy as a last resort. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

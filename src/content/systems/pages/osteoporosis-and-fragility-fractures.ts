@@ -146,18 +146,18 @@ export const osteoporosisAndFragilityFractures: TopicPage = {
         test: "Fracture risk assessment with a validated tool (FRAX or QFracture)",
         shows: {
           beginner: "A calculator estimates the chance of a break over the next ten years.",
-          student: "Combines age, sex, weight, prior fracture, family history, glucocorticoids, smoking, alcohol and secondary causes; guides who needs DXA or treatment.",
+          student: "Combines age, sex, weight, prior fracture, family history, glucocorticoids, smoking, alcohol and secondary causes; FRAX or QFracture from age 40 to 90 (QFracture 30 to 39) gives a 10-year major osteoporotic fracture risk; 10% or more prompts a DXA scan.",
         },
         node: "risk",
-        claims: ["MSK-OP-020"],
+        claims: ["MSK-OP-001"],
       },
       { test: "Bone profile, renal and liver function, full blood count, thyroid function, vitamin D; myeloma screen, coeliac serology, testosterone in men when indicated", shows: "Secondary causes and readiness for treatment.", node: "risk", claims: ["MSK-OP-020"] },
     ],
     confirmatory: [
-      { test: "DXA of hip and lumbar spine", shows: "T-score defines osteoporosis or osteopenia and refines risk; not always needed before treatment in older people after a fragility fracture.", node: "dxa", claims: ["MSK-OP-020"] },
+      { test: "DXA of hip and lumbar spine", shows: "T-score defines osteoporosis or osteopenia and refines risk; Offer it from age 30 after a hip or vertebral fragility fracture, a major osteoporotic fracture in the last 2 years or 2 or more fragility fractures; not needed if it would not change the decision, for example in frailty.", node: "dxa", claims: ["MSK-OP-001"] },
     ],
     definitive: [
-      { test: "Spinal X-ray or vertebral fracture assessment", shows: "Silent vertebral fractures in people with height loss, kyphosis or back pain.", node: "vertebra", claims: ["MSK-OP-020"] },
+      { test: "Spinal X-ray or vertebral fracture assessment", shows: "Silent vertebral fractures; consider VFA with the DXA in men 70 and over and women 60 and over, or younger people with height loss over 4 cm, kyphosis, unexplained back pain or glucocorticoid use.", node: "vertebra", claims: ["MSK-OP-001"] },
     ],
   },
   management: {
@@ -283,9 +283,10 @@ export const osteoporosisAndFragilityFractures: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng259, S.ukGuidance, S.textbook],
   claims: [
     { id: "MSK-OP-010", text: "Bone remodelling, oestrogen and RANKL, peak bone mass, risk factors and secondary causes of osteoporosis, distinction from osteomalacia, fragility fracture sites, vertebral fracture and kyphosis, outcomes after hip fracture, falls risk, pharmacology of bisphosphonates and denosumab, osteonecrosis of the jaw and atypical femoral fractures. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "MSK-OP-020", text: "Fracture risk assessment with FRAX or QFracture; DXA with T-score of -2.5 or lower defining osteoporosis and -1 to -2.5 osteopenia; screen for secondary causes; vertebral imaging; calcium and vitamin D repletion; oral bisphosphonate first line with administration advice and dental check; falls prevention; alternatives zoledronic acid, denosumab, raloxifene and HRT; drug holiday review; follow-on therapy after denosumab; specialist anabolic therapy for very high risk; orthogeriatric hip fracture care. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "MSK-OP-001", text: "NG259: assess fracture risk at 50 and over or after menopause with a previous fragility fracture or glucocorticoids (5 mg or more prednisolone for over 3 months); consider it in men 75 and over, women 65 and over, and people with risk factors. Use FRAX or QFracture (10-year major osteoporotic fracture risk) and the same tool throughout. Offer DXA at 30 and over after a hip or vertebral fragility fracture, a major osteoporotic fracture in the last 2 years or 2 or more fragility fractures; consider DXA if 10-year risk is 10% or more. Consider VFA with DXA in men 70 and over and women 60 and over. Consider treatment at 50 and over or after menopause with a previous hip or vertebral fragility fracture, prednisolone 15 mg or more for 3 months or more, T-score -2.5 or less, or T-score -1.5 or less with a fragility fracture, glucocorticoids or accelerated bone loss; shared decision. Do not routinely repeat DXA within 2 years.", source: "nice-ng259", locator: "Recommendations 1.1.1, 1.1.2, 1.3.1, 1.3.3, 1.4.1, 1.4.2, 1.5.1, 1.5.2, 1.7.1, 1.7.3, 1.10.1", review: "unreviewed" },
+    { id: "MSK-OP-020", text: "T-score definitions of osteoporosis and osteopenia (WHO); secondary-cause blood tests; vitamin D and calcium; oral bisphosphonate first line with administration advice; falls prevention; alternatives zoledronic acid, denosumab, raloxifene and HRT; drug holidays and denosumab follow-on; anabolic treatment; hip fracture care. NG259 does not cover drug choice. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
