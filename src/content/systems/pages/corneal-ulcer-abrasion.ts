@@ -77,7 +77,7 @@ export const cornealUlcerAbrasion: TopicPage = {
         beginner: "An orange dye sticks only where surface cells are missing and glows green under a blue light.",
         student: "Fluorescein is taken up by exposed basement membrane and stroma and fluoresces under cobalt blue light. Linear vertical scratches suggest a foreign body under the upper lid; a branching pattern is a dendritic ulcer.",
       },
-      claims: ["EYE-COR-020"],
+      claims: ["EYE-COR-001", "EYE-COR-020"],
     },
     {
       id: "heal",
@@ -159,9 +159,9 @@ export const cornealUlcerAbrasion: TopicPage = {
           student: "Size and site of the epithelial defect, any infiltrate, and a subtarsal foreign body. Record acuity first in every eye injury.",
         },
         node: "stain",
-        claims: ["EYE-COR-020"],
+        claims: ["EYE-COR-001"],
       },
-      { test: "Check pupil shape, anterior chamber depth and for leaking aqueous (Seidel test) after any sharp or high-velocity injury", shows: "A penetrating injury: a peaked pupil, shallow chamber or a stream of diluted fluorescein from the wound.", node: "insult", claims: ["EYE-COR-020"] },
+      { test: "Check pupil shape, anterior chamber depth and for leaking aqueous (Seidel test) after any sharp or high-velocity injury", shows: "A penetrating injury: a peaked pupil, shallow chamber or a stream of diluted fluorescein from the wound.", node: "insult", claims: ["EYE-COR-001", "EYE-COR-020"] },
     ],
     confirmatory: [
       { test: "Slit-lamp examination by ophthalmology", shows: "Depth and size of the infiltrate, corneal thinning, anterior chamber cells and hypopyon; separates a sterile abrasion from an ulcer.", node: "infiltrate", claims: ["EYE-COR-020"] },
@@ -173,12 +173,12 @@ export const cornealUlcerAbrasion: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Chemical injury: irrigate copiously at once, before anything else", claims: ["EYE-COR-020"] },
-      { action: "Suspected ulcer, contact lens wearer with a painful red eye, suspected penetrating injury or reduced vision: same-day ophthalmology; remove the lens and keep it and its case for culture", claims: ["EYE-COR-020"] },
+      { action: "Chemical injury: irrigate copiously at once with saline or water for at least 20 to 30 minutes, before anything else, then urgent ophthalmology", claims: ["EYE-COR-001"] },
+      { action: "Suspected ulcer, contact lens wearer with a painful red eye, suspected penetrating injury or reduced vision: same-day ophthalmology; remove the lens and keep it and its case for culture", claims: ["EYE-COR-001", "EYE-COR-020"] },
     ],
     firstLine: [
-      { action: "Simple abrasion: remove any superficial foreign body, give a topical antibiotic such as chloramphenicol ointment to prevent infection, and oral analgesia", detail: "A cycloplegic drop can ease ciliary spasm. Eye pads are not routinely needed. Topical anaesthetic is for examination only: repeated use delays healing and hides worsening.", claims: ["EYE-COR-020"] },
-      { action: "No contact lens wear until healed; review if not better in a day or two, or sooner if pain or vision worsens", claims: ["EYE-COR-020"] },
+      { action: "Simple abrasion: remove a loose superficial foreign body if able, offer analgesia and lubricants, and consider topical chloramphenicol to prevent infection", detail: "A cycloplegic drop can ease ciliary spasm. Eye pads are not routinely needed. Topical anaesthetic is for examination only: repeated use delays healing and hides worsening.", claims: ["EYE-COR-001"] },
+      { action: "No contact lens wear until healed; follow up at 24 hours, sooner if pain or vision worsens; discuss with ophthalmology if not better by then", claims: ["EYE-COR-001"] },
     ],
     definitive: [
       { action: "Bacterial ulcer: intensive (initially hourly) topical broad-spectrum antibiotic, usually a fluoroquinolone, adjusted to culture results, with daily review at first", claims: ["EYE-COR-020"] },
@@ -296,9 +296,10 @@ export const cornealUlcerAbrasion: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksCornea, S.ukGuidance, S.textbook],
   claims: [
     { id: "EYE-COR-010", text: "Corneal layers, transparency, innervation and epithelial regeneration; mechanism of pain, lacrimation and photophobia in abrasion; healing time of simple abrasions; contact lens wear as a risk factor; organisms in microbial keratitis (Pseudomonas, Gram-positive cocci, herpes simplex, fungi, Acanthamoeba) and their associations; stromal infiltrate and hypopyon; scarring and perforation; effect of steroids on herpetic ulcers; evidence on eye padding. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "EYE-COR-020", text: "Acuity, fluorescein examination and lid eversion; assessment for penetrating injury and imaging for a metallic intraocular foreign body with avoidance of MRI; slit-lamp assessment and corneal scrapes; immediate irrigation of chemical injury; same-day ophthalmology for suspected ulcer, contact lens related painful red eye and penetrating injury; topical antibiotic prophylaxis, analgesia, cycloplegia and no routine padding or take-home anaesthetic for abrasion; intensive topical fluoroquinolone for bacterial ulcer; topical antiviral and steroid avoidance for dendritic ulcer; specialist care, glue or graft for complications. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "EYE-COR-001", text: "Corneal abrasions are epithelial defects that mostly heal within 1 to 2 days, presenting with sudden pain, foreign body sensation and watering after a precipitating event. Exclude red flags and penetrating injury, check acuity, evert the upper lid for subtarsal foreign bodies, and stain with fluorescein (an abrasion fluoresces green under cobalt blue light). Immediate referral: suspected penetrating injury or intraocular foreign body (treat all high-velocity and sharp-object injuries as penetrating), all chemical injuries (irrigate with saline or water for at least 20 to 30 minutes first), a foreign body that cannot be removed, red flags, hyphaema, hypopyon, large or deep abrasions or corneal opacity. Discuss with ophthalmology for contact lens injury, recurrent erosion, symptoms persisting beyond 24 hours or a residual rust ring. Remove loose foreign bodies, offer analgesia and lubricants, consider chloramphenicol, advise eye protection and no contact lenses until recovered, and follow up at 24 hours.", source: "nice-cks-corneal-superficial-injury", locator: "CKS Corneal superficial injury: Summary", review: "unreviewed" },
+    { id: "EYE-COR-020", text: "Seidel test; slit lamp; corneal scrapes and cultures; orbital imaging and avoiding MRI with metallic foreign bodies; bacterial, herpetic, fungal and Acanthamoeba keratitis treatment; perforation and grafting. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

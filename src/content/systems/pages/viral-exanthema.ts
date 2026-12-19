@@ -168,7 +168,7 @@ export const viralExanthema: TopicPage = {
       },
     ],
     confirmatory: [
-      { test: "Oral fluid or serum for measles and rubella IgM and PCR, arranged through the health protection team", shows: "Confirms the diagnosis for public health action; clinical diagnosis alone is unreliable when the diseases are uncommon.", node: "test", claims: ["PAED-VEX-020"] },
+      { test: "Oral fluid or serum for measles and rubella IgM and PCR, arranged through the health protection team", shows: "Confirms the diagnosis for public health action; clinical diagnosis alone is unreliable when the diseases are uncommon.", node: "test", claims: ["PAED-VEX-003", "PAED-VEX-020"] },
       { test: "PCR of vesicle fluid when chickenpox is atypical or the patient is immunocompromised", shows: "Varicella zoster virus.", node: "test", claims: ["PAED-VEX-020"] },
     ],
     definitive: [
@@ -178,21 +178,21 @@ export const viralExanthema: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Suspected measles: isolate on arrival (not in the waiting room), notify the health protection team by telephone without waiting for confirmation, and identify vulnerable contacts", claims: ["PAED-VEX-020"] },
+      { action: "Suspected measles: isolate on arrival (not in the waiting room), notify the health protection team by telephone without waiting for confirmation, and identify vulnerable contacts", claims: ["PAED-VEX-001", "PAED-VEX-020"] },
       { action: "Any unwell child with a non-blanching rash is managed as meningococcal sepsis until proven otherwise", claims: ["PAED-VEX-020"] },
     ],
     firstLine: [
-      { action: "Supportive care at home for an otherwise well child: fluids, rest and paracetamol for distress, with clear safety-net advice", claims: ["PAED-VEX-020"] },
-      { action: "Chickenpox: keep nails short, soothing lotion or an antihistamine for itch, and avoid ibuprofen and other non-steroidal anti-inflammatory drugs because of their association with severe skin infection", claims: ["PAED-VEX-020"] },
-      { action: "Exclusion: measles until 4 days after the rash appeared; chickenpox until every lesion has crusted; rubella for about 5 days after the rash appeared; avoid pregnant, newborn and immunocompromised people", claims: ["PAED-VEX-020"] },
+      { action: "Supportive care at home for an otherwise well child: fluids, rest and paracetamol for distress, with clear safety-net advice", claims: ["PAED-VEX-001", "PAED-VEX-002"] },
+      { action: "Chickenpox: keep nails short, calamine lotion or chlorphenamine for itch (avoid chlorphenamine under 1 year), and avoid ibuprofen and other non-steroidal anti-inflammatory drugs because of their association with severe skin infection", claims: ["PAED-VEX-002", "PAED-VEX-020"] },
+      { action: "Exclusion: measles until 4 days after the rash appeared; chickenpox until every lesion has crusted; rubella for at least 5 days after the rash appeared; avoid pregnant, newborn and immunocompromised people", claims: ["PAED-VEX-001", "PAED-VEX-002", "PAED-VEX-003"] },
     ],
     definitive: [
-      { action: "Prevention: two doses of MMR in the routine childhood schedule, with catch-up at any age for those who missed it; a varicella-containing vaccine is being added to the UK childhood schedule, so check the current schedule", claims: ["PAED-VEX-020"] },
-      { action: "Aciclovir for chickenpox in immunocompromised people, neonates, and adults and adolescents who present early; intravenous for severe disease", claims: ["PAED-VEX-020"] },
+      { action: "Prevention: two doses of MMR in the routine childhood schedule, with catch-up at any age for those who missed it; varicella vaccination joined the UK childhood programme in January 2026", claims: ["PAED-VEX-002", "PAED-VEX-020"] },
+      { action: "Aciclovir for chickenpox in immunocompromised people, neonates, and adults and adolescents who present early; intravenous for severe disease", claims: ["PAED-VEX-002", "PAED-VEX-020"] },
     ],
     escalation: [
-      { action: "Admit for pneumonia, encephalitis, dehydration, bacterial sepsis or severe disease in a vulnerable patient, with isolation in hospital", claims: ["PAED-VEX-020"] },
-      { action: "Exposed vulnerable contacts: urgent specialist or health protection advice on post-exposure prophylaxis (vaccine, antiviral or immunoglobulin according to the virus and the person); pregnant women with a rash illness or exposure are tested and referred to obstetric and fetal medicine services", claims: ["PAED-VEX-020"] },
+      { action: "Admit for pneumonia, encephalitis, dehydration, bacterial sepsis or severe disease in a vulnerable patient, with isolation in hospital", claims: ["PAED-VEX-001", "PAED-VEX-002", "PAED-VEX-020"] },
+      { action: "Exposed vulnerable contacts: urgent specialist or health protection advice on post-exposure prophylaxis (vaccine, antiviral or immunoglobulin according to the virus and the person); pregnant women with a rash illness or exposure are tested and referred to obstetric and fetal medicine services", claims: ["PAED-VEX-001", "PAED-VEX-002", "PAED-VEX-020"] },
     ],
   },
   reasoning: [
@@ -304,9 +304,12 @@ export const viralExanthema: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksChickenpox, S.cksMeasles, S.cksRubella, S.ukGuidance, S.textbook],
   claims: [
     { id: "PAED-VEX-010", text: "Transmission, incubation, pathogenesis, clinical features and complications of measles, rubella and varicella; the immune basis of the rash; congenital rubella syndrome, fetal and neonatal varicella; varicella zoster latency; differential diagnosis of childhood rashes; and measles-associated immune amnesia. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "PAED-VEX-020", text: "Isolation and notification of suspected measles and rubella with oral fluid or serum confirmation; periods of infectivity and exclusion (measles 4 days from rash onset, chickenpox until crusted, rubella about 5 days from rash onset); supportive care and avoidance of non-steroidal anti-inflammatory drugs in chickenpox; aciclovir for those at risk; MMR and varicella vaccination; immunity testing and post-exposure prophylaxis for pregnant, neonatal and immunocompromised contacts. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "PAED-VEX-001", text: "Measles and rubella are notifiable on clinical suspicion. Measles: rest, fluids and paracetamol or ibuprofen; stay away from nursery, school or work for 4 days after the rash first appears; seek urgent health protection advice for exposed infants, pregnant women and immunocompromised people; admit for pneumonia, convulsions or encephalitis.", source: "nice-cks-measles", locator: "CKS Measles: Summary", review: "unreviewed" },
+    { id: "PAED-VEX-003", text: "Rubella: no feature is specific, so laboratory confirmation is needed; always exclude it in a pregnant woman with a rash; notify on suspicion; stay away from school or work for at least 5 days after the rash appears and avoid pregnant women.", source: "nice-cks-rubella", locator: "CKS Rubella: Summary", review: "unreviewed" },
+    { id: "PAED-VEX-002", text: "Chickenpox is infectious from 24 hours before the rash until all vesicles have crusted (usually about 5 days); UK childhood varicella immunisation began in January 2026 and chickenpox has been notifiable since April 2025. Symptom care with paracetamol, calamine or chlorphenamine (not under 1 year). Consider aciclovir for immunocompetent people aged 14 or over within 24 hours of the rash; seek immediate specialist advice in pregnancy, neonates and immunocompromise; admit for serious complications.", source: "nice-cks-chickenpox", locator: "CKS Chickenpox: Summary", review: "unreviewed" },
+    { id: "PAED-VEX-020", text: "Measles and rubella oral fluid testing; vesicle PCR; tests for complications; immunity testing in exposed contacts; isolation on arrival; non-blanching rash managed as meningococcal sepsis; avoiding NSAIDs in chickenpox; intravenous aciclovir; post-exposure prophylaxis choices. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

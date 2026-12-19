@@ -176,12 +176,12 @@ export const inflammatoryConditionsOfTheEye: TopicPage = {
           student: "Reduced acuity, pain, photophobia or an abnormal pupil mark a red eye that needs same-day referral. Fluorescein excludes a corneal cause.",
         },
         node: "synechiae",
-        claims: ["EYE-INF-020"],
+        claims: ["EYE-INF-001", "EYE-INF-020"],
       },
     ],
     confirmatory: [
-      { test: "Slit-lamp examination and intraocular pressure by ophthalmology", shows: "Cells, flare, keratic precipitates and synechiae confirm anterior uveitis; depth of vascular congestion and the phenylephrine test separate episcleritis from scleritis. Pressure may be raised or low.", node: "cells", claims: ["EYE-INF-020"] },
-      { test: "Dilated fundus examination", shows: "Intermediate or posterior involvement and macular oedema.", node: "complications", claims: ["EYE-INF-020"] },
+      { test: "Slit-lamp examination and intraocular pressure by ophthalmology", shows: "Cells, flare, keratic precipitates and synechiae confirm anterior uveitis; depth of vascular congestion and the phenylephrine test separate episcleritis from scleritis. Pressure may be raised or low.", node: "cells", claims: ["EYE-INF-001", "EYE-INF-020"] },
+      { test: "Dilated fundus examination", shows: "Intermediate or posterior involvement and macular oedema.", node: "complications", claims: ["EYE-INF-001", "EYE-INF-020"] },
     ],
     definitive: [
       { test: "Targeted systemic work-up for recurrent, bilateral or severe disease, and for scleritis", shows: "Guided by the history: for example inflammatory markers, HLA-B27, autoantibodies including antineutrophil cytoplasmic antibodies, chest imaging for sarcoidosis, and syphilis or tuberculosis testing.", node: "trigger", claims: ["EYE-INF-020"] },
@@ -189,8 +189,8 @@ export const inflammatoryConditionsOfTheEye: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Suspected uveitis or scleritis: same-day ophthalmology assessment", claims: ["EYE-INF-020"] },
-      { action: "Do not start topical steroid in primary care without a slit-lamp diagnosis", detail: "Steroid worsens herpetic keratitis and raises intraocular pressure in some people.", claims: ["EYE-INF-020"] },
+      { action: "Suspected uveitis or scleritis: same-day ophthalmology assessment", claims: ["EYE-INF-001", "EYE-INF-020"] },
+      { action: "Do not start topical steroid in primary care without a slit-lamp diagnosis", detail: "Steroid worsens herpetic keratitis and raises intraocular pressure in some people.", claims: ["EYE-INF-001"] },
     ],
     firstLine: [
       { action: "Anterior uveitis: intensive topical corticosteroid, tapered slowly, plus a cycloplegic (such as cyclopentolate) to relieve spasm and prevent synechiae", claims: ["EYE-INF-020"] },
@@ -311,9 +311,10 @@ export const inflammatoryConditionsOfTheEye: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksUveitis, S.ukGuidance, S.textbook],
   claims: [
     { id: "EYE-INF-010", text: "Anatomy of episclera, sclera and uvea; the blood-aqueous barrier and immune privilege; clinical features that separate episcleritis, scleritis and anterior uveitis (pain, blanching with phenylephrine, ciliary injection, cells and flare, keratic precipitates, posterior synechiae); systemic associations including rheumatoid arthritis, granulomatosis with polyangiitis, HLA-B27 spondyloarthritis, sarcoidosis, Behcet disease and juvenile idiopathic arthritis; complications; hypotheses for the HLA-B27 association. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "EYE-INF-020", text: "Acuity, pupil and fluorescein assessment of the red eye; same-day ophthalmology for suspected uveitis or scleritis; slit-lamp confirmation and pressure measurement; dilated fundus examination; targeted systemic work-up; topical corticosteroid with cycloplegic for anterior uveitis; oral NSAID then systemic corticosteroid and immunosuppression for scleritis; conservative management of episcleritis; avoiding topical steroid in primary care without slit-lamp diagnosis; screening of children with juvenile idiopathic arthritis. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "EYE-INF-001", text: "Uveitis is inflammation of the iris, ciliary body and choroid, classified as anterior (most common), intermediate, posterior or panuveitis; more than half is idiopathic, the rest linked to autoimmune disease, infection, trauma or neoplasia. Acute anterior uveitis: dull ache worse when the pupil constricts, redness, photophobia, blurred vision and watering; intermediate and posterior uveitis: blurred vision and floaters without pain. Examination: perilimbal (ciliary) injection, reduced acuity, small pupil, direct and consensual photophobia; pressure may be normal or low, rising as inflammation settles. Diagnosis needs slit-lamp examination and dilated fundoscopy, so uveitis is managed by ophthalmology: refer the same day for new or recurrent suspected uveitis; primary care may continue treatment under shared care.", source: "nice-cks-uveitis", locator: "CKS Uveitis: Summary", review: "unreviewed" },
+    { id: "EYE-INF-020", text: "Fluorescein staining; systemic work-up and scleritis; topical corticosteroid and cycloplegic regimen; scleritis and episcleritis treatment; monitoring for pressure, cataract and macular oedema; systemic and biologic treatment. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

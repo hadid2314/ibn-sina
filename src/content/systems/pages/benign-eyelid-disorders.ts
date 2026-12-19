@@ -169,7 +169,7 @@ export const benignEyelidDisorders: TopicPage = {
           student: "These are clinical diagnoses. Normal acuity and a white eye are expected; evert the lid to see an internal hordeolum or chalazion.",
         },
         node: "bleph",
-        claims: ["EYE-LID-020"],
+        claims: ["EYE-LID-001", "EYE-LID-002", "EYE-LID-020"],
       },
     ],
     confirmatory: [
@@ -185,17 +185,17 @@ export const benignEyelidDisorders: TopicPage = {
       { action: "Entropion with lashes on the cornea: lubricants and taping the lid to the cheek as a temporary measure while awaiting surgery", claims: ["EYE-LID-020"] },
     ],
     firstLine: [
-      { action: "Blepharitis: daily lid hygiene (warm compress, lid massage, cleaning the lid margins), continued long term; lubricant drops for dry eye", detail: { beginner: "Warmth melts the thick oil, massage squeezes it out and cleaning removes the crusts.", student: "Explain that it is chronic and relapsing; avoid eye make-up during flares." }, claims: ["EYE-LID-020"] },
-      { action: "Chalazion and hordeolum: warm compresses several times a day and gentle massage; most resolve without other treatment", detail: "An external stye may drain if the affected lash is plucked. Antibiotics are not needed for an uncomplicated stye or chalazion.", claims: ["EYE-LID-020"] },
+      { action: "Blepharitis: daily lid hygiene (warm compress, lid massage, cleaning the lid margins), continued long term; lubricant drops for dry eye", detail: { beginner: "Warmth melts the thick oil, massage squeezes it out and cleaning removes the crusts.", student: "Explain that it is chronic and relapsing; avoid eye make-up during flares." }, claims: ["EYE-LID-001"] },
+      { action: "Chalazion and hordeolum: warm compresses several times a day and gentle massage; most resolve without other treatment", detail: "An external stye may drain if the affected lash is plucked. Antibiotics are not needed for an uncomplicated stye or chalazion.", claims: ["EYE-LID-002"] },
     ],
     definitive: [
-      { action: "Persistent chalazion: incision and curettage from the conjunctival surface", claims: ["EYE-LID-020"] },
+      { action: "Persistent chalazion: incision and curettage from the conjunctival surface", claims: ["EYE-LID-002", "EYE-LID-020"] },
       { action: "Entropion or ectropion: corrective lid surgery, the definitive treatment", claims: ["EYE-LID-020"] },
     ],
     escalation: [
-      { action: "Blepharitis not controlled by hygiene: topical antibiotic to the lid margin, or a prolonged oral tetracycline course for meibomian gland dysfunction with rosacea, under prescriber or specialist guidance", claims: ["EYE-LID-020"] },
+      { action: "Blepharitis not controlled by hygiene: topical antibiotic to the lid margin, or a prolonged oral tetracycline course for meibomian gland dysfunction with rosacea, under prescriber or specialist guidance", claims: ["EYE-LID-001", "EYE-LID-020"] },
       { action: "Preseptal cellulitis: oral antibiotics and review; same-day hospital assessment if orbital cellulitis is possible or in a young child", claims: ["EYE-LID-020"] },
-      { action: "Refer lid lumps with atypical features, and recurrent chalazia at one site, to exclude malignancy", claims: ["EYE-LID-020"] },
+      { action: "Refer lid lumps with atypical features, and recurrent chalazia at one site, to exclude malignancy", claims: ["EYE-LID-002"] },
     ],
   },
   reasoning: [
@@ -304,9 +304,11 @@ export const benignEyelidDisorders: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksChalazion, S.cksBleph, S.ukGuidance, S.textbook],
   claims: [
     { id: "EYE-LID-010", text: "Tear film layers and meibomian gland function; anatomy of lid support and tear drainage; anterior and posterior blepharitis and the link with rosacea and evaporative dry eye; chalazion as lipogranulomatous inflammation; external and internal hordeolum; involutional, cicatricial and paralytic entropion and ectropion; corneal damage from lashes and exposure; preseptal and orbital cellulitis; sebaceous gland carcinoma masquerading as chalazion; Demodex association. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "EYE-LID-020", text: "Clinical diagnosis with acuity and fluorescein staining; lid hygiene, warm compresses and lubricants for blepharitis; conservative treatment of chalazion and hordeolum without routine antibiotics; incision and curettage; topical antibiotic or oral tetracycline for resistant blepharitis; taping and surgery for lid malposition; antibiotics and referral thresholds for cellulitis; referral and biopsy of atypical or recurrent lid lesions. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "EYE-LID-001", text: "Blepharitis is chronic, often bilateral lid-margin inflammation: anterior (staphylococcal or seborrhoeic), posterior (meibomian gland dysfunction) or mixed; associated with seborrhoeic dermatitis, rosacea and dry eye; complications include styes, chalazia, conjunctivitis and rarely keratopathy. Diagnosis is clinical (burning, itching, crusting, worse in the morning); tests are not routine. Management: lid hygiene and warm compresses, explaining it is chronic and needs ongoing care, managing associated conditions, topical antibiotics when appropriate, and referral for atypical features.", source: "nice-cks-blepharitis", locator: "CKS Blepharitis: Summary", review: "unreviewed" },
+    { id: "EYE-LID-002", text: "A chalazion is a sterile chronic granuloma from a blocked meibomian gland: a firm painless lid lump of 2 to 8 mm developing over weeks, usually away from the margin. Risk factors include styes, blepharitis, seborrhoeic dermatitis, rosacea, diabetes and pregnancy. Most resolve with warm compresses and lid massage over weeks to months; antibiotics are not routinely prescribed. Same-day referral for suspected periorbital or orbital cellulitis; suspected cancer referral for atypical features (margin distortion, lash loss, ulceration, bleeding); refer large, function-affecting or uncertain lesions, and persistent or recurrent lesions for biopsy to exclude cancer (including sebaceous gland carcinoma).", source: "nice-cks-meibomian-cyst-chalazion", locator: "CKS Meibomian cyst (chalazion): Summary", review: "unreviewed" },
+    { id: "EYE-LID-020", text: "Fluorescein staining; biopsy of atypical lesions; corneal checks and urgent referral; entropion and ectropion care and surgery; incision and curettage; oral tetracycline for meibomian gland dysfunction; preseptal cellulitis antibiotics. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

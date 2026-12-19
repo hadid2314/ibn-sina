@@ -185,12 +185,12 @@ export const polyendocrineMetabolicOvarianSyndromePmos: TopicPage = {
           student: "Biochemical hyperandrogenism. A markedly raised testosterone needs investigation for an adrenal or ovarian tumour.",
         },
         node: "bloods",
-        claims: ["GYN-PMOS-020"],
+        claims: ["GYN-PMOS-001", "GYN-PMOS-020"],
       },
-      { test: "LH, FSH, prolactin, thyroid-stimulating hormone; 17-hydroxyprogesterone if indicated", shows: "Excludes premature ovarian insufficiency, hyperprolactinaemia, thyroid disease and non-classical congenital adrenal hyperplasia.", node: "bloods", claims: ["GYN-PMOS-020"] },
+      { test: "LH, FSH, prolactin, thyroid-stimulating hormone; 17-hydroxyprogesterone if indicated", shows: "Excludes premature ovarian insufficiency, hyperprolactinaemia, thyroid disease and non-classical congenital adrenal hyperplasia.", node: "bloods", claims: ["GYN-PMOS-001", "GYN-PMOS-020"] },
     ],
     confirmatory: [
-      { test: "Pelvic ultrasound (transvaginal where acceptable)", shows: "Many small peripheral follicles or increased ovarian volume. Not needed if the other two criteria are met, and unreliable in the years soon after menarche.", node: "arrest", claims: ["GYN-PMOS-020"] },
+      { test: "Pelvic ultrasound (transvaginal where acceptable)", shows: "20 or more follicles in at least one ovary. Not used in adolescents; not needed if the other two criteria are met, and unreliable in the years soon after menarche.", node: "arrest", claims: ["GYN-PMOS-001"] },
       { test: "HbA1c or oral glucose tolerance test; lipid profile; blood pressure", shows: "Baseline metabolic risk, repeated at intervals.", node: "metabolic", claims: ["GYN-PMOS-020"] },
     ],
     definitive: [
@@ -202,7 +202,7 @@ export const polyendocrineMetabolicOvarianSyndromePmos: TopicPage = {
       { action: "Exclude pregnancy and red flags for another cause: rapid onset, virilisation, very high testosterone, features of Cushing syndrome", claims: ["GYN-PMOS-020"] },
     ],
     firstLine: [
-      { action: "Lifestyle support: diet, physical activity and weight loss where body mass index is raised; even modest loss can restore ovulation and improve insulin sensitivity", claims: ["GYN-PMOS-020"] },
+      { action: "Lifestyle support: diet, physical activity and weight loss where body mass index is raised; even modest loss can restore ovulation and improve insulin sensitivity", claims: ["GYN-PMOS-001", "GYN-PMOS-020"] },
       { action: "Not seeking pregnancy: combined hormonal contraception regulates bleeding, raises SHBG and improves hirsutism and acne", claims: ["GYN-PMOS-020"] },
       {
         action: "Protect the endometrium if bleeds are infrequent: combined hormonal contraception, a cyclical progestogen to induce a withdrawal bleed at least every three months, or a levonorgestrel intrauterine device",
@@ -212,7 +212,7 @@ export const polyendocrineMetabolicOvarianSyndromePmos: TopicPage = {
     definitive: [
       { action: "Hirsutism: cosmetic hair removal, topical eflornithine for facial hair, combined hormonal contraception; anti-androgens such as spironolactone under specialist advice with reliable contraception", claims: ["GYN-PMOS-020"] },
       { action: "Seeking pregnancy: optimise weight, then ovulation induction with letrozole or clomifene in a fertility clinic; metformin may be added", claims: ["GYN-PMOS-020"] },
-      { action: "Long-term: periodic screening for diabetes and cardiovascular risk; ask about sleep apnoea, mood and eating; metformin for metabolic features under specialist guidance", claims: ["GYN-PMOS-020"] },
+      { action: "Long-term: periodic screening for diabetes and cardiovascular risk; ask about sleep apnoea, mood and eating; metformin for metabolic features under specialist guidance", claims: ["GYN-PMOS-001", "GYN-PMOS-020"] },
     ],
     escalation: [
       { action: "Ovulation not achieved with oral agents: gonadotrophins with ultrasound monitoring, laparoscopic ovarian drilling or in vitro fertilisation, with care to avoid ovarian hyperstimulation and multiple pregnancy", claims: ["GYN-PMOS-020"] },
@@ -325,9 +325,10 @@ export const polyendocrineMetabolicOvarianSyndromePmos: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksPCOS, S.ukGuidance, S.textbook],
   claims: [
     { id: "GYN-PMOS-010", text: "Insulin resistance and compensatory hyperinsulinaemia, thecal androgen excess with LH, low SHBG and raised free androgen, follicular arrest and anovulation, unopposed oestrogen and endometrial risk, metabolic complications, clinical features, and the heterogeneity of the syndrome. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "GYN-PMOS-020", text: "Diagnosis by two of three criteria after exclusion of other causes; hormone profile and exclusion tests; ultrasound not needed when the other criteria are met; metabolic screening; lifestyle measures; combined hormonal contraception; endometrial protection with a withdrawal bleed at least every three months or a levonorgestrel intrauterine device; treatments for hirsutism; ovulation induction with letrozole or clomifene and second-line fertility options; referral for suspected tumour. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "GYN-PMOS-001", text: "PCOS combines hyperandrogenism, ovulatory dysfunction and polycystic ovarian morphology. Complications: infertility, cardiovascular disease, impaired glucose tolerance and type 2 diabetes, sleep apnoea, anxiety and depression, pregnancy complications, endometrial cancer and fatty liver. Investigations: free androgen index; LH, FSH, prolactin and TSH to exclude other causes of oligo- or amenorrhoea; ultrasound in adults unless the diagnosis is clear clinically and biochemically (polycystic ovaries are 20 or more follicles in at least one ovary), but not in adolescents. Adults: diagnose with two of hyperandrogenism, ovulatory dysfunction and polycystic morphology after excluding other causes; adolescents need both hyperandrogenism and irregular cycles, and those not meeting criteria are reassessed by 8 years after menarche. Management: treat features, screen cardiovascular risk, advise healthy lifestyle and weight loss where appropriate, and assess for complications.", source: "nice-cks-polycystic-ovary-syndrome", locator: "CKS Polycystic ovary syndrome: Summary", review: "unreviewed" },
+    { id: "GYN-PMOS-020", text: "Pregnancy test and red flags for androgen-secreting tumours; 17-hydroxyprogesterone; endometrial assessment; combined hormonal contraception and progestogen withdrawal bleeds; hirsutism treatments; ovulation induction with letrozole or clomifene and metformin; gonadotrophins, drilling and IVF; endocrine referral. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

@@ -157,12 +157,12 @@ export const bursitis: TopicPage = {
           student: "Preserved painless joint range favours bursitis; heat, redness, skin breach and systemic upset suggest septic bursitis. A painful restricted joint needs septic arthritis excluded.",
         },
         node: "swelling",
-        claims: ["MSK-BUR-020"],
+        claims: ["MSK-BUR-001", "MSK-BUR-020"],
       },
       { test: "FBC, CRP, urate; blood cultures if febrile", shows: "Systemic inflammation and gout risk; a normal CRP does not exclude septic bursitis.", node: "infection", claims: ["MSK-BUR-020"] },
     ],
     confirmatory: [
-      { test: "Aspiration of a superficial bursa if infection or crystals are possible", shows: "Gram stain, culture, crystal microscopy and cell count. Take before antibiotics where possible.", node: "aspirate", claims: ["MSK-BUR-020"] },
+      { test: "Aspiration of a superficial bursa if infection or crystals are possible", shows: "Gram stain, culture, crystal microscopy and cell count. Take before antibiotics where possible.", node: "aspirate", claims: ["MSK-BUR-001", "MSK-BUR-020"] },
     ],
     definitive: [
       { test: "Ultrasound (or MRI) for deep or uncertain cases", shows: "Bursal distension, tendinopathy, abscess or joint effusion; X-ray if a fracture or foreign body is possible.", node: "fluid", claims: ["MSK-BUR-020"] },
@@ -170,18 +170,18 @@ export const bursitis: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Suspected septic bursitis: aspirate, then start antibiotics covering Staphylococcus aureus (for example flucloxacillin, or an alternative in penicillin allergy); admit if systemically unwell or immunocompromised", claims: ["MSK-BUR-020"] },
+      { action: "Suspected septic bursitis: aspirate, then start antibiotics covering Staphylococcus aureus (for example flucloxacillin, or an alternative in penicillin allergy); admit if systemically unwell or immunocompromised", claims: ["MSK-BUR-001", "MSK-BUR-020"] },
     ],
     firstLine: [
-      { action: "Non-septic superficial bursitis: rest, avoid pressure (knee pads, elbow padding), ice, compression and an NSAID or paracetamol", claims: ["MSK-BUR-020"] },
+      { action: "Non-septic superficial bursitis: rest, avoid pressure (knee pads, elbow padding), ice, compression and an NSAID or paracetamol", claims: ["MSK-BUR-001", "MSK-BUR-020"] },
       { action: "Trochanteric and subacromial bursitis: activity modification, analgesia and physiotherapy-led exercise", claims: ["MSK-BUR-020"] },
     ],
     definitive: [
-      { action: "Corticosteroid injection for persistent non-septic deep bursitis; avoid in superficial bursae and never when infection is possible", claims: ["MSK-BUR-020"] },
-      { action: "Treat the underlying cause: gout, rheumatoid arthritis or occupational pressure", claims: ["MSK-BUR-020"] },
+      { action: "Corticosteroid injection for persistent non-septic deep bursitis; in superficial (olecranon) bursitis only for refractory cases because of infection and skin atrophy risk, and never when infection is possible", claims: ["MSK-BUR-001", "MSK-BUR-020"] },
+      { action: "Treat the underlying cause: gout, rheumatoid arthritis or occupational pressure", claims: ["MSK-BUR-001", "MSK-BUR-020"] },
     ],
     escalation: [
-      { action: "Failure of antibiotics, abscess or spreading infection: orthopaedic referral for drainage or bursectomy; bursectomy also for chronic recurrent bursitis", claims: ["MSK-BUR-020"] },
+      { action: "Failure of antibiotics, abscess or spreading infection: orthopaedic referral for drainage or bursectomy; bursectomy also for chronic recurrent bursitis", claims: ["MSK-BUR-001", "MSK-BUR-020"] },
     ],
   },
   reasoning: [
@@ -289,9 +289,10 @@ export const bursitis: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksOlecranon, S.ukGuidance, S.textbook],
   claims: [
     { id: "MSK-BUR-010", text: "Anatomy of superficial and deep bursae; causes of bursitis (pressure, trauma, infection, crystals, inflammatory arthritis); synovial inflammation and effusion; preserved joint range in superficial bursitis versus septic arthritis; organisms and risk factors in septic bursitis; trochanteric pain as mainly gluteal tendinopathy; chronic recurrence. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "MSK-BUR-020", text: "Clinical separation of bursitis from arthritis; FBC, CRP, urate and blood cultures; aspiration for Gram stain, culture, crystals before antibiotics; imaging for deep or uncertain cases; antibiotics covering Staphylococcus aureus such as flucloxacillin for septic bursitis, admission if unwell; rest, padding, ice, analgesia for non-septic bursitis; exercise therapy and corticosteroid injection for deep non-septic bursitis, avoiding injection in superficial or possibly infected bursae; drainage or bursectomy for failure or recurrence. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "MSK-BUR-001", text: "Olecranon bursitis is usually non-septic (trauma or overuse) and sometimes septic. Suspect it with a fluctuant elbow swelling over hours to days, painless joint movement except at full flexion, preceding trauma or a skin abrasion; a septic joint, unlike bursitis, limits elbow movement and needs urgent admission. Conservative care: rest, compression, avoiding trauma, analgesia. Non-septic: reassure, consider aspiration of a large effusion, corticosteroid injection only for refractory cases (higher risk of infection and skin atrophy), refer if no response after 2 months. Septic: aspirate before antibiotics where possible, treat empirically, review at 3 to 5 days, consider repeat aspiration, and admit for severe infection, systemic toxicity, a pointing abscess, extensive cellulitis or failure after 3 to 5 days; refer recurrent septic bursitis urgently. Manage associated gout, rheumatoid arthritis or cellulitis.", source: "nice-cks-olecranon-bursitis", locator: "CKS Olecranon bursitis: Summary", review: "unreviewed" },
+    { id: "MSK-BUR-020", text: "Blood tests and cultures; imaging; specific antibiotic choice; trochanteric and subacromial bursitis care; bursectomy. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
