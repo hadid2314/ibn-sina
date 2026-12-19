@@ -169,11 +169,11 @@ export const melaena: TopicPage = {
         node: "urea",
         claims: ["GIP-MEL-020"],
       },
-      { test: "Glasgow-Blatchford score", shows: "Need for intervention; very low-risk patients may be considered for outpatient care.", node: "urea", claims: ["GIP-MEL-020"] },
+      { test: "Glasgow-Blatchford score", shows: "Need for intervention; very low-risk patients may be considered for outpatient care.", node: "urea", claims: ["GIP-MEL-001"] },
       { test: "ECG and troponin if chest pain or significant anaemia in an older patient", shows: "Demand myocardial ischaemia.", node: "shock", claims: ["GIP-MEL-020"] },
     ],
     confirmatory: [
-      { test: "Upper GI endoscopy within 24 hours, immediately after resuscitation if unstable", shows: "Source of bleeding, with endoscopic treatment; Rockall score after.", node: "endoscopy", claims: ["GIP-MEL-020"] },
+      { test: "Upper GI endoscopy within 24 hours, immediately after resuscitation if unstable", shows: "Source of bleeding, with endoscopic treatment; Rockall score after.", node: "endoscopy", claims: ["GIP-MEL-001"] },
     ],
     definitive: [
       { test: "If endoscopy is negative: colonoscopy, capsule endoscopy or CT angiography", shows: "Small bowel or right colonic source.", node: "endoscopy", claims: ["GIP-MEL-020"] },
@@ -182,17 +182,17 @@ export const melaena: TopicPage = {
   management: {
     immediate: [
       { action: "ABCDE resuscitation, two large-bore cannulas, fluid and blood transfusion as needed; major haemorrhage protocol if massive bleeding", claims: ["GIP-MEL-020"] },
-      { action: "Correct clotting and manage anticoagulants and antiplatelets with senior or specialist advice; stop NSAIDs", claims: ["GIP-MEL-020"] },
+      { action: "Correct clotting and manage anticoagulants and antiplatelets with senior or specialist advice; stop NSAIDs", claims: ["GIP-MEL-001", "GIP-MEL-020"] },
     ],
     firstLine: [
-      { action: "Endoscopic haemostasis for active bleeding or a visible vessel; proton pump inhibitor after endoscopic treatment of non-variceal bleeding", claims: ["GIP-MEL-020"] },
-      { action: "Suspected varices: terlipressin and antibiotics before endoscopy", claims: ["GIP-MEL-020"] },
+      { action: "Endoscopic haemostasis for active bleeding or a visible vessel; proton pump inhibitor after endoscopic treatment of non-variceal bleeding", claims: ["GIP-MEL-001", "GIP-MEL-020"] },
+      { action: "Suspected varices: terlipressin and antibiotics before endoscopy", claims: ["GIP-MEL-001", "GIP-MEL-020"] },
     ],
     definitive: [
       { action: "Treat the cause: H. pylori eradication, stop or replace ulcer-causing drugs, gastroprotection if antiplatelets must continue, iron replacement", claims: ["GIP-MEL-020"] },
     ],
     escalation: [
-      { action: "Rebleeding or failed endoscopic control: repeat endoscopy, interventional radiology or surgery; critical care for shock", claims: ["GIP-MEL-020"] },
+      { action: "Rebleeding or failed endoscopic control: repeat endoscopy, interventional radiology or surgery; critical care for shock", claims: ["GIP-MEL-001", "GIP-MEL-020"] },
     ],
   },
   reasoning: [
@@ -300,9 +300,10 @@ export const melaena: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cg141, S.ukGuidance, S.textbook],
   claims: [
     { id: "GIP-MEL-010", text: "Conversion of haemoglobin to haematin by acid, enzymes and bacteria; transit time and stool colour; sources of melaena (peptic ulcer, varices, cancer, angiodysplasia, small bowel and right colon); mimics (iron, bismuth); raised urea from absorbed blood protein and renal hypoperfusion; haemoglobin lag; hypovolaemia and demand ischaemia. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "GIP-MEL-001", text: "Use the Blatchford score at first assessment and the full Rockall score after endoscopy. Consider early discharge for a pre-endoscopy Blatchford score of 0. Endoscopy immediately after resuscitation for unstable severe bleeding; within 24 hours for everyone else. No acid suppression before endoscopy for suspected non-variceal bleeding; offer PPI after endoscopy with stigmata of recent haemorrhage. Consider repeat endoscopy at high rebleeding risk; offer repeat endoscopy for rebleeding; interventional radiology for unstable rebleeding, urgent surgery if not promptly available. Offer terlipressin at presentation for suspected variceal bleeding; stop after definitive haemostasis or 5 days (footnote: licence at publication 72 hours). Offer prophylactic antibiotics at presentation for suspected or confirmed variceal bleeding. Continue low-dose aspirin for secondary prevention once haemostasis is achieved; stop other NSAIDs in the acute phase; discuss clopidogrel with the specialist and patient.", source: "nice-cg141", locator: "Recommendation 1.1.1; Recommendation 1.1.2; Recommendations 1.3.1 and 1.3.2; Recommendations 1.4.3 and 1.4.4; Recommendations 1.4.5 to 1.4.7; Recommendation 1.5.1 and its footnote; Recommendation 1.5.2; Recommendations 1.6.1 to 1.6.3", review: "unreviewed" },
     { id: "GIP-MEL-020", text: "ABCDE with postural blood pressure and rectal examination; bloods and cross-match; Glasgow-Blatchford score with possible outpatient care for very low risk; ECG and troponin when relevant; endoscopy within 24 hours or immediately after resuscitation if unstable; Rockall score; colonoscopy, capsule endoscopy or CT angiography if endoscopy is negative; transfusion and major haemorrhage protocol; antithrombotic management; stopping NSAIDs; endoscopic haemostasis and PPI afterwards; no routine tranexamic acid; terlipressin and antibiotics for suspected varices; H. pylori eradication, gastroprotection and iron; repeat endoscopy, interventional radiology or surgery for rebleeding. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

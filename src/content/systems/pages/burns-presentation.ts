@@ -177,14 +177,14 @@ export const burnsPresentation: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Stop the burning: remove clothing and jewellery, brush off dry chemicals then irrigate copiously; for electrical injury make the scene safe first", claims: ["SKP-BRN-020"] },
-      { action: "Cool the burn with cool running water for 20 minutes, avoiding ice; then cover with cling film laid on, not wrapped; keep the patient warm", claims: ["SKP-BRN-020"] },
+      { action: "Stop the burning: remove clothing and jewellery, brush off dry chemicals then irrigate copiously; for electrical injury make the scene safe first", claims: ["SKP-BRN-001"] },
+      { action: "Cool the burn with cool running water for 20 minutes, avoiding ice; then cover with cling film laid on, not wrapped; keep the patient warm", claims: ["SKP-BRN-001"] },
       { action: "High-flow oxygen; early anaesthetic review and intubation if airway burns or inhalation injury are suspected", claims: ["SKP-BRN-020"] },
-      { action: "IV access through unburned skin if possible; IV opioid analgesia titrated to effect", claims: ["SKP-BRN-020"] },
+      { action: "IV access through unburned skin if possible; IV opioid analgesia titrated to effect", claims: ["SKP-BRN-001", "SKP-BRN-020"] },
     ],
     firstLine: [
       { action: "Large burns (commonly over 15% TBSA in adults, 10% in children): IV crystalloid by the Parkland formula, 4 mL × weight (kg) × %TBSA over 24 hours, half in the first 8 hours from the time of the burn; adjust to urine output", claims: ["SKP-BRN-020"] },
-      { action: "Small superficial burns: clean, leave small blisters intact, non-adherent dressing, analgesia, review", claims: ["SKP-BRN-020"] },
+      { action: "Small superficial burns: clean, leave small blisters intact, non-adherent dressing, analgesia, review", claims: ["SKP-BRN-001"] },
       { action: "Check tetanus status", claims: ["SKP-BRN-020"] },
     ],
     definitive: [
@@ -192,7 +192,7 @@ export const burnsPresentation: TopicPage = {
       { action: "Escharotomy for circumferential full-thickness burns compromising limb perfusion or ventilation", claims: ["SKP-BRN-020"] },
     ],
     escalation: [
-      { action: "Discuss with a burns service: full-thickness or deep burns, large TBSA, burns to face, hands, feet, genitalia, perineum or major joints, circumferential, chemical, electrical or inhalation injury, extremes of age or comorbidity, and any safeguarding concern (with a safeguarding referral)", claims: ["SKP-BRN-020"] },
+      { action: "Discuss with a burns service: full-thickness or deep burns, large TBSA, burns to face, hands, feet, genitalia, perineum or major joints, circumferential, chemical, electrical or inhalation injury, extremes of age or comorbidity, and any safeguarding concern (with a safeguarding referral)", claims: ["SKP-BRN-001", "SKP-BRN-020"] },
     ],
   },
   reasoning: [
@@ -301,9 +301,10 @@ export const burnsPresentation: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksBurns, S.ukGuidance, S.textbook],
   claims: [
     { id: "SKP-BRN-010", text: "Skin structure and regeneration from dermal appendages; zones of coagulation, stasis and hyperaemia; clinical features of burn depth; mediator-driven capillary leak and burn shock; inhalation injury, carbon monoxide and cyanide; circumferential eschar; electrical injury; complications; progression of the zone of stasis. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "SKP-BRN-001", text: "Complex burns: all electrical and chemical burns; thermal burns of critical areas (face, hands, feet, perineum, genitalia, across joints, circumferential); burns over 15% TBSA in adults or 10% in children (5% under 1 year). First aid: make safe, assess ABC and other injuries, stop the burning, remove non-adherent clothing and jewellery, within 3 hours irrigate with cool running water for 20 minutes (no ice), keep warm, lay cling film over (not wrapped around) the burn, no creams, elevate, analgesia. Chemical burns: irrigate with copious water for about an hour without neutralising. Immediate A&E admission: all complex and full-thickness burns, deep dermal burns over 5% TBSA in adults or any in children, circumferential deep dermal burns, high-pressure steam, suspected non-accidental injury, burns of face, hands, feet, genitalia, perineum or flexures, suspected inhalation injury (singed hairs, hoarse voice, stridor, carbon in sputum) or sepsis, significant comorbidity or other injuries. Seek burns advice if not healed within 2 weeks.", source: "nice-cks-burns-scalds", locator: "CKS Burns and scalds: Summary; Scenario: First aid and initial management", review: "unreviewed" },
     { id: "SKP-BRN-020", text: "ABCDE with airway priority and early anaesthetic review in inhalation injury; stopping the burning process; cooling with cool running water for 20 minutes and covering with cling film; TBSA by Lund and Browder chart excluding erythema; blood gas with carboxyhaemoglobin and lactate; FBC, U&E, CK and ECG in electrical injury; urinary catheter and urine output; high-flow oxygen; IV opioid analgesia; IV crystalloid by Parkland formula (4 mL per kg per %TBSA over 24 hours, half in 8 hours) for large burns (commonly over 15% adults, 10% children); small burn care; tetanus; escharotomy; grafting; burns service referral criteria; safeguarding referral. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

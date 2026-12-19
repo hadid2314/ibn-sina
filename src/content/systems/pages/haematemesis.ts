@@ -182,30 +182,30 @@ export const haematemesis: TopicPage = {
         node: "labs",
         claims: ["GIP-HAE-020"],
       },
-      { test: "Glasgow-Blatchford score at first assessment", shows: "Need for intervention; very low-risk patients may be managed as outpatients.", node: "labs", claims: ["GIP-HAE-020"] },
+      { test: "Glasgow-Blatchford score at first assessment", shows: "Need for intervention; very low-risk patients may be managed as outpatients.", node: "labs", claims: ["GIP-HAE-001"] },
     ],
     confirmatory: [
       { test: "Venous blood gas for lactate and rapid haemoglobin", shows: "Tissue hypoperfusion and a fast estimate of blood loss.", node: "shock", claims: ["GIP-HAE-020"] },
     ],
     definitive: [
-      { test: "Upper GI endoscopy: immediately after resuscitation if unstable, otherwise within 24 hours", shows: "The source, with treatment at the same time (injection, clips, thermal therapy, band ligation). Rockall score after endoscopy predicts rebleeding and death.", node: "vomit", claims: ["GIP-HAE-020"] },
+      { test: "Upper GI endoscopy: immediately after resuscitation if unstable, otherwise within 24 hours", shows: "The source, with treatment at the same time (injection, clips, thermal therapy, band ligation). Rockall score after endoscopy predicts rebleeding and death.", node: "vomit", claims: ["GIP-HAE-001"] },
     ],
   },
   management: {
     immediate: [
-      { action: "ABCDE resuscitation, airway protection if consciousness is reduced, activate the major haemorrhage protocol for massive bleeding", claims: ["GIP-HAE-020"] },
-      { action: "Transfuse red cells (restrictive approach unless unstable or bleeding heavily), platelets and clotting factors as needed; manage anticoagulants and antiplatelets with specialist advice", claims: ["GIP-HAE-020"] },
-      { action: "Suspected variceal bleed: terlipressin and broad-spectrum antibiotics before endoscopy", claims: ["GIP-HAE-020"] },
+      { action: "ABCDE resuscitation, airway protection if consciousness is reduced, activate the major haemorrhage protocol for massive bleeding", claims: ["GIP-HAE-001", "GIP-HAE-020"] },
+      { action: "Transfuse red cells (restrictive approach unless unstable or bleeding heavily), platelets and clotting factors as needed; manage anticoagulants and antiplatelets with specialist advice", claims: ["GIP-HAE-001", "GIP-HAE-020"] },
+      { action: "Suspected variceal bleed: terlipressin and broad-spectrum antibiotics before endoscopy", claims: ["GIP-HAE-001", "GIP-HAE-020"] },
     ],
     firstLine: [
-      { action: "Urgent endoscopy with endoscopic haemostasis: band ligation for oesophageal varices; clips, thermal or injection therapy for ulcers", claims: ["GIP-HAE-020"] },
-      { action: "Proton pump inhibitor after endoscopic treatment of non-variceal bleeding; stop NSAIDs", claims: ["GIP-HAE-020"] },
+      { action: "Urgent endoscopy with endoscopic haemostasis: band ligation for oesophageal varices; clips, thermal or injection therapy for ulcers", claims: ["GIP-HAE-001", "GIP-HAE-020"] },
+      { action: "Proton pump inhibitor after endoscopic treatment of non-variceal bleeding; stop NSAIDs", claims: ["GIP-HAE-001", "GIP-HAE-020"] },
     ],
     definitive: [
       { action: "Test for and eradicate H. pylori after an ulcer bleed; non-selective beta-blocker and banding programme after variceal bleeding", claims: ["GIP-HAE-020"] },
     ],
     escalation: [
-      { action: "Uncontrolled or recurrent bleeding: repeat endoscopy, interventional radiology embolisation or surgery for ulcers; balloon tamponade as a bridge and TIPS for varices; critical care", claims: ["GIP-HAE-020"] },
+      { action: "Uncontrolled or recurrent bleeding: repeat endoscopy, interventional radiology embolisation or surgery for ulcers; balloon tamponade as a bridge and TIPS for varices; critical care", claims: ["GIP-HAE-001", "GIP-HAE-020"] },
     ],
   },
   reasoning: [
@@ -315,9 +315,10 @@ export const haematemesis: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cg141, S.ukGuidance, S.textbook],
   claims: [
     { id: "GIP-HAE-010", text: "Gastric mucosal defence and the role of prostaglandins; causes of upper GI bleeding (peptic ulcer, varices, Mallory-Weiss tear, oesophagitis, gastritis, cancer); portal hypertension and variceal formation; fresh versus coffee-ground blood; raised urea after upper GI bleeding; hypovolaemic shock; aspiration, hepatic encephalopathy and infection in cirrhosis; haemoglobin lag after acute haemorrhage. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "GIP-HAE-001", text: "Use the Blatchford score at first assessment and the full Rockall score after endoscopy. Transfuse massive bleeding under local protocol; base transfusion on the full clinical picture; over-transfusion may be as damaging as under-transfusion. Endoscopy immediately after resuscitation for unstable severe bleeding; within 24 hours for everyone else. No acid suppression before endoscopy for suspected non-variceal bleeding; offer PPI after endoscopy with stigmata of recent haemorrhage. Consider repeat endoscopy at high rebleeding risk; offer repeat endoscopy for rebleeding; interventional radiology for unstable rebleeding, urgent surgery if not promptly available. Offer terlipressin at presentation for suspected variceal bleeding; stop after definitive haemostasis or 5 days (footnote: licence at publication 72 hours). Offer prophylactic antibiotics at presentation for suspected or confirmed variceal bleeding. Band ligation for oesophageal varices; consider TIPS if uncontrolled. Gastric varices: N-butyl-2-cyanoacrylate injection, TIPS if uncontrolled. Continue low-dose aspirin for secondary prevention once haemostasis is achieved; stop other NSAIDs in the acute phase; discuss clopidogrel with the specialist and patient.", source: "nice-cg141", locator: "Recommendation 1.1.1; Recommendations 1.2.1 and 1.2.2; Recommendations 1.3.1 and 1.3.2; Recommendations 1.4.3 and 1.4.4; Recommendations 1.4.5 to 1.4.7; Recommendation 1.5.1 and its footnote; Recommendation 1.5.2; Recommendations 1.5.3 to 1.5.6; Recommendations 1.6.1 to 1.6.3", review: "unreviewed" },
     { id: "GIP-HAE-020", text: "ABCDE resuscitation with large-bore access, bloods and cross-match; Glasgow-Blatchford score before and Rockall score after endoscopy; major haemorrhage protocol; restrictive transfusion with platelets and clotting factors as needed; management of antithrombotics; terlipressin and antibiotics before endoscopy for suspected varices; endoscopy immediately after resuscitation if unstable and within 24 hours otherwise; endoscopic haemostasis and band ligation; PPI after endoscopic treatment of non-variceal bleeding; no routine tranexamic acid; H. pylori eradication; beta-blocker and banding after variceal bleeding; repeat endoscopy, interventional radiology, surgery, balloon tamponade and TIPS for failure. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

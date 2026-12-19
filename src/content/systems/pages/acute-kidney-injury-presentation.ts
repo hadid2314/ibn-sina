@@ -160,7 +160,7 @@ export const acuteKidneyInjuryPresentation: TopicPage = {
       { text: "Confusion or drowsiness", node: "comp", presents: ["confusion-acute-and-chronic"] },
     ],
     labs: [
-      { text: "Creatinine rise from baseline", node: "creat", claims: ["KIP-AKI-020"] },
+      { text: "Creatinine rise from baseline", node: "creat", claims: ["KIP-AKI-001"] },
       { text: "High potassium, low bicarbonate", node: "comp", presents: ["electrolyte-abnormalities"] },
       { text: "Blood and protein on dipstick", node: "sediment", presents: ["abnormal-urinalysis", "haematuria"] },
       { text: "Hydronephrosis on ultrasound", node: "hydro" },
@@ -177,12 +177,12 @@ export const acuteKidneyInjuryPresentation: TopicPage = {
         node: "comp",
         claims: ["KIP-AKI-020"],
       },
-      { test: "Urine dipstick before any catheter", shows: "Blood and protein suggest glomerulonephritis; send ACR and microscopy.", node: "sediment", claims: ["KIP-AKI-020"] },
+      { test: "Urine dipstick before any catheter", shows: "Blood and protein suggest glomerulonephritis; send ACR and microscopy.", node: "sediment", claims: ["KIP-AKI-001"] },
       { test: "Bladder scan", shows: "Retention to be relieved by catheter.", node: "hydro", claims: ["KIP-AKI-020"] },
       { test: "FBC, CRP, cultures, creatine kinase as indicated", shows: "Sepsis, bleeding and rhabdomyolysis.", node: "pre", claims: ["KIP-AKI-020"] },
     ],
     confirmatory: [
-      { test: "Renal tract ultrasound", shows: "Hydronephrosis; urgent when obstruction with infection is possible. Not needed when the cause is clearly prerenal and improving.", node: "hydro", claims: ["KIP-AKI-020"] },
+      { test: "Renal tract ultrasound", shows: "Hydronephrosis; urgent when obstruction with infection is possible. Not needed when the cause is clearly prerenal and improving.", node: "hydro", claims: ["KIP-AKI-001", "KIP-AKI-020"] },
     ],
     definitive: [
       { test: "Glomerular screen and kidney biopsy (nephrology)", shows: "For suspected glomerulonephritis, interstitial nephritis or AKI without a clear cause.", node: "intrinsic", claims: ["KIP-AKI-020"] },
@@ -200,11 +200,11 @@ export const acuteKidneyInjuryPresentation: TopicPage = {
       { action: "Fluid balance chart, daily weights and daily U&E", claims: ["KIP-AKI-020"] },
     ],
     definitive: [
-      { action: "Treat the cause: urology for upper tract obstruction (nephrostomy or stent), nephrology for glomerular or interstitial disease", claims: ["KIP-AKI-020"] },
+      { action: "Treat the cause: urology for upper tract obstruction (nephrostomy or stent), nephrology for glomerular or interstitial disease", claims: ["KIP-AKI-001", "KIP-AKI-020"] },
     ],
     escalation: [
-      { action: "Refractory hyperkalaemia, acidosis or pulmonary oedema, or uraemic complications: discuss renal replacement therapy with nephrology and critical care", claims: ["KIP-AKI-020"] },
-      { action: "Infected obstructed kidney: emergency decompression", claims: ["KIP-AKI-020"] },
+      { action: "Refractory hyperkalaemia, acidosis or pulmonary oedema, or uraemic complications: discuss renal replacement therapy with nephrology and critical care", claims: ["KIP-AKI-001", "KIP-AKI-020"] },
+      { action: "Infected obstructed kidney: emergency decompression", claims: ["KIP-AKI-001"] },
     ],
   },
   reasoning: [
@@ -313,9 +313,10 @@ export const acuteKidneyInjuryPresentation: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng148, S.ukGuidance, S.textbook],
   claims: [
     { id: "KIP-AKI-010", text: "Renal autoregulation (prostaglandin afferent dilatation, angiotensin II efferent constriction); prerenal, intrinsic and postrenal mechanisms; progression of hypoperfusion to acute tubular necrosis; why unilateral obstruction rarely causes AKI; creatinine lag and muscle mass; limitations of urinary indices; research on urinary injury biomarkers. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "KIP-AKI-001", text: "Detect AKI by a creatinine rise of 26 micromol/L or more within 48 hours, a 50% or more rise known or presumed within 7 days, or urine output below 0.5 mL/kg/hour for more than 6 hours in adults (8 hours in children; children also a 25% fall in eGFR in 7 days); monitor creatinine, typically daily in hospital. Urine dipstick for blood, protein, leucocytes, nitrites and glucose as soon as AKI is suspected; think of nephritis if haematuria and proteinuria without infection or catheter trauma. Ultrasound not routinely when the cause is identified; within 6 hours if pyonephrosis suspected; within 24 hours if no cause found or at risk of obstruction. Refer upper tract obstruction to urology (immediately for pyonephrosis, obstructed solitary kidney, bilateral obstruction or complications); nephrostomy or stenting within 12 hours. Do not routinely offer loop diuretics (consider for fluid overload awaiting RRT or during recovery); do not offer low-dose dopamine. Refer immediately for RRT if hyperkalaemia, metabolic acidosis, uraemic complications, fluid overload or pulmonary oedema do not respond to medical management; discuss with nephrology within 24 hours for possible vasculitis, glomerulonephritis, interstitial nephritis or myeloma, no clear cause, inadequate response, complications, stage 3 AKI, a transplant, or CKD stage 4 or 5.", source: "nice-ng148", locator: "Recommendations 1.3.1, 1.3.2, 1.4.2 to 1.4.6, 1.5.1 to 1.5.5, 1.5.8, 1.5.11, 1.5.15", review: "unreviewed" },
     { id: "KIP-AKI-020", text: "KDIGO-style definition and staging (creatinine rise of 26 µmol/L in 48 hours, 1.5 times baseline in 7 days, urine output below 0.5 mL/kg/hour for 6 hours); first-hour assessment with U&E, gas, ECG, dipstick, bladder scan and ultrasound; hyperkalaemia treatment sequence; fluid resuscitation; withholding NSAIDs, ACE inhibitors, ARBs, diuretics and metformin; relief of obstruction; referral and renal replacement indications. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

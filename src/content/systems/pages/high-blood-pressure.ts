@@ -146,7 +146,7 @@ export const highBloodPressure: TopicPage = {
       { text: "Severe headache, visual disturbance, confusion, chest pain or breathlessness", node: "emergency", presents: ["headache", "vision-change-loss-acute-and-gradual", "confusion-acute-and-chronic", "chest-pain"], claims: ["CVP-HBP-020"] },
     ],
     signs: [
-      { text: "Raised blood pressure on repeated measurement in both arms", node: "raised", claims: ["CVP-HBP-020"] },
+      { text: "Raised blood pressure on repeated measurement in both arms", node: "raised", claims: ["CVP-HBP-001"] },
       { text: "Radio-femoral delay or weak femoral pulses (coarctation)", node: "endocrine" },
       { text: "Renal bruit, palpable kidneys", node: "renal" },
       { text: "Cushingoid features, tremor or goitre", node: "endocrine", presents: ["weight-gain", "tremor"] },
@@ -167,10 +167,10 @@ export const highBloodPressure: TopicPage = {
           student: "Confirms hypertension and stage; excludes white-coat effect. Check standing pressure if postural symptoms, diabetes or older age.",
         },
         node: "raised",
-        claims: ["CVP-HBP-020"],
+        claims: ["CVP-HBP-001"],
       },
-      { test: "Urine ACR and dipstick for blood; renal function and electrolytes; HbA1c; lipids; 12-lead ECG; fundoscopy", shows: "Organ damage, renal disease, potassium, diabetes and cardiovascular risk.", node: "clue", claims: ["CVP-HBP-020"] },
-      { test: "Cardiovascular risk score", shows: "Ten-year risk to guide statin and treatment decisions.", node: "organ", claims: ["CVP-HBP-020"] },
+      { test: "Urine ACR and dipstick for blood; renal function and electrolytes; HbA1c; lipids; 12-lead ECG; fundoscopy", shows: "Organ damage, renal disease, potassium, diabetes and cardiovascular risk.", node: "clue", claims: ["CVP-HBP-002"] },
+      { test: "Cardiovascular risk score", shows: "Ten-year risk to guide statin and treatment decisions.", node: "organ", claims: ["CVP-HBP-002"] },
     ],
     confirmatory: [
       { test: "Targeted tests for a secondary cause: aldosterone to renin ratio, metanephrines, renal imaging, cortisol tests, thyroid function, sleep study", shows: "Hyperaldosteronism, phaeochromocytoma, renal artery stenosis or renal disease, Cushing syndrome, thyroid disease, sleep apnoea.", node: "endocrine", claims: ["CVP-HBP-020"] },
@@ -181,16 +181,16 @@ export const highBloodPressure: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Clinic pressure 180/120 mmHg or more with retinal haemorrhage, papilloedema or life-threatening symptoms: same-day specialist referral; without these, test for organ damage urgently and consider starting treatment without waiting for ABPM", claims: ["CVP-HBP-020"] },
+      { action: "Clinic pressure 180/120 mmHg or more with retinal haemorrhage, papilloedema or life-threatening symptoms: same-day specialist referral; without these, test for organ damage urgently and consider starting treatment without waiting for ABPM", claims: ["CVP-HBP-005"] },
       { action: "Pregnant woman with raised pressure after 20 weeks: assess for pre-eclampsia the same day", claims: ["CVP-HBP-020"] },
     ],
     firstLine: [
-      { action: "Lifestyle for everyone: less salt, weight loss, regular exercise, less alcohol and caffeine, stop smoking; stop or change causative medicines", claims: ["CVP-HBP-020"] },
-      { action: "Step 1 drug: ACE inhibitor or angiotensin receptor blocker if under 55 or with type 2 diabetes; calcium-channel blocker if 55 or over, or of Black African or African-Caribbean family origin without diabetes", claims: ["CVP-HBP-020"] },
+      { action: "Lifestyle for everyone: less salt, weight loss, regular exercise, less alcohol and caffeine, stop smoking; stop or change causative medicines", claims: ["CVP-HBP-003", "CVP-HBP-020"] },
+      { action: "Step 1 drug: ACE inhibitor or angiotensin receptor blocker if under 55 or with type 2 diabetes; calcium-channel blocker if 55 or over, or of Black African or African-Caribbean family origin without diabetes", claims: ["CVP-HBP-004"] },
     ],
     definitive: [
-      { action: "Step 2 and 3: add the other class, then a thiazide-like diuretic; check adherence before escalating", claims: ["CVP-HBP-020"] },
-      { action: "Resistant hypertension: confirm with ABPM, check adherence, then add low-dose spironolactone or an alpha- or beta-blocker guided by potassium, and seek specialist advice", claims: ["CVP-HBP-020"] },
+      { action: "Step 2 and 3: add the other class, then a thiazide-like diuretic; check adherence before escalating", claims: ["CVP-HBP-004"] },
+      { action: "Resistant hypertension: confirm with ABPM, check adherence, then add low-dose spironolactone or an alpha- or beta-blocker guided by potassium, and seek specialist advice", claims: ["CVP-HBP-004", "CVP-HBP-020"] },
       { action: "Treat any secondary cause (for example adrenalectomy or a mineralocorticoid receptor antagonist in hyperaldosteronism)", claims: ["CVP-HBP-020"] },
     ],
     escalation: [
@@ -302,9 +302,14 @@ export const highBloodPressure: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng136, S.ukGuidance, S.textbook],
   claims: [
     { id: "CVP-HBP-010", text: "Determinants of blood pressure, baroreflex resetting and renal pressure natriuresis; contributors to essential hypertension; renal, endocrine and other secondary causes and their clues; aldosterone action in the collecting duct; target organ damage; pathophysiology of accelerated hypertension; and competing explanations of essential hypertension. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "CVP-HBP-001", text: "Measure in both arms; if clinic BP is 140/90 mmHg or higher and below 180/120, offer ABPM (HBPM if unsuitable or not tolerated) to confirm; confirm hypertension with clinic 140/90 or higher and daytime ABPM or HBPM average 135/85 or higher. Postural hypotension: fall of 20 mmHg systolic or 10 mmHg diastolic or more after standing at least 1 minute.", source: "nice-ng136", locator: "Recommendations 1.1.1 to 1.1.6, 1.2.3, 1.2.4, 1.2.8", review: "unreviewed" },
+    { id: "CVP-HBP-002", text: "For all with hypertension offer: urine ACR and haematuria dipstick; HbA1c, electrolytes, creatinine, eGFR, total and HDL cholesterol; fundal examination; 12-lead ECG. Assess cardiovascular risk and target organ damage.", source: "nice-ng136", locator: "Recommendations 1.3.1 to 1.3.3", review: "unreviewed" },
+    { id: "CVP-HBP-003", text: "Lifestyle advice; no calcium, magnesium or potassium supplements to reduce BP. Offer drugs for stage 2 at any age; discuss drugs for stage 1 under 80 with target organ damage, established cardiovascular disease, renal disease, diabetes or 10-year risk 10% or more; consider under 60 with risk below 10%; consider over 80 if clinic BP over 150/90; under 40 consider specialist evaluation for secondary causes. Targets: under 80 clinic below 140/90 (ABPM or HBPM below 135/85); 80 and over below 150/90 (below 145/85).", source: "nice-ng136", locator: "Recommendations 1.4.1 to 1.4.7, 1.4.9, 1.4.10, 1.4.12 to 1.4.14, 1.4.20 to 1.4.22", review: "unreviewed" },
+    { id: "CVP-HBP-004", text: "Step 1: ACE inhibitor or ARB if type 2 diabetes (any age or family origin) or under 55 and not of Black African or African-Caribbean family origin; CCB if 55 or over or of Black African or African-Caribbean family origin without type 2 diabetes; consider ARB in preference to ACE inhibitor for Black African or African-Caribbean family origin; do not combine ACE inhibitor and ARB; thiazide-like diuretic such as indapamide if a diuretic is used. Step 2: add CCB or thiazide-like diuretic to ACE inhibitor or ARB, or ACE inhibitor, ARB or thiazide-like diuretic to CCB. Step 3: ACE inhibitor or ARB plus CCB plus thiazide-like diuretic. Step 4: confirm resistant hypertension with ABPM or HBPM, assess postural hypotension and adherence; consider low-dose spironolactone if potassium 4.5 mmol/L or less, alpha- or beta-blocker if above 4.5; specialist advice if uncontrolled on 4 drugs.", source: "nice-ng136", locator: "Recommendations 1.4.30, 1.4.32, 1.4.34, 1.4.35, 1.4.38, 1.4.41, 1.4.42, 1.4.45 to 1.4.47, 1.4.49, 1.4.51, 1.4.52", review: "unreviewed" },
+    { id: "CVP-HBP-005", text: "Clinic BP 180/120 mmHg or higher: same-day specialist referral if retinal haemorrhage or papilloedema (accelerated hypertension) or life-threatening symptoms such as new confusion, chest pain, signs of heart failure or acute kidney injury; same-day referral if suspected phaeochromocytoma (for example labile or postural hypotension, headache, palpitations, pallor, abdominal pain or diaphoresis). Otherwise investigate target organ damage as soon as possible: if found, consider starting treatment immediately; if not, repeat clinic BP within 7 days.", source: "nice-ng136", locator: "Recommendations 1.5.1 to 1.5.3", review: "unreviewed" },
     { id: "CVP-HBP-020", text: "Diagnosis with clinic 140/90 mmHg confirmed by ABPM or HBPM of 135/85 mmHg or more; organ damage tests (urine ACR and dipstick, renal function, HbA1c, lipids, ECG, fundoscopy) and cardiovascular risk scoring; tests for secondary causes; same-day referral for 180/120 mmHg or more with retinal haemorrhage, papilloedema or life-threatening symptoms; same-day pre-eclampsia assessment in pregnancy; lifestyle measures; step 1 ACE inhibitor or ARB under 55 or with type 2 diabetes, calcium-channel blocker if 55 or over or of Black African or African-Caribbean origin without diabetes; then combination and a thiazide-like diuretic; spironolactone or alpha- or beta-blocker for resistant hypertension; specialist referral under 40 or with suspected secondary cause. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

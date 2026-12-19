@@ -179,7 +179,7 @@ export const chronicKidneyDiseasePresentation: TopicPage = {
       { test: "HbA1c, lipids, blood pressure", shows: "Cause and cardiovascular risk.", node: "dm", claims: ["KIP-CKD-020"] },
     ],
     confirmatory: [
-      { test: "Renal tract ultrasound", shows: "Small kidneys (chronic), cysts, obstruction or asymmetry; indicated for rapid decline, visible haematuria, obstructive symptoms or a family history of polycystic disease.", node: "other", claims: ["KIP-CKD-020"] },
+      { test: "Renal tract ultrasound", shows: "Small kidneys (chronic), cysts, obstruction or asymmetry; indicated for rapid decline, visible haematuria, obstructive symptoms or a family history of polycystic disease.", node: "other", claims: ["KIP-CKD-001", "KIP-CKD-020"] },
       { test: "FBC, bone profile, PTH, bicarbonate as GFR falls", shows: "Complications of CKD.", node: "minbone", claims: ["KIP-CKD-020"] },
     ],
     definitive: [
@@ -192,8 +192,8 @@ export const chronicKidneyDiseasePresentation: TopicPage = {
       { action: "Hyperkalaemia with ECG changes or uraemic emergency: treat as for AKI and contact nephrology", claims: ["KIP-CKD-020"] },
     ],
     firstLine: [
-      { action: "Blood pressure control; ACE inhibitor or ARB titrated to the highest tolerated dose when there is significant albuminuria or diabetes with albuminuria; check potassium and creatinine after starting", claims: ["KIP-CKD-020"] },
-      { action: "SGLT2 inhibitor where indicated (for example CKD with type 2 diabetes and albuminuria); statin for cardiovascular prevention", claims: ["KIP-CKD-020"] },
+      { action: "Blood pressure control; ACE inhibitor or ARB titrated to the highest tolerated dose when there is significant albuminuria or diabetes with albuminuria; check potassium and creatinine after starting", claims: ["KIP-CKD-001", "KIP-CKD-020"] },
+      { action: "SGLT2 inhibitor where indicated (for example CKD with type 2 diabetes and albuminuria); statin for cardiovascular prevention", claims: ["KIP-CKD-001", "KIP-CKD-020"] },
       { action: "Medicine review and dose adjustment; avoid NSAIDs; sick day guidance; stop smoking", claims: ["KIP-CKD-020"] },
     ],
     definitive: [
@@ -201,7 +201,7 @@ export const chronicKidneyDiseasePresentation: TopicPage = {
       { action: "Advanced CKD: shared planning for dialysis, transplant or conservative care", claims: ["KIP-CKD-020"] },
     ],
     escalation: [
-      { action: "Refer to nephrology for a 5-year kidney failure risk above 5%, ACR 70 mg/mmol or more, haematuria with proteinuria, a sustained rapid fall in eGFR, hypertension uncontrolled on several drugs, or a suspected genetic or rare cause", claims: ["KIP-CKD-020"] },
+      { action: "Refer to nephrology for a 5-year kidney failure risk above 5%, ACR 70 mg/mmol or more, haematuria with proteinuria, a sustained rapid fall in eGFR, hypertension uncontrolled on several drugs, or a suspected genetic or rare cause", claims: ["KIP-CKD-001", "KIP-CKD-020"] },
     ],
   },
   reasoning: [
@@ -310,9 +310,10 @@ export const chronicKidneyDiseasePresentation: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng203, S.ukGuidance, S.textbook],
   claims: [
     { id: "KIP-CKD-010", text: "Nephron functions including erythropoietin and vitamin D activation; diabetic and hypertensive nephropathy; other causes of CKD; hyperfiltration and progressive sclerosis; mechanisms of anaemia, mineral and bone disorder and acidosis; cardiovascular risk in CKD; limitations of eGFR equations; tubuloglomerular feedback as a proposed SGLT2 inhibitor mechanism. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "KIP-CKD-001", text: "Renal ultrasound indications; BP targets by ACR (below 140/90 if ACR under 70, below 130/80 if 70 or more); ACE inhibitor or ARB thresholds (diabetes ACR 3 or more; no diabetes ACR 70 or more; hypertension with ACR above 30); potassium and eGFR checks before and 1 to 2 weeks after; potassium above 5.0 do not routinely start, 6.0 stop; accept eGFR fall under 25% or creatinine rise under 30%; no dual RAS blockade; SGLT2 inhibitor criteria; finerenone; antiplatelets for secondary prevention; referral criteria including the Kidney Failure Risk Equation above 5% at 5 years.", source: "nice-ng203", locator: "Recommendations 1.2.5, 1.5.5, 1.6.1 to 1.6.23", review: "unreviewed" },
     { id: "KIP-CKD-020", text: "CKD definition (eGFR below 60 or markers of damage for more than 3 months) and G and A classification; repeat testing to exclude AKI; ACR and haematuria testing; ultrasound indications; monitoring complications; ACE inhibitor or ARB for albuminuria, SGLT2 inhibitor where indicated, statin, avoiding dual renin-angiotensin blockade and NSAIDs; nephrology referral criteria (5-year kidney failure risk above 5%, ACR 70 mg/mmol or more, haematuria with proteinuria, rapid decline, uncontrolled hypertension, rare causes); planning for kidney failure. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

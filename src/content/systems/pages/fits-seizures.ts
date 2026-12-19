@@ -178,23 +178,23 @@ export const fitsSeizures: TopicPage = {
       { test: "CT head urgently if focal deficit, head injury, anticoagulation, persistent confusion or suspected infection", shows: "Haemorrhage, stroke, mass, abscess.", node: "provoked", claims: ["NEP-SEIZ-020"] },
     ],
     definitive: [
-      { test: "Specialist assessment with EEG and MRI brain", shows: "Supports the seizure type and identifies structural causes; a normal EEG does not exclude epilepsy.", node: "focal", claims: ["NEP-SEIZ-020"] },
+      { test: "Specialist assessment with EEG and MRI brain", shows: "Supports the seizure type and identifies structural causes; a normal EEG does not exclude epilepsy.", node: "focal", claims: ["NEP-SEIZ-001", "NEP-SEIZ-020"] },
     ],
   },
   management: {
     immediate: [
       { action: "During a seizure: protect from injury, do not restrain or put anything in the mouth, time it, recovery position afterwards, oxygen, check glucose", claims: ["NEP-SEIZ-020"] },
-      { action: "Seizure lasting 5 minutes or more: benzodiazepine (buccal midazolam or rectal diazepam in the community, intravenous lorazepam with access), repeated once if needed", claims: ["NEP-SEIZ-020"] },
+      { action: "Seizure lasting 5 minutes or more: benzodiazepine (buccal midazolam or rectal diazepam in the community, intravenous lorazepam with access), repeated once if needed", claims: ["NEP-SEIZ-002", "NEP-SEIZ-020"] },
     ],
     firstLine: [
       { action: "Treat provoking causes: glucose for hypoglycaemia, correct electrolytes, thiamine and alcohol withdrawal management, antibiotics or aciclovir for infection, magnesium for eclampsia", claims: ["NEP-SEIZ-020"] },
     ],
     definitive: [
-      { action: "First unprovoked seizure: urgent specialist (first seizure clinic) referral; advise not to drive and to inform the DVLA; safety advice (showers not baths, no swimming alone, heights)", claims: ["NEP-SEIZ-020"] },
-      { action: "Antiseizure medicine is started by a specialist, chosen by seizure type, sex and pregnancy potential; valproate avoided in those who could become pregnant unless strict conditions are met", claims: ["NEP-SEIZ-020"] },
+      { action: "First unprovoked seizure: urgent specialist (first seizure clinic) referral; advise not to drive and to inform the DVLA; safety advice (showers not baths, no swimming alone, heights)", claims: ["NEP-SEIZ-001"] },
+      { action: "Antiseizure medicine is started by a specialist, chosen by seizure type, sex and pregnancy potential; valproate avoided in those who could become pregnant unless strict conditions are met", claims: ["NEP-SEIZ-001", "NEP-SEIZ-020"] },
     ],
     escalation: [
-      { action: "Seizures continuing after two benzodiazepine doses: second-line intravenous antiseizure medicine and senior and critical care involvement; anaesthesia if refractory", claims: ["NEP-SEIZ-020"] },
+      { action: "Seizures continuing after two benzodiazepine doses: second-line intravenous antiseizure medicine and senior and critical care involvement; anaesthesia if refractory", claims: ["NEP-SEIZ-002", "NEP-SEIZ-020"] },
     ],
   },
   reasoning: [
@@ -302,9 +302,11 @@ export const fitsSeizures: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng217, S.ukGuidance, S.textbook],
   claims: [
     { id: "NEP-SEIZ-010", text: "Excitation-inhibition balance and seizure threshold; provoked versus unprovoked seizures and their causes; focal and generalised seizure types; mimics including convulsive syncope, arrhythmia and functional seizures; features separating seizure from syncope; definition of epilepsy and limits of the EEG; status epilepticus, its complications, SUDEP and receptor trafficking in prolonged seizures. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "NEP-SEIZ-001", text: "Urgent referral within 2 weeks after a first seizure; history with eyewitness or video and examination; 12-lead ECG; be aware of metabolic causes; EEG considered to support (never exclude) the diagnosis, ideally within 72 hours, then sleep-deprived and ambulatory EEG; MRI within 6 weeks for most people with epilepsy, CT if MRI contraindicated, no routine CT after a typical seizure; first-line medicines by seizure type (generalised tonic-clonic: lamotrigine, levetiracetam or valproate; focal: lamotrigine or levetiracetam; absence: ethosuximide; myoclonic: levetiracetam or valproate) with MHRA valproate rules; status epilepticus at 5 minutes: benzodiazepine, second dose at 5 to 10 minutes, then IV levetiracetam, phenytoin or valproate, then phenobarbital or general anaesthesia.", source: "nice-ng217", locator: "Recommendations 1.1.1, 1.2.1 to 1.2.10, 1.3.1, 1.3.2, 1.3.7, box 2, 5.1.1, 5.1.4, 5.2.1, 5.2.2, 5.3.1, 5.4.2, 7.1.1 to 7.1.11", review: "unreviewed" },
+    { id: "NEP-SEIZ-002", text: "Convulsive status epilepticus is a seizure lasting 5 minutes or more: resuscitate; follow an emergency plan if available, otherwise buccal midazolam or rectal diazepam in the community or IV lorazepam with access; second dose if not stopped 5 to 10 minutes after the first; then IV levetiracetam, phenytoin or valproate (levetiracetam may be quicker with fewer adverse effects), then an alternative second-line option, then phenobarbital or general anaesthesia under expert guidance; be aware of hypoglycaemia, eclampsia, alcohol withdrawal, non-adherence and dissociative seizures.", source: "nice-ng217", locator: "Recommendations 7.1.1 to 7.1.12", review: "unreviewed" },
     { id: "NEP-SEIZ-020", text: "Assessment and management of seizures: witness history, capillary glucose, electrolytes, ECG, pregnancy test, CT head when indicated, specialist EEG and MRI; first aid during a seizure; benzodiazepine for a seizure lasting 5 minutes or more, repeated once, then second-line intravenous medicine and critical care; treatment of provoking causes; urgent first seizure referral, driving advice and DVLA notification, safety advice; specialist initiation of antiseizure medicine and caution with valproate in those who could become pregnant. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

@@ -180,14 +180,14 @@ export const anaemiaPresentation: TopicPage = {
         node: "indices",
         claims: ["HAP-ANP-020"],
       },
-      { test: "Ferritin, vitamin B12, folate, renal and liver function, thyroid function", shows: "Haematinic deficiency, CKD, liver disease, hypothyroidism.", node: "production", claims: ["HAP-ANP-020"] },
+      { test: "Ferritin, vitamin B12, folate, renal and liver function, thyroid function", shows: "Haematinic deficiency, CKD, liver disease, hypothyroidism.", node: "production", claims: ["HAP-ANP-001", "HAP-ANP-020"] },
     ],
     confirmatory: [
-      { test: "Coeliac serology in iron deficiency", shows: "Malabsorption as the cause.", node: "production", claims: ["HAP-ANP-020"] },
+      { test: "Coeliac serology in iron deficiency", shows: "Malabsorption as the cause.", node: "production", claims: ["HAP-ANP-001"] },
       { test: "Haemolysis screen: bilirubin, LDH, haptoglobin, direct antiglobulin test", shows: "Early destruction and whether it is immune.", node: "haemolysis", claims: ["HAP-ANP-020"] },
     ],
     definitive: [
-      { test: "Upper and lower gastrointestinal endoscopy (or CT colonography) in unexplained iron deficiency", shows: "A bleeding lesion, including cancer.", node: "missed", claims: ["HAP-ANP-020"] },
+      { test: "Upper and lower gastrointestinal endoscopy (or CT colonography) in unexplained iron deficiency", shows: "A bleeding lesion, including cancer.", node: "missed", claims: ["HAP-ANP-001", "HAP-ANP-020"] },
       { test: "Bone marrow examination (haematology)", shows: "Marrow failure, infiltration or myelodysplasia when other tests do not explain it.", node: "production", claims: ["HAP-ANP-020"] },
     ],
   },
@@ -197,16 +197,16 @@ export const anaemiaPresentation: TopicPage = {
       { action: "Pancytopenia, blasts or suspected haemolysis: same-day discussion with haematology", claims: ["HAP-ANP-020"] },
     ],
     firstLine: [
-      { action: "Treat the cause and replace the deficiency: oral iron for iron deficiency; vitamin B12 (intramuscular in pernicious anaemia) before folate if both are low", claims: ["HAP-ANP-020"] },
+      { action: "Treat the cause and replace the deficiency: oral iron for iron deficiency; vitamin B12 (intramuscular in pernicious anaemia) before folate if both are low", claims: ["HAP-ANP-001", "HAP-ANP-020"] },
       { action: "Stop or review contributing medicines (NSAIDs, anticoagulants, drugs that cause macrocytosis)", claims: ["HAP-ANP-020"] },
     ],
     definitive: [
-      { action: "Unexplained iron deficiency in a man or postmenopausal woman: urgent suspected cancer referral for gastrointestinal investigation", claims: ["HAP-ANP-020"] },
-      { action: "Recheck Hb after a few weeks of replacement to confirm response", claims: ["HAP-ANP-020"] },
+      { action: "Unexplained iron deficiency in a man or postmenopausal woman: urgent suspected cancer referral for gastrointestinal investigation", claims: ["HAP-ANP-001"] },
+      { action: "Recheck Hb after a few weeks of replacement to confirm response", claims: ["HAP-ANP-001", "HAP-ANP-020"] },
     ],
     escalation: [
       { action: "Transfusion only for symptomatic or severe anaemia, using a restrictive threshold and one unit at a time with reassessment", claims: ["HAP-ANP-020"] },
-      { action: "Intravenous iron if oral iron fails or is not tolerated; erythropoietin-stimulating agents in CKD under specialist care", claims: ["HAP-ANP-020"] },
+      { action: "Intravenous iron if oral iron fails or is not tolerated; erythropoietin-stimulating agents in CKD under specialist care", claims: ["HAP-ANP-001", "HAP-ANP-020"] },
     ],
   },
   reasoning: [
@@ -316,9 +316,10 @@ export const anaemiaPresentation: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksIDA, S.ukGuidance, S.textbook],
   claims: [
     { id: "HAP-ANP-010", text: "Erythropoiesis and its requirements, red cell lifespan, classification of anaemia by MCV and reticulocyte count, haemolysis markers, thalassaemia trait indices, physiological compensation for anaemia, clinical features of iron and B12 deficiency, and B12 before folate. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "HAP-ANP-001", text: "Anaemia: haemoglobin below 130 g/L in men over 15, below 120 g/L in non-pregnant women over 15 and children 12 to 14, below 110 g/L in pregnancy (105 g/L adequate in the second and third trimesters) and below 100 g/L postpartum. Ferritin below 30 micrograms/L confirms iron deficiency, but ferritin is raised by inflammation and less reliable in pregnancy. Find and treat the cause. Refer urgently on a suspected colorectal cancer pathway if FIT is at least 10 micrograms haemoglobin per gram of faeces. Refer to gastroenterology all men and postmenopausal women with iron deficiency anaemia unless there is overt non-GI bleeding (more urgently if haemoglobin below 120 g/L in men or below 100 g/L in postmenopausal women), and premenopausal women with colonic symptoms, strong family history, persistent anaemia or amenorrhoea. A diagnostic trial of iron may be used in premenopausal women with menorrhagia or in pregnancy, but not in men or postmenopausal women. Treat with one tablet daily of ferrous sulfate, fumarate or gluconate, continued for 3 months after correction; check haemoglobin at 2 to 4 weeks and seek specialist assessment if the rise is less than 20 g/L.", source: "nice-cks-anaemia-iron-deficiency", locator: "CKS Anaemia - iron deficiency: Summary", review: "unreviewed" },
     { id: "HAP-ANP-020", text: "Initial tests (FBC, reticulocytes, film, ferritin, B12, folate, renal, liver and thyroid function), coeliac serology and urgent gastrointestinal investigation in unexplained iron deficiency, haemolysis screen, haematology referral for pancytopenia or blasts, oral iron and B12 replacement, review of contributing medicines, intravenous iron, and restrictive single-unit transfusion. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
