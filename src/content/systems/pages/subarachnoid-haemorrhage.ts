@@ -169,33 +169,33 @@ export const subarachnoidHaemorrhage: TopicPage = {
           student: "Subarachnoid blood, and any hydrocephalus or haematoma. Sensitivity is very high in the first 6 hours and falls with time.",
         },
         node: "tests",
-        claims: ["NEU-SAH-020"],
+        claims: ["NEU-SAH-001"],
       },
     ],
     confirmatory: [
-      { test: "Lumbar puncture, at least 12 hours after onset, if CT is negative and was done more than 6 hours after onset", shows: "Xanthochromia (bilirubin) confirms a bleed; a clear sample makes SAH very unlikely. An early negative CT is generally taken as enough without lumbar puncture.", node: "tests", claims: ["NEU-SAH-020"] },
+      { test: "Lumbar puncture, at least 12 hours after onset, if CT is negative and was done more than 6 hours after onset", shows: "Xanthochromia (bilirubin) confirms a bleed; a clear sample makes SAH very unlikely. After a negative CT within 6 hours, reported by a radiologist, lumbar puncture is not routinely offered; think of other diagnoses and seek advice.", node: "tests", claims: ["NEU-SAH-001"] },
     ],
     definitive: [
-      { test: "CT angiography of the cerebral arteries (catheter angiography if it is negative or unclear)", shows: "The aneurysm or other source, its size and neck, to plan coiling or clipping.", node: "aneurysm", claims: ["NEU-SAH-020"] },
+      { test: "CT angiography of the cerebral arteries without delay once SAH is confirmed (digital subtraction angiography, or MR angiography, if it is negative and an aneurysm is still suspected)", shows: "The aneurysm or other source, its size and neck, to plan coiling or clipping.", node: "aneurysm", claims: ["NEU-SAH-001"] },
       { test: "Sodium, renal function, clotting, ECG and troponin", shows: "Hyponatraemia, coagulopathy to correct, and cardiac effects of the catecholamine surge.", node: "hydro", claims: ["NEU-SAH-020"] },
     ],
   },
   management: {
     immediate: [
-      { action: "ABCDE, neurological observations, analgesia and antiemetic; reverse any anticoagulation; urgent CT", claims: ["NEU-SAH-020"] },
-      { action: "Once confirmed, refer immediately to the neurosurgical centre", claims: ["NEU-SAH-020"] },
+      { action: "ABCDE, neurological observations, effective analgesia including opioids if needed (noting their effect on pupils and sedation) and antiemetic; senior review; reverse any anticoagulation; urgent CT", claims: ["NEU-SAH-001","NEU-SAH-020"] },
+      { action: "Once confirmed, discuss urgently with the neurosurgical centre; rebleeding risk is highest in the first 24 hours; do not decide on transfer from a severity score alone", claims: ["NEU-SAH-001"] },
     ],
     firstLine: [
-      { action: "Oral (or enteral) nimodipine, continued for 21 days", claims: ["NEU-SAH-020"] },
+      { action: "Consider enteral nimodipine (intravenous only in a specialist setting); the 21-day course length is from the product licence", claims: ["NEU-SAH-001","NEU-SAH-020"] },
       { action: "Maintain normal fluid volume, avoid hypotension, monitor sodium daily, and give venous thromboembolism prophylaxis as advised by the neurosurgical team", claims: ["NEU-SAH-020"] },
     ],
     definitive: [
-      { action: "Secure the aneurysm as early as possible: endovascular coiling where suitable, otherwise surgical clipping, decided by the neurovascular team", claims: ["NEU-SAH-020"] },
+      { action: "Secure the aneurysm as early as possible: endovascular coiling where suitable, otherwise surgical clipping, decided by the neurovascular team", claims: ["NEU-SAH-001"] },
       { action: "After discharge: stop smoking, treat blood pressure, follow-up imaging, and consider screening relatives when two or more first-degree relatives are affected", claims: ["NEU-SAH-020"] },
     ],
     escalation: [
-      { action: "Acute hydrocephalus with falling consciousness: CSF drainage (external ventricular drain)", claims: ["NEU-SAH-020"] },
-      { action: "Suspected delayed cerebral ischaemia: urgent imaging, exclude other causes, and neurocritical care with blood pressure support", claims: ["NEU-SAH-020"] },
+      { action: "Acute hydrocephalus with falling consciousness: CSF drainage (external ventricular drain)", claims: ["NEU-SAH-001"] },
+      { action: "Suspected delayed cerebral ischaemia: non-contrast CT first, ensure euvolaemia and consider a vasopressor if symptoms persist; transcranial Doppler is not used to guide care outside research", claims: ["NEU-SAH-001"] },
     ],
   },
   reasoning: [
@@ -305,9 +305,10 @@ export const subarachnoidHaemorrhage: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng228, S.ukGuidance, S.textbook],
   claims: [
     { id: "NEU-SAH-010", text: "Anatomy of the subarachnoid space and circle of Willis, formation and rupture of saccular aneurysms and their risk factors, the pressure surge at ictus, meningism, formation of xanthochromia, third nerve palsy from posterior communicating artery aneurysm, and the complications of rebleeding, delayed cerebral ischaemia, hydrocephalus and hyponatraemia. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "NEU-SAH-020", text: "Urgent non-contrast CT head for thunderclap headache; lumbar puncture at least 12 hours after onset when CT is negative and was done more than 6 hours after onset; CT angiography; immediate neurosurgical referral; enteral nimodipine for 21 days; early coiling or clipping; fluid and sodium management; CSF drainage for hydrocephalus; follow-up and family screening. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "NEU-SAH-001", text: "NG228: thunderclap headache (peak within 1 to 5 minutes) is a red flag; refer from the community to the emergency department immediately; senior review; urgent non-contrast CT (most accurate within 6 hours); effective analgesia including opioids. Negative CT within 6 hours reported by a radiologist: no routine lumbar puncture. CT negative after 6 hours: consider lumbar puncture at least 12 hours after onset; xanthochromia on spectrophotometry confirms. CT angiography without delay; DSA or MRA if negative and aneurysm suspected. Discuss urgently with neurosurgery; rebleeding risk highest in 24 hours; no severity score alone. Consider enteral nimodipine. Secure the aneurysm at the earliest opportunity: coiling, or clipping if coiling unsuitable. Deterioration: CT first; drain CSF for acute hydrocephalus; euvolaemia and consider vasopressor for delayed cerebral ischaemia; no transcranial Doppler outside research. Written follow-up plan, rehabilitation and consider follow-up imaging.", source: "nice-ng228", locator: "Recommendations 1.1.2 to 1.1.23, 1.2.1 to 1.2.8, 1.3.1 to 1.3.6, 1.4.1 to 1.4.5", review: "unreviewed" },
+    { id: "NEU-SAH-020", text: "Blood tests and ECG; anticoagulant reversal; nimodipine 21-day duration; sodium monitoring; screening relatives. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

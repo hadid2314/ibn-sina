@@ -169,9 +169,9 @@ export const multipleSclerosisMs: TopicPage = {
     confirmatory: [
       {
         test: "MRI of brain and spinal cord with gadolinium",
-        shows: "Lesions in characteristic sites show dissemination in space; enhancing and non-enhancing lesions together, or new lesions on a later scan, show dissemination in time.",
+        shows: "Lesions in characteristic sites show dissemination in space; enhancing and non-enhancing lesions together, or new lesions on a later scan, show dissemination in time. Diagnosis follows the 2024 revised McDonald criteria, made by a consultant neurologist.",
         node: "mri",
-        claims: ["NEU-MS-020"],
+        claims: ["NEU-MS-001","NEU-MS-020"],
       },
     ],
     definitive: [
@@ -181,16 +181,16 @@ export const multipleSclerosisMs: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Suspected first presentation: refer to neurology; acute visual loss also needs urgent ophthalmology assessment", claims: ["NEU-MS-020"] },
-      { action: "Suspected relapse: first exclude infection, especially urinary tract infection, and other causes of a temporary worsening such as heat", claims: ["NEU-MS-020"] },
+      { action: "Suspected first presentation: confirm a neurological episode and exclude commoner causes, then refer to a consultant neurologist (do not suspect MS from fatigue, low mood, dizziness or vague sensory symptoms alone); acute visual loss also needs urgent ophthalmology assessment", claims: ["NEU-MS-001"] },
+      { action: "Suspected relapse: new or worse symptoms for more than 24 hours after a stable period; first exclude infection, especially urinary and respiratory, and other causes such as heat; not a relapse if present over 3 months", claims: ["NEU-MS-001"] },
     ],
     firstLine: [
-      { action: "Disabling relapse: a short course of high-dose methylprednisolone, oral or intravenous", detail: "Speeds recovery from the relapse but does not change the degree of final recovery or the long-term course. Discuss side effects such as mood change, insomnia and raised blood glucose.", claims: ["NEU-MS-020"] },
+      { action: "Relapse affecting usual tasks: treat within 14 days with oral methylprednisolone 0.5 g daily for 5 days (IV 1 g daily for 3 to 5 days if oral fails or admission is needed); no lower doses and no home supply", detail: "Speeds recovery from the relapse but does not change the degree of final recovery or the long-term course. Discuss side effects such as mood change, insomnia and raised blood glucose.", claims: ["NEU-MS-001"] },
       { action: "Offer disease-modifying therapy for relapsing disease through a specialist MS service, chosen by disease activity, risk profile and pregnancy plans", claims: ["NEU-MS-020"] },
     ],
     definitive: [
-      { action: "Symptom management: baclofen or gabapentin for spasticity; assessment and treatment of bladder dysfunction (antimuscarinics, intermittent self-catheterisation); neuropathic pain agents; management of fatigue, mood and cognition", claims: ["NEU-MS-020"] },
-      { action: "Multidisciplinary rehabilitation with an MS specialist nurse, physiotherapy and occupational therapy; exercise, stopping smoking and annual comprehensive review", claims: ["NEU-MS-020"] },
+      { action: "Symptom management: oral baclofen first, then gabapentin, for spasticity; gabapentin for oscillopsia; amantadine or modafinil considered for fatigue via a specialist, with no vitamin B12 injections; assessment and treatment of bladder dysfunction (antimuscarinics, intermittent self-catheterisation); neuropathic pain agents; management of fatigue, mood and cognition", claims: ["NEU-MS-001","NEU-MS-020"] },
+      { action: "Multidisciplinary rehabilitation with an MS specialist nurse, physiotherapy and occupational therapy; exercise, stopping smoking and annual comprehensive review", claims: ["NEU-MS-001"] },
     ],
     escalation: [
       { action: "Breakthrough disease on treatment: escalate to a higher-efficacy therapy (for example a monoclonal antibody) with monitoring for its specific risks, such as progressive multifocal leukoencephalopathy with natalizumab", claims: ["NEU-MS-020"] },
@@ -302,9 +302,10 @@ export const multipleSclerosisMs: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng220, S.ukGuidance, S.textbook],
   claims: [
     { id: "NEU-MS-010", text: "Myelin and saltatory conduction, immune-mediated demyelination and plaque distribution, conduction block and Uhthoff's phenomenon, mechanisms of remission and of progression, risk associations including Epstein-Barr virus, clinical features of optic neuritis and internuclear ophthalmoplegia, and MRI and CSF findings. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "NEU-MS-020", text: "Neurology referral; blood tests to exclude mimics; MRI of brain and cord and CSF oligoclonal bands for diagnosis; antibody testing in atypical cases; excluding infection before treating a relapse; short-course high-dose methylprednisolone; disease-modifying therapy and escalation with safety monitoring; symptom management, rehabilitation and pregnancy planning. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "NEU-MS-001", text: "NG220: do not suspect MS from fatigue, depression, dizziness or vague sensory symptoms alone; confirm a neurological episode, exclude commoner causes and refer to a consultant neurologist; diagnose with history, examination, MRI and laboratory findings using the 2024 revised McDonald criteria; refer isolated optic neuritis to neurology. Relapse: new or worsening symptoms over 24 hours after stability without infection; exclude UTI and chest infection; not a relapse beyond 3 months; treat disabling relapses within 14 days with oral methylprednisolone 0.5 g daily for 5 days, IV 1 g daily for 3 to 5 days if oral fails or admission needed; no lower doses, no home supply. Fatigue: look for other causes, self-management, exercise, consider amantadine or modafinil via a specialist; no vitamin B12 injections or hyperbaric oxygen. Spasticity: oral baclofen first, gabapentin second, combination, then specialist team. Oscillopsia: gabapentin then memantine. Encourage exercise; annual comprehensive review including bone health. Disease-modifying treatment follows NICE technology appraisals.", source: "nice-ng220", locator: "Recommendations 1.1.3 to 1.1.9, 1.4.1, 1.5.3 to 1.5.35, 1.6.1 to 1.6.10, 1.7.1 to 1.7.10, 1.8.1", review: "unreviewed" },
+    { id: "NEU-MS-020", text: "Blood tests for mimics; lumbar puncture and oligoclonal bands; evoked potentials and antibody tests; bladder management specifics; escalation of disease-modifying therapy; pregnancy planning. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

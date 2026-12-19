@@ -172,7 +172,7 @@ export const hyperlipidaemia: TopicPage = {
       { test: "TSH, HbA1c, renal function, liver function tests, urine protein, alcohol history and medicine review", shows: "A secondary cause, which should be treated first, and a baseline before a statin.", node: "causes", claims: ["EN-LIP-020"] },
     ],
     confirmatory: [
-      { test: "QRISK3 assessment of 10-year cardiovascular risk", shows: "Whether to offer a statin for primary prevention. Not used in established cardiovascular disease or familial hypercholesterolaemia, where it underestimates risk.", node: "cvd", claims: ["EN-LIP-020"] },
+      { test: "QRISK3 assessment of 10-year cardiovascular risk", shows: "Whether to offer a statin for primary prevention. Used from 25 to 84 years; not used in established cardiovascular disease, familial hypercholesterolaemia, type 1 diabetes or CKD (eGFR under 60 or albuminuria), who are high risk anyway.", node: "cvd", claims: ["EN-LIP-001"] },
     ],
     definitive: [
       { test: "Clinical criteria (Simon Broome or Dutch Lipid Clinic Network) and genetic testing for familial hypercholesterolaemia", shows: "A causative variant confirms FH and allows cascade testing of relatives.", node: "clearance", claims: ["EN-LIP-020"] },
@@ -185,17 +185,17 @@ export const hyperlipidaemia: TopicPage = {
     ],
     firstLine: [
       { action: "Lifestyle: less saturated fat, weight loss, physical activity, less alcohol, stopping smoking; manage blood pressure and diabetes", claims: ["EN-LIP-020"] },
-      { action: "Primary prevention: offer atorvastatin when 10-year QRISK3 is 10% or more, after discussing benefits and risks", claims: ["EN-LIP-020"] },
-      { action: "Secondary prevention: high-intensity atorvastatin for everyone with established cardiovascular disease, without a risk calculation", claims: ["EN-LIP-020"] },
+      { action: "Primary prevention: offer atorvastatin 20 mg when 10-year QRISK3 is 10% or more (a lower score does not rule it out); atorvastatin 20 mg in CKD and considered in type 1 diabetes", claims: ["EN-LIP-001"] },
+      { action: "Secondary prevention: atorvastatin 80 mg for everyone with established cardiovascular disease whatever the cholesterol, without delay; target LDL 2.0 mmol/L or less or non-HDL 2.6 mmol/L or less", claims: ["EN-LIP-001"] },
     ],
     definitive: [
-      { action: "Recheck lipids about three months after starting, aiming for a fall of more than 40% in non-HDL cholesterol; check liver tests at baseline, three months and twelve months", claims: ["EN-LIP-020"] },
-      { action: "If the response is inadequate: check adherence, raise the statin dose, add ezetimibe", claims: ["EN-LIP-020"] },
+      { action: "Recheck full lipids and transaminases 2 to 3 months after starting or changing treatment (primary prevention aim: non-HDL down by more than 40%), transaminases again at 12 months only; then annual lipids", claims: ["EN-LIP-001"] },
+      { action: "If the response is inadequate: check adherence, raise the statin dose, consider ezetimibe (also considered in secondary prevention even when the target is met), then inclisiran, alirocumab or evolocumab per technology appraisals", claims: ["EN-LIP-001"] },
     ],
     escalation: [
       { action: "Suspected familial hypercholesterolaemia: refer to a lipid clinic, start a high-intensity statin, and arrange cascade testing of relatives", claims: ["EN-LIP-020"] },
-      { action: "Injectable treatment (a PCSK9 inhibitor or inclisiran) or bempedoic acid through specialist pathways when LDL stays high or statins are not tolerated", claims: ["EN-LIP-020"] },
-      { action: "Muscle pain on a statin: check creatine kinase; stop if it is markedly raised and seek advice. Stop statins before conception and in pregnancy", claims: ["EN-LIP-020"] },
+      { action: "Injectable treatment (a PCSK9 inhibitor or inclisiran) or bempedoic acid through specialist pathways when LDL stays high or statins are not tolerated", claims: ["EN-LIP-001","EN-LIP-020"] },
+      { action: "Muscle symptoms on a statin: check creatine kinase; under 5 times the upper limit, symptoms are unlikely to be from the statin; do not check it in people without symptoms; raised transaminases under 3 times normal do not rule out a statin. Stop statins before conception and in pregnancy", claims: ["EN-LIP-001","EN-LIP-020"] },
     ],
   },
   reasoning: [
@@ -315,9 +315,10 @@ export const hyperlipidaemia: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng238, S.ukGuidance, S.textbook],
   claims: [
     { id: "EN-LIP-010", text: "Lipoprotein metabolism and the LDL receptor, primary and secondary causes of hyperlipidaemia, familial hypercholesterolaemia and its signs, retention of LDL in the arterial wall and cumulative exposure, hypertriglyceridaemia with eruptive xanthomata and pancreatitis, the mechanism of statins, and the uncertain cardiovascular benefit of lowering triglycerides. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "EN-LIP-020", text: "Non-fasting lipid profile, exclusion of secondary causes, QRISK3 with a 10% ten-year threshold for offering atorvastatin, high-intensity statin for secondary prevention, a target fall of more than 40% in non-HDL cholesterol and monitoring of liver tests, ezetimibe and specialist add-on agents, criteria and referral for familial hypercholesterolaemia with cascade testing, management of statin muscle symptoms and avoidance in pregnancy. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "EN-LIP-001", text: "NG238: QRISK3 for people 25 to 84 without CVD (and type 2 diabetes); no risk tool for type 1 diabetes, CKD (eGFR under 60 or albuminuria) or familial hypercholesterolaemia. Primary prevention: offer atorvastatin 20 mg at QRISK3 10% or more, aim for over 40% fall in non-HDL; consider at 85 and over. Secondary prevention: atorvastatin 80 mg whatever the cholesterol (lower if interactions, adverse-effect risk or preference), target LDL 2.0 or non-HDL 2.6 mmol/L or less; consider ezetimibe even if target met; PCSK9 inhibitors or inclisiran per appraisals. CKD: atorvastatin 20 mg, increase if eGFR 30 or more and target missed. Specialist assessment if total cholesterol over 9.0 or non-HDL over 7.5 mmol/L. Transaminases under 3 times normal do not exclude a statin. Check lipids and transaminases at 2 to 3 months, transaminases at 12 months; creatine kinase only with symptoms. Ezetimibe if statins are not tolerated. No plant stanols or sterols.", source: "nice-ng238", locator: "Recommendations 1.1.7 to 1.1.9, 1.3.11, 1.4.5, 1.4.8, 1.5.6, 1.5.7, 1.6.1, 1.6.7 to 1.6.13, 1.7.1 to 1.7.10, 1.8.1, 1.8.2, 1.10.1 to 1.10.4, 1.11.1 to 1.11.10", review: "unreviewed" },
+    { id: "EN-LIP-020", text: "Secondary-cause screening tests; familial hypercholesterolaemia criteria and cascade testing (CG71); hypertriglyceridaemia and pancreatitis; statins in pregnancy. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

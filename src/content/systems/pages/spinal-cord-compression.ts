@@ -169,27 +169,27 @@ export const spinalCordCompression: TopicPage = {
     confirmatory: [
       {
         test: "MRI of the whole spine",
-        shows: "Within 24 hours when there are neurological symptoms or signs suggesting cord compression, and sooner if deteriorating. Pain suggestive of spinal metastases without neurology is imaged within about a week. Plain radiographs do not exclude the diagnosis.",
+        shows: "Within 24 hours when there are neurological symptoms or signs suggesting cord compression, and sooner if deteriorating. Pain suggestive of spinal metastases without neurology is imaged within 1 week. Plain radiographs do not exclude the diagnosis.",
         node: "mri",
-        claims: ["NEU-SCC-020"],
+        claims: ["NEU-SCC-001"],
       },
     ],
     definitive: [
-      { test: "CT when MRI is contraindicated or to assess bony stability; biopsy when there is no known primary", shows: "CT defines bone destruction for surgical planning. Tissue diagnosis guides oncological treatment when the cancer is not already known.", node: "canal", claims: ["NEU-SCC-020"] },
+      { test: "CT when MRI is contraindicated or to assess bony stability; biopsy when there is no known primary", shows: "CT defines bone destruction for surgical planning. Tissue diagnosis guides oncological treatment when the cancer is not already known.", node: "canal", claims: ["NEU-SCC-001", "NEU-SCC-020"] },
     ],
   },
   management: {
     immediate: [
-      { action: "Suspected cord compression with neurological signs: contact the MSCC coordinator or on-call spinal or oncology team immediately; do not wait for imaging to make the call", claims: ["NEU-SCC-020"] },
-      { action: "Pain suggesting spinal instability or any neurological deficit: nurse flat with the spine in neutral alignment until stability is assessed", claims: ["NEU-SCC-020"] },
-      { action: "Dexamethasone for suspected metastatic compression unless contraindicated, with gastric protection and blood glucose monitoring", detail: "Steroids are avoided before biopsy when lymphoma is a strong possibility, because they can obscure the tissue diagnosis.", claims: ["NEU-SCC-020"] },
+      { action: "Suspected cord compression with neurological signs: contact the MSCC coordinator or on-call spinal or oncology team immediately; do not wait for imaging to make the call", claims: ["NEU-SCC-001"] },
+      { action: "Pain or neurology suggesting spinal instability: immobilise without delay, lying flat or with partial elevation, until stability is assessed", claims: ["NEU-SCC-001"] },
+      { action: "Dexamethasone 16 mg by mouth as soon as possible for suspected metastatic compression with neurology, then 16 mg daily until surgery or radiotherapy; stop if compression is ruled out; gastric protection and blood glucose monitoring", detail: "Steroids are avoided before biopsy when lymphoma is a strong possibility, because they can obscure the tissue diagnosis.", claims: ["NEU-SCC-001", "NEU-SCC-020"] },
     ],
     firstLine: [
       { action: "Analgesia, including opioids when needed", claims: ["NEU-SCC-020"] },
       { action: "Bladder catheterisation for retention, bowel care, pressure area care and venous thromboembolism prophylaxis", claims: ["NEU-SCC-020"] },
     ],
     definitive: [
-      { action: "Surgical decompression with stabilisation for suitable patients, ideally before the ability to walk is lost; urgent radiotherapy when surgery is not appropriate", detail: "The choice depends on spinal stability, the number of levels, tumour type, fitness and overall prognosis. Treatment is started as soon as possible, aiming for within 24 hours of confirmation.", claims: ["NEU-SCC-020"] },
+      { action: "Surgical decompression with stabilisation for suitable patients, ideally before the ability to walk is lost; urgent radiotherapy when surgery is not appropriate", detail: "The choice depends on spinal stability, the number of levels, tumour type, fitness and overall prognosis. Radiotherapy for people unsuitable for surgery is given urgently, within 24 hours, usually as a single 8 Gy fraction, unless complete paraplegia has lasted 2 weeks or more with pain controlled, or the overall prognosis is very poor.", claims: ["NEU-SCC-001", "NEU-SCC-020"] },
       { action: "Non-malignant causes: urgent surgical decompression for central disc prolapse or haematoma; drainage and prolonged intravenous antibiotics for epidural abscess", claims: ["NEU-SCC-020"] },
     ],
     escalation: [
@@ -304,9 +304,10 @@ export const spinalCordCompression: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng234, S.ukGuidance, S.textbook],
   claims: [
     { id: "NEU-SCC-010", text: "Spinal cord and cauda equina anatomy, tract crossing and sensory levels, causes of cord compression, the sequence from venous congestion and oedema to infarction, upper versus lower motor neurone patterns, spinal shock, warning features of pain from spinal metastases and the relation of pre-treatment function to outcome. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "NEU-SCC-020", text: "Immediate contact with the MSCC coordinator; neurological assessment with bladder scan; whole-spine MRI within 24 hours with neurological signs and within about a week for suspicious pain alone; nursing flat until stability is assessed; dexamethasone with gastric protection and glucose monitoring; analgesia, bladder, bowel, skin and thromboprophylaxis care; surgery or radiotherapy aiming for within 24 hours; management of abscess, haematoma and disc; rehabilitation and patient information. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "NEU-SCC-001", text: "NICE NG234: with known cancer and neurological symptoms or signs of compression, contact the MSCC coordinator immediately and treat as an oncological emergency; seek advice within 24 hours for pain suggesting spinal metastases; without known cancer, arrange urgent oncology assessment. Immobilise without delay if pain or neurology suggests instability. MRI of the whole spine as soon as possible and always within 24 hours for suspected compression, within 1 week for suspected metastases without compression; CT if MRI is contraindicated; no MRI solely to detect early compression. Dexamethasone 16 mg orally as soon as possible, then 16 mg daily awaiting definitive treatment, stopped if compression is ruled out and tapered after treatment; seek haematology advice before steroids if lymphoma or myeloma is suspected and there is no neurology; no routine steroids without neurological symptoms. Urgent radiotherapy within 24 hours for people unsuitable for surgery (single 8 Gy fraction), unless complete paraplegia for 2 weeks or more with pain controlled or a poor prognosis.", source: "nice-ng234", locator: "Recommendations 1.3.2, 1.3.3, 1.3.5, 1.4.1, 1.4.3, 1.5.2, 1.5.3, 1.5.5 to 1.5.7, 1.8.1, 1.8.2, 1.8.4, 1.8.6, 1.8.7, 1.10.4, 1.10.5", review: "unreviewed" },
+    { id: "NEU-SCC-020", text: "Bloods and bladder scan; biopsy when there is no known primary; analgesia, bladder, bowel, skin and thromboprophylaxis care; surgical choice; management of abscess, haematoma and disc; rehabilitation and patient information. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
