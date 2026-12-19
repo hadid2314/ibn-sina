@@ -169,25 +169,25 @@ export const bipolarAffectiveDisorder: TopicPage = {
       { test: "Specialist psychiatric assessment", shows: "Confirms mania or hypomania and the bipolar diagnosis; a first episode late in life prompts a search for an organic cause, with brain imaging if indicated.", node: "mania", claims: ["PSY-BPAD-020"] },
     ],
     definitive: [
-      { test: "Before lithium: renal function, thyroid function, calcium, weight, ECG if cardiac risk. Then lithium level 12 hours after a dose, weekly until stable, then every 3 months in the first year; renal, thyroid and calcium every 6 months", shows: "Lithium has a narrow therapeutic range and can cause renal impairment, hypothyroidism and hyperparathyroidism.", node: "tests", claims: ["PSY-BPAD-020"] },
+      { test: "Before lithium: weight or BMI, urea and electrolytes with calcium, eGFR, thyroid function and full blood count; ECG if there is cardiovascular disease or risk. Lithium level 1 week after starting and after each dose change, weekly until stable (aim 0.6 to 0.8 mmol/L at first), every 3 months in the first year, then every 6 months (3-monthly in higher-risk groups); weight, renal, thyroid and calcium every 6 months; ask about neurotoxicity at every visit", shows: "Lithium has a narrow therapeutic range and can cause renal impairment, hypothyroidism and hyperparathyroidism.", node: "tests", claims: ["PSY-BPAD-001", "PSY-BPAD-020"] },
     ],
   },
   management: {
     immediate: [
       { action: "Assess and manage risk; refer urgently to secondary care mental health services; consider the Mental Health Act if the person is at risk and will not accept necessary assessment or treatment", claims: ["PSY-BPAD-020"] },
-      { action: "Stop any antidepressant; advise against driving and major financial decisions during the episode", claims: ["PSY-BPAD-020"] },
+      { action: "Consider stopping an antidepressant (an antipsychotic is offered whether or not it is stopped); advise against important decisions until recovered", claims: ["PSY-BPAD-001", "PSY-BPAD-020"] },
     ],
     firstLine: [
-      { action: "Acute mania: an antipsychotic (haloperidol, olanzapine, quetiapine or risperidone); if already on lithium, check the level and optimise", claims: ["PSY-BPAD-020"] },
-      { action: "A calm, low-stimulation setting and help to restore sleep; a short course of a benzodiazepine may be added for agitation", claims: ["PSY-BPAD-020"] },
+      { action: "Acute mania not on an antipsychotic or mood stabiliser: offer haloperidol, olanzapine, quetiapine or risperidone; if poorly tolerated or ineffective at maximum licensed dose, switch to another from that list; if already on lithium, check the level to optimise it and consider adding one of these. Do not use lamotrigine for mania", claims: ["PSY-BPAD-001"] },
+      { action: "A calm, low-stimulation setting and help to restore sleep, keeping contact with carers; a short course of a benzodiazepine may be added for agitation", claims: ["PSY-BPAD-001", "PSY-BPAD-020"] },
     ],
     definitive: [
-      { action: "Long-term prevention: lithium first line, with monitoring; alternatives or additions include valproate (not if pregnancy is possible), olanzapine or quetiapine", claims: ["PSY-BPAD-020"] },
-      { action: "Bipolar depression: quetiapine, olanzapine with fluoxetine, or lamotrigine, plus psychological therapy; do not give an antidepressant without an antimanic medicine", claims: ["PSY-BPAD-020"] },
+      { action: "Long-term prevention: offer lithium first line (the most effective long-term treatment); if unsuitable or ineffective, consider an antipsychotic (for example aripiprazole, asenapine, olanzapine, quetiapine or risperidone); then valproate with an antipsychotic or lithium. MHRA: do not start valproate under 55 unless 2 specialists independently agree; in women and girls able to have children only under the Pregnancy Prevention Programme", claims: ["PSY-BPAD-001"] },
+      { action: "Moderate or severe bipolar depression not on treatment: offer fluoxetine with olanzapine, or quetiapine alone; consider olanzapine alone or lamotrigine alone if preferred, or lamotrigine if no response. Offer a bipolar-specific psychological therapy or CBT, interpersonal therapy or behavioural couples therapy, watching for a switch to mania", claims: ["PSY-BPAD-001"] },
       { action: "Psychoeducation, relapse-signature and crisis planning with the person and family; regular sleep; annual physical health review", claims: ["PSY-BPAD-020"] },
     ],
     escalation: [
-      { action: "Inadequate response: add lithium or valproate to the antipsychotic; electroconvulsive therapy for severe or life-threatening mania or depression", claims: ["PSY-BPAD-020"] },
+      { action: "Mania not settling on a second antipsychotic at maximum licensed dose: consider adding lithium, or valproate if lithium fails or is unsuitable; electroconvulsive therapy for severe or life-threatening mania or depression", claims: ["PSY-BPAD-001", "PSY-BPAD-020"] },
       { action: "Suspected lithium toxicity (coarse tremor, vomiting, ataxia, confusion): stop lithium, urgent level and renal function, fluids, discuss haemodialysis if severe", claims: ["PSY-BPAD-020"] },
     ],
   },
@@ -297,9 +297,10 @@ export const bipolarAffectiveDisorder: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cg185, S.ukGuidance, S.textbook],
   claims: [
     { id: "PSY-BPAD-010", text: "Heritability and precipitants of bipolar disorder, proposed dopaminergic and circadian mechanisms, definitions and features of mania, hypomania, bipolar I and II, mental state findings, secondary causes of mania, course, suicide and other risks, lithium pharmacology, toxicity and interactions. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "PSY-BPAD-020", text: "Assessment and exclusion of organic causes; urgent specialist referral and use of the Mental Health Act; stopping antidepressants and offering an antipsychotic in acute mania; lithium first line long term with levels 12 hours after a dose, weekly until stable then every 3 months in the first year, and renal, thyroid and calcium checks every 6 months; avoidance of valproate where pregnancy is possible; treatment of bipolar depression; electroconvulsive therapy; management of lithium toxicity. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "PSY-BPAD-001", text: "Mania: calm low-stimulation setting, consider stopping antidepressants, offer haloperidol, olanzapine, quetiapine or risperidone, then an alternative, then add lithium or valproate; no lamotrigine for mania; ECT for prolonged or severe mania. Bipolar depression: fluoxetine with olanzapine or quetiapine, alternatives olanzapine or lamotrigine, plus psychological therapy. Long term: lithium first line, then an antipsychotic, then valproate combinations under MHRA measures. Lithium baseline tests, level targets and monitoring intervals.", source: "nice-cg185", locator: "Recommendations 1.5.1 to 1.5.13, 1.6.1, 1.6.3, 1.7.5, 1.7.7 to 1.7.10, box 1, 1.10.14 to 1.10.21, 1.10.24", review: "unreviewed" },
+    { id: "PSY-BPAD-020", text: "Exclusion of organic causes and which bloods to send, urgent referral and use of the Mental Health Act, short-term benzodiazepines for agitation, sampling lithium 12 hours after a dose, annual physical health review, and recognition and management of lithium toxicity. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
