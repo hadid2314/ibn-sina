@@ -176,8 +176,8 @@ export const haemoglobinopathies: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Painful crisis: assess and give effective analgesia promptly, including strong opioids for severe pain; reassess pain frequently", claims: ["HAEM-HBP-020"] },
-      { action: "Oxygen if saturation is low, fluids, warmth, and antibiotics if infection is suspected; involve the haematology team", claims: ["HAEM-HBP-020"] },
+      { action: "Painful crisis: assess and give effective analgesia promptly, including strong opioids for severe pain; reassess pain frequently", claims: ["HAEM-HBP-001", "HAEM-HBP-020"] },
+      { action: "Oxygen if saturation is low, fluids, warmth, and antibiotics if infection is suspected; involve the haematology team", claims: ["HAEM-HBP-001", "HAEM-HBP-020"] },
     ],
     firstLine: [
       { action: "Long-term in sickle cell disease: penicillin prophylaxis, full vaccination including pneumococcal, folic acid, and education on triggers and when to seek help", claims: ["HAEM-HBP-020"] },
@@ -300,9 +300,10 @@ export const haemoglobinopathies: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cg143, S.ukGuidance, S.textbook],
   claims: [
     { id: "HAEM-HBP-010", text: "Globin chain composition and the fetal to adult switch, the HbS substitution and polymerisation, sickling and vaso-occlusion, chronic haemolysis, the named sickle crises and long-term complications, functional hyposplenism, genetics and clinical spectrum of alpha and beta thalassaemia, laboratory patterns of trait versus iron deficiency, and the malaria hypothesis. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "HAEM-HBP-001", text: "NICE CG143: treat an acute painful episode as a medical emergency; age-appropriate pain score and analgesia within 30 minutes; observations including oxygen saturation on air, with oxygen if 95% or below; consider alternative diagnoses. Bolus strong opioid for severe pain (or moderate pain after prior analgesia), weak opioid an option for moderate pain without prior analgesia; regular paracetamol and NSAIDs unless contraindicated (avoid NSAIDs in pregnancy); no pethidine. Reassess pain every 30 minutes until controlled then at least 4-hourly; second bolus if still severe; patient-controlled analgesia if repeated boluses are needed within 2 hours; laxatives, antiemetics and antipruritics with opioids; sedation monitoring hourly for 6 hours. Watch for acute chest syndrome (respiratory signs, chest pain, fever, saturation 95% or below) and for stroke, aplastic crisis, infection, osteomyelitis, splenic sequestration and fat embolism; no corticosteroids for uncomplicated episodes.", source: "nice-cg143", locator: "Recommendations 1.1.1, 1.1.3 to 1.1.6, 1.1.8 to 1.1.16, 1.1.19 to 1.1.21", review: "unreviewed" },
     { id: "HAEM-HBP-020", text: "Assessment of a sickle crisis against baseline with a search for infection and chest involvement, prompt analgesia including strong opioids, oxygen for hypoxia, fluids and antibiotics, haemoglobin analysis for diagnosis, antenatal and newborn screening with partner testing, penicillin prophylaxis, vaccination, folic acid, hydroxycarbamide, transcranial Doppler screening with transfusion for high-risk children, transfusion for acute chest syndrome and stroke, transfusion with chelation in thalassaemia major, and stem cell transplantation. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

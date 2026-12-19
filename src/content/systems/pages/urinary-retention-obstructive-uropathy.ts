@@ -169,7 +169,7 @@ export const urinaryRetentionObstructiveUropathy: TopicPage = {
       { test: "Examination including rectal examination and lower limb and perineal neurology", shows: "Prostate size, constipation, pelvic mass and signs of cauda equina syndrome.", node: "cause", claims: ["KID-URO-020"] },
     ],
     confirmatory: [
-      { test: "Renal tract ultrasound", shows: "Hydronephrosis, bladder wall thickening, residual volume and prostate size. Arranged promptly when renal function is impaired or the residual is large, and in any unexplained AKI.", node: "hydro", claims: ["KID-URO-020"] },
+      { test: "Renal tract ultrasound", shows: "Hydronephrosis, bladder wall thickening, residual volume and prostate size. Arranged promptly when renal function is impaired or the residual is large, and in any unexplained AKI.", node: "hydro", claims: ["KID-URO-001", "KID-URO-020"] },
     ],
     definitive: [
       { test: "CT of the kidneys, ureters and bladder, or CT urogram", shows: "Level and cause of upper tract obstruction: stone, tumour or external compression.", node: "pressure", claims: ["KID-URO-020"] },
@@ -181,7 +181,7 @@ export const urinaryRetentionObstructiveUropathy: TopicPage = {
     immediate: [
       { action: "Acute retention: urethral catheterisation with aseptic technique and analgesia; record the volume drained in the first 15 minutes or so", claims: ["KID-URO-020"] },
       { action: "If a urethral catheter cannot be passed, call urology for a suprapubic catheter; do not force it", claims: ["KID-URO-020"] },
-      { action: "Infected obstructed kidney: intravenous antibiotics and emergency decompression by percutaneous nephrostomy or retrograde ureteric stent", claims: ["KID-URO-020"] },
+      { action: "Infected obstructed kidney: intravenous antibiotics and emergency decompression by percutaneous nephrostomy or retrograde ureteric stent", claims: ["KID-URO-001", "KID-URO-020"] },
     ],
     firstLine: [
       { action: "Treat precipitants: relieve constipation, stop or reduce culprit medicines, treat infection, control pain", claims: ["KID-URO-020"] },
@@ -304,9 +304,10 @@ export const urinaryRetentionObstructiveUropathy: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng148, S.ukGuidance, S.textbook],
   claims: [
     { id: "KID-URO-010", text: "Physiology of voiding and filtration pressures; causes of acute and chronic retention and of upper tract obstruction; low- and high-pressure chronic retention; effect of back pressure on glomerular filtration and the time course of renal damage; clinical features; infection above an obstruction; post-obstructive diuresis and decompression haematuria; cauda equina syndrome as a cause; evidence on rapid versus gradual bladder drainage. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "KID-URO-001", text: "Detect AKI by a creatinine rise of 26 micromol/L or more within 48 hours, a 50% or more rise known or presumed within 7 days, or urine output below 0.5 mL/kg/hour for more than 6 hours in adults (8 hours in children; children also a 25% fall in eGFR in 7 days); monitor creatinine, typically daily in hospital. Urine dipstick for blood, protein, leucocytes, nitrites and glucose as soon as AKI is suspected; think of nephritis if haematuria and proteinuria without infection or catheter trauma. Ultrasound not routinely when the cause is identified; within 6 hours if pyonephrosis suspected; within 24 hours if no cause found or at risk of obstruction. Refer upper tract obstruction to urology (immediately for pyonephrosis, obstructed solitary kidney, bilateral obstruction or complications); nephrostomy or stenting within 12 hours. Do not routinely offer loop diuretics (consider for fluid overload awaiting RRT or during recovery); do not offer low-dose dopamine. Refer immediately for RRT if hyperkalaemia, metabolic acidosis, uraemic complications, fluid overload or pulmonary oedema do not respond to medical management; discuss with nephrology within 24 hours for possible vasculitis, glomerulonephritis, interstitial nephritis or myeloma, no clear cause, inadequate response, complications, stage 3 AKI, a transplant, or CKD stage 4 or 5.", source: "nice-ng148", locator: "Recommendations 1.3.1, 1.3.2, 1.4.2 to 1.4.6, 1.5.1 to 1.5.5, 1.5.8, 1.5.11, 1.5.15", review: "unreviewed" },
     { id: "KID-URO-020", text: "Bladder scan, renal function, urinalysis and examination including neurology; renal tract ultrasound for hydronephrosis and in unexplained AKI; CT for upper tract obstruction; urgent MRI for suspected cauda equina syndrome; deferring PSA; immediate catheterisation with recorded residual volume and suprapubic route if needed; emergency decompression of an infected obstructed kidney; treating precipitants; alpha-blocker and trial without catheter; monitoring for post-obstructive diuresis; definitive surgery; long-term catheter options. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

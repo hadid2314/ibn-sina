@@ -176,7 +176,7 @@ export const purpuricPetechialRash: TopicPage = {
     ],
     confirmatory: [
       { test: "Urinalysis and blood pressure", shows: "Renal involvement in IgA vasculitis; haemolytic uraemic syndrome.", node: "vasculitis", claims: ["SKP-PPR-020"] },
-      { test: "Lumbar puncture when safe, if meningitis suspected", shows: "Bacterial meningitis; deferred in shock, coagulopathy or raised intracranial pressure.", node: "sepsis", claims: ["SKP-PPR-020"] },
+      { test: "Lumbar puncture when safe, if meningitis suspected", shows: "Bacterial meningitis; deferred in shock, coagulopathy or raised intracranial pressure.", node: "sepsis", claims: ["SKP-PPR-001", "SKP-PPR-020"] },
     ],
     definitive: [
       { test: "Bone marrow examination by haematology", shows: "Acute leukaemia, aplasia or infiltration when the film or count is unexplained.", node: "platelets", claims: ["SKP-PPR-020"] },
@@ -185,7 +185,7 @@ export const purpuricPetechialRash: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Fever with non-blanching rash: give IV or IM antibiotics immediately (ceftriaxone in hospital; benzylpenicillin before transfer if in primary care and it will not delay transfer); do not wait for tests", claims: ["SKP-PPR-020"] },
+      { action: "Fever with non-blanching rash: give IV or IM antibiotics immediately (ceftriaxone in hospital; benzylpenicillin before transfer if in primary care and it will not delay transfer); do not wait for tests", claims: ["SKP-PPR-001", "SKP-PPR-020"] },
       { action: "ABCDE resuscitation: high-flow oxygen, fluid boluses for shock, senior and critical care involvement", claims: ["SKP-PPR-020"] },
       { action: "Notify suspected meningococcal disease to public health urgently so close contacts can be offered prophylaxis", claims: ["SKP-PPR-020"] },
     ],
@@ -309,9 +309,10 @@ export const purpuricPetechialRash: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng240, S.ukGuidance, S.textbook],
   claims: [
     { id: "SKP-PPR-010", text: "Primary and secondary haemostasis and capillary integrity; definitions of petechiae, purpura and ecchymoses; thrombocytopenia from destruction, consumption and underproduction; endotoxin-driven endothelial injury and DIC in meningococcal sepsis; IgA vasculitis and palpable purpura; mechanical, age-related, steroid and scurvy purpura; non-accidental injury; complications including purpura fulminans, haemorrhage, intussusception and nephritis; platelet function and bleeding risk in ITP. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "SKP-PPR-001", text: "Emergency transfer; pre-hospital IV or IM ceftriaxone or benzylpenicillin for strongly suspected meningococcal disease unless it delays transfer, and for meningitis only if transfer is significantly delayed; senior assessment; antibiotics within 1 hour of arrival after bloods and, if safe and not delaying, LP; blood tests including whole-blood PCR and HIV test; throat swab; no routine imaging before LP, imaging criteria and LP contraindications; CSF tests within 4 hours; ceftriaxone (cefotaxime if contraindicated), amoxicillin for Listeria risk, no routine aciclovir; organism-specific durations; IV ceftriaxone 5 days for meningococcal disease; dexamethasone over 3 months, continued only for pneumococcus or Hib; no routine steroids in meningococcal disease.", source: "nice-ng240", locator: "Recommendations 1.2.1 to 1.8.7", review: "unreviewed" },
     { id: "SKP-PPR-020", text: "ABCDE and glass test; urgent FBC, blood film and clotting with fibrinogen; blood cultures, meningococcal PCR, CRP, lactate, gas, glucose and U&E when febrile; urinalysis and blood pressure; deferred lumbar puncture when unsafe; bone marrow and biopsy; immediate parenteral antibiotics for fever with non-blanching rash (ceftriaxone in hospital, benzylpenicillin in primary care if not delaying transfer); resuscitation and critical care; public health notification and contact prophylaxis; same-day haematology for abnormal counts; observation in childhood ITP; supportive care and renal monitoring in IgA vasculitis; DIC and TTP management; stopping culprit drugs; safeguarding referral. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

@@ -180,7 +180,7 @@ export const upperRespiratoryTractInfection: TopicPage = {
         node: "systemic",
         claims: ["ENT-URTI-020"],
       },
-      { test: "FeverPAIN or Centor score for sore throat", shows: "The likelihood of streptococcal infection. A low score supports no antibiotic; a high score supports considering one.", node: "bacterial", claims: ["ENT-URTI-020"] },
+      { test: "FeverPAIN or Centor score for sore throat", shows: "The likelihood of streptococcal infection. A low score supports no antibiotic; a high score supports considering one.", node: "bacterial", claims: ["ENT-URTI-001"] },
     ],
     confirmatory: [
       { test: "Urgent full blood count for sore throat in a person on a medicine that can cause agranulocytosis", shows: "Neutropenia, which changes management to urgent hospital care.", node: "tests", claims: ["ENT-URTI-020"] },
@@ -194,15 +194,15 @@ export const upperRespiratoryTractInfection: TopicPage = {
   management: {
     immediate: [
       { action: "Stridor, drooling, respiratory distress or suspected epiglottitis: keep the patient calm and upright, do not examine the throat, give oxygen as tolerated and call for senior anaesthetic and ENT help immediately", claims: ["ENT-URTI-020"] },
-      { action: "Signs of sepsis, inability to swallow fluids, suspected quinsy or deep neck infection, or suspected neutropenia: same-day hospital assessment", claims: ["ENT-URTI-020"] },
+      { action: "Signs of sepsis, inability to swallow fluids, suspected quinsy or deep neck infection, or suspected neutropenia: same-day hospital assessment", claims: ["ENT-URTI-001", "ENT-URTI-020"] },
     ],
     firstLine: [
       { action: "Explain the viral cause and usual course (cold up to about ten days, sore throat about a week, sinusitis two to three weeks, cough up to three weeks) and that antibiotics will not help", claims: ["ENT-URTI-020"] },
       { action: "Self-care: fluids, rest, paracetamol or ibuprofen; saline nasal rinses or a short course of a decongestant in adults if wished. Safety-net: return if worse, breathless, unable to drink, or not improving by the expected time", claims: ["ENT-URTI-020"] },
     ],
     definitive: [
-      { action: "Sore throat with a high FeverPAIN (4 or 5) or Centor (3 or 4) score: consider an immediate or back-up antibiotic; phenoxymethylpenicillin first choice, a macrolide in penicillin allergy", claims: ["ENT-URTI-020"] },
-      { action: "Acute sinusitis lasting beyond about ten days without improvement: consider a high-dose nasal corticosteroid, or a back-up antibiotic if symptoms worsen", claims: ["ENT-URTI-020"] },
+      { action: "Sore throat with a high FeverPAIN (4 or 5) or Centor (3 or 4) score: consider an immediate or back-up antibiotic; phenoxymethylpenicillin first choice, a macrolide in penicillin allergy", claims: ["ENT-URTI-001", "ENT-URTI-020"] },
+      { action: "Acute sinusitis lasting beyond about ten days without improvement: consider a high-dose nasal corticosteroid, or a back-up antibiotic if symptoms worsen", claims: ["ENT-URTI-002", "ENT-URTI-020"] },
       { action: "Prevention: hand hygiene, covering coughs, and influenza and other seasonal vaccination for eligible groups", claims: ["ENT-URTI-020"] },
     ],
     escalation: [
@@ -318,9 +318,11 @@ export const upperRespiratoryTractInfection: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng79, S.ng84, S.ukGuidance, S.textbook],
   claims: [
     { id: "ENT-URTI-010", text: "Upper airway mucosal defence; causative viruses and transmission; the host inflammatory response as the source of symptoms; clinical features and natural course of the common cold, pharyngitis, sinusitis and laryngitis; features suggesting group A streptococcus; complications including sinusitis, otitis media, quinsy, deep neck infection and lower airway exacerbations; features of epiglottitis, glandular fever and drug-induced agranulocytosis; and reasons for the lack of a vaccine or antiviral. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "ENT-URTI-001", text: "NG84: acute sore throat is self-limiting (about 1 week); use FeverPAIN or Centor. FeverPAIN 0 to 1 or Centor 0 to 2: no antibiotic. FeverPAIN 2 to 3: no antibiotic or back-up prescription (use if no improvement in 3 to 5 days). FeverPAIN 4 to 5 or Centor 3 to 4: immediate or back-up antibiotic. Systemically very unwell or high risk: immediate antibiotic. Refer to hospital for severe systemic infection or suppurative complications (quinsy, parapharyngeal or retropharyngeal abscess, Lemierre syndrome). Rapid strep A tests are not for routine use. Adults: phenoxymethylpenicillin 5 to 10 days; clarithromycin 5 days if allergic (erythromycin in pregnancy). Paracetamol or ibuprofen, fluids, medicated lozenges for some adults.", source: "nice-ng84", locator: "Recommendations 1.1.3 to 1.1.13, 1.2.1 to 1.2.3, 1.3.1 (table 1)", review: "unreviewed" },
+    { id: "ENT-URTI-002", text: "NG79 (acute sinusitis): usual course 2 to 3 weeks; no antibiotic for symptoms of 10 days or less. Around 10 days or more without improvement: consider a high-dose nasal corticosteroid for 14 days (12 and over) and no antibiotic or a back-up antibiotic (use if no improvement within 7 days or worse). Systemically very unwell or high risk: immediate antibiotic; refer to hospital for severe systemic infection or intraorbital, periorbital or intracranial complications. Adults: phenoxymethylpenicillin 5 days first choice; co-amoxiclav if very unwell or high risk; doxycycline or clarithromycin if allergic (erythromycin in pregnancy). Paracetamol or ibuprofen; little evidence for saline or decongestants.", source: "nice-ng79", locator: "Recommendations 1.1.1 to 1.1.9, 1.2.1 (table 1), 1.3.1 to 1.3.3", review: "unreviewed" },
     { id: "ENT-URTI-020", text: "Clinical diagnosis without routine tests; expected symptom durations; self-care and safety-netting; FeverPAIN and Centor scores with thresholds (FeverPAIN 4 or 5, Centor 3 or 4) for considering antibiotics; phenoxymethylpenicillin first choice; sinusitis lasting beyond about ten days managed with a high-dose nasal corticosteroid or back-up antibiotic; urgent full blood count for sore throat on medicines causing agranulocytosis; emergency management of suspected epiglottitis; hospital assessment and drainage for quinsy and deep neck infection; ENT referral criteria. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

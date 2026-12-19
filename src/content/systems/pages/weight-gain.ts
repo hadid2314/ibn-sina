@@ -176,7 +176,7 @@ export const weightGain: TopicPage = {
           student: "Timeline separates fat from fluid; ethnicity-adjusted BMI and waist grade risk.",
         },
         node: "labs",
-        claims: ["EDP-WTG-020"],
+        claims: ["EDP-WTG-001", "EDP-WTG-020"],
       },
       { test: "HbA1c, lipids, liver function, renal function; thyroid function if features suggest it", shows: "Comorbidities of obesity and hypothyroidism.", node: "comorb", claims: ["EDP-WTG-020"] },
       { test: "Urine dipstick for protein; natriuretic peptide if heart failure is suspected", shows: "Nephrotic syndrome; cardiac cause of fluid retention.", node: "oedema", claims: ["EDP-WTG-020"] },
@@ -198,8 +198,8 @@ export const weightGain: TopicPage = {
       { action: "Review and where possible switch weight-promoting medicines, balancing risks with the prescriber or specialist", claims: ["EDP-WTG-020"] },
     ],
     definitive: [
-      { action: "Specialist weight management services for selected people: medicines for weight management and assessment for bariatric surgery when criteria are met", claims: ["EDP-WTG-020"] },
-      { action: "Treat the cause: levothyroxine for hypothyroidism, specialist treatment for Cushing syndrome, treat heart, kidney or liver disease", claims: ["EDP-WTG-020"] },
+      { action: "Specialist weight management services for selected people: medicines for weight management and assessment for bariatric surgery when criteria are met", claims: ["EDP-WTG-001", "EDP-WTG-020"] },
+      { action: "Treat the cause: levothyroxine for hypothyroidism, specialist treatment for Cushing syndrome, treat heart, kidney or liver disease", claims: ["EDP-WTG-002", "EDP-WTG-020"] },
     ],
     escalation: [
       { action: "Endocrinology for suspected Cushing syndrome or hypothalamic obesity; cardiology, renal or hepatology for fluid causes; paediatric review for weight gain with slowing height in a child", claims: ["EDP-WTG-020"] },
@@ -311,9 +311,11 @@ export const weightGain: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng145, S.ng246, S.ukGuidance, S.textbook],
   claims: [
     { id: "EDP-WTG-010", text: "Hypothalamic control of energy balance by leptin, insulin, ghrelin and gut hormones; positive energy balance and its contributors; weight-promoting drugs; Cushing syndrome, hypothyroidism, PCOS and hypothalamic obesity; fluid retention in heart failure, nephrotic syndrome, cirrhosis and pregnancy; discriminating features of cortisol excess; comorbidities of obesity; adaptive responses after weight loss; ethnic differences in metabolic risk at a given BMI. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "EDP-WTG-001", text: "NICE NG246: BMI classes 18.5 to 24.9 healthy, 25 to 29.9 overweight, 30 to 34.9 obesity class 1, 35 to 39.9 class 2, 40 or more class 3; for South Asian, Chinese, other Asian, Middle Eastern, Black African or African-Caribbean backgrounds overweight 23 to 27.4 and obesity 27.5 or more; waist-to-height ratio with BMI below 35 (0.5 to 0.59 increased, 0.6 or more high central adiposity). Manage comorbidities as soon as found without waiting for weight loss; offer higher-level intervention for weight-related comorbidities. Medicines only alongside a reduced-calorie diet and more activity, after lifestyle approaches have started: tirzepatide (BMI 35 or more with a comorbidity), semaglutide (specialist service), liraglutide (specialist service, with non-diabetic hyperglycaemia and high cardiovascular risk), orlistat (BMI 30, or 28 with risk factors), with the stopping rules above. Bariatric surgery referral and expedited assessment criteria as above.", source: "nice-ng246", locator: "Recommendations 1.9.7, 1.9.8, 1.9.10, 1.9.11, 1.9.14, 1.9.16, 1.9.17, 1.11.12, 1.17.1, 1.17.2, 1.18.1 to 1.18.4, 1.18.10; table 1", review: "unreviewed" },
+    { id: "EDP-WTG-002", text: "TSH alone first when pituitary disease is not suspected, with free T4 on the same sample if raised; TSH and free T4 together if pituitary disease is suspected; no testing in acute illness; biotin interference; TPO antibodies once; levothyroxine first line with starting doses by age and cardiovascular disease; TSH targets and monitoring intervals; thresholds and monitoring for subclinical hypothyroidism.", source: "nice-ng145", locator: "Recommendations 1.2.6, 1.2.8, 1.2.9, 1.2.11, 1.3.1, 1.3.3 to 1.3.7, 1.4.1 to 1.4.3, 1.5.3, 1.5.4, 1.5.7", review: "unreviewed" },
     { id: "EDP-WTG-020", text: "Weight history, drug review, BMI, waist and blood pressure; HbA1c, lipids, liver and renal function, thyroid function if indicated; urine protein and natriuretic peptide for fluid causes; cortisol screening tests when Cushing features are present; testosterone, SHBG, pelvic ultrasound and sleep studies as indicated; specialist localisation and echocardiography; urgent assessment for rapid fluid gain; multicomponent lifestyle support; medicine review; specialist weight management including drugs and bariatric surgery for selected people; treating the cause; specialist referral. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

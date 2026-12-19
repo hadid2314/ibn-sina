@@ -178,15 +178,15 @@ export const radiculopathies: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Suspected cauda equina syndrome: emergency MRI and same-day spinal surgical referral for decompression", claims: ["PNS-RAD-020"] },
-      { action: "Suspected cord compression, spinal infection or metastatic disease: urgent MRI and specialist referral", claims: ["PNS-RAD-020"] },
+      { action: "Suspected cauda equina syndrome: emergency MRI and same-day spinal surgical referral for decompression", claims: ["PNS-RAD-002", "PNS-RAD-020"] },
+      { action: "Suspected cord compression, spinal infection or metastatic disease: urgent MRI and specialist referral", claims: ["PNS-RAD-003", "PNS-RAD-020"] },
     ],
     firstLine: [
-      { action: "Explain the favourable natural history; encourage normal activity and return to work; avoid bed rest", claims: ["PNS-RAD-020"] },
-      { action: "Simple analgesia (a non-steroidal anti-inflammatory drug if suitable) and physiotherapy with exercise; safety-net for cauda equina symptoms in writing", claims: ["PNS-RAD-020"] },
+      { action: "Explain the favourable natural history; encourage normal activity and return to work; avoid bed rest", claims: ["PNS-RAD-001", "PNS-RAD-020"] },
+      { action: "Simple analgesia (a non-steroidal anti-inflammatory drug if suitable) and physiotherapy with exercise; safety-net for cauda equina symptoms in writing", claims: ["PNS-RAD-001", "PNS-RAD-020"] },
     ],
     definitive: [
-      { action: "Persistent severe radicular pain: refer for consideration of epidural or nerve root injection of local anaesthetic and corticosteroid", claims: ["PNS-RAD-020"] },
+      { action: "Persistent severe radicular pain: refer for consideration of epidural or nerve root injection of local anaesthetic and corticosteroid", claims: ["PNS-RAD-001", "PNS-RAD-020"] },
       { action: "Persistent pain or deficit with concordant imaging: surgical decompression (lumbar discectomy; anterior cervical discectomy or foraminotomy)", claims: ["PNS-RAD-020"] },
     ],
     escalation: [
@@ -300,9 +300,12 @@ export const radiculopathies: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng234, S.ng127, S.ng59, S.ukGuidance, S.textbook],
   claims: [
     { id: "PNS-RAD-010", text: "Root anatomy, exiting and traversing roots, dermatomes, myotomes and reflexes for C5 to C8 and L4 to S1; disc prolapse and spondylosis; inflammatory component of radicular pain; root tension signs; distinction of L5 radiculopathy from common peroneal palsy; cauda equina syndrome and cervical myelopathy features; incidental MRI findings and disc resorption. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "PNS-RAD-001", text: "NG59 (over 16s): exclude specific causes and think again about alternative diagnoses; consider risk stratification such as STarT Back; no routine imaging outside specialist care, and imaging in specialist care only if it would change management. Self-management advice and keep active; consider group exercise; manual therapy only with exercise; no belts, orthotics, traction, acupuncture, ultrasound, TENS or interferential. Consider oral NSAID at lowest dose for shortest time; weak opioid only for acute pain if NSAID unsuitable; no paracetamol alone; no opioids for chronic low back pain; no SSRIs, SNRIs, tricyclics, gabapentinoids or antiepileptics. Sciatica: no gabapentinoids, other antiepileptics, oral corticosteroids or benzodiazepines; no opioids for chronic sciatica. No spinal injections for low back pain; consider epidural local anaesthetic and steroid for acute severe sciatica; consider decompression if non-surgical care fails with concordant imaging; radiofrequency denervation after a positive medial branch block; no fusion outside trials, no disc replacement.", source: "nice-ng59", locator: "Recommendations 1.1.1 to 1.1.6, 1.2.1 to 1.2.12, 1.2.16 to 1.2.30, 1.3.1 to 1.3.10", review: "unreviewed" },
+    { id: "PNS-RAD-002", text: "NICE NG127: refer immediately, in line with local pathways, adults with severe low back pain radiating into the leg and new-onset disturbance of bladder, bowel or sexual function, or new perineal numbness, for assessment for cauda equina syndrome.", source: "nice-ng127", locator: "Recommendations for adults aged over 16, 1.7.3", review: "unreviewed" },
+    { id: "PNS-RAD-003", text: "NICE NG234: with known cancer and neurological symptoms or signs of compression, contact the MSCC coordinator immediately and treat as an oncological emergency; seek advice within 24 hours for pain suggesting spinal metastases; without known cancer, arrange urgent oncology assessment. Immobilise without delay if pain or neurology suggests instability. MRI of the whole spine as soon as possible and always within 24 hours for suspected compression, within 1 week for suspected metastases without compression; CT if MRI is contraindicated; no MRI solely to detect early compression. Dexamethasone 16 mg orally as soon as possible, then 16 mg daily awaiting definitive treatment, stopped if compression is ruled out and tapered after treatment; seek haematology advice before steroids if lymphoma or myeloma is suspected and there is no neurology; no routine steroids without neurological symptoms. Urgent radiotherapy within 24 hours for people unsuitable for surgery (single 8 Gy fraction), unless complete paraplegia for 2 weeks or more with pain controlled or a poor prognosis.", source: "nice-ng234", locator: "Recommendations 1.3.2, 1.3.3, 1.3.5, 1.4.1, 1.4.3, 1.5.2, 1.5.3, 1.5.5 to 1.5.7, 1.8.1, 1.8.2, 1.8.4, 1.8.6, 1.8.7, 1.10.4, 1.10.5", review: "unreviewed" },
     { id: "PNS-RAD-020", text: "Clinical diagnosis with red flag screening; bladder scan; MRI emergently for suspected cauda equina syndrome, urgently for progressive deficit, myelopathy, infection or cancer, and otherwise only when intervention is considered; conservative care with activity, analgesia and physiotherapy; epidural or root injection; surgical decompression; safety-netting. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

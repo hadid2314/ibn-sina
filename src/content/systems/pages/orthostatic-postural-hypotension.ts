@@ -187,7 +187,7 @@ export const orthostaticPosturalHypotension: TopicPage = {
   management: {
     immediate: [
       { action: "Symptomatic now: lie the person flat and raise the legs; look for and treat bleeding, sepsis or dehydration", claims: ["CV-OH-020"] },
-      { action: "Assess for injury after a fall and for features of cardiac syncope that need urgent referral", claims: ["CV-OH-020"] },
+      { action: "Assess for injury after a fall and for features of cardiac syncope that need urgent referral", claims: ["CV-OH-001", "CV-OH-020"] },
     ],
     firstLine: [
       { action: "Reduce, stop or retime the medicines responsible where it is safe to do so, weighing the reason each was prescribed", claims: ["CV-OH-020"] },
@@ -322,9 +322,10 @@ export const orthostaticPosturalHypotension: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cg109, S.ukGuidance, S.textbook],
   claims: [
     { id: "CV-OH-010", text: "Haemodynamic response to standing and the baroreflex; definition of orthostatic hypotension by a fall of at least 20 mmHg systolic or 10 mmHg diastolic within 3 minutes; causes grouped as medicines, volume depletion and autonomic failure; heart rate response as a discriminator; cerebral autoregulation and symptoms; falls and syncope; supine hypertension in autonomic failure; initial and delayed variants. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "CV-OH-001", text: "NICE CG109: record history, witness accounts and family history; 12-lead ECG with automated interpretation, treating conduction abnormality, long or short QT, ST or T wave changes as red flags. Refer urgently for cardiovascular assessment, prioritised within 24 hours, with an ECG abnormality, heart failure, TLoC on exertion, family history of sudden cardiac death under 40 or inherited cardiac condition, new breathlessness or a heart murmur; consider the same for people over 65 with TLoC without prodrome. Diagnose uncomplicated faint or situational syncope from the initial assessment, with explanation and trigger advice and no further immediate management. Refer features strongly suggesting epilepsy (bitten tongue, head turning, amnesia for witnessed behaviour, unusual posturing, prolonged jerking) to be seen within 2 weeks. Ambulatory ECG chosen by event frequency (Holter, external event recorder, implantable loop recorder), not tilt testing first; carotid sinus massage first line at 60 or over with unexplained syncope. Advise on DVLA rules at first presentation and no driving while awaiting specialist assessment.", source: "nice-cg109", locator: "Recommendations 1.1.2.1 to 1.1.2.3, 1.1.4.2 to 1.1.4.5, 1.2.2.1, 1.2.3.1, 1.3.2.4 to 1.3.2.9, 1.5.2.1, 1.5.2.2, 1.5.4.1", review: "unreviewed" },
     { id: "CV-OH-020", text: "Lying and standing blood pressure after 5 minutes lying with readings at 1 and 3 minutes; medicines review; ECG and bloods; cortisol testing when adrenal insufficiency is possible; ambulatory monitoring; tilt-table and autonomic testing; acute first aid and assessment for cardiac syncope; deprescribing first; education and physical counter-measures; treating the cause; fludrocortisone or midodrine on specialist advice with monitoring; referral to falls, syncope or autonomic services; falls assessment and driving advice. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

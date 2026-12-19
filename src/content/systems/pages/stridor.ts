@@ -194,10 +194,10 @@ export const stridor: TopicPage = {
   management: {
     immediate: [
       { action: "Keep the patient calm and upright (a child on a parent's lap), give oxygen without causing distress, do not examine the throat if epiglottitis is possible, and call senior anaesthetic, ENT and paediatric help early", claims: ["ENP-STR-020"] },
-      { action: "Anaphylaxis: IM adrenaline 500 micrograms (0.5 mL of 1 in 1000) in adults, repeated after 5 minutes if needed, with high-flow oxygen and fluids; choking: follow the choking algorithm", claims: ["ENP-STR-020"] },
+      { action: "Anaphylaxis: IM adrenaline 500 micrograms (0.5 mL of 1 in 1000) in adults, repeated after 5 minutes if needed, with high-flow oxygen and fluids; choking: follow the choking algorithm", claims: ["ENP-STR-002", "ENP-STR-020"] },
     ],
     firstLine: [
-      { action: "Croup: single dose of oral dexamethasone for all severities; nebulised adrenaline for severe croup as a temporary measure while observing in hospital", claims: ["ENP-STR-020"] },
+      { action: "Croup: single dose of oral dexamethasone for all severities; nebulised adrenaline for severe croup as a temporary measure while observing in hospital", claims: ["ENP-STR-001", "ENP-STR-020"] },
       { action: "Epiglottitis or supraglottitis: secure the airway in theatre with ENT and anaesthetics present, then IV antibiotics and corticosteroids", claims: ["ENP-STR-020"] },
     ],
     definitive: [
@@ -315,9 +315,11 @@ export const stridor: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.rcukAnaphylaxis, S.cksCroup, S.ukGuidance, S.textbook],
   claims: [
     { id: "ENP-STR-010", text: "Physics of airway narrowing and turbulent flow; how timing of stridor localises the lesion; mechanisms and features of croup, epiglottitis and supraglottitis, inhaled foreign body, anaphylaxis and bradykinin angioedema, laryngomalacia, subglottic stenosis, vocal cord palsy and tumours; complete obstruction and pre-arrest signs; mechanisms of corticosteroid benefit in croup. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "ENP-STR-001", text: "Croup usually affects children aged 6 months to 3 years and is usually caused by parainfluenza virus. Severity: mild (barking cough, no stridor or recession at rest), moderate (stridor and sternal recession at rest, little or no agitation), severe (plus agitation or lethargy), impending respiratory failure. Mild croup is usually managed at home with safety-net advice and paracetamol or ibuprofen; symptoms usually resolve within 48 hours. Admit moderate, severe or impending failure, and consider admission with chronic lung disease, congenital heart disease, immunodeficiency, respiratory rate over 60, high fever or poor fluid intake. Give all children a single oral dose of dexamethasone 0.15 mg/kg; if too unwell for oral treatment, nebulised budesonide 2 mg or intramuscular dexamethasone 0.6 mg/kg.", source: "nice-cks-croup", locator: "CKS Croup: Diagnosis, Assessment, Management", review: "unreviewed" },
+    { id: "ENP-STR-002", text: "Recognition by sudden airway, breathing or circulation problems usually with skin changes; call for help, remove trigger, lie flat (sit if breathing easier, left side if pregnant); IM adrenaline 1 mg/mL into the anterolateral thigh: over 12 years 500 micrograms, 6 to 12 years 300, 6 months to 6 years 150, under 6 months 100 to 150; airway, high-flow oxygen, pulse oximetry, ECG and BP monitoring; repeat IM adrenaline after 5 minutes and give a crystalloid bolus (adults 500 to 1,000 mL, children 10 mL/kg); refractory algorithm if no improvement after two doses; IV adrenaline only by experienced specialists.", source: "rcuk-anaphylaxis-2021", locator: "Anaphylaxis algorithm 2021 (one-page algorithm and its footnotes 1 to 3)", review: "unreviewed" },
     { id: "ENP-STR-020", text: "Clinical assessment without distress; pulse oximetry; history of onset; flexible nasendoscopy; CT once safe; rigid bronchoscopy; keeping the patient calm and upright and avoiding throat examination in suspected epiglottitis; early senior airway help; IM adrenaline 500 micrograms in adult anaphylaxis with repeat after 5 minutes; choking algorithm; oral dexamethasone and nebulised adrenaline in croup; airway control then IV antibiotics and steroids in supraglottitis; foreign body removal; stopping ACE inhibitors in angioedema; ENT management of chronic stridor; intubation and front-of-neck access. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

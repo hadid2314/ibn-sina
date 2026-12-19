@@ -179,7 +179,7 @@ export const suicidalThoughts: TopicPage = {
       { test: "Physical examination and targeted bloods", shows: "Injuries, intoxication and physical causes contributing to low mood.", node: "screen", claims: ["PSP-SUI-020"] },
     ],
     definitive: [
-      { test: "Specialist psychosocial assessment (crisis team or liaison psychiatry)", shows: "A formulation of needs and safety, diagnosis and the right setting for care.", node: "ideation", claims: ["PSP-SUI-020"] },
+      { test: "Specialist psychosocial assessment (crisis team or liaison psychiatry)", shows: "A formulation of needs and safety, diagnosis and the right setting for care.", node: "ideation", claims: ["PSP-SUI-001", "PSP-SUI-020"] },
     ],
   },
   management: {
@@ -188,7 +188,7 @@ export const suicidalThoughts: TopicPage = {
       { action: "Reduce access to means in general terms (for example, limited quantities of medicines, removing items with the person's agreement)", claims: ["PSP-SUI-020"] },
     ],
     firstLine: [
-      { action: "Agree a written safety plan: warning signs, coping strategies, people and places for support, crisis contacts, making the environment safer", claims: ["PSP-SUI-020"] },
+      { action: "Agree a written safety plan: warning signs, coping strategies, people and places for support, crisis contacts, making the environment safer", claims: ["PSP-SUI-001", "PSP-SUI-020"] },
       { action: "Involve family or friends with consent; share information without consent if needed to protect life", claims: ["PSP-SUI-020"] },
     ],
     definitive: [
@@ -305,9 +305,10 @@ export const suicidalThoughts: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng225, S.ukGuidance, S.textbook],
   claims: [
     { id: "PSP-SUI-010", text: "Biopsychosocial and psychological models of suicidal thinking (hopelessness, defeat, entrapment, motivational and volitional phases); contribution of depression, bipolar disorder, psychosis, personality disorder, substance use, life events, pain and isolation; features of concerning ideation; previous self-harm and post-discharge periods as times of raised risk; low base rate and poor predictive value of risk scores. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "PSP-SUI-001", text: "NG225: a mental health professional should do a psychosocial assessment at the earliest opportunity after self-harm, alongside physical treatment and not delayed by it or by breath or blood alcohol levels; assess safety before someone leaves early. Do not use risk assessment tools, scales or low, medium or high stratification to predict suicide or repetition or to decide treatment or discharge; do a risk formulation instead. In the emergency department establish severity of injury, distress and immediate safety, and offer referral to liaison psychiatry (crisis services for under-18s). Consider general hospital admission for safety concerns; 16 and 17 year olds on a ward suited to young people. Initial aftercare within 48 hours if safety concerns persist. Offer a CBT-informed psychological intervention for adults (typically 4 to 10 sessions); consider DBT-A for young people with frequent self-harm and emotional dysregulation. Consider a safety plan held by the person. Do not offer drug treatment specifically to reduce self-harm. In primary care consider referral and give regular GP review and a medicines review.", source: "nice-ng225", locator: "Recommendations 1.5.1 to 1.5.15, 1.6.1 to 1.6.6, 1.7.1 to 1.7.18, 1.9.1 to 1.9.6, 1.10.2, 1.11.3 to 1.11.10", review: "unreviewed" },
     { id: "PSP-SUI-020", text: "Asking directly about suicidal thoughts; assessment of intent, plans, preparations, past attempts, hopelessness, protective factors and risk to others; mental state examination, substance history, collateral history, physical examination and targeted bloods; not using risk scales or risk categories to allocate care; keeping the person safe and same-day specialist assessment when there is intent; reducing access to means in general terms; written safety planning; involving family and sharing information to protect life; treating the underlying condition; prompt follow-up after discharge; crisis team, liaison psychiatry and Mental Health Act routes. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
