@@ -155,7 +155,7 @@ export const pharyngitisTonsillitis: TopicPage = {
       { text: "Trismus, uvula pushed to one side, drooling or muffled voice: abscess or airway threat", node: "quinsy" },
     ],
     labs: [
-      { text: "Usually none needed", node: "swab", claims: ["ENT-PT-020"] },
+      { text: "Usually none needed", node: "swab", claims: ["ENT-PT-001"] },
       { text: "Atypical lymphocytes and a positive heterophile antibody test in glandular fever", node: "pathogen" },
     ],
   },
@@ -173,7 +173,7 @@ export const pharyngitisTonsillitis: TopicPage = {
       { test: "Assessment of airway, hydration and ability to swallow", shows: "Identifies the few who need hospital rather than home care.", node: "quinsy", claims: ["ENT-PT-020"] },
     ],
     confirmatory: [
-      { test: "Throat swab or rapid antigen test (selected cases only)", shows: "Not routine. Useful in suspected scarlet fever outbreaks, treatment failure, high-risk groups or when a notifiable infection is suspected.", node: "swab", claims: ["ENT-PT-020"] },
+      { test: "Throat swab or rapid antigen test (selected cases only)", shows: "Not routine. Useful in suspected scarlet fever outbreaks, treatment failure, high-risk groups or when a notifiable infection is suspected.", node: "swab", claims: ["ENT-PT-001","ENT-PT-020"] },
       { test: "Full blood count and glandular fever test when the illness is prolonged or severe in a teenager or young adult", shows: "Lymphocytosis with atypical lymphocytes; heterophile antibody or EBV serology.", node: "pathogen", claims: ["ENT-PT-020"] },
     ],
     definitive: [
@@ -184,12 +184,12 @@ export const pharyngitisTonsillitis: TopicPage = {
   management: {
     immediate: [
       { action: "Stridor, drooling, severe trismus or respiratory distress: do not examine the throat with instruments; call senior anaesthetic and ENT help and admit", claims: ["ENT-PT-020"] },
-      { action: "Unable to swallow fluids or systemically very unwell: admit for intravenous fluids, analgesia and antibiotics", claims: ["ENT-PT-020"] },
+      { action: "Unable to swallow fluids or systemically very unwell: admit for intravenous fluids, analgesia and antibiotics", claims: ["ENT-PT-001","ENT-PT-020"] },
     ],
     firstLine: [
-      { action: "Explain the usual course (about a week), regular paracetamol or ibuprofen, fluids; medicated lozenges give small relief", claims: ["ENT-PT-020"] },
-      { action: "Low score: no antibiotic. Intermediate score: no antibiotic or a delayed (back-up) prescription. High score (FeverPAIN 4 to 5 or Centor 3 to 4): consider an immediate or back-up antibiotic", claims: ["ENT-PT-020"] },
-      { action: "Antibiotic choice: phenoxymethylpenicillin; clarithromycin if penicillin allergic. Avoid amoxicillin if glandular fever is possible", claims: ["ENT-PT-020"] },
+      { action: "Explain the usual course (about a week), regular paracetamol or ibuprofen, fluids; medicated lozenges give small relief", claims: ["ENT-PT-001"] },
+      { action: "FeverPAIN 0 to 1 or Centor 0 to 2: no antibiotic. FeverPAIN 2 to 3: no antibiotic or a back-up prescription to use if no better in 3 to 5 days. High score (FeverPAIN 4 to 5 or Centor 3 to 4): consider an immediate or back-up antibiotic", claims: ["ENT-PT-001"] },
+      { action: "Antibiotic choice: phenoxymethylpenicillin for 5 to 10 days; clarithromycin for 5 days if penicillin allergic (erythromycin in pregnancy). Avoid amoxicillin if glandular fever is possible", claims: ["ENT-PT-001","ENT-PT-020"] },
     ],
     definitive: [
       { action: "Glandular fever: supportive care; avoid contact sports for some weeks because of the risk of splenic rupture", claims: ["ENT-PT-020"] },
@@ -307,9 +307,10 @@ export const pharyngitisTonsillitis: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng84, S.ukGuidance, S.textbook],
   claims: [
     { id: "ENT-PT-010", text: "Waldeyer's ring and glossopharyngeal innervation, viral and streptococcal causes of pharyngitis and tonsillitis, acute inflammation as the basis of symptoms and signs, referred otalgia, features of glandular fever and scarlet fever, suppurative spread to the peritonsillar and deep neck spaces, and the immune basis of rheumatic fever and post-streptococcal glomerulonephritis. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "ENT-PT-020", text: "Throat swabs are not routine; FeverPAIN and Centor scores guide a no antibiotic, delayed or immediate antibiotic strategy (immediate or back-up considered at FeverPAIN 4 to 5 or Centor 3 to 4); phenoxymethylpenicillin first choice, clarithromycin in penicillin allergy, amoxicillin avoided if glandular fever is possible; analgesia and fluids; urgent full blood count for sore throat on medicines causing agranulocytosis; admission and airway precautions for red flags; glandular fever and scarlet fever management; tonsillectomy referral thresholds of seven episodes in one year, five a year for two years or three a year for three years; urgent referral for persistent unilateral tonsillar enlargement. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "ENT-PT-001", text: "NG84: acute sore throat is self-limiting (about 1 week); use FeverPAIN or Centor. FeverPAIN 0 to 1 or Centor 0 to 2: no antibiotic. FeverPAIN 2 to 3: no antibiotic or back-up prescription (use if no improvement in 3 to 5 days). FeverPAIN 4 to 5 or Centor 3 to 4: immediate or back-up antibiotic. Systemically very unwell or high risk: immediate antibiotic. Refer to hospital for severe systemic infection or suppurative complications (quinsy, parapharyngeal or retropharyngeal abscess, Lemierre syndrome). Rapid strep A tests are not for routine use. Adults: phenoxymethylpenicillin 5 to 10 days; clarithromycin 5 days if allergic (erythromycin in pregnancy). Paracetamol or ibuprofen, fluids, medicated lozenges for some adults.", source: "nice-ng84", locator: "Recommendations 1.1.3 to 1.1.13, 1.2.1 to 1.2.3, 1.3.1 (table 1)", review: "unreviewed" },
+    { id: "ENT-PT-020", text: "Airway assessment; glandular fever tests; agranulocytosis on carbimazole or clozapine; deep neck imaging; scarlet fever notification; tonsillectomy criteria (SIGN); unilateral tonsil referral. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

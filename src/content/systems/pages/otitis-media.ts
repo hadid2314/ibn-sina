@@ -188,12 +188,12 @@ export const otitisMedia: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Suspected mastoiditis, facial palsy, meningitis or other complication, or a child who is seriously unwell: same-day hospital admission for intravenous antibiotics and ENT review", claims: ["ENT-OM-020"] },
-      { action: "Regular paracetamol or ibuprofen at weight-appropriate doses for pain and fever", claims: ["ENT-OM-020"] },
+      { action: "Suspected mastoiditis, facial palsy, meningitis or other complication, or a child who is seriously unwell: same-day hospital admission for intravenous antibiotics and ENT review", claims: ["ENT-OM-001","ENT-OM-020"] },
+      { action: "Regular paracetamol or ibuprofen at weight-appropriate doses for pain and fever", claims: ["ENT-OM-001"] },
     ],
     firstLine: [
-      { action: "Most children: no antibiotic or a back-up prescription to use if no better after about three days or if worse, with advice on the usual course and when to seek help", claims: ["ENT-OM-020"] },
-      { action: "Immediate antibiotic if systemically very unwell or at high risk of complications; consider one with otorrhoea or in a child under two with bilateral infection. Amoxicillin is first choice, a macrolide in penicillin allergy", claims: ["ENT-OM-020"] },
+      { action: "Most children: no antibiotic or a back-up prescription to use if no better after about three days or if worse, with advice on the usual course and when to seek help", claims: ["ENT-OM-001"] },
+      { action: "Immediate antibiotic if systemically very unwell or at high risk of complications; consider one with otorrhoea or in a child under two with bilateral infection. Amoxicillin for 5 to 7 days is first choice; clarithromycin in penicillin allergy (erythromycin in pregnancy). Without an immediate antibiotic and with an intact drum, anaesthetic-analgesic eardrops can be considered; decongestants and antihistamines do not help", claims: ["ENT-OM-001"] },
     ],
     definitive: [
       { action: "Glue ear: active observation for about three months with repeat hearing testing, since most effusions clear; advise on speaking clearly and classroom seating", claims: ["ENT-OM-020"] },
@@ -311,9 +311,10 @@ export const otitisMedia: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng91, S.ukGuidance, S.textbook],
   claims: [
     { id: "ENT-OM-010", text: "Middle ear and Eustachian tube anatomy and function in children; the sequence from viral infection through tube obstruction, effusion and bacterial infection; usual organisms and risk factors; clinical and otoscopic features of acute otitis media and otitis media with effusion; perforation; complications including mastoiditis, facial palsy and intracranial infection; effects of prolonged hearing loss; and the natural history and evidence on antibiotic benefit. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "ENT-OM-020", text: "Clinical diagnosis by otoscopy; analgesia as the mainstay; resolution in about three days in most; no antibiotic or back-up prescription for most children, immediate antibiotics for the systemically very unwell or high risk, consideration with otorrhoea or under two years with bilateral infection; amoxicillin first choice; same-day admission for suspected complications; tympanometry and audiometry for glue ear, active observation for about three months, then hearing aids or grommets; ENT referral criteria; nasopharyngeal examination for adult unilateral effusion. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "ENT-OM-001", text: "NG91: acute otitis media is self-limiting (about 3 days, up to 1 week); regular paracetamol or ibuprofen; consider phenazone with lidocaine eardrops if no immediate antibiotic and no perforation or discharge. Most children: no antibiotic or back-up prescription (use if no improvement in 3 days). Otorrhoea, or under 2 with bilateral infection: consider no, back-up or immediate antibiotic. Systemically very unwell or high risk: immediate antibiotic; refer to hospital for severe systemic infection or complications such as mastoiditis. Amoxicillin 5 to 7 days first choice; clarithromycin if allergic (erythromycin in pregnancy). Decongestants and antihistamines do not help.", source: "nice-ng91", locator: "Recommendations 1.1.3 to 1.1.14, 1.2.1 (table 1)", review: "unreviewed" },
+    { id: "ENT-OM-020", text: "Glue ear management and grommets (NICE NG233 not read); tympanometry; ear swabs; imaging for complications; ENT referral for recurrent disease; mastoid surgery. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

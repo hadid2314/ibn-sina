@@ -166,28 +166,28 @@ export const urinaryTractCalculi: TopicPage = {
         node: "haematuria",
         claims: ["KID-CALC-020"],
       },
-      { test: "Urea and electrolytes, full blood count, C-reactive protein, calcium and urate", shows: "Renal function before NSAIDs and to detect obstruction of a single kidney; infection; an underlying metabolic cause.", node: "renal", claims: ["KID-CALC-020"] },
+      { test: "Urea and electrolytes, full blood count, C-reactive protein, calcium and urate", shows: "Renal function before NSAIDs and to detect obstruction of a single kidney; infection; an underlying metabolic cause.", node: "renal", claims: ["KID-CALC-001","KID-CALC-020"] },
     ],
     confirmatory: [
-      { test: "Non-contrast CT of the kidneys, ureters and bladder, done urgently", shows: "Shows almost all stones with their size, position and density, hydronephrosis, and alternative diagnoses. Ultrasound is used first in pregnant women, children and young people.", node: "lodge", claims: ["KID-CALC-020"] },
+      { test: "Non-contrast CT of the kidneys, ureters and bladder, within 24 hours", shows: "Shows almost all stones with their size, position and density, hydronephrosis, and alternative diagnoses. Ultrasound first in pregnancy and in children and young people.", node: "lodge", claims: ["KID-CALC-001"] },
     ],
     definitive: [
-      { test: "Stone analysis, and metabolic assessment in recurrent or high-risk stone formers", shows: "Stone composition and, where indicated, serum parathyroid hormone and 24-hour urine chemistry guide prevention.", node: "crystal", claims: ["KID-CALC-020"] },
+      { test: "Stone analysis, and metabolic assessment in recurrent or high-risk stone formers", shows: "Stone composition and, where indicated, serum parathyroid hormone and 24-hour urine chemistry guide prevention.", node: "crystal", claims: ["KID-CALC-001","KID-CALC-020"] },
     ],
   },
   management: {
     immediate: [
-      { action: "Analgesia with an NSAID by any route (commonly rectal or intramuscular diclofenac); intravenous paracetamol if NSAIDs are contraindicated or insufficient, then an opioid; antiemetic", claims: ["KID-CALC-020"] },
+      { action: "Analgesia with an NSAID by any route (commonly rectal or intramuscular diclofenac); intravenous paracetamol if NSAIDs are contraindicated or insufficient, then an opioid; no antispasmodics; antiemetic", claims: ["KID-CALC-001"] },
       { action: "Fever or sepsis with an obstructing stone: intravenous antibiotics and emergency decompression by nephrostomy or ureteric stent", claims: ["KID-CALC-020"] },
     ],
     firstLine: [
       { action: "Small ureteric stone with controlled pain, no infection and normal renal function: watchful waiting, as most stones under 5 mm pass spontaneously; sieve the urine and arrange follow-up imaging", claims: ["KID-CALC-020"] },
-      { action: "An alpha-blocker such as tamsulosin may be offered to help passage of a small distal ureteric stone", claims: ["KID-CALC-020"] },
+      { action: "Consider an alpha-blocker such as tamsulosin for a distal ureteric stone under 10 mm", claims: ["KID-CALC-001"] },
     ],
     definitive: [
-      { action: "Stones that are larger, do not pass or cause persistent pain: shockwave lithotripsy or ureteroscopy with laser fragmentation, chosen by size and site", claims: ["KID-CALC-020"] },
-      { action: "Large renal and staghorn stones: percutaneous nephrolithotomy", claims: ["KID-CALC-020"] },
-      { action: "Prevent recurrence: drink enough to keep urine pale (about 2.5 to 3 litres of fluid a day), reduce salt, keep a normal calcium intake, and consider potassium citrate or a thiazide for recurrent calcium stones; treat hyperparathyroidism, gout or infection", claims: ["KID-CALC-020"] },
+      { action: "Ureteric stone with renal colic: treat within 48 hours if pain is not tolerated or the stone is unlikely to pass. Adults: ureteric stone under 10 mm, shockwave lithotripsy (SWL), or ureteroscopy if SWL is unsuitable; 10 to 20 mm, ureteroscopy. Renal stone under 10 mm, SWL; 10 to 20 mm, ureteroscopy or SWL", claims: ["KID-CALC-001"] },
+      { action: "Renal stones over 20 mm including staghorn: percutaneous nephrolithotomy (PCNL); asymptomatic renal stones under 5 mm can be watched", claims: ["KID-CALC-001"] },
+      { action: "Prevent recurrence: 2.5 to 3 litres of water a day with fresh lemon juice, avoid fizzy drinks, salt no more than 6 g a day, normal calcium intake (700 to 1,200 mg); for recurrent mainly calcium oxalate stones consider potassium citrate, or a thiazide if hypercalciuria; treat hyperparathyroidism, gout or infection", claims: ["KID-CALC-001","KID-CALC-020"] },
     ],
     escalation: [
       { action: "Admit under urology for uncontrolled pain, a solitary or transplanted kidney, bilateral stones, acute kidney injury, pregnancy or any sign of infection", claims: ["KID-CALC-020"] },
@@ -299,9 +299,10 @@ export const urinaryTractCalculi: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng118, S.ukGuidance, S.textbook],
   claims: [
     { id: "KID-CALC-010", text: "Stone types and their associations; supersaturation, inhibitors and urinary pH; risk factors; sites of ureteric narrowing; mechanism and referral of colic pain and the role of prostaglandins; haematuria; hydronephrosis; infected obstructed kidney; recurrence; relation between dietary calcium, intestinal oxalate absorption and stone risk. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "KID-CALC-020", text: "Urinalysis, renal function, calcium and urate; urgent non-contrast CT KUB with ultrasound first in pregnancy, children and young people; NSAID as first-line analgesia, then intravenous paracetamol and opioids; watchful waiting for small ureteric stones and alpha-blocker for distal stones; shockwave lithotripsy, ureteroscopy and percutaneous nephrolithotomy by size and site; emergency decompression for infection with obstruction; admission criteria; stone analysis and prevention advice including fluid intake, salt, calcium, potassium citrate and thiazides. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "KID-CALC-001", text: "NG118: suspected renal colic, urgent (within 24 hours) low-dose non-contrast CT in adults; ultrasound in pregnancy and first in children. Analgesia: NSAID by any route first, IV paracetamol if not suitable or insufficient, then consider opioids; no antispasmodics. Consider alpha-blockers for distal ureteric stones under 10 mm. Ureteric stone with colic: surgical treatment within 48 hours if pain not tolerated or stone unlikely to pass. Tables: renal under 10 mm offer SWL; 10 to 20 mm consider URS or SWL; over 20 mm offer PCNL. Ureteric under 10 mm offer SWL; 10 to 20 mm offer URS. Watchful waiting for asymptomatic renal stones under 5 mm. Measure serum calcium; consider stone analysis. Prevention: 2.5 to 3 L water, lemon juice, avoid carbonated drinks, salt 6 g or less, normal calcium; potassium citrate or thiazide for recurrent calcium oxalate stones.", source: "nice-ng118", locator: "Recommendations 1.1.1 to 1.1.3, 1.2.1 to 1.2.4, 1.3.1, 1.5.1 to 1.5.5 (tables 1 and 2), 1.7.1, 1.7.2, 1.8.1 to 1.8.5", review: "unreviewed" },
+    { id: "KID-CALC-020", text: "Blood tests other than calcium; decompression of an infected obstructed kidney; admission criteria; follow-up imaging and spontaneous passage rates. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

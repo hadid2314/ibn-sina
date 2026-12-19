@@ -169,12 +169,12 @@ export const pyelonephritis: TopicPage = {
       { action: "Fever with an obstructed kidney: urgent urology referral for decompression by nephrostomy or ureteric stent", claims: ["KID-PYE-020"] },
     ],
     firstLine: [
-      { action: "Empirical antibiotic according to local guidance and previous culture results; oral cefalexin is a common first choice in adults well enough for community treatment, for a longer course than for cystitis", claims: ["KID-PYE-020"] },
-      { action: "Paracetamol for pain and fever, and good oral fluid intake", claims: ["KID-PYE-020"] },
-      { action: "Review within 48 hours, or sooner if worse, and adjust the antibiotic to the culture result", claims: ["KID-PYE-020"] },
+      { action: "Send a urine culture before antibiotics. Non-pregnant adults: oral cefalexin for 7 to 10 days first choice; co-amoxiclav (7 to 10 days) or trimethoprim (14 days) only if culture shows sensitivity; ciprofloxacin (7 days) only if others are unsuitable, given MHRA fluoroquinolone restrictions", claims: ["KID-PYE-001"] },
+      { action: "Paracetamol for pain (a low-dose weak opioid such as codeine may be added over 12 years), and good oral fluid intake", claims: ["KID-PYE-001"] },
+      { action: "Reassess if not improving within 48 hours or worse at any time, and adjust the antibiotic to the culture result", claims: ["KID-PYE-001"] },
     ],
     definitive: [
-      { action: "Admit for intravenous antibiotics when there is sepsis, persistent vomiting, dehydration, pregnancy, significant comorbidity or failure of oral treatment; switch to oral when improving", claims: ["KID-PYE-020"] },
+      { action: "Admit for intravenous antibiotics when there is sepsis, persistent vomiting, dehydration, pregnancy, significant comorbidity or failure of oral treatment; review IV antibiotics by 48 hours and step down to oral when possible", claims: ["KID-PYE-001","KID-PYE-020"] },
       { action: "After recovery, look for a correctable cause in men, in recurrent infection and in children (stones, obstruction, reflux, incomplete emptying)", claims: ["KID-PYE-020"] },
     ],
     escalation: [
@@ -287,9 +287,10 @@ export const pyelonephritis: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng111, S.ukGuidance, S.textbook],
   claims: [
     { id: "KID-PYE-010", text: "Normal urinary tract defences; ascending infection with uropathogenic E. coli and the role of adhesins; risk factors; pathology of acute pyelonephritis; clinical features and how they differ from cystitis and from ureteric colic; complications including sepsis, abscess, pyonephrosis, emphysematous pyelonephritis and scarring. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "KID-PYE-020", text: "Midstream urine culture before antibiotics; sepsis assessment and blood tests; pregnancy testing; indications for ultrasound and CT; empirical antibiotic choice by local guidance with oral cefalexin as a common first choice and a longer course than cystitis; review at 48 hours; criteria for admission and intravenous treatment; urgent decompression of an infected obstructed kidney; looking for an underlying cause after recovery. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "KID-PYE-001", text: "NG111: send a midstream urine for culture before antibiotics (16 and over); offer an antibiotic, orally first unless unable or severely unwell; review IV by 48 hours. Non-pregnant adults: cefalexin 7 to 10 days first choice; co-amoxiclav 7 to 10 days or trimethoprim 14 days only with known susceptibility; ciprofloxacin 7 days only if others unsuitable (MHRA restriction). IV options include co-amoxiclav (combined or susceptible), cefuroxime, ceftriaxone, gentamicin or amikacin. Change to the culture result using a narrow-spectrum drug. Reassess if worse or not improving in 48 hours. Refer to hospital for sepsis or serious illness; consider referral if dehydrated or unable to take oral treatment, pregnant, or at higher risk of complications. Paracetamol with or without codeine, and fluids.", source: "nice-ng111", locator: "Recommendations 1.1.2 to 1.1.11, 1.2.1, 1.2.2, 1.3.1 to 1.3.3 (table 1)", review: "unreviewed" },
+    { id: "KID-PYE-020", text: "Sepsis bloods and lactate; pregnancy testing; ultrasound and CT for obstruction or abscess; decompression of an obstructed infected kidney; looking for causes after recovery. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

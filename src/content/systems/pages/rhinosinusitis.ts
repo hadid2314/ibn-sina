@@ -161,7 +161,7 @@ export const rhinosinusitis: TopicPage = {
       { text: "Periorbital redness and swelling, proptosis, painful or limited eye movements", node: "spread", presents: ["facial-periorbital-swelling", "diplopia"] },
     ],
     labs: [
-      { text: "No tests needed in uncomplicated acute disease", node: "endoscopy", claims: ["ENT-RS-020"] },
+      { text: "No tests needed in uncomplicated acute disease", node: "endoscopy", claims: ["ENT-RS-001"] },
       { text: "Raised inflammatory markers when complicated", node: "spread" },
     ],
   },
@@ -188,12 +188,12 @@ export const rhinosinusitis: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Periorbital swelling, displaced globe, double or reduced vision, severe frontal headache, frontal swelling or neurological signs: emergency admission under ENT (with ophthalmology), intravenous antibiotics and urgent imaging", claims: ["ENT-RS-020"] },
+      { action: "Periorbital swelling, displaced globe, double or reduced vision, severe frontal headache, frontal swelling or neurological signs: emergency admission under ENT (with ophthalmology), intravenous antibiotics and urgent imaging", claims: ["ENT-RS-001","ENT-RS-020"] },
     ],
     firstLine: [
-      { action: "Acute, symptoms for 10 days or less: no antibiotic; explain the usual two to three week course; paracetamol or ibuprofen; nasal saline or a short course of nasal decongestant may help some people", claims: ["ENT-RS-020"] },
-      { action: "Acute, symptoms beyond about 10 days without improvement: consider a high-dose intranasal corticosteroid for two weeks (adults and children aged 12 and over), or a back-up antibiotic to use if symptoms worsen or do not improve", claims: ["ENT-RS-020"] },
-      { action: "Antibiotic choice when indicated: phenoxymethylpenicillin; co-amoxiclav if systemically very unwell or at high risk of complications; doxycycline or clarithromycin in penicillin allergy", claims: ["ENT-RS-020"] },
+      { action: "Acute, symptoms for 10 days or less: no antibiotic; explain the usual two to three week course; paracetamol or ibuprofen; some people try nasal saline or a nasal decongestant, though evidence of benefit is lacking", claims: ["ENT-RS-001"] },
+      { action: "Acute, symptoms beyond about 10 days without improvement: consider a high-dose intranasal corticosteroid for two weeks (adults and children aged 12 and over), and no antibiotic or a back-up antibiotic to use if symptoms do not improve within 7 days or worsen", claims: ["ENT-RS-001"] },
+      { action: "Antibiotic choice when indicated: phenoxymethylpenicillin for 5 days; co-amoxiclav if systemically very unwell or at high risk of complications; doxycycline or clarithromycin in penicillin allergy", claims: ["ENT-RS-001"] },
       { action: "Chronic: regular saline irrigation and an intranasal corticosteroid; treat allergic rhinitis and asthma; stop smoking", claims: ["ENT-RS-020"] },
     ],
     definitive: [
@@ -311,9 +311,10 @@ export const rhinosinusitis: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng79, S.ukGuidance, S.textbook],
   claims: [
     { id: "ENT-RS-010", text: "Sinus anatomy and drainage through the ostiomeatal complex, mucociliary clearance, ostial obstruction after viral rhinitis, usual bacterial organisms, mechanisms of facial pain and hyposmia, chronic rhinosinusitis as type 2 mucosal inflammation with links to asthma and aspirin sensitivity, routes of orbital and intracranial spread, and risk factors for sinonasal tumour. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "ENT-RS-020", text: "Acute rhinosinusitis is diagnosed clinically without imaging; no antibiotic for symptoms of 10 days or less; beyond 10 days consider a high-dose intranasal corticosteroid for two weeks from age 12 or a back-up antibiotic; phenoxymethylpenicillin first choice, co-amoxiclav if systemically very unwell, doxycycline or clarithromycin in penicillin allergy; chronic rhinosinusitis is 12 weeks or more and is treated with saline irrigation and intranasal corticosteroid, with ENT referral after about three months without control; endoscopy, CT and biopsy in specialist care; emergency admission for orbital or intracranial features; urgent suspected cancer referral for unilateral features. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "ENT-RS-001", text: "NG79 (acute sinusitis): usual course 2 to 3 weeks; no antibiotic for symptoms of 10 days or less. Around 10 days or more without improvement: consider a high-dose nasal corticosteroid for 14 days (12 and over) and no antibiotic or a back-up antibiotic (use if no improvement within 7 days or worse). Systemically very unwell or high risk: immediate antibiotic; refer to hospital for severe systemic infection or intraorbital, periorbital or intracranial complications. Adults: phenoxymethylpenicillin 5 days first choice; co-amoxiclav if very unwell or high risk; doxycycline or clarithromycin if allergic (erythromycin in pregnancy). Paracetamol or ibuprofen; little evidence for saline or decongestants.", source: "nice-ng79", locator: "Recommendations 1.1.1 to 1.1.9, 1.2.1 (table 1), 1.3.1 to 1.3.3", review: "unreviewed" },
+    { id: "ENT-RS-020", text: "Chronic rhinosinusitis and nasal polyps (outside NG79): endoscopy, CT, saline irrigation, intranasal steroids, surgery, biologics; urgent cancer referral features. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

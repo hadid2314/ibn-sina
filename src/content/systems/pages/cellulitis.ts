@@ -165,7 +165,7 @@ export const cellulitis: TopicPage = {
       { test: "Full blood count, CRP, urea and electrolytes, glucose (if unwell or comorbid)", shows: "Inflammatory response, renal function and unrecognised or uncontrolled diabetes.", node: "bloods", claims: ["SK-CEL-020"] },
     ],
     confirmatory: [
-      { test: "Swab of any open wound or exudate; blood cultures if systemically unwell", shows: "An organism and sensitivities in a minority; guides treatment if there is no response.", node: "entry", claims: ["SK-CEL-020"] },
+      { test: "Consider a swab only if the skin is broken and there is a penetrating injury, water exposure or infection acquired abroad (or no improvement); blood cultures if systemically unwell", shows: "An organism and sensitivities in a minority; guides treatment if there is no response.", node: "entry", claims: ["SK-CEL-001","SK-CEL-020"] },
       { test: "Venous duplex ultrasound if deep vein thrombosis cannot be excluded", shows: "Separates the main mimic of a unilateral swollen, tender leg.", node: "redhot", claims: ["SK-CEL-020"] },
     ],
     definitive: [
@@ -175,19 +175,19 @@ export const cellulitis: TopicPage = {
   management: {
     immediate: [
       { action: "Assess for sepsis and necrotising infection; if present, give IV antibiotics and fluids and involve surgeons urgently", claims: ["SK-CEL-020"] },
-      { action: "Admit for IV antibiotics if systemically unwell, rapidly spreading, unable to take oral treatment, or with facial or periorbital involvement", claims: ["SK-CEL-020"] },
+      { action: "Refer to hospital for sepsis or suspected orbital cellulitis, osteomyelitis, septic arthritis or necrotising fasciitis; consider referral if severely unwell, near the eyes or nose, or uncommon pathogens are possible. Review IV antibiotics by 48 hours and switch to oral when possible", claims: ["SK-CEL-001"] },
     ],
     firstLine: [
-      { action: "Oral flucloxacillin for mild to moderate cellulitis; clarithromycin or doxycycline if penicillin-allergic (erythromycin in pregnancy)", claims: ["SK-CEL-020"] },
-      { action: "Elevate the limb, give analgesia and keep the patient hydrated; review if the redness extends beyond the marked line or the patient becomes more unwell", claims: ["SK-CEL-020"] },
+      { action: "Oral flucloxacillin for 5 to 7 days; clarithromycin or doxycycline if penicillin-allergic (erythromycin in pregnancy); co-amoxiclav for 7 days near the eyes or nose", claims: ["SK-CEL-001"] },
+      { action: "Elevate the limb, give analgesia and keep the patient hydrated; consider marking the edge (harder to see on darker skin); reassess if worse, not improving in 2 to 3 days, pain out of proportion or spreading", claims: ["SK-CEL-001","SK-CEL-020"] },
     ],
     definitive: [
-      { action: "Treat the portal of entry (antifungal for tinea pedis, wound and ulcer care) and manage oedema with skin care and compression once the acute episode has settled", claims: ["SK-CEL-020"] },
+      { action: "Treat the portal of entry (antifungal for tinea pedis, wound and ulcer care) and manage oedema with skin care and compression once the acute episode has settled", claims: ["SK-CEL-001","SK-CEL-020"] },
       { action: "Drain any abscess; optimise diabetes control and weight", claims: ["SK-CEL-020"] },
     ],
     escalation: [
-      { action: "No improvement after two to three days: check adherence, reconsider the diagnosis, look for an abscess or resistant organism such as meticillin-resistant Staphylococcus aureus (MRSA), and seek microbiology advice", claims: ["SK-CEL-020"] },
-      { action: "Frequent recurrences despite treating risk factors: specialist advice on prophylactic antibiotics", claims: ["SK-CEL-020"] },
+      { action: "No improvement after two to three days: check adherence, reconsider the diagnosis, look for an abscess or resistant organism such as meticillin-resistant Staphylococcus aureus (MRSA), and seek microbiology advice", claims: ["SK-CEL-001","SK-CEL-020"] },
+      { action: "No routine antibiotic prophylaxis; specialists may consider a trial after at least 2 treated episodes in 12 months", claims: ["SK-CEL-001"] },
     ],
   },
   reasoning: [
@@ -296,9 +296,10 @@ export const cellulitis: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng141, S.ukGuidance, S.textbook],
   claims: [
     { id: "SK-CEL-010", text: "Skin barrier and lymphatic function; portals of entry and risk factors; streptococcal and staphylococcal causation; spread through dermis and subcutis; acute inflammation and its clinical signs; distinction from erysipelas, venous eczema and necrotising fasciitis; lymphatic damage and recurrence; low culture yield. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "SK-CEL-020", text: "Clinical diagnosis with marking of the erythema and severity assessment; bloods and cultures when unwell; swab of broken skin; duplex ultrasound to exclude deep vein thrombosis; urgent surgical exploration for suspected necrotising fasciitis; flucloxacillin first line with clarithromycin, doxycycline or erythromycin alternatives; IV treatment and admission for severe, facial or periorbital infection; elevation, treatment of the portal of entry, review of non-response and specialist advice on prophylaxis for recurrent episodes. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "SK-CEL-001", text: "NG141: exclude mimics (immunisation or bite reactions, venous insufficiency); consider a swab only if skin is broken with penetrating injury, water exposure or infection acquired abroad; consider marking the edge. Offer an antibiotic, orally unless unable or severely unwell; review IV by 48 hours. Adults: flucloxacillin 5 to 7 days; clarithromycin, doxycycline or (in pregnancy) erythromycin if allergic; near the eyes or nose co-amoxiclav 7 days. Manage predisposing conditions (diabetes, venous insufficiency, eczema, oedema). Reassess if worse, not improving in 2 to 3 days, systemically very unwell, disproportionate pain or spreading. Refer to hospital for orbital cellulitis, osteomyelitis, septic arthritis, necrotising fasciitis or sepsis. No routine prophylaxis; specialists may consider it after 2 or more treated episodes in 12 months.", source: "nice-ng141", locator: "Recommendations 1.1.1 to 1.1.14, 1.2.1 (table 1), 1.3.1, 1.3.2", review: "unreviewed" },
+    { id: "SK-CEL-020", text: "Blood tests and blood cultures; duplex for DVT; surgical exploration for necrotising fasciitis; elevation, analgesia and compression; abscess drainage; MRSA. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
