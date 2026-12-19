@@ -12,13 +12,13 @@ export const cryptorchidism: TopicPage = {
       "At his 6 to 8 week check a baby boy born at 35 weeks has a normal-looking penis and a well-formed left side of the scrotum containing a testis. The right side of the scrotum is small and empty. With warm hands the doctor feels a soft oval lump in the right groin that cannot be brought down into the scrotum.",
     question: "Where did this testis start its journey, and why does it matter if it stays where it is?",
     reveal:
-      "A unilateral undescended testis, arrested in the inguinal canal. Testes form high on the back wall of the abdomen and normally reach the scrotum before birth; prematurity makes arrest more likely. Some descend in the first few months, so he is re-examined at 3 months. If the testis is still not in the scrotum he is referred to a paediatric surgeon for orchidopexy around his first birthday, to protect fertility, lower and make detectable the later risk of cancer, and reduce the risk of torsion.",
+      "A unilateral undescended testis, arrested in the inguinal canal. Testes form high on the back wall of the abdomen and normally reach the scrotum before birth; prematurity makes arrest more likely. Some descend in the first few months, so he is re-examined at 6 to 8 weeks and again at 4 to 5 months. If the testis is still not in the scrotum he is referred to a paediatric surgeon for orchidopexy around his first birthday, to protect fertility, lower and make detectable the later risk of cancer, and reduce the risk of torsion.",
   },
   summary: {
     beginner:
       "Before a boy is born his testicles move from inside the tummy down into the scrotum. Sometimes one or both stop on the way. Many come down by themselves in the first few months. If not, a small operation fixes the testicle in the scrotum, because a testicle left too warm inside the body makes fewer sperm later and has a higher chance of cancer.",
     student:
-      "Cryptorchidism is a testis that is not in the scrotum and cannot be brought there: it lies along the normal line of descent (abdominal, inguinal or high scrotal). It affects a few per cent of term boys and many more preterm boys; some descend spontaneously in the first 3 months, few after that. Distinguish a retractile testis (can be brought to the base of the scrotum and stays; normal) and an ectopic testis (off the line of descent). Risks are subfertility, germ cell tumour, torsion and an associated inguinal hernia. Unilateral: re-examine and refer if still undescended at 3 months, with orchidopexy around 6 to 18 months of age. Bilateral impalpable testes, or undescended testis with hypospadias, need urgent senior review for a difference of sex development (DSD), including congenital adrenal hyperplasia.",
+      "Cryptorchidism is a testis that is not in the scrotum and cannot be brought there: it lies along the normal line of descent (abdominal, inguinal or high scrotal). It affects a few per cent of term boys and many more preterm boys; some descend spontaneously in the first 3 months, few after that. Distinguish a retractile testis (can be brought to the base of the scrotum and stays; normal) and an ectopic testis (off the line of descent). Risks are subfertility, germ cell tumour, torsion and an associated inguinal hernia. Unilateral: re-examine and refer if still undescended at 4 to 5 months, with orchidopexy around 6 to 18 months of age. Bilateral impalpable testes, or undescended testis with hypospadias, need urgent senior review for a difference of sex development (DSD), including congenital adrenal hyperplasia.",
     advanced:
       "Descent has a transabdominal phase, driven by insulin-like peptide 3 acting on the gubernaculum with regression of the cranial suspensory ligament, and an androgen-dependent inguinoscrotal phase. Germ cell maturation in the first year (transformation of gonocytes) is impaired at core temperature, which is the rationale for early surgery. Orchidopexy improves fertility potential and lowers, but does not abolish, tumour risk, and the contralateral descended testis also carries a small excess risk, which suggests a shared developmental abnormality rather than position alone.",
   },
@@ -31,7 +31,7 @@ export const cryptorchidism: TopicPage = {
   keyPoints: [
     "Undescended: on the line of descent and cannot be brought into the scrotum. Retractile: comes down and stays; normal variant.",
     "Commoner in preterm and low birthweight boys; spontaneous descent is unlikely after 3 months.",
-    "Still undescended at 3 months: refer to paediatric surgery; orchidopexy around 6 to 18 months.",
+    "Still undescended at 4 to 5 months: refer to be seen by 6 months; orchidopexy around 6 to 18 months.",
     "Bilateral impalpable testes in a newborn: urgent senior review for a difference of sex development and congenital adrenal hyperplasia.",
     "Risks: subfertility, testicular cancer, torsion, inguinal hernia. Surgery lowers but does not remove the cancer risk.",
   ],
@@ -131,7 +131,7 @@ export const cryptorchidism: TopicPage = {
     { label: "Risk factors", items: ["Prematurity", "Low birthweight", "Family history", "Hypospadias or other genital anomaly"] },
     { label: "Complications", items: ["Subfertility", "Germ cell tumour", "Torsion", "Inguinal hernia", "Psychological effects"] },
     { label: "Red flags", items: ["Bilateral impalpable testes", "Hypospadias with undescended testis", "Ambiguous genitalia", "Vomiting or collapse in the first weeks"] },
-    { label: "Management", items: ["Re-examine at 6 to 8 weeks and 3 months", "Referral to paediatric surgery", "Orchidopexy", "Laparoscopy if impalpable", "Self-examination after puberty"] },
+    { label: "Management", items: ["Re-examine at 6 to 8 weeks and 4 to 5 months", "Referral to paediatric surgery", "Orchidopexy", "Laparoscopy if impalpable", "Self-examination after puberty"] },
   ],
   presentation: {
     symptoms: [
@@ -143,7 +143,7 @@ export const cryptorchidism: TopicPage = {
     signs: [
       { text: "Empty, small hemiscrotum; testis palpable in the groin and cannot be brought to the base of the scrotum", node: "empty", claims: ["PAED-CRY-010"] },
       { text: "Retractile testis: can be gently brought to the base of the scrotum and stays there without tension", node: "empty" },
-      { text: "Bilateral impalpable testes, hypospadias or ambiguous genitalia: possible difference of sex development", node: "arrest", presents: ["congenital-abnormalities"], claims: ["PAED-CRY-020"] },
+      { text: "Bilateral impalpable testes, hypospadias or ambiguous genitalia: possible difference of sex development", node: "arrest", presents: ["congenital-abnormalities"], claims: ["PAED-CRY-001"] },
     ],
     labs: [
       { text: "None needed for a unilateral palpable undescended testis", node: "empty", claims: ["PAED-CRY-020"] },
@@ -159,11 +159,11 @@ export const cryptorchidism: TopicPage = {
           student: "Sweep from the anterior superior iliac spine along the inguinal canal towards the scrotum. Record the position of each testis, whether it reaches the base of the scrotum and stays, and look for hypospadias and hernia. The diagnosis is clinical.",
         },
         node: "empty",
-        claims: ["PAED-CRY-020"],
+        claims: ["PAED-CRY-001"],
       },
     ],
     confirmatory: [
-      { test: "Re-examination at the 6 to 8 week check and again at about 3 months", shows: "Identifies testes that have descended spontaneously. Ultrasound is not routinely helpful: it does not reliably find or exclude an intra-abdominal testis and should not delay referral.", node: "arrest", claims: ["PAED-CRY-020"] },
+      { test: "Re-examination at the 6 to 8 week check and again at 4 to 5 months", shows: "Identifies testes that have descended spontaneously. Ultrasound is not routinely helpful: it does not reliably find or exclude an intra-abdominal testis and should not delay referral.", node: "arrest", claims: ["PAED-CRY-001"] },
       { test: "Bilateral impalpable testes or genital anomaly: urgent karyotype, 17-hydroxyprogesterone, electrolytes and glucose under senior paediatric and endocrine guidance", shows: "Looks for a difference of sex development; a virilised baby with congenital adrenal hyperplasia can have a salt-losing crisis in the first weeks.", node: "arrest", claims: ["PAED-CRY-020"] },
     ],
     definitive: [
@@ -172,13 +172,13 @@ export const cryptorchidism: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Bilateral impalpable testes at birth, or undescended testis with hypospadias or ambiguous genitalia: senior paediatric review within 24 hours; do not assign this as simple cryptorchidism", claims: ["PAED-CRY-020"] },
+      { action: "Bilateral impalpable testes at birth, or undescended testis with hypospadias or ambiguous genitalia: senior paediatric review within 24 hours; do not assign this as simple cryptorchidism", claims: ["PAED-CRY-001"] },
       { action: "Acutely painful groin swelling with an empty hemiscrotum: emergency surgical referral for possible torsion or incarcerated hernia", claims: ["PAED-CRY-020"] },
     ],
     firstLine: [
-      { action: "Unilateral undescended testis at birth: explain, re-examine at 6 to 8 weeks and at about 3 months", claims: ["PAED-CRY-020"] },
-      { action: "Still undescended at 3 months: refer to a paediatric surgeon or urologist, to be seen by about 6 months of age", claims: ["PAED-CRY-020"] },
-      { action: "Retractile testis: reassure and re-examine yearly through childhood, because some ascend later", claims: ["PAED-CRY-020"] },
+      { action: "Unilateral undescended testis at birth: explain, re-examine at 6 to 8 weeks and at 4 to 5 months", claims: ["PAED-CRY-001"] },
+      { action: "Still undescended at 4 to 5 months: refer to a paediatric surgeon or urologist, to be seen by 6 months of age", claims: ["PAED-CRY-001"] },
+      { action: "Retractile testis: reassure and re-examine yearly through childhood, because some ascend later", claims: ["PAED-CRY-001"] },
     ],
     definitive: [
       { action: "Orchidopexy around 6 to 18 months of age: the testis is mobilised, any hernia repaired and the testis fixed in a scrotal pouch", detail: { beginner: "A day-case operation brings the testicle down and stitches it into place.", student: "Early surgery aims to preserve germ cells, reduce torsion and tumour risk and allow later self-examination. Hormonal treatment to induce descent is not standard UK practice." }, claims: ["PAED-CRY-020"] },
@@ -186,7 +186,7 @@ export const cryptorchidism: TopicPage = {
     ],
     escalation: [
       { action: "Atrophic or abnormal testis, or first presentation after puberty with a normal contralateral testis: orchidectomy is considered because of tumour risk and little fertility benefit", claims: ["PAED-CRY-020"] },
-      { action: "Long term: teach testicular self-examination from puberty; fertility assessment if needed", claims: ["PAED-CRY-020"] },
+      { action: "Long term: teach testicular self-examination from puberty; fertility assessment if needed", claims: ["PAED-CRY-001"] },
     ],
   },
   reasoning: [
@@ -223,7 +223,7 @@ export const cryptorchidism: TopicPage = {
     },
     q3: {
       kind: "management",
-      stem: "A term boy had a left undescended testis at birth. At 3 months the left testis is palpable in the inguinal canal and cannot be brought into the scrotum. The right testis and penis are normal.",
+      stem: "A term boy had a left undescended testis at birth. At 5 months the left testis is palpable in the inguinal canal and cannot be brought into the scrotum. The right testis and penis are normal.",
       lead: "What is the most appropriate next step?",
       options: [
         { text: "Refer to a paediatric surgeon", why: "Correct. Spontaneous descent is unlikely after 3 months and surgery is planned for around the first birthday." },
@@ -233,8 +233,8 @@ export const cryptorchidism: TopicPage = {
         { text: "Reassure that it is a retractile testis", why: "A retractile testis can be brought to the base of the scrotum.", errorType: "discrimination" },
       ],
       correct: 0,
-      explanation: "Persisting at 3 months means referral, with orchidopexy around 6 to 18 months.",
-      rule: "Not down by 3 months: refer.",
+      explanation: "Persisting at 4 to 5 months means referral, to be seen by 6 months, with orchidopexy around 6 to 18 months.",
+      rule: "Not down by 4 to 5 months: refer.",
     },
     q4: {
       kind: "investigation",
@@ -295,9 +295,10 @@ export const cryptorchidism: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksUndescended, S.ukGuidance, S.textbook],
   claims: [
     { id: "PAED-CRY-010", text: "Embryology and phases of testicular descent, the processus vaginalis, scrotal temperature and spermatogenesis, risk factors for cryptorchidism, the distinction between undescended, retractile, ectopic and absent testes, consequences for germ cells and fertility, the association with germ cell tumour, torsion and inguinal hernia, and hypotheses about the origin of tumour risk. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "PAED-CRY-020", text: "Clinical diagnosis without routine imaging; re-examination at 6 to 8 weeks and 3 months with referral to paediatric surgery if still undescended at 3 months; orchidopexy around 6 to 18 months of age; laparoscopy for an impalpable testis; yearly review of retractile testes; urgent senior review within 24 hours with karyotype and 17-hydroxyprogesterone for bilateral impalpable testes or associated genital anomaly; emergency referral for a painful groin swelling; orchidectomy considered for atrophic testes or late presentation; self-examination advice. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "PAED-CRY-001", text: "Undescended testes are checked at the newborn and 6 to 8 week examinations. Bilateral impalpable testes or a suspected difference of sex development at birth: urgent senior paediatric referral within 24 hours; bilateral impalpable at 6 to 8 weeks: seen within 48 hours. A palpable but undescended testis is re-examined at 6 to 8 weeks and at 4 to 5 months; if still undescended, refer to paediatric surgery or urology to be seen by 6 months. Retractile testes: yearly review until after puberty because of ascent risk. Teach testicular self-examination from puberty. Up to 30% are bilateral and about 80% are palpable.", source: "nice-cks-undescended-testes", locator: "Summary", review: "unreviewed" },
+    { id: "PAED-CRY-020", text: "Orchidopexy around 6 to 18 months of age; laparoscopy for an impalpable testis; karyotype and 17-hydroxyprogesterone for bilateral impalpable testes; emergency referral for a painful groin swelling; orchidectomy considered for an atrophic testis or after puberty; spontaneous descent unlikely after the first few months. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

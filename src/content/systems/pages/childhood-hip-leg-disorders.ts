@@ -196,14 +196,14 @@ export const childhoodHipLegDisorders: TopicPage = {
           student: "Loss of internal rotation is the most sensitive sign of hip disease. Fever with refusal to bear weight suggests septic arthritis and needs same-day assessment.",
         },
         node: "exam",
-        claims: ["PAED-HIP-020"],
+        claims: ["PAED-HIP-001"],
       },
       { test: "Newborn and 6 to 8 week physical examination of the hips, with a record of risk factors", shows: "Instability, limited abduction or leg-length difference prompts ultrasound and orthopaedic referral.", node: "ddh", claims: ["PAED-HIP-020"] },
       { test: "Full blood count, C-reactive protein and blood culture when infection is possible", shows: "Raised inflammatory markers support septic arthritis or osteomyelitis; normal results fit a mechanical hip disorder.", node: "imaging", claims: ["PAED-HIP-020"] },
     ],
     confirmatory: [
       { test: "Hip ultrasound in early infancy for an abnormal examination or risk factors such as breech presentation or a first-degree family history", shows: "Shallow acetabulum and poor coverage, subluxation or dislocation of the cartilaginous head.", node: "imaging", claims: ["PAED-HIP-020"] },
-      { test: "X-ray of the pelvis, anteroposterior and frog-leg lateral views of both hips", shows: "Perthes: dense, flattened or fragmented epiphysis. SUFE: posterior-inferior displacement of the epiphysis, sometimes visible only on the lateral view. Both hips are imaged because disease can be bilateral.", node: "imaging", claims: ["PAED-HIP-020"] },
+      { test: "X-ray of the pelvis, anteroposterior and frog-leg lateral views of both hips", shows: "Perthes: dense, flattened or fragmented epiphysis. SUFE: posterior-inferior displacement of the epiphysis, sometimes visible only on the lateral view. Both hips are imaged because disease can be bilateral.", node: "imaging", claims: ["PAED-HIP-001", "PAED-HIP-020"] },
     ],
     definitive: [
       { test: "MRI of the hips when X-rays are normal but symptoms persist", shows: "Early avascular change in Perthes disease or a pre-slip, and excludes infection or tumour.", node: "perthes", claims: ["PAED-HIP-020"] },
@@ -212,8 +212,8 @@ export const childhoodHipLegDisorders: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Suspected SUFE: stop weight-bearing at once (crutches, wheelchair or trolley), analgesia, X-rays and same-day orthopaedic referral; do not try to manipulate the hip", claims: ["PAED-HIP-020"] },
-      { action: "Fever, a child who will not bear weight or a hip held rigidly: same-day hospital assessment for septic arthritis", claims: ["PAED-HIP-020"] },
+      { action: "Suspected SUFE: stop weight-bearing at once (crutches, wheelchair or trolley), analgesia, X-rays and same-day orthopaedic referral; do not try to manipulate the hip", claims: ["PAED-HIP-001", "PAED-HIP-020"] },
+      { action: "Fever, a child who will not bear weight or a hip held rigidly: same-day hospital assessment for septic arthritis", claims: ["PAED-HIP-001"] },
     ],
     firstLine: [
       { action: "DDH in young infants: Pavlik harness holding the hips flexed and abducted, worn continuously for several weeks with ultrasound monitoring by the orthopaedic team", claims: ["PAED-HIP-020"] },
@@ -337,9 +337,10 @@ export const childhoodHipLegDisorders: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksLimp, S.ukGuidance, S.textbook],
   claims: [
     { id: "PAED-HIP-010", text: "Development of the hip, the physis and the blood supply of the capital femoral epiphysis; risk factors, pathology and signs of developmental dysplasia of the hip; idiopathic avascular necrosis and stages of Perthes disease; mechanics, associations and stability classification of slipped upper femoral epiphysis; referred knee pain; radiological features; avascular necrosis and early osteoarthritis as complications; differential diagnosis of the limping child; limits of screening by examination. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "PAED-HIP-001", text: "A child with a limp and fever or red flags (inability to bear weight, a red, swollen or stiff joint, night pain, systemic symptoms) needs urgent specialist assessment; so does a child under 3 years, in whom septic arthritis is commoner than transient synovitis, and a child over 9 with painful or restricted hip movement, especially internal rotation, to exclude slipped upper femoral epiphysis. X-ray for trauma or focal bony tenderness; persistent limp with a normal X-ray goes to paediatric orthopaedics or rheumatology.", source: "nice-cks-acute-childhood-limp", locator: "Summary (limp)", review: "unreviewed" },
     { id: "PAED-HIP-020", text: "Newborn and 6 to 8 week hip examination with selective ultrasound for abnormal findings, breech presentation or family history; hip examination, inflammatory markers and same-day assessment when septic arthritis is possible; anteroposterior and frog-leg lateral X-rays of both hips, MRI and endocrine tests in selected cases; Pavlik harness, reduction with spica cast and osteotomy for DDH; conservative care and containment surgery for Perthes disease; non-weight-bearing, same-day referral and in situ fixation for SUFE with attention to the opposite hip. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

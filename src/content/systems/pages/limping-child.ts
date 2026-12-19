@@ -127,7 +127,7 @@ export const limpingChild: TopicPage = {
       label: "Night pain, weight loss, pallor, bruising or an unexplained injury",
       from: [{ id: "injury", verb: "is suggested by", type: "reveals" }],
       why: "Night pain and systemic symptoms suggest malignancy; pallor, bruising and bone pain suggest leukaemia; an injury with no or a changing explanation, a delay in seeking help, or other bruises suggest non-accidental injury.",
-      claims: ["PDP-LMP-010", "PDP-LMP-020"],
+      claims: ["PDP-LMP-010", "PDP-LMP-001"],
     },
     {
       id: "damage",
@@ -152,11 +152,11 @@ export const limpingChild: TopicPage = {
   ],
   presentation: {
     symptoms: [
-      { text: "Fever, unwell, refusing to walk or move the leg", node: "infection", presents: ["fever"], claims: ["PDP-LMP-020"] },
+      { text: "Fever, unwell, refusing to walk or move the leg", node: "infection", presents: ["fever"], claims: ["PDP-LMP-001"] },
       { text: "Limp after a recent cold in a well child who will still bear some weight", node: "synovitis" },
       { text: "Painless or knee-related limp over weeks", node: "structure", presents: ["abnormal-gait"] },
       { text: "Night pain, weight loss, tiredness or bruising", node: "redflag", presents: ["bone-pain", "weight-loss", "bruising"] },
-      { text: "Injury with an absent or inconsistent explanation", node: "redflag", presents: ["child-abuse-and-neglect"], claims: ["PDP-LMP-020"] },
+      { text: "Injury with an absent or inconsistent explanation", node: "redflag", presents: ["child-abuse-and-neglect"], claims: ["PDP-LMP-001"] },
     ],
     signs: [
       { text: "Hip held flexed and externally rotated, pain on any movement", node: "hipsign", presents: ["joint-pain-swelling-stiffness-acute-and-chronic"] },
@@ -186,7 +186,7 @@ export const limpingChild: TopicPage = {
     ],
     confirmatory: [
       { test: "Hip ultrasound", shows: "Shows an effusion; cannot say whether it is infected.", node: "tests", claims: ["PDP-LMP-020"] },
-      { test: "X-ray of the affected area: hips anteroposterior and frog-leg lateral for suspected Perthes or SUFE", shows: "Fractures, femoral head flattening or fragmentation, epiphyseal slip; often normal in early infection.", node: "tests", claims: ["PDP-LMP-020"] },
+      { test: "X-ray of the affected area: hips anteroposterior and frog-leg lateral for suspected Perthes or SUFE", shows: "Fractures, femoral head flattening or fragmentation, epiphyseal slip; often normal in early infection.", node: "tests", claims: ["PDP-LMP-001", "PDP-LMP-020"] },
     ],
     definitive: [
       { test: "Joint aspiration by the orthopaedic team, with Gram stain and culture", shows: "Pus or organisms confirm septic arthritis.", node: "infection", claims: ["PDP-LMP-020"] },
@@ -195,19 +195,19 @@ export const limpingChild: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Febrile, unwell or unable to bear weight: same-day paediatric and orthopaedic assessment; ABCDE and sepsis assessment; analgesia", claims: ["PDP-LMP-020"] },
+      { action: "Febrile, unwell or unable to bear weight: same-day paediatric and orthopaedic assessment; ABCDE and sepsis assessment; analgesia", claims: ["PDP-LMP-001"] },
     ],
     firstLine: [
       { action: "Suspected septic arthritis: urgent aspiration and surgical washout, with intravenous antibiotics after cultures are taken", claims: ["PDP-LMP-020"] },
-      { action: "Well, afebrile school-age child with a likely transient synovitis: rest, simple analgesia such as ibuprofen, review within a few days and clear safety-netting advice to return if fever or worsening pain", claims: ["PDP-LMP-020"] },
+      { action: "Well, afebrile school-age child with a likely transient synovitis: rest, simple analgesia such as ibuprofen, review 1 week from onset to confirm it has settled, and advice to go to the emergency department at once if fever develops, symptoms worsen, the child becomes unwell or cannot bear weight", claims: ["PDP-LMP-001"] },
     ],
     definitive: [
       { action: "SUFE: non-weight bearing and urgent orthopaedic surgery to fix the epiphysis; Perthes and DDH: orthopaedic follow-up and treatment by age and severity", claims: ["PDP-LMP-020"] },
       { action: "Osteomyelitis: prolonged antibiotics guided by cultures, with surgery for collections", claims: ["PDP-LMP-020"] },
     ],
     escalation: [
-      { action: "Suspected non-accidental injury: follow local safeguarding procedures and involve the senior paediatrician; abnormal blood film: urgent haematology-oncology referral", claims: ["PDP-LMP-020"] },
-      { action: "Limp not settling within about a week, or recurring: review and investigate further", claims: ["PDP-LMP-020"] },
+      { action: "Suspected non-accidental injury: follow local safeguarding procedures and involve the senior paediatrician; abnormal blood film: urgent haematology-oncology referral", claims: ["PDP-LMP-001"] },
+      { action: "Limp not improving within 48 hours, worsening or not resolving: urgent hospital assessment; limp on several occasions or persisting with a normal X-ray: specialist referral (paediatric orthopaedics or rheumatology)", claims: ["PDP-LMP-001"] },
     ],
   },
   reasoning: [
@@ -277,7 +277,7 @@ export const limpingChild: TopicPage = {
       stem: "A 6-year-old boy has a mild limp two days after a cold. He is afebrile, playing and bearing weight, with slightly reduced hip rotation. Observations are normal.",
       lead: "What is the most appropriate management?",
       options: [
-        { text: "Simple analgesia, rest, review within a few days and safety-netting advice", why: "Correct. A well, afebrile child of this age with a likely transient synovitis." },
+        { text: "Simple analgesia, rest, review at 1 week and safety-netting advice", why: "Correct. A well, afebrile child of this age with a likely transient synovitis." },
         { text: "Urgent joint aspiration", why: "Not indicated in a well, afebrile child bearing weight.", errorType: "threshold" },
         { text: "Intravenous antibiotics", why: "No features of infection.", errorType: "threshold" },
         { text: "MRI of the hips today", why: "Reserved for persisting or atypical cases.", errorType: "sequencing" },
@@ -317,9 +317,10 @@ export const limpingChild: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksLimp, S.ukGuidance, S.textbook],
   claims: [
     { id: "PDP-LMP-010", text: "Requirements for normal gait; mechanisms and age distribution of septic arthritis, osteomyelitis, transient synovitis, juvenile idiopathic arthritis, Perthes disease, slipped upper femoral epiphysis, developmental dysplasia of the hip, fractures including non-accidental injury and malignancy; examination findings that separate them; referred hip pain; complications; and the debate about the cause of transient synovitis. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "PDP-LMP-020", text: "Red flags in the limping child (fever, refusal to bear weight, age under 3, night pain, systemic symptoms, unexplained injury) and same-day assessment; blood count, film, CRP, ESR and cultures; hip ultrasound and X-ray including a frog-leg lateral; orthopaedic aspiration and washout with intravenous antibiotics after cultures for septic arthritis; MRI and skeletal survey where indicated; analgesia, rest, review and safety-netting for transient synovitis; surgical fixation for SUFE; safeguarding and haematology referral; further investigation of a persisting limp. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "PDP-LMP-001", text: "Red flags in a limping child: night pain, a red swollen or stiff joint, weight loss, fever, night sweats or fatigue, unexplained rash or bruising, morning stiffness, inability to bear weight, severe pain after trauma, a palpable mass. Urgent specialist assessment for fever or red flags, possible maltreatment, age under 3 years (transient synovitis is rare, septic arthritis commoner) or age over 9 with painful or restricted hip movement (possible SUFE). Transient synovitis is managed in primary care with rest, analgesia and safety-netting; if improving within 48 hours, review at 1 week; worsening or not resolving needs urgent hospital assessment. X-ray for trauma or focal bony tenderness; persistent limp with a normal X-ray goes to paediatric orthopaedics or rheumatology.", source: "nice-cks-acute-childhood-limp", locator: "Summary", review: "unreviewed" },
+    { id: "PDP-LMP-020", text: "Blood count, film, CRP, ESR and blood cultures; hip ultrasound; joint aspiration and washout for septic arthritis; MRI for osteomyelitis, early Perthes or tumour; skeletal survey for suspected non-accidental injury; SUFE fixation; prolonged antibiotics for osteomyelitis. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

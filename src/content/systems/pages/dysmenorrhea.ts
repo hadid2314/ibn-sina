@@ -20,7 +20,7 @@ export const dysmenorrhea: TopicPage = {
     beginner:
       "Period pain is very common. In most young people it comes from chemicals called prostaglandins that make the womb squeeze hard. This is primary dysmenorrhoea and responds to anti-inflammatory painkillers. Pain that gets worse over the years, starts later in life, or comes with pain during sex, bleeding between periods or difficulty getting pregnant can mean an underlying condition such as endometriosis.",
     student:
-      "Primary dysmenorrhoea: cramping lower abdominal pain at menstruation without pelvic pathology, usually starting within a few years of menarche once cycles are ovulatory. Mechanism: progesterone withdrawal releases endometrial prostaglandin F2-alpha (PGF2a), causing high-pressure myometrial contractions and ischaemia. Secondary dysmenorrhoea is due to pathology: endometriosis (cyclical pain, deep dyspareunia, dyschezia, subfertility), adenomyosis (heavy painful periods, bulky tender uterus, often in older parous women), pelvic inflammatory disease (PID), fibroids, or an intrauterine device. Treat primary dysmenorrhoea with an NSAID, then hormonal contraception. Suspect secondary disease when there are red flags, examination abnormalities or treatment fails.",
+      "Primary dysmenorrhoea: cramping lower abdominal pain at menstruation without pelvic pathology, usually starting within a few years of menarche once cycles are ovulatory. Mechanism: progesterone withdrawal releases endometrial prostaglandin F2-alpha (PGF2a), causing high-pressure myometrial contractions and ischaemia. Secondary dysmenorrhoea is due to pathology: endometriosis (cyclical pain, deep dyspareunia, dyschezia, subfertility), adenomyosis (heavy painful periods, bulky tender uterus, often in older parous women), pelvic inflammatory disease (PID), fibroids, or an intrauterine device. Treat primary dysmenorrhoea with an NSAID and/or paracetamol, or hormonal contraception if she does not want to conceive. Suspect secondary disease when there are red flags, examination abnormalities or treatment fails.",
     advanced:
       "Endometriosis pain correlates poorly with the visible extent of disease: deep infiltrating lesions with nerve involvement and central sensitisation can produce severe pain with small lesions, while extensive superficial disease may be painless. Diagnosis is often delayed because period pain is normalised. A normal transvaginal ultrasound does not exclude endometriosis, so many women are treated empirically with hormones without surgical confirmation.",
   },
@@ -33,7 +33,7 @@ export const dysmenorrhea: TopicPage = {
   keyPoints: [
     "Primary dysmenorrhoea: pain with bleeding, starting near menarche, normal examination.",
     "Mechanism: excess prostaglandin causes strong contractions and uterine ischaemia.",
-    "First line: an NSAID; second line: hormonal contraception.",
+    "First line: an NSAID and/or paracetamol, or hormonal contraception if she does not wish to conceive.",
     "Red flags for secondary causes: progressive pain, deep dyspareunia, intermenstrual or postcoital bleeding, subfertility, pelvic mass, fever or discharge.",
     "A normal ultrasound does not exclude endometriosis.",
   ],
@@ -147,7 +147,7 @@ export const dysmenorrhea: TopicPage = {
   ],
   presentation: {
     symptoms: [
-      { text: "Cramping pain with bleeding, starting near menarche", node: "cramp", claims: ["GYP-DYS-020"] },
+      { text: "Cramping pain with bleeding, starting near menarche", node: "cramp", claims: ["GYP-DYS-001"] },
       { text: "Nausea, diarrhoea, headache during periods", node: "primary", presents: ["nausea", "diarrhoea"] },
       { text: "Progressive pain, pain before periods, deep pain during sex, pain on opening bowels", node: "endo", presents: ["painful-sexual-intercourse", "pelvic-pain"] },
       { text: "Heavy painful periods in a woman in her 40s", node: "adeno", presents: ["abnormal-vaginal-bleeding"] },
@@ -174,7 +174,7 @@ export const dysmenorrhea: TopicPage = {
           student: "A typical history in an adolescent with normal abdominal examination needs no further tests before a trial of NSAIDs. Pelvic examination when sexually active or red flags are present.",
         },
         node: "cramp",
-        claims: ["GYP-DYS-020"],
+        claims: ["GYP-DYS-001"],
       },
       { test: "Swabs for chlamydia and gonorrhoea if at risk of STI", shows: "Supports pelvic inflammatory disease.", node: "other", claims: ["GYP-DYS-020"] },
     ],
@@ -187,18 +187,18 @@ export const dysmenorrhea: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Severe pain with fever, peritonism or a positive pregnancy test: assess same day for PID, ovarian torsion or ectopic pregnancy", claims: ["GYP-DYS-020"] },
+      { action: "Severe pain with fever, peritonism or a positive pregnancy test: assess same day for PID, ovarian torsion or ectopic pregnancy", claims: ["GYP-DYS-001"] },
     ],
     firstLine: [
-      { action: "Primary dysmenorrhoea: NSAID (for example ibuprofen, naproxen or mefenamic acid) started at or just before onset and taken regularly through the first days; paracetamol if NSAIDs are unsuitable; local heat", claims: ["GYP-DYS-020"] },
-      { action: "If not enough: hormonal contraception (combined pill, LNG-IUS or other progestogen methods)", claims: ["GYP-DYS-020"] },
+      { action: "Primary dysmenorrhoea: NSAID (for example ibuprofen, naproxen or mefenamic acid) started at or just before onset and taken regularly through the first days; paracetamol if NSAIDs are unsuitable; local heat", claims: ["GYP-DYS-001", "GYP-DYS-020"] },
+      { action: "Hormonal contraception (combined pill, LNG-IUS or other progestogen methods): an alternative first line if she does not want to conceive; heat and TENS may also help; refer to gynaecology if severe and not responding within 3 to 6 months", claims: ["GYP-DYS-001"] },
     ],
     definitive: [
       { action: "Suspected endometriosis: analgesia and hormonal treatment; refer to gynaecology if symptoms persist, fertility is a priority, or deep disease or endometrioma is suspected; laparoscopic excision or ablation", claims: ["GYP-DYS-020"] },
       { action: "Adenomyosis: LNG-IUS, NSAIDs and tranexamic acid; hysterectomy if family is complete and treatment fails. PID: antibiotics and partner notification", claims: ["GYP-DYS-020"] },
     ],
     escalation: [
-      { action: "Refer when initial treatment fails, examination is abnormal, red flags are present, or there is subfertility; specialist endometriosis centre for deep disease", claims: ["GYP-DYS-020"] },
+      { action: "Refer when initial treatment fails, examination is abnormal, red flags are present, or there is subfertility; specialist endometriosis centre for deep disease", claims: ["GYP-DYS-001", "GYP-DYS-020"] },
     ],
   },
   reasoning: [
@@ -275,7 +275,7 @@ export const dysmenorrhea: TopicPage = {
         { text: "Pelvic ultrasound before any treatment", why: "Not needed when the history is typical and examination normal.", errorType: "sequencing" },
       ],
       correct: 0,
-      explanation: "A typical history allows a direct trial of NSAIDs; hormonal contraception is second line.",
+      explanation: "A typical history allows a direct trial of NSAIDs; hormonal contraception is an alternative first line if she does not want to conceive.",
       rule: "Primary period pain: NSAID first.",
     },
   },
@@ -307,9 +307,10 @@ export const dysmenorrhea: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksDysmenorrhoea, S.ukGuidance, S.textbook],
   claims: [
     { id: "GYP-DYS-010", text: "Prostaglandin release at menstruation and its effects on myometrial contraction and blood flow; primary dysmenorrhoea and ovulatory cycles; mechanisms and features of endometriosis, adenomyosis, pelvic inflammatory disease, fibroids and the copper IUD; examination findings; adhesions, subfertility and chronic pelvic pain; pain and lesion extent in endometriosis. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "GYP-DYS-020", text: "History, red flags and examination; pregnancy test; STI swabs; transvaginal ultrasound for suspected secondary causes; diagnostic laparoscopy for endometriosis; same-day assessment for possible PID, torsion or ectopic pregnancy; NSAIDs first line for primary dysmenorrhoea, then hormonal contraception; hormonal treatment and referral for suspected endometriosis; LNG-IUS or hysterectomy for adenomyosis; antibiotics and partner notification for PID; specialist referral. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "GYP-DYS-001", text: "Primary dysmenorrhoea has no pelvic pathology and is attributed to uterine prostaglandins; it usually starts 6 to 12 months after menarche, begins shortly before bleeding and lasts up to 72 hours, with a normal pelvic examination. Secondary dysmenorrhoea (endometriosis, fibroids, PID, IUD) often starts after years of painless periods, may persist beyond menstruation and comes with dyspareunia. Serious features: positive pregnancy test with bleeding, ascites or a non-fibroid mass, abnormal cervix, persistent intermenstrual or postcoital bleeding. Primary: NSAID such as ibuprofen and/or paracetamol, or hormonal contraception as an alternative first line if not wishing to conceive; heat and TENS may help; refer to gynaecology if severe and not responding within 3 to 6 months or diagnosis is in doubt. Secondary: refer to secondary care.", source: "nice-cks-dysmenorrhoea", locator: "Summary", review: "unreviewed" },
+    { id: "GYP-DYS-020", text: "STI swabs; transvaginal ultrasound; diagnostic laparoscopy for endometriosis; same-day assessment for possible PID, torsion or ectopic pregnancy; NSAID timing; treatment of endometriosis and adenomyosis. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

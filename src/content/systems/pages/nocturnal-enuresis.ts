@@ -177,7 +177,7 @@ export const nocturnalEnuresis: TopicPage = {
           student: "Primary or secondary; nights per week and times; daytime symptoms; fluid and caffeine intake; constipation; snoring; family history; stresses at home or school; any safeguarding concerns; how the family responds to wetting.",
         },
         node: "wet",
-        claims: ["PDP-NOC-020"],
+        claims: ["PDP-NOC-001"],
       },
       { test: "Urine dipstick, and urine culture if infection is suspected", shows: "Glycosuria points to diabetes; leucocytes and nitrites to infection.", node: "dipstick", claims: ["PDP-NOC-020"] },
     ],
@@ -194,16 +194,16 @@ export const nocturnalEnuresis: TopicPage = {
       { action: "Red flags (glycosuria, weight loss and thirst, neurological signs, systemically unwell): same-day assessment; safeguarding concerns: follow local child protection procedures", claims: ["PDP-NOC-020"] },
     ],
     firstLine: [
-      { action: "Explain that bedwetting is common and not the child's fault; advise against punishment; regular daytime drinks, avoid caffeinated drinks, toilet before bed and easy access to a toilet at night", claims: ["PDP-NOC-020"] },
-      { action: "Treat constipation or urinary infection first if present", claims: ["PDP-NOC-020"] },
-      { action: "Reward systems for agreed behaviours such as drinking well and using the toilet before bed, not for dry nights", claims: ["PDP-NOC-020"] },
+      { action: "Explain that bedwetting is common and not the child's fault; advise against punishment; regular daytime drinks, avoid caffeinated drinks, toilet before bed and easy access to a toilet at night", claims: ["PDP-NOC-001"] },
+      { action: "Treat constipation or urinary infection first if present", claims: ["PDP-NOC-001"] },
+      { action: "Reward systems for agreed behaviours such as drinking well and using the toilet before bed, not for dry nights", claims: ["PDP-NOC-001"] },
     ],
     definitive: [
-      { action: "Enuresis alarm as first-line treatment for a motivated family, continued until a sustained run of dry nights, with regular review", claims: ["PDP-NOC-020"] },
-      { action: "Desmopressin at bedtime when rapid or short-term control is needed (for example sleepovers) or an alarm is unsuitable; restrict fluids around the dose because of the risk of water retention and hyponatraemia", claims: ["PDP-NOC-020"] },
+      { action: "Enuresis alarm as first-line treatment for a motivated family, continued until a sustained run of dry nights, with regular review", claims: ["PDP-NOC-001"] },
+      { action: "Desmopressin at bedtime when rapid or short-term control is needed (for example sleepovers) or an alarm is unsuitable; restrict fluids around the dose because of the risk of water retention and hyponatraemia", claims: ["PDP-NOC-001", "PDP-NOC-020"] },
     ],
     escalation: [
-      { action: "Refer to a specialist enuresis or paediatric continence service if first-line treatments fail or daytime symptoms suggest bladder dysfunction", claims: ["PDP-NOC-020"] },
+      { action: "Refer to a specialist enuresis or paediatric continence service if first-line treatments fail or daytime symptoms suggest bladder dysfunction", claims: ["PDP-NOC-001"] },
     ],
   },
   reasoning: [
@@ -313,9 +313,10 @@ export const nocturnalEnuresis: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksEnuresis, S.ukGuidance, S.textbook],
   claims: [
     { id: "PDP-NOC-010", text: "Development of night-time continence; the three-part model of nocturnal polyuria, reduced bladder capacity or overactivity and impaired arousal; ADH action and nocturnal rise; primary and secondary enuresis; secondary causes including urinary infection, constipation, diabetes, sleep apnoea, stress and maltreatment; psychological effects; and research on arousal in enuresis. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "PDP-NOC-020", text: "History, urine dipstick and culture when indicated; same-day glucose and referral for suspected diabetes; bladder diary; specialist imaging only for red flags or treatment failure; reassurance and advice against punishment; regular daytime fluids, caffeine avoidance and toileting; treating constipation and infection first; reward systems for behaviours not dry nights; enuresis alarm as first-line for motivated families; desmopressin for rapid or short-term control with fluid restriction around the dose; safeguarding; referral to specialist continence services. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "PDP-NOC-001", text: "Bedwetting is classed as primary without daytime symptoms, primary with daytime symptoms, or secondary (wet again after more than 6 months dry, usually with a cause such as diabetes, UTI, constipation or psychological or family problems). Risk factors: family history, male sex (2:1), delayed bladder control, obesity, ADHD, autism and emotional disorders. Under 5: reassure. From 5 with infrequent wetting (under twice a week): reassurance and a wait-and-see option. Treatment: enuresis alarm with positive rewards first line, or desmopressin; specialist review if initial courses fail. Primary bedwetting with daytime symptoms: refer to secondary care or an enuresis clinic. Secondary bedwetting: manage the cause, or refer if it cannot be managed or found.", source: "nice-cks-bedwetting-enuresis", locator: "Summary", review: "unreviewed" },
+    { id: "PDP-NOC-020", text: "Urine dipstick and culture when indicated; same-day capillary glucose and referral for suspected diabetes; bladder diary; specialist imaging only for red flags or treatment failure; fluid restriction around desmopressin because of hyponatraemia risk; constipation and UTI treated first. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

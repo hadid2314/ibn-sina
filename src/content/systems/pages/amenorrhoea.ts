@@ -125,7 +125,7 @@ export const amenorrhoea: TopicPage = {
         beginner: "Blood tests show which link in the chain has broken.",
         student: "Positive hCG: pregnancy. Low FSH and LH with low oestradiol: hypothalamic or pituitary. High FSH: ovarian insufficiency. Raised prolactin: medicines, hypothyroidism or prolactinoma. Raised testosterone with LH higher than FSH: PCOS. Normal hormones: think outflow.",
       },
-      claims: ["GYP-AMN-020"],
+      claims: ["GYP-AMN-001"],
     },
     {
       id: "bone",
@@ -167,9 +167,9 @@ export const amenorrhoea: TopicPage = {
     ],
     labs: [
       { text: "Positive pregnancy test", node: "hormones", claims: ["GYP-AMN-020"] },
-      { text: "Low FSH, LH and oestradiol", node: "hormones", claims: ["GYP-AMN-020"] },
+      { text: "Low FSH, LH and oestradiol", node: "hormones", claims: ["GYP-AMN-001"] },
       { text: "Raised FSH on repeated samples", node: "hormones", claims: ["GYP-AMN-020"] },
-      { text: "Raised prolactin; raised testosterone", node: "hormones", claims: ["GYP-AMN-020"] },
+      { text: "Raised prolactin; raised testosterone", node: "hormones", claims: ["GYP-AMN-001"] },
     ],
   },
   investigations: {
@@ -183,11 +183,11 @@ export const amenorrhoea: TopicPage = {
         node: "preg",
         claims: ["GYP-AMN-020"],
       },
-      { test: "FSH, LH, oestradiol, prolactin, TSH and free T4, testosterone", shows: "Localises the level of the problem: hypothalamic, pituitary, thyroid, ovarian or end organ.", node: "hormones", claims: ["GYP-AMN-020"] },
-      { test: "Height, weight and BMI, blood pressure, visual fields, signs of androgen excess, pubertal staging", shows: "Clinical clues to the level and the cause.", node: "clues", claims: ["GYP-AMN-020"] },
+      { test: "FSH, LH, oestradiol, prolactin, TSH and free T4, testosterone", shows: "Localises the level of the problem: hypothalamic, pituitary, thyroid, ovarian or end organ.", node: "hormones", claims: ["GYP-AMN-001"] },
+      { test: "Height, weight and BMI, blood pressure, visual fields, signs of androgen excess, pubertal staging", shows: "Clinical clues to the level and the cause.", node: "clues", claims: ["GYP-AMN-001", "GYP-AMN-020"] },
     ],
     confirmatory: [
-      { test: "Pelvic ultrasound", shows: "Presence of a uterus; polycystic ovarian morphology; haematocolpos; endometrial thickness.", node: "outflow", claims: ["GYP-AMN-020"] },
+      { test: "Pelvic ultrasound", shows: "Presence of a uterus; polycystic ovarian morphology; haematocolpos; endometrial thickness.", node: "outflow", claims: ["GYP-AMN-001"] },
       { test: "Repeat FSH weeks later if raised; MRI pituitary if prolactin is high without another explanation", shows: "Confirms ovarian insufficiency; identifies a pituitary adenoma.", node: "pit", claims: ["GYP-AMN-020"] },
     ],
     definitive: [
@@ -201,7 +201,7 @@ export const amenorrhoea: TopicPage = {
       { action: "Very low BMI with bradycardia, hypotension or electrolyte disturbance: urgent eating disorder and medical risk assessment", claims: ["GYP-AMN-020"] },
     ],
     firstLine: [
-      { action: "Functional hypothalamic amenorrhoea: restore energy balance (more food, less training), address stress, dietitian and eating disorder support", claims: ["GYP-AMN-020"] },
+      { action: "Functional hypothalamic amenorrhoea: restore energy balance (more food, less training), address stress, dietitian and eating disorder support", claims: ["GYP-AMN-001"] },
       { action: "PCOS: weight loss if overweight; combined hormonal contraception or cyclical progestogen to protect the endometrium; treat hirsutism", claims: ["GYP-AMN-020"] },
       { action: "Hyperprolactinaemia: stop the causative medicine if safe, treat hypothyroidism; prolactinoma: dopamine agonist such as cabergoline", claims: ["GYP-AMN-020"] },
     ],
@@ -210,7 +210,7 @@ export const amenorrhoea: TopicPage = {
       { action: "Outflow obstruction: surgical correction (for example incision of an imperforate hymen); Asherman syndrome: hysteroscopic adhesiolysis", claims: ["GYP-AMN-020"] },
     ],
     escalation: [
-      { action: "Primary amenorrhoea, suspected POI, pituitary tumour or complex PCOS: refer to gynaecology, reproductive medicine or endocrinology; adolescent services for delayed puberty", claims: ["GYP-AMN-020"] },
+      { action: "Primary amenorrhoea, suspected POI, pituitary tumour or complex PCOS: refer to gynaecology, reproductive medicine or endocrinology; adolescent services for delayed puberty", claims: ["GYP-AMN-001"] },
     ],
   },
   reasoning: [
@@ -319,9 +319,10 @@ export const amenorrhoea: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksAmenorrhoea, S.ukGuidance, S.textbook],
   claims: [
     { id: "GYP-AMN-010", text: "Hypothalamic-pituitary-ovarian axis and menstruation; definitions of primary and secondary amenorrhoea; mechanisms of amenorrhoea in pregnancy, functional hypothalamic suppression, hyperprolactinaemia and pituitary disease, PCOS, premature ovarian insufficiency, Turner syndrome, outflow tract anomalies, Asherman syndrome and androgen insensitivity; clinical clues; bone loss and endometrial consequences; susceptibility to hypothalamic amenorrhoea. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "GYP-AMN-020", text: "Pregnancy test first; FSH, LH, oestradiol, prolactin, TSH and testosterone; clinical examination including visual fields; pelvic ultrasound; repeat FSH; MRI pituitary for unexplained hyperprolactinaemia; karyotype and bone density; urgent assessment for pituitary compression or eating disorder risk; energy restoration for hypothalamic amenorrhoea; endometrial protection and weight management in PCOS; dopamine agonist for prolactinoma; hormone replacement in POI; surgery for outflow obstruction; specialist referral. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "GYP-AMN-001", text: "Primary amenorrhoea: no menstruation by 15 or 16 with normal secondary sexual characteristics, or by 13 or 14 without them. Secondary: cessation for 3 cycles or 6 or more months. Common secondary causes: PCOS, functional hypothalamic amenorrhoea, premature ovarian insufficiency, hyperprolactinaemia. Primary care tests: ultrasound, prolactin, TSH, FSH and LH, oestradiol, total testosterone if androgen excess. Refer all primary amenorrhoea. Secondary: gynaecology for raised FSH and LH under 40, recent uterine or cervical surgery or severe pelvic infection, infertility, or unclear or complicated PCOS; endocrinology for hyperprolactinaemia, low FSH and LH, testosterone not explained by PCOS, or features of Cushing syndrome or late-onset CAH. PCOS, hypothyroidism, menopause and pregnancy are managed in primary care; weight loss, exercise or stress amenorrhoea after endocrine exclusion of pituitary causes; suspected eating disorder needs prompt referral to an eating disorder service.", source: "nice-cks-amenorrhoea", locator: "Summary", review: "unreviewed" },
+    { id: "GYP-AMN-020", text: "Pregnancy test first; repeat FSH; MRI pituitary for unexplained hyperprolactinaemia; karyotype; DEXA; urgent assessment for visual field loss or medical instability; treatment of POI, prolactinoma and outflow obstruction. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
