@@ -179,7 +179,7 @@ export const cryingBaby: TopicPage = {
           student: "Onset, timing, change in cry; feeding and stooling; red flags; plot weight on the centile chart; examine fontanelle, eyes, ears, mouth, abdomen, hernial orifices, genitalia, digits and skin; ask about the parents' mood and support.",
         },
         node: "wellbaby",
-        claims: ["PDP-CRY-020"],
+        claims: ["PDP-CRY-001", "PDP-CRY-020"],
       },
       { test: "Temperature and observations; urine sample if febrile or unwell", shows: "Fever, tachycardia, urinary tract infection.", node: "urine", claims: ["PDP-CRY-020"] },
     ],
@@ -195,8 +195,8 @@ export const cryingBaby: TopicPage = {
       { action: "An unwell infant with red flags: assess airway, breathing and circulation and follow sepsis pathways; same-day paediatric or surgical assessment", claims: ["PDP-CRY-020"] },
     ],
     firstLine: [
-      { action: "Colic in a well, thriving baby: reassure that it is common and settles with time, give soothing strategies (holding, rocking, white noise, a quiet environment) and arrange review", claims: ["PDP-CRY-020"] },
-      { action: "Support parents: acknowledge exhaustion, explain it is safe to put the baby down safely and take a short break, never shake a baby, involve the health visitor and screen for postnatal depression", claims: ["PDP-CRY-020"] },
+      { action: "Colic in a well, thriving baby: reassure that it is common and settles with time, give soothing strategies (holding, rocking, white noise, a quiet environment) and arrange review", claims: ["PDP-CRY-001", "PDP-CRY-020"] },
+      { action: "Support parents: acknowledge exhaustion, explain it is safe to put the baby down safely and take a short break, never shake a baby, involve the health visitor and screen for postnatal depression", claims: ["PDP-CRY-001", "PDP-CRY-020"] },
     ],
     definitive: [
       { action: "Treat the cause: feeding support for latch or volume; specialist advice and a trial of cow's milk protein-free diet only when allergy is suspected; antibiotics for infection; surgical treatment of hernia, torsion or intussusception", claims: ["PDP-CRY-020"] },
@@ -313,9 +313,10 @@ export const cryingBaby: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksColic, S.ukGuidance, S.textbook],
   claims: [
     { id: "PDP-CRY-010", text: "Normal infant crying and its developmental peak; infant colic, its common teaching definition, natural history and proposed mechanisms; feeding causes including reflux and cow's milk protein allergy; infective and painful surgical causes including intussusception, incarcerated hernia, testicular torsion and hair tourniquet; red flag features; and the link between persistent crying, parental exhaustion and abusive head trauma. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "PDP-CRY-001", text: "Infantile colic: onset and resolution before 5 months; recurrent prolonged crying or fussing without obvious cause that carers cannot prevent or resolve; no faltering growth, fever or illness; often late afternoon or evening, with knees drawn up, back arching, clenched fists. Self-limiting, cause not fully known; commonest in the first 6 weeks; equal in breast- and bottle-fed babies. Complications: carer stress, sleep deprivation, anxiety or depression, early stopping of breastfeeding and increased risk of maltreatment. Assess crying pattern, red flags, birth and feeding history, weight gain, winding, carer coping and support; examine for red flags, serial weights, orofacial problems and neurology. Manage with information and support, reassurance, holding, gentle motion, white noise, good winding, carer self-care and time out, continued breastfeeding, and follow-up by judgement. Seek paediatric advice if carers cannot cope, faltering growth is suspected, symptoms are severe, worsening or persist beyond 5 months, or an underlying cause needs secondary care.", source: "nice-cks-colic-infantile", locator: "CKS Colic - infantile: Summary", review: "unreviewed" },
     { id: "PDP-CRY-020", text: "Assessment of a crying baby with history, growth and full undressed examination; observations and urine testing in febrile or unwell infants; sepsis assessment in young infants; ultrasound for suspected intussusception; reassurance, soothing advice and parental support in colic, including putting the baby down safely, never shaking, health visitor involvement and screening for postnatal depression; specialist advice for suspected cow's milk protein allergy; urgent surgical referral for surgical causes; and safeguarding procedures for unexplained injury. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

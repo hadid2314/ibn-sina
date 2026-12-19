@@ -109,10 +109,10 @@ export const coldRedPainfulDigits: TopicPage = {
       label: "Cold-induced inflammation of skin vessels (chilblains)",
       from: [{ id: "cold", verb: "can inflame", type: "causes" }],
       why: {
-        beginner: "Damp cold makes itchy, purple-red swollen patches on toes or fingers that settle over a week or two.",
+        beginner: "Damp cold makes itchy, purple-red swollen patches on toes or fingers that settle over two to three weeks if you keep warm.",
         student: "Perniosis: an inflammatory response to non-freezing cold giving tender, itchy violaceous papules hours after exposure. Persistent or atypical lesions suggest lupus (chilblain lupus).",
       },
-      claims: ["CVP-CRD-010"],
+      claims: ["CVP-CRD-010", "CVP-CRD-002"],
     },
     {
       id: "ulcer",
@@ -138,7 +138,7 @@ export const coldRedPainfulDigits: TopicPage = {
       { text: "Episodes of white then blue then red fingers in the cold or with stress", node: "colour" },
       { text: "Tight skin, swallowing difficulty, heartburn, joint pain, rash or dry eyes", node: "structural", presents: ["swallowing-problems", "joint-pain-swelling-stiffness-acute-and-chronic", "skin-rash-acute-and-chronic"] },
       { text: "Sudden, persistent pain and pallor in one or a few digits", node: "embolus", claims: ["CVP-CRD-020"] },
-      { text: "Itchy purple-red swellings on toes after damp cold", node: "chilblain", presents: ["pruritus"] },
+      { text: "Itchy purple-red swellings on toes after damp cold", node: "chilblain", presents: ["pruritus"], claims: ["CVP-CRD-002"] },
       { text: "Use of vibrating tools; beta-blocker use", node: "structural" },
     ],
     signs: [
@@ -161,10 +161,10 @@ export const coldRedPainfulDigits: TopicPage = {
           student: "Primary features versus secondary features; a single persistent digit or an absent pulse suggests occlusion.",
         },
         node: "colour",
-        claims: ["CVP-CRD-020"],
+        claims: ["CVP-CRD-001", "CVP-CRD-020"],
       },
       { test: "Full blood count, ESR and CRP, renal function, urinalysis, thyroid function", shows: "Inflammation, haematological causes, renal involvement in connective tissue disease.", node: "structural", claims: ["CVP-CRD-020"] },
-      { test: "ANA (with specific antibodies if positive) and nailfold capillaroscopy", shows: "Positive antibodies or abnormal capillaries point to secondary Raynaud.", node: "autoab", claims: ["CVP-CRD-020"] },
+      { test: "ANA (with specific antibodies if positive) and nailfold capillaroscopy", shows: "Positive antibodies or abnormal capillaries point to secondary Raynaud.", node: "autoab", claims: ["CVP-CRD-001", "CVP-CRD-020"] },
     ],
     confirmatory: [
       { test: "Complement, cryoglobulins, antiphospholipid antibodies and other targeted tests", shows: "Lupus, cryoglobulinaemia, thrombophilia.", node: "structural", claims: ["CVP-CRD-020"] },
@@ -179,11 +179,11 @@ export const coldRedPainfulDigits: TopicPage = {
       { action: "Acute digital ischaemia (persistent pallor, severe pain, ulcer with infection or gangrene): same-day referral to vascular surgery or rheumatology, analgesia, keep warm, treat infection", claims: ["CVP-CRD-020"] },
     ],
     firstLine: [
-      { action: "Keep hands, feet and the whole body warm (gloves, layers), stop smoking, avoid triggers and stop beta-blockers if possible", claims: ["CVP-CRD-020"] },
-      { action: "If symptoms still interfere with life: a dihydropyridine calcium-channel blocker such as modified-release nifedipine", claims: ["CVP-CRD-020"] },
+      { action: "Keep hands, feet and the whole body warm (gloves, layers), stop smoking, avoid triggers and stop beta-blockers if possible", claims: ["CVP-CRD-001"] },
+      { action: "If symptoms still interfere with life: a dihydropyridine calcium-channel blocker such as modified-release nifedipine", claims: ["CVP-CRD-001"] },
     ],
     definitive: [
-      { action: "Secondary Raynaud: refer to rheumatology to diagnose and treat the underlying disease; specialist options include other vasodilators and intravenous prostanoids for ulcers", claims: ["CVP-CRD-020"] },
+      { action: "Secondary Raynaud: refer to rheumatology to diagnose and treat the underlying disease; specialist options include other vasodilators and intravenous prostanoids for ulcers", claims: ["CVP-CRD-001", "CVP-CRD-020"] },
       { action: "Embolic cause: treat the source (for example anticoagulation for atrial fibrillation) under specialist advice", claims: ["CVP-CRD-020"] },
     ],
     escalation: [
@@ -295,9 +295,11 @@ export const coldRedPainfulDigits: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksChilblains, S.cksRaynaud, S.ukGuidance, S.textbook],
   claims: [
     { id: "CVP-CRD-010", text: "Thermoregulatory digital vasoconstriction and alpha-2 adrenoceptor signalling; mechanism of the triphasic colour change; primary versus secondary Raynaud and causes of secondary disease; autoantibodies and capillaroscopy findings in systemic sclerosis; embolic and occlusive digital ischaemia; chilblains; erythromelalgia; digital ulcers and gangrene; and Raynaud as an early sign of systemic sclerosis. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "CVP-CRD-001", text: "Raynaud phenomenon is cold- or stress-induced episodic vasospasm of the digits with clearly demarcated blanching (needed for the diagnosis), then cyanosis and/or erythema. Primary in 80 to 90%; secondary (10 to 20%) to connective tissue disease (particularly systemic sclerosis), obstructive vascular disease, drugs or vibration, more likely with onset over 30 or painful, asymmetrical episodes, and can cause ulceration, necrosis and gangrene. Examine digits, skin, nails (including nailfold capillaries), pulses and blood pressure in both arms; bloods: full blood count, inflammatory markers, thyroid function and ANA. Admit or refer urgently for critical ischaemia, severe ulceration or infection, or suspected occlusive vascular disease; refer to rheumatology for suspected secondary disease or frequent severe episodes; paediatric referral at 12 years or under. Lifestyle: avoid cold and triggers, keep warm, stop smoking, manage stress; oral nifedipine first line if bothersome symptoms persist.", source: "nice-cks-raynauds-phenomenon", locator: "CKS Raynaud's phenomenon: Summary", review: "unreviewed" },
+    { id: "CVP-CRD-002", text: "Chilblains (perniosis): cold-induced inflammatory red-purple acral lesions (fingers, toes, nose, ears) appearing 12 to 24 hours after cold, itchy or burning; acute ones resolve in 2 to 3 weeks if cold is avoided, chronic ones recur with repeated exposure and can scar. Primary or secondary to connective tissue or haematological disease; risks include family history, peripheral vascular disease and low body weight. Arterial circulation and sensation should be normal; investigate or refer if an underlying cause is suspected or the diagnosis is uncertain. Reassure; dry and warm the skin gradually without direct heat, avoid smoking, cold and damp, wear warm gloves and socks. Drugs not routinely; modified-release nifedipine (off label) may be considered for severe chronic or recurrent chilblains not responding to self-care.", source: "nice-cks-chilblains", locator: "CKS Chilblains: Summary", review: "unreviewed" },
     { id: "CVP-CRD-020", text: "History and examination separating primary and secondary Raynaud; full blood count, inflammatory markers, renal function, urinalysis, thyroid function, ANA and specific antibodies, nailfold capillaroscopy; further immunology; ECG, duplex and echocardiography for occlusive causes; specialist imaging; same-day referral for acute digital ischaemia; warmth, smoking cessation and avoiding beta-blockers; nifedipine as first-line drug; rheumatology referral for secondary Raynaud with specialist vasodilators and prostanoids; treating embolic sources; surgical options for critical ischaemia. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

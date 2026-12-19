@@ -159,7 +159,7 @@ export const lichenSclerosus: TopicPage = {
           student: "A clinical diagnosis in typical cases. Note the vaginal mucosa is spared (involvement suggests lichen planus), record the anatomy, and look for any area suspicious of cancer.",
         },
         node: "plaques",
-        claims: ["GYN-LS-020"],
+        claims: ["GYN-LS-001", "GYN-LS-020"],
       },
     ],
     confirmatory: [
@@ -179,7 +179,7 @@ export const lichenSclerosus: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Explain that it is a long-term skin condition, not an infection and not caused by poor hygiene; avoid soap, perfumed products and tight clothing; use an emollient as a soap substitute and barrier", claims: ["GYN-LS-020"] },
+      { action: "Explain that it is a long-term skin condition, not an infection and not caused by poor hygiene; avoid soap, perfumed products and tight clothing; use an emollient as a soap substitute and barrier", claims: ["GYN-LS-001", "GYN-LS-020"] },
     ],
     firstLine: [
       { action: "Very potent topical corticosteroid ointment (clobetasol propionate), applied once daily at first and then tapered over about three months; show the woman exactly where to apply it", claims: ["GYN-LS-020"] },
@@ -191,7 +191,7 @@ export const lichenSclerosus: TopicPage = {
     ],
     escalation: [
       { action: "No response to adequate steroid treatment: check adherence and diagnosis, biopsy, and refer to a specialist vulval clinic; second-line agents such as topical calcineurin inhibitors are specialist decisions", claims: ["GYN-LS-020"] },
-      { action: "Suspected carcinoma: urgent suspected cancer referral. Surgery is reserved for cancer or for adhesions causing functional problems", claims: ["GYN-LS-020"] },
+      { action: "Suspected carcinoma: urgent suspected cancer referral. Surgery is reserved for cancer or for adhesions causing functional problems", claims: ["GYN-LS-001", "GYN-LS-020"] },
     ],
   },
   reasoning: [
@@ -299,9 +299,10 @@ export const lichenSclerosus: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksPruritusVulvae, S.ukGuidance, S.textbook],
   claims: [
     { id: "GYN-LS-010", text: "Structure of vulval skin, the proposed autoimmune basis and disease associations, age distribution, Koebner phenomenon, histological changes, the mechanism of whiteness, purpura, fissuring and scarring, sparing of the vagina, the distinction from lichen planus and from genitourinary syndrome of menopause, presentation in children, and the HPV-independent route to vulval squamous cell carcinoma. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "GYN-LS-001", text: "Pruritus vulvae is a symptom with causes that are usually identifiable from history and examination: dermatological, infections and infestations, neoplastic, hormonal (atrophy around the menopause), gastrointestinal disease and urinary incontinence, neurological and systemic. Small risk of squamous cell carcinoma with lichen sclerosus and lichen planus; VIN may progress to cancer; chronic itch causes psychological, sexual and sleep problems, lichen simplex, scarring and secondary infection. History covers onset, triggers, associated symptoms, hygiene products, medicines, contraception, atopy; confirm itch rather than pain; examine the anogenital region and other skin sites. Advise showering with an emollient ointment, cleaning once daily, patting dry; avoid soap, water-only washing, shampoo, bubble bath, washes, wet wipes, tight or synthetic clothing, fragranced laundry products, spermicidal condoms, scented toilet paper and scratching. Treat the cause; emollient for symptoms; consider an antihistamine or tricyclic for sleep, a 1 to 2 week trial of low-potency topical corticosteroid, or a combined steroid with antifungal or antibacterial if infection. Refer to dermatology or gynaecology if persistent, uncertain or possibly premalignant; urgent referral within 2 weeks if vulval cancer is suspected.", source: "nice-cks-pruritus-vulvae", locator: "CKS Pruritus vulvae: Summary", review: "unreviewed" },
     { id: "GYN-LS-020", text: "Clinical diagnosis in typical cases; biopsy for diagnostic doubt, treatment failure or suspected neoplasia; tests for associated autoimmune disease when indicated; skin care and emollients; clobetasol propionate ointment once daily then tapered over about three months; review after the initial course; maintenance treatment, self-examination and long-term follow-up; specialist referral and second-line agents for non-response; urgent suspected cancer referral for a persistent lesion; surgery only for cancer or functional adhesions. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

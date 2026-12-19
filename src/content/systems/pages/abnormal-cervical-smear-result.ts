@@ -186,16 +186,16 @@ export const abnormalCervicalSmearResult: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Explain clearly that an abnormal result is usually HPV or precancerous change, that most clears, and what the next step is; give written information", claims: ["GYP-CER-020"] },
-      { action: "Symptoms or a suspicious-looking cervix: urgent suspected cancer referral to gynaecology", claims: ["GYP-CER-020"] },
+      { action: "Explain clearly that an abnormal result is usually HPV or precancerous change, that most clears, and what the next step is; give written information", claims: ["GYP-CER-001", "GYP-CER-020"] },
+      { action: "Symptoms or a suspicious-looking cervix: urgent suspected cancer referral to gynaecology", claims: ["GYP-CER-001"] },
     ],
     firstLine: [
       { action: "HPV positive with normal cytology: repeat HPV test after about a year; refer to colposcopy if HPV persists at the later repeat", claims: ["GYP-CER-020"] },
       { action: "HPV positive with any dyskaryosis or glandular abnormality: refer for colposcopy (high-grade change more urgently)", claims: ["GYP-CER-020"] },
-      { action: "Support smoking cessation, which improves viral clearance", claims: ["GYP-CER-020"] },
+      { action: "Support smoking cessation, which improves viral clearance", claims: ["GYP-CER-001", "GYP-CER-020"] },
     ],
     definitive: [
-      { action: "CIN1: usually observation with repeat testing, as most regress", claims: ["GYP-CER-020"] },
+      { action: "CIN1: usually observation with repeat testing, as most regress", claims: ["GYP-CER-001", "GYP-CER-020"] },
       { action: "CIN2 and CIN3: large loop excision of the transformation zone, usually under local anaesthetic; CIN2 may be observed in selected younger women", claims: ["GYP-CER-020"] },
       { action: "After treatment: HPV test of cure at follow-up; discuss the small increase in preterm birth risk after excision", claims: ["GYP-CER-020"] },
     ],
@@ -309,9 +309,10 @@ export const abnormalCervicalSmearResult: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksCervicalCancer, S.ukGuidance, S.textbook],
   claims: [
     { id: "GYP-CER-010", text: "Cervical transformation zone and squamous metaplasia; sexual transmission of high-risk HPV; immune clearance and factors favouring persistence; E6 and E7 inactivation of p53 and pRb; CIN grades and CGIN; progression to squamous carcinoma or adenocarcinoma; symptoms of invasive disease. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "GYP-CER-001", text: "Cervical cancer arises in the transformation zone; CIN1 usually regresses but can progress to CIN2 or 3; cancer is high-grade dysplasia breaching the basement membrane, mostly squamous cell carcinoma or adenocarcinoma. Persistent infection with one of about 15 high-risk HPV types is the main cause (HPV in 99%; types 16 and 18 at least two-thirds); only about 10% of infections persist, with 1 to 10 years to precancer. Risks: greater HPV exposure (early first intercourse) and impaired immunity (transplant, HIV). UK peak incidence 30 to 34 years. Suspect with abnormal bleeding or discharge not due to infection, pelvic pain or dyspareunia, postmenopausal bleeding not due to HRT, or an abnormal-looking cervix: urgent suspected cancer referral to colposcopy or gynaecological oncology. After diagnosis consider HIV testing and advise stopping smoking. Prevention: cervical screening, HPV vaccination, condoms and safer sex.", source: "nice-cks-cervical-cancer-hpv", locator: "CKS Cervical cancer and HPV: Summary", review: "unreviewed" },
     { id: "GYP-CER-020", text: "Primary hrHPV screening with reflex cytology; routine recall if HPV negative; repeat HPV testing after about a year if HPV positive with normal cytology; colposcopy for HPV positive with dyskaryosis or glandular abnormality, or persistent HPV; colposcopic biopsy; observation of CIN1; LLETZ for CIN2 and CIN3; HPV test of cure; urgent suspected cancer referral for symptoms or a visible lesion; deferral of treatment in pregnancy; smoking cessation; oncology referral for invasion. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

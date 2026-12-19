@@ -188,11 +188,11 @@ export const cervicalScreeningHumanPapillomaVirus: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Explain an HPV-positive result: common, usually clears, not a sign of infidelity, not cancer; no treatment exists for the virus itself; advise stopping smoking", claims: ["GYN-CSP-020"] },
-      { action: "Anyone with symptoms or a cervix that looks abnormal is examined and referred, whatever their screening history", claims: ["GYN-CSP-020"] },
+      { action: "Explain an HPV-positive result: common, usually clears, not a sign of infidelity, not cancer; no treatment exists for the virus itself; advise stopping smoking", claims: ["GYN-CSP-001", "GYN-CSP-020"] },
+      { action: "Anyone with symptoms or a cervix that looks abnormal is examined and referred, whatever their screening history", claims: ["GYN-CSP-001"] },
     ],
     firstLine: [
-      { action: "CIN 1: usually observed with follow-up, because most regress", claims: ["GYN-CSP-020"] },
+      { action: "CIN 1: usually observed with follow-up, because most regress", claims: ["GYN-CSP-001", "GYN-CSP-020"] },
       { action: "CIN 2 or 3: large loop excision of the transformation zone under local anaesthetic; selected CIN 2 may be monitored", claims: ["GYN-CSP-020"] },
     ],
     definitive: [
@@ -201,7 +201,7 @@ export const cervicalScreeningHumanPapillomaVirus: TopicPage = {
     ],
     escalation: [
       { action: "Pregnancy: defer routine screening until about 12 weeks after delivery; abnormal results in pregnancy are assessed by colposcopy, with treatment usually postponed", claims: ["GYN-CSP-020"] },
-      { action: "HIV-positive women are screened more often (annually); primary prevention is HPV vaccination offered in early secondary school", claims: ["GYN-CSP-020"] },
+      { action: "HIV-positive women are screened more often (annually); primary prevention is HPV vaccination offered in early secondary school", claims: ["GYN-CSP-001", "GYN-CSP-020"] },
     ],
   },
   reasoning: [
@@ -311,9 +311,10 @@ export const cervicalScreeningHumanPapillomaVirus: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksCervicalCancer, S.ukGuidance, S.textbook],
   claims: [
     { id: "GYN-CSP-010", text: "The transformation zone; HPV types, transmission, clearance and persistence; E6, E7, p53 and the retinoblastoma protein; CIN grades and natural history; dyskaryosis; colposcopic appearances with acetic acid and iodine; progression to cancer; harms of screening and excision including preterm birth; principles of sensitivity and specificity in screening; effect of vaccination. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "GYN-CSP-001", text: "Cervical cancer arises in the transformation zone; CIN1 usually regresses but can progress to CIN2 or 3; cancer is high-grade dysplasia breaching the basement membrane, mostly squamous cell carcinoma or adenocarcinoma. Persistent infection with one of about 15 high-risk HPV types is the main cause (HPV in 99%; types 16 and 18 at least two-thirds); only about 10% of infections persist, with 1 to 10 years to precancer. Risks: greater HPV exposure (early first intercourse) and impaired immunity (transplant, HIV). UK peak incidence 30 to 34 years. Suspect with abnormal bleeding or discharge not due to infection, pelvic pain or dyspareunia, postmenopausal bleeding not due to HRT, or an abnormal-looking cervix: urgent suspected cancer referral to colposcopy or gynaecological oncology. After diagnosis consider HIV testing and advise stopping smoking. Prevention: cervical screening, HPV vaccination, condoms and safer sex.", source: "nice-cks-cervical-cancer-hpv", locator: "CKS Cervical cancer and HPV: Summary", review: "unreviewed" },
     { id: "GYN-CSP-020", text: "Eligible ages 25 to 64 and recall intervals; primary hrHPV testing with reflex cytology; colposcopy for hrHPV with abnormal cytology; 12-month repeats for hrHPV with negative cytology and colposcopy at 24 months of persistence; repeat after 3 months for inadequate samples and colposcopy after two; management of CIN by observation or loop excision; test of cure at 6 months; deferral in pregnancy until about 12 weeks after delivery; annual screening with HIV; school HPV vaccination; symptoms managed outside screening. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

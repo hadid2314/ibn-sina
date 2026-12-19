@@ -148,7 +148,7 @@ export const humanPapillomaVirusInfection: TopicPage = {
     symptoms: [
       { text: "Painless genital or perianal lumps, sometimes itchy or bleeding", node: "symptoms", presents: ["urethral-discharge-and-genital-ulcers-warts", "vulval-vaginal-lump", "vulval-itching-lesion", "perianal-symptoms"], claims: ["INF-HPV-010"] },
       { text: "Rough lumps on the hands or painful lumps on the soles", node: "warts", presents: ["skin-lesion"] },
-      { text: "No symptoms: high-risk HPV found at cervical screening", node: "screen", presents: ["abnormal-cervical-smear-result"], claims: ["INF-HPV-020"] },
+      { text: "No symptoms: high-risk HPV found at cervical screening", node: "screen", presents: ["abnormal-cervical-smear-result"], claims: ["INF-HPV-001", "INF-HPV-020"] },
       { text: "Bleeding after sex or between periods (possible cervical cancer)", node: "cin", presents: ["abnormal-vaginal-bleeding"] },
       { text: "Hoarse voice or noisy breathing in a young child", node: "papillomatosis", presents: ["hoarseness-and-voice-change"] },
     ],
@@ -179,7 +179,7 @@ export const humanPapillomaVirusInfection: TopicPage = {
       { test: "Biopsy of an atypical lesion (pigmented, ulcerated, indurated, bleeding or not responding to treatment)", shows: "Excludes intraepithelial neoplasia or cancer.", node: "cin", claims: ["INF-HPV-020"] },
     ],
     definitive: [
-      { test: "Cervical screening by high-risk HPV testing at the routine intervals, with cytology and colposcopy when indicated", shows: "Persistent high-risk infection and CIN. Genital warts alone do not change the screening schedule.", node: "screen", claims: ["INF-HPV-020"] },
+      { test: "Cervical screening by high-risk HPV testing at the routine intervals, with cytology and colposcopy when indicated", shows: "Persistent high-risk infection and CIN. Genital warts alone do not change the screening schedule.", node: "screen", claims: ["INF-HPV-001", "INF-HPV-020"] },
     ],
   },
   management: {
@@ -193,7 +193,7 @@ export const humanPapillomaVirusInfection: TopicPage = {
     ],
     definitive: [
       { action: "Resistant or bulky warts: specialist ablation or excision. Condoms with new partners; advise that imiquimod weakens latex", claims: ["INF-HPV-020"] },
-      { action: "Prevention: HPV vaccination in the school programme at 12 to 13 years for girls and boys, catch-up for those who missed it and for eligible men who have sex with men; attend cervical screening whether vaccinated or not; stop smoking", claims: ["INF-HPV-020"] },
+      { action: "Prevention: HPV vaccination in the school programme at 12 to 13 years for girls and boys, catch-up for those who missed it and for eligible men who have sex with men; attend cervical screening whether vaccinated or not; stop smoking", claims: ["INF-HPV-001", "INF-HPV-020"] },
     ],
     escalation: [
       { action: "Pregnancy: avoid podophyllotoxin and imiquimod; use cryotherapy or wait, as warts often regress after birth", claims: ["INF-HPV-020"] },
@@ -306,9 +306,10 @@ export const humanPapillomaVirusInfection: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksCervicalCancer, S.ukGuidance, S.textbook],
   claims: [
     { id: "INF-HPV-010", text: "HPV virology and transmission, infection of basal epithelial cells, immune clearance within one to two years in most people, low-risk types 6 and 11 (warts, respiratory papillomatosis) and high-risk types 16 and 18, E6 and E7 actions on p53 and Rb, progression through intraepithelial neoplasia to cervical and other cancers, factors favouring persistence, clinical features and differential diagnosis of anogenital warts. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "INF-HPV-001", text: "Cervical cancer arises in the transformation zone; CIN1 usually regresses but can progress to CIN2 or 3; cancer is high-grade dysplasia breaching the basement membrane, mostly squamous cell carcinoma or adenocarcinoma. Persistent infection with one of about 15 high-risk HPV types is the main cause (HPV in 99%; types 16 and 18 at least two-thirds); only about 10% of infections persist, with 1 to 10 years to precancer. Risks: greater HPV exposure (early first intercourse) and impaired immunity (transplant, HIV). UK peak incidence 30 to 34 years. Suspect with abnormal bleeding or discharge not due to infection, pelvic pain or dyspareunia, postmenopausal bleeding not due to HRT, or an abnormal-looking cervix: urgent suspected cancer referral to colposcopy or gynaecological oncology. After diagnosis consider HIV testing and advise stopping smoking. Prevention: cervical screening, HPV vaccination, condoms and safer sex.", source: "nice-cks-cervical-cancer-hpv", locator: "CKS Cervical cancer and HPV: Summary", review: "unreviewed" },
     { id: "INF-HPV-020", text: "Clinical diagnosis of anogenital warts with a sexual health screen and biopsy of atypical lesions; treatment options of no treatment, podophyllotoxin, imiquimod, cryotherapy and excision; salicylic acid or cryotherapy for cutaneous warts; avoiding podophyllotoxin and imiquimod in pregnancy; safeguarding in children; school HPV vaccination at 12 to 13 years for girls and boys and for eligible men who have sex with men; cervical screening by primary high-risk HPV testing unchanged by warts or vaccination. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

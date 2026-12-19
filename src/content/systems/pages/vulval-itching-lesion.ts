@@ -183,7 +183,7 @@ export const vulvalItchingLesion: TopicPage = {
           student: "Pattern recognition: figure-of-eight sclerosis, erosions, lichenification, ulcers, lumps. Examine the vagina (spared in lichen sclerosus, involved in lichen planus) and groin nodes.",
         },
         node: "look",
-        claims: ["GYP-VIL-020"],
+        claims: ["GYP-VIL-001", "GYP-VIL-020"],
       },
       { test: "Vaginal swab for candida; HSV PCR and STI screen if ulcers", shows: "Confirms infection before treatment, especially when 'thrush' keeps recurring.", node: "biopsy", claims: ["GYP-VIL-020"] },
       { test: "Blood glucose or HbA1c; ferritin, liver and renal function if itch is generalised", shows: "Diabetes driving recurrent candida; systemic causes of itch.", node: "biopsy", claims: ["GYP-VIL-020"] },
@@ -201,7 +201,7 @@ export const vulvalItchingLesion: TopicPage = {
       { action: "Primary genital herpes: oral aciclovir started promptly, analgesia, salt baths; catheterise if urinary retention; STI screen", claims: ["GYP-VIL-020"] },
     ],
     firstLine: [
-      { action: "All: stop irritants, use soap substitutes and emollients, wear loose cotton underwear", claims: ["GYP-VIL-020"] },
+      { action: "All: avoid soap, washes, wet wipes, fragranced products and tight or synthetic underwear; shower with an emollient ointment and clean once a day; consider a 1 to 2 week trial of a low-potency topical corticosteroid for itch without a specific cause", claims: ["GYP-VIL-001"] },
       { action: "Lichen sclerosus: potent topical corticosteroid (clobetasol propionate) with a reducing course then maintenance as needed", claims: ["GYP-VIL-020"] },
       { action: "Candida: topical or oral azole; recurrent: confirm with culture, check for diabetes, consider suppressive treatment", claims: ["GYP-VIL-020"] },
     ],
@@ -210,7 +210,7 @@ export const vulvalItchingLesion: TopicPage = {
       { action: "VIN: excision, laser or topical treatment with long-term surveillance; vulval cancer: wide local excision with groin node assessment, under a gynaecological oncology team", claims: ["GYP-VIL-020"] },
     ],
     escalation: [
-      { action: "Urgent suspected cancer referral for an unexplained vulval lump, ulcer or bleeding; specialist vulval clinic for diagnostic uncertainty or treatment failure; safeguarding referral for genital lesions in a child where abuse is possible", claims: ["GYP-VIL-020"] },
+      { action: "Urgent suspected cancer referral for an unexplained vulval lump, ulcer or bleeding; specialist vulval clinic for diagnostic uncertainty or treatment failure; safeguarding referral for genital lesions in a child where abuse is possible", claims: ["GYP-VIL-001", "GYP-VIL-020"] },
     ],
   },
   reasoning: [
@@ -319,9 +319,10 @@ export const vulvalItchingLesion: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksPruritusVulvae, S.ukGuidance, S.textbook],
   claims: [
     { id: "GYP-VIL-010", text: "Vulval skin structure, barrier and the itch-scratch cycle; candida, herpes simplex, parasites and tinea; lichen sclerosus pathology and features; lichen planus, contact dermatitis, eczema, lichen simplex chronicus and psoriasis; atrophy and systemic causes of itch; HPV-associated and differentiated VIN, vulval squamous cell carcinoma, Paget's disease and melanoma; scarring and cancer risk in lichen sclerosus and lichen planus; the maintenance treatment debate. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "GYP-VIL-001", text: "Pruritus vulvae is a symptom with causes that are usually identifiable from history and examination: dermatological, infections and infestations, neoplastic, hormonal (atrophy around the menopause), gastrointestinal disease and urinary incontinence, neurological and systemic. Small risk of squamous cell carcinoma with lichen sclerosus and lichen planus; VIN may progress to cancer; chronic itch causes psychological, sexual and sleep problems, lichen simplex, scarring and secondary infection. History covers onset, triggers, associated symptoms, hygiene products, medicines, contraception, atopy; confirm itch rather than pain; examine the anogenital region and other skin sites. Advise showering with an emollient ointment, cleaning once daily, patting dry; avoid soap, water-only washing, shampoo, bubble bath, washes, wet wipes, tight or synthetic clothing, fragranced laundry products, spermicidal condoms, scented toilet paper and scratching. Treat the cause; emollient for symptoms; consider an antihistamine or tricyclic for sleep, a 1 to 2 week trial of low-potency topical corticosteroid, or a combined steroid with antifungal or antibacterial if infection. Refer to dermatology or gynaecology if persistent, uncertain or possibly premalignant; urgent referral within 2 weeks if vulval cancer is suspected.", source: "nice-cks-pruritus-vulvae", locator: "CKS Pruritus vulvae: Summary", review: "unreviewed" },
     { id: "GYP-VIL-020", text: "History and examination of vulva, perianal skin, vagina, mouth and groin; vaginal swabs; HSV PCR and STI screen for ulcers; glucose or HbA1c and bloods for generalised itch; punch biopsy for atypical, persistent or resistant lesions; patch testing; excision biopsy and staging for suspected cancer; aciclovir and supportive care for primary herpes; irritant avoidance, soap substitutes and emollients; potent topical corticosteroid (clobetasol propionate) for lichen sclerosus; azoles for candida and assessment of recurrence; specialist vulval clinic care; treatment of VIN and surgical management of vulval cancer; urgent suspected cancer and safeguarding referral. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
