@@ -2913,6 +2913,16 @@ export const S = {
     status: "read",
     note: "Summary of recommendations and good practice points read (spontaneous pneumothorax, undiagnosed unilateral effusion, pleural infection, pleural malignancy). Full evidence sections not read. Adults.",
   },
+  ng194: {
+    id: "nice-ng194",
+    title: "Postnatal care (NG194)",
+    issuer: "National Institute for Health and Care Excellence (NICE)",
+    url: "https://www.nice.org.uk/guidance/ng194",
+    version: "Published 20 April 2021, last updated 9 June 2026",
+    checked: "2026-12-19",
+    status: "read",
+    note: "Recommendations 1.3.11 to 1.3.19 (information for parents, bed sharing, emotional attachment) and 1.4.1 to 1.4.5 (symptoms and signs of illness in babies) read. Other sections not read.",
+  },
   textbook: {
     id: "physiology-text",
     title: "Physiology and pathology textbook (edition to be chosen by the editor)",

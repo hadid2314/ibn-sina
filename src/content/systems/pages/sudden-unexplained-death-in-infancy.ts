@@ -193,7 +193,7 @@ export const suddenUnexplainedDeathInInfancy: TopicPage = {
     ],
     definitive: [
       { action: "Bereavement care: a key worker, lactation advice for the mother, information about bereavement charities and support for siblings, and a follow-up meeting to explain the findings", claims: ["PDP-SUD-020"] },
-      { action: "Safer sleep advice for every family: baby on the back, in a clear cot in the parents' room for the first months, feet to foot, smoke-free, not overheated, never on a sofa or after alcohol or drugs", claims: ["PDP-SUD-020"] },
+      { action: "Safer sleep advice for every family: baby on the back, in a clear cot in the parents' room for the first months, feet to foot, smoke-free, not overheated, never on a sofa or after alcohol or drugs", claims: ["PDP-SUD-001", "PDP-SUD-020"] },
     ],
     escalation: [
       { action: "Findings suggesting inflicted injury: follow child protection procedures; inherited disorder: genetic counselling for the family; all deaths enter the child death review process", claims: ["PDP-SUD-020"] },
@@ -306,9 +306,10 @@ export const suddenUnexplainedDeathInInfancy: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng194, S.ukGuidance, S.textbook],
   claims: [
     { id: "PDP-SUD-010", text: "Definitions of sudden unexpected death in infancy and sudden infant death syndrome; maturation of infant breathing, temperature and arousal control; age distribution; risk factors including prone sleep, smoking, bed and sofa sharing, overheating, soft bedding and prematurity; the triple-risk model; explained causes such as infection, metabolic and cardiac disease, accidental asphyxia and inflicted injury; consequences of incomplete investigation; and research on brainstem and genetic vulnerability. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "PDP-SUD-001", text: "NICE NG194: give parents information on safer sleeping, a smoke-free environment, vitamin D and immunisation, and on how to recognise an unwell baby. Discuss safer bed sharing: a firm flat mattress with the baby on their back (not front or side), never sleeping with the baby on a sofa or chair, no pillows or duvets near the baby, and no other children or pets in the bed. Strongly advise against bed sharing if the baby was low birth weight or if either parent has had 2 or more units of alcohol, smokes, has taken a medicine that causes drowsiness or has used recreational drugs.", source: "nice-ng194", locator: "Recommendations 1.3.11, 1.3.14, 1.3.15", review: "unreviewed" },
     { id: "PDP-SUD-020", text: "Paediatric resuscitation and the decision to stop; supporting and informing parents; reporting to the coroner; the joint agency response led by a designated paediatrician with the police; careful history and documented examination; samples by a local SUDI protocol with the coroner's agreement; coroner's post-mortem; informing primary care and health visiting; safety of siblings and child protection procedures; bereavement care, lactation advice and follow-up meetings; safer sleep advice; genetic counselling; and the child death review process. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

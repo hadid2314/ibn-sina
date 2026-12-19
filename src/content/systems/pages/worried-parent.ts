@@ -176,7 +176,7 @@ export const worriedParent: TopicPage = {
           student: "Traffic-light features in a febrile child; general appearance, hydration, rash, fontanelle; feeding and nappies; development; the parent's own wellbeing and support.",
         },
         node: "assess",
-        claims: ["PDP-WOR-020"],
+        claims: ["PDP-WOR-001", "PDP-WOR-020"],
       },
       { test: "Weight, length and head circumference plotted on the centile chart", shows: "Growth trend, faltering growth or abnormal head growth.", node: "growth", claims: ["PDP-WOR-020"] },
     ],
@@ -189,10 +189,10 @@ export const worriedParent: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Any red flag (unwell child, fever of 38 °C or more under 3 months, non-blanching rash, bilious vomiting): same-day paediatric assessment or emergency care", claims: ["PDP-WOR-020"] },
+      { action: "Any red flag (unwell child, fever of 38 °C or more under 3 months, non-blanching rash, bilious vomiting): same-day paediatric assessment or emergency care", claims: ["PDP-WOR-002", "PDP-WOR-020"] },
     ],
     firstLine: [
-      { action: "Well child: explain the findings in plain words, address the specific fear, and give written safety-netting advice on warning signs, when to return and how to get help out of hours", claims: ["PDP-WOR-020"] },
+      { action: "Well child: explain the findings in plain words, address the specific fear, and give written safety-netting advice on warning signs, when to return and how to get help out of hours", claims: ["PDP-WOR-001", "PDP-WOR-020"] },
       { action: "Ask about the parent's mood, sleep and support; screen for postnatal depression and anxiety; involve the health visitor and signpost to support", claims: ["PDP-WOR-020"] },
     ],
     definitive: [
@@ -311,9 +311,11 @@ export const worriedParent: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng143, S.ng194, S.ukGuidance, S.textbook],
   claims: [
     { id: "PDP-WOR-010", text: "Parental concern as information about change from the child's usual self; normal variation in infant crying, feeding, stools and growth; why children compensate until late; parental anxiety, postnatal depression and social stress as drivers of concern and attendance; consequences of false reassurance and over-investigation; and research on reassurance. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "PDP-WOR-001", text: "NICE NG194: listen carefully to parents' concerns about their baby and treat them as an important indicator of possible serious illness; consider the Baby Check scoring system to supplement assessment (especially remotely) and to help parents describe the baby; fever may be absent in young babies with serious infection, and a febrile baby is managed under the NICE fever guideline. Advise parents to seek advice if they think their baby is unwell and to call 999 if they think the baby is seriously ill.", source: "nice-ng194", locator: "Recommendations 1.3.12, 1.3.13, 1.4.1 to 1.4.5", review: "unreviewed" },
+    { id: "PDP-WOR-002", text: "NICE NG143 (under 5s with fever): assess with the traffic light system; children with red features need urgent face-to-face assessment within 2 hours or specialist referral, amber features need face-to-face assessment or a safety net; test urine for urinary tract infection as set out in the UTI guideline; infants under 3 months need blood count, culture, CRP and urine testing, with lumbar puncture under 1 month and in unwell 1 to 3 month olds; consider immediate parenteral antibiotics with reduced consciousness and look for meningitis and herpes simplex encephalitis; antipyretics do not prevent febrile convulsions and should not be used for this purpose, nor solely to lower temperature, but may be used for distress; do not rely on response to antipyretics to judge severity.", source: "nice-ng143", locator: "Recommendations 1.2.3-1.2.14, 1.3.2-1.3.5, 1.4.2-1.4.8, 1.5.2-1.5.21, 1.6.1-1.6.5, 1.7.1", review: "unreviewed" },
     { id: "PDP-WOR-020", text: "Exploring ideas, concerns and expectations; full history, age-appropriate observations, traffic-light assessment of fever and examination; growth plotted on centile charts; urine testing in febrile infants and targeted tests only; same-day assessment for red flags including fever of 38 °C or more under 3 months; plain explanation and written safety-netting; asking about parental mood and screening for postnatal depression; health visitor involvement and follow-up; safeguarding procedures including possible fabricated or induced illness; same-day mental health assessment when a parent is at risk. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
