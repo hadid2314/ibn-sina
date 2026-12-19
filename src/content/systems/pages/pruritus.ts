@@ -164,9 +164,9 @@ export const pruritus: TopicPage = {
           student: "A primary rash points to dermatological diagnosis; no rash with red flags points to systemic screening.",
         },
         node: "rash",
-        claims: ["SKP-PRU-020"],
+        claims: ["SKP-PRU-001"],
       },
-      { test: "FBC with film, ferritin, U&E, LFTs, thyroid function, glucose or HbA1c for itch without a rash", shows: "Iron deficiency, polycythaemia, cholestasis, kidney disease, thyroid disease, diabetes.", node: "bloods", claims: ["SKP-PRU-020"] },
+      { test: "FBC with film, ferritin, U&E, LFTs, thyroid function, glucose or HbA1c for itch without a rash", shows: "Iron deficiency, polycythaemia, cholestasis, kidney disease, thyroid disease, diabetes.", node: "bloods", claims: ["SKP-PRU-001", "SKP-PRU-020"] },
       { test: "LFTs and serum bile acids in pregnancy with itch", shows: "Intrahepatic cholestasis of pregnancy.", node: "bloods", claims: ["SKP-PRU-020"] },
     ],
     confirmatory: [
@@ -183,17 +183,17 @@ export const pruritus: TopicPage = {
       { action: "Look for red flags: urgent suspected cancer referral for lymphadenopathy with systemic symptoms; same-day obstetric assessment for suspected cholestasis of pregnancy", claims: ["SKP-PRU-020"] },
     ],
     firstLine: [
-      { action: "All patients: regular emollients and soap substitutes, cool environment, short lukewarm showers, keep nails short, cotton clothing", claims: ["SKP-PRU-020"] },
-      { action: "Scabies: permethrin cream to the whole body (including scalp and face in young children and older people), repeated after a week, for the patient and all close contacts at the same time; wash bedding and clothes", claims: ["SKP-PRU-020"] },
+      { action: "All patients: regular emollients and soap substitutes, cool environment, short lukewarm showers, keep nails short, cotton clothing", claims: ["SKP-PRU-001"] },
+      { action: "Scabies: permethrin cream to the whole body (including scalp and face in young children and older people), repeated after a week, for the patient and all close contacts at the same time; wash bedding and clothes", claims: ["SKP-PRU-002"] },
       { action: "Urticaria: non-sedating H1 antihistamine; atopic eczema: emollients and topical corticosteroids", claims: ["SKP-PRU-020"] },
-      { action: "Treat the systemic cause: iron replacement, thyroid treatment, review of culprit medicines", claims: ["SKP-PRU-020"] },
+      { action: "Treat the systemic cause: iron replacement, thyroid treatment, review of culprit medicines", claims: ["SKP-PRU-001"] },
     ],
     definitive: [
       { action: "Cholestatic itch: colestyramine, with specialist options if it fails; chronic kidney disease itch: optimise dialysis and specialist treatment", claims: ["SKP-PRU-020"] },
       { action: "Neuropathic itch: topical or systemic neuromodulating treatment under specialist guidance", claims: ["SKP-PRU-020"] },
     ],
     escalation: [
-      { action: "Refer to dermatology when the diagnosis is uncertain or itch persists despite treatment; to haematology, hepatology or renal services according to the cause; address sleep and mood", claims: ["SKP-PRU-020"] },
+      { action: "Refer to dermatology when the diagnosis is uncertain or itch persists despite treatment; to haematology, hepatology or renal services according to the cause; address sleep and mood", claims: ["SKP-PRU-001", "SKP-PRU-020"] },
     ],
   },
   reasoning: [
@@ -301,9 +301,11 @@ export const pruritus: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksScabies, S.cksItch, S.ukGuidance, S.textbook],
   claims: [
     { id: "SKP-PRU-010", text: "Itch neurobiology (C fibres, spinal inhibition by scratching, histaminergic and non-histaminergic pathways); itch in eczema, urticaria and scabies; systemic causes (cholestasis, chronic kidney disease, iron deficiency, thyroid disease, polycythaemia vera, lymphoma, diabetes); neuropathic, drug-induced and psychogenic itch; primary versus secondary skin lesions; itch-scratch cycle and complications; labelled-line and pattern theories of itch. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "SKP-PRU-020", text: "History and full examination; FBC, film, ferritin, U&E, LFTs, thyroid function and glucose for itch without rash; LFTs and bile acids in pregnancy; skin scraping for scabies; chest radiograph and lactate dehydrogenase for suspected lymphoma; antimitochondrial antibodies and liver ultrasound; skin and lymph node biopsy; urgent suspected cancer referral and same-day obstetric assessment for red flags; emollients and skin care; permethrin twice a week apart for patient and contacts; antihistamines for urticaria; topical corticosteroids for eczema; treating the systemic cause; colestyramine for cholestatic itch; specialist neuropathic itch treatment; referral criteria. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "SKP-PRU-001", text: "Itch is acute under 6 weeks and chronic over 6 weeks. Widespread itch without a rash may be idiopathic or linked to infestation (scabies), end-stage kidney disease, cholestasis, haematological malignancy or lymphoproliferative disease (lymphoma, polycythaemia vera), endocrine disease, neurological disease, drugs (opiates, statins, ACE inhibitors, calcium-channel blockers), psychogenic causes, and rarely solid tumours; prevalence rises with age. Assess the itch, systemic symptoms, medicines, contacts and travel; examine for scratch lesions, infestation, lymphadenopathy and hepatosplenomegaly; arrange initial blood tests by presentation. Manage the cause, support distress, treat scratch lesions, use emollients as soap substitute and moisturiser, consider a short trial of a non-sedating antihistamine (off-label) or a sedating one for troublesome night itch, and refer to dermatology if unexplained or persistent.", source: "nice-cks-itch-widespread", locator: "Summary", review: "unreviewed" },
+    { id: "SKP-PRU-002", text: "Diagnosis is usually from history and examination, with skin scraping microscopy to confirm. Treat the person and all household members, sexual partners from the past month and close contacts, even without symptoms, with permethrin 5% cream or oral ivermectin 200 micrograms/kg repeated after 7 days (similar effectiveness, both licensed; consider ivermectin in eczema). Decontaminate bedding, clothing and towels at 60°C or above with hot drying, dry-cleaning, or sealing in a bag for at least 72 hours. Itch may last up to 4 weeks; crotamiton or, once mites are eradicated, hydrocortisone 1%, and a sedating antihistamine at night; retreat if symptoms persist beyond 2 to 4 weeks or new burrows appear. Suspected crusted scabies: dermatology advice, possible admission with isolation and barrier nursing, topical treatment plus oral ivermectin, and investigation for immunodeficiency. Seek specialist advice under 2 months.", source: "nice-cks-scabies", locator: "CKS Scabies: Summary; Scenario: Management of scabies", review: "unreviewed" },
+    { id: "SKP-PRU-020", text: "Specific blood panel, bile acids in pregnancy, scraping, lymphoma and cholestasis work-up, biopsy; cooling measures; urticaria and eczema treatment; colestyramine for cholestatic itch; CKD and neuropathic itch; urgent referral for lymphadenopathy with systemic symptoms and same-day obstetric review for suspected cholestasis of pregnancy. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

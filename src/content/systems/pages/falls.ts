@@ -194,7 +194,7 @@ export const falls: TopicPage = {
       { test: "Imaging for injury: hip and pelvis X-ray for pain on weight-bearing; CT head by head injury criteria, with a low threshold on anticoagulants", shows: "Fracture or intracranial bleeding; MRI or CT if X-ray is normal but a hip fracture is still suspected.", node: "harm", claims: ["GMP-FAL-020"] },
     ],
     confirmatory: [
-      { test: "Multifactorial falls risk assessment by trained staff", shows: "Gait, balance and strength, vision, cognition, continence, feet and footwear, home hazards, fear of falling and medicine review.", node: "findings", claims: ["GMP-FAL-020"] },
+      { test: "Multifactorial falls risk assessment by trained staff", shows: "Gait, balance and strength, vision, cognition, continence, feet and footwear, home hazards, fear of falling and medicine review.", node: "findings", claims: ["GMP-FAL-001"] },
       { test: "Ambulatory ECG or cardiology review if unexplained falls or syncope", shows: "Intermittent bradyarrhythmia or tachyarrhythmia.", node: "ortho", claims: ["GMP-FAL-020"] },
     ],
     definitive: [
@@ -207,9 +207,9 @@ export const falls: TopicPage = {
       { action: "Treat the acute cause found: infection, arrhythmia, dehydration, hypoglycaemia", claims: ["GMP-FAL-020"] },
     ],
     firstLine: [
-      { action: "Medicine review: stop or reduce sedatives, anticholinergics and unnecessary antihypertensives, especially alpha-blockers", claims: ["GMP-FAL-020"] },
-      { action: "Strength and balance training programme and physiotherapy; occupational therapy home hazard assessment and adaptations", claims: ["GMP-FAL-020"] },
-      { action: "Vision assessment and cataract surgery where appropriate; manage continence and nocturia; footwear advice", claims: ["GMP-FAL-020"] },
+      { action: "Medicine review: stop or reduce sedatives, anticholinergics and unnecessary antihypertensives, especially alpha-blockers", claims: ["GMP-FAL-001"] },
+      { action: "Strength and balance training programme and physiotherapy; occupational therapy home hazard assessment and adaptations", claims: ["GMP-FAL-001"] },
+      { action: "Vision assessment and cataract surgery where appropriate; manage continence and nocturia; footwear advice", claims: ["GMP-FAL-001", "GMP-FAL-020"] },
     ],
     definitive: [
       { action: "Bone protection when indicated by fracture risk; surgery for hip fracture with orthogeriatric care", claims: ["GMP-FAL-020"] },
@@ -217,7 +217,7 @@ export const falls: TopicPage = {
     ],
     escalation: [
       { action: "Head injury in someone on anticoagulants, reduced consciousness, or a suspected hip fracture: urgent imaging and specialist referral", claims: ["GMP-FAL-020"] },
-      { action: "Recurrent or unexplained falls: refer to a specialist falls service; arrange a pendant alarm and advice on how to get up or summon help", claims: ["GMP-FAL-020"] },
+      { action: "Recurrent or unexplained falls: refer to a specialist falls service; arrange a pendant alarm and advice on how to get up or summon help", claims: ["GMP-FAL-001", "GMP-FAL-020"] },
     ],
   },
   reasoning: [
@@ -327,9 +327,10 @@ export const falls: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksFalls, S.ukGuidance, S.textbook],
   claims: [
     { id: "GMP-FAL-010", text: "Postural control and cerebral perfusion on standing; gait and balance disorders, orthostatic hypotension, cardiac syncope, sedating and antihypertensive medicines and acute illness as causes of falls; long-lie rhabdomyolysis and kidney injury; fragility fracture, intracranial haemorrhage and fear of falling as consequences; and evidence on deprescribing. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "GMP-FAL-001", text: "A simple fall results from chronic impairment of cognition, vision, balance or mobility, unlike a collapse from an acute medical problem. Falls are common from 65 and rise with age. A previous fall is one of the strongest risk factors, so ask older people in regular contact with health care about falls in the past year. Other risks: arthritis, diabetes, incontinence, stroke, syncope, Parkinson disease, weakness, poor balance, visual or cognitive impairment, depression, alcohol, polypharmacy and fall-risk drugs, and home hazards. 40 to 60% of falls cause major lacerations, brain injury or fractures. Assess gait and balance in those presenting after a fall, with recurrent falls or other risk factors; offer a comprehensive falls assessment and management programme to those with falls in the past year who meet criteria: strength and balance training, home hazard assessment, vision assessment and medication review or withdrawal. Gait or balance problems without referral criteria: falls prevention exercise and consider home hazard assessment; others: reassess at least yearly.", source: "nice-cks-falls-assessment", locator: "Summary", review: "unreviewed" },
     { id: "GMP-FAL-020", text: "Assessment after a fall: history including loss of consciousness, injury examination, lying and standing blood pressure, ECG, glucose, bloods and CK; imaging for hip fracture and head injury with a low threshold on anticoagulants; long-lie care; multifactorial falls risk assessment; medicine review; strength and balance training; home hazard assessment; vision, continence and footwear; bone health assessment and treatment; specialist falls service and cardiology referral; pendant alarms. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

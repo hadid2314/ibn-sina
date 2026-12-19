@@ -178,9 +178,9 @@ export const excessHair: TopicPage = {
           student: "Gradual onset with irregular periods suggests PCOS; rapid onset or virilisation shifts to tumour work-up.",
         },
         node: "virile",
-        claims: ["EDP-HIR-020"],
+        claims: ["EDP-HIR-001"],
       },
-      { test: "Total testosterone with SHBG (free androgen index)", shows: "Mild excess in PCOS; a very high level demands urgent imaging.", node: "labs", claims: ["EDP-HIR-020"] },
+      { test: "Total testosterone with SHBG (free androgen index)", shows: "Mild excess in PCOS; a very high level demands urgent imaging.", node: "labs", claims: ["EDP-HIR-001", "EDP-HIR-020"] },
       { test: "Pregnancy test, prolactin, thyroid function, LH and FSH where periods are irregular", shows: "Other causes of anovulation.", node: "pcos", claims: ["EDP-HIR-020"] },
     ],
     confirmatory: [
@@ -194,18 +194,18 @@ export const excessHair: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Urgent referral to endocrinology or gynaecology for rapid onset, virilisation or very high androgens", claims: ["EDP-HIR-020"] },
+      { action: "Urgent referral for sudden onset and rapid progression, virilisation or an abdominal or pelvic mass (possible androgen-secreting tumour); refer to endocrinology if total testosterone is above 4 nmol/L, or if treatment fails after at least 6 months", claims: ["EDP-HIR-001"] },
     ],
     firstLine: [
-      { action: "Weight loss where body mass index is raised; cosmetic measures (shaving, waxing, laser or electrolysis); topical eflornithine for facial hair", claims: ["EDP-HIR-020"] },
-      { action: "Combined hormonal contraception if no contraindication: suppresses ovarian androgens and raises SHBG", claims: ["EDP-HIR-020"] },
+      { action: "Weight loss where body mass index is raised; cosmetic measures (shaving, waxing, laser or electrolysis); topical eflornithine for facial hair", claims: ["EDP-HIR-001"] },
+      { action: "Combined hormonal contraception if no contraindication: suppresses ovarian androgens and raises SHBG", claims: ["EDP-HIR-001"] },
     ],
     definitive: [
-      { action: "Specialist antiandrogen (for example spironolactone or cyproterone-containing preparations) with reliable contraception because of risks to a male fetus", claims: ["EDP-HIR-020"] },
+      { action: "Specialist antiandrogen (for example spironolactone or cyproterone-containing preparations) with reliable contraception because of risks to a male fetus", claims: ["EDP-HIR-001", "EDP-HIR-020"] },
       { action: "Treat the cause: surgery for a tumour, management of Cushing syndrome or CAH, stopping a culprit drug", claims: ["EDP-HIR-020"] },
     ],
     escalation: [
-      { action: "Endocrinology for suspected tumour, CAH or Cushing syndrome; psychological support where distress is marked", claims: ["EDP-HIR-020"] },
+      { action: "Endocrinology for suspected tumour, CAH or Cushing syndrome; psychological support where distress is marked", claims: ["EDP-HIR-001", "EDP-HIR-020"] },
     ],
   },
   reasoning: [
@@ -314,9 +314,10 @@ export const excessHair: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksHirsutism, S.ukGuidance, S.textbook],
   claims: [
     { id: "EDP-HIR-010", text: "Androgen action on hair follicles via dihydrotestosterone; hirsutism versus hypertrichosis; PCOS with insulin resistance and low SHBG; non-classic CAH; Cushing syndrome; androgen-secreting tumours and exogenous androgens; drug-induced hypertrichosis; virilisation; metabolic and endometrial risks of PCOS; variation in follicle sensitivity. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "EDP-HIR-020", text: "History and examination for tempo, virilisation and Cushing features; testosterone with SHBG; pregnancy test, prolactin, thyroid function, LH and FSH; 17-hydroxyprogesterone; pelvic ultrasound; Cushing and metabolic screening; DHEAS and imaging for suspected tumour; urgent referral for red flags; weight loss, cosmetic measures, topical eflornithine; combined hormonal contraception; specialist antiandrogens with contraception; treating the cause. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "EDP-HIR-001", text: "Hirsutism is excess terminal hair in androgen-dependent areas in women. PCOS causes over 70%; about half of mild cases have no cause; rarer causes are androgen-secreting tumours, adrenal hyperplasia, Cushing syndrome, acromegaly, hyperprolactinaemia, thyroid disease and drugs. Isolated local hair growth with a normal hirsutism score and no hyperandrogenic signs needs no tests unless it progresses; otherwise check total testosterone, and refer to endocrinology if above 4 nmol/L. Premenopausal women: weight loss, hair removal, eflornithine cream for facial hair (aged 19 and over) and a combined oral contraceptive if no contraindication; postmenopausal: cosmetic measures, eflornithine and weight loss. Refer urgently for features of an adrenal or ovarian tumour (sudden onset, rapid progression, virilisation, abdominal or pelvic mass); refer for other endocrine causes or if treatment fails after at least 6 months. Specialists may use anti-androgens (cyproterone, finasteride, spironolactone, flutamide), insulin sensitisers or GnRH analogues.", source: "nice-cks-hirsutism", locator: "Summary", review: "unreviewed" },
+    { id: "EDP-HIR-020", text: "SHBG and free androgen index; pregnancy test, prolactin, thyroid function, LH and FSH; 17-hydroxyprogesterone; pelvic ultrasound; Cushing screening; DHEAS and imaging; contraception with anti-androgens; psychological support. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

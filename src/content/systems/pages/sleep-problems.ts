@@ -171,13 +171,13 @@ export const sleepProblems: TopicPage = {
           student: "Separates insomnia, sleepiness and parasomnia; identifies mood disorder, substances, shift work and poor sleep habits.",
         },
         node: "sleepy",
-        claims: ["PSP-SLP-020"],
+        claims: ["PSP-SLP-001"],
       },
-      { test: "Epworth Sleepiness Scale", shows: "A questionnaire score of daytime sleepiness; supports referral but does not diagnose a cause.", node: "sleepy", claims: ["PSP-SLP-020"] },
+      { test: "Epworth Sleepiness Scale", shows: "A questionnaire score of daytime sleepiness; supports referral but does not diagnose a cause.", node: "sleepy", claims: ["PSP-SLP-002", "PSP-SLP-020"] },
       { test: "Bloods guided by history: full blood count, ferritin, renal function, thyroid function, glucose", shows: "Iron deficiency or kidney disease in restless legs; thyroid disease or diabetes causing nocturia or tiredness.", node: "legs", claims: ["PSP-SLP-020"] },
     ],
     confirmatory: [
-      { test: "Overnight oximetry or home respiratory polygraphy", shows: "Apnoeas, hypopnoeas and desaturations grading OSA severity.", node: "study", claims: ["PSP-SLP-020"] },
+      { test: "Overnight oximetry or home respiratory polygraphy", shows: "Apnoeas, hypopnoeas and desaturations grading OSA severity.", node: "study", claims: ["PSP-SLP-002", "PSP-SLP-020"] },
     ],
     definitive: [
       { test: "Polysomnography and specialist sleep assessment (with daytime sleep latency testing for suspected narcolepsy)", shows: "Sleep stages, limb movements, REM behaviour; rapid onset of REM sleep in narcolepsy.", node: "clock", claims: ["PSP-SLP-020"] },
@@ -185,19 +185,19 @@ export const sleepProblems: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Sleepiness affecting driving: advise not to drive until treated and to inform the driving licence authority; consider occupational safety", claims: ["PSP-SLP-020"] },
+      { action: "Sleepiness affecting driving: advise not to drive until treated and to inform the driving licence authority; consider occupational safety", claims: ["PSP-SLP-002", "PSP-SLP-020"] },
       { action: "Ask about suicidal thoughts in anyone with insomnia and low mood", claims: ["PSP-SLP-020"] },
     ],
     firstLine: [
-      { action: "Insomnia: treat the driver (mood, pain, nocturia, substances); sleep hygiene advice; CBT for insomnia including stimulus control and sleep restriction", claims: ["PSP-SLP-020"] },
-      { action: "OSA: weight loss, avoid alcohol and sedatives before bed; CPAP for moderate to severe or symptomatic disease", claims: ["PSP-SLP-020"] },
+      { action: "Insomnia: treat the driver (mood, pain, nocturia, substances); sleep hygiene advice; CBT for insomnia (first line for short-term and chronic insomnia, including the digital Sleepio programme) with stimulus control and sleep restriction", claims: ["PSP-SLP-001"] },
+      { action: "OSA: weight loss, avoid alcohol and sedatives before bed; CPAP for moderate to severe or symptomatic disease", claims: ["PSP-SLP-002", "PSP-SLP-020"] },
     ],
     definitive: [
-      { action: "Hypnotics only for short courses in severe acute insomnia, at the lowest effective dose, given dependence and fall risk", claims: ["PSP-SLP-020"] },
+      { action: "Hypnotics only for severe, distressing short-term insomnia likely to resolve soon: a 3 to 7 day course of a z-drug, avoided in older people if possible; no long-term hypnotics, because of dependence and fall risk", claims: ["PSP-SLP-001"] },
       { action: "Restless legs: correct iron deficiency, review causative medicines; specialist medicines if severe", claims: ["PSP-SLP-020"] },
     ],
     escalation: [
-      { action: "Refer to a sleep service for suspected OSA, narcolepsy, REM sleep behaviour disorder or unexplained sleepiness; neurology review for REM sleep behaviour disorder", claims: ["PSP-SLP-020"] },
+      { action: "Refer to a sleep service for suspected OSA, narcolepsy, REM sleep behaviour disorder or unexplained sleepiness; neurology review for REM sleep behaviour disorder", claims: ["PSP-SLP-001", "PSP-SLP-020"] },
     ],
   },
   reasoning: [
@@ -305,9 +305,11 @@ export const sleepProblems: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng202, S.cksInsomnia, S.ukGuidance, S.textbook],
   claims: [
     { id: "PSP-SLP-010", text: "Two-process model of sleep regulation (adenosine, suprachiasmatic nucleus, melatonin), orexin and narcolepsy; mechanisms of insomnia and hyperarousal, obstructive sleep apnoea, restless legs syndrome and circadian rhythm disorders; consequences including accidents, hypertension, cardiovascular disease and low mood; sleep state misperception. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "PSP-SLP-020", text: "Sleep history with partner, sleep diary, Epworth Sleepiness Scale; bloods including ferritin; overnight oximetry or respiratory polygraphy; polysomnography and sleep latency testing; driving advice and duty to inform the licensing authority; suicide risk assessment; treating causes of insomnia, sleep hygiene and CBT for insomnia; weight loss and CPAP for OSA; short-course hypnotics only; iron replacement and medicine review in restless legs; sleep service and neurology referral. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "PSP-SLP-001", text: "Insomnia is persistent difficulty getting to sleep, staying asleep or with sleep quality despite adequate opportunity, with impaired daytime function; short-term is under 3 months, chronic is several nights a week for 3 months or more. Chronic insomnia often coexists with anxiety, depression, chronic pain and other illness; consider OSA, restless legs and parasomnias. Take a thorough history and use a 1 to 2 week sleep diary; give sleep hygiene information to all. Avoid hypnotics where possible. CBT for insomnia is recommended for short-term and chronic insomnia in adults of all ages, and its benefit persists; Sleepio (digital CBTi) is recommended by NICE. Severe short-term insomnia likely to resolve soon: consider a 3 to 7 day z-drug course, avoided in older people if possible; if not likely to resolve, offer CBTi, with short-term z-drug or prolonged-release melatonin (over 55) as adjuncts. Avoid long-term drug treatment. Refer to a sleep clinic or neurology if another sleep disorder is suspected, the diagnosis is uncertain or chronic insomnia does not respond.", source: "nice-cks-insomnia", locator: "Summary", review: "unreviewed" },
+    { id: "PSP-SLP-002", text: "NICE NG202: higher prevalence with obesity, resistant hypertension, type 2 diabetes and atrial fibrillation; Epworth Sleepiness Scale (with STOP-Bang considered) but not alone to decide referral; sleep service prioritises vocational drivers, safety-critical jobs and unstable cardiovascular disease. Home respiratory polygraphy first, home oximetry if limited, polysomnography if results are negative with ongoing symptoms; severity mild, moderate or severe from the study. Lifestyle advice for all (weight, smoking, alcohol, sleep hygiene); mild OSAHS without daytime impact usually needs no treatment; fixed-level CPAP for mild OSAHS affecting daily life and for all moderate or severe OSAHS, with telemonitoring and review within 1 month; mandibular advancement splint if CPAP is declined or not tolerated (18 and over, good dental health); positional modifiers for mild or moderate positional OSAHS; tonsillectomy for large tonsils with BMI under 35; oropharyngeal surgery only for severe OSAHS intolerant of CPAP and splint; follow-up in line with DVLA guidance.", source: "nice-ng202", locator: "Recommendations 1.1.2 to 1.1.4, 1.2.2, 1.3.1 to 1.3.6, 1.4.1, 1.5.1, 1.5.2, 1.5.7, 1.6.1, 1.6.6, 1.7.1 to 1.7.4, 1.9.2, 1.9.8", review: "unreviewed" },
+    { id: "PSP-SLP-020", text: "Epworth Sleepiness Scale; bloods including ferritin; overnight oximetry, polygraphy, polysomnography and sleep latency testing; driving advice; suicide risk in low mood; OSA and restless legs management; narcolepsy and REM sleep behaviour disorder referral. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
