@@ -156,32 +156,32 @@ export const obstructiveSleepApnoea: TopicPage = {
           student: "Epworth scores the chance of dozing in eight situations (0 to 24); above 10 is abnormal. It measures sleepiness, not OSA, and a normal score does not exclude it. Ask about driving and occupation.",
         },
         node: "sleepy",
-        claims: ["RESP-OSA-020"],
+        claims: ["RESP-OSA-001"],
       },
       { test: "Body mass index, neck circumference, blood pressure, examination of the nose and throat", shows: "Anatomical risk and a treatable cause such as large tonsils.", node: "narrow", claims: ["RESP-OSA-020"] },
     ],
     confirmatory: [
-      { test: "Home respiratory polygraphy, or overnight oximetry if polygraphy is not available", shows: "Number of apnoeas and hypopnoeas per hour (AHI) and the depth of desaturation. Oximetry alone can miss disease.", node: "study", claims: ["RESP-OSA-020"] },
+      { test: "Home respiratory polygraphy, or overnight oximetry if polygraphy is not available", shows: "Number of apnoeas and hypopnoeas per hour (AHI) and the depth of desaturation. Oximetry alone can miss disease.", node: "study", claims: ["RESP-OSA-001"] },
       { test: "Thyroid function when clinically suggested; blood gas or venous bicarbonate if hypoventilation is suspected", shows: "A contributing cause, or daytime hypercapnia pointing to obesity hypoventilation syndrome.", node: "cv", claims: ["RESP-OSA-020"] },
     ],
     definitive: [
-      { test: "In-laboratory polysomnography", shows: "Sleep stages, arousals, airflow, effort and limb movements. Reserved for unclear cases or when another sleep disorder such as narcolepsy is suspected.", node: "study", claims: ["RESP-OSA-020"] },
+      { test: "In-laboratory polysomnography", shows: "Sleep stages, arousals, airflow, effort and limb movements. Reserved for unclear cases or when another sleep disorder such as narcolepsy is suspected.", node: "study", claims: ["RESP-OSA-001"] },
     ],
   },
   management: {
     immediate: [
-      { action: "Advise not to drive while sleepiness is enough to impair driving; explain the duty to tell the DVLA once OSA with excessive sleepiness is diagnosed; arrange faster assessment for vocational drivers and safety-critical workers", claims: ["RESP-OSA-020"] },
+      { action: "Advise not to drive while sleepiness is enough to impair driving; explain the duty to tell the DVLA once OSA with excessive sleepiness is diagnosed; arrange faster assessment for vocational drivers and safety-critical workers", claims: ["RESP-OSA-001", "RESP-OSA-020"] },
     ],
     firstLine: [
-      { action: "Lifestyle: weight loss, less alcohol in the evening, avoiding sedatives, stopping smoking, sleeping on the side, good sleep habits", claims: ["RESP-OSA-020"] },
-      { action: "CPAP for symptomatic moderate or severe OSA, and for mild OSA with symptoms that affect daily life when lifestyle measures are not enough", claims: ["RESP-OSA-020"] },
+      { action: "Lifestyle: weight loss, less alcohol in the evening, avoiding sedatives, stopping smoking, sleeping on the side, good sleep habits", claims: ["RESP-OSA-001"] },
+      { action: "CPAP for symptomatic moderate or severe OSA, and for mild OSA with symptoms that affect daily life when lifestyle measures are not enough", claims: ["RESP-OSA-001"] },
     ],
     definitive: [
-      { action: "Mandibular advancement device for mild disease or when CPAP is not tolerated, if the teeth and gums are healthy enough", claims: ["RESP-OSA-020"] },
-      { action: "Treat contributing causes: tonsillectomy for large obstructing tonsils, thyroid replacement, nasal treatment to help CPAP use", claims: ["RESP-OSA-020"] },
+      { action: "Customised or semi-customised mandibular advancement splint when CPAP is declined or not tolerated, in adults with good dental and periodontal health", claims: ["RESP-OSA-001"] },
+      { action: "Treat contributing causes: tonsillectomy for large obstructive tonsils with BMI under 35, thyroid replacement, nasal treatment to help CPAP use", claims: ["RESP-OSA-001", "RESP-OSA-020"] },
     ],
     escalation: [
-      { action: "Persistent sleepiness on CPAP: check mask fit and hours of use, then look for another cause. Daytime hypercapnia: refer for non-invasive ventilation. Severe obesity: consider weight management services and bariatric surgery", claims: ["RESP-OSA-020"] },
+      { action: "Persistent sleepiness on CPAP: check mask fit and hours of use, then look for another cause. Daytime hypercapnia: refer for non-invasive ventilation. Severe obesity: consider weight management services and bariatric surgery", claims: ["RESP-OSA-001", "RESP-OSA-020"] },
     ],
   },
   reasoning: [
@@ -290,9 +290,10 @@ export const obstructiveSleepApnoea: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng202, S.ukGuidance, S.textbook],
   claims: [
     { id: "RESP-OSA-010", text: "Upper airway anatomy and control in sleep, mechanism of obstructive apnoea and arousal, risk factors, clinical features in adults and children, cardiovascular associations, obesity hypoventilation, and the general state of trial evidence on CPAP and cardiovascular outcomes. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "RESP-OSA-020", text: "Epworth Sleepiness Scale and its limits; respiratory polygraphy or oximetry to confirm; AHI severity bands; lifestyle measures; CPAP for symptomatic moderate or severe disease; mandibular advancement devices; treatment of contributing causes; advice on driving and notifying the DVLA; referral for hypoventilation. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "RESP-OSA-001", text: "NICE NG202: higher prevalence with obesity, resistant hypertension, type 2 diabetes and atrial fibrillation; Epworth Sleepiness Scale (with STOP-Bang considered) but not alone to decide referral; sleep service prioritises vocational drivers, safety-critical jobs and unstable cardiovascular disease. Home respiratory polygraphy first, home oximetry if limited, polysomnography if results are negative with ongoing symptoms; severity mild, moderate or severe from the study. Lifestyle advice for all (weight, smoking, alcohol, sleep hygiene); mild OSAHS without daytime impact usually needs no treatment; fixed-level CPAP for mild OSAHS affecting daily life and for all moderate or severe OSAHS, with telemonitoring and review within 1 month; mandibular advancement splint if CPAP is declined or not tolerated (18 and over, good dental health); positional modifiers for mild or moderate positional OSAHS; tonsillectomy for large tonsils with BMI under 35; oropharyngeal surgery only for severe OSAHS intolerant of CPAP and splint; follow-up in line with DVLA guidance.", source: "nice-ng202", locator: "Recommendations 1.1.2 to 1.1.4, 1.2.2, 1.3.1 to 1.3.6, 1.4.1, 1.5.1, 1.5.2, 1.5.7, 1.6.1, 1.6.6, 1.7.1 to 1.7.4, 1.9.2, 1.9.8", review: "unreviewed" },
+    { id: "RESP-OSA-020", text: "Examination findings; thyroid tests and blood gas for hypoventilation; detail of DVLA notification duties; management of persistent sleepiness on CPAP and referral for non-invasive ventilation. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

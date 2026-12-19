@@ -116,7 +116,7 @@ export const venousInsufficiency: TopicPage = {
       label: "Reflux on duplex ultrasound",
       from: [{ id: "reflux", verb: "is demonstrated by", type: "reveals" }],
       why: "Duplex shows reversed flow after calf compression is released, maps which junctions and veins are incompetent, and checks the deep veins for reflux or old thrombosis.",
-      claims: ["CV-VI-020"],
+      claims: ["CV-VI-001"],
     },
     {
       id: "ulcer",
@@ -154,7 +154,7 @@ export const venousInsufficiency: TopicPage = {
       { text: "Tender, red, cord-like superficial vein (superficial vein thrombosis)", node: "varices" },
     ],
     labs: [
-      { text: "Duplex ultrasound: reflux at the saphenofemoral or saphenopopliteal junction", node: "duplex", claims: ["CV-VI-020"] },
+      { text: "Duplex ultrasound: reflux at the saphenofemoral or saphenopopliteal junction", node: "duplex", claims: ["CV-VI-001"] },
       { text: "ABPI in the normal range supports safe compression", node: "ulcer", claims: ["CV-VI-020"] },
     ],
   },
@@ -172,7 +172,7 @@ export const venousInsufficiency: TopicPage = {
       { test: "Ankle brachial pressure index before compression", shows: "Excludes significant peripheral arterial disease, in which strong compression could cause ischaemia. Readings can be falsely high with calcified arteries.", node: "ulcer", claims: ["CV-VI-020"] },
     ],
     confirmatory: [
-      { test: "Duplex ultrasound of the leg veins", shows: "Confirms reflux, identifies the incompetent segments and assesses the deep veins, which plans treatment.", node: "duplex", claims: ["CV-VI-020"] },
+      { test: "Duplex ultrasound of the leg veins", shows: "Confirms reflux, identifies the incompetent segments and assesses the deep veins, which plans treatment.", node: "duplex", claims: ["CV-VI-001"] },
     ],
     definitive: [
       { test: "Biopsy of an ulcer that looks atypical or fails to heal", shows: "Excludes malignancy such as squamous cell carcinoma arising in a chronic ulcer, and other causes such as vasculitis or pyoderma gangrenosum.", node: "ulcer", claims: ["CV-VI-020"] },
@@ -180,17 +180,17 @@ export const venousInsufficiency: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Bleeding varicose vein: lie the person down, raise the leg, apply firm direct pressure, and refer to a vascular service immediately", claims: ["CV-VI-020"] },
+      { action: "Bleeding varicose vein: lie the person down, raise the leg, apply firm direct pressure, and refer to a vascular service immediately", claims: ["CV-VI-001"] },
       { action: "Infected ulcer with spreading cellulitis: antibiotics according to local policy; routine swabbing of uninfected ulcers is not helpful", claims: ["CV-VI-020"] },
     ],
     firstLine: [
-      { action: "Refer to a vascular service: symptomatic varicose veins, skin changes of venous insufficiency, superficial vein thrombosis, and active or healed venous ulcers", claims: ["CV-VI-020"] },
+      { action: "Refer to a vascular service: symptomatic varicose veins, skin changes of venous insufficiency, superficial vein thrombosis, and active or healed venous ulcers", claims: ["CV-VI-001"] },
       { action: "Venous ulcer: multilayer compression bandaging once arterial supply is adequate, with wound cleaning, simple non-adherent dressings, emollients, leg elevation and encouragement to walk", claims: ["CV-VI-020"] },
       { action: "General advice: weight loss, regular walking, avoiding long periods of standing, raising the legs at rest", claims: ["CV-VI-020"] },
     ],
     definitive: [
-      { action: "Treat confirmed truncal reflux: endothermal ablation (radiofrequency or laser) first; ultrasound-guided foam sclerotherapy if that is unsuitable; surgery (ligation and stripping) if neither is suitable", claims: ["CV-VI-020"] },
-      { action: "Compression hosiery for symptoms when interventional treatment is unsuitable, and long-term after an ulcer has healed to reduce recurrence", claims: ["CV-VI-020"] },
+      { action: "Treat confirmed truncal reflux: endothermal ablation (radiofrequency or laser) first; ultrasound-guided foam sclerotherapy if that is unsuitable; surgery (ligation and stripping) if neither is suitable", claims: ["CV-VI-001"] },
+      { action: "Compression hosiery for symptoms when interventional treatment is unsuitable, and long-term after an ulcer has healed to reduce recurrence", claims: ["CV-VI-001", "CV-VI-020"] },
     ],
     escalation: [
       { action: "Ulcer not improving with good compression: reassess the diagnosis, recheck arterial supply, consider biopsy and refer to a specialist leg ulcer or vascular service", claims: ["CV-VI-020"] },
@@ -304,9 +304,10 @@ export const venousInsufficiency: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cg168, S.ukGuidance, S.textbook],
   claims: [
     { id: "CV-VI-010", text: "Anatomy of superficial and deep leg veins, the calf muscle pump, primary valve incompetence and post-thrombotic damage, ambulatory venous hypertension, symptoms, the sequence of skin changes in the gaiter area, features of venous ulcers and how they differ from arterial and neuropathic ulcers, complications, and proposed mechanisms linking venous hypertension to ulceration. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "CV-VI-020", text: "Duplex ultrasound to confirm reflux; ABPI before compression; criteria for referral to a vascular service; immediate care of bleeding varicose veins; the order of interventional treatment (endothermal ablation, foam sclerotherapy, surgery); compression hosiery when intervention is unsuitable and after ulcer healing; multilayer compression bandaging, wound care and emollients for venous ulcers; biopsy of atypical or non-healing ulcers; antibiotics only for clinical infection. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "CV-VI-001", text: "NICE CG168: refer bleeding varicose veins to a vascular service immediately; refer symptomatic primary or recurrent varicose veins, skin changes of chronic venous insufficiency, superficial vein thrombosis with suspected incompetence, and active (not healed within 2 weeks) or healed venous leg ulcers. Duplex ultrasound to confirm varicose veins and truncal reflux and plan treatment. Truncal reflux: endothermal ablation first, ultrasound-guided foam sclerotherapy if unsuitable, then surgery; compression after intervention for no more than 7 days; no compression hosiery to treat varicose veins unless intervention is unsuitable; no intervention in pregnancy except in exceptional circumstances.", source: "nice-cg168", locator: "Recommendations 1.1.1, 1.2.1, 1.2.2, 1.3.1 to 1.3.4, 1.4.2, 1.4.3", review: "unreviewed" },
+    { id: "CV-VI-020", text: "ABPI before compression; ulcer biopsy; multilayer compression bandaging and wound care for venous ulcers; antibiotics only for infection; lifestyle advice; hosiery after ulcer healing; venous eczema treatment. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

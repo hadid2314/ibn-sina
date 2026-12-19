@@ -108,7 +108,7 @@ export const syncope: TopicPage = {
         beginner: "A heart tracing can show rhythm or wiring problems, and blood pressure taken lying then standing can show a drop.",
         student: "ECG: heart block, long or short QT interval, pre-excitation, Brugada pattern, ventricular hypertrophy, pathological Q waves. Orthostatic hypotension: a sustained fall of at least 20 mmHg systolic or 10 mmHg diastolic within 3 minutes of standing.",
       },
-      claims: ["CV-SYN-020"],
+      claims: ["CV-SYN-001"],
     },
     {
       id: "injury",
@@ -151,7 +151,7 @@ export const syncope: TopicPage = {
       { text: "Injuries from the fall", node: "injury" },
     ],
     labs: [
-      { text: "12-lead ECG: conduction block, abnormal QT interval, pre-excitation, hypertrophy", node: "ecg", claims: ["CV-SYN-020"] },
+      { text: "12-lead ECG: conduction block, abnormal QT interval, pre-excitation, hypertrophy", node: "ecg", claims: ["CV-SYN-001"] },
       { text: "Capillary glucose to exclude hypoglycaemia", node: "trigger" },
       { text: "Haemoglobin if blood loss or anaemia is suspected", node: "bp" },
     ],
@@ -165,29 +165,29 @@ export const syncope: TopicPage = {
           student: "Posture, trigger, prodrome, colour, movements, duration, recovery time, tongue biting, injury, medicines and family history separate reflex, orthostatic, cardiac and epileptic causes.",
         },
         node: "prodrome",
-        claims: ["CV-SYN-020"],
+        claims: ["CV-SYN-001"],
       },
-      { test: "Examination with lying and standing blood pressure", shows: "Orthostatic hypotension, murmurs, heart failure, pulse rate and rhythm.", node: "ecg", claims: ["CV-SYN-020"] },
-      { test: "12-lead ECG in every patient; capillary glucose", shows: "Evidence of arrhythmia or structural heart disease.", node: "ecg", claims: ["CV-SYN-020"] },
+      { test: "Examination with lying and standing blood pressure", shows: "Orthostatic hypotension, murmurs, heart failure, pulse rate and rhythm.", node: "ecg", claims: ["CV-SYN-001", "CV-SYN-020"] },
+      { test: "12-lead ECG in every patient; capillary glucose", shows: "Evidence of arrhythmia or structural heart disease.", node: "ecg", claims: ["CV-SYN-001"] },
     ],
     confirmatory: [
-      { test: "Ambulatory ECG, chosen by how often episodes happen (24-hour to event recorder)", shows: "Rhythm at the time of symptoms.", node: "trigger", claims: ["CV-SYN-020"] },
+      { test: "Ambulatory ECG, chosen by how often episodes happen (24-hour to event recorder)", shows: "Rhythm at the time of symptoms.", node: "trigger", claims: ["CV-SYN-001"] },
       { test: "Echocardiography when structural heart disease is suspected", shows: "Aortic stenosis, hypertrophic cardiomyopathy, impaired ventricular function.", node: "trigger", claims: ["CV-SYN-020"] },
     ],
     definitive: [
-      { test: "Implantable loop recorder for infrequent unexplained syncope", shows: "Captures the rhythm during a rare event over months to years.", node: "trigger", claims: ["CV-SYN-020"] },
-      { test: "Tilt table testing or carotid sinus massage in selected patients under specialist supervision", shows: "Reproduces reflex syncope or carotid sinus hypersensitivity.", node: "bp", claims: ["CV-SYN-020"] },
+      { test: "Implantable loop recorder for infrequent unexplained syncope", shows: "Captures the rhythm during a rare event over months to years.", node: "trigger", claims: ["CV-SYN-001"] },
+      { test: "Carotid sinus massage first line for unexplained syncope at 60 or over; tilt testing only in selected recurrent vasovagal syncope, never before ambulatory ECG", shows: "Reproduces reflex syncope or carotid sinus hypersensitivity.", node: "bp", claims: ["CV-SYN-001"] },
     ],
   },
   management: {
     immediate: [
       { action: "During a faint: lay the person flat and raise the legs; check airway, breathing, pulse and glucose", claims: ["CV-SYN-020"] },
-      { action: "Any red flag for a cardiac cause: urgent specialist cardiovascular assessment, with cardiac monitoring if there are ECG abnormalities or ongoing symptoms", claims: ["CV-SYN-020"] },
+      { action: "Any red flag for a cardiac cause: urgent specialist cardiovascular assessment, with the referral prioritised within 24 hours, with cardiac monitoring if there are ECG abnormalities or ongoing symptoms", claims: ["CV-SYN-001"] },
     ],
     firstLine: [
-      { action: "Uncomplicated vasovagal syncope with a normal ECG: explain the mechanism and reassure, avoid triggers, keep hydrated, sit or lie down at the first warning and use physical counter-pressure manoeuvres such as leg crossing and hand gripping", claims: ["CV-SYN-020"] },
-      { action: "Orthostatic hypotension: review and reduce causative medicines, correct volume depletion, advise standing up slowly; compression hosiery may help", claims: ["CV-SYN-020"] },
-      { action: "Advise on driving and work in line with DVLA rules, and tell the patient they must not drive while awaiting assessment of unexplained blackouts", claims: ["CV-SYN-020"] },
+      { action: "Uncomplicated vasovagal syncope with a normal ECG: explain the mechanism and reassure, avoid triggers, keep hydrated, sit or lie down at the first warning and use physical counter-pressure manoeuvres such as leg crossing and hand gripping", claims: ["CV-SYN-001"] },
+      { action: "Orthostatic hypotension: review and reduce causative medicines, correct volume depletion, advise standing up slowly; compression hosiery may help", claims: ["CV-SYN-001", "CV-SYN-020"] },
+      { action: "Advise on driving and work in line with DVLA rules, and tell the patient they must not drive while awaiting assessment of unexplained blackouts", claims: ["CV-SYN-001"] },
     ],
     definitive: [
       { action: "Bradyarrhythmia such as complete heart block or sick sinus syndrome: permanent pacemaker", claims: ["CV-SYN-020"] },
@@ -196,7 +196,7 @@ export const syncope: TopicPage = {
     ],
     escalation: [
       { action: "Persistent orthostatic hypotension despite these measures: specialist review; fludrocortisone or midodrine may be used", claims: ["CV-SYN-020"] },
-      { action: "Features suggesting epilepsy: refer for specialist neurological assessment", claims: ["CV-SYN-020"] },
+      { action: "Features suggesting epilepsy: refer for specialist neurological assessment", claims: ["CV-SYN-001"] },
     ],
   },
   reasoning: [
@@ -305,9 +305,10 @@ export const syncope: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cg109, S.ukGuidance, S.textbook],
   claims: [
     { id: "CV-SYN-010", text: "Definition of syncope as transient global cerebral hypoperfusion, the baroreflex response to standing, mechanisms of reflex, orthostatic and cardiac syncope, prodromal symptoms, myoclonic jerks in syncope, features separating syncope from seizure, Stokes-Adams attacks, prognosis of cardiac syncope, and hypotheses about the vasovagal reflex. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "CV-SYN-020", text: "Initial assessment of every blackout with history, witness account, examination, lying and standing blood pressure and 12-lead ECG; the definition of orthostatic hypotension as a fall of at least 20 mmHg systolic or 10 mmHg diastolic within 3 minutes; red flags requiring urgent specialist cardiovascular assessment; ambulatory ECG, echocardiography, implantable loop recorders and tilt testing; explanation and counter-pressure manoeuvres for vasovagal syncope; medicine review for orthostatic hypotension; pacemakers and defibrillators for arrhythmic causes; driving advice. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "CV-SYN-001", text: "NICE CG109: record history, witness accounts and family history; 12-lead ECG with automated interpretation, treating conduction abnormality, long or short QT, ST or T wave changes as red flags. Refer urgently for cardiovascular assessment, prioritised within 24 hours, with an ECG abnormality, heart failure, TLoC on exertion, family history of sudden cardiac death under 40 or inherited cardiac condition, new breathlessness or a heart murmur; consider the same for people over 65 with TLoC without prodrome. Diagnose uncomplicated faint or situational syncope from the initial assessment, with explanation and trigger advice and no further immediate management. Refer features strongly suggesting epilepsy (bitten tongue, head turning, amnesia for witnessed behaviour, unusual posturing, prolonged jerking) to be seen within 2 weeks. Ambulatory ECG chosen by event frequency (Holter, external event recorder, implantable loop recorder), not tilt testing first; carotid sinus massage first line at 60 or over with unexplained syncope. Advise on DVLA rules at first presentation and no driving while awaiting specialist assessment.", source: "nice-cg109", locator: "Recommendations 1.1.2.1 to 1.1.2.3, 1.1.4.2 to 1.1.4.5, 1.2.2.1, 1.2.3.1, 1.3.2.4 to 1.3.2.9, 1.5.2.1, 1.5.2.2, 1.5.4.1", review: "unreviewed" },
+    { id: "CV-SYN-020", text: "Orthostatic hypotension definition and treatment (medicine review, fluids, hosiery, fludrocortisone or midodrine); glucose testing; first aid for a faint; echocardiography; pacing, ICD and valve treatment of specific causes. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
