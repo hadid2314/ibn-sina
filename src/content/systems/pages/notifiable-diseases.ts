@@ -130,11 +130,11 @@ export const notifiableDiseases: TopicPage = {
     },
   ],
   mindMap: [
-    { label: "Vaccine-preventable", items: ["Measles", "Mumps", "Rubella", "Whooping cough", "Diphtheria", "Tetanus", "Polio"] },
+    { label: "Vaccine-preventable", items: ["Measles", "Mumps", "Rubella", "Whooping cough", "Diphtheria", "Tetanus", "Polio", "Chickenpox"] },
     { label: "Meningitis and invasive", items: ["Meningococcal disease", "Bacterial meningitis", "Invasive group A streptococcus", "Scarlet fever"] },
     { label: "Food and water", items: ["Food poisoning", "Infectious bloody diarrhoea", "Typhoid and paratyphoid", "Cholera", "Botulism", "Legionnaires' disease", "Acute infectious hepatitis"] },
-    { label: "Other", items: ["Tuberculosis", "Malaria", "Rabies", "Viral haemorrhagic fevers", "Leprosy"] },
-    { label: "Not notifiable", items: ["HIV", "Most sexually transmitted infections", "Chickenpox in England", "Seasonal influenza in England"] },
+    { label: "Other", items: ["Tuberculosis", "Malaria", "Rabies", "Viral haemorrhagic fevers", "Leprosy", "COVID-19", "Mpox"] },
+    { label: "Not notifiable", items: ["HIV", "Most sexually transmitted infections", "Seasonal influenza (only zoonotic influenza is notifiable)"] },
   ],
   presentation: {
     symptoms: [
@@ -174,14 +174,14 @@ export const notifiableDiseases: TopicPage = {
   management: {
     immediate: [
       { action: "Treat the patient first (for example immediate antibiotics in suspected meningococcal disease) and use appropriate isolation and infection control", claims: ["OTH-NOT-020"] },
-      { action: "Notify the local health protection team on suspicion; urgent cases by telephone the same day", claims: ["OTH-NOT-020"] },
+      { action: "Notify the local health protection team on suspicion; urgent cases also by telephone within 24 hours", claims: ["OTH-NOT-001"] },
     ],
     firstLine: [
-      { action: "Complete the written notification within 3 days, including details of contacts and settings", claims: ["OTH-NOT-020"] },
-      { action: "Tell the patient or family that notification is a legal requirement; consent is not needed", claims: ["OTH-NOT-020"] },
+      { action: "Report every case through the online notification service within 3 days, including details of contacts and settings", claims: ["OTH-NOT-001", "OTH-NOT-020"] },
+      { action: "Tell the patient or family that notification is a legal requirement; consent is not needed", claims: ["OTH-NOT-001"] },
     ],
     definitive: [
-      { action: "Health protection team leads contact tracing, prophylaxis, post-exposure vaccination or immunoglobulin, exclusion advice and source investigation", claims: ["OTH-NOT-020"] },
+      { action: "Health protection team leads contact tracing, prophylaxis, post-exposure vaccination or immunoglobulin, exclusion advice and source investigation", claims: ["OTH-NOT-001", "OTH-NOT-020"] },
     ],
     escalation: [
       { action: "Clusters, unusual organisms or high-consequence infections: outbreak control team and specialist infectious disease and infection control input", claims: ["OTH-NOT-020"] },
@@ -293,9 +293,10 @@ export const notifiableDiseases: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ukhsaNotifiable, S.ukGuidance, S.textbook],
   claims: [
     { id: "OTH-NOT-010", text: "Purpose of notification and surveillance, reasons diseases are listed, clinical features of common notifiable diseases, laboratory confirmation and typing, incubation periods and time windows for prophylaxis, under-notification, and the complementary roles of clinical and laboratory reporting. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "OTH-NOT-001", text: "In England, registered medical practitioners must report any suspected notifiable disease to UKHSA without waiting for laboratory confirmation: urgent diseases by telephone to the local health protection team within 24 hours, and all cases through the online service within 3 days. Urgent examples include acute meningitis, meningococcal septicaemia, measles, acute infectious hepatitis, enteric fever, infectious bloody diarrhoea, HUS, invasive group A streptococcal disease, Legionnaires disease, diphtheria, mpox and viral haemorrhagic fever; routine examples include chickenpox, mumps, rubella, scarlet fever, COVID-19, CJD, leprosy and acute encephalitis (TB, malaria and tetanus become urgent in stated situations; whooping cough is urgent in the acute phase). Confidential patient information can be shared without consent for this purpose.", source: "ukhsa-notifiable-diseases", locator: "How to report; Diseases you must report; Why you must report", review: "unreviewed" },
     { id: "OTH-NOT-020", text: "Statutory duty in England to notify the proper officer (UKHSA health protection team) on clinical suspicion; urgent cases by telephone within 24 hours and written notification within 3 days; consent not required; the list of notifiable diseases and exclusions such as HIV; treatment and infection control first; public health actions of contact tracing, prophylaxis, post-exposure vaccination, exclusion and source investigation; outbreak control. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

@@ -2833,6 +2833,16 @@ export const S = {
     status: "read",
     note: "Recommendations 1.1 to 1.4 read (multimorbidity definition, identification, number of medicines, assessing frailty). Sections 1.5 onwards not read.",
   },
+  ukhsaNotifiable: {
+    id: "ukhsa-notifiable-diseases",
+    title: "Notifiable diseases and how to report them",
+    issuer: "UK Health Security Agency (GOV.UK)",
+    url: "https://www.gov.uk/guidance/notifiable-diseases-and-how-to-report-them",
+    version: "Published 12 September 2024, last updated 19 May 2026 (applies to England)",
+    checked: "2026-12-19",
+    status: "read",
+    note: "Whole page read, including the table of notifiable diseases with routine or urgent status.",
+  },
   textbook: {
     id: "physiology-text",
     title: "Physiology and pathology textbook (edition to be chosen by the editor)",
