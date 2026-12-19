@@ -193,20 +193,20 @@ export const hyperactivityAndOrInabilityToFocusConcentrate: TopicPage = {
       { test: "Targeted tests only when suggested: audiology, EEG, sleep study, thyroid function", shows: "Hearing loss, absence epilepsy, sleep apnoea or hyperthyroidism.", node: "tests", claims: ["PSP-HIF-020"] },
     ],
     definitive: [
-      { test: "Specialist diagnostic assessment (community paediatrics, child and adolescent mental health services or adult ADHD service)", shows: "ADHD diagnosed against standard criteria, with assessment for coexisting conditions such as autism or learning difficulty.", node: "adhd", claims: ["PSP-HIF-020"] },
+      { test: "Specialist diagnostic assessment (community paediatrics, child and adolescent mental health services or adult ADHD service)", shows: "ADHD diagnosed against standard criteria, with assessment for coexisting conditions such as autism or learning difficulty.", node: "adhd", claims: ["PSP-HIF-001", "PSP-HIF-020"] },
     ],
   },
   management: {
     immediate: [
       { action: "Address any immediate risk: self-harm, safeguarding concerns or a medical cause needing urgent treatment", claims: ["PSP-HIF-020"] },
-      { action: "Do not diagnose ADHD or start medication in primary care; refer for specialist assessment if symptoms are persistent and impairing", claims: ["PSP-HIF-020"] },
+      { action: "Do not diagnose ADHD or start medication in primary care; refer for specialist assessment if symptoms are persistent and impairing", claims: ["PSP-HIF-001"] },
     ],
     firstLine: [
       { action: "Treat identified mimics or comorbidities (hearing, sleep, seizures, thyroid, anxiety, low mood)", claims: ["PSP-HIF-020"] },
-      { action: "Children: psychoeducation, parent training and support, and adjustments at school", claims: ["PSP-HIF-020"] },
+      { action: "Children: psychoeducation, parent training and support, and adjustments at school", claims: ["PSP-HIF-001", "PSP-HIF-020"] },
     ],
     definitive: [
-      { action: "Confirmed ADHD with persistent impairment: specialist-initiated medication (methylphenidate usually first in children; lisdexamfetamine or methylphenidate in adults), with monitoring of height, weight, heart rate and blood pressure", claims: ["PSP-HIF-020"] },
+      { action: "Confirmed ADHD with persistent impairment: specialist-initiated medication (methylphenidate usually first in children; lisdexamfetamine or methylphenidate in adults), with monitoring of height, weight, heart rate and blood pressure", claims: ["PSP-HIF-001"] },
       { action: "Psychological support (for example cognitive behavioural approaches in adolescents and adults) and educational or workplace adjustments", claims: ["PSP-HIF-020"] },
     ],
     escalation: [
@@ -319,9 +319,10 @@ export const hyperactivityAndOrInabilityToFocusConcentrate: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng87, S.ukGuidance, S.textbook],
   claims: [
     { id: "PSP-HIF-010", text: "Prefrontal executive networks and catecholamine modulation of attention; ADHD as a heritable neurodevelopmental disorder with inattentive, hyperactive-impulsive and combined presentations; anxiety, depression, trauma and bipolar disorder as causes; sensory, sleep, seizure, thyroid and medication causes; learning difficulties and autism; distinguishing features; associated harms; debate on adult diagnosis. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "PSP-HIF-001", text: "NG87: primary care should not make the first diagnosis or start medicine in children; consider watchful waiting up to 10 weeks and parent support before diagnosis; refer adults with typical features to a trained specialist. Do not diagnose on rating scales or observation alone. Under 5s: group parent training first; no medication without a second specialist opinion. Aged 5 and over: medication only if significant impairment persists after environmental changes. Baseline before medication: height, weight, pulse, blood pressure, cardiovascular assessment; ECG only with cardiac risk features; refer for cardiology opinion with specific features; child BP above 95th centile needs a specialist first. Children 5 and over: methylphenidate first, lisdexamfetamine after a 6-week trial, dexamfetamine if lisdexamfetamine is too long acting, atomoxetine or guanfacine if neither works or is tolerated. Adults: lisdexamfetamine or methylphenidate first, switch after 6 weeks, atomoxetine third.", source: "nice-ng87", locator: "Recommendations 1.2.7, 1.2.9, 1.2.10, 1.3.2, 1.5.7 to 1.5.16, 1.7.2, 1.7.4 to 1.7.15, 1.7.17", review: "unreviewed" },
     { id: "PSP-HIF-020", text: "History from several sources; physical examination with growth, heart rate, blood pressure, hearing and vision; safeguarding and risk screening; targeted audiology, EEG, sleep study and thyroid tests; specialist diagnosis; no ADHD diagnosis or prescribing in primary care; parent training and school adjustments; specialist-initiated medication (methylphenidate in children, lisdexamfetamine or methylphenidate in adults) with monitoring; psychological support; safeguarding and urgent mental health referral. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

@@ -159,7 +159,7 @@ export const asthmaChronicObstructivePulmonaryDiseaseCopdOverlap: TopicPage = {
       { text: "During an exacerbation: tachypnoea, accessory muscle use, cyanosis, drowsiness or flapping tremor if retaining carbon dioxide", node: "exacerbations", presents: ["cyanosis"] },
     ],
     labs: [
-      { text: "Post-bronchodilator FEV1/FVC below 0.7 with a large FEV1 improvement or variation over time", node: "spirometry", claims: ["RESP-ACO-020"] },
+      { text: "Post-bronchodilator FEV1/FVC below 0.7 with a large FEV1 improvement or variation over time", node: "spirometry", claims: ["RESP-ACO-002", "RESP-ACO-020"] },
       { text: "Raised blood eosinophil count; exhaled nitric oxide may be raised", node: "eosinophils", claims: ["RESP-ACO-020"] },
       { text: "Peak flow diary showing diurnal variation", node: "variable" },
     ],
@@ -173,13 +173,13 @@ export const asthmaChronicObstructivePulmonaryDiseaseCopdOverlap: TopicPage = {
           student: "A ratio below 0.7 after bronchodilator confirms persistent obstruction. Compare with pre-bronchodilator or earlier results to see the size of the FEV1 change.",
         },
         node: "spirometry",
-        claims: ["RESP-ACO-020"],
+        claims: ["RESP-ACO-001", "RESP-ACO-020"],
       },
-      { test: "Full blood count with eosinophil count; chest radiograph; body mass index", shows: "Eosinophilia supports steroid responsiveness; the radiograph looks for hyperinflation and excludes other disease, including lung cancer; polycythaemia or anaemia may be found.", node: "eosinophils", claims: ["RESP-ACO-020"] },
+      { test: "Full blood count with eosinophil count; chest radiograph; body mass index", shows: "Eosinophilia supports steroid responsiveness; the radiograph looks for hyperinflation and excludes other disease, including lung cancer; polycythaemia or anaemia may be found.", node: "eosinophils", claims: ["RESP-ACO-001", "RESP-ACO-020"] },
     ],
     confirmatory: [
-      { test: "Serial peak flow diary and repeat spirometry over time", shows: "Diurnal variation of at least 20% or FEV1 variation of at least 400 mL are asthmatic features.", node: "variable", claims: ["RESP-ACO-020"] },
-      { test: "Fractional exhaled nitric oxide where available", shows: "Supports type 2 inflammation; interpret with care in current smokers.", node: "eosinophils", claims: ["RESP-ACO-020"] },
+      { test: "Serial peak flow diary and repeat spirometry over time", shows: "Diurnal variation of at least 20% or FEV1 variation of at least 400 mL are asthmatic features.", node: "variable", claims: ["RESP-ACO-002", "RESP-ACO-020"] },
+      { test: "Fractional exhaled nitric oxide where available", shows: "Supports type 2 inflammation; interpret with care in current smokers.", node: "eosinophils", claims: ["RESP-ACO-002", "RESP-ACO-020"] },
     ],
     definitive: [
       { test: "Specialist assessment when the picture is unclear: full lung function with gas transfer, CT of the chest, and tests for alternative diagnoses", shows: "Reduced gas transfer and emphysema on CT favour a COPD component; normal gas transfer favours asthma. Also excludes bronchiectasis and heart failure.", node: "fixed", claims: ["RESP-ACO-020"] },
@@ -195,11 +195,11 @@ export const asthmaChronicObstructivePulmonaryDiseaseCopdOverlap: TopicPage = {
     ],
     firstLine: [
       { action: "Help to stop smoking at every contact; influenza, pneumococcal and other recommended vaccinations; check and teach inhaler technique", claims: ["RESP-ACO-020"] },
-      { action: "Short-acting bronchodilator for relief, and regular maintenance that includes an inhaled corticosteroid with a long-acting beta-2 agonist", claims: ["RESP-ACO-020"] },
+      { action: "Short-acting bronchodilator for relief, and regular maintenance that includes an inhaled corticosteroid with a long-acting beta-2 agonist", claims: ["RESP-ACO-001", "RESP-ACO-020"] },
       { action: "Do not give a long-acting beta-2 agonist without an inhaled corticosteroid to anyone with asthma", claims: ["RESP-ACO-020"] },
     ],
     definitive: [
-      { action: "If still breathless or exacerbating: add a long-acting muscarinic antagonist (triple inhaled therapy), preferably in a single device", claims: ["RESP-ACO-020"] },
+      { action: "If still breathless or exacerbating: add a long-acting muscarinic antagonist (triple inhaled therapy), preferably in a single device", claims: ["RESP-ACO-001", "RESP-ACO-020"] },
       { action: "Pulmonary rehabilitation for functional limitation; written self-management plan with early treatment of exacerbations; treat rhinitis, reflux and other comorbidities", claims: ["RESP-ACO-020"] },
       { action: "Review inhaled corticosteroid benefit against pneumonia risk, using the lowest dose that controls symptoms and exacerbations", claims: ["RESP-ACO-020"] },
     ],
@@ -313,9 +313,11 @@ export const asthmaChronicObstructivePulmonaryDiseaseCopdOverlap: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng245, S.ng115, S.ukGuidance, S.textbook],
   claims: [
     { id: "RESP-ACO-010", text: "Determinants of airway calibre; type 2 and neutrophilic inflammation; reversible bronchoconstriction and fixed small airway and parenchymal damage; routes into a mixed asthma and COPD picture; clinical features; greater exacerbation burden; the debate over overlap as an entity and the treatable traits approach. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "RESP-ACO-001", text: "Suspect COPD over 35 with a risk factor (generally smoking) and exertional breathlessness, chronic cough, regular sputum, frequent winter bronchitis or wheeze; confirm with post-bronchodilator spirometry (FEV1/FVC below 0.7; severity by FEV1 % predicted: 80% or more stage 1, 50 to 79% stage 2, 30 to 49% stage 3, below 30% stage 4). At diagnosis: chest radiograph, full blood count, BMI. Alpha-1 antitrypsin if early onset, minimal smoking or family history; CT and TLCO if symptoms disproportionate; ECG, natriuretic peptides and echocardiogram if cardiac disease or pulmonary hypertension suspected. Smoking cessation at every opportunity, pneumococcal and annual flu vaccination, pulmonary rehabilitation (usually MRC 3 and above). Short-acting bronchodilators first; then LAMA+LABA without asthmatic/steroid-responsive features, or consider LABA+ICS with them; LAMA+LABA+ICS for continued symptoms, a severe exacerbation or 2 moderate exacerbations a year (3-month trial when added for symptoms on LAMA+LABA). Long-term oxygen: consider in non-smokers with stable PaO2 below 7.3 kPa, or 7.3 to 8 kPa with polycythaemia, oedema or pulmonary hypertension, assessed on 2 blood gases at least 3 weeks apart; at least 15 hours a day; not for people who keep smoking. Consider azithromycin prophylaxis (non-smokers, frequent exacerbations) after sputum culture, CT, ECG and LFTs.", source: "nice-ng115", locator: "Recommendations 1.1.1, 1.1.5, 1.1.15 to 1.1.16, 1.1.26, 1.2.3, 1.2.6, 1.2.10 to 1.2.16, 1.2.45 to 1.2.47, 1.2.58 to 1.2.63, 1.2.83, 1.2.87", review: "unreviewed" },
+    { id: "RESP-ACO-002", text: "Do not confirm asthma without a suggestive history and a supporting objective test. Adults: diagnose if eosinophil count is above the reference range or FeNO is 50 ppb or more; if not, bronchodilator reversibility (FEV1 rise of 12% or more and 200 mL or more, or 10% or more of predicted); if spirometry unavailable, PEF twice daily for 2 weeks with variability 20% or more; if still unconfirmed, refer for bronchial challenge. Children 5 to 16: FeNO 35 ppb or more first. Do not prescribe a SABA without an ICS at any age. Age 12 and over, newly diagnosed: offer as-needed low-dose ICS/formoterol (AIR); if uncontrolled, low-dose then moderate-dose MART; then check FeNO and eosinophils (refer if raised) or trial an LTRA or LAMA for 8 to 12 weeks; refer if uncontrolled after both. Review 8 to 12 weeks after any change. Offer a self-management programme with a personalised action plan.", source: "nice-ng245", locator: "Recommendations 1.1.2, 1.2.1 to 1.2.5, 1.6.3, 1.6.4, 1.7.1 to 1.7.6, 1.14.1", review: "unreviewed" },
     { id: "RESP-ACO-020", text: "Post-bronchodilator FEV1/FVC below 0.7 for persistent obstruction; asthmatic features (previous asthma or atopy, raised eosinophils, FEV1 variation of at least 400 mL, diurnal peak flow variation of at least 20%); eosinophils and exhaled nitric oxide as markers; maintenance with inhaled corticosteroid plus LABA, then triple therapy; no LABA without inhaled corticosteroid in asthma; pneumonia risk with inhaled corticosteroids; smoking cessation, vaccination and pulmonary rehabilitation; exacerbation treatment including oxygen saturation target of 88 to 92% in those at risk of hypercapnia; referral criteria. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

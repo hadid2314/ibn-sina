@@ -179,12 +179,12 @@ export const abnormalEatingOrExercisingBehaviour: TopicPage = {
       { test: "Urea and electrolytes, phosphate, magnesium, calcium, glucose, full blood count, liver function", shows: "Hypokalaemia, alkalosis, hypoglycaemia, low phosphate, bone marrow suppression and transaminitis from starvation.", node: "salts", claims: ["PSP-EAT-020"] },
     ],
     confirmatory: [
-      { test: "SCOFF screening questions and a full eating, weight and exercise history, with collateral from family", shows: "Supports an eating disorder and defines its type (restricting, bingeing, purging, ARFID).", node: "restrict", claims: ["PSP-EAT-020"] },
+      { test: "SCOFF screening questions and a full eating, weight and exercise history, with collateral from family", shows: "Supports an eating disorder and defines its type (restricting, bingeing, purging, ARFID).", node: "restrict", claims: ["PSP-EAT-001", "PSP-EAT-020"] },
       { test: "Thyroid function, coeliac serology, HbA1c and inflammatory markers when the story allows", shows: "Excludes thyrotoxicosis, coeliac disease, diabetes and inflammatory bowel disease.", node: "mimic", claims: ["PSP-EAT-020"] },
     ],
     definitive: [
       { test: "Specialist eating disorder assessment, including mental state and risk", shows: "Confirms the diagnosis, assesses comorbidity and suicide risk, and plans treatment and level of care.", node: "restrict", claims: ["PSP-EAT-020"] },
-      { test: "Bone densitometry (DEXA) in prolonged low weight or amenorrhoea", shows: "Osteopenia or osteoporosis from oestrogen deficiency and malnutrition.", node: "lowweight", claims: ["PSP-EAT-020"] },
+      { test: "Bone densitometry (DEXA) in prolonged low weight or amenorrhoea", shows: "Osteopenia or osteoporosis from oestrogen deficiency and malnutrition.", node: "lowweight", claims: ["PSP-EAT-001", "PSP-EAT-020"] },
     ],
   },
   management: {
@@ -193,15 +193,15 @@ export const abnormalEatingOrExercisingBehaviour: TopicPage = {
       { action: "Ask about self-harm and suicidal thoughts and act on the risk found; involve parents or carers and consider safeguarding for under-18s", claims: ["PSP-EAT-020"] },
     ],
     firstLine: [
-      { action: "Refer early to the community eating disorder service; do not wait for weight to fall further", claims: ["PSP-EAT-020"] },
-      { action: "Eating-disorder-focused psychological therapy: family-based treatment for children and young people, individual eating-disorder-focused therapy for adults; guided self-help is an early option for bulimia and binge eating", claims: ["PSP-EAT-020"] },
+      { action: "Refer early to the community eating disorder service; do not wait for weight to fall further", claims: ["PSP-EAT-001"] },
+      { action: "Eating-disorder-focused psychological therapy: family-based treatment for children and young people, individual eating-disorder-focused therapy for adults; guided self-help is an early option for bulimia and binge eating", claims: ["PSP-EAT-001", "PSP-EAT-020"] },
     ],
     definitive: [
-      { action: "Medical stabilisation with cautious refeeding: start nutrition, check phosphate, potassium, magnesium and glucose closely in the first days, give thiamine and correct deficits", claims: ["PSP-EAT-020"] },
+      { action: "Medical stabilisation with cautious refeeding: start nutrition, check phosphate, potassium, magnesium and glucose closely in the first days, give thiamine and correct deficits", claims: ["PSP-EAT-001", "PSP-EAT-020"] },
       { action: "Treat medical mimics and comorbid depression or anxiety; plan dental care and bone health", claims: ["PSP-EAT-020"] },
     ],
     escalation: [
-      { action: "Inpatient eating disorder unit for high risk or failure to improve; treatment under mental health law can be considered when life is at risk and the person refuses", claims: ["PSP-EAT-020"] },
+      { action: "Inpatient eating disorder unit for high risk or failure to improve; treatment under mental health law can be considered when life is at risk and the person refuses", claims: ["PSP-EAT-001", "PSP-EAT-020"] },
     ],
   },
   reasoning: [
@@ -310,9 +310,10 @@ export const abnormalEatingOrExercisingBehaviour: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng69, S.ukGuidance, S.textbook],
   claims: [
     { id: "PSP-EAT-010", text: "Biopsychosocial model of eating disorders; homeostatic control of appetite and energy balance; features of anorexia nervosa, bulimia nervosa, binge eating disorder and ARFID; physiological effects of starvation and purging (bradycardia, hypotension, amenorrhoea, hypokalaemic alkalosis, long QT); medical and psychiatric mimics; complications including arrhythmia, refeeding syndrome and suicide; activity-based anorexia models. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "PSP-EAT-001", text: "NG69: do not use screening tools such as SCOFF alone or single measures such as BMI to decide on treatment; refer immediately to a community eating disorder service when suspected. Anorexia: adults consider CBT-ED, MANTRA or SSCM; children and young people consider FT-AN; encourage a multivitamin; medication never the sole treatment. Binge eating disorder: guided self-help, then group CBT-ED. Bulimia: adults guided self-help then CBT-ED; young people FT-BN. Assess fluids and electrolytes with compensatory behaviours; acute medical care for severe electrolyte imbalance, malnutrition, dehydration or organ failure; oral electrolyte replacement unless severe. ECG monitoring with medicines that affect the heart. Consider bone density scan after 2 years underweight (adults) or 1 year (children); no routine oestrogen for low bone density in young people. No absolute BMI threshold for admission; admit for medical stabilisation and starting refeeding when outpatient care is unsafe.", source: "nice-ng69", locator: "Recommendations 1.2.5 to 1.2.10, 1.3.4 to 1.3.24, 1.4.2 to 1.4.9, 1.5.2 to 1.5.11, 1.8.17, 1.10.1 to 1.10.23, 1.11.1 to 1.11.5", review: "unreviewed" },
     { id: "PSP-EAT-020", text: "Medical risk assessment (weight, BMI or centile, rate of loss, temperature, lying and standing BP and pulse, squat test, ECG, electrolytes, phosphate, magnesium, glucose, blood count, liver function); SCOFF screening and collateral history; tests for mimics; specialist assessment; DEXA; same-day admission for high risk; suicide risk and safeguarding; early referral to eating disorder services; family-based treatment for young people and eating-disorder-focused therapy for adults, guided self-help for bulimia and binge eating; cautious refeeding with thiamine and electrolyte monitoring; inpatient care and mental health law when life is at risk. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

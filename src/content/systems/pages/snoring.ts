@@ -174,12 +174,12 @@ export const snoring: TopicPage = {
           student: "Separates simple snoring from probable OSA and identifies urgent cases, especially drivers and people in safety-critical jobs.",
         },
         node: "sleepy",
-        claims: ["ENP-SNR-020"],
+        claims: ["ENP-SNR-001", "ENP-SNR-020"],
       },
       { test: "Examination of nose, mouth and neck; BMI, neck circumference and blood pressure; thyroid function if clinically suspected", shows: "Nasal obstruction, tonsillar size, jaw shape, obesity and hypertension.", node: "crowding", claims: ["ENP-SNR-020"] },
     ],
     confirmatory: [
-      { test: "Sleep study: home respiratory polygraphy or oximetry, or polysomnography", shows: "Number of apnoeas and hypopnoeas per hour and the depth of oxygen desaturation.", node: "study", claims: ["ENP-SNR-020"] },
+      { test: "Sleep study: home respiratory polygraphy or oximetry, or polysomnography", shows: "Number of apnoeas and hypopnoeas per hour and the depth of oxygen desaturation.", node: "study", claims: ["ENP-SNR-001"] },
     ],
     definitive: [
       { test: "Flexible nasendoscopy (and in selected cases sleep nasendoscopy) in the ENT clinic", shows: "Site of obstruction when nasal or surgical treatment is being considered.", node: "nasal", claims: ["ENP-SNR-020"] },
@@ -187,15 +187,15 @@ export const snoring: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Excessive sleepiness in a driver: advise not to drive until the sleepiness is controlled and explain the legal duty to inform the licensing authority; prioritise sleep service referral", claims: ["ENP-SNR-020"] },
+      { action: "Excessive sleepiness in a driver: advise not to drive until the sleepiness is controlled and explain the legal duty to inform the licensing authority; prioritise sleep service referral", claims: ["ENP-SNR-001", "ENP-SNR-020"] },
     ],
     firstLine: [
-      { action: "All: weight loss, reduce alcohol especially in the evening, avoid sedatives, stop smoking, sleep on the side, and treat rhinitis or nasal obstruction", claims: ["ENP-SNR-020"] },
-      { action: "Suspected OSA: refer to a sleep service for a sleep study", claims: ["ENP-SNR-020"] },
+      { action: "All: weight loss, reduce alcohol especially in the evening, avoid sedatives, stop smoking, sleep on the side, and treat rhinitis or nasal obstruction", claims: ["ENP-SNR-001", "ENP-SNR-020"] },
+      { action: "Suspected OSA: refer to a sleep service for a sleep study", claims: ["ENP-SNR-001"] },
     ],
     definitive: [
-      { action: "Confirmed OSA with symptoms: continuous positive airway pressure (CPAP); mandibular advancement device for milder disease or CPAP intolerance", claims: ["ENP-SNR-020"] },
-      { action: "Children with OSA from adenotonsillar hypertrophy: ENT referral for adenotonsillectomy; selected adults: nasal or palatal surgery", claims: ["ENP-SNR-020"] },
+      { action: "Confirmed OSA with symptoms: continuous positive airway pressure (CPAP); mandibular advancement device for milder disease or CPAP intolerance", claims: ["ENP-SNR-001", "ENP-SNR-020"] },
+      { action: "Children with OSA from adenotonsillar hypertrophy: ENT referral for adenotonsillectomy; selected adults: nasal or palatal surgery", claims: ["ENP-SNR-001", "ENP-SNR-020"] },
     ],
     escalation: [
       { action: "Hypercapnia, suspected obesity hypoventilation or right heart failure: urgent respiratory referral for assessment and non-invasive ventilation", claims: ["ENP-SNR-020"] },
@@ -307,9 +307,10 @@ export const snoring: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng202, S.ukGuidance, S.textbook],
   claims: [
     { id: "ENP-SNR-010", text: "Pharyngeal dilator tone in sleep and the collapsible airway; mechanisms of snoring from soft tissue crowding, nasal obstruction, alcohol and sedatives; obstructive sleep apnoea, its symptoms and screening tools; cardiovascular, accident and childhood consequences; evidence on CPAP and cardiovascular outcomes. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "ENP-SNR-001", text: "NICE NG202: higher prevalence with obesity, resistant hypertension, type 2 diabetes and atrial fibrillation; Epworth Sleepiness Scale (with STOP-Bang considered) but not alone to decide referral; sleep service prioritises vocational drivers, safety-critical jobs and unstable cardiovascular disease. Home respiratory polygraphy first, home oximetry if limited, polysomnography if results are negative with ongoing symptoms; severity mild, moderate or severe from the study. Lifestyle advice for all (weight, smoking, alcohol, sleep hygiene); mild OSAHS without daytime impact usually needs no treatment; fixed-level CPAP for mild OSAHS affecting daily life and for all moderate or severe OSAHS, with telemonitoring and review within 1 month; mandibular advancement splint if CPAP is declined or not tolerated (18 and over, good dental health); positional modifiers for mild or moderate positional OSAHS; tonsillectomy for large tonsils with BMI under 35; oropharyngeal surgery only for severe OSAHS intolerant of CPAP and splint; follow-up in line with DVLA guidance.", source: "nice-ng202", locator: "Recommendations 1.1.2 to 1.1.4, 1.2.2, 1.3.1 to 1.3.6, 1.4.1, 1.5.1, 1.5.2, 1.5.7, 1.6.1, 1.6.6, 1.7.1 to 1.7.4, 1.9.2, 1.9.8", review: "unreviewed" },
     { id: "ENP-SNR-020", text: "History from partner, Epworth Sleepiness Scale and STOP-BANG; examination, BMI, neck circumference, blood pressure and thyroid function; home sleep study or polysomnography; nasendoscopy; driving advice and the duty to inform the licensing authority; lifestyle measures; sleep service referral; CPAP or mandibular advancement device; adenotonsillectomy in children; respiratory referral and non-invasive ventilation for hypoventilation. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

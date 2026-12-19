@@ -198,15 +198,15 @@ export const pressureOfSpeech: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Ensure safety of the patient and others; a calm, low-stimulus environment; manage acute behavioural disturbance with de-escalation first and rapid tranquillisation only under local protocol", claims: ["PSP-POS-020"] },
+      { action: "Ensure safety of the patient and others; a calm, low-stimulus environment; manage acute behavioural disturbance with de-escalation first and rapid tranquillisation only under local protocol", claims: ["PSP-POS-001", "PSP-POS-020"] },
       { action: "Treat medical causes and intoxication; correct dehydration", claims: ["PSP-POS-020"] },
     ],
     firstLine: [
-      { action: "Suspected mania: urgent psychiatric assessment; stop or taper antidepressants on specialist advice", claims: ["PSP-POS-020"] },
-      { action: "Acute mania: an antipsychotic is usual first-line treatment, started by or with specialists", claims: ["PSP-POS-020"] },
+      { action: "Suspected mania: urgent psychiatric assessment; stop or taper antidepressants on specialist advice", claims: ["PSP-POS-001", "PSP-POS-020"] },
+      { action: "Acute mania: an antipsychotic is usual first-line treatment, started by or with specialists", claims: ["PSP-POS-001", "PSP-POS-020"] },
     ],
     definitive: [
-      { action: "Bipolar disorder: long-term mood stabiliser (lithium is the main option) with monitoring, psychological therapy, sleep regularity and relapse planning; avoid valproate in women who could become pregnant", claims: ["PSP-POS-020"] },
+      { action: "Bipolar disorder: long-term mood stabiliser (lithium is the main option) with monitoring, psychological therapy, sleep regularity and relapse planning; avoid valproate in women who could become pregnant", claims: ["PSP-POS-001", "PSP-POS-020"] },
       { action: "Secondary causes: treat hyperthyroidism, reduce or stop culprit medicines, substance misuse support", claims: ["PSP-POS-020"] },
     ],
     escalation: [
@@ -319,9 +319,10 @@ export const pressureOfSpeech: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cg185, S.ukGuidance, S.textbook],
   claims: [
     { id: "PSP-POS-010", text: "Arousal, catecholamine tone and frontal control of thought and speech; mania and hypomania in bipolar affective disorder, schizoaffective disorder and mixed states; flight of ideas and associated features; stimulant, steroid, antidepressant and dopaminergic causes; hyperthyroidism and frontal, infective or degenerative brain disease; anxious and habitual fast speech; distinguishing signs; harms of mania including suicide in mixed states; sleep and circadian links. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "PSP-POS-001", text: "Mania: calm low-stimulation setting, consider stopping antidepressants, offer haloperidol, olanzapine, quetiapine or risperidone, then an alternative, then add lithium or valproate; no lamotrigine for mania; ECT for prolonged or severe mania. Bipolar depression: fluoxetine with olanzapine or quetiapine, alternatives olanzapine or lamotrigine, plus psychological therapy. Long term: lithium first line, then an antipsychotic, then valproate combinations under MHRA measures. Lithium baseline tests, level targets and monitoring intervals.", source: "nice-cg185", locator: "Recommendations 1.5.1 to 1.5.13, 1.6.1, 1.6.3, 1.7.5, 1.7.7 to 1.7.10, box 1, 1.10.14 to 1.10.21, 1.10.24", review: "unreviewed" },
     { id: "PSP-POS-020", text: "Mental state examination, collateral history and risk assessment; physical examination; urine drug screen, thyroid function and baseline bloods; medication review; neuroimaging and further tests for late or atypical onset; de-escalation and rapid tranquillisation under local protocol; urgent psychiatric assessment; stopping antidepressants on specialist advice; antipsychotic for acute mania; long-term mood stabiliser with lithium as the main option; avoid valproate in women who could become pregnant; treat secondary causes; crisis team, admission, Mental Health Act and safeguarding. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

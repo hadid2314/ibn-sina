@@ -188,11 +188,11 @@ export const heartMurmurs: TopicPage = {
     ],
     firstLine: [
       { action: "Asymptomatic child with features of an innocent murmur: explain and reassure; refer if any feature is atypical, or in infancy", claims: ["CVP-MUR-020"] },
-      { action: "New murmur in an adult or any diastolic murmur: arrange echocardiography and treat associated heart failure or atrial fibrillation", claims: ["CVP-MUR-020"] },
+      { action: "New murmur in an adult or any diastolic murmur: arrange echocardiography and treat associated heart failure or atrial fibrillation", claims: ["CVP-MUR-001", "CVP-MUR-020"] },
     ],
     definitive: [
-      { action: "Severe symptomatic valve disease: valve replacement or repair, surgical or transcatheter, chosen by the heart team", claims: ["CVP-MUR-020"] },
-      { action: "Asymptomatic moderate or severe disease: regular echocardiographic surveillance and advice to report symptoms; dental hygiene; antibiotic prophylaxis before dental work is not routine in UK practice", claims: ["CVP-MUR-020"] },
+      { action: "Severe symptomatic valve disease: valve replacement or repair, surgical or transcatheter, chosen by the heart team", claims: ["CVP-MUR-001", "CVP-MUR-020"] },
+      { action: "Asymptomatic moderate or severe disease: regular echocardiographic surveillance and advice to report symptoms; dental hygiene; antibiotic prophylaxis before dental work is not routine in UK practice", claims: ["CVP-MUR-001", "CVP-MUR-020"] },
     ],
     escalation: [
       { action: "Acute severe regurgitation, endocarditis with heart failure or abscess, or a murmur in a sick or cyanosed infant: emergency cardiology or cardiothoracic referral", claims: ["CVP-MUR-020"] },
@@ -303,9 +303,10 @@ export const heartMurmurs: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng208, S.ukGuidance, S.textbook],
   claims: [
     { id: "CVP-MUR-010", text: "Normal heart sounds and splitting; turbulence and murmur generation; features of stenotic, regurgitant, flow and shunt murmurs, including aortic and mitral lesions, tricuspid regurgitation, septal defects, patent ductus arteriosus and innocent murmurs; dynamic manoeuvres; signs of severity; complications of valve disease; and why loudness does not track severity. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "CVP-MUR-001", text: "Echocardiography referral and urgent (2 week) specialist assessment criteria; specialist referral for moderate or severe disease or any bicuspid valve; intervention for symptomatic severe disease; intervention criteria in asymptomatic severe aortic stenosis and regurgitation; surgery first line at low or intermediate risk, TAVI at high risk; review every 6 to 12 months in asymptomatic severe disease and 3 to 5 yearly echo for mild stenosis; no anticoagulation after biological valves without another reason; aspirin or clopidogrel after TAVI.", source: "nice-ng208", locator: "Recommendations 1.1.2 to 1.1.5, 1.3.1 to 1.3.6, 1.4.1, 1.4.2, 1.5.3, 1.5.4, 1.7.1, 1.7.2", review: "unreviewed" },
     { id: "CVP-MUR-020", text: "Clinical assessment and ECG; three sets of blood cultures before antibiotics in fever with a murmur and endocarditis team involvement; transthoracic echocardiography for diastolic, symptomatic or new adult murmurs; transoesophageal echocardiography, CT and catheterisation as directed; reassurance for typical innocent murmurs in children with referral for atypical features or infants; surgical or transcatheter valve intervention for severe symptomatic disease by the heart team; surveillance of asymptomatic disease; antibiotic prophylaxis before dental work not routine; emergency referral for acute regurgitation, complicated endocarditis or a sick infant. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

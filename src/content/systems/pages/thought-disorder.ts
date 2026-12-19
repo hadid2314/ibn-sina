@@ -190,12 +190,12 @@ export const thoughtDisorder: TopicPage = {
       { action: "Calm, clear, short questions; avoid arguing with disordered content; involve family", claims: ["PSP-TDO-020"] },
     ],
     firstLine: [
-      { action: "First-episode psychosis: urgent referral to an early intervention in psychosis service", claims: ["PSP-TDO-020"] },
-      { action: "Suspected mania: urgent psychiatric assessment; stop antidepressants that may be driving it", claims: ["PSP-TDO-020"] },
+      { action: "First-episode psychosis: urgent referral to an early intervention in psychosis service", claims: ["PSP-TDO-001"] },
+      { action: "Suspected mania: urgent psychiatric assessment; stop antidepressants that may be driving it", claims: ["PSP-TDO-002", "PSP-TDO-020"] },
     ],
     definitive: [
-      { action: "Psychosis: antipsychotic medication with physical health monitoring, plus psychological therapy (CBT for psychosis) and family intervention", claims: ["PSP-TDO-020"] },
-      { action: "Mania: antipsychotic or mood stabiliser under specialist care; organic causes: treat the cause", claims: ["PSP-TDO-020"] },
+      { action: "Psychosis: antipsychotic medication with physical health monitoring, plus psychological therapy (CBT for psychosis) and family intervention", claims: ["PSP-TDO-001", "PSP-TDO-020"] },
+      { action: "Mania: antipsychotic or mood stabiliser under specialist care; organic causes: treat the cause", claims: ["PSP-TDO-002", "PSP-TDO-020"] },
     ],
     escalation: [
       { action: "Mental Health Act assessment if the person refuses assessment or treatment and is at serious risk; neurology referral for aphasia or focal signs", claims: ["PSP-TDO-020"] },
@@ -306,9 +306,11 @@ export const thoughtDisorder: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cg185, S.cg178, S.ukGuidance, S.textbook],
   claims: [
     { id: "PSP-TDO-010", text: "Goal-directed thinking and executive control; forms of thought disorder (loosening of associations, tangentiality, circumstantiality, flight of ideas, blocking, neologisms, perseveration); proposed dopamine, glutamate and context-processing mechanisms in schizophrenia; mania, delirium, intoxication, dementia and frontal lesions as causes; fluent aphasia as a mimic; risks in early psychosis and mania; overlap between manic and schizophrenic thought disorder. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "PSP-TDO-001", text: "NICE CG178 (adults with onset before 60; psychosis here includes schizophrenia, schizoaffective, schizophreniform and delusional disorder): early intervention in psychosis services for anyone with a first episode, assessed without delay, with crisis resolution and home treatment if urgent help is needed; first episode: offer an oral antipsychotic chosen jointly, with individual CBT and family intervention; baseline weight, waist, pulse, blood pressure, glucose or HbA1c, lipids, prolactin and movement assessment, with an ECG if the product requires it, there is cardiovascular risk or history, or on admission; secondary care monitors physical health for at least 12 months, then primary care at least annually; help to stop smoking; rapid tranquillisation follows the violence and aggression guideline; clozapine after adequate trials of at least 2 antipsychotics including a non-clozapine second-generation drug.", source: "nice-cg178", locator: "Recommendations 1.2.3, 1.3.1.1-1.3.1.4, 1.3.3.5, 1.3.4.1-1.3.7.2, 1.4.1.1, 1.4.5.1-1.4.6.5, 1.5.1.1, 1.5.3.2, 1.5.7.2 and Context", review: "unreviewed" },
+    { id: "PSP-TDO-002", text: "Mania: calm low-stimulation setting, consider stopping antidepressants, offer haloperidol, olanzapine, quetiapine or risperidone, then an alternative, then add lithium or valproate; no lamotrigine for mania; ECT for prolonged or severe mania. Bipolar depression: fluoxetine with olanzapine or quetiapine, alternatives olanzapine or lamotrigine, plus psychological therapy. Long term: lithium first line, then an antipsychotic, then valproate combinations under MHRA measures. Lithium baseline tests, level targets and monitoring intervals.", source: "nice-cg185", locator: "Recommendations 1.5.1 to 1.5.13, 1.6.1, 1.6.3, 1.7.5, 1.7.7 to 1.7.10, box 1, 1.10.14 to 1.10.21, 1.10.24", review: "unreviewed" },
     { id: "PSP-TDO-020", text: "Mental state examination with verbatim speech, cognitive screen, collateral and risk assessment; physical and neurological examination; bloods and urine drug screen; neuroimaging, EEG, lumbar puncture and serology when indicated; managing risk and treating delirium or intoxication as emergencies; urgent early intervention in psychosis referral; urgent assessment of mania and review of antidepressants; antipsychotics with physical monitoring, CBT for psychosis and family intervention; mood stabilisers; Mental Health Act and neurology referral routes. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

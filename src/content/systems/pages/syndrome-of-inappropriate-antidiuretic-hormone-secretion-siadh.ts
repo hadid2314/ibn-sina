@@ -166,7 +166,7 @@ export const syndromeOfInappropriateAntidiureticHormoneSecretionSiadh: TopicPage
       { text: "Signs of the cause: chest signs, focal neurology, weight loss", node: "cause" },
     ],
     labs: [
-      { text: "Low sodium with low plasma osmolality", node: "lowna", presents: ["electrolyte-abnormalities"], claims: ["EN-SIAD-020"] },
+      { text: "Low sodium with low plasma osmolality", node: "lowna", presents: ["electrolyte-abnormalities"], claims: ["EN-SIAD-001", "EN-SIAD-020"] },
       { text: "Urine osmolality above 100 mOsm/kg", node: "urine", claims: ["EN-SIAD-020"] },
       { text: "Urinary sodium above 30 mmol/L", node: "lowna", claims: ["EN-SIAD-020"] },
       { text: "Low urea and urate", node: "natriuresis" },
@@ -181,9 +181,9 @@ export const syndromeOfInappropriateAntidiureticHormoneSecretionSiadh: TopicPage
           student: "Severity of symptoms decides urgency. Volume status divides hyponatraemia into hypovolaemic, euvolaemic and hypervolaemic groups; SIADH is the main euvolaemic cause. Review diuretics and all recently started medicines.",
         },
         node: "natriuresis",
-        claims: ["EN-SIAD-020"],
+        claims: ["EN-SIAD-001", "EN-SIAD-020"],
       },
-      { test: "Paired plasma osmolality, urine osmolality and urinary sodium, with glucose", shows: "Confirms hypotonic hyponatraemia with inappropriately concentrated urine and continued sodium excretion.", node: "urine", claims: ["EN-SIAD-020"] },
+      { test: "Paired plasma osmolality, urine osmolality and urinary sodium, with glucose", shows: "Confirms hypotonic hyponatraemia with inappropriately concentrated urine and continued sodium excretion.", node: "urine", claims: ["EN-SIAD-001", "EN-SIAD-020"] },
     ],
     confirmatory: [
       { test: "Thyroid function and 9 am cortisol (or a short Synacthen test)", shows: "SIADH is a diagnosis of exclusion: hypothyroidism and cortisol deficiency give the same biochemical picture and must be ruled out.", node: "adh", claims: ["EN-SIAD-020"] },
@@ -202,14 +202,14 @@ export const syndromeOfInappropriateAntidiureticHormoneSecretionSiadh: TopicPage
       { action: "Limit the rise in sodium to about 10 mmol/L in the first 24 hours (lower targets apply in people at high risk of demyelination); if it overshoots, seek specialist advice about re-lowering", claims: ["EN-SIAD-020"] },
     ],
     firstLine: [
-      { action: "Treat the underlying cause and stop any causative medicine where possible", claims: ["EN-SIAD-020"] },
+      { action: "Treat the underlying cause and stop any causative medicine where possible", claims: ["EN-SIAD-001", "EN-SIAD-020"] },
       { action: "Fluid restriction, with regular sodium monitoring", detail: "Less likely to work when the urine is very concentrated.", claims: ["EN-SIAD-020"] },
     ],
     definitive: [
       { action: "If fluid restriction fails: second-line treatment under specialist advice, such as tolvaptan (a vasopressin V2 receptor antagonist), urea, or oral sodium chloride with a loop diuretic", detail: "Tolvaptan is started in hospital with close sodium monitoring because it can raise sodium too quickly.", claims: ["EN-SIAD-020"] },
     ],
     escalation: [
-      { action: "Involve endocrinology for severe, resistant or recurrent hyponatraemia, and critical care when hypertonic saline is needed", claims: ["EN-SIAD-020"] },
+      { action: "Involve endocrinology for severe, resistant or recurrent hyponatraemia, and critical care when hypertonic saline is needed", claims: ["EN-SIAD-001", "EN-SIAD-020"] },
       { action: "Avoid isotonic saline unless hypovolaemia is likely; if given as a trial and sodium falls, stop", claims: ["EN-SIAD-020"] },
     ],
   },
@@ -320,9 +320,10 @@ export const syndromeOfInappropriateAntidiureticHormoneSecretionSiadh: TopicPage
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksHypoNa, S.ukGuidance, S.textbook],
   claims: [
     { id: "EN-SIAD-010", text: "Osmotic and non-osmotic control of ADH; V2 receptors and aquaporin-2; water retention with secondary natriuresis and clinical euvolaemia; vasopressin escape; causes of SIADH; why isotonic saline can worsen hyponatraemia; cerebral oedema, brain adaptation to chronic hyponatraemia and the mechanism of osmotic demyelination. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "EN-SIAD-001", text: "Hyponatraemia is serum sodium below 135 mmol/L: mild 130 to 135, moderate 125 to 129, severe below 125; acute if under 48 hours, chronic if 48 hours or more. It is classified by osmolality (hypertonic, isotonic pseudo-hyponatraemia, hypotonic) and hypotonic cases by volume status. Causes are often multiple: medicines (most commonly thiazides), SIADH, heart, kidney and liver disease. Complications: cerebral oedema in severe or acute cases, osmotic demyelination from over-rapid correction of chronic hyponatraemia, fractures and falls. Most people are asymptomatic; severe or rapid changes cause vomiting, headache, drowsiness, seizures and coma. Assess history, medicines and volume status; investigations include repeat sodium, U&E, serum osmolality, and urine osmolality and sodium. Admit acute, severe or symptomatic hyponatraemia or hypovolaemia; discuss asymptomatic moderate hyponatraemia with endocrinology; stop or reduce contributing medicines; monitor.", source: "nice-cks-hyponatraemia", locator: "CKS Hyponatraemia: Summary", review: "unreviewed" },
     { id: "EN-SIAD-020", text: "Assessment of hyponatraemia by symptoms and volume status; paired plasma and urine osmolality and urinary sodium; diagnostic criteria for SIADH (low plasma osmolality, urine osmolality above 100 mOsm/kg, urinary sodium above 30 mmol/L, euvolaemia, normal thyroid and adrenal function, no diuretics); search for the cause; fluid restriction first line; tolvaptan and other second-line options under specialist advice; hypertonic saline for severe symptoms in a monitored setting; limiting the rise in sodium to about 10 mmol/L in the first 24 hours; caution with isotonic saline. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
