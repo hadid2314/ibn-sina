@@ -175,7 +175,7 @@ export const domesticAbuse: TopicPage = {
           student: "Disclosure, the pattern and duration of abuse, immediate danger, children in the household, pregnancy, and the person's wishes.",
         },
         node: "enquiry",
-        claims: ["OTP-DOM-020"],
+        claims: ["OTP-DOM-001", "OTP-DOM-020"],
       },
       { test: "Examination of injuries with a body map and accurate notes", shows: "Site, size, colour and description of injuries, in neutral words, with the person's own account recorded verbatim.", node: "injury", claims: ["OTP-DOM-020"] },
     ],
@@ -188,20 +188,20 @@ export const domesticAbuse: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Immediate danger: call the police, keep the person and any children safe, and treat injuries", claims: ["OTP-DOM-020"] },
-      { action: "Make it safe to talk: see the person alone, use a professional interpreter, never a family member or partner", claims: ["OTP-DOM-020"] },
+      { action: "Immediate danger: call the police, keep the person and any children safe, and treat injuries", claims: ["OTP-DOM-001", "OTP-DOM-020"] },
+      { action: "Make it safe to talk: see the person alone, use a professional interpreter, never a family member or partner", claims: ["OTP-DOM-001", "OTP-DOM-020"] },
     ],
     firstLine: [
-      { action: "Respond to disclosure: listen, believe, say it is not their fault, explain confidentiality and its limits, and document carefully", claims: ["OTP-DOM-020"] },
-      { action: "Assess risk and agree a safety plan; offer referral to specialist domestic abuse services and helplines", claims: ["OTP-DOM-020"] },
+      { action: "Respond to disclosure: listen, believe, say it is not their fault, explain confidentiality and its limits, and document carefully", claims: ["OTP-DOM-001", "OTP-DOM-020"] },
+      { action: "Assess risk and agree a safety plan; offer referral to specialist domestic abuse services and helplines", claims: ["OTP-DOM-001", "OTP-DOM-020"] },
     ],
     definitive: [
-      { action: "High risk: refer to MARAC and an IDVA, ideally with consent; share information without consent where needed to prevent serious harm", claims: ["OTP-DOM-020"] },
+      { action: "High risk: refer to MARAC and an IDVA, ideally with consent; share information without consent where needed to prevent serious harm", claims: ["OTP-DOM-001", "OTP-DOM-020"] },
       { action: "Treat linked health problems (mental health, substance misuse, sexual health) and arrange follow-up", claims: ["OTP-DOM-020"] },
     ],
     escalation: [
-      { action: "Children in the household or pregnancy: discuss with the safeguarding lead and refer to children's social care", claims: ["OTP-DOM-020"] },
-      { action: "Protect the record: avoid entries that a controlling partner could see through shared access, following local practice", claims: ["OTP-DOM-020"] },
+      { action: "Children in the household or pregnancy: discuss with the safeguarding lead and refer to children's social care", claims: ["OTP-DOM-001", "OTP-DOM-020"] },
+      { action: "Protect the record: avoid entries that a controlling partner could see through shared access, following local practice", claims: ["OTP-DOM-001", "OTP-DOM-020"] },
     ],
   },
   reasoning: [
@@ -311,9 +311,10 @@ export const domesticAbuse: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksDomesticAbuse, S.ukGuidance, S.textbook],
   claims: [
     { id: "OTP-DOM-010", text: "Forms of domestic abuse including coercive control; its health consequences such as injury, depression, anxiety, chronic pain and poor engagement with care; higher-risk periods including pregnancy and separation; escalation to serious injury, suicide or homicide; and debate on routine enquiry. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "OTP-DOM-001", text: "NICE CKS Domestic abuse (revised September 2023): abusive behaviour between people aged 16 or over who are personally connected, including physical, sexual, coercive or controlling, emotional, economic, technology-facilitated and 'honour'-based abuse; a child who sees, hears or experiences its effects is also a victim. Indicators include inconsistent health-seeking, unexplained injuries, functional and stress-related symptoms, gynaecological problems, depression, self-harm, substance misuse and an intrusive other person in consultations. Management: allow disclosure alone and in private with sensitive direct questions; explain confidentiality within safeguarding policy; assess immediate risk to the person and any children and give a basic safety plan; share information and refer to the police or specialist services by risk level and the person's wishes; offer follow-up; document clearly, accurately and safely.", source: "nice-cks-domestic-abuse", locator: "CKS Domestic abuse: Summary", review: "unreviewed" },
     { id: "OTP-DOM-020", text: "The general UK definition of domestic abuse between people aged 16 or over who are personally connected; safe enquiry alone with a professional interpreter; verbatim documentation with a body map; structured risk assessment such as the DASH checklist; referral of high-risk cases to MARAC and an IDVA; non-fatal strangulation as a high-risk marker; safety planning; information sharing with consent or without it to prevent serious harm; child safeguarding referral including the unborn baby; police involvement for immediate danger; and protection of records from shared access. Not yet checked against NICE or other UK guidance or legislation.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

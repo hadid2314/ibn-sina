@@ -186,7 +186,7 @@ export const sexualAbuse: TopicPage = {
     ],
     firstLine: [
       { action: "Recent assault: offer prompt referral to a SARC (self-referral is possible and police involvement is not required); if they may want evidence collected, explain that washing or discarding clothing can lose it, while respecting their choices", claims: ["OTP-SXA-020"] },
-      { action: "Emergency contraception: copper intrauterine device or oral options according to timing (levonorgestrel within 72 hours, ulipristal acetate within 120 hours, copper IUD within 5 days)", claims: ["OTP-SXA-020"] },
+      { action: "Emergency contraception: copper intrauterine device or oral options according to timing (levonorgestrel within 72 hours, ulipristal acetate within 120 hours, copper IUD within 5 days)", claims: ["OTP-SXA-001", "OTP-SXA-020"] },
       { action: "HIV post-exposure prophylaxis assessment as early as possible (within 72 hours), hepatitis B vaccination, and STI testing and follow-up via SARC or sexual health", claims: ["OTP-SXA-020"] },
     ],
     definitive: [
@@ -304,9 +304,10 @@ export const sexualAbuse: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksContraEmerg, S.ukGuidance, S.textbook],
   claims: [
     { id: "OTP-SXA-010", text: "Definitions and forms of sexual abuse (assault, child sexual abuse, exploitation, abuse within relationships); the general principle of consent including capacity and age; direct and indirect presentations; trauma responses including freezing, fragmented memory and delayed disclosure; consequences including pregnancy, infection, post-traumatic stress, depression and self-harm; and evidence on routine enquiry. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "OTP-SXA-001", text: "NICE CKS Contraception - emergency (revised October 2025): consider emergency contraception after unprotected sex on any day of a natural cycle, after compromised hormonal contraception, from day 21 after childbirth (unless all lactational amenorrhoea criteria are met) and from day 5 after miscarriage, abortion or ectopic pregnancy. Three methods: copper intrauterine device (Cu-IUD), ulipristal acetate 30 mg and levonorgestrel 1.5 mg, each a single oral dose. Offer the Cu-IUD to all as the most effective method, within 5 days of the first unprotected sex in a cycle or within 5 days of the earliest estimated ovulation; otherwise consider ulipristal acetate (licensed within 120 hours) or levonorgestrel (licensed within 72 hours), taken as soon as possible, as oral methods are ineffective after ovulation. Exclude pregnancy, assess abuse and STI risk, and offer a regular method.", source: "nice-cks-contraception-emergency", locator: "CKS Contraception - emergency: Summary", review: "unreviewed" },
     { id: "OTP-SXA-020", text: "Response to sexual abuse in general UK terms: immediate safety and treatment of injuries; safe private enquiry with professional interpreters, open questions and verbatim documentation; prompt referral to a sexual assault referral centre (self-referral possible, police involvement not required, evidence can be stored) with forensic examination only by trained examiners; advice about evidence loss while respecting choice; pregnancy test; emergency contraception by timing (levonorgestrel within 72 hours, ulipristal acetate within 120 hours, copper IUD within 5 days); HIV PEP within 72 hours; hepatitis B vaccination; STI and blood-borne virus testing with repeat after window periods; ISVA, counselling and mental health support; safeguarding referral for children and adults at risk; specialist paediatric examination for children; senior advice on confidentiality and information sharing. Not yet checked against NICE, statutory guidance or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

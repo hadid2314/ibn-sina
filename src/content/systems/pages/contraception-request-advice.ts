@@ -174,23 +174,23 @@ export const contraceptionRequestAdvice: TopicPage = {
         node: "risk",
         claims: ["GYP-CON-020"],
       },
-      { test: "Medical, family and medicines history against UKMEC; safeguarding and competence", shows: "Which methods are safe; whether the young person is competent and safe.", node: "elig", claims: ["GYP-CON-020"] },
+      { test: "Medical, family and medicines history against UKMEC; safeguarding and competence", shows: "Which methods are safe; whether the young person is competent and safe.", node: "elig", claims: ["GYP-CON-001", "GYP-CON-020"] },
     ],
     confirmatory: [
       { test: "Blood pressure and BMI", shows: "Eligibility for CHC.", node: "checks", claims: ["GYP-CON-020"] },
-      { test: "Pregnancy test when there is a risk of pregnancy", shows: "Excludes established pregnancy; repeat after quick start.", node: "checks", claims: ["GYP-CON-020"] },
+      { test: "Pregnancy test when there is a risk of pregnancy", shows: "Excludes established pregnancy; repeat after quick start.", node: "checks", claims: ["GYP-CON-001"] },
     ],
     definitive: [
-      { test: "STI testing for those at risk, especially before an intrauterine method", shows: "Treats infection and reduces the risk of pelvic infection at insertion.", node: "checks", claims: ["GYP-CON-020"] },
+      { test: "STI testing for those at risk, especially before an intrauterine method", shows: "Treats infection and reduces the risk of pelvic infection at insertion.", node: "checks", claims: ["GYP-CON-001", "GYP-CON-020"] },
     ],
   },
   management: {
     immediate: [
-      { action: "Offer emergency contraception when needed: Cu-IUD first as the most effective; otherwise ulipristal acetate or levonorgestrel within their time windows; start ongoing contraception", claims: ["GYP-CON-020"] },
-      { action: "Safeguarding concern in a young person, or signs of coercion: follow local safeguarding procedures", claims: ["GYP-CON-020"] },
+      { action: "Offer emergency contraception when needed: Cu-IUD first as the most effective; otherwise ulipristal acetate or levonorgestrel within their time windows; start ongoing contraception", claims: ["GYP-CON-002"] },
+      { action: "Safeguarding concern in a young person, or signs of coercion: follow local safeguarding procedures", claims: ["GYP-CON-001", "GYP-CON-020"] },
     ],
     firstLine: [
-      { action: "Discuss all suitable methods, leading with effectiveness in typical use; offer LARC", claims: ["GYP-CON-020"] },
+      { action: "Discuss all suitable methods, leading with effectiveness in typical use; offer LARC", claims: ["GYP-CON-001", "GYP-CON-020"] },
       { action: "Avoid oestrogen where contraindicated (migraine with aura, VTE history, smoker aged 35 or over, uncontrolled hypertension, breast cancer); offer progestogen-only or non-hormonal methods", claims: ["GYP-CON-020"] },
       { action: "With enzyme inducers: choose an intrauterine method or the injection", claims: ["GYP-CON-020"] },
     ],
@@ -309,9 +309,11 @@ export const contraceptionRequestAdvice: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksContraEmerg, S.cksContraAssess, S.ukGuidance, S.textbook],
   claims: [
     { id: "GYP-CON-010", text: "Ovulation, fertile window and cervical mucus; mechanisms of combined hormonal, progestogen-only, intrauterine copper and levonorgestrel, implant, injection and barrier contraception; oestrogen and thrombosis or stroke risk; enzyme induction; typical versus perfect use; side effects and discontinuation. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "GYP-CON-001", text: "NICE CKS Contraception - assessment (revised July 2026): consider the woman's preferred method, plans for children and beliefs; give information on all methods including long-acting reversible contraception (copper and levonorgestrel intrauterine devices, injectable, implant); offer the most acceptable method unless contraindicated. Exclude pregnancy; take a history and examine for factors affecting choice (comorbidities such as migraine and hypertension, allergies, smoking, postpartum or breastfeeding, enzyme-inducing drugs, age). Apply the UK Medical Eligibility Criteria (UKMEC) to combined hormonal, progestogen-only and intrauterine methods, and the WHO criteria to barrier methods, sterilisation and natural family planning. Assess STI risk and the risk of sexual abuse, rape and non-consensual sex, especially in vulnerable people; under 16 without parental consent, assess competence and document whether the Fraser criteria are met.", source: "nice-cks-contraception-assessment", locator: "CKS Contraception - assessment: Summary", review: "unreviewed" },
+    { id: "GYP-CON-002", text: "NICE CKS Contraception - emergency (revised October 2025): consider emergency contraception after unprotected sex on any day of a natural cycle, after compromised hormonal contraception, from day 21 after childbirth (unless all lactational amenorrhoea criteria are met) and from day 5 after miscarriage, abortion or ectopic pregnancy. Three methods: copper intrauterine device (Cu-IUD), ulipristal acetate 30 mg and levonorgestrel 1.5 mg, each a single oral dose. Offer the Cu-IUD to all as the most effective method, within 5 days of the first unprotected sex in a cycle or within 5 days of the earliest estimated ovulation; otherwise consider ulipristal acetate (licensed within 120 hours) or levonorgestrel (licensed within 72 hours), taken as soon as possible, as oral methods are ineffective after ovulation. Exclude pregnancy, assess abuse and STI risk, and offer a regular method.", source: "nice-cks-contraception-emergency", locator: "CKS Contraception - emergency: Summary", review: "unreviewed" },
     { id: "GYP-CON-020", text: "Consultation structure: pregnancy risk and emergency contraception (Cu-IUD up to 5 days, ulipristal acetate within 120 hours, levonorgestrel within 72 hours); UKMEC-type eligibility for oestrogen (migraine with aura, VTE, smoking at 35 or over, hypertension, breast cancer); enzyme-inducing medicines; Fraser guidelines and safeguarding under 16; blood pressure and BMI before CHC; pregnancy and STI testing; leading with LARC; condom advice; review and specialist referral. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

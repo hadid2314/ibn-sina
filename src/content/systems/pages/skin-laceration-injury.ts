@@ -154,7 +154,7 @@ export const skinLacerationInjury: TopicPage = {
       { text: "Mechanism: glass, knife, blunt blow, bite, fall or friction; time since injury", node: "barrier", presents: ["minor-trauma", "bites-and-stings"] },
       { text: "Numbness, tingling or weakness beyond the wound", node: "deficit", presents: ["altered-sensation-numbness-and-tingling"] },
       { text: "Feeling of something still in the wound, or pain on movement", node: "xray" },
-      { text: "Tetanus immunisation history, diabetes, steroids, anticoagulants, smoking", node: "scar", claims: ["SKP-SLI-020"] },
+      { text: "Tetanus immunisation history, diabetes, steroids, anticoagulants, smoking", node: "scar", claims: ["SKP-SLI-001", "SKP-SLI-020"] },
       { text: "How it happened, if the story does not fit or the wound may be self-inflicted", node: "barrier", presents: ["self-harm-presentation"] },
     ],
     signs: [
@@ -178,13 +178,13 @@ export const skinLacerationInjury: TopicPage = {
           student: "Record perfusion, sensation and each tendon's function distal to the wound; then explore the wound under anaesthesia, good light and a bloodless field to see its base.",
         },
         node: "deficit",
-        claims: ["SKP-SLI-020"],
+        claims: ["SKP-SLI-001", "SKP-SLI-020"],
       },
-      { test: "Plain radiograph when glass, metal or fracture is possible", shows: "Radio-opaque foreign body, fracture or air in a joint.", node: "xray", claims: ["SKP-SLI-020"] },
+      { test: "Plain radiograph when glass, metal or fracture is possible", shows: "Radio-opaque foreign body, fracture or air in a joint.", node: "xray", claims: ["SKP-SLI-001", "SKP-SLI-020"] },
     ],
     confirmatory: [
       { test: "Ultrasound for suspected wood, plastic or tendon injury", shows: "Non-radio-opaque foreign bodies and some tendon injuries.", node: "xray", claims: ["SKP-SLI-020"] },
-      { test: "Wound swab if the wound is clinically infected", shows: "Organism and sensitivities to guide antibiotics; not useful in a clean fresh wound.", node: "infect", claims: ["SKP-SLI-020"] },
+      { test: "Wound swab if the wound is clinically infected", shows: "Organism and sensitivities to guide antibiotics; not useful in a clean fresh wound.", node: "infect", claims: ["SKP-SLI-001", "SKP-SLI-020"] },
     ],
     definitive: [
       { test: "Surgical exploration in theatre", shows: "The full extent of tendon, nerve, vessel and joint injury, with repair at the same time.", node: "deficit", claims: ["SKP-SLI-020"] },
@@ -193,16 +193,16 @@ export const skinLacerationInjury: TopicPage = {
   management: {
     immediate: [
       { action: "Direct pressure and elevation for bleeding; analgesia; remove rings from an injured hand; consider whether this is self-harm, assault or a safeguarding concern", claims: ["SKP-SLI-020"] },
-      { action: "Local anaesthesia, then thorough irrigation with clean water or saline and removal of debris and dead tissue", claims: ["SKP-SLI-020"] },
+      { action: "Local anaesthesia, then thorough irrigation with clean water or saline and removal of debris and dead tissue", claims: ["SKP-SLI-001", "SKP-SLI-020"] },
     ],
     firstLine: [
-      { action: "Close clean wounds: sutures for most, adhesive strips or tissue glue for small low-tension wounds, adhesive strips (not sutures) for pretibial skin tears after repositioning the flap", claims: ["SKP-SLI-020"] },
-      { action: "Bites and heavily contaminated wounds: irrigate, usually leave open or close later, and give antibiotics; assess the need for blood-borne virus and rabies risk assessment where relevant", claims: ["SKP-SLI-020"] },
-      { action: "Assess tetanus risk from the wound and immunisation history; give vaccine and, for high-risk wounds in incompletely immunised people, immunoglobulin", claims: ["SKP-SLI-020"] },
+      { action: "Close clean wounds: sutures for most, adhesive strips or tissue glue for small low-tension wounds, adhesive strips (not sutures) for pretibial skin tears after repositioning the flap", claims: ["SKP-SLI-001", "SKP-SLI-020"] },
+      { action: "Bites and heavily contaminated wounds: irrigate, usually leave open or close later, and give antibiotics; assess the need for blood-borne virus and rabies risk assessment where relevant", claims: ["SKP-SLI-001", "SKP-SLI-020"] },
+      { action: "Assess tetanus risk from the wound and immunisation history; give vaccine and, for high-risk wounds in incompletely immunised people, immunoglobulin", claims: ["SKP-SLI-001", "SKP-SLI-020"] },
     ],
     definitive: [
-      { action: "Tendon, nerve or arterial injury, joint penetration, or complex facial wounds (eyelid margin, lip vermilion border): specialist repair", claims: ["SKP-SLI-020"] },
-      { action: "Aftercare: wound care advice, timing of suture removal by site, and safety-netting for infection", claims: ["SKP-SLI-020"] },
+      { action: "Tendon, nerve or arterial injury, joint penetration, or complex facial wounds (eyelid margin, lip vermilion border): specialist repair", claims: ["SKP-SLI-001", "SKP-SLI-020"] },
+      { action: "Aftercare: wound care advice, timing of suture removal by site, and safety-netting for infection", claims: ["SKP-SLI-001", "SKP-SLI-020"] },
     ],
     escalation: [
       { action: "Uncontrolled bleeding or an ischaemic limb: vascular or plastic surgery urgently. Hand tendon or nerve injury: hand surgery the same day. Self-harm: mental health assessment", claims: ["SKP-SLI-020"] },
@@ -315,9 +315,10 @@ export const skinLacerationInjury: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksLacerations, S.ukGuidance, S.textbook],
   claims: [
     { id: "SKP-SLI-010", text: "Phases of wound healing; types of wound (incised, laceration, puncture, bite, skin tear) and their mechanisms; anatomy of hidden injury in the hand and wrist; factors impairing healing; wound infection, flexor tendon sheath infection and tetanus; keloid and hypertrophic scarring. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "SKP-SLI-001", text: "NICE CKS Lacerations (revised December 2022): infection is the commonest complication; risk is high with soil, faecal, body fluid or pus contamination, diabetes, older age, jagged margins or length over 5 cm. Assess the time and cause, history, allergies and tetanus vaccine history, the wound, deeper structures and infection. Clean, close and dress low-risk wounds; clean and dress infected or high-risk wounds and close after 2 to 5 days if not infected. Consider antibiotics (swab first if infected) and tetanus prophylaxis for susceptible wounds. Admit for severe infection or tetanus. Refer to A&E for possible vascular, nerve, tendon or bone damage, facial wounds crossing lip, nose or ear margins, infected palm wounds, cellulitis over a joint, significant contamination, possible retained foreign body (including all glass injuries), complex or gaping wounds, tissue loss, unsuitability for local anaesthetic, or high-risk tetanus-prone wounds.", source: "nice-cks-lacerations", locator: "CKS Lacerations: Summary", review: "unreviewed" },
     { id: "SKP-SLI-020", text: "ABCDE and haemorrhage control; neurovascular and tendon examination before anaesthetic; radiograph for glass or metal and ultrasound for non-radio-opaque foreign bodies; irrigation and debridement; closure by sutures, adhesive strips or glue, adhesive strips for skin tears; leaving bites and contaminated wounds open with antibiotics; tetanus risk assessment, vaccine and immunoglobulin; specialist referral for tendon, nerve, vascular, joint and complex facial injuries; safeguarding and self-harm assessment. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
