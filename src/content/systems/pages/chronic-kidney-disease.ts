@@ -179,7 +179,7 @@ export const chronicKidneyDisease: TopicPage = {
       { test: "Blood pressure, HbA1c, lipids, full blood count", shows: "Cause, cardiovascular risk and anaemia.", node: "cause", claims: ["KID-CKD-020"] },
     ],
     confirmatory: [
-      { test: "Renal tract ultrasound in selected patients", shows: "Small scarred kidneys in long-standing disease, cysts, or obstruction. Used for rapid progression, haematuria, obstructive symptoms, a family history of polycystic kidney disease or before biopsy.", node: "loss", claims: ["KID-CKD-020"] },
+      { test: "Renal tract ultrasound in defined groups", shows: "Small scarred kidneys in long-standing disease, cysts, or obstruction. Offered for accelerated progression, visible or persistent invisible haematuria, obstructive symptoms, a family history of polycystic kidney disease (over age 20), eGFR below 30 (G4 or G5), or when a nephrologist plans a biopsy.", node: "loss", claims: ["KID-CKD-001"] },
       { test: "Calcium, phosphate, parathyroid hormone, vitamin D and bicarbonate in G4 and G5", shows: "Mineral and bone disorder and acidosis.", node: "bone", claims: ["KID-CKD-020"] },
     ],
     definitive: [
@@ -191,9 +191,9 @@ export const chronicKidneyDisease: TopicPage = {
       { action: "Exclude acute kidney injury and obstruction when a low eGFR is new; review medicines and stop nephrotoxic ones such as NSAIDs", claims: ["KID-CKD-020"] },
     ],
     firstLine: [
-      { action: "Control blood pressure; use an ACE inhibitor or ARB when albuminuria is significant, particularly with diabetes or hypertension", detail: "Check potassium and creatinine before and one to two weeks after starting or increasing the dose. A fall in eGFR of less than 25% or a creatinine rise of less than 30% is accepted; a larger change prompts a search for another cause such as volume depletion or renal artery stenosis.", claims: ["KID-CKD-020"] },
-      { action: "Add an SGLT2 inhibitor where indicated, and optimise glycaemic control in diabetes", claims: ["KID-CKD-020"] },
-      { action: "Reduce cardiovascular risk: statin, stopping smoking, exercise, healthy weight and diet", claims: ["KID-CKD-020"] },
+      { action: "Blood pressure: clinic target below 140/90 (systolic 120 to 139) if ACR is under 70 mg/mmol, below 130/80 (systolic 120 to 129) if ACR is 70 or more. ACE inhibitor or ARB at the highest tolerated dose: with diabetes if ACR is 3 mg/mmol or more; without diabetes if ACR is 70 or more, or if hypertensive with ACR above 30", detail: "Check potassium and eGFR before and 1 to 2 weeks after starting or each dose increase. Do not start routinely if potassium is above 5.0 mmol/L; stop if it reaches 6.0 or more. A fall in eGFR of less than 25% or a creatinine rise of less than 30% is accepted; a larger change prompts a search for another cause such as volume depletion or NSAIDs. Never combine two renin-angiotensin blockers.", claims: ["KID-CKD-001"] },
+      { action: "Add an SGLT2 inhibitor (dapagliflozin or empagliflozin) on top of an optimised ACE inhibitor or ARB when eGFR is 20 to 44, or 45 to 90 with ACR 22.6 mg/mmol or more or type 2 diabetes; finerenone can be added in type 2 diabetes (eGFR 25 or more, ACR 3 or more)", claims: ["KID-CKD-001"] },
+      { action: "Reduce cardiovascular risk: statin, antiplatelet for established cardiovascular disease (bleeding risk is higher), stopping smoking, exercise, healthy weight and diet", claims: ["KID-CKD-001", "KID-CKD-020"] },
       { action: "Monitor eGFR and ACR at a frequency set by stage; adjust renally cleared medicines; give 'sick day' advice about withholding certain medicines in dehydrating illness", claims: ["KID-CKD-020"] },
     ],
     definitive: [
@@ -202,7 +202,7 @@ export const chronicKidneyDisease: TopicPage = {
       { action: "Oral sodium bicarbonate for metabolic acidosis; dietary advice and medicines review for hyperkalaemia; diuretics for fluid overload", claims: ["KID-CKD-020"] },
     ],
     escalation: [
-      { action: "Refer to nephrology: eGFR below 30, a rapid or sustained fall in eGFR, heavy albuminuria (ACR 70 mg/mmol or more) not explained by diabetes, albuminuria with haematuria, hypertension uncontrolled on four agents, or a suspected genetic or rare cause", claims: ["KID-CKD-020"] },
+      { action: "Refer to nephrology: 5-year kidney failure risk above 5% on the 4-variable Kidney Failure Risk Equation, ACR 70 mg/mmol or more (unless due to treated diabetes), ACR above 30 with haematuria, a sustained eGFR fall of 25% or more with a category change within 12 months, or 15 or more per year, hypertension uncontrolled on 4 medicines, a rare or genetic cause, or suspected renal artery stenosis", detail: "NICE does not use eGFR below 30 on its own as a referral trigger; the risk equation replaced it.", claims: ["KID-CKD-001"] },
       { action: "Prepare in good time for renal replacement therapy or conservative care as kidney failure approaches", claims: ["KID-CKD-020"] },
     ],
   },
@@ -312,9 +312,10 @@ export const chronicKidneyDisease: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng203, S.ukGuidance, S.textbook],
   claims: [
     { id: "KID-CKD-010", text: "Functions of the kidney, causes of CKD, nephron loss with adaptive hyperfiltration and progressive glomerulosclerosis, albuminuria as a marker of damage and risk, renal anaemia, mineral and bone disorder with secondary hyperparathyroidism, salt and water retention, cardiovascular risk, limits of creatinine-based eGFR, and the proposed mechanisms of renin-angiotensin blockade and SGLT2 inhibition. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "KID-CKD-020", text: "Definition of CKD by abnormalities for more than 3 months; G and A staging thresholds; eGFR and ACR testing and repeat intervals; indications for ultrasound; blood pressure control, ACE inhibitor or ARB with albuminuria and acceptable changes in creatinine and eGFR after starting; SGLT2 inhibitor; statin; monitoring; treatment of anaemia (iron before erythropoiesis-stimulating agents), mineral and bone disorder, acidosis; criteria for nephrology referral. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "KID-CKD-001", text: "Renal ultrasound indications; BP targets by ACR (below 140/90 if ACR under 70, below 130/80 if 70 or more); ACE inhibitor or ARB thresholds (diabetes ACR 3 or more; no diabetes ACR 70 or more; hypertension with ACR above 30); potassium and eGFR checks before and 1 to 2 weeks after; potassium above 5.0 do not routinely start, 6.0 stop; accept eGFR fall under 25% or creatinine rise under 30%; no dual RAS blockade; SGLT2 inhibitor criteria; finerenone; antiplatelets for secondary prevention; referral criteria including the Kidney Failure Risk Equation above 5% at 5 years.", source: "nice-ng203", locator: "Recommendations 1.2.5, 1.5.5, 1.6.1 to 1.6.23", review: "unreviewed" },
+    { id: "KID-CKD-020", text: "Definition of CKD over 3 months and G and A staging; eGFR repeat timing and early morning ACR; blood tests and mineral bone tests; excluding AKI and stopping nephrotoxic drugs; monitoring frequency and sick day advice; anaemia, mineral bone disorder, acidosis and hyperkalaemia management; preparation for kidney replacement or conservative care (NG203 sections 1.1 to 1.3 and 1.7 to 1.12 not read in detail). Not yet checked.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

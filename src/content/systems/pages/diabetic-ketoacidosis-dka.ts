@@ -168,39 +168,39 @@ export const diabeticKetoacidosisDka: TopicPage = {
         test: "Capillary glucose and blood ketones at the bedside",
         shows: {
           beginner: "Finger-prick tests showing high sugar and high ketones within a minute.",
-          student: "Blood ketones of 3 mmol/L or more with hyperglycaemia or known diabetes; blood beta-hydroxybutyrate is preferred to urine ketones for diagnosis and monitoring.",
+          student: "Capillary glucose above 11 mmol/L with blood ketones above 3 mmol/L (or urine ketones ++ or more), plus venous pH below 7.3 and/or bicarbonate below 15 mmol/L; blood beta-hydroxybutyrate is preferred to urine ketones for diagnosis and monitoring.",
         },
         node: "acidosis",
-        claims: ["EN-DKA-020"],
+        claims: ["EN-DKA-001"],
       },
-      { test: "Venous blood gas", shows: "pH, bicarbonate and potassium within minutes. Venous samples are adequate; arterial puncture is not routinely needed.", node: "acidosis", claims: ["EN-DKA-020"] },
+      { test: "Venous blood gas", shows: "pH, bicarbonate and potassium within minutes. Venous samples are adequate; arterial puncture is not routinely needed.", node: "acidosis", claims: ["EN-DKA-001"] },
     ],
     confirmatory: [
-      { test: "Laboratory glucose, urea and electrolytes", shows: "Confirms the triad, measures potassium and kidney function and allows the anion gap to be calculated.", node: "potassium", claims: ["EN-DKA-020"] },
+      { test: "Laboratory glucose, urea and electrolytes", shows: "Confirms the triad, measures potassium and kidney function and allows the anion gap to be calculated.", node: "potassium", claims: ["EN-DKA-001"] },
     ],
     definitive: [
-      { test: "Search for the precipitant: full blood count, CRP, blood and urine cultures, chest X-ray, ECG, pregnancy test where relevant", shows: "Infection, myocardial infarction or another trigger. A raised white cell count occurs in DKA without infection.", node: "trigger", claims: ["EN-DKA-020"] },
-      { test: "Repeated ketones and glucose hourly, and venous pH, bicarbonate and potassium at intervals during treatment", shows: "Response to treatment, falling potassium and resolution.", node: "potassium", claims: ["EN-DKA-020"] },
+      { test: "Search for the precipitant: full blood count, CRP, blood and urine cultures, chest X-ray, ECG, pregnancy test where relevant", shows: "Infection, myocardial infarction or another trigger. A raised white cell count occurs in DKA without infection.", node: "trigger", claims: ["EN-DKA-001"] },
+      { test: "Repeated ketones and glucose hourly, and venous pH, bicarbonate and potassium at intervals during treatment", shows: "Response to treatment, falling potassium and resolution.", node: "potassium", claims: ["EN-DKA-001"] },
     ],
   },
   management: {
     immediate: [
-      { action: "ABCDE assessment, large-bore intravenous access and 0.9% sodium chloride; a rapid bolus if systolic blood pressure is below 90 mmHg, otherwise the first litre over an hour", claims: ["EN-DKA-020"] },
-      { action: "Fixed-rate intravenous insulin infusion at 0.1 units/kg/hour, started after fluids have begun", claims: ["EN-DKA-020"] },
-      { action: "Potassium: add to fluids once the level is 5.5 mmol/L or below and urine is being passed; a level below 3.5 mmol/L needs senior review and monitored replacement", claims: ["EN-DKA-020"] },
+      { action: "ABCDE assessment, large-bore intravenous access and 0.9% sodium chloride: if systolic BP is below 90 mmHg, 500 mL over 10 to 15 minutes (repeat while awaiting senior help), otherwise the first litre over 60 minutes; more cautious fluids at age 18 to 25, in older people, pregnancy, and heart or kidney failure", claims: ["EN-DKA-001"] },
+      { action: "Fixed-rate intravenous insulin infusion at 0.1 units/kg/hour, started after fluids have begun", claims: ["EN-DKA-001"] },
+      { action: "Potassium: none if above 5.5 mmol/L; 40 mmol per litre of fluid at 3.5 to 5.5 mmol/L; below 3.5 mmol/L needs senior review and additional potassium", claims: ["EN-DKA-001"] },
     ],
     firstLine: [
-      { action: "Continue the patient's usual long-acting (basal) insulin throughout", claims: ["EN-DKA-020"] },
-      { action: "When glucose falls below 14 mmol/L, add 10% glucose alongside the saline and continue the insulin infusion", detail: "The target is clearance of ketones; stopping insulin because glucose is normal lets ketosis return.", claims: ["EN-DKA-020"] },
-      { action: "Treat the precipitant; give thromboprophylaxis unless contraindicated; monitor fluid balance, observations and conscious level", claims: ["EN-DKA-020"] },
+      { action: "Continue the patient's usual long-acting (basal) insulin throughout", claims: ["EN-DKA-001"] },
+      { action: "When glucose falls below 14 mmol/L, add 10% glucose at 125 mL/hour alongside the saline, consider reducing the insulin infusion to 0.05 units/kg/hour, and continue it", detail: "The target is clearance of ketones; stopping insulin because glucose is normal lets ketosis return.", claims: ["EN-DKA-001"] },
+      { action: "Treat the precipitant; give thromboprophylaxis unless contraindicated; monitor fluid balance, observations and conscious level", claims: ["EN-DKA-001", "EN-DKA-020"] },
     ],
     definitive: [
-      { action: "Resolution is ketones below 0.6 mmol/L and venous pH above 7.3. When the patient is eating and drinking, give subcutaneous rapid-acting insulin with a meal and stop the infusion 30 to 60 minutes later", claims: ["EN-DKA-020"] },
-      { action: "Before discharge: diabetes specialist team review, education on sick day rules and ketone testing, and a plan addressing why it happened", claims: ["EN-DKA-020"] },
+      { action: "Resolution is ketones below 0.6 mmol/L and venous pH above 7.3. When the patient is eating and drinking, give subcutaneous short-acting insulin with a meal and stop the infusion 30 minutes later; the specialist diabetes team manages the conversion", claims: ["EN-DKA-001"] },
+      { action: "Before discharge: diabetes specialist team review, education on sick day rules and ketone testing, and a plan addressing why it happened", claims: ["EN-DKA-001", "EN-DKA-020"] },
     ],
     escalation: [
       { action: "Involve critical care for severe DKA: very low pH or bicarbonate, very high ketones, hypokalaemia on admission, reduced consciousness, persistent hypotension, or pregnancy, heart or kidney failure", claims: ["EN-DKA-020"] },
-      { action: "Children and young people: follow the paediatric protocol with more cautious, weight-based fluids, and treat suspected cerebral oedema immediately with hyperosmolar therapy and senior help", claims: ["EN-DKA-020"] },
+      { action: "Children and young people: follow the paediatric protocol with more cautious, weight-based fluids, and treat suspected cerebral oedema immediately with hyperosmolar therapy and senior help", claims: ["EN-DKA-001", "EN-DKA-020"] },
     ],
   },
   reasoning: [
@@ -310,9 +310,10 @@ export const diabeticKetoacidosisDka: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.jbdsDka, S.ng17, S.ukGuidance, S.textbook],
   claims: [
     { id: "EN-DKA-010", text: "Insulin and counter-regulatory hormone control of lipolysis, ketogenesis and hepatic glucose output; osmotic diuresis and fluid and electrolyte losses; raised anion gap acidosis and respiratory compensation; potassium shifts and total body depletion; precipitants; clinical features; euglycaemic ketoacidosis with SGLT2 inhibitors; alcoholic ketoacidosis; complications of treatment and theories of cerebral oedema. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "EN-DKA-020", text: "Diagnostic triad and its thresholds; bedside ketones and venous gas; search for the precipitant; 0.9% sodium chloride resuscitation; fixed-rate intravenous insulin at 0.1 units/kg/hour; potassium replacement thresholds; 10% glucose when glucose is below 14 mmol/L; continuing long-acting insulin; monitoring and resolution criteria; transition to subcutaneous insulin; thromboprophylaxis; critical care criteria; paediatric protocol and treatment of cerebral oedema; specialist review before discharge. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "EN-DKA-001", text: "Diagnosis: capillary glucose above 11 mmol/L, ketones above 3 mmol/L (or urine ketones ++), venous pH below 7.3 and/or bicarbonate below 15 mmol/L; 0.9% sodium chloride (500 mL over 10 to 15 minutes if SBP below 90, else 1 L over 60 minutes, then 1 L over 2 h, 2 h, 4 h, 4 h, 6 h); FRIII 0.1 units/kg/hour; continue long-acting insulin; potassium by level (over 5.5 nil, 3.5 to 5.5 40 mmol/L, below 3.5 senior review); 10% glucose 125 mL/hour below 14 mmol/L with optional reduction to 0.05 units/kg/hour; targets ketones falling 0.5 mmol/L/hour, bicarbonate rising and glucose falling 3 mmol/L/hour; precipitant investigations; LMWH thromboprophylaxis; resolution ketones below 0.6 mmol/L and pH above 7.3; stop FRIII 30 minutes after subcutaneous insulin; specialist team review; paediatric (BSPED) protocol for those under paediatric care. NICE NG17 agrees: isotonic saline, IV insulin infusion, glucose-containing fluids at 10 to 15 mmol/L, early potassium, no routine bicarbonate or phosphate.", source: "jbds-dka-2023", locator: "JBDS 02 single page treatment pathway (March 2023, updated), boxes 1 to 6; NICE NG17 recommendations 1.10.2 to 1.10.12", review: "unreviewed" },
+    { id: "EN-DKA-020", text: "Severity criteria for critical care, sick day rules education, and cerebral oedema treatment in children. Not in the parts of the JBDS pathway or NICE NG17 that were read; not yet checked.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

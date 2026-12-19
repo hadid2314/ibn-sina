@@ -158,7 +158,7 @@ export const urinaryTractInfection: TopicPage = {
       { test: "Pregnancy test where relevant", shows: "Pregnancy changes antibiotic choice and duration and requires culture.", node: "risk", claims: ["KID-UTI-020"] },
     ],
     confirmatory: [
-      { test: "Midstream urine for culture and sensitivities, before antibiotics", shows: "Sent for pregnant women, men, children, people over 65, catheterised patients (from the sampling port after changing the catheter if it has been in long), recurrent or persistent infection, treatment failure and visible haematuria.", node: "culture", claims: ["KID-UTI-020"] },
+      { test: "Midstream urine for culture and sensitivities, before antibiotics", shows: "Sent for pregnant women, men, children, people over 65, catheterised patients (from the sampling port after changing the catheter if it has been in long), recurrent or persistent infection, treatment failure and visible haematuria.", node: "culture", claims: ["KID-UTI-001", "KID-UTI-020"] },
       { test: "In infants and children: clean-catch urine for microscopy and culture", shows: "Any infant with unexplained fever needs a urine sample; children under 3 months with suspected UTI are referred urgently to paediatrics.", node: "culture", claims: ["KID-UTI-020"] },
     ],
     definitive: [
@@ -168,21 +168,21 @@ export const urinaryTractInfection: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Assess for sepsis and for pyelonephritis (fever, rigors, loin pain, vomiting); these need a different antibiotic plan and sometimes admission", claims: ["KID-UTI-020"] },
-      { action: "Infants under 3 months with suspected UTI: urgent paediatric referral for intravenous antibiotics", claims: ["KID-UTI-020"] },
+      { action: "Assess for sepsis and for pyelonephritis (fever, rigors, loin pain, vomiting); these need a different antibiotic plan and sometimes admission", claims: ["KID-UTI-001", "KID-UTI-020"] },
+      { action: "Infants under 3 months with suspected UTI: urgent paediatric referral for intravenous antibiotics", claims: ["KID-UTI-001"] },
     ],
     firstLine: [
-      { action: "Non-pregnant women: a three-day course of nitrofurantoin (if renal function is adequate) or trimethoprim (if resistance risk is low), following local guidance; a back-up prescription is an option for mild symptoms", claims: ["KID-UTI-020"] },
-      { action: "Paracetamol or ibuprofen for pain and a good fluid intake; advise return if no better in 48 hours or if fever or loin pain develops", claims: ["KID-UTI-020"] },
+      { action: "Non-pregnant women: consider a back-up or immediate prescription: nitrofurantoin 100 mg modified-release twice a day for 3 days (if eGFR is 45 or more) or trimethoprim 200 mg twice a day for 3 days (if resistance risk is low); second choices pivmecillinam or fosfomycin", claims: ["KID-UTI-001"] },
+      { action: "Paracetamol or ibuprofen for pain and a good fluid intake; advise return if no better in 48 hours or if fever or loin pain develops", claims: ["KID-UTI-001"] },
     ],
     definitive: [
-      { action: "Men: a seven-day course after sending culture; consider prostatitis if there is perineal pain or fever", claims: ["KID-UTI-020"] },
-      { action: "Pregnancy: culture and a seven-day course; nitrofurantoin is avoided near term and trimethoprim in the first trimester; treat asymptomatic bacteriuria and confirm clearance", claims: ["KID-UTI-020"] },
+      { action: "Men: send a midstream urine before antibiotics, then an immediate 7-day course of trimethoprim or nitrofurantoin (not nitrofurantoin if the prostate may be involved); consider prostatitis or pyelonephritis if there is no improvement", claims: ["KID-UTI-001"] },
+      { action: "Pregnancy: midstream urine culture, then an immediate 7-day course of nitrofurantoin (avoid near term); second choice cefalexin, or amoxicillin if the culture shows it will work; treat asymptomatic bacteriuria and confirm clearance", claims: ["KID-UTI-001", "KID-UTI-020"] },
       { action: "Catheter-associated infection: treat only if symptomatic, send culture, change or remove the catheter and give a longer course", claims: ["KID-UTI-020"] },
     ],
     escalation: [
       { action: "Recurrent infection: behavioural and hydration advice, vaginal oestrogen for postmenopausal women, then single-dose prophylaxis for an identifiable trigger or a trial of daily prophylaxis with review; investigate for an underlying cause", claims: ["KID-UTI-020"] },
-      { action: "Treatment failure: review the culture, switch antibiotic according to sensitivities and reconsider the diagnosis", claims: ["KID-UTI-020"] },
+      { action: "Treatment failure: review the culture, switch antibiotic according to sensitivities and reconsider the diagnosis", claims: ["KID-UTI-001"] },
     ],
   },
   reasoning: [
@@ -290,9 +290,10 @@ export const urinaryTractInfection: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng109, S.ukGuidance, S.textbook],
   claims: [
     { id: "KID-UTI-010", text: "Host defences of the urinary tract; ascending infection with bowel organisms and bacterial adhesion; risk factors by sex and age; mechanism of irritative symptoms; basis of the nitrite and leucocyte esterase tests and their limits; colonisation versus infection in older adults; progression to pyelonephritis; recurrence and renal scarring in children; intracellular bacterial persistence. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "KID-UTI-001", text: "Lower UTI: self-care with paracetamol or ibuprofen and fluids; non-pregnant women back-up or immediate antibiotic: nitrofurantoin 100 mg MR twice daily 3 days (eGFR 45 or more) or trimethoprim 200 mg twice daily 3 days (low resistance risk), second choices pivmecillinam or fosfomycin; pregnant women and men: midstream urine before antibiotics and immediate 7-day course (pregnancy nitrofurantoin first, then amoxicillin if susceptible or cefalexin; men trimethoprim or nitrofurantoin, not nitrofurantoin with prostate involvement); treat asymptomatic bacteriuria in pregnancy only; reassess if no improvement within 48 hours; refer if sepsis; under 3 months refer to paediatrics for intravenous antibiotics.", source: "nice-ng109", locator: "Recommendations 1.1.1 to 1.4.1, tables 1 to 4", review: "unreviewed" },
     { id: "KID-UTI-020", text: "Clinical diagnosis with dipstick in women under 65; no dipstick diagnosis in older adults or with catheters; who needs a urine culture; urine sampling and urgent referral in infants; three-day nitrofurantoin or trimethoprim for non-pregnant women with renal function and resistance caveats; seven-day courses and culture for men and in pregnancy with trimester cautions; treating asymptomatic bacteriuria only in pregnancy; catheter-associated infection; management of recurrent infection; imaging and suspected cancer referral for persistent haematuria. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
