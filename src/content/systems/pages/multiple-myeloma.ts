@@ -176,40 +176,40 @@ export const multipleMyeloma: TopicPage = {
         claims: ["HAEM-MM-020"],
       },
       {
-        test: "Serum protein electrophoresis with immunofixation, and serum free light chains (or urinary Bence Jones protein)",
+        test: "Serum protein electrophoresis with immunofixation, and serum free light chains (no single test, including urinary Bence Jones protein, excludes myeloma on its own)",
         shows: {
           beginner: "These look for the single abnormal antibody, or pieces of it, in the blood or urine.",
           student: "Identifies and types the paraprotein and detects light-chain-only disease, which electrophoresis alone can miss. Immunoglobulin levels show immunoparesis.",
         },
         node: "paraprotein",
-        claims: ["HAEM-MM-020"],
+        claims: ["HAEM-MM-001"],
       },
     ],
     confirmatory: [
-      { test: "Bone marrow aspirate and trephine", shows: "Percentage of clonal plasma cells, with cytogenetics (FISH) for risk stratification.", node: "clone", claims: ["HAEM-MM-020"] },
+      { test: "Bone marrow aspirate and trephine", shows: "Percentage of clonal plasma cells, with cytogenetics (FISH) for risk stratification.", node: "clone", claims: ["HAEM-MM-001"] },
     ],
     definitive: [
-      { test: "Whole-body MRI, or whole-body low-dose CT; plain skeletal survey only if these are unavailable", shows: "Lytic lesions, marrow infiltration and fractures. Isotope bone scans are unreliable because osteoblast activity is suppressed.", node: "bone", claims: ["HAEM-MM-020"] },
-      { test: "Urgent whole-spine MRI if cord compression is suspected", shows: "The level and extent of compression.", node: "cord", claims: ["HAEM-MM-020"] },
+      { test: "Whole-body MRI, or whole-body low-dose CT; plain skeletal survey only if these are unavailable", shows: "Lytic lesions, marrow infiltration and fractures. Isotope bone scans are unreliable because osteoblast activity is suppressed.", node: "bone", claims: ["HAEM-MM-001"] },
+      { test: "Urgent whole-spine MRI if cord compression is suspected", shows: "The level and extent of compression.", node: "cord", claims: ["HAEM-MM-001"] },
     ],
   },
   management: {
     immediate: [
-      { action: "Suspected spinal cord compression: immediate discussion, dexamethasone, urgent whole-spine MRI, then radiotherapy or surgery", claims: ["HAEM-MM-020"] },
+      { action: "Suspected spinal cord compression: immediate discussion, dexamethasone, urgent whole-spine MRI, then radiotherapy or surgery", claims: ["HAEM-MM-001", "HAEM-MM-020"] },
       { action: "Hypercalcaemia: intravenous sodium chloride 0.9% then an intravenous bisphosphonate", claims: ["HAEM-MM-020"] },
-      { action: "Kidney injury: rehydrate, stop nephrotoxic drugs, start anti-myeloma treatment promptly to cut light chain production", claims: ["HAEM-MM-020"] },
+      { action: "Kidney injury: rehydrate, stop nephrotoxic drugs, start anti-myeloma treatment promptly to cut light chain production", claims: ["HAEM-MM-001", "HAEM-MM-020"] },
     ],
     firstLine: [
-      { action: "Combination therapy chosen by fitness: a proteasome inhibitor (bortezomib), an immunomodulatory drug (thalidomide or lenalidomide), dexamethasone, often with an anti-CD38 antibody (daratumumab)", claims: ["HAEM-MM-020"] },
-      { action: "Bone protection with a bisphosphonate (zoledronic acid) for all with symptomatic myeloma, after a dental check; analgesia avoiding non-steroidal anti-inflammatory drugs", claims: ["HAEM-MM-020"] },
-      { action: "Thromboprophylaxis with immunomodulatory drugs; vaccination and infection prophylaxis", claims: ["HAEM-MM-020"] },
+      { action: "Combination therapy chosen by fitness: a proteasome inhibitor (bortezomib), an immunomodulatory drug (thalidomide or lenalidomide), dexamethasone, often with an anti-CD38 antibody (daratumumab)", claims: ["HAEM-MM-001"] },
+      { action: "Bone protection with a bisphosphonate (zoledronic acid) for all with symptomatic myeloma, after a dental check; analgesia avoiding non-steroidal anti-inflammatory drugs", claims: ["HAEM-MM-001", "HAEM-MM-020"] },
+      { action: "Thromboprophylaxis with immunomodulatory drugs; vaccination and infection prophylaxis", claims: ["HAEM-MM-001", "HAEM-MM-020"] },
     ],
     definitive: [
-      { action: "Fit patients: induction followed by high-dose melphalan and autologous stem cell transplant, then maintenance", claims: ["HAEM-MM-020"] },
-      { action: "MGUS and smouldering myeloma: no treatment; regular monitoring of paraprotein, blood count, calcium and renal function", claims: ["HAEM-MM-020"] },
+      { action: "Fit patients: induction followed by high-dose melphalan and autologous stem cell transplant, then maintenance", claims: ["HAEM-MM-001"] },
+      { action: "MGUS and smouldering myeloma: no treatment; regular monitoring of paraprotein, blood count, calcium and renal function", claims: ["HAEM-MM-001"] },
     ],
     escalation: [
-      { action: "Relapse: change drug class or combination; radiotherapy for painful bone lesions; orthopaedic fixation or vertebral augmentation; early palliative care involvement", claims: ["HAEM-MM-020"] },
+      { action: "Relapse: change drug class or combination; radiotherapy for painful bone lesions; orthopaedic fixation or vertebral augmentation; early palliative care involvement", claims: ["HAEM-MM-001", "HAEM-MM-020"] },
     ],
   },
   reasoning: [
@@ -319,9 +319,10 @@ export const multipleMyeloma: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng35, S.ukGuidance, S.textbook],
   claims: [
     { id: "HAEM-MM-010", text: "Plasma cell biology and paraprotein production; MGUS, smouldering and symptomatic myeloma; osteoclast activation with osteoblast suppression, lytic lesions, hypercalcaemia and normal alkaline phosphatase; anaemia, rouleaux and raised ESR; light chain cast nephropathy and AL amyloid; immunoparesis; spinal cord compression; factors linked to progression of MGUS. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "HAEM-MM-020", text: "First-line tests of blood count, calcium, renal function, ESR or viscosity, serum protein electrophoresis with immunofixation and serum free light chains or urinary Bence Jones protein; bone marrow biopsy with cytogenetics; whole-body MRI or low-dose CT in preference to skeletal survey; emergency management of cord compression, hypercalcaemia and kidney injury; combination therapy with a proteasome inhibitor, immunomodulatory drug, dexamethasone and anti-CD38 antibody; autologous stem cell transplant for fit patients; bisphosphonates, thromboprophylaxis and avoidance of non-steroidal anti-inflammatory drugs; monitoring without treatment for MGUS and smouldering myeloma. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "HAEM-MM-001", text: "NICE NG35: serum protein electrophoresis and serum free light chain assay to confirm a paraprotein, with immunofixation if electrophoresis is abnormal; none of these, nor urine Bence Jones protein, excludes myeloma alone. One bone marrow aspirate and trephine for plasma cell percentage, phenotype and FISH. Imaging for all with suspected myeloma: consider whole-body MRI first, whole-body low-dose CT if MRI is unsuitable, skeletal survey only if neither is possible; no isotope bone scans. Transplant suitability by frailty and performance status, not age or renal function alone; induction with bortezomib, dexamethasone and thalidomide or daratumumab-based regimens before autologous transplant, lenalidomide maintenance. Myeloma-induced acute renal disease: start a bortezomib and dexamethasone regimen immediately; no plasma exchange. Zoledronic acid for all to prevent bone disease (pamidronate or clodronate if unsuitable), with dental assessment first where possible; surgery, cement augmentation or radiotherapy for bone and spinal disease; MSCC per NG234. Influenza vaccine, pneumococcal vaccine, immunoglobulin for recurrent infections with hypogammaglobulinaemia; thromboprophylaxis per NG89. Monitor smouldering myeloma every 3 months for 5 years; no routine skeletal surveys for monitoring.", source: "nice-ng35", locator: "Recommendations 1.2.1 to 1.2.6, 1.3.1 to 1.3.5, 1.5.1 to 1.5.7, 1.6.1, 1.6.3, 1.7.1, 1.7.2, 1.7.6, 1.7.11, 1.7.14, 1.8.1 to 1.8.3, 1.9.1, 1.9.3, 1.9.4", review: "unreviewed" },
+    { id: "HAEM-MM-020", text: "Full blood count, film, ESR or viscosity, calcium and renal function as first tests; treatment of hypercalcaemia with fluids and bisphosphonate; rehydration and stopping nephrotoxic drugs; avoiding NSAIDs; MGUS monitoring. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

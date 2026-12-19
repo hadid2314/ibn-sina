@@ -181,11 +181,11 @@ export const lymphoma: TopicPage = {
           student: "Node architecture, immunohistochemistry and genetics give the subtype. Fine needle aspiration loses architecture and is not adequate.",
         },
         node: "ldh",
-        claims: ["HAEM-LYM-020"],
+        claims: ["HAEM-LYM-001"],
       },
     ],
     definitive: [
-      { test: "PET-CT for staging (Lugano classification)", shows: "Extent of disease: nodes on one or both sides of the diaphragm and extranodal sites. Repeated to assess response.", node: "nodes", claims: ["HAEM-LYM-020"] },
+      { test: "PET-CT for staging (Lugano classification)", shows: "Extent of disease: nodes on one or both sides of the diaphragm and extranodal sites. Repeated to assess response.", node: "nodes", claims: ["HAEM-LYM-001", "HAEM-LYM-020"] },
       { test: "Bone marrow biopsy in selected cases", shows: "Marrow involvement where it would change management.", node: "marrow", claims: ["HAEM-LYM-020"] },
     ],
   },
@@ -196,15 +196,15 @@ export const lymphoma: TopicPage = {
     ],
     firstLine: [
       { action: "Hodgkin lymphoma: combination chemotherapy (ABVD is the classic regimen), with radiotherapy to involved sites in early-stage disease", claims: ["HAEM-LYM-020"] },
-      { action: "High-grade B-cell NHL: rituximab with combination chemotherapy (R-CHOP), given with curative intent", claims: ["HAEM-LYM-020"] },
-      { action: "Low-grade NHL without symptoms: active monitoring (watch and wait); treat when symptomatic or organs are threatened", claims: ["HAEM-LYM-020"] },
+      { action: "High-grade B-cell NHL: rituximab with combination chemotherapy (R-CHOP), given with curative intent", claims: ["HAEM-LYM-001", "HAEM-LYM-020"] },
+      { action: "Low-grade NHL without symptoms: active monitoring (watch and wait); treat when symptomatic or organs are threatened", claims: ["HAEM-LYM-001", "HAEM-LYM-020"] },
     ],
     definitive: [
       { action: "Supportive care: tumour lysis prophylaxis with hydration and allopurinol or rasburicase, fertility preservation, infection prophylaxis, irradiated blood products for Hodgkin lymphoma", claims: ["HAEM-LYM-020"] },
       { action: "Long-term follow-up for late effects: second cancers, cardiac and lung toxicity, hypothyroidism after neck radiotherapy", claims: ["HAEM-LYM-020"] },
     ],
     escalation: [
-      { action: "Relapsed or refractory disease: salvage chemotherapy and autologous stem cell transplant; newer options include targeted antibodies and CAR T-cell therapy in specialist centres", claims: ["HAEM-LYM-020"] },
+      { action: "Relapsed or refractory disease: salvage chemotherapy and autologous stem cell transplant; newer options include targeted antibodies and CAR T-cell therapy in specialist centres", claims: ["HAEM-LYM-001", "HAEM-LYM-020"] },
     ],
   },
   reasoning: [
@@ -314,9 +314,10 @@ export const lymphoma: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng52, S.ukGuidance, S.textbook],
   claims: [
     { id: "HAEM-LYM-010", text: "Lymphocyte development and germinal-centre biology; translocations in follicular and Burkitt lymphoma; Reed-Sternberg cells and the pattern of spread in Hodgkin lymphoma; grade and curability in non-Hodgkin lymphoma; B symptoms; LDH as a marker of turnover; complications including marrow failure, mass effect and tumour lysis syndrome. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "HAEM-LYM-020", text: "Urgent referral for unexplained persistent lymphadenopathy, particularly with B symptoms; baseline bloods, LDH and virology; diagnosis by excision or core node biopsy rather than fine needle aspiration; staging by PET-CT with the Lugano classification; ABVD-type chemotherapy with or without radiotherapy for Hodgkin lymphoma; R-CHOP for high-grade B-cell lymphoma; active monitoring for asymptomatic low-grade lymphoma; tumour lysis prophylaxis, irradiated blood products in Hodgkin lymphoma, late-effects follow-up; salvage chemotherapy, autologous transplant and CAR T-cell therapy at relapse. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "HAEM-LYM-001", text: "NICE NG52 (non-Hodgkin lymphoma only): consider excision biopsy first; needle core biopsy (maximum cores of largest calibre) when surgery risk outweighs benefit, with excision if core biopsy is not diagnostic. FDG-PET-CT to confirm staging in stage 1 diffuse large B-cell lymphoma and localised follicular lymphoma, and at the end of treatment for diffuse large B-cell and Burkitt lymphoma; no routine interim PET-CT. Localised stage 2A follicular lymphoma: local radiotherapy first line; watch and wait if asymptomatic and radiotherapy unsuitable; rituximab induction for advanced asymptomatic disease; rituximab with chemotherapy, then maintenance, for advanced symptomatic disease. Diffuse large B-cell lymphoma: rituximab-based immunochemotherapy (polatuzumab vedotin with R-CHP an option if IPI 2 to 5); consider 30 Gy consolidation radiotherapy to bulky sites; CNS prophylaxis for testis, breast, adrenal or kidney involvement or 4 to 5 risk factors. Relapse: salvage immunochemotherapy then autologous transplant if chemosensitive; CAR T-cell therapy for early relapse or refractory large B-cell lymphoma.", source: "nice-ng52", locator: "Recommendations 1.1.1 to 1.1.3, 1.2.1, 1.2.3, 1.2.4, 1.3.1, 1.3.2, 1.3.4 to 1.3.6, 1.6.1, 1.6.2, 1.6.4 to 1.6.6, 1.6.12, 1.6.15, 1.6.16", review: "unreviewed" },
+    { id: "HAEM-LYM-020", text: "Hodgkin lymphoma (no NICE guideline: ABVD, involved-site radiotherapy, irradiated blood products); baseline bloods and virology; chest radiograph; urgent referral criteria (see NG12); bone marrow biopsy; emergencies; tumour lysis prophylaxis; fertility preservation; late effects. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
