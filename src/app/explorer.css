@@ -878,6 +878,8 @@
 @media (max-width: 760px) {
   .ex .tabs { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; scrollbar-width: none; }
   .ex .tabs::-webkit-scrollbar { display: none; }
+  /* Phones: fade the right edge so it is clear more tabs sit off screen. */
+  .ex .tabs { padding-inline-end: 2rem; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 2.5rem), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 2.5rem), transparent); }
 }
 
 /* Beginner mechanism: numbered steps in a grid, explanation beside it */
