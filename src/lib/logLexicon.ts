@@ -43,33 +43,33 @@ const r = (low: number | undefined, high: number | undefined, text: string): Ran
 
 export const OBS: Measure[] = [
   {
-    id: "hr", label: "Heart rate", group: "obs", unit: "/min", plausible: [20, 260],
-    names: { ci: ["hr", "heart rate", "pulse(?: rate)?", "p(?=\\s*:?\\s*\\d)", "tachycardic", "tachy", "bradycardic", "brady", "hr\\s*\\(bpm\\)"] },
+    id: "hr", label: "Heart rate", group: "obs", words: true, unit: "/min", plausible: [20, 260],
+    names: { ci: ["hr", "heart ?rate", "heart beat", "pulse(?: rate)?", "p(?=\\s*:?\\s*\\d)", "tachycardic", "tachy", "bradycardic", "brady", "hr\\s*\\(bpm\\)"] },
     range: r(51, 100, "about 51 to 100 /min at rest"), sign: { low: "Bradycardia", high: "Tachycardia" },
   },
   {
-    id: "rr", label: "Respiratory rate", group: "obs", unit: "/min", plausible: [4, 80],
-    names: { ci: ["rr", "resp(?:iratory)? rate", "resps?", "respirations", "tachypnoeic", "tachypneic", "breathing rate"] },
+    id: "rr", label: "Respiratory rate", group: "obs", words: true, unit: "/min", plausible: [4, 80],
+    names: { ci: ["rr", "resp(?:iratory|iration)? ?rate", "resps?", "respirations", "tachypno?eic", "tachypneic", "breathing rate", "rate of breathing", "breathing"] },
     range: r(12, 20, "12 to 20 /min"), sign: { low: "Low respiratory rate", high: "Tachypnoea" },
   },
   {
-    id: "sats", label: "Oxygen saturation", group: "obs", unit: "%", plausible: [40, 100],
+    id: "sats", label: "Oxygen saturation", group: "obs", words: true, unit: "%", plausible: [40, 100],
     names: { ci: ["sats?", "spo2", "sp02", "o2 sats?", "oxygen sat(?:uration)?s?", "saturations?", "satting", "saturating", "sat'?ing", "o2 sat"] },
     range: r(94, undefined, "94% or more; some people with chronic hypercapnia have a target of 88 to 92%"), sign: { low: "Low oxygen saturation" },
   },
   {
-    id: "temp", label: "Temperature", group: "obs", unit: "°C", plausible: [28, 45],
-    names: { ci: ["temp(?:erature)?", "pyrexial(?: to| at| of)?", "febrile(?: to| at| of)?", "spiking (?:to|at)?", "tympanic"], cs: ["T"] },
+    id: "temp", label: "Temperature", group: "obs", words: true, unit: "°C", plausible: [28, 45],
+    names: { ci: ["temp(?:erature)?", "fever(?: of)?", "pyrexia(?: of)?", "pyrexial(?: to| at| of)?", "febrile(?: to| at| of)?", "spiking (?:to|at)?", "tympanic", "t"] },
     range: r(36.1, 37.9, "about 36.1 to 37.9 °C"),
     derive: { high: ["fever"], low: ["hyperthermia-and-hypothermia"] }, sign: { high: "Fever", low: "Low temperature" },
   },
   {
-    id: "cbg", label: "Capillary glucose", group: "obs", unit: "mmol/L", plausible: [0.5, 60],
+    id: "cbg", label: "Capillary glucose", group: "obs", words: true, unit: "mmol/L", plausible: [0.5, 60],
     names: { ci: ["cbg", "bms?", "capillary (?:blood )?glucose", "cap(?:illary)? (?:blood )?sugars?", "finger ?prick(?: glucose)?", "blood sugars?", "bsl"] },
     range: r(4, 11, "4 to 11 mmol/L when not fasting; below 4 is hypoglycaemia"), derive: { low: ["hypoglycaemia"] },
   },
   {
-    id: "crt", label: "Capillary refill", group: "obs", unit: "s", plausible: [0, 15],
+    id: "crt", label: "Capillary refill", group: "obs", words: true, unit: "s", plausible: [0, 15],
     names: { ci: ["crt", "cap(?:illary)? refill(?: time)?", "cap refill"] },
     range: r(undefined, 2, "2 seconds or less"), sign: { high: "Prolonged capillary refill" },
   },
@@ -95,6 +95,12 @@ export const BLOODS: Measure[] = [
     },
     derive: { low: ["anaemia-presentation"] }, sign: { low: "Low haemoglobin" },
   },
+  {
+    id: "rbc", label: "Red cells", group: "bloods", unit: "×10¹²/L", plausible: [0.5, 10], words: true,
+    names: { ci: ["rbcs?", "red cells?", "red cell count", "red blood cells?", "red blood cell count", "rcc", "erythrocytes?"] },
+    range: (sex) => (sex === "Female" ? r(3.8, 5.8, "about 3.8 to 5.8 ×10¹²/L (female)") : sex === "Male" ? r(4.5, 6.5, "about 4.5 to 6.5 ×10¹²/L (male)") : r(3.8, 6.5, "about 3.8 to 6.5 ×10¹²/L")),
+    derive: { low: ["anaemia-presentation"] },
+  },
   { id: "wcc", label: "White cells", group: "bloods", unit: "×10⁹/L", plausible: [0, 500], words: true, names: { ci: ["wcc", "wbc", "white cells?", "white (?:cell )?count", "leukocytes", "leucocytes"] }, range: r(4, 11, "4 to 11 ×10⁹/L") },
   { id: "neut", label: "Neutrophils", group: "bloods", unit: "×10⁹/L", plausible: [0, 200], words: true, names: { ci: ["neuts?", "neutrophils?", "anc"] }, range: r(2, 7.5, "2 to 7.5 ×10⁹/L"), derive: { low: ["neutropenia"] } },
   { id: "lymph", label: "Lymphocytes", group: "bloods", unit: "×10⁹/L", plausible: [0, 500], words: true, names: { ci: ["lymphs?", "lymphocytes?"] }, range: r(1, 4, "about 1 to 4 ×10⁹/L") },
@@ -106,12 +112,12 @@ export const BLOODS: Measure[] = [
   // Kidney and electrolytes
   {
     id: "na", label: "Sodium", group: "bloods", unit: "mmol/L", plausible: [90, 200], words: true,
-    names: { ci: ["sodium", "na\\+"], cs: ["Na", "NA"] }, range: r(133, 146, "133 to 146 mmol/L"),
+    names: { ci: ["sodium", "na\\+", "na"] }, range: r(133, 146, "133 to 146 mmol/L"),
     derive: { low: ["hyponatraemia-hypernatraemia", "electrolyte-abnormalities"], high: ["hyponatraemia-hypernatraemia", "electrolyte-abnormalities"] },
   },
   {
     id: "k", label: "Potassium", group: "bloods", unit: "mmol/L", plausible: [1, 12], words: true,
-    names: { ci: ["potassium", "k\\+"], cs: ["K"] }, range: r(3.5, 5.3, "3.5 to 5.3 mmol/L"),
+    names: { ci: ["potassium", "k\\+", "k"] }, range: r(3.5, 5.3, "3.5 to 5.3 mmol/L"),
     derive: { low: ["hyperkalaemia-hypokalaemia", "electrolyte-abnormalities"], high: ["hyperkalaemia-hypokalaemia", "electrolyte-abnormalities"] },
   },
   { id: "urea", label: "Urea", group: "bloods", unit: "mmol/L", plausible: [0.5, 100], words: true, names: { ci: ["urea", "ur"] }, range: r(2.5, 7.8, "2.5 to 7.8 mmol/L") },
@@ -121,17 +127,17 @@ export const BLOODS: Measure[] = [
     range: (sex) => (sex === "Female" ? r(45, 84, "about 45 to 84 µmol/L (female)") : sex === "Male" ? r(59, 104, "about 59 to 104 µmol/L (male)") : r(45, 104, "about 45 to 104 µmol/L")),
   },
   { id: "egfr", label: "eGFR", group: "bloods", unit: "mL/min/1.73 m²", plausible: [1, 200], words: true, names: { ci: ["e?gfr"] }, range: r(60, undefined, "60 or more, read with the trend and urine albumin") },
-  { id: "cl", label: "Chloride", group: "bloods", unit: "mmol/L", plausible: [60, 150], words: true, names: { ci: ["chloride", "cl-"], cs: ["Cl"] }, range: r(95, 108, "95 to 108 mmol/L") },
+  { id: "cl", label: "Chloride", group: "bloods", unit: "mmol/L", plausible: [60, 150], words: true, names: { ci: ["chloride", "cl-", "cl"] }, range: r(95, 108, "95 to 108 mmol/L") },
   {
     id: "hco3", label: "Bicarbonate", group: "bloods", unit: "mmol/L", plausible: [2, 60], words: true,
     names: { ci: ["hco3-?", "bicarb(?:onate)?", "bic", "tco2"] }, range: r(22, 29, "22 to 29 mmol/L"), derive: { low: ["acid-base-abnormality"], high: ["acid-base-abnormality"] },
   },
   {
     id: "ca", label: "Calcium (adjusted)", group: "bloods", unit: "mmol/L", plausible: [0.8, 5], words: true,
-    names: { ci: ["(?:adj(?:usted)?|corr(?:ected)?|cor) ?ca(?:lcium)?", "calcium", "ca2\\+", "ca\\+\\+"], cs: ["Ca", "CA"] }, range: r(2.2, 2.6, "2.20 to 2.60 mmol/L"),
+    names: { ci: ["(?:adj(?:usted)?|corr(?:ected)?|cor) ?ca(?:lcium)?", "calcium", "ca2\\+", "ca\\+\\+", "ca"] }, range: r(2.2, 2.6, "2.20 to 2.60 mmol/L"),
     derive: { low: ["hypercalcaemia-hypocalcaemia", "electrolyte-abnormalities"], high: ["hypercalcaemia-hypocalcaemia", "electrolyte-abnormalities"] },
   },
-  { id: "mg", label: "Magnesium", group: "bloods", unit: "mmol/L", plausible: [0.1, 5], words: true, names: { ci: ["magnesium", "mg2\\+", "mg\\+\\+"], cs: ["Mg"] }, range: r(0.7, 1.0, "0.70 to 1.00 mmol/L"), derive: { low: ["electrolyte-abnormalities"], high: ["electrolyte-abnormalities"] } },
+  { id: "mg", label: "Magnesium", group: "bloods", unit: "mmol/L", plausible: [0.1, 5], words: true, names: { ci: ["magnesium", "mg2\\+", "mg\\+\\+", "(?<![\\d.] ?)mg"] }, range: r(0.7, 1.0, "0.70 to 1.00 mmol/L"), derive: { low: ["electrolyte-abnormalities"], high: ["electrolyte-abnormalities"] } },
   { id: "po4", label: "Phosphate", group: "bloods", unit: "mmol/L", plausible: [0.1, 6], words: true, names: { ci: ["phos(?:phate)?", "po4"] }, range: r(0.8, 1.5, "0.8 to 1.5 mmol/L"), derive: { low: ["electrolyte-abnormalities"], high: ["electrolyte-abnormalities"] } },
   { id: "osm", label: "Osmolality", group: "bloods", unit: "mOsm/kg", plausible: [180, 450], words: true, names: { ci: ["(?:serum |plasma )?osm(?:olality|s)?"] }, range: r(275, 295, "275 to 295 mOsm/kg") },
   { id: "urate", label: "Urate", group: "bloods", unit: "µmol/L", plausible: [50, 1500], words: true, names: { ci: ["urate", "uric acid"] } },
@@ -167,8 +173,8 @@ export const BLOODS: Measure[] = [
   { id: "ketones", label: "Blood ketones", group: "bloods", unit: "mmol/L", plausible: [0, 15], words: true, names: { ci: ["(?:blood |capillary |cap |serum )?ketones?", "β-?hydroxybutyrate", "beta-?hydroxybutyrate", "bhb"] }, range: r(undefined, 0.6, "under 0.6 mmol/L") },
   { id: "hba1c", label: "HbA1c", group: "bloods", unit: "mmol/mol", plausible: [3, 200], words: true, names: { ci: ["hba1c", "a1c", "hb ?a1c"] } },
   { id: "tsh", label: "TSH", group: "bloods", unit: "mU/L", plausible: [0, 500], words: true, names: { ci: ["tsh"] }, range: r(0.27, 4.2, "about 0.27 to 4.2 mU/L") },
-  { id: "ft4", label: "Free T4", group: "bloods", unit: "pmol/L", plausible: [0, 200], words: true, names: { ci: ["f ?t4", "free t4", "free thyroxine"], cs: ["T4"] }, range: r(12, 22, "about 12 to 22 pmol/L") },
-  { id: "ft3", label: "Free T3", group: "bloods", unit: "pmol/L", plausible: [0, 100], words: true, names: { ci: ["f ?t3", "free t3"], cs: ["T3"] } },
+  { id: "ft4", label: "Free T4", group: "bloods", unit: "pmol/L", plausible: [0, 200], words: true, names: { ci: ["f ?t4", "free t4", "free thyroxine", "t4"] }, range: r(12, 22, "about 12 to 22 pmol/L") },
+  { id: "ft3", label: "Free T3", group: "bloods", unit: "pmol/L", plausible: [0, 100], words: true, names: { ci: ["f ?t3", "free t3", "t3"] } },
   { id: "cortisol", label: "Cortisol", group: "bloods", unit: "nmol/L", plausible: [0, 5000], words: true, names: { ci: ["cortisol"] } },
   { id: "pth", label: "PTH", group: "bloods", unit: "pmol/L", plausible: [0, 500], words: true, names: { ci: ["pth", "parathyroid hormone"] } },
   { id: "prolactin", label: "Prolactin", group: "bloods", unit: "mU/L", plausible: [0, 100000], words: true, names: { ci: ["prolactin", "prl"] } },
@@ -231,13 +237,13 @@ export const PANELS: { label: string; names: Names }[] = [
 ];
 
 /** Value words: "high", "raised", "+++", "↑". The groups map to a flag. */
-export const WORD_VALUE = String.raw`(?:(?:very|v|mildly|slightly|markedly|significantly|severely|grossly|massively)\s+)?(?:high|low|raised|elevated|normal|nad|wnl|deranged|abnormal|rising|falling|positive|pos|negative|neg|\+ve|-ve|trace|\+{1,4}|↑+|↓+|undetectable|unrecordable|borderline|ok|okay|up|down|unremarkable|obstructive|cholestatic|hepatitic|mixed|pending|sent|awaited|grew\s+[a-z. ]{2,30}|no growth)`;
+export const WORD_VALUE = String.raw`(?:(?:very|v|mildly|slightly|markedly|significantly|severely|grossly|massively|really|quite|a bit)\s+)?(?:high|low|raised|elevated|normal|fast|rapid|quick|slow|nad|wnl|deranged|abnormal|rising|falling|positive|pos|negative|neg|\+ve|-ve|trace|\+{1,4}|↑+|↓+|undetectable|unrecordable|borderline|ok|okay|up|down|unremarkable|obstructive|cholestatic|hepatitic|mixed|pending|sent|awaited|grew\s+[a-z. ]{2,30}|no growth)`;
 
 export function wordFlag(w: string): "high" | "low" | "abnormal" | "positive" | "normal" | undefined {
   const s = w.toLowerCase();
   if (/(positive|\bpos\b|\+ve|grew)/.test(s)) return "positive";
-  if (/(high|raised|elevated|rising|\bup\b|↑|\+)/.test(s)) return "high";
-  if (/(low|falling|\bdown\b|↓|undetectable)/.test(s)) return "low";
+  if (/(high|raised|elevated|rising|\bup\b|↑|\+|fast|rapid|quick)/.test(s)) return "high";
+  if (/(low|falling|\bdown\b|↓|undetectable|slow)/.test(s)) return "low";
   if (/(deranged|abnormal|obstructive|cholestatic|hepatitic|mixed|borderline|unrecordable)/.test(s)) return "abnormal";
   if (/(normal|nad|wnl|ok|okay|negative|\bneg\b|-ve|unremarkable|no growth)/.test(s)) return "normal";
   return undefined;
@@ -262,9 +268,9 @@ export const SIGNS: Sign[] = [
   { label: "Lymphadenopathy", group: "Exam", names: { ci: ["lymphadenopathy", "enlarged (?:lymph )?nodes", "palpable nodes", "lymph ?nodes? (?:palpable|enlarged)", "cervical nodes"] }, slug: ["lymphadenopathy"] },
   { label: "Unwell-looking", group: "Exam", names: { ci: ["unwell looking", "looks unwell", "toxic looking", "looks toxic", "peri-?arrest", "moribund"] } },
   { label: "Cachexia", group: "Exam", names: { ci: ["cachexi(?:a|c)", "wasted", "muscle wasting"] }, slug: ["weight-loss"] },
-  { label: "Tachycardia", group: "Exam", names: { ci: ["tachycardi(?:a|c)", "tachy"] } },
-  { label: "Bradycardia", group: "Exam", names: { ci: ["bradycardi(?:a|c)", "brady"] } },
-  { label: "Tachypnoea", group: "Exam", names: { ci: ["tachypno?e(?:a|ic)", "tachypne(?:a|ic)"] } },
+  { label: "Tachycardia", group: "Exam", names: { ci: ["tachycardi(?:a|c)", "tachy", "(?:fast|rapid|racing) (?:pulse|heart ?rate|hr|heart ?beat)", "(?:pulse|heart ?rate|hr) (?:is )?(?:fast|rapid|racing|high|raised)"] } },
+  { label: "Bradycardia", group: "Exam", names: { ci: ["bradycardi(?:a|c)", "brady", "slow (?:pulse|heart ?rate|hr|heart ?beat)", "(?:pulse|heart ?rate|hr) (?:is )?(?:slow|low)"] } },
+  { label: "Tachypnoea", group: "Exam", names: { ci: ["tachypno?e(?:a|ic)", "tachypne(?:a|ic)", "tachyp(?:o|n)+e(?:a|ic)", "breathing (?:fast|quickly|rapidly|hard)", "(?:fast|rapid|quick) (?:breathing|resps?|resp(?:iratory)? rate|rr)", "rr (?:high|raised|fast|up)"] } },
   { label: "Hypoxia", group: "Exam", names: { ci: ["hypox(?:ic|ia|aemic|aemia|emic)", "desaturat(?:ed|ing|ion)", "desatting"] } },
   { label: "Low blood pressure", group: "Exam", names: { ci: ["hypotensi(?:on|ve)", "low bp", "bp low", "soft bp"] }, slug: ["low-blood-pressure"] },
   { label: "High blood pressure", group: "Exam", names: { ci: ["hypertensive", "high bp", "bp high", "raised bp"] }, slug: ["high-blood-pressure"] },
@@ -286,7 +292,7 @@ export const SIGNS: Sign[] = [
   { label: "Raised JVP", group: "Exam", names: { ci: ["(?:raised|elevated|high|↑) jvp", "jvp (?:raised|elevated|high|↑|up|\\d+ ?cm)", "distended neck veins"] } },
   { label: "Pitting oedema", group: "Exam", names: { ci: ["(?:pitting |peripheral |bilateral |pedal |ankle |leg |sacral )+o?edema", "pitting to (?:the )?(?:knees?|ankles?|shins?|mid-?shin|thighs?|sacrum)", "swollen (?:ankles?|legs?|feet)", "ankle swelling"] }, slug: ["peripheral-oedema-and-ankle-swelling"] },
   { label: "Irregularly irregular pulse", group: "Exam", names: { ci: ["irregularly irregular", "irreg irreg", "irregular pulse", "pulse irregular"] } },
-  { label: "Third heart sound", group: "Exam", names: { cs: ["S3", "S4"], ci: ["gallop rhythm", "third heart sound"] } },
+  { label: "Third heart sound", group: "Exam", names: { ci: ["s3", "s4", "gallop rhythm", "third heart sound"] } },
   { label: "Pericardial rub", group: "Exam", names: { ci: ["pericardial (?:friction )?rub"] } },
   { label: "Absent or weak pulses", group: "Exam", names: { ci: ["(?:absent|weak|reduced|impalpable|no) (?:foot |pedal |distal |peripheral |femoral |radial )?pulses?", "pulseless"] }, slug: ["pulseless-limb"] },
   { label: "Calf swelling or tenderness", group: "Exam", names: { ci: ["calf (?:tenderness|swelling|tender|swollen)", "(?:swollen|tender) calf", "unilateral leg swelling", "swollen (?:left|right|l|r) leg"] }, slug: ["swollen-limb-s"] },
@@ -314,7 +320,7 @@ export const SIGNS: Sign[] = [
   { label: "Renal angle tenderness", group: "Exam", names: { ci: ["renal angle tender(?:ness)?", "costovertebral angle tender(?:ness)?", "cva tenderness", "loin tender(?:ness)?"] }, slug: ["loin-pain"] },
   { label: "Palpable bladder", group: "Exam", names: { ci: ["palpable bladder", "distended bladder", "bladder palpable"] }, slug: ["urinary-retention-obstructive-uropathy"] },
   // Neurology
-  { label: "Neck stiffness", group: "Exam", names: { ci: ["neck stiffness", "stiff neck", "nuchal rigidity", "meningism", "kernig'?s", "brudzinski'?s"] }, slug: ["neck-pain-stiffness"] },
+  { label: "Neck stiffness", group: "Exam", names: { ci: ["neck stiffness", "stiff neck", "neck (?:is )?stiff", "nuchal rigidity", "meningism", "kernig'?s", "brudzinski'?s"] }, slug: ["neck-pain-stiffness"] },
   { label: "Photophobia", group: "Exam", names: { ci: ["photophobi(?:a|c)"] } },
   { label: "Focal neurology", group: "Exam", names: { ci: ["focal neuro(?:logy|logical deficit|logical signs)?", "fnd", "focal deficit"] } },
   { label: "Facial droop", group: "Exam", names: { ci: ["facial droop", "facial weakness", "facial palsy", "drooping (?:face|mouth)", "(?:left|right|l|r) sided facial", "forehead sparing", "umn facial", "lmn facial"] }, slug: ["facial-weakness"] },
@@ -365,13 +371,14 @@ export const SIGNS: Sign[] = [
 /* ------------------------------------------------------------------ symptoms, presentations and conditions */
 
 /** Each entry: content map slug, then the ways a student might write it. */
-export type Term = { slug: string } & Names;
+/** `label` names the specific thing when the content map entry is broader, e.g. AF under Tachyarrhythmias. */
+export type Term = { slug: string; label?: string } & Names;
 
 export const TERMS: Term[] = [
   // Presentations: general
   { slug: "fever", ci: ["fevers?", "feverish", "temperatures", "hot and cold", "rigors?", "shivers", "chills", "high temp(?:erature)?", "spiking temps?"] },
   { slug: "fatigue", ci: ["tired(?:ness)?", "fatigue[d]?", "lethargy", "lethargic", "exhaust(?:ed|ion)", "no energy", "low energy", "malaise", "washed out", "tatt", "tired all the time", "run down"] },
-  { slug: "weight-loss", ci: ["weight loss", "losing weight", "lost (?:\\d+ ?(?:kg|stone|st|lbs?) (?:in )?(?:of )?)?weight", "lost \\d+ ?(?:kg|stone|st|lbs?)", "wl", "unintentional weight loss", "unexplained weight loss", ], cs: ["LOW"] },
+  { slug: "weight-loss", ci: ["weight loss", "losing weight", "lost (?:\\d+ ?(?:kg|stone|st|lbs?) (?:in )?(?:of )?)?weight", "lost \\d+ ?(?:kg|stone|st|lbs?)", "wl", "unintentional weight loss", "unexplained weight loss"] },
   { slug: "weight-gain", ci: ["weight gain", "gained weight", "putting on weight", "put on weight"] },
   { slug: "appetite-change", ci: ["loss of appetite", "reduced appetite", "poor appetite", "off (?:his|her|their) food", "off food", "not eating", "anorexia", "loa", "decreased appetite", "increased appetite", "eating less", "poor oral intake", "reduced oral intake", "poor intake"] },
   { slug: "night-sweats", ci: ["night sweats?", "drenching sweats", "sweating at night", "soaking the sheets"] },
@@ -390,7 +397,7 @@ export const TERMS: Term[] = [
   { slug: "breathlessness", ci: ["sob", "sobo?e", "short(?:ness)? of breath", "breathless(?:ness)?", "dyspno?e(?:a|ic)", "difficulty breathing", "diff(?:iculty)? in breathing", "dib", "can'?t catch (?:his|her|their|my) breath", "out of breath", "orthopno?ea", "pnd", "paroxysmal nocturnal dyspno?ea", "exertional dyspno?ea", "doe", "breathing (?:difficulty|problems)", "increased work of breathing", "puffed out"] },
   { slug: "chest-pain", ci: ["cp", "chest pain", "central chest pain", "chest tightness", "tight chest", "chest discomfort", "pleuritic (?:chest )?pain", "heavy chest", "crushing (?:central )?(?:chest )?pain", "retrosternal pain", "angina(?:l)?(?: pain)?"] },
   { slug: "pain-on-inspiration", ci: ["pleuritic", "pain on (?:deep )?(?:inspiration|breathing in)", "hurts to breathe", "sharp pain on breathing"] },
-  { slug: "cough", ci: ["cough(?:ing|s)?", "productive cough", "dry cough", "sputum", "phlegm", "green sputum", "purulent sputum"] },
+  { slug: "cough", ci: ["cough(?:ing|s)?", "cogh(?:ing)?", "coff(?:ing)?", "coughf", "productive cough", "dry cough", "sputum", "phlegm", "green sputum", "purulent sputum"] },
   { slug: "wheeze", ci: ["wheez(?:e|y|ing)", "tight chest and wheeze"] },
   { slug: "haemoptysis", ci: ["ha?emoptysis", "coughing up blood", "blood[- ]stained sputum", "blood in (?:the )?sputum", "coughed up blood"] },
   { slug: "stridor", ci: ["stridor", "noisy breathing", "harsh breathing"] },
@@ -463,7 +470,7 @@ export const TERMS: Term[] = [
   { slug: "normal-pregnancy-and-antenatal-care", ci: ["pregnant", "pregnancy(?! test)", "(?:[4-9]|[1-3]\\d|4[0-2])(?: ?\\+ ?\\d)? ?\\/ ?40", "\\d{1,2} weeks pregnant", "antenatal", "booking (?:visit|appointment)", "g\\d ?p\\d"] },
   { slug: "labour", ci: ["in labour", "contractions", "waters broke", "srom", "rupture of membranes"] },
   { slug: "vulval-itching-lesion", ci: ["vulval (?:itch(?:ing)?|lesion|soreness|pain)", "itchy vulva"] },
-  { slug: "infertility-subfertility-presentation", ci: ["trying to conceive", "infertility", "subfertility", "unable to conceive", ], cs: ["TTC"] },
+  { slug: "infertility-subfertility-presentation", ci: ["trying to conceive", "infertility", "subfertility", "unable to conceive", "ttc"] },
   // Brain, nerves and senses
   { slug: "headache", ci: ["headaches?", "head ache", "thunderclap(?: headache)?", "worst headache", "migraine(?:s)?", "head pain", "sore head"], cs: ["HA", "H/A"] },
   { slug: "confusion-acute-and-chronic", ci: ["confus(?:ed|ion)", "delirious", "delirium", "acutely confused", "disorientat(?:ed|ion)", "not (?:him|her|them)sel(?:f|ves)", "muddled", "amts (?:\\d|[0-7]\\/10)", "4at (?:[4-9]|1[0-2])", "new confusion", "not making sense"] },
@@ -551,14 +558,25 @@ export const TERMS: Term[] = [
   { slug: "foreign-body", ci: ["foreign body", "fb in", "swallowed (?:a|an) (?:coin|battery|button|magnet)"] },
 
   // Conditions: heart and vessels
-  { slug: "acute-coronary-syndromes", ci: ["acs", "nstemi", "stemi", "nste-?acs", "heart attack", "unstable angina", "myocardial infarction", "inferior mi", "anterior mi"], cs: ["MI"] },
+  { slug: "acute-coronary-syndromes", label: "STEMI", ci: ["stemi", "st elevation mi", "st elevation myocardial infarction"] },
+  { slug: "acute-coronary-syndromes", label: "NSTEMI", ci: ["nstemi", "non-?st elevation mi", "nste-?mi"] },
+  { slug: "acute-coronary-syndromes", label: "Unstable angina", ci: ["unstable angina"] },
+  { slug: "acute-coronary-syndromes", ci: ["acs", "nste-?acs", "heart attack", "myocardial infarction", "inferior mi", "anterior mi", "mi"] },
   { slug: "ischaemic-heart-disease", ci: ["ihd", "cad", "coronary artery disease", "stable angina", "angina", "cabg", "pci", "previous mi"] },
-  { slug: "heart-failure", ci: ["heart failure", "ccf", "chf", "lvf", "lvsd", "hfref", "hfpef", "hfmref", "congestive cardiac failure", "left ventricular failure", "cardiac failure", "fluid overload(?:ed)?", "fluid overloaded", "decompensated heart failure"], cs: ["HF"] },
-  { slug: "tachyarrhythmias", ci: ["atrial fibrillation", "fast af", "rapid af", "paf", "atrial flutter", "flutter", "svt", "supraventricular tachycardia", "vt", "ventricular tachycardia", "af with rvr", "af rvr", "narrow complex tachycardia", "broad complex tachycardia", "avnrt", "wpw"], cs: ["AF", "Af", "AFib"] },
-  { slug: "bradyarrhythmias", ci: ["complete heart block", "chb", "heart block", "sick sinus", "symptomatic bradycardia", "mobitz"] },
+  { slug: "heart-failure", ci: ["heart failure", "ccf", "chf", "lvf", "lvsd", "hfref", "hfpef", "hfmref", "congestive cardiac failure", "left ventricular failure", "cardiac failure", "fluid overload(?:ed)?", "fluid overloaded", "decompensated heart failure", "hf"] },
+  { slug: "tachyarrhythmias", label: "Atrial fibrillation", ci: ["atrial fibrillation", "atrial fib", "a ?fib", "af", "fast af", "rapid af", "paf", "paroxysmal af", "af with rvr", "af rvr", "new af", "known af"] },
+  { slug: "tachyarrhythmias", label: "Atrial flutter", ci: ["atrial flutter", "flutter"] },
+  { slug: "tachyarrhythmias", label: "SVT", ci: ["svt", "supraventricular tachycardia", "avnrt", "avrt", "wpw", "wolff[- ]parkinson[- ]white", "narrow complex tachycardia"] },
+  { slug: "tachyarrhythmias", label: "Ventricular tachycardia", ci: ["vt", "ventricular tachycardia", "broad complex tachycardia", "torsades(?: de pointes)?"] },
+  { slug: "bradyarrhythmias", label: "Heart block", ci: ["complete heart block", "chb", "heart block", "mobitz(?: type)?(?: (?:i|ii|1|2))?", "wenckebach", "(?:first|1st|second|2nd|third|3rd)[- ]degree (?:heart |av )?block"] },
+  { slug: "bradyarrhythmias", ci: ["sick sinus(?: syndrome)?", "symptomatic bradycardia", "brady ?arrhythmia"] },
   { slug: "hypertension-essential-or-secondary", ci: ["htn", "hypertension", "high blood pressure"] },
-  { slug: "aortic-valve-disease", ci: ["aortic stenosis", "aortic regurgitation", "tavi", "avr"], cs: ["AS", "AR"] },
-  { slug: "mitral-valve-disease", ci: ["mitral (?:stenosis|regurgitation|valve prolapse)", "mvr"], cs: ["MR"] },
+  { slug: "aortic-valve-disease", label: "Aortic stenosis", ci: ["aortic stenosis", "tavi"], cs: ["AS"] },
+  { slug: "aortic-valve-disease", label: "Aortic regurgitation", ci: ["aortic regurgitation", "aortic incompetence"], cs: ["AR"] },
+  { slug: "aortic-valve-disease", ci: ["avr", "aortic valve (?:disease|replacement)"] },
+  { slug: "mitral-valve-disease", label: "Mitral stenosis", ci: ["mitral stenosis"] },
+  { slug: "mitral-valve-disease", label: "Mitral regurgitation", ci: ["mitral regurgitation", "mitral incompetence"], cs: ["MR"] },
+  { slug: "mitral-valve-disease", ci: ["mitral valve prolapse", "mvp", "mvr"] },
   { slug: "infective-endocarditis", ci: ["(?:infective )?endocarditis", "vegetation on echo"], cs: ["IE"] },
   { slug: "pericardial-disease", ci: ["pericarditis", "pericardial effusion", "tamponade", "cardiac tamponade"] },
   { slug: "myocarditis", ci: ["myocarditis"] },
@@ -566,19 +584,19 @@ export const TERMS: Term[] = [
   { slug: "aortic-dissection", ci: ["aortic dissection", "dissection", "tearing (?:chest |back )?pain", "type a dissection", "type b dissection"] },
   { slug: "aortic-aneurysm", ci: ["aaa", "aortic aneurysm", "ruptured aaa", "leaking aaa", "triple a"] },
   { slug: "deep-vein-thrombosis", ci: ["dvt", "deep vein thrombosis", "deep venous thrombosis", "clot in (?:the|her|his|their) leg"] },
-  { slug: "pulmonary-embolism", ci: ["pulmonary embol(?:us|ism|i)", "saddle embolus", "ctpa positive", "clot on (?:the|her|his|their) lungs?"], cs: ["PE(?!\\s*:)", "PEs"] },
-  { slug: "peripheral-vascular-disease", ci: ["pvd", "peripheral (?:vascular|arterial) disease", "critical limb ischa?emia"], cs: ["PAD", "CLI"] },
+  { slug: "pulmonary-embolism", ci: ["pulmonary embol(?:us|ism|i)", "saddle embolus", "ctpa positive", "clot on (?:the|her|his|their) lungs?", "pe(?!\\s*:)", "pes"] },
+  { slug: "peripheral-vascular-disease", ci: ["pvd", "peripheral (?:vascular|arterial) disease", "critical limb ischa?emia", "cli"], cs: ["PAD"] },
   { slug: "aneurysms-ischaemic-limb-and-occlusions", ci: ["acute limb ischa?emia", "ischa?emic limb", "acutely ischa?emic (?:leg|limb)"], cs: ["ALI"] },
   { slug: "orthostatic-postural-hypotension", ci: ["postural hypotension", "orthostatic hypotension", "postural drop"] },
   { slug: "shock", ci: ["septic shock", "cardiogenic shock", "hypovolaemic shock", "distributive shock", "anaphylactic shock"] },
   { slug: "syncope", ci: ["vasovagal(?: syncope)?", "reflex syncope", "cardiac syncope"] },
   { slug: "venous-insufficiency", ci: ["varicose veins", "venous insufficiency", "venous eczema", "lipodermatosclerosis"] },
   { slug: "gangrene", ci: ["gangrene", "gangrenous", "necrotic toe"] },
-  { slug: "cardiac-arrest", ci: ["cardiac arrest", "vf arrest", "pea arrest", "asystole", "out of hospital cardiac arrest", "ohca"], cs: ["VF", "PEA"] },
+  { slug: "cardiac-arrest", ci: ["cardiac arrest", "vf arrest", "pea arrest", "asystole", "out of hospital cardiac arrest", "ohca", "vf"], cs: ["PEA"] },
   { slug: "pulmonary-hypertension", ci: ["pulmonary hypertension", "pulm htn", "ph group"] },
   { slug: "superior-vena-cava-obstruction", ci: ["svco", "svc obstruction", "superior vena cava obstruction"] },
   // Lungs
-  { slug: "pneumonia", ci: ["pneumonia", "lrti", "chest infection", "consolidation", "hap", "vap", "aspiration pneumonia", "lobar pneumonia", "curb-?65 (?:of )?\\d", "atypical pneumonia"], cs: ["CAP", "HAP"] },
+  { slug: "pneumonia", ci: ["pneumonia", "lrti", "chest infection", "consolidation", "hap", "vap", "aspiration pneumonia", "lobar pneumonia", "curb-?65 (?:of )?\\d", "atypical pneumonia", "hap"], cs: ["CAP"] },
   { slug: "lower-respiratory-tract-infection", ci: ["lrti", "lower respiratory tract infection"] },
   { slug: "chronic-obstructive-pulmonary-disease-copd", ci: ["copd", "ecopd", "iecopd", "aecopd", "copd exacerbation", "exacerbation of copd", "emphysema", "chronic bronchitis"] },
   { slug: "asthma", ci: ["asthma(?:tic)?", "acute asthma", "asthma attack", "life-?threatening asthma", "brittle asthma"] },
@@ -608,7 +626,9 @@ export const TERMS: Term[] = [
   { slug: "intestinal-obstruction", ci: ["sbo", "lbo", "bowel obstruction", "small bowel obstruction", "large bowel obstruction", "intestinal obstruction", "obstructed bowel", "adhesional obstruction"] },
   { slug: "volvulus", ci: ["volvulus", "sigmoid volvulus", "caecal volvulus"] },
   { slug: "diverticular-disease", ci: ["diverticul(?:itis|osis|ar disease)", "diverticula"] },
-  { slug: "ibd", ci: ["ibd", "crohn'?s(?: disease)?", "ulcerative colitis", "inflammatory bowel disease", "colitis flare", "uc flare"], cs: ["UC"] },
+  { slug: "ibd", label: "Crohn's disease", ci: ["crohn'?s(?: disease)?", "crohns flare"] },
+  { slug: "ibd", label: "Ulcerative colitis", ci: ["ulcerative colitis", "uc flare", "uc", "colitis flare"] },
+  { slug: "ibd", ci: ["ibd", "inflammatory bowel disease"] },
   { slug: "ibs", ci: ["ibs", "irritable bowel(?: syndrome)?"] },
   { slug: "coeliac-disease", ci: ["coeliac(?: disease)?", "celiac(?: disease)?", "tissue transglutaminase", "ttg positive", "anti-?ttg"] },
   { slug: "colorectal-cancer", ci: ["colorectal (?:cancer|ca)", "bowel (?:cancer|ca)", "colon (?:cancer|ca)", "rectal (?:cancer|ca)", "ca colon", "ca rectum", "crc", "colonic (?:mass|tumour|cancer)"] },
@@ -648,11 +668,14 @@ export const TERMS: Term[] = [
   { slug: "urinary-retention-obstructive-uropathy", ci: ["(?:acute |chronic |urinary )retention", "aur", "in retention", "obstructive uropathy", "bladder scan (?:of )?\\d+", "residual (?:volume )?(?:of )?\\d+"] },
   { slug: "hydronephrosis", ci: ["hydronephrosis", "hydroureter"] },
   { slug: "nephrotic-syndrome", ci: ["nephrotic(?: syndrome)?"] },
-  { slug: "glomerulonephritis", cs: ["GN"], ci: ["glomerulonephritis", "nephritic(?: syndrome)?", "iga nephropathy"] },
+  { slug: "glomerulonephritis", ci: ["gn", "glomerulonephritis", "nephritic(?: syndrome)?", "iga nephropathy"] },
   { slug: "rhabdomyolysis", ci: ["rhabdo(?:myolysis)?"] },
-  { slug: "hyperkalaemia-hypokalaemia", ci: ["hyperkala?emi(?:a|c)", "hypokala?emi(?:a|c)", "hyperkalemi(?:a|c)", "hypokalemi(?:a|c)", "high (?:k|potassium)", "low (?:k|potassium)"] },
-  { slug: "hyponatraemia-hypernatraemia", ci: ["hyponatra?emi(?:a|c)", "hypernatra?emi(?:a|c)", "hyponatremi(?:a|c)", "hypernatremi(?:a|c)", "low (?:na|sodium)", "high (?:na|sodium)"] },
-  { slug: "hypercalcaemia-hypocalcaemia", ci: ["hypercalca?emi(?:a|c)", "hypocalca?emi(?:a|c)", "hypercalcemi(?:a|c)", "hypocalcemi(?:a|c)", "high calcium", "low calcium"] },
+  { slug: "hyperkalaemia-hypokalaemia", label: "Hyperkalaemia", ci: ["hyperkala?emi(?:a|c)", "hyper ?k", "high (?:k|potassium)"] },
+  { slug: "hyperkalaemia-hypokalaemia", label: "Hypokalaemia", ci: ["hypokala?emi(?:a|c)", "hypo ?k", "low (?:k|potassium)"] },
+  { slug: "hyponatraemia-hypernatraemia", label: "Hyponatraemia", ci: ["hyponatra?emi(?:a|c)", "hypo ?na", "low (?:na|sodium)"] },
+  { slug: "hyponatraemia-hypernatraemia", label: "Hypernatraemia", ci: ["hypernatra?emi(?:a|c)", "hyper ?na", "high (?:na|sodium)"] },
+  { slug: "hypercalcaemia-hypocalcaemia", label: "Hypercalcaemia", ci: ["hypercalca?emi(?:a|c)", "hyper ?ca", "high calcium"] },
+  { slug: "hypercalcaemia-hypocalcaemia", label: "Hypocalcaemia", ci: ["hypocalca?emi(?:a|c)", "hypo ?ca", "low calcium"] },
   { slug: "acid-base-abnormality", ci: ["(?:metabolic|respiratory) (?:acidosis|alkalosis)", "acidosis", "acidotic", "alkalosis", "alkalotic", "lactic acidosis", "high anion gap", "raised anion gap"] },
   { slug: "polycystic-kidney-disease", ci: ["pkd", "adpkd", "polycystic kidneys?(?: disease)?"] },
   { slug: "bladder-cancer", ci: ["bladder (?:cancer|ca|tumour)"] },
@@ -661,7 +684,7 @@ export const TERMS: Term[] = [
   // Endocrine and metabolic
   { slug: "diabetic-ketoacidosis-dka", ci: ["dka", "diabetic ketoacidosis", "euglyca?emic dka", "ketoacidosis"] },
   { slug: "hyperosmolar-hyperglycaemic-state-hhs", ci: ["hhs", "hyperosmolar(?: hyperglyca?emic state)?", "honk"] },
-  { slug: "diabetes-mellitus", ci: ["t1dm", "t2dm", "t1 dm", "t2 dm", "iddm", "niddm", "diabet(?:es|ic)", "type (?:1|2|one|two) diabet(?:es|ic)", "dm2", "dm1", "on insulin", "on metformin", "insulin[- ]dependent"], cs: ["DM"] },
+  { slug: "diabetes-mellitus", ci: ["t1dm", "t2dm", "t1 dm", "t2 dm", "iddm", "niddm", "diabet(?:es|ic)", "type (?:1|2|one|two) diabet(?:es|ic)", "dm2", "dm1", "on insulin", "on metformin", "insulin[- ]dependent", "dm"] },
   { slug: "hypoglycaemia", ci: ["hypo(?:glyca?emi(?:a|c))?s?", "hypoglycemi(?:a|c)", "low (?:blood )?sugars?", "low bms?", "low glucose"] },
   { slug: "hyperthyroidism-thyrotoxicosis", ci: ["hyperthyroid(?:ism)?", "thyrotoxi(?:c|cosis)", "thyroid storm", "overactive thyroid"] },
   { slug: "hypothyroidism", ci: ["hypothyroid(?:ism)?", "underactive thyroid", "myxoedema", "on levothyroxine"] },
@@ -733,14 +756,14 @@ export const TERMS: Term[] = [
   { slug: "status-epilepticus", ci: ["status epilepticus", "in status", "prolonged seizure", "seizure (?:lasting )?(?:>|over|more than) ?5 ?min"] },
   { slug: "delirium", ci: ["delirium", "delirious", "acute confusional state", "hyperactive delirium", "hypoactive delirium", "4at (?:[4-9]|1[0-2])"] },
   { slug: "dementias", ci: ["dementia", "alzheimer'?s", "vascular dementia", "lewy body", "cognitive impairment", "mci", "memory clinic"] },
-  { slug: "parkinsonism", ci: ["parkinson'?s(?: disease)?", "parkinsonism", "parkinsonian"], cs: ["PD"] },
+  { slug: "parkinsonism", ci: ["parkinson'?s(?: disease)?", "parkinsonism", "parkinsonian", "pd"] },
   { slug: "multiple-sclerosis-ms", ci: ["multiple sclerosis", "relapsing[- ]remitting", "demyelinat(?:ion|ing)"] },
   { slug: "meningitis", ci: ["bacterial meningitis", "viral meningitis"] },
   { slug: "primary-headache-disorders", ci: ["migraine(?:s)?", "cluster headache", "tension(?:-type)? headache", "medication overuse headache"] },
   { slug: "raised-intracranial-pressure", ci: ["raised icp", "raised intracranial pressure", "cushing'?s triad", "papilloedema"] },
   { slug: "idiopathic-intracranial-hypertension", ci: ["iih", "idiopathic intracranial hypertension", "pseudotumou?r cerebri"] },
   { slug: "spinal-cord-compression", ci: ["(?:metastatic )?spinal cord compression", "mscc", "cord compression"] },
-  { slug: "cauda-equina-syndrome", cs: ["CES"], ci: ["cauda equina(?: syndrome)?", "saddle an(?:a)?esthesia", "bladder or bowel dysfunction"] },
+  { slug: "cauda-equina-syndrome", ci: ["ces", "cauda equina(?: syndrome)?", "saddle an(?:a)?esthesia", "bladder or bowel dysfunction"] },
   { slug: "guillain-barre-inflammatory-demyelinating-polyneuropathy", ci: ["guillain[- ]barr[ée]", "gbs ascending", "aidp", "cidp", "ascending (?:weakness|paralysis)"] },
   { slug: "myasthenia-gravis", ci: ["myasthenia(?: gravis)?", "myasthenic(?: crisis)?"] },
   { slug: "bell-palsy", ci: ["bell'?s palsy", "lmn facial (?:palsy|weakness)"] },
@@ -777,7 +800,7 @@ export const TERMS: Term[] = [
   { slug: "ectopic-pregnancy", ci: ["ectopic(?: pregnancy)?", "pul", "pregnancy of unknown location"] },
   { slug: "miscarriage-and-intrauterine-death", ci: ["miscarriage", "miscarrying", "threatened miscarriage", "missed miscarriage", "incomplete miscarriage", "iud", "intrauterine death", "stillbirth"] },
   { slug: "hypertension-in-pregnancy", cs: ["PET"], ci: ["pre-?eclampsia", "eclampsia", "pih", "gestational hypertension", "hellp"] },
-  { slug: "hyperemesis-gravidarum", ci: ["hyperemesis(?: gravidarum)?"], cs: ["HG"] },
+  { slug: "hyperemesis-gravidarum", ci: ["hyperemesis(?: gravidarum)?", "hg"] },
   { slug: "diabetes-in-pregnancy-gestational-and-pre-existing", ci: ["gdm", "gestational diabetes"] },
   { slug: "placental-abruption", ci: ["abruption", "placental abruption", "woody uterus"] },
   { slug: "placenta-praevia", ci: ["placenta pr(?:a)?evia", "low[- ]lying placenta"] },
@@ -803,8 +826,8 @@ export const TERMS: Term[] = [
   // Musculoskeletal and rheumatology
   { slug: "fracture-s", ci: ["fractur(?:e|es|ed)", "broken (?:bone|arm|leg|wrist|hip|ankle)", "#nof", "nof ?#", "neck of femur fracture", "#\\s?(?:nof|neck of femur|wrist|radius|ulna|humerus|ankle|hip|tibia|fibula)", "colles'?"] },
   { slug: "osteoporosis-and-fragility-fractures", ci: ["osteoporo(?:sis|tic)", "fragility fracture", "on alendronate", "on (?:a )?bisphosphonate", "osteopenia"] },
-  { slug: "osteoarthritis", ci: ["osteoarthritis", "oa knee", "oa hip", "degenerative joint disease", "wear and tear"], cs: ["OA"] },
-  { slug: "rheumatoid-arthritis", ci: ["rheumatoid(?: arthritis)?", "on methotrexate"], cs: ["(?<!on )(?<!% )RA"] },
+  { slug: "osteoarthritis", ci: ["osteoarthritis", "oa knee", "oa hip", "degenerative joint disease", "wear and tear", "oa"] },
+  { slug: "rheumatoid-arthritis", ci: ["rheumatoid(?: arthritis)?", "on methotrexate", "(?<!on )(?<!% )(?<!in )(?<!\\d)ra"] },
   { slug: "crystal-arthropathy", ci: ["gout", "gouty", "pseudogout", "cppd", "crystal arthropathy", "podagra", "tophi"] },
   { slug: "giant-cell-arteritis", ci: ["gca", "giant cell arteritis", "temporal arteritis", "jaw claudication", "scalp tenderness"] },
   { slug: "polymyalgia-rheumatica", ci: ["pmr", "polymyalgia(?: rheumatica)?"] },
@@ -861,7 +884,7 @@ export const NEGATION = String.raw`no|not|nil|nor|denies|denied|denying|without|
 /** Words after a finding that negate it: "fever - nil", "CP: none", "rash -ve". */
 export const POST_NEGATION = String.raw`^\s*[:\-–]?\s*(?:no|nil|none|-ve|negative|absent|neg|denied)(?![A-Za-z])`;
 export const SUSPECTED = String.raw`query|queried|possible|possibly|probable|probably|likely|suspected|suspect|suspicious (?:of|for)|concern(?:ed)? (?:for|about|re)|worried about|r\/o|rule out|ruling out|to exclude|exclude|excluding|differentials?(?: include)?|ddx|impression|working diagnosis|wd|diagnosis|dx|in keeping with|ikw|consistent with|c\/w|suggestive of|vs|versus|treated as|treating as|presumed`;
-export const HISTORY = String.raw`pmh|pmhx|past medical history|hx of|history of|h\/o|known|k\/c\/o|kco|known case of|background(?: of)?|bg|previous(?:ly)?|prev|prior|longstanding|long-standing|since childhood|diagnosed with|previously diagnosed with|on treatment for|under follow[- ]up for`;
+export const HISTORY = String.raw`pmh|pmhx|pmx|phx|p\.?m\.?h\.?|pmhs|past medical(?: history| hx)?|past hx|past history|medical history|med hx|mhx|hx of|history of|h\/o|known|k\/c\/o|kco|known case of|background(?: of)?|bg|previous(?:ly)?|prev|prior|longstanding|long-standing|since childhood|diagnosed with|previously diagnosed with|on treatment for|under follow[- ]up for`;
 export const FAMILY = String.raw`fhx|fh|family history(?: of)?|family hx|(?:mother|mum|father|dad|brother|sister|sibling|grand(?:mother|father|ma|pa)|aunt|uncle|parent|relative)s? (?:had|has|with|died of|died from|diagnosed with|of)`;
 /** Words that end the reach of a negation or history word earlier in the clause. */
 export const RESET = String.raw`now|presents?|presenting|presented|presentation|c\/o|complains?|complaining|complained|reports?|reporting|reported|new|today|currently|o\/e|on examination|on exam|exam(?:ination)?|bloods|obs|ix|investigations|has|having|had|with|developed|admitted|came in|attends?|attended|here with|pc|hpc|but|however|although|though|apart from|except|whilst|while|yet|also|plus`;

@@ -30,6 +30,8 @@ export type Suggestion = {
   name: string;
   because: string;
   status?: "suspected" | "history";
+  /** The specific thing written, when the content map entry is broader ("Atrial fibrillation" under Tachyarrhythmias). */
+  detail?: string;
 };
 export type Breakdown = {
   patient: Reading[];
@@ -62,6 +64,11 @@ function fragment(alias: string) {
     }
     if (c === "[") depth++;
     if (c === "]") depth = Math.max(0, depth - 1);
+    // A hyphen also matches a space: "non-blanching" finds "non blanching".
+    if (c === "-" && depth === 0) {
+      out += "[\\s-]";
+      continue;
+    }
     if (c === " " && depth === 0) {
       if (alias[i + 1] === "?") {
         out += "[\\s-]*";
@@ -100,24 +107,97 @@ function hits(compiled: Compiled, text: string): Hit[] {
 /* ------------------------------------------------------------------ typing slips */
 
 const EXTRA =
-  "abdominal abdomen bloating bloated distension distended breathless breathlessness vomiting nausea diarrhoea constipation constipated jaundice jaundiced haematemesis melaena palpitations headache confusion confused seizure dizziness weakness numbness tingling swelling swollen oedema cough coughing wheeze wheezy haemoptysis fever feverish rigors sweats weight appetite fatigue lethargy lethargic chest epigastric tenderness tender guarding rebound dysphagia dyspnoea syncope collapse collapsed pneumonia sepsis septic pancreatitis appendicitis cholecystitis cholangitis gallstones diverticulitis obstruction haematuria dysuria frequency urgency retention itching pruritus tachycardia tachycardic bradycardia bradycardic tachypnoeic hypotension hypotensive hypertension hypertensive intermittent constant diffuse localised radiating sudden gradual crackles bibasal creps consolidation effusion murmur systolic diastolic peripheral pitting clubbing cyanosis cyanosed pallor icteric hepatomegaly splenomegaly ascites asterixis meningism photophobia hemiparesis dysarthria aphasia nystagmus ataxia tremor papilloedema petechial purpuric blanching bruising cellulitis erythema ulcer urticaria anaphylaxis haemoglobin platelets neutrophils creatinine potassium sodium calcium magnesium phosphate bilirubin albumin troponin lactate glucose ketones bicarbonate saturations temperature respiratory pressure capillary refill irregular irregularly orthopnoea exertion exertional pleuritic colicky crushing tearing radiates radiating nocturia hesitancy incontinence menorrhagia dysmenorrhoea amenorrhoea dyspareunia postmenopausal pregnancy pregnant miscarriage ectopic delirium dementia hallucinations delusions suicidal overdose paracetamol withdrawal alcohol dehydrated dehydration diabetic diabetes ketoacidosis hypoglycaemia hyperkalaemia hyponatraemia anaemia anaemic thrombocytopenia neutropenia fibrillation flutter infarction embolism thrombosis aneurysm dissection pneumothorax asthma bronchiectasis emphysema exacerbation infection urosepsis pyelonephritis meningitis encephalitis cirrhosis hepatitis varices haemorrhoids fissure abscess fracture osteoporosis arthritis gout pyrexial apyrexial afebrile hypoxic hypoxia hypoxaemic saturating desaturating hypothermic tachypnoea bradycardia jaundiced icterus septic shocked collapsed vomited vomits diarrhoeal nauseated nauseous breathing bleeding bleeds";
+  "abdominal abdomen bloating bloated distension distended breathless breathlessness vomiting nausea diarrhoea constipation constipated jaundice jaundiced haematemesis melaena palpitations headache confusion confused seizure dizziness weakness numbness tingling swelling swollen oedema cough coughing wheeze wheezy haemoptysis fever feverish rigors sweats weight appetite fatigue lethargy lethargic chest epigastric tenderness tender guarding rebound dysphagia dyspnoea syncope collapse collapsed pneumonia sepsis septic pancreatitis appendicitis cholecystitis cholangitis gallstones diverticulitis obstruction haematuria dysuria frequency urgency retention itching pruritus tachycardia tachycardic bradycardia bradycardic tachypnoeic hypotension hypotensive hypertension hypertensive intermittent constant diffuse localised radiating sudden gradual crackles bibasal creps consolidation effusion murmur systolic diastolic peripheral pitting clubbing cyanosis cyanosed pallor icteric hepatomegaly splenomegaly ascites asterixis meningism photophobia hemiparesis dysarthria aphasia nystagmus ataxia tremor papilloedema petechial purpuric blanching bruising cellulitis erythema ulcer urticaria anaphylaxis haemoglobin platelets neutrophils creatinine potassium sodium calcium magnesium phosphate bilirubin albumin troponin lactate glucose ketones bicarbonate saturations temperature respiratory pressure capillary refill irregular irregularly orthopnoea exertion exertional pleuritic colicky crushing tearing radiates radiating nocturia hesitancy incontinence menorrhagia dysmenorrhoea amenorrhoea dyspareunia postmenopausal pregnancy pregnant miscarriage ectopic delirium dementia hallucinations delusions suicidal overdose paracetamol withdrawal alcohol dehydrated dehydration diabetic diabetes ketoacidosis hypoglycaemia hyperkalaemia hyponatraemia anaemia anaemic thrombocytopenia neutropenia fibrillation flutter infarction embolism thrombosis aneurysm dissection pneumothorax asthma bronchiectasis emphysema exacerbation infection urosepsis pyelonephritis meningitis encephalitis cirrhosis hepatitis varices haemorrhoids fissure abscess fracture osteoporosis arthritis gout pyrexial apyrexial afebrile hypoxic hypoxia hypoxaemic saturating desaturating hypothermic tachypnoea bradycardia jaundiced icterus septic shocked collapsed vomited vomits diarrhoeal nauseated nauseous breathing bleeding bleeds degrees degree seconds minutes hours weeks months years litres units";
+
+/**
+ * Spells out the phrasings a simple alias pattern stands for ("dyspno?e(?:a|ic)" → dyspnoea, dyspnea, dyspnoeic,
+ * dyspneic), so every word in the vocabulary can be recognised through a typing slip. Patterns with open-ended
+ * parts (digits, +, *) give only what can be spelled out; lookarounds are dropped.
+ */
+export function expand(alias: string, cap = 64): string[] {
+  let i = 0;
+  const seq = (): string[] | null => {
+    let acc = [""];
+    while (i < alias.length && alias[i] !== ")" && alias[i] !== "|") {
+      let atom: string[] | null;
+      const c = alias[i];
+      if (c === "(") {
+        if (alias.startsWith("(?=", i) || alias.startsWith("(?!", i) || alias.startsWith("(?<=", i) || alias.startsWith("(?<!", i)) {
+          let depth = 0;
+          for (; i < alias.length; i++) {
+            if (alias[i] === "\\") { i++; continue; }
+            if (alias[i] === "(") depth++;
+            if (alias[i] === ")" && --depth === 0) break;
+          }
+          i++;
+          continue;
+        }
+        i += alias.startsWith("(?:", i) ? 3 : 1;
+        atom = alts();
+        i++; // ")"
+      } else if (c === "[") {
+        const end = alias.indexOf("]", i);
+        const body = alias.slice(i + 1, end);
+        i = end + 1;
+        atom = body.length <= 4 && !body.includes("\\") && !/^\^/.test(body) ? [...body.replace(/^-|-$/, "-")].filter((x, k, a) => !(x === "-" && k > 0 && k < a.length - 1)) : null;
+      } else if (c === "\\") {
+        const n = alias[i + 1];
+        i += 2;
+        atom = n === "s" ? [" "] : /[dwbDWSB]/.test(n) ? null : [n];
+      } else if (c === "." || c === "^" || c === "$") {
+        i++;
+        atom = c === "." ? null : [""];
+      } else {
+        i++;
+        atom = [c];
+      }
+      if (alias[i] === "?" ) {
+        i++;
+        if (atom) atom = [...atom, ""];
+      } else if (alias[i] === "+" || alias[i] === "*" || alias[i] === "{") {
+        if (alias[i] === "{") i = alias.indexOf("}", i);
+        i++;
+        if (atom && alias[i - 1] === "*") atom = [...atom, ""];
+      }
+      if (!atom) return null;
+      const next: string[] = [];
+      for (const a of acc) for (const b of atom) if (next.length < cap) next.push(a + b);
+      acc = next;
+    }
+    return acc;
+  };
+  const alts = (): string[] | null => {
+    const out: string[] = [];
+    let any = false;
+    for (;;) {
+      const s = seq();
+      if (s) { out.push(...s); any = true; }
+      if (alias[i] === "|") { i++; continue; }
+      break;
+    }
+    return any ? out.slice(0, cap) : null;
+  };
+  return alts() ?? [];
+}
 
 function aliasWords(list: { ci?: string[] }[]) {
   const out: string[] = [];
-  for (const n of list) for (const a of n.ci ?? []) if (/^[a-z ']+$/.test(a)) out.push(...a.split(/[ ']/));
+  for (const n of list) for (const a of n.ci ?? []) for (const s of expand(a)) out.push(...s.toLowerCase().split(/[^a-z]+/));
   return out;
 }
 const VOCAB_LIST = [
   ...EXTRA.split(" "),
   ...aliasWords(TERMS),
   ...aliasWords(SIGNS.map((s) => s.names)),
+  ...aliasWords([...OBS, ...BLOODS].map((m) => m.names)),
   ...allEntries.flatMap((e) => mlaName(e).toLowerCase().split(/[^a-z]+/)),
-].filter((w) => w.length >= 6);
+].filter((w) => w.length >= 5);
 const VOCAB = new Set(VOCAB_LIST);
 const BY_FIRST = new Map<string, string[]>();
 for (const w of VOCAB) BY_FIRST.set(w[0], [...(BY_FIRST.get(w[0]) ?? []), w]);
 /** Ordinary words that sit one letter away from a clinical word and must stay as written. */
-const KEEP = new Set(["stools", "stools", "couched", "fallen", "tended", "pained", "tablets", "letter", "better", "sister", "mister", "tested", "rested", "lesser", "passed", "missed", "pressed", "dressed", "blessed", "chests", "crashed", "cancel", "caring", "paying", "saying", "having", "living", "giving", "moving", "coming", "taking", "making", "walking", "talking", "eating", "seeing", "feeling", "looking", "wanting", "waiting", "sitting", "lying"]);
+const COMMON = "about above across after again against almost alone along already although always among another answer anyone anything around asked asking based because become before began behind being believe below beside better between beyond bring brought build built called calling cannot carried carry catch caught cause certain chair change check child children choose class clean cleaning clear close closer coming cooking could count couple course cover daily daughter daughters doing doors dress drink drinks drive drove during early earth eight either empty enough entire evening event every everyone exactly example family father favourite fewer field final finally first floor follow foods force forward found friend friends front funny garden getting given giving going great green group grown guess happen happy hardly having heard heart heavy hello helped helping highly himself history holding hoping hotel house housing however hundred husband itself kitchen known large later laugh learn least leave leaving letter light liked likes listen little lived lives living local longer looked looking loved lovely lunch makes making married matter maybe meant meeting middle might minute moment money month morning mostly mother moved movie music myself nearly never night nobody noise nothing notice number often older order other others outside owner paper parent parents party passed people perhaps person phone picked piece place plans plant played playing please plenty point position pretty probably problem program proper public quiet quite radio rather reach ready really reason recent record remember report right river round running school second seemed seems sending sense shall share short should shown sides since single sister sitting small smile social someone something sometimes somewhere sorry sound speak spent sport stand start started station still stood story street strong student study stuff sugar summer sunny table taken talked talking taught telling tells thank thanks their there these thing things think third those though thought three through times title today together tomorrow tonight total touch toward tried truly trying turned twice under until upset using usual usually visit visited voice waiting walked walking wanted wants watch watched water wearing weather weekend weekly weeks where whether which while white whole whose window within without woman women wonder words worked working world worried worry would write written wrong years yellow young yours";
+const KEEP = new Set([...COMMON.split(" "), "fewer", "never", "lever", "sever", "couch", "sweet", "chess", "cheat", "color", "colon", "stool", "tired", "tried", "ultra", "dizzy", "lower", "power", "tower", "water", "later", "other", "order", "older", "under", "taken", "token", "faith", "paint", "point", "pains", "rains", "brain", "drain", "grain", "train", "these", "those", "there", "their", "where", "which", "while", "whole", "would", "could", "might", "night", "right", "light", "fight", "eight", "weigh", "worse", "horse", "nurse", "nurses", "cause", "pause", "house", "mouse", "stools", "stools", "couched", "fallen", "tended", "pained", "tablets", "letter", "better", "sister", "mister", "tested", "rested", "lesser", "passed", "missed", "pressed", "dressed", "blessed", "chests", "crashed", "cancel", "caring", "paying", "saying", "having", "living", "giving", "moving", "coming", "taking", "making", "walking", "talking", "eating", "seeing", "feeling", "looking", "wanting", "waiting", "sitting", "lying"]);
 
 function close(a: string, b: string, max: number) {
   if (Math.abs(a.length - b.length) > max) return false;
@@ -130,15 +210,43 @@ function close(a: string, b: string, max: number) {
     }
   return d[a.length][b.length] <= max;
 }
-/** Replaces near-misses of clinical words with the word itself. Words under six letters are left alone. */
+/**
+ * Replaces near-misses of clinical words with the word itself: one slip in five to eight letters, two from nine.
+ * Five-letter words must also keep their first two and last letters, so ordinary words are left alone.
+ * Words under five letters are left alone: abbreviations are handled by the vocabulary itself.
+ */
 export function tidy(text: string) {
-  return text.replace(/[A-Za-z]{6,}/g, (w) => {
+  return text.replace(/[A-Za-z]{5,}/g, (w) => {
     const lw = w.toLowerCase();
     if (VOCAB.has(lw) || KEEP.has(lw)) return w;
     const max = lw.length >= 9 ? 2 : 1;
-    for (const v of BY_FIRST.get(lw[0]) ?? []) if (close(lw, v, max)) return v;
+    for (const v of BY_FIRST.get(lw[0]) ?? []) {
+      if (lw.length === 5 && (v.length > 6 || v[1] !== lw[1] || v[v.length - 1] !== lw[4])) continue;
+      if (close(lw, v, max)) return v;
+    }
     return w;
   });
+}
+
+/**
+ * Evens out spelling before reading: US to UK spellings ("anemia", "edema", "hemoptysis", "diarrhea"),
+ * dotted abbreviations ("S.O.B.", "p.m.h.", "o.e.") and stretched letters ("soooo").
+ */
+export function normalise(text: string) {
+  return text
+    .replace(/(?<![A-Za-z])((?:[A-Za-z]\.){2,}[A-Za-z]?)(?![A-Za-z])\.?/g, (m) => (/^(?:e\.g|i\.e)\.?$/i.test(m) ? m : m.replace(/\./g, "")))
+    .replace(/([a-z])\1{2,}/gi, "$1$1")
+    .replace(/(?<![A-Za-z])(an|hyp[eo]r?|hypo|isch|leuk|septic|toxa|bacter|ur|vir|glyc|kal|natr|calc|ox|lipid)emi/gi, (_m, a: string) => `${a}${a === a.toUpperCase() && a.length > 1 ? "AE" : "ae"}mi`)
+    .replace(/(?<![A-Za-z])(h)em(?=o|a|atem|aturia|optysis|olys|orrh|atom|odynam|oglobin)/gi, (_m, h: string) => `${h}aem`)
+    .replace(/(?<![A-Za-z])(e)dem(a|atous)/gi, (_m, e: string, s: string) => `${e === "E" ? "O" : "o"}edem${s}`)
+    .replace(/(?<![A-Za-z])(e)sophag/gi, (_m, e: string) => `${e === "E" ? "O" : "o"}esophag`)
+    .replace(/(diarrh|dyspn|amenorrh|rhinorrh|otorrh|steatorrh|gonorrh)ea(?![a-z])/gi, "$1oea")
+    .replace(/(?<![A-Za-z])(p)ediatric/gi, "$1aediatric")
+    .replace(/(?<![A-Za-z])(f)ecal/gi, "$1aecal")
+    .replace(/(?<![A-Za-z])(c)eliac/gi, "$1oeliac")
+    .replace(/(?<![A-Za-z])(t)umor/gi, "$1umour")
+    .replace(/(?<![A-Za-z])(c)olor/gi, "$1olour")
+    .replace(/(?<![A-Za-z])(a)nesthe/gi, "$1naesthe");
 }
 
 /* ------------------------------------------------------------------ context: present, absent, suspected, past, family */
@@ -156,10 +264,11 @@ const DURATION_BEFORE = /(?:\d+\s*\/\s*(?:7|52|12)|\d+\s*-?\s*(?:hours?|hrs?|day
 const NEG_REACH = 70;
 
 type Context = { clauses: [number, number][]; triggers: { start: number; end: number; status: Status }[] };
-function context(text: string): Context {
+function context(text: string, spans: [number, number][] = []): Context {
   const clauses: [number, number][] = [];
   let s = 0;
-  const brk = /\n|;|!|\.(?=\s|$)(?<!\d\.(?=\d))|\s-\s(?=[A-Z])/g;
+  // A full stop ends a clause, but not inside "p.m.h." or "o.e.".
+  const brk = /\n|;|!|\.(?=\s|$)(?<!(?:^|[\s.])[A-Za-z]\.)|\s-\s(?=[A-Z])/g;
   for (const m of text.matchAll(brk)) {
     clauses.push([s, m.index!]);
     s = m.index! + m[0].length;
@@ -171,12 +280,19 @@ function context(text: string): Context {
   triggers.sort((a, b) => a.start - b.start || b.end - a.end);
   // A shorter trigger inside a longer one ("has" in "mum has") does not count on its own.
   const kept: typeof triggers = [];
-  for (const tr of triggers) if (!kept.length || tr.start >= kept[kept.length - 1].end) kept.push(tr);
+  for (const tr of triggers) {
+    // A trigger that is part of a finding ("not drinking", "no growth") belongs to that finding.
+    if (spans.some(([a, b]) => tr.start >= a && tr.end <= b)) continue;
+    if (!kept.length || tr.start >= kept[kept.length - 1].end) kept.push(tr);
+  }
   return { clauses, triggers: kept };
 }
 
 function statusAt(text: string, ctx: Context, start: number, end: number): Status {
   if (/\?\s*$/.test(text.slice(Math.max(0, start - 3), start))) return "suspected";
+  // "?meningococcal sepsis": a question mark covers the words after it, up to the next comma.
+  const before = text.slice(Math.max(0, start - 40), start);
+  if (/(?:^|[\s,(])\?\s*[A-Za-z][^,;.\n?]*$/.test(before)) return "suspected";
   if (POST_NEG.test(text.slice(end, end + 12))) return "negated";
   const clause = ctx.clauses.find(([a, b]) => start >= a && start <= b) ?? [0, text.length];
   let last: { start: number; end: number; status: Status } | undefined;
@@ -193,10 +309,10 @@ function statusAt(text: string, ctx: Context, start: number, end: number): Statu
 
 const NUM = String.raw`[<>≤≥]?\s*\d+(?:\.\d+)?`;
 const SNUM = String.raw`[<>≤≥]?\s*[-−+]?\s*\d+(?:\.\d+)?`;
-const UNIT = String.raw`(?:\s*(?:x\s*10\s*\^?\s*9(?:\s*\/\s*l)?|×\s*10\s*\^?\s*9(?:\s*\/\s*l)?|x\s*10\s*\^?\s*12(?:\s*\/\s*l)?|mmol\s*\/\s*l|mmol\s*\/\s*mol|mmol|µmol\s*\/\s*l|umol\s*\/\s*l|micromol\s*\/\s*l|mg\s*\/\s*l|mg\s*\/\s*dl|mg\s*\/\s*mmol|g\s*\/\s*l|g\s*\/\s*dl|ng\s*\/\s*l|ng\s*\/\s*ml|µg\s*\/\s*l|ug\s*\/\s*l|pg\s*\/\s*ml|iu\s*\/\s*l|u\s*\/\s*l|mu\s*\/\s*l|miu\s*\/\s*l|ku\s*\/\s*l|pmol\s*\/\s*l|nmol\s*\/\s*l|kpa|mmhg|%|secs?|seconds|s|bpm|beats(?:\s*(?:per|\/)\s*min(?:ute)?)?|breaths(?:\s*(?:per|\/)\s*min(?:ute)?)?|\/\s*min|°\s*c|º\s*c|°|degrees(?:\s*c(?:elsius)?)?|c|ml\s*\/\s*kg\s*\/\s*hr?|ml\s*\/\s*hr?|mls?|l\s*\/\s*min|lpm|kg|fl|ms|mm\s*\/\s*hr?|mosm\s*\/\s*kg)(?![A-Za-z]))?`;
+const UNIT = String.raw`(?:\s*(?:x\s*10\s*\^?\s*9(?:\s*\/\s*l)?|×\s*10\s*\^?\s*9(?:\s*\/\s*l)?|x\s*10\s*\^?\s*12(?:\s*\/\s*l)?|mmol\s*\/\s*l|mmol\s*\/\s*mol|mmol|µmol\s*\/\s*l|umol\s*\/\s*l|micromol\s*\/\s*l|mg\s*\/\s*l|mg\s*\/\s*dl|mg\s*\/\s*mmol|g\s*\/\s*l|g\s*\/\s*dl|ng\s*\/\s*l|ng\s*\/\s*ml|µg\s*\/\s*l|ug\s*\/\s*l|pg\s*\/\s*ml|iu\s*\/\s*l|u\s*\/\s*l|mu\s*\/\s*l|miu\s*\/\s*l|ku\s*\/\s*l|pmol\s*\/\s*l|nmol\s*\/\s*l|kpa|mmhg|%|secs?|seconds|s|bpm|beats(?:\s*(?:per|\/)\s*min(?:ute)?)?|breaths(?:\s*(?:per|\/)\s*min(?:ute)?)?|\/\s*min|°\s*c|º\s*c|°|degrees?(?:\s*c(?:elsius)?)?|c|ml\s*\/\s*kg\s*\/\s*hr?|ml\s*\/\s*hr?|mls?|l\s*\/\s*min|lpm|kg|fl|ms|mm\s*\/\s*hr?|mosm\s*\/\s*kg)(?![A-Za-z]))?`;
 const STEP = String.raw`\s*(?:->|-->|→|⇒|=>|>|\bthen\b|,?\s*\bnow\b|\brising to\b|\bfalling to\b|\brisen to\b|\bfallen to\b|\brose to\b|\bfell to\b|\bup to\b|\bdown to\b|\bto\b|\bfrom\b)\s*`;
 const SEP = String.raw`\s*(?:[:=(]|\bof\b|\bwas\b|\bis\b|\bat\b|\bwere\b|\bare\b|\bnow\b|\bmeasured\b|\baround\b|\babout\b|\bapprox\.?|~|\bto\b|\breading\b|\bcame back(?: at)?\b|\bdropped to\b|\bfell to\b|\brose to\b|\bup to\b|\bdown to\b|\bincreased to\b|\bdecreased to\b|\bpeaked at\b)?\s*(?:\bof\b|\bat\b|\bapprox\.?|\baround\b|\babout\b)?\s*`;
-const BEFORE = String.raw`((?:very |v |mildly |slightly |markedly |significantly )?(?:raised|high|elevated|low|deranged|abnormal|positive|negative|rising|falling|normal|reduced|increased|decreased|undetectable|poor))\s+`;
+const BEFORE = String.raw`((?:very |v |mildly |slightly |markedly |significantly |really |quite )?(?:raised|high|elevated|low|deranged|abnormal|positive|negative|rising|falling|normal|reduced|increased|decreased|undetectable|poor|fast|rapid|quick|slow))\s+`;
 
 const numsIn = (s: string) => [...s.matchAll(/[-−+]?\d+(?:\.\d+)?/g)].map((m) => parseFloat(m[0].replace("−", "-")));
 const unitIn = (s: string) => s.match(new RegExp(`\\d${UNIT}\\s*$`, "i"))?.[0].replace(/^\d\s*/, "").trim();
@@ -269,7 +385,7 @@ function findPatient(text: string): { readings: Reading[]; sex: Sex } {
     text.match(/\baged?\s*(\d{1,3})\b/i) ??
     text.match(/\b(\d{1,3})\s*(?:m|f|M|F)(?![A-Za-z0-9])/) ??
     text.match(/\b(\d{1,3})\s*(?:yrs?|years?|y)\b(?!\s*(?:ago|hx|history|of|since|smok))/i);
-  const decade = text.match(/\b(?:in (?:his|her|their) )?(early |mid |late |mid-)?(\d0)s\b/i);
+  const decade = text.match(/\b(?:in (?:his|her|their) )?(early |mid |late |mid-)?(\d0)\s*'?\s*s\b/i);
   if (age && +age[1] <= 120) out.push({ label: "Age", value: `${age[1]} years` });
   else if (decade && /in (?:his|her|their)/i.test(decade[0])) out.push({ label: "Age", value: `${decade[1] ?? ""}${decade[2]}s`.trim() });
   const sexM =
@@ -432,8 +548,15 @@ function urineDip(text: string): { readings: Reading[]; zones: [number, number][
 /* ------------------------------------------------------------------ the reader */
 
 type Mention = { start: number; text: string; status: Status };
-function mentions(names: Names, text: string, ctx: Context): Mention[] {
-  return hits(compile(names), text).map((h) => ({ start: h.start, text: h.text, status: statusAt(text, ctx, h.start, h.end) }));
+type Span = { start: number; end: number; owner: Names };
+/**
+ * Mentions of one entry. A match inside a longer, more specific match of another entry is left to that entry:
+ * "non-blanching rash" is not also a plain rash, "chest infection" is not chest pain.
+ */
+function mentions(names: Names, text: string, ctx: Context, spans: Span[] = []): Mention[] {
+  return hits(compile(names), text)
+    .filter((h) => !spans.some((s) => s.owner !== names && s.end - s.start <= 40 && s.start <= h.start && s.end >= h.end && s.end - s.start > h.end - h.start))
+    .map((h) => ({ start: h.start, text: h.text, status: statusAt(text, ctx, h.start, h.end) }));
 }
 /** The strongest reading across all mentions: present beats suspected beats history beats absent. */
 function overall(ms: Mention[]): Mention | undefined {
@@ -454,13 +577,14 @@ export function breakdown(text: string): Breakdown {
   const raw = text.trim();
   const empty: Breakdown = { patient: [], obs: [], bloods: [], urine: [], signs: [], negatives: [], family: [], seen: "", suggestions: [] };
   if (!raw) return empty;
-  const t = tidy(raw);
-  const ctx = context(t);
+  const t = tidy(normalise(raw));
+  const spans: Span[] = [...TERMS, ...SIGNS.map((s) => s.names)].flatMap((n) => hits(compile(n), t).map((h) => ({ start: h.start, end: h.end, owner: n })));
+  const ctx = context(t, spans.map((s) => [s.start, s.end] as [number, number]));
   const { readings: patient, sex } = findPatient(t);
 
-  const order: { slug: string; pos: number; because: string; status: Status }[] = [];
-  const suggest = (slug: string, pos: number, because: string, status: Status = "present") => {
-    if (getMlaEntry(slug)) order.push({ slug, pos, because, status });
+  const order: { slug: string; pos: number; because: string; status: Status; detail?: string }[] = [];
+  const suggest = (slug: string, pos: number, because: string, status: Status = "present", detail?: string) => {
+    if (getMlaEntry(slug)) order.push({ slug, pos, because, status, detail });
   };
   const signs: Finding[] = [];
   const addSign = (label: string, group: string, because: string, status: "present" | "suspected" = "present") => {
@@ -538,7 +662,7 @@ export function breakdown(text: string): Breakdown {
   const negatives: string[] = [];
   const family: string[] = [];
   for (const s of SIGNS) {
-    const best = overall(mentions(s.names, t, ctx));
+    const best = overall(mentions(s.names, t, ctx, spans));
     if (!best) continue;
     if (best.status === "present" || best.status === "suspected" || best.status === "history") {
       addSign(s.label, s.group, `you wrote "${best.text}"`, best.status === "suspected" ? "suspected" : "present");
@@ -548,13 +672,14 @@ export function breakdown(text: string): Breakdown {
 
   // Symptoms, presentations and conditions.
   for (const term of TERMS) {
-    const best = overall(mentions(term, t, ctx));
+    const best = overall(mentions(term, t, ctx, spans));
     if (!best) continue;
     const e = getMlaEntry(term.slug);
     if (!e) continue;
-    if (best.status === "negated") negatives.push(mlaName(e));
-    else if (best.status === "family") family.push(mlaName(e));
-    else suggest(term.slug, best.start, `you wrote "${best.text}"`, best.status);
+    const name = term.label ?? mlaName(e);
+    if (best.status === "negated") negatives.push(name);
+    else if (best.status === "family") family.push(name);
+    else suggest(term.slug, best.start, `you wrote "${best.text}"`, best.status, term.label);
   }
   for (const n of NAMED) {
     const best = overall(mentions(n.names, t, ctx));
@@ -567,17 +692,28 @@ export function breakdown(text: string): Breakdown {
   // One suggestion per slug, in the order the note mentions them; present beats suspected beats history.
   const rank: Record<Status, number> = { present: 0, suspected: 1, history: 2, negated: 3, family: 4 };
   const bySlug = new Map<string, (typeof order)[number]>();
+  const details = new Map<string, string[]>();
   for (const o of order) {
+    if (o.detail) details.set(o.slug, [...new Set([...(details.get(o.slug) ?? []), o.detail])]);
     const cur = bySlug.get(o.slug);
     if (!cur || rank[o.status] < rank[cur.status] || (rank[o.status] === rank[cur.status] && o.pos < cur.pos)) bySlug.set(o.slug, o);
   }
+  const seenNames = new Set<string>();
   const suggestions: Suggestion[] = [...bySlug.values()]
+    .filter((o) => {
+      // A presentation and a condition can share a name ("Self-harm"); show it once.
+      const n = mlaName(getMlaEntry(o.slug)!);
+      if (seenNames.has(n)) return false;
+      seenNames.add(n);
+      return true;
+    })
     .sort((a, b) => a.pos - b.pos)
     .map((o) => {
       const e = getMlaEntry(o.slug)!;
       const status = o.status === "suspected" || o.status === "history" ? o.status : undefined;
       const note = status === "suspected" ? " (suspected)" : status === "history" ? " (past history)" : "";
-      return { slug: o.slug, kind: e.kind, name: mlaName(e), because: `${o.because}${note}`, ...(status ? { status } : {}) };
+      const detail = details.get(o.slug)?.join(", ");
+      return { slug: o.slug, kind: e.kind, name: mlaName(e), because: `${o.because}${note}`, ...(status ? { status } : {}), ...(detail ? { detail } : {}) };
     });
 
   const presentNames = new Set([...suggestions.map((s) => s.name), ...signs.map((s) => s.label)]);

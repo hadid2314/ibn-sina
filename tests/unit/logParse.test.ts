@@ -143,3 +143,51 @@ test("patient details", () => {
   assert.match(val(b.patient, "Smoking") ?? "", /ex-?smoker/);
   assert.equal(val(breakdown("smoker for 6 years, 40M").patient, "Age"), "40 years");
 });
+
+test("screenshot round 2: red cells, AF in any case, fast rates, 50's", () => {
+  const b = breakdown("woman in her 50's she is tachy, fast resp rate , tachyponeic , sob , she has af , AF , RBC IS LOW , hb is low ,");
+  assert.equal(val(b.patient, "Age"), "50s");
+  assert.equal(val(b.bloods, "Red cells"), "low");
+  assert.equal(flag(b.obs, "Respiratory rate"), "high");
+  const slugs = b.suggestions.map((s) => s.slug);
+  assert.ok(!slugs.includes("weight-loss"), "RBC IS LOW is not weight loss");
+  assert.ok(slugs.includes("anaemia-presentation"));
+  assert.equal(b.suggestions.find((s) => s.slug === "tachyarrhythmias")?.detail, "Atrial fibrillation");
+  for (const note of ["af", "AF", "Af", "afib", "atrial fib", "fast AF"]) assert.ok(tags(note).includes("tachyarrhythmias"), note);
+  for (const note of ["pe", "PE", "?pe", "mi", "dm", "copd", "Copd", "COPD"]) assert.ok(tags(note).length > 0, note);
+  assert.equal(flag(breakdown("heart rate is fast").obs, "Heart rate"), "high");
+  assert.ok(breakdown("breathing fast").signs.some((s) => s.label === "Tachypnoea"));
+});
+
+test("past history spellings and typos", () => {
+  for (const note of ["PMH T2DM", "pmhx: t2dm", "PHx T2DM", "p.m.h. T2DM", "past medical history of T2DM", "known T2DM", "background of T2DM"])
+    assert.equal(breakdown(note).suggestions.find((s) => s.slug === "diabetes-mellitus")?.status, "history", note);
+  assert.equal(breakdown("Hx: SOB for 3 days").suggestions.find((s) => s.slug === "breathlessness")?.status, undefined);
+  const t = tags("feever and cogh. vomitting. diarhoea. hedache. breathlesness");
+  for (const slug of ["fever", "cough", "vomiting", "diarrhoea", "headache", "breathlessness"]) assert.ok(t.includes(slug), slug);
+  assert.deepEqual(tags("fewer episodes, never smoked, she tried, later, water"), []);
+});
+
+test("the same fixes hold across every term, not only the examples", () => {
+  // US spellings, dotted abbreviations, hyphens written as spaces.
+  for (const [note, slug] of [
+    ["anemia", "anaemia"], ["edema", "peripheral-oedema-and-ankle-swelling"], ["hemoptysis", "haemoptysis"], ["diarrhea", "diarrhoea"],
+    ["hyperkalemia", "hyperkalaemia-hypokalaemia"], ["S.O.B.", "breathlessness"], ["non blanching rash", "purpuric-petechial-rash"], ["self harm", "self-harm-presentation"],
+  ] as const)
+    assert.ok(tags(note).includes(slug), `${note} → ${slug}`);
+  assert.equal(breakdown("p.m.h. AF").suggestions.find((s) => s.slug === "tachyarrhythmias")?.status, "history");
+  // Specific names stay visible under a broad content map entry.
+  assert.equal(breakdown("hypokalaemia").suggestions[0].detail, "Hypokalaemia");
+  assert.equal(breakdown("crohns flare").suggestions[0].detail, "Crohn's disease");
+  // A more specific phrase is not also read as the general one.
+  assert.ok(!tags("non-blanching rash").includes("skin-rash-acute-and-chronic"));
+  // "not" inside a finding does not negate the next finding.
+  assert.ok(tags("not drinking, fewer wet nappies").includes("oliguria-anuria"));
+  // A question mark covers the phrase after it.
+  assert.equal(breakdown("?meningococcal sepsis").suggestions.find((s) => s.slug === "sepsis")?.status, "suspected");
+  // Typos anywhere in the vocabulary, not only in a short list.
+  for (const [note, slug] of [["dyspnoae", "breathlessness"], ["haematmesis", "haematemesis"], ["pnuemonia", "pneumonia"], ["cholecystitus", "cholecystitis"], ["hypoglycaemai", "hypoglycaemia"], ["melaena stoool", "melaena"]] as const)
+    assert.ok(tags(note).includes(slug), `${note} → ${slug}`);
+  // Ordinary prose stays untagged.
+  assert.deepEqual(tags("I met her on the ward this morning with her daughter. She was very pleasant and said she had been looking after her husband at home, cooking and cleaning, and she felt a bit worried about going back."), []);
+});
