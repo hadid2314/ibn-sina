@@ -473,6 +473,16 @@ export const S = {
     status: "read",
     note: "Recommendations 1.1 to 1.4 with tables 1 to 4 read. Recurrent UTI (NG112), catheter-associated UTI (NG113), pyelonephritis (NG111) and under 16s (NG224) are separate guidelines, not read.",
   },
+  ng240: {
+    id: "nice-ng240",
+    title: "Meningitis (bacterial) and meningococcal disease: recognition, diagnosis and management (NG240)",
+    issuer: "National Institute for Health and Care Excellence (NICE)",
+    url: "https://www.nice.org.uk/guidance/ng240",
+    version: "Published 19 March 2024",
+    checked: "2026-12-19",
+    status: "read",
+    note: "Recommendations 1.2 to 1.8 read in full. Recognition (1.1) and sections 1.9 to 1.14 not read.",
+  },
   textbook: {
     id: "physiology-text",
     title: "Physiology and pathology textbook (edition to be chosen by the editor)",
