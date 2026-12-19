@@ -194,9 +194,9 @@ export const fatigue: TopicPage = {
           student: "Distinguish fatigue from sleepiness and weakness; ask about duration, systemic symptoms, sleep, snoring, mood, alcohol, medicines, menstrual loss and diet; examine for pallor, lymph nodes, organomegaly, thyroid, heart, lungs and neurology.",
         },
         node: "tired",
-        claims: ["GMP-FAT-020"],
+        claims: ["GMP-FAT-001"],
       },
-      { test: "First-line bloods: full blood count, ferritin, renal, liver and bone profile, thyroid function, HbA1c, ESR or CRP, coeliac serology; urinalysis", shows: "Anaemia, iron deficiency, kidney or liver disease, hypercalcaemia, hypothyroidism, diabetes, inflammation, coeliac disease.", node: "bloods", claims: ["GMP-FAT-020"] },
+      { test: "First-line bloods: full blood count, ferritin, renal, liver and bone profile, thyroid function, HbA1c, ESR or CRP, coeliac serology; urinalysis", shows: "Anaemia, iron deficiency, kidney or liver disease, hypercalcaemia, hypothyroidism, diabetes, inflammation, coeliac disease.", node: "bloods", claims: ["GMP-FAT-001", "GMP-FAT-020"] },
     ],
     confirmatory: [
       { test: "Targeted additional tests by history: B12 and folate, HIV and hepatitis serology, pregnancy test, creatine kinase, morning cortisol, chest X-ray", shows: "Specific deficiencies, chronic infection, myopathy, adrenal insufficiency, lung or mediastinal disease.", node: "inflam", claims: ["GMP-FAT-020"] },
@@ -211,9 +211,9 @@ export const fatigue: TopicPage = {
       { action: "Look for red flags and acute illness first; fatigue with hypotension, hyponatraemia or hyperkalaemia suggests adrenal insufficiency and needs urgent assessment", claims: ["GMP-FAT-020"] },
     ],
     firstLine: [
-      { action: "Treat the cause found: iron replacement and a search for the source of iron loss, levothyroxine for hypothyroidism, diabetes management, stopping or changing a causative medicine", claims: ["GMP-FAT-020"] },
-      { action: "Depression or anxiety: psychological therapy and, where indicated, antidepressants; sleep hygiene and cognitive behavioural therapy for insomnia; alcohol reduction", claims: ["GMP-FAT-020"] },
-      { action: "No cause found and no red flags: explain, agree a plan, encourage gradual return to normal routine and review if symptoms change", claims: ["GMP-FAT-020"] },
+      { action: "Treat the cause found: iron replacement and a search for the source of iron loss, levothyroxine for hypothyroidism, diabetes management, stopping or changing a causative medicine", claims: ["GMP-FAT-001"] },
+      { action: "Depression or anxiety: psychological therapy and, where indicated, antidepressants; sleep hygiene and cognitive behavioural therapy for insomnia; alcohol reduction", claims: ["GMP-FAT-001"] },
+      { action: "No cause found and no red flags: explain, agree a plan, encourage gradual return to normal routine and review if symptoms change", claims: ["GMP-FAT-001"] },
     ],
     definitive: [
       { action: "Obstructive sleep apnoea: weight loss and continuous positive airway pressure (CPAP) via a sleep service; advise on driving", claims: ["GMP-FAT-020"] },
@@ -331,9 +331,10 @@ export const fatigue: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksFatigue, S.ukGuidance, S.textbook],
   claims: [
     { id: "GMP-FAT-010", text: "Determinants of perceived energy; fatigue from reduced oxygen delivery, endocrine and metabolic disease, cytokine-mediated sickness behaviour in infection, autoimmunity and cancer, and from sleep, mood, alcohol and medicines; red-flag features; consequences of missed disease and prolonged fatigue; and unresolved mechanisms of post-exertional malaise in ME/CFS. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "GMP-FAT-020", text: "History separating fatigue, sleepiness and weakness; examination; a limited first-line blood panel and targeted additional tests; sleep studies; urgent suspected cancer referral for red flags such as lymphadenopathy; treatment of anaemia, thyroid disease, diabetes, depression, insomnia and sleep apnoea with CPAP and driving advice; adrenal insufficiency as an urgent cause; specialist ME/CFS referral and graded exercise therapy no longer offered; safety-netting and review. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "GMP-FAT-001", text: "Fatigue is a common, non-specific symptom with physiological causes (imbalance of rest, sleep and exercise), physical disease (such as anaemia, diabetes or malignancy), drugs and psychosocial stress, often combined. Assess onset, pattern, effect of rest and activity, features of ME/CFS, physical or mental health conditions, lifestyle, travel and medicines; examine; arrange blood tests, a urine pregnancy test and urinalysis by clinical judgement. Manage underlying causes and refer if indicated; advise on sleep hygiene, eating, activity and work; consider CBT, stress management or relaxation therapy; review response and investigate or refer further if needed.", source: "nice-cks-tiredness-fatigue-in-adults", locator: "Summary", review: "unreviewed" },
+    { id: "GMP-FAT-020", text: "The specific first-line blood panel and targeted tests; sleep studies; adrenal insufficiency clues; urgent suspected cancer referral for red flags; same-day risk assessment for suicidal thoughts; ME/CFS referral. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

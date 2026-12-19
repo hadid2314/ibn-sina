@@ -152,7 +152,7 @@ export const neckLump: TopicPage = {
   presentation: {
     symptoms: [
       { text: "Lump appearing during or after a sore throat, tender, settling over two to three weeks", node: "reactive", presents: ["sore-throat"] },
-      { text: "Painless lump persisting or growing, with hoarseness, difficulty swallowing or ear pain", node: "hard", presents: ["hoarseness-and-voice-change", "swallowing-problems", "painful-ear"], claims: ["ENP-ONL-020"] },
+      { text: "Painless lump persisting or growing, with hoarseness, difficulty swallowing or ear pain", node: "hard", presents: ["hoarseness-and-voice-change", "swallowing-problems", "painful-ear"], claims: ["ENP-ONL-001"] },
       { text: "Fevers, drenching night sweats, weight loss or itch", node: "malignant", presents: ["night-sweats", "weight-loss", "fever"] },
       { text: "Swelling under the jaw that grows with meals and goes down afterwards", node: "cyst" },
       { text: "Noisy breathing or breathlessness with a large neck mass", node: "airway", presents: ["stridor", "breathlessness"] },
@@ -179,7 +179,7 @@ export const neckLump: TopicPage = {
           student: "Site, size, consistency, fixity, movement with swallowing or tongue protrusion, other nodes, spleen and liver, and a source in the mouth, tonsils, scalp or skin.",
         },
         node: "anatomy",
-        claims: ["ENP-ONL-020"],
+        claims: ["ENP-ONL-001"],
       },
       { test: "Full blood count and film, inflammatory markers, thyroid function tests; heterophile antibody test in young people with sore throat", shows: "Infection, haematological malignancy, thyroid dysfunction, glandular fever.", node: "reactive", claims: ["ENP-ONL-020"] },
     ],
@@ -193,19 +193,19 @@ export const neckLump: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Stridor, rapidly enlarging mass or difficulty breathing: treat as an airway emergency with senior anaesthetic and ENT help", claims: ["ENP-ONL-020"] },
+      { action: "Stridor, rapidly enlarging mass or difficulty breathing: treat as an airway emergency with senior anaesthetic and ENT help", claims: ["ENP-ONL-001", "ENP-ONL-020"] },
       { action: "Neck abscess or a septic child with a swollen neck: urgent ENT assessment, IV antibiotics, imaging and drainage", claims: ["ENP-ONL-020"] },
     ],
     firstLine: [
-      { action: "Likely reactive node in a well person: treat the source, safety-net and review; refer if it persists beyond about three weeks, grows or red flags appear", claims: ["ENP-ONL-020"] },
-      { action: "Unexplained persistent neck lump, especially in an older adult or smoker: suspected head and neck cancer pathway referral", claims: ["ENP-ONL-020"] },
+      { action: "Likely reactive node in a well person: treat the source, safety-net and review; refer if it persists beyond about three weeks, grows or red flags appear", claims: ["ENP-ONL-001", "ENP-ONL-020"] },
+      { action: "Unexplained persistent neck lump, especially in an older adult or smoker: suspected head and neck cancer pathway referral", claims: ["ENP-ONL-001"] },
     ],
     definitive: [
       { action: "Head and neck cancer: multidisciplinary team plan with surgery, radiotherapy or chemoradiotherapy depending on site and stage", claims: ["ENP-ONL-020"] },
       { action: "Lymphoma: haematology referral; thyroid cancer: thyroid surgery and endocrinology; benign cysts: excision (Sistrunk procedure for a thyroglossal duct cyst)", claims: ["ENP-ONL-020"] },
     ],
     escalation: [
-      { action: "Airway compromise: emergency airway team. Suspected cancer: urgent ENT, haematology or thyroid team review. Avoid open excision of a suspected SCC node before specialist assessment", claims: ["ENP-ONL-020"] },
+      { action: "Airway compromise: emergency airway team. Suspected cancer: urgent ENT, haematology or thyroid team review. Avoid open excision of a suspected SCC node before specialist assessment", claims: ["ENP-ONL-001", "ENP-ONL-020"] },
     ],
   },
   reasoning: [
@@ -315,9 +315,10 @@ export const neckLump: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksNeckLump, S.ukGuidance, S.textbook],
   claims: [
     { id: "ENP-ONL-010", text: "Anatomy of cervical lymph nodes, thyroid, salivary glands and embryological remnants; mechanisms and features of reactive lymphadenopathy, metastatic squamous cell carcinoma, lymphoma, thyroid nodules and goitre, thyroglossal and branchial cysts, salivary swellings; compressive complications; HPV-associated cystic nodal metastases. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "ENP-ONL-020", text: "Head and neck examination; bloods including thyroid function and heterophile antibody test; ultrasound with FNAC or core biopsy; flexible nasendoscopy; CT, MRI or PET-CT staging; avoiding open excision of a suspected SCC node; review and referral if a node persists beyond about three weeks; suspected cancer pathway referral for an unexplained persistent neck lump; airway emergency management; multidisciplinary treatment; haematology and thyroid referral. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "ENP-ONL-001", text: "Neck lumps (below the mandible, above the clavicle, deep to the skin) arise from skin infection, lymph nodes, benign or malignant tumours, thyroid, salivary glands, congenital lumps, carotid lesions and trauma. Children usually have a benign cause such as reactive nodes; malignancy (lymphoma, thyroid cancer, sarcoma) is rare and more likely over 40. Ask about growth and red flags for local cancer (dysphagia, odynophagia, persistent cough, sore throat or hoarseness, haemoptysis) and haematological cancer (fatigue, night sweats, fever, weight loss) and risk factors (smoking, alcohol, previous head and neck cancer or irradiation). Stridor, superior vena cava compression or dysphagia with aspiration need emergency admission. Examine the lump, all nodes and the whole head and neck. Arranging tests in primary care may delay referral. Treat infection with safety-netting; urgent referral for suspected head and neck, oral or laryngeal cancer; urgent FBC or referral for haematological cancer; urgent chest X-ray for suspected lung cancer; urgent ultrasound for an unexplained enlarging lump (sarcoma).", source: "nice-cks-neck-lump", locator: "Summary", review: "unreviewed" },
+    { id: "ENP-ONL-020", text: "Timing of review for a reactive node (about three weeks); ultrasound with FNAC or core biopsy; nasendoscopy; CT, MRI or PET-CT; MDT treatment; avoid open excision of a suspected SCC node; neck abscess management. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

@@ -184,7 +184,7 @@ export const hearingLoss: TopicPage = {
           student: "Wax, perforation, effusion; conductive versus sensorineural pattern; facial nerve, corneal reflex and cerebellar signs.",
         },
         node: "fork",
-        claims: ["ENP-HRL-020"],
+        claims: ["ENP-HRL-001"],
       },
       { test: "Pure tone audiometry and tympanometry", shows: "Type, degree and frequency pattern of loss; middle ear pressure and compliance.", node: "audio", claims: ["ENP-HRL-020"] },
     ],
@@ -197,20 +197,20 @@ export const hearingLoss: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Sudden sensorineural loss (or loss with new neurological signs or after head injury): immediate same-day ENT or emergency referral", claims: ["ENP-HRL-020"] },
+      { action: "Sudden loss within the past 30 days not explained by an outer or middle ear cause, unilateral loss with focal neurology, loss after head or neck injury, or a possibly serious infective cause: immediate ENT or emergency referral; sudden loss more than 30 days ago or rapidly progressive: urgent ENT referral", claims: ["ENP-HRL-001"] },
       { action: "Sudden loss with other neurological deficits: assess as possible stroke", claims: ["ENP-HRL-020"] },
     ],
     firstLine: [
-      { action: "Impacted wax: softening drops, then irrigation or microsuction if it persists", claims: ["ENP-HRL-020"] },
+      { action: "Impacted wax: softening drops, then irrigation or microsuction if it persists", claims: ["ENP-HRL-001", "ENP-HRL-020"] },
       { action: "Children with otitis media with effusion: a period of active observation and repeat hearing test; hearing aids or grommets if persistent with hearing or developmental impact", claims: ["ENP-HRL-020"] },
-      { action: "Gradual age-related loss: refer for audiology assessment and hearing aids; advise on communication tactics", claims: ["ENP-HRL-020"] },
+      { action: "Gradual age-related loss: refer for audiology assessment and hearing aids; advise on communication tactics", claims: ["ENP-HRL-001"] },
     ],
     definitive: [
       { action: "Sudden sensorineural loss: ENT consideration of oral or intratympanic corticosteroid, with MRI", claims: ["ENP-HRL-020"] },
       { action: "Severe to profound loss not helped by aids: cochlear implant assessment; otosclerosis: hearing aid or stapes surgery; cholesteatoma: surgery", claims: ["ENP-HRL-020"] },
     ],
     escalation: [
-      { action: "Asymmetric loss or schwannoma: ENT and skull base team for monitoring, radiotherapy or surgery. Stop or review ototoxic drugs with the prescriber. Children: paediatric audiology", claims: ["ENP-HRL-020"] },
+      { action: "Asymmetric loss or schwannoma: ENT and skull base team for monitoring, radiotherapy or surgery. Stop or review ototoxic drugs with the prescriber. Children: paediatric audiology", claims: ["ENP-HRL-001", "ENP-HRL-020"] },
     ],
   },
   reasoning: [
@@ -220,7 +220,7 @@ export const hearingLoss: TopicPage = {
     { answer: "Speed of onset, one or both ears, tinnitus, vertigo, discharge, noise or drug exposure, and the tuning fork pattern." },
     { answer: "Common: wax, glue ear in children, age-related loss, noise-induced loss. Dangerous or urgent: sudden sensorineural loss, vestibular schwannoma, cholesteatoma, meningitis, stroke, temporal bone fracture." },
     { answer: "Sudden loss within the past month, unilateral loss with neurological signs, facial weakness, loss after head injury, a child with speech delay." },
-    { answer: "Separate conductive from sensorineural, refer sudden loss the same day, remove wax, and support with aids or surgery as needed." },
+    { answer: "Separate conductive from sensorineural, refer recent sudden loss immediately, remove wax, and support with aids or surgery as needed." },
     { answer: "Audiometry decides type and degree; asymmetry adds MRI; sudden onset adds urgent steroid treatment; profound loss adds implant assessment." },
   ],
   twist: {
@@ -319,9 +319,10 @@ export const hearingLoss: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksHearingLoss, S.ukGuidance, S.textbook],
   claims: [
     { id: "ENP-HRL-010", text: "Physiology of sound conduction and cochlear transduction; causes of conductive loss (wax, otitis externa, otitis media with effusion, perforation, cholesteatoma, otosclerosis) and sensorineural loss (presbyacusis, noise, ototoxic drugs, Ménière disease, infection, sudden sensorineural loss, vestibular schwannoma); Rinne and Weber interpretation; complications including permanent loss, speech delay, isolation and the association with dementia. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "ENP-HRL-020", text: "Otoscopy, tuning fork tests and cranial nerve examination; pure tone audiometry and tympanometry; same-day ENT referral for sudden sensorineural loss; stroke assessment with other deficits; MRI of the internal auditory meati for asymmetric loss; wax softening, irrigation or microsuction; active observation then aids or grommets for glue ear; audiology and hearing aids; corticosteroid for sudden loss; cochlear implant, stapes surgery and cholesteatoma surgery; skull base team for schwannoma; review of ototoxic drugs; paediatric audiology. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "ENP-HRL-001", text: "Adult hearing loss is conductive or sensorineural; sudden means developing within 72 hours; ageing and noise are the commonest causes; complications include isolation, depression, dementia and falls. Assess history (ototoxic drugs, family history), otoscopy, cranial nerves, cerebellar signs and the head and neck, with tuning fork tests. Immediate ENT or emergency referral: sudden loss within the past 30 days not explained by outer or middle ear causes, unilateral loss with focal neurology, loss with head or neck injury, or a possibly serious infection. Urgent ENT: sudden loss over 30 days ago or rapidly progressive. Suspected cancer pathway for a possible head or neck malignancy. Routine ENT: unilateral or asymmetric gradual loss, fluctuating loss without URTI, hyperacusis, troublesome or pulsatile tinnitus, recurrent vertigo, or loss not due to age. Routine audiology for other sensorineural loss. Manage wax and infection in primary care.", source: "nice-cks-hearing-loss-in-adults", locator: "Summary", review: "unreviewed" },
+    { id: "ENP-HRL-020", text: "Audiometry and tympanometry findings; MRI internal auditory meati; steroids for sudden sensorineural loss; stroke assessment; wax removal methods; otitis media with effusion in children; cochlear implants, stapes surgery and cholesteatoma surgery; schwannoma management. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

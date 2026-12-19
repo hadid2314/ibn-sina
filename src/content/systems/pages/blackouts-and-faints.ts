@@ -171,14 +171,14 @@ export const blackoutsAndFaints: TopicPage = {
           student: "Prodrome, trigger, posture, duration, colour, jerking and recovery time. A sustained fall in systolic pressure of 20 mmHg or more, or diastolic of 10 mmHg or more, within 3 minutes of standing defines orthostatic hypotension.",
         },
         node: "ortho",
-        claims: ["CVP-BLK-020"],
+        claims: ["CVP-BLK-001"],
       },
-      { test: "12-lead ECG in everyone", shows: "Conduction disease, QT abnormality, pre-excitation, Brugada pattern, hypertrophy or old infarction.", node: "ecg", claims: ["CVP-BLK-020"] },
-      { test: "Capillary glucose; full blood count and electrolytes if indicated", shows: "Hypoglycaemia, anaemia from bleeding, electrolyte causes of arrhythmia.", node: "seizure", claims: ["CVP-BLK-020"] },
+      { test: "12-lead ECG in everyone", shows: "Conduction disease, QT abnormality, pre-excitation, Brugada pattern, hypertrophy or old infarction.", node: "ecg", claims: ["CVP-BLK-001"] },
+      { test: "Capillary glucose; full blood count and electrolytes if indicated", shows: "Hypoglycaemia, anaemia from bleeding, electrolyte causes of arrhythmia.", node: "seizure", claims: ["CVP-BLK-001"] },
     ],
     confirmatory: [
       { test: "Ambulatory ECG monitoring chosen by how often episodes occur", shows: "Captures an intermittent arrhythmia; an implantable loop recorder for infrequent episodes.", node: "cardiac", claims: ["CVP-BLK-020"] },
-      { test: "Echocardiogram if a murmur, heart failure or abnormal ECG", shows: "Aortic stenosis, cardiomyopathy, reduced ventricular function.", node: "cardiac", claims: ["CVP-BLK-020"] },
+      { test: "Echocardiogram if a murmur, heart failure or abnormal ECG", shows: "Aortic stenosis, cardiomyopathy, reduced ventricular function.", node: "cardiac", claims: ["CVP-BLK-001"] },
     ],
     definitive: [
       { test: "Specialist tests: exercise testing, tilt testing, carotid sinus massage, electrophysiology; EEG only after neurology review", shows: "Exercise-induced arrhythmia, reflex syncope, carotid sinus hypersensitivity; EEG supports, but cannot exclude, epilepsy.", node: "reflex", claims: ["CVP-BLK-020"] },
@@ -189,16 +189,16 @@ export const blackoutsAndFaints: TopicPage = {
       { action: "During or straight after an episode: lie the person flat with legs raised, assess airway, breathing and circulation, check glucose, look for injury and record an ECG", claims: ["CVP-BLK-020"] },
     ],
     firstLine: [
-      { action: "Uncomplicated reflex syncope: explain the mechanism, avoid triggers, lie down at the warning, use counter-pressure manoeuvres, keep well hydrated; no specialist referral needed", claims: ["CVP-BLK-020"] },
-      { action: "Orthostatic hypotension: review and stop or reduce causative medicines, correct volume loss, advise rising slowly", claims: ["CVP-BLK-020"] },
+      { action: "Uncomplicated reflex syncope: explain the mechanism, avoid triggers, lie down at the warning, use counter-pressure manoeuvres, keep well hydrated; no specialist referral needed", claims: ["CVP-BLK-001"] },
+      { action: "Orthostatic hypotension: review and stop or reduce causative medicines, correct volume loss, advise rising slowly", claims: ["CVP-BLK-001"] },
     ],
     definitive: [
       { action: "Treat the cause found by specialists: pacing for heart block, ablation or implantable defibrillator for selected tachyarrhythmias, valve treatment for aortic stenosis", claims: ["CVP-BLK-020"] },
-      { action: "Suspected seizure: refer to a first-fit or neurology service", claims: ["CVP-BLK-020"] },
+      { action: "Suspected seizure: refer to a first-fit or neurology service", claims: ["CVP-BLK-001"] },
     ],
     escalation: [
-      { action: "Any red flag (exertional, no prodrome, abnormal ECG, heart failure, murmur, palpitations, family history of young sudden death): urgent specialist cardiovascular assessment, usually within 24 hours", claims: ["CVP-BLK-020"] },
-      { action: "Advise about driving: the person must not drive until assessed, and DVLA rules depend on the cause", claims: ["CVP-BLK-020"] },
+      { action: "Any red flag (exertional, no prodrome, abnormal ECG, heart failure, murmur, palpitations, family history of young sudden death): urgent specialist cardiovascular assessment, usually within 24 hours", claims: ["CVP-BLK-001", "CVP-BLK-020"] },
+      { action: "Advise about driving: the person must not drive until assessed, and DVLA rules depend on the cause", claims: ["CVP-BLK-001", "CVP-BLK-020"] },
     ],
   },
   reasoning: [
@@ -308,9 +308,10 @@ export const blackoutsAndFaints: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksBlackouts, S.ukGuidance, S.textbook],
   claims: [
     { id: "CVP-BLK-010", text: "Cerebral perfusion and the baroreflex; mechanisms of reflex, orthostatic and cardiac syncope; features separating syncope from seizure, including convulsive syncope; ECG abnormalities that point to arrhythmic syncope; complications of blackouts; and hypotheses about why vasovagal syncope exists. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "CVP-BLK-020", text: "Initial assessment of transient loss of consciousness with witness history, examination, lying and standing blood pressure, 12-lead ECG and glucose; the orthostatic hypotension definition; red flags for cardiac syncope and urgent specialist cardiovascular assessment, usually within 24 hours; ambulatory ECG chosen by episode frequency; echocardiography for structural signs; specialist tests; explanation and trigger avoidance for uncomplicated reflex syncope; medicine review for orthostatic hypotension; first-fit referral for suspected seizure; cause-directed treatment such as pacing; and driving advice. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "CVP-BLK-001", text: "Syncope is transient loss of consciousness from cerebral hypoperfusion with rapid onset, short duration and full spontaneous recovery; causes are reflex (vasovagal, situational, carotid sinus), orthostatic hypotension and cardiac, while seizures and psychogenic pseudosyncope cause non-syncopal blackouts. Up to a third remain unexplained. Assess vital signs, lying and standing blood pressure after at least 1 minute standing, glucose, cardiac and neurological examination, a detailed witness history, and a 12-lead ECG, with further tests by judgement; suggest video of future events. Advise on driving and work. Refer for suspected cardiac cause, carotid sinus syndrome or epilepsy. Reflex syncope and orthostatic hypotension: trigger avoidance, fluids, counter-pressure manoeuvres and drug review; for orthostatic hypotension also small frequent meals, fluid bolus, salt, head-up tilt sleeping and compression garments. Refer to a falls and syncope service or cardiology for unexplained syncope, diagnostic uncertainty, high-risk vasovagal syncope, short or absent prodrome, or persistent orthostatic hypotension.", source: "nice-cks-blackouts-syncope", locator: "Summary", review: "unreviewed" },
+    { id: "CVP-BLK-020", text: "Exertional collapse, ECG abnormality and family history of young sudden death as urgent red flags; ambulatory ECG; specialist tests; pacing, ablation and defibrillators; DVLA rules by cause. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

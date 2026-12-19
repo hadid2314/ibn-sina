@@ -174,13 +174,13 @@ export const palpitations: TopicPage = {
           student: "Rhythm during symptoms; between attacks look for pre-excitation (short PR, delta wave), long QT, Brugada pattern, left ventricular hypertrophy or Q waves.",
         },
         node: "ecg",
-        claims: ["CVP-PAL-020"],
+        claims: ["CVP-PAL-001"],
       },
-      { test: "FBC, U&E, magnesium, calcium, thyroid function; glucose", shows: "Anaemia, electrolyte disturbance and thyrotoxicosis as drivers or triggers.", node: "sinus", claims: ["CVP-PAL-020"] },
+      { test: "FBC, U&E, magnesium, calcium, thyroid function; glucose", shows: "Anaemia, electrolyte disturbance and thyrotoxicosis as drivers or triggers.", node: "sinus", claims: ["CVP-PAL-001"] },
     ],
     confirmatory: [
-      { test: "Ambulatory ECG matched to symptom frequency: 24 to 48 hour Holter for daily symptoms, event recorder or patch for less frequent ones, implantable loop recorder for rare ones", shows: "Symptom-rhythm correlation.", node: "ecg", claims: ["CVP-PAL-020"] },
-      { test: "Echocardiogram", shows: "Structural heart disease, valve disease, cardiomyopathy or impaired ventricular function.", node: "vt", claims: ["CVP-PAL-020"] },
+      { test: "Ambulatory ECG matched to symptom frequency: 24 to 48 hour Holter for daily symptoms, event recorder or patch for less frequent ones, implantable loop recorder for rare ones", shows: "Symptom-rhythm correlation.", node: "ecg", claims: ["CVP-PAL-001", "CVP-PAL-020"] },
+      { test: "Echocardiogram", shows: "Structural heart disease, valve disease, cardiomyopathy or impaired ventricular function.", node: "vt", claims: ["CVP-PAL-001"] },
     ],
     definitive: [
       { test: "Electrophysiology study (specialist)", shows: "Maps a re-entrant circuit or accessory pathway, usually with ablation in the same procedure.", node: "svt", claims: ["CVP-PAL-020"] },
@@ -194,14 +194,14 @@ export const palpitations: TopicPage = {
     firstLine: [
       { action: "Stable regular narrow-complex tachycardia: vagal manoeuvres (modified Valsalva), then rapid IV adenosine with ECG recording if they fail", claims: ["CVP-PAL-020"] },
       { action: "AF: rate control (beta-blocker or rate-limiting calcium-channel blocker), assess stroke risk with CHA2DS2-VASc and bleeding risk, and anticoagulate when indicated", claims: ["CVP-PAL-020"] },
-      { action: "Benign ectopics or sinus tachycardia: explain, treat the driver (anaemia, thyroid, fever), reduce caffeine and alcohol", claims: ["CVP-PAL-020"] },
+      { action: "Benign ectopics or sinus tachycardia: explain, treat the driver (anaemia, thyroid, fever), reduce caffeine and alcohol", claims: ["CVP-PAL-001"] },
     ],
     definitive: [
       { action: "Recurrent SVT or WPW: cardiology referral for catheter ablation", claims: ["CVP-PAL-020"] },
       { action: "AF: rhythm control (cardioversion, antiarrhythmic drugs or ablation) in selected patients", claims: ["CVP-PAL-020"] },
     ],
     escalation: [
-      { action: "Broad-complex tachycardia, palpitations with syncope or exertion, pre-excitation or a family history of sudden death: urgent cardiology assessment; advise not to drive until assessed", claims: ["CVP-PAL-020"] },
+      { action: "Broad-complex tachycardia, palpitations with syncope or exertion, pre-excitation or a family history of sudden death: urgent cardiology assessment; advise not to drive until assessed", claims: ["CVP-PAL-001"] },
     ],
   },
   reasoning: [
@@ -310,9 +310,10 @@ export const palpitations: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksPalpitations, S.ukGuidance, S.textbook],
   claims: [
     { id: "CVP-PAL-010", text: "Normal cardiac conduction; mechanism of ectopic beats and compensatory pause; causes of sinus tachycardia; re-entry in AVNRT and AVRT (WPW); AF substrates and atrial thrombus; VT from scar, cardiomyopathy and channelopathies; ECG patterns between attacks (pre-excitation, QT abnormalities, Brugada); red-flag features; weak symptom-rhythm correlation and interoception. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "CVP-PAL-020", text: "12-lead ECG during symptoms; FBC, U&E, magnesium, calcium, thyroid function; ambulatory monitoring matched to symptom frequency; echocardiogram; electrophysiology study; ABCDE and adverse features; synchronised DC cardioversion for unstable tachyarrhythmia; vagal manoeuvres then IV adenosine for stable regular narrow-complex tachycardia; AF rate control, stroke and bleeding risk assessment and anticoagulation; treating drivers of sinus tachycardia; ablation for recurrent SVT or WPW; rhythm control in selected AF; urgent cardiology referral and driving advice for red flags; avoiding AV nodal blockers in pre-excited AF. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "CVP-PAL-001", text: "Causes of palpitations: arrhythmias, structural heart disease, anxiety, systemic causes (hyperthyroidism, menopause, pregnancy, fever, anaemia, hypovolaemia) and drugs (QT-prolonging medicines, alcohol, caffeine, nicotine, recreational drugs). Assess history including syncope and family history of sudden cardiac death under 40, examination and a 12-lead ECG ideally during an episode. Admit if current palpitations with VT or persistent SVT, haemodynamic instability, high-risk structural disease or a serious cause. Urgent cardiology referral for palpitations with associated symptoms, exertional palpitations, or a family history of sudden death under 40 or HCM. Routine referral when ambulatory monitoring is needed, for structural disease or hypertension, resting ECG abnormality, recurrent tachyarrhythmia, AF or flutter, or frequent ventricular ectopics. Primary care: blood tests, echocardiogram if murmur or structural disease suspected, lifestyle advice, reassurance when ECG and assessment are normal, and advice on driving and work.", source: "nice-cks-palpitations", locator: "Summary", review: "unreviewed" },
+    { id: "CVP-PAL-020", text: "Ambulatory ECG device choice by symptom frequency; electrophysiology study; peri-arrest management with DC cardioversion and adenosine; AF rate control and anticoagulation; ablation for recurrent SVT or WPW. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
