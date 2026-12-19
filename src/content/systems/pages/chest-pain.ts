@@ -146,7 +146,7 @@ export const chestPain: TopicPage = {
   ],
   presentation: {
     symptoms: [
-      { text: "Heavy central pain at rest, radiating to arm or jaw, with sweating or nausea", node: "central", claims: ["CVP-CPN-020"] },
+      { text: "Heavy central pain at rest, radiating to arm or jaw, with sweating or nausea", node: "central", claims: ["CVP-CPN-001"] },
       { text: "Sudden tearing pain, maximal at onset, through to the back", node: "dissect", presents: ["back-pain"] },
       { text: "Sharp pain worse on breathing in, with breathlessness", node: "pleura", presents: ["pain-on-inspiration", "breathlessness"] },
       { text: "Coughing blood, recent immobility or a swollen calf", node: "pleura", presents: ["haemoptysis", "swollen-limb-s"] },
@@ -180,7 +180,7 @@ export const chestPain: TopicPage = {
       { test: "Chest radiograph; full blood count, renal function, glucose, lipids", shows: "Pneumothorax, consolidation, widened mediastinum, air under the diaphragm or in the mediastinum; anaemia and renal function before contrast.", node: "pleura", claims: ["CVP-CPN-020"] },
     ],
     confirmatory: [
-      { test: "CT pulmonary angiography if PE is likely on clinical probability scoring (D-dimer first if unlikely)", shows: "Filling defect in the pulmonary arteries.", node: "pleura", claims: ["CVP-CPN-020"] },
+      { test: "CT pulmonary angiography if PE is likely on clinical probability scoring (D-dimer first if unlikely)", shows: "Filling defect in the pulmonary arteries.", node: "pleura", claims: ["CVP-CPN-004"] },
       { test: "CT aortography if dissection is suspected", shows: "Intimal flap and false lumen; whether the ascending aorta is involved.", node: "dissect", claims: ["CVP-CPN-020"] },
       { test: "Bedside echocardiogram", shows: "Pericardial effusion and tamponade, regional wall-motion abnormality, right ventricular strain, aortic root dilatation.", node: "collapse", claims: ["CVP-CPN-020"] },
     ],
@@ -191,17 +191,17 @@ export const chestPain: TopicPage = {
   management: {
     immediate: [
       { action: "ABCDE; oxygen only if saturations are below target; IV access; analgesia (IV opioid with an antiemetic for severe pain); continuous monitoring with a defibrillator nearby", claims: ["CVP-CPN-020"] },
-      { action: "Suspected ACS without contraindication: aspirin 300 mg loading dose and GTN unless hypotensive", claims: ["CVP-CPN-020"] },
+      { action: "Suspected ACS without contraindication: aspirin 300 mg loading dose and GTN unless hypotensive", claims: ["CVP-CPN-002"] },
     ],
     firstLine: [
-      { action: "STEMI: immediate reperfusion, by primary PCI if it can be delivered within the target time, otherwise fibrinolysis", claims: ["CVP-CPN-020"] },
-      { action: "NSTEMI or unstable angina: antiplatelet and anticoagulant treatment, risk scoring and angiography according to risk", claims: ["CVP-CPN-020"] },
-      { action: "PE: anticoagulation; thrombolysis if haemodynamically unstable", claims: ["CVP-CPN-020"] },
+      { action: "STEMI: immediate reperfusion, by primary PCI if it can be delivered within the target time, otherwise fibrinolysis", claims: ["CVP-CPN-002"] },
+      { action: "NSTEMI or unstable angina: antiplatelet and anticoagulant treatment, risk scoring and angiography according to risk", claims: ["CVP-CPN-003"] },
+      { action: "PE: anticoagulation; thrombolysis if haemodynamically unstable", claims: ["CVP-CPN-004", "CVP-CPN-020"] },
     ],
     definitive: [
       { action: "Aortic dissection: control heart rate and blood pressure, avoid antiplatelets and anticoagulants, urgent surgery for ascending aortic involvement", claims: ["CVP-CPN-020"] },
       { action: "Tension pneumothorax: immediate decompression, then a chest drain; tamponade: pericardiocentesis", claims: ["CVP-CPN-020"] },
-      { action: "Low-risk, non-cardiac pain after the dangerous causes are excluded: treat the cause (for example reflux or musculoskeletal) and explain safety-netting", claims: ["CVP-CPN-020"] },
+      { action: "Low-risk, non-cardiac pain after the dangerous causes are excluded: treat the cause (for example reflux or musculoskeletal) and explain safety-netting", claims: ["CVP-CPN-001"] },
     ],
     escalation: [
       { action: "STEMI: activate the primary PCI pathway. Dissection: cardiothoracic or vascular surgery. Instability or arrest: resuscitation team and critical care", claims: ["CVP-CPN-020"] },
@@ -314,9 +314,13 @@ export const chestPain: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng158, S.ng185, S.cksChestPain, S.ukGuidance, S.textbook],
   claims: [
     { id: "CVP-CPN-010", text: "Visceral and somatic innervation of chest structures and referred pain; mechanisms and features of acute coronary syndrome, aortic dissection, pulmonary embolism, pneumothorax, pericarditis, oesophageal and musculoskeletal pain; complications of these; and reasons for silent or atypical ischaemia. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "CVP-CPN-001", text: "Chest pain causes: cardiac (ACS, stable angina, dissection, pericarditis, tamponade, myocarditis, heart failure, arrhythmia), respiratory (PE, pneumothorax, pneumonia, asthma, effusion), gastrointestinal (pancreatitis, oesophageal rupture, peptic ulcer, reflux, spasm), musculoskeletal, herpes zoster, cancer and non-specific pain (about 16% in primary care). Emergency admission for RR over 30, HR over 130, systolic under 90 or diastolic under 60 mmHg, SpO2 under 92% or cyanosis, altered consciousness or temperature over 38.5 C, and for suspected ACS with current pain, complications, or pain in the last 12 hours with an abnormal or unavailable ECG. Same-day assessment for suspected ACS with pain in the last 12 hours and a normal ECG, or pain 12 to 72 hours ago, without complications; urgent (within 2 weeks) for pain over 72 hours ago without complications, such as a rapid access chest pain clinic; routine referral for unexplained or persistent pain.", source: "nice-cks-chest-pain", locator: "Summary", review: "unreviewed" },
+    { id: "CVP-CPN-002", text: "STEMI: assess immediately for reperfusion; deliver as quickly as possible; aspirin 300 mg loading dose; primary PCI if within 12 hours and deliverable within 120 minutes of when fibrinolysis could have been given; angiography with PCI in cardiogenic shock within 12 hours; fibrinolysis with an antithrombin if PCI not timely; ECG 60 to 90 minutes after fibrinolysis; assess LV function.", source: "nice-ng185", locator: "Recommendations 1.1.1, 1.1.3, 1.1.4, 1.1.6, 1.1.7, 1.1.19 to 1.1.21, 1.1.27", review: "unreviewed" },
+    { id: "CVP-CPN-003", text: "NSTEMI or unstable angina: aspirin 300 mg; fondaparinux unless high bleeding risk or immediate angiography; formal risk assessment (for example GRACE) including troponin, creatinine, glucose, haemoglobin; immediate angiography if unstable; consider angiography within 72 hours if predicted 6-month mortality above 3.0%; consider conservative management at 3.0% or below.", source: "nice-ng185", locator: "Recommendations 1.2.2, 1.2.3, 1.2.7, 1.2.8, 1.2.12, 1.2.13, 1.2.20", review: "unreviewed" },
+    { id: "CVP-CPN-004", text: "Two-level Wells score (PE likely above 4); CTPA immediately if likely; D-dimer within 4 hours if unlikely, with an age-adjusted threshold considered over 50; V/Q SPECT if contrast allergy, creatinine clearance below 30 mL/min or high radiation risk; interim anticoagulation if tests are delayed beyond 4 hours; no further cancer tests without symptoms or signs; apixaban or rivaroxaban first, else LMWH then dabigatran or edoxaban, or LMWH with a vitamin K antagonist; outpatient care for low-risk PE; thrombolysis and unfractionated heparin only with haemodynamic instability; at least 3 months then review; cancer and antiphospholipid syndrome choices; vena cava filters in limited cases.", source: "nice-ng158", locator: "Recommendations 1.1.1 to 1.9.5 (diagnosis, treatment, duration, cancer, antiphospholipid syndrome, filters)", review: "unreviewed" },
     { id: "CVP-CPN-020", text: "ABCDE and a 12-lead ECG within 10 minutes; serial high-sensitivity troponin; chest radiograph and bloods; CT pulmonary angiography or D-dimer by clinical probability; CT aortography for suspected dissection; echocardiography; coronary angiography; oxygen only if saturations are low; analgesia; aspirin 300 mg loading for suspected ACS; primary PCI or fibrinolysis for STEMI; antithrombotic treatment and risk-guided angiography for NSTEMI; anticoagulation or thrombolysis for PE; rate and blood pressure control, no antithrombotics and surgery for dissection; decompression for tension pneumothorax; pericardiocentesis for tamponade; escalation pathways. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

@@ -173,13 +173,13 @@ export const fever: TopicPage = {
           student: "A high score or signs of organ dysfunction trigger the sepsis pathway with senior review.",
         },
         node: "sepsis",
-        claims: ["INP-FEV-020"],
+        claims: ["INP-FEV-001", "INP-FEV-020"],
       },
-      { test: "Blood cultures before antibiotics (without delaying them), full blood count, CRP, renal and liver function, glucose, lactate", shows: "Bacteraemia, neutropenia, organ dysfunction and severity.", node: "labs", claims: ["INP-FEV-020"] },
+      { test: "Blood cultures before antibiotics (without delaying them), full blood count, CRP, renal and liver function, glucose, lactate", shows: "Bacteraemia, neutropenia, organ dysfunction and severity.", node: "labs", claims: ["INP-FEV-001", "INP-FEV-020"] },
       { test: "Urine dipstick and culture; chest radiograph; cultures from any focus", shows: "Common sources of infection.", node: "infect", claims: ["INP-FEV-020"] },
     ],
     confirmatory: [
-      { test: "Urgent malaria films and rapid antigen test in anyone with fever after travel to a malaria area, repeated if negative", shows: "Parasites and the percentage of infected red cells.", node: "infect", claims: ["INP-FEV-020"] },
+      { test: "Urgent malaria films and rapid antigen test in anyone with fever after travel to a malaria area, repeated if negative", shows: "Parasites and the percentage of infected red cells.", node: "infect", claims: ["INP-FEV-003", "INP-FEV-020"] },
       { test: "Lumbar puncture when meningitis or encephalitis is suspected and it is safe; echocardiography for suspected endocarditis", shows: "CSF infection; valve vegetations.", node: "infect", claims: ["INP-FEV-020"] },
     ],
     definitive: [
@@ -188,16 +188,16 @@ export const fever: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Suspected sepsis: ABCDE, senior review, cultures, IV antibiotics without delay (within the first hour for high-risk features), IV fluids and lactate, according to local sepsis pathway", claims: ["INP-FEV-020"] },
+      { action: "Suspected sepsis: ABCDE, senior review, cultures, IV antibiotics without delay (within the first hour for high-risk features), IV fluids and lactate, according to local sepsis pathway", claims: ["INP-FEV-001", "INP-FEV-020"] },
       { action: "Suspected meningococcal disease with a non-blanching rash: give parenteral antibiotics immediately; in the community, give before transfer if this does not delay it", claims: ["INP-FEV-020"] },
-      { action: "Fever after chemotherapy: treat as neutropenic sepsis with empirical IV antibiotics without waiting for the count", claims: ["INP-FEV-020"] },
+      { action: "Fever after chemotherapy: treat as neutropenic sepsis with empirical IV antibiotics without waiting for the count", claims: ["INP-FEV-002"] },
     ],
     firstLine: [
       { action: "Treat the source with antibiotics chosen by likely organism and local guidelines; stop or narrow when culture results return", claims: ["INP-FEV-020"] },
       { action: "Paracetamol or ibuprofen for comfort rather than to lower the number; fluids", claims: ["INP-FEV-020"] },
     ],
     definitive: [
-      { action: "Malaria: treat according to species and severity with specialist advice; severe falciparum malaria needs IV artesunate and high-dependency care", claims: ["INP-FEV-020"] },
+      { action: "Malaria: treat according to species and severity with specialist advice; severe falciparum malaria needs IV artesunate and high-dependency care", claims: ["INP-FEV-003", "INP-FEV-020"] },
       { action: "Hyperthermia: stop the cause, active cooling and specific treatment; antipyretics do not help", claims: ["INP-FEV-020"] },
     ],
     escalation: [
@@ -311,9 +311,12 @@ export const fever: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksMalaria, S.cg151, S.ng253, S.ukGuidance, S.textbook],
   claims: [
     { id: "INP-FEV-010", text: "Hypothalamic temperature regulation; cytokine and prostaglandin E2 mechanism of fever and action of antipyretics; infective and non-infective causes; hyperthermia syndromes and why antipyretics fail; rigors and focal symptoms; sepsis pathophysiology; febrile seizures and organ damage; possible benefits of fever; atypical presentation in older and immunosuppressed people; pyrexia of unknown origin. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "INP-FEV-001", text: "Adults 16 and over (not pregnant or recently pregnant), hospital settings: grade risk with history, examination and NEWS2 using clinical judgement (7 or more high, 5 to 6 medium, 1 to 4 low, 0 very low); a single parameter scoring 3 needs high-priority review by FY2 or above; mottled or ashen skin, non-blanching rash or cyanosis, or deterioration, raise risk above the score. Recalculate every 30 minutes (high), hourly (medium), 4 to 6 hours (low). Take microbiological and blood samples before antimicrobials. High risk: urgent FY2+ assessment; venous gas with glucose and lactate, blood culture, FBC, CRP, U&E, creatinine, LFTs, clotting, consider procalcitonin; broad-spectrum IV antibiotics within 1 hour of the NEWS2 score; IV fluid bolus within 1 hour unless contraindicated, isotonic crystalloid (balanced such as Hartmann's, or 0.9% saline), 250 mL ideally over 10 to 15 minutes, repeat to 1,000 mL total with reassessment, then senior advice. Vasopressors after discussion with critical care, possibly peripherally. No response within 1 hour: senior decision maker attends, critical care involved. Medium risk with lactate over 2 mmol/L or AKI: treat as high risk; otherwise review within 1 hour and consider deferring antibiotics up to 3 hours (low risk up to 6 hours).", source: "nice-ng253", locator: "Recommendations 1.6.1 to 1.6.5, 1.8.1 to 1.8.9, 1.8.11, 1.8.15 to 1.8.23", review: "unreviewed" },
+    { id: "INP-FEV-002", text: "NICE CG151: suspect neutropenic sepsis in anyone having anticancer treatment who becomes unwell and refer immediately. Treat it as an acute medical emergency and offer empirical antibiotics immediately: piperacillin with tazobactam monotherapy, with no aminoglycoside and no empirical glycopeptide (even with a central line) unless there are specific indications, and do not remove the central line as part of initial management. Initial assessment: history, examination, full blood count, kidney and liver function with albumin, CRP, lactate and blood culture (plus a peripheral culture if there is a central line, and urinalysis in children under 5); no chest X-ray unless clinically indicated. Confirm the diagnosis when neutrophils are 0.5 x 10^9/L or lower with a temperature above 38 °C or other signs of sepsis. Assess risk within 24 hours with a validated score and consider outpatient antibiotics for low-risk patients. Offer adults expected to become significantly neutropenic on chemotherapy fluoroquinolone prophylaxis (ciprofloxacin is the licensed option; see MHRA fluoroquinolone warnings); do not routinely offer G-CSF for prevention. Give everyone on anticancer treatment written and oral information and 24-hour contact details.", source: "nice-cg151", locator: "Recommendations 1.1 to 1.5", review: "unreviewed" },
+    { id: "INP-FEV-003", text: "Malaria is Plasmodium infection of red cells spread by female Anopheles mosquitoes: falciparum causes most deaths; vivax and ovale have dormant liver stages causing relapse months or years later; malariae can persist; knowlesi can be severe. Suspect malaria in anyone unwell or febrile who has visited an endemic area, whatever their chemoprophylaxis; it is often misdiagnosed as a viral illness, influenza, gastroenteritis or hepatitis, and absence of fever does not exclude it. Severe features: impaired consciousness, seizures, prostration, renal impairment, acidosis, hypoglycaemia, respiratory distress, severe anaemia, bleeding, shock and haemoglobinuria. Admit immediately for suspected severe or complicated malaria, suspected falciparum, pregnancy, children and people over 65; discuss all others urgently with infectious diseases. All cases are notifiable.", source: "nice-cks-malaria", locator: "CKS Malaria: Summary", review: "unreviewed" },
     { id: "INP-FEV-020", text: "Fever commonly defined as 38°C or above; early warning score and sepsis risk assessment; blood cultures, FBC, CRP, renal and liver function, glucose and lactate; urine, chest radiograph and focal cultures; repeated malaria films after travel; lumbar puncture and echocardiography as indicated; pyrexia of unknown origin work-up; antibiotics within the first hour for high-risk sepsis; immediate parenteral antibiotics for suspected meningococcal disease; empirical IV antibiotics for neutropenic sepsis; source-directed antibiotics; antipyretics for comfort; IV artesunate for severe falciparum malaria; cooling for hyperthermia; infant under 3 months as a red flag; escalation. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

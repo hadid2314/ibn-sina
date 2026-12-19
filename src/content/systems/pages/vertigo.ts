@@ -155,13 +155,13 @@ export const vertigo: TopicPage = {
       { text: "Sudden continuous spinning for days with nausea and vomiting after a viral illness, hearing normal", node: "neuritis", presents: ["vomiting", "nausea"] },
       { text: "Attacks lasting hours with roaring tinnitus, fullness and fluctuating hearing loss in one ear", node: "menieres", presents: ["tinnitus", "hearing-loss"] },
       { text: "Vertigo with double vision, slurred speech, swallowing difficulty, numbness or weakness", node: "central", presents: ["diplopia", "speech-and-language-problems", "swallowing-problems", "limb-weakness"] },
-      { text: "Vertigo with new headache or neck pain", node: "central", presents: ["headache", "neck-pain-stiffness"], claims: ["ENP-VRT-020"] },
+      { text: "Vertigo with new headache or neck pain", node: "central", presents: ["headache", "neck-pain-stiffness"], claims: ["ENP-VRT-001"] },
       { text: "Falls or fear of falling", node: "herniation", presents: ["falls", "unsteadiness"] },
     ],
     signs: [
       { text: "Positive Dix–Hallpike with delayed, fatiguing torsional nystagmus", node: "hallpike" },
       { text: "Unidirectional horizontal nystagmus with an abnormal head impulse; can walk with difficulty", node: "hints" },
-      { text: "Normal head impulse, direction-changing or vertical nystagmus, skew deviation, or unable to stand", node: "hints", claims: ["ENP-VRT-020"] },
+      { text: "Normal head impulse, direction-changing or vertical nystagmus, skew deviation, or unable to stand", node: "hints", claims: ["ENP-VRT-001", "ENP-VRT-020"] },
       { text: "Cerebellar signs: past-pointing, dysdiadochokinesia, truncal ataxia", node: "central", presents: ["abnormal-gait"] },
     ],
     labs: [
@@ -178,7 +178,7 @@ export const vertigo: TopicPage = {
           student: "Separates BPPV, neuritis, Ménière's disease and central causes; any focal neurology or a central HINTS pattern moves the patient onto the stroke pathway.",
         },
         node: "hints",
-        claims: ["ENP-VRT-020"],
+        claims: ["ENP-VRT-001", "ENP-VRT-020"],
       },
       { test: "Capillary glucose, ECG, lying and standing blood pressure", shows: "Mimics such as hypoglycaemia, arrhythmia and orthostatic hypotension; atrial fibrillation as a stroke source.", node: "balance", claims: ["ENP-VRT-020"] },
     ],
@@ -192,12 +192,12 @@ export const vertigo: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Suspected central cause (focal neurology, central HINTS, new headache, unable to walk): urgent stroke pathway, MRI, and neurological observation for deterioration", claims: ["ENP-VRT-020"] },
+      { action: "Suspected central cause (focal neurology, central HINTS, new headache, unable to walk): urgent stroke pathway, MRI, and neurological observation for deterioration", claims: ["ENP-VRT-001", "ENP-VRT-020"] },
       { action: "Severe nausea and vomiting: short course of a vestibular suppressant or antiemetic (for example prochlorperazine or cyclizine), fluids if dehydrated", claims: ["ENP-VRT-020"] },
     ],
     firstLine: [
-      { action: "Posterior canal BPPV: Epley particle repositioning manoeuvre, which can be repeated; teach home exercises; no drugs needed", claims: ["ENP-VRT-020"] },
-      { action: "Vestibular neuritis: stop vestibular suppressants within a few days and start early mobilisation and vestibular rehabilitation exercises", claims: ["ENP-VRT-020"] },
+      { action: "Posterior canal BPPV: Epley particle repositioning manoeuvre, which can be repeated; teach home exercises; no drugs needed", claims: ["ENP-VRT-002"] },
+      { action: "Vestibular neuritis: stop vestibular suppressants within a few days and start early mobilisation and vestibular rehabilitation exercises", claims: ["ENP-VRT-003", "ENP-VRT-020"] },
     ],
     definitive: [
       { action: "Ménière's disease: ENT referral to confirm, acute symptomatic treatment, and preventive options under specialist care (evidence for many treatments is limited)", claims: ["ENP-VRT-020"] },
@@ -314,9 +314,12 @@ export const vertigo: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksVN, S.ng127, S.cksVertigo, S.ukGuidance, S.textbook],
   claims: [
     { id: "ENP-VRT-010", text: "Vestibular physiology, tonic firing and the vestibulo-ocular reflex; nystagmus and central compensation; mechanisms and features of benign paroxysmal positional vertigo, vestibular neuritis and labyrinthitis, Ménière's disease, posterior circulation stroke, vestibular migraine and demyelination; Dix–Hallpike findings; HINTS interpretation and evidence; cerebellar swelling and falls. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "ENP-VRT-001", text: "Vertigo is a false sensation of movement, a symptom not a diagnosis, raising the risk of falls and anxiety; most balance problems in primary care are not true rotatory vertigo. Peripheral vertigo (commoner: BPPV, vestibular neuronitis, labyrinthitis, Meniere disease) must be separated from central vertigo (uncommon: stroke, TIA, cerebellar tumour, MS). Examine for facial asymmetry, ears, cranial nerves, cerebellar function, eyes, neuropathy and gait; Romberg, Dix-Hallpike, head impulse, Unterberger and alternate cover tests help localise. Suspect a central cause when features do not fit a peripheral cause, or with prolonged severe vertigo, new headache or recent trauma, focal neurology, central-type nystagmus, an abnormal Dix-Hallpike response, or inability to stand or walk with eyes open. Admit for worrying features; refer to confirm the diagnosis when needed.", source: "nice-cks-vertigo", locator: "Summary", review: "unreviewed" },
+    { id: "ENP-VRT-002", text: "NICE NG127: for transient rotational vertigo on head movement, offer the Hallpike manoeuvre if a trained professional is available (otherwise refer locally); if BPPV is diagnosed, offer a canalith repositioning manoeuvre such as the Epley manoeuvre unless there is unstable cervical spine disease. BPPV is common after head injury or labyrinthitis. Refer immediately, via local stroke pathways, a sudden acute vestibular syndrome not explained by BPPV or postural hypotension if no one trained in the HINTS test is available. Dizziness without imbalance or focal deficit is unlikely to be serious.", source: "nice-ng127", locator: "Recommendations for adults aged over 16, 1.2.4 to 1.2.6", review: "unreviewed" },
+    { id: "ENP-VRT-003", text: "Vestibular neuronitis is acute, isolated, spontaneous, prolonged peripheral vertigo, thought to be vestibular nerve inflammation, often after a viral infection; labyrinthitis is a separate diagnosis that includes hearing loss, whereas hearing is unaffected in vestibular neuronitis. Severe symptoms usually last 2 to 3 days, with gradual recovery over weeks through central compensation. Signs: unidirectional horizontal (or horizontal-torsional) nystagmus beating away from the affected ear, suppressed by fixation; the head impulse test may be positive. Differentials include BPPV, labyrinthitis, Meniere disease, and central causes (migraine, stroke, cerebellar tumour, MS). Advise resuming activity early and on driving, work and falls. Severe nausea: buccal or intramuscular prochlorperazine or intramuscular cyclizine; otherwise a short course of oral prochlorperazine, cinnarizine, cyclizine or promethazine. Admit if oral fluids cannot be tolerated. Refer with atypical or neurological symptoms, no improvement after a week, or symptoms beyond 6 weeks.", source: "nice-cks-vestibular-neuronitis", locator: "CKS Vestibular neuronitis: Summary", review: "unreviewed" },
     { id: "ENP-VRT-020", text: "Timing and trigger history; neurological, eye movement and gait examination; Dix–Hallpike and HINTS used in the right patients; glucose, ECG and lying and standing blood pressure; MRI with diffusion-weighted imaging for suspected central causes; audiometry; vestibular function testing; stroke pathway; brief vestibular suppressants; Epley manoeuvre; vestibular rehabilitation; ENT care for Ménière's disease; stroke unit care and secondary prevention; neurosurgical review for cerebellar swelling; driving advice and referral. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

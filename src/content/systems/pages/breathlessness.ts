@@ -179,7 +179,7 @@ export const breathlessness: TopicPage = {
   },
   investigations: {
     initial: [
-      { test: "Oxygen saturation, respiratory rate and peak flow", shows: "Severity, and in asthma a comparison with best or predicted peak flow.", node: "airways", claims: ["RSP-BRL-020"] },
+      { test: "Oxygen saturation, respiratory rate and peak flow", shows: "Severity, and in asthma a comparison with best or predicted peak flow.", node: "airways", claims: ["RSP-BRL-001", "RSP-BRL-020"] },
       {
         test: "Arterial blood gas",
         shows: {
@@ -204,12 +204,12 @@ export const breathlessness: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "ABCDE assessment; sit the patient up; call for senior help if the patient is peri-arrest, exhausted, drowsy or has stridor", claims: ["RSP-BRL-020"] },
+      { action: "ABCDE assessment; sit the patient up; call for senior help if the patient is peri-arrest, exhausted, drowsy or has stridor", claims: ["RSP-BRL-001", "RSP-BRL-020"] },
       { action: "Oxygen to a target saturation of 94 to 98%, or 88 to 92% if at risk of hypercapnic respiratory failure", claims: ["RSP-BRL-020"] },
       { action: "Treat a reversible emergency at once: decompress a tension pneumothorax, intramuscular adrenaline for anaphylaxis, nebulised bronchodilators for acute asthma", claims: ["RSP-BRL-020"] },
     ],
     firstLine: [
-      { action: "Treat the cause: antibiotics for pneumonia, diuretics for pulmonary oedema, anticoagulation for pulmonary embolism, bronchodilators and steroids for asthma or COPD", claims: ["RSP-BRL-020"] },
+      { action: "Treat the cause: antibiotics for pneumonia, diuretics for pulmonary oedema, anticoagulation for pulmonary embolism, bronchodilators and steroids for asthma or COPD", claims: ["RSP-BRL-001", "RSP-BRL-020"] },
       { action: "Repeat the blood gas to judge response, especially when carbon dioxide was raised or oxygen is being given to a patient with COPD", claims: ["RSP-BRL-020"] },
     ],
     definitive: [
@@ -327,9 +327,10 @@ export const breathlessness: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksBreathlessness, S.ukGuidance, S.textbook],
   claims: [
     { id: "RSP-BRL-010", text: "Control of breathing and the sensation of breathlessness; airway, alveolar, pulmonary vascular, pleural and non-respiratory mechanisms; tempo of onset; examination findings that separate causes; blood gas patterns; type 2 respiratory failure from exhaustion; neuromechanical dissociation. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "RSP-BRL-001", text: "Breathlessness is acute (minutes), subacute (hours to days) or chronic (weeks to months). Common causes: silent MI, arrhythmia, acute pulmonary oedema, chronic heart failure, asthma, COPD, pneumonia, PE, lung cancer, pleural effusion, anaemia, diaphragmatic splinting (ascites, obesity, pregnancy) and psychogenic breathlessness. Start with an airway, breathing and circulation assessment and observations including oxygen saturation. Emergency admission for rapidly worsening heart failure, anaphylaxis, suspected sepsis, ECG showing arrhythmia or MI, features of PE, pneumothorax, pulmonary oedema, SVC obstruction or tamponade, or severe asthma or COPD exacerbation. While awaiting transfer, give oxygen if saturation is 94% or less, unless at risk of hypercapnia. Otherwise treat the cause and investigate.", source: "nice-cks-breathlessness", locator: "Summary", review: "unreviewed" },
     { id: "RSP-BRL-020", text: "ABCDE assessment; target oxygen saturations of 94 to 98% or 88 to 92% in those at risk of hypercapnia; arterial blood gas, ECG, chest radiograph and bloods first; pre-test probability with D-dimer or CT pulmonary angiography for pulmonary embolism; echocardiography; lung function and CT for chronic breathlessness; immediate treatment of tension pneumothorax, anaphylaxis and acute asthma; treating the cause; pulmonary rehabilitation; escalation for ventilatory support or thrombolysis. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

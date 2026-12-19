@@ -167,7 +167,7 @@ export const dizziness: TopicPage = {
           student: "Classifies dizziness and identifies red flags; Dix-Hallpike for positional symptoms; HINTS only in acute continuous vertigo with nystagmus, by a trained examiner.",
         },
         node: "bedside",
-        claims: ["NEP-DIZ-020"],
+        claims: ["NEP-DIZ-001", "NEP-DIZ-020"],
       },
       { test: "Lying and standing blood pressure, ECG, capillary glucose, FBC", shows: "Orthostatic hypotension, arrhythmia, hypoglycaemia, anaemia.", node: "bp", claims: ["NEP-DIZ-020"] },
     ],
@@ -180,12 +180,12 @@ export const dizziness: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Acute vertigo with neurological signs, new severe headache, or central HINTS findings: stroke pathway and urgent imaging", claims: ["NEP-DIZ-020"] },
+      { action: "Acute vertigo with neurological signs, new severe headache, or central HINTS findings: stroke pathway and urgent imaging", claims: ["NEP-DIZ-001", "NEP-DIZ-020"] },
       { action: "Presyncope with exertional symptoms, palpitations or abnormal ECG: cardiac assessment and monitoring", claims: ["NEP-DIZ-020"] },
     ],
     firstLine: [
-      { action: "BPPV: repositioning manoeuvre (Epley for posterior canal), with home exercises; no vestibular sedatives", claims: ["NEP-DIZ-020"] },
-      { action: "Vestibular neuritis: short course of a vestibular sedative or antiemetic for the first few days only, then early movement and vestibular rehabilitation", claims: ["NEP-DIZ-020"] },
+      { action: "BPPV: repositioning manoeuvre (Epley for posterior canal), with home exercises; no vestibular sedatives", claims: ["NEP-DIZ-002"] },
+      { action: "Vestibular neuritis: short course of a vestibular sedative or antiemetic for the first few days only, then early movement and vestibular rehabilitation", claims: ["NEP-DIZ-003", "NEP-DIZ-020"] },
       { action: "Orthostatic hypotension: review antihypertensives and diuretics, hydration, slow rising", claims: ["NEP-DIZ-020"] },
     ],
     definitive: [
@@ -300,9 +300,12 @@ export const dizziness: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksVN, S.ng127, S.cksVertigo, S.ukGuidance, S.textbook],
   claims: [
     { id: "NEP-DIZ-010", text: "Vestibular, visual and proprioceptive basis of balance and the vestibulo-ocular reflex; vertigo as asymmetric vestibular input; features of BPPV, vestibular neuritis, labyrinthitis, Ménière's disease and central vertigo; presyncope and disequilibrium; HINTS interpretation and the limits of early CT; persistent postural-perceptual dizziness. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "NEP-DIZ-001", text: "Vertigo is a false sensation of movement, a symptom not a diagnosis, raising the risk of falls and anxiety; most balance problems in primary care are not true rotatory vertigo. Peripheral vertigo (commoner: BPPV, vestibular neuronitis, labyrinthitis, Meniere disease) must be separated from central vertigo (uncommon: stroke, TIA, cerebellar tumour, MS). Examine for facial asymmetry, ears, cranial nerves, cerebellar function, eyes, neuropathy and gait; Romberg, Dix-Hallpike, head impulse, Unterberger and alternate cover tests help localise. Suspect a central cause when features do not fit a peripheral cause, or with prolonged severe vertigo, new headache or recent trauma, focal neurology, central-type nystagmus, an abnormal Dix-Hallpike response, or inability to stand or walk with eyes open. Admit for worrying features; refer to confirm the diagnosis when needed.", source: "nice-cks-vertigo", locator: "Summary", review: "unreviewed" },
+    { id: "NEP-DIZ-002", text: "NICE NG127: for transient rotational vertigo on head movement, offer the Hallpike manoeuvre if a trained professional is available (otherwise refer locally); if BPPV is diagnosed, offer a canalith repositioning manoeuvre such as the Epley manoeuvre unless there is unstable cervical spine disease. BPPV is common after head injury or labyrinthitis. Refer immediately, via local stroke pathways, a sudden acute vestibular syndrome not explained by BPPV or postural hypotension if no one trained in the HINTS test is available. Dizziness without imbalance or focal deficit is unlikely to be serious.", source: "nice-ng127", locator: "Recommendations for adults aged over 16, 1.2.4 to 1.2.6", review: "unreviewed" },
+    { id: "NEP-DIZ-003", text: "Vestibular neuronitis is acute, isolated, spontaneous, prolonged peripheral vertigo, thought to be vestibular nerve inflammation, often after a viral infection; labyrinthitis is a separate diagnosis that includes hearing loss, whereas hearing is unaffected in vestibular neuronitis. Severe symptoms usually last 2 to 3 days, with gradual recovery over weeks through central compensation. Signs: unidirectional horizontal (or horizontal-torsional) nystagmus beating away from the affected ear, suppressed by fixation; the head impulse test may be positive. Differentials include BPPV, labyrinthitis, Meniere disease, and central causes (migraine, stroke, cerebellar tumour, MS). Advise resuming activity early and on driving, work and falls. Severe nausea: buccal or intramuscular prochlorperazine or intramuscular cyclizine; otherwise a short course of oral prochlorperazine, cinnarizine, cyclizine or promethazine. Admit if oral fluids cannot be tolerated. Refer with atypical or neurological symptoms, no improvement after a week, or symptoms beyond 6 weeks.", source: "nice-cks-vestibular-neuronitis", locator: "CKS Vestibular neuronitis: Summary", review: "unreviewed" },
     { id: "NEP-DIZ-020", text: "Assessment and management of dizziness: classification by type and timing, Dix-Hallpike, HINTS in acute continuous vertigo, lying and standing blood pressure, ECG, FBC, glucose, MRI for suspected central causes, audiometry and internal auditory meatus imaging; stroke pathway for central features; Epley manoeuvre without vestibular sedatives for BPPV; short-term sedatives then rehabilitation for neuritis; medicine review for orthostatic hypotension; referral routes. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
