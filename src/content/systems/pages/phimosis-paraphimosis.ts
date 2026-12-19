@@ -165,8 +165,8 @@ export const phimosisParaphimosis: TopicPage = {
       },
     ],
     confirmatory: [
-      { test: "Glucose or HbA1c in adults with new phimosis or recurrent balanitis", shows: "Undiagnosed diabetes.", node: "glucose", claims: ["MH-PHI-020"] },
-      { test: "Swab of any discharge when balanoposthitis is present", shows: "Candida or bacterial infection to guide treatment.", node: "infection", claims: ["MH-PHI-020"] },
+      { test: "Glucose or HbA1c in adults with new phimosis or recurrent balanitis", shows: "Undiagnosed diabetes.", node: "glucose", claims: ["MH-PHI-001"] },
+      { test: "Swab of any discharge when balanoposthitis is present", shows: "Candida or bacterial infection to guide treatment.", node: "infection", claims: ["MH-PHI-001"] },
     ],
     definitive: [
       { test: "Histology of the foreskin after circumcision", shows: "Confirms lichen sclerosus and excludes dysplasia or carcinoma.", node: "scar", claims: ["MH-PHI-020"] },
@@ -182,12 +182,12 @@ export const phimosisParaphimosis: TopicPage = {
       { action: "Symptomatic phimosis without marked scarring: a course of topical corticosteroid to the tight ring with gentle stretching; treat balanoposthitis and optimise diabetes control", claims: ["MH-PHI-020"] },
     ],
     definitive: [
-      { action: "Circumcision for pathological phimosis from lichen sclerosus, recurrent balanoposthitis or failure of topical treatment; preputioplasty is an alternative when there is no lichen sclerosus", claims: ["MH-PHI-020"] },
+      { action: "Circumcision for pathological phimosis from lichen sclerosus, recurrent balanoposthitis or failure of topical treatment; preputioplasty is an alternative when there is no lichen sclerosus", claims: ["MH-PHI-001", "MH-PHI-020"] },
       { action: "After a paraphimosis has settled: refer to consider elective circumcision, because it tends to recur", claims: ["MH-PHI-020"] },
     ],
     escalation: [
       { action: "Paraphimosis that cannot be reduced, or a glans that looks ischaemic: immediate urology review for needle decompression or an emergency dorsal slit", claims: ["MH-PHI-020"] },
-      { action: "Adult phimosis with a palpable lump, bleeding or persistent discharge beneath: urgent suspected cancer referral", claims: ["MH-PHI-020"] },
+      { action: "Adult phimosis with a palpable lump, bleeding or persistent discharge beneath: urgent suspected cancer referral", claims: ["MH-PHI-001", "MH-PHI-020"] },
     ],
   },
   reasoning: [
@@ -297,9 +297,10 @@ export const phimosisParaphimosis: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksBalanitis, S.ukGuidance, S.textbook],
   claims: [
     { id: "MH-PHI-010", text: "Development of the foreskin and physiological phimosis, causes of pathological phimosis (lichen sclerosus, recurrent balanoposthitis, forced retraction), the link with diabetes and glycosuria, clinical distinction between a supple and a scarred preputial ring, the mechanism of paraphimosis as a constriction with venous then arterial compromise, its iatrogenic causes, and what is and is not known about the cause of lichen sclerosus. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "MH-PHI-001", text: "CKS balanitis: inflammation of the glans (posthitis: foreskin); causes include non-specific dermatitis with Candida or bacteria, STIs, irritant or allergic dermatitis, psoriasis, lichen sclerosus or planus, Zoon's balanitis, poor hygiene and penile intraepithelial neoplasia; affects about 4% of uncircumcised boys aged 2 to 5; complications include phimosis and paraphimosis, meatal stenosis and malignancy. Take sub-preputial swabs for Candida and bacterial culture if severe or infection suspected; STI screen if indicated; HbA1c and HIV test if severe or persistent. Hygiene advice and treatment by cause (topical steroid or imidazole; antifungal for Candida; antibiotic for bacterial). Refer for diagnostic uncertainty, persistent or recurrent balanitis, persistent phimosis, suspected allergic dermatitis, lichen sclerosus or Zoon's, or a suspected pre-malignant or malignant lesion.", source: "nice-cks-balanitis", locator: "Summary", review: "unreviewed" },
     { id: "MH-PHI-020", text: "Clinical diagnosis of both conditions; glucose testing in adults; swabs in balanoposthitis; reassurance and no forced retraction for physiological phimosis; topical corticosteroid for symptomatic phimosis; circumcision or preputioplasty for pathological phimosis with histology of the foreskin; emergency treatment of paraphimosis with analgesia, compression, osmotic or cold adjuncts and manual reduction; urological review for needle decompression or dorsal slit when reduction fails or the glans is ischaemic; later circumcision; suspected cancer referral for a mass beneath an adult phimosis. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

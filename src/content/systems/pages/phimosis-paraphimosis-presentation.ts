@@ -174,10 +174,10 @@ export const phimosisParaphimosisPresentation: TopicPage = {
         node: "oedema",
         claims: ["MHP-PHI-020"],
       },
-      { test: "Urinalysis and capillary glucose; HbA1c in adults", shows: "Glycosuria or hyperglycaemia suggests undiagnosed or poorly controlled diabetes.", node: "glucose", claims: ["MHP-PHI-020"] },
+      { test: "Urinalysis and capillary glucose; HbA1c in adults", shows: "Glycosuria or hyperglycaemia suggests undiagnosed or poorly controlled diabetes.", node: "glucose", claims: ["MHP-PHI-001", "MHP-PHI-020"] },
     ],
     confirmatory: [
-      { test: "Swab from under the foreskin if discharge, with sexually transmitted infection testing if indicated", shows: "Candida, bacterial or sexually transmitted cause.", node: "infect", claims: ["MHP-PHI-020"] },
+      { test: "Swab from under the foreskin if discharge, with sexually transmitted infection testing if indicated", shows: "Candida, bacterial or sexually transmitted cause.", node: "infect", claims: ["MHP-PHI-001", "MHP-PHI-020"] },
     ],
     definitive: [
       { test: "Histology of the excised foreskin or biopsy of a suspicious lesion", shows: "Confirms lichen sclerosus and excludes penile intraepithelial neoplasia or carcinoma.", node: "scar", claims: ["MHP-PHI-020"] },
@@ -190,7 +190,7 @@ export const phimosisParaphimosisPresentation: TopicPage = {
     firstLine: [
       { action: "Physiological phimosis: reassure, explain normal development, advise against forced retraction; no routine treatment", claims: ["MHP-PHI-020"] },
       { action: "Symptomatic phimosis or mild lichen sclerosus: a course of topical corticosteroid with gentle retraction once it loosens", claims: ["MHP-PHI-020"] },
-      { action: "Balanoposthitis: hygiene advice, saline washes, treat the cause (topical antifungal for candida); check and manage diabetes", claims: ["MHP-PHI-020"] },
+      { action: "Balanoposthitis: hygiene advice, saline washes, treat the cause (topical antifungal for candida); check and manage diabetes", claims: ["MHP-PHI-001", "MHP-PHI-020"] },
     ],
     definitive: [
       { action: "Circumcision for scarring phimosis that fails topical treatment, established lichen sclerosus, recurrent balanoposthitis or after paraphimosis when appropriate", claims: ["MHP-PHI-020"] },
@@ -306,9 +306,10 @@ export const phimosisParaphimosisPresentation: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksBalanitis, S.ukGuidance, S.textbook],
   claims: [
     { id: "MHP-PHI-010", text: "Development of the foreskin and physiological adhesions; physiological versus pathological phimosis; lichen sclerosus and balanoposthitis as causes of scarring and inflammation; diabetes as a predisposing factor; mechanism of paraphimosis with venous and lymphatic obstruction, oedema and glans ischaemia; uncertain causes of lichen sclerosus. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "MHP-PHI-001", text: "CKS balanitis: inflammation of the glans (posthitis: foreskin); causes include non-specific dermatitis with Candida or bacteria, STIs, irritant or allergic dermatitis, psoriasis, lichen sclerosus or planus, Zoon's balanitis, poor hygiene and penile intraepithelial neoplasia; affects about 4% of uncircumcised boys aged 2 to 5; complications include phimosis and paraphimosis, meatal stenosis and malignancy. Take sub-preputial swabs for Candida and bacterial culture if severe or infection suspected; STI screen if indicated; HbA1c and HIV test if severe or persistent. Hygiene advice and treatment by cause (topical steroid or imidazole; antifungal for Candida; antibiotic for bacterial). Refer for diagnostic uncertainty, persistent or recurrent balanitis, persistent phimosis, suspected allergic dermatitis, lichen sclerosus or Zoon's, or a suspected pre-malignant or malignant lesion.", source: "nice-cks-balanitis", locator: "Summary", review: "unreviewed" },
     { id: "MHP-PHI-020", text: "Clinical examination; urinalysis, glucose and HbA1c in adults; swabs and sexually transmitted infection testing if indicated; histology of excised foreskin or biopsy; analgesia, oedema reduction and manual reduction of paraphimosis with urgent urology for dorsal slit if it fails; reassurance and no forced retraction for physiological phimosis; topical corticosteroid for symptomatic phimosis; hygiene, antifungal treatment and diabetes management for balanoposthitis; circumcision for persisting scarring or recurrent infection; urgent suspected cancer referral for a mass or ulcer. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

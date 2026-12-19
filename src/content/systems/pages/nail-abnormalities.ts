@@ -169,11 +169,11 @@ export const nailAbnormalities: TopicPage = {
         node: "look",
         claims: ["SKP-NAI-020"],
       },
-      { test: "Nail clippings and subungual debris for microscopy and culture", shows: "Confirms fungal infection before committing to months of oral treatment.", node: "tests", claims: ["SKP-NAI-020"] },
+      { test: "Nail clippings and subungual debris for microscopy and culture", shows: "Confirms fungal infection before committing to months of oral treatment.", node: "tests", claims: ["SKP-NAI-001", "SKP-NAI-020"] },
       { test: "FBC and ferritin for koilonychia; albumin, liver and renal tests for white nails", shows: "Iron deficiency, hypoalbuminaemia, chronic kidney disease.", node: "tests", claims: ["SKP-NAI-020"] },
     ],
     confirmatory: [
-      { test: "Chest radiograph for new clubbing, then CT if indicated", shows: "Lung cancer, interstitial lung disease, bronchiectasis, empyema.", node: "tests", claims: ["SKP-NAI-020"] },
+      { test: "Chest radiograph for new clubbing, then CT if indicated", shows: "Lung cancer, interstitial lung disease, bronchiectasis, empyema.", node: "tests", claims: ["SKP-NAI-003", "SKP-NAI-020"] },
       { test: "Blood cultures and echocardiography if endocarditis suspected", shows: "Bacteraemia and valve vegetations.", node: "systemic", claims: ["SKP-NAI-020"] },
     ],
     definitive: [
@@ -182,13 +182,13 @@ export const nailAbnormalities: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Suspected subungual melanoma: refer on the urgent suspected skin cancer pathway", claims: ["SKP-NAI-020"] },
-      { action: "New clubbing with features of lung cancer: urgent chest radiograph and suspected cancer referral if indicated", claims: ["SKP-NAI-020"] },
+      { action: "Suspected subungual melanoma: refer on the urgent suspected skin cancer pathway", claims: ["SKP-NAI-002", "SKP-NAI-020"] },
+      { action: "New clubbing with features of lung cancer: urgent chest radiograph and suspected cancer referral if indicated", claims: ["SKP-NAI-003", "SKP-NAI-020"] },
       { action: "Splinter haemorrhages with fever and a murmur: same-day hospital assessment for endocarditis", claims: ["SKP-NAI-020"] },
     ],
     firstLine: [
-      { action: "Confirmed dermatophyte onychomycosis: oral terbinafine for some months (longer for toenails); topical treatment for limited distal disease; treatment is optional if mild and asymptomatic", claims: ["SKP-NAI-020"] },
-      { action: "Nail psoriasis: keep nails short, avoid trauma; topical treatment; assess for psoriatic arthritis", claims: ["SKP-NAI-020"] },
+      { action: "Confirmed dermatophyte onychomycosis: oral terbinafine for some months (longer for toenails); topical treatment for limited distal disease; treatment is optional if mild and asymptomatic", claims: ["SKP-NAI-001", "SKP-NAI-020"] },
+      { action: "Nail psoriasis: keep nails short, avoid trauma; topical treatment; assess for psoriatic arthritis", claims: ["SKP-NAI-004", "SKP-NAI-020"] },
       { action: "Koilonychia: investigate and treat the cause of iron deficiency", claims: ["SKP-NAI-020"] },
       { action: "Acute paronychia: warm soaks, drainage of pus; antibiotics if spreading cellulitis", claims: ["SKP-NAI-020"] },
     ],
@@ -196,7 +196,7 @@ export const nailAbnormalities: TopicPage = {
       { action: "Treat the underlying disease for systemic nail signs; most nail changes recover only as the nail grows out", claims: ["SKP-NAI-020"] },
     ],
     escalation: [
-      { action: "Dermatology referral: pigmented band of concern, diagnostic uncertainty, severe nail psoriasis, failed antifungal treatment. Respiratory, cardiology or gastroenterology according to the cause of clubbing", claims: ["SKP-NAI-020"] },
+      { action: "Dermatology referral: pigmented band of concern, diagnostic uncertainty, severe nail psoriasis, failed antifungal treatment. Respiratory, cardiology or gastroenterology according to the cause of clubbing", claims: ["SKP-NAI-001", "SKP-NAI-020"] },
     ],
   },
   reasoning: [
@@ -305,9 +305,13 @@ export const nailAbnormalities: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cg153, S.ng12, S.cksFungalNail, S.ukGuidance, S.textbook],
   claims: [
     { id: "SKP-NAI-010", text: "Nail unit anatomy and growth (matrix, bed, folds, lunula); onychomycosis; nail psoriasis and its link with psoriatic arthritis; systemic nail signs (clubbing and its causes, koilonychia, Beau's lines, leukonychia, half-and-half nails, splinter haemorrhages); longitudinal melanonychia and subungual melanoma with Hutchinson sign; mechanisms of clubbing including the platelet clump hypothesis and prostaglandin pathways. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "SKP-NAI-001", text: "CKS fungal nail infection: toenails about seven times more often than fingernails; dermatophytes cause about 90%. Send nail clippings or scrapings for microscopy and culture to confirm the cause if the person wishes to start antifungal treatment. Self-care (short nails, non-occlusive footwear, treat tinea pedis); topical amorolfine only for early, limited or superficial infection. Oral terbinafine first line for confirmed dermatophyte infection; itraconazole or fluconazole (off-label) for Candida or non-dermatophyte infection. Assess regrowth 3 to 6 months after starting. Refer to dermatology for a child needing oral treatment, uncertain diagnosis, failed treatment, co-existing nail disease (psoriasis, lichen planus) or immunocompromise; podiatry for painful thickened toenails.", source: "nice-cks-fungal-nail-infection", locator: "Summary", review: "unreviewed" },
+    { id: "SKP-NAI-002", text: "NICE NG12 (updated April 2026): refer on the suspected cancer pathway for a suspicious pigmented lesion scoring 3 or more on the weighted 7-point checklist (major features 2 points each: change in size, irregular shape, irregular colour; minor 1 point each: diameter 7 mm or more, inflammation, oozing, change in sensation), or if dermoscopy suggests melanoma; consider it for a lesion suggesting nodular melanoma or squamous cell carcinoma. For suspected basal cell carcinoma (rolled edge ulcer, fine surface vessels, pearly nodule) consider non-urgent referral, and a suspected cancer pathway referral only if delay could matter because of site or size.", source: "nice-ng12", locator: "Recommendations 1.7.1 to 1.7.7", review: "unreviewed" },
+    { id: "SKP-NAI-003", text: "NICE NG12 (read 2026-12-19): refer on a suspected cancer pathway for lung cancer if the chest X-ray suggests lung cancer or the person is 40 or over with unexplained haemoptysis; offer an urgent direct access chest X-ray at 40 and over with 2 or more unexplained symptoms (cough, fatigue, breathlessness, chest pain, weight loss, appetite loss), or 1 or more if they have ever smoked; consider one at 40 and over for persistent or recurrent chest infection, clubbing, supraclavicular or persistent cervical lymphadenopathy, chest signs of lung cancer or thrombocytosis.", source: "nice-ng12", locator: "Recommendations 1.1.1 to 1.1.3", review: "unreviewed" },
+    { id: "SKP-NAI-004", text: "Assessment of severity, impact, arthritis and comorbidities; annual psoriatic arthritis assessment and prompt rheumatology referral; cardiovascular risk assessment in severe psoriasis; topical first line; adult trunk and limb, scalp and face, flexure and genital topical steps with time limits; narrowband UVB; criteria for conventional systemic treatment with methotrexate first, ciclosporin in set situations and acitretin as an alternative.", source: "nice-cg153", locator: "Recommendations 1.2.1.1 to 1.2.1.8, 1.2.2.1 to 1.2.2.3, 1.2.3.1, 1.2.3.2, 1.3.1.1, 1.3.1.2, 1.3.2.1 to 1.3.2.5, 1.3.3.1 to 1.3.3.4, 1.3.4.1 to 1.3.4.3, 1.4.1.1, 1.5.1.1, 1.5.2.1 to 1.5.2.6", review: "unreviewed" },
     { id: "SKP-NAI-020", text: "Examination of all nails, skin, joints, chest and heart; nail clippings for mycology before oral treatment; FBC and ferritin; albumin, liver and renal tests; chest radiograph and CT for new clubbing; blood cultures and echocardiography for suspected endocarditis; nail matrix biopsy; urgent suspected skin cancer referral for suspicious pigmented bands; suspected lung cancer pathway; oral terbinafine for confirmed dermatophyte onychomycosis, topical for limited disease; nail psoriasis care; paronychia management; specialist referral criteria. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
