@@ -149,7 +149,7 @@ export const fibroids: TopicPage = {
     ],
     labs: [
       { text: "Microcytic anaemia with low ferritin", node: "anaemia", presents: ["anaemia-presentation"] },
-      { text: "Ultrasound: well-defined, hypoechoic masses in the uterine wall", node: "tumour", claims: ["GYN-FIB-020"] },
+      { text: "Ultrasound: well-defined, hypoechoic masses in the uterine wall", node: "tumour", claims: ["GYN-FIB-001", "GYN-FIB-020"] },
     ],
   },
   investigations: {
@@ -161,13 +161,13 @@ export const fibroids: TopicPage = {
           student: "An FBC is the one blood test for every woman with heavy menstrual bleeding. Ferritin, clotting and thyroid tests are done only if the history points to them.",
         },
         node: "anaemia",
-        claims: ["GYN-FIB-020"],
+        claims: ["GYN-FIB-001"],
       },
       {
         test: "Abdominal and bimanual examination",
         shows: "An enlarged, irregular uterus that moves with the cervix; separates a uterine from an adnexal mass.",
         node: "bulk",
-        claims: ["GYN-FIB-020"],
+        claims: ["GYN-FIB-001"],
       },
     ],
     confirmatory: [
@@ -178,26 +178,26 @@ export const fibroids: TopicPage = {
           student: "Number, size and position of fibroids, and whether the cavity is distorted. Also assesses the ovaries and endometrium.",
         },
         node: "tumour",
-        claims: ["GYN-FIB-020"],
+        claims: ["GYN-FIB-001"],
       },
     ],
     definitive: [
-      { test: "Hysteroscopy", shows: "Direct view of submucosal fibroids and polyps, with endometrial biopsy if bleeding is irregular or there are risk factors for endometrial disease; allows resection.", node: "cavity", claims: ["GYN-FIB-020"] },
-      { test: "MRI of the pelvis", shows: "Maps fibroids before myomectomy or embolisation and helps when ultrasound is inconclusive or the mass is growing rapidly.", node: "tumour", claims: ["GYN-FIB-020"] },
+      { test: "Hysteroscopy", shows: "Direct view of submucosal fibroids and polyps, with endometrial biopsy if bleeding is irregular or there are risk factors for endometrial disease; allows resection.", node: "cavity", claims: ["GYN-FIB-001"] },
+      { test: "MRI of the pelvis", shows: "Maps fibroids before myomectomy or embolisation and helps when ultrasound is inconclusive or the mass is growing rapidly.", node: "tumour", claims: ["GYN-FIB-001"] },
     ],
   },
   management: {
     immediate: [
-      { action: "Replace iron and treat anaemia; tranexamic acid during bleeding to reduce loss; resuscitate and transfuse if bleeding is torrential", claims: ["GYN-FIB-020"] },
+      { action: "Replace iron and treat anaemia; tranexamic acid during bleeding to reduce loss; resuscitate and transfuse if bleeding is torrential", claims: ["GYN-FIB-001", "GYN-FIB-020"] },
       { action: "Asymptomatic fibroids need no treatment; explain that they usually shrink after the menopause", claims: ["GYN-FIB-020"] },
     ],
     firstLine: [
-      { action: "Heavy bleeding with small fibroids (standard UK teaching: under 3 cm) and no cavity distortion: levonorgestrel intrauterine system first; otherwise tranexamic acid or an NSAID such as mefenamic acid (non-hormonal), or a combined pill or cyclical oral progestogen", claims: ["GYN-FIB-020"] },
-      { action: "Refer to gynaecology for larger fibroids, cavity distortion, pressure symptoms, subfertility or failure of medical treatment", claims: ["GYN-FIB-020"] },
+      { action: "Heavy bleeding with small fibroids (under 3 cm) and no cavity distortion: levonorgestrel intrauterine system first; otherwise tranexamic acid or an NSAID such as mefenamic acid (non-hormonal), or combined hormonal contraception or cyclical oral progestogen", claims: ["GYN-FIB-001"] },
+      { action: "Refer to gynaecology for larger fibroids, cavity distortion, pressure symptoms, subfertility or failure of medical treatment", claims: ["GYN-FIB-001"] },
     ],
     definitive: [
-      { action: "Fertility to be kept: hysteroscopic resection of submucosal fibroids, or myomectomy (open or laparoscopic)", claims: ["GYN-FIB-020"] },
-      { action: "Family complete: uterine artery embolisation or hysterectomy, chosen with the woman; a GnRH analogue before surgery shrinks fibroids and allows anaemia to be corrected", claims: ["GYN-FIB-020"] },
+      { action: "Fertility to be kept: hysteroscopic resection of submucosal fibroids, or myomectomy (open or laparoscopic)", claims: ["GYN-FIB-001"] },
+      { action: "Family complete: uterine artery embolisation or hysterectomy, chosen with the woman; a GnRH analogue before surgery shrinks fibroids and allows anaemia to be corrected", claims: ["GYN-FIB-001", "GYN-FIB-020"] },
     ],
     escalation: [
       { action: "Rapid growth, growth or new symptoms after the menopause, or atypical imaging: urgent assessment for possible sarcoma", claims: ["GYN-FIB-020"] },
@@ -309,9 +309,10 @@ export const fibroids: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng88, S.ukGuidance, S.textbook],
   claims: [
     { id: "GYN-FIB-010", text: "Myometrial function at menstruation, hormone dependence and clonal origin of leiomyomas, risk and protective factors including ethnicity, classification by position, mechanisms of heavy bleeding and anaemia, pressure effects, effects on fertility and pregnancy, red degeneration, torsion, rarity of sarcoma, and the examination findings that separate uterine from ovarian masses. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "GYN-FIB-020", text: "Full blood count for all women with heavy menstrual bleeding; pelvic ultrasound to confirm fibroids; hysteroscopy and MRI in selected cases; no treatment if asymptomatic; levonorgestrel intrauterine system first line for heavy bleeding with fibroids under 3 cm and no cavity distortion, with tranexamic acid, NSAIDs, combined pill or cyclical oral progestogen as alternatives; referral for larger fibroids; hysteroscopic resection, myomectomy, uterine artery embolisation and hysterectomy; pre-operative GnRH analogue; urgent assessment of growth after the menopause; conservative management of red degeneration. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "GYN-FIB-001", text: "NICE NG88: full blood count for all women with heavy menstrual bleeding; examination before investigations or LNG-IUS fitting; pelvic ultrasound if the uterus is palpable, a pelvic mass is suggested or examination is difficult; outpatient hysteroscopy if submucosal fibroids, polyps or endometrial pathology are suspected, with biopsy only at hysteroscopy for those at high risk; ultrasound before embolisation or myomectomy, with MRI if more detail is needed. No pathology or fibroids under 3 cm without cavity distortion: consider an LNG-IUS first, otherwise tranexamic acid, NSAIDs, combined hormonal contraception or cyclical oral progestogens; hysteroscopic removal of submucosal fibroids. Fibroids 3 cm or more: consider specialist referral, with tranexamic acid and/or NSAIDs meanwhile; options include GnRH antagonists (technology appraisals), second-generation ablation, myomectomy, uterine artery embolisation or hysterectomy; ulipristal acetate only intermittently when surgery and embolisation are unsuitable, because of serious liver injury. Consider GnRH analogue pretreatment before hysterectomy or myomectomy for an enlarged or distorted uterus; embolisation or myomectomy may preserve fertility.", source: "nice-ng88", locator: "Recommendations 1.2.5, 1.2.6, 1.3.4, 1.3.10 to 1.3.12, 1.4.5, 1.5.2, 1.5.3, 1.5.7 to 1.5.11, 1.5.13 to 1.5.17, 1.5.19", review: "unreviewed" },
+    { id: "GYN-FIB-020", text: "Ultrasound appearance of fibroids; iron replacement and transfusion for anaemia; no treatment for asymptomatic fibroids and shrinkage after the menopause; assessment for sarcoma with rapid or postmenopausal growth; red degeneration in pregnancy. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

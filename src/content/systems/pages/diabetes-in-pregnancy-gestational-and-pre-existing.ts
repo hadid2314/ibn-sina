@@ -146,7 +146,7 @@ export const diabetesInPregnancyGestationalAndPreExisting: TopicPage = {
       { text: "Raised blood pressure with proteinuria", node: "maternal" },
     ],
     labs: [
-      { text: "OGTT: fasting 5.6 mmol/L or above, or 2-hour 7.8 mmol/L or above", node: "ogtt", claims: ["OB-DIP-020"] },
+      { text: "OGTT: fasting 5.6 mmol/L or above, or 2-hour 7.8 mmol/L or above", node: "ogtt", claims: ["OB-DIP-001"] },
       { text: "Glycosuria on dipstick (common in normal pregnancy; persistent or heavy glycosuria prompts testing)", node: "hyper", presents: ["abnormal-urinalysis"] },
       { text: "Newborn: low capillary glucose in the first hours", node: "neohypo" },
     ],
@@ -160,32 +160,32 @@ export const diabetesInPregnancyGestationalAndPreExisting: TopicPage = {
           student: "GDM if fasting glucose is 5.6 mmol/L or above or 2-hour glucose 7.8 mmol/L or above. Women with previous GDM are tested early (early self-monitoring or an OGTT soon after booking) and again at 24 to 28 weeks if normal.",
         },
         node: "ogtt",
-        claims: ["OB-DIP-020"],
+        claims: ["OB-DIP-001"],
       },
     ],
     confirmatory: [
-      { test: "Self-monitoring of capillary glucose: fasting and 1 hour after meals", shows: "Whether treatment targets are met (taught as fasting 5.3 mmol/L and 1-hour 7.8 mmol/L) and when to step up treatment.", node: "hyper", claims: ["OB-DIP-020"] },
-      { test: "Pre-existing diabetes: HbA1c at booking, retinal screening at booking and again around 28 weeks, renal function and urine albumin", shows: "Level of risk and complications that pregnancy may worsen.", node: "maternal", claims: ["OB-DIP-020"] },
+      { test: "Self-monitoring of capillary glucose: fasting and 1 hour after meals", shows: "Whether treatment targets are met (below 5.3 mmol/L fasting and 7.8 mmol/L 1 hour after meals) and when to step up treatment.", node: "hyper", claims: ["OB-DIP-001"] },
+      { test: "Pre-existing diabetes: HbA1c at booking, retinal screening at booking and again around 28 weeks, renal function and urine albumin", shows: "Level of risk and complications that pregnancy may worsen.", node: "maternal", claims: ["OB-DIP-001"] },
     ],
     definitive: [
-      { test: "Fetal surveillance: detailed anomaly scan including the heart at around 20 weeks (pre-existing diabetes) and serial growth and liquor scans in the third trimester", shows: "Structural anomalies, accelerating abdominal growth and polyhydramnios; guides treatment and timing of birth.", node: "macro", claims: ["OB-DIP-020"] },
+      { test: "Fetal surveillance: detailed anomaly scan including the heart at around 20 weeks (pre-existing diabetes) and serial growth and liquor scans in the third trimester", shows: "Structural anomalies, accelerating abdominal growth and polyhydramnios; guides treatment and timing of birth.", node: "macro", claims: ["OB-DIP-001"] },
     ],
   },
   management: {
     immediate: [
-      { action: "Refer to a joint diabetes and antenatal clinic promptly after diagnosis; teach self-monitoring; dietary advice (low glycaemic index) and regular exercise", claims: ["OB-DIP-020"] },
-      { action: "Unwell woman with type 1 diabetes: test ketones urgently and treat ketoacidosis as an emergency with obstetric and medical teams", claims: ["OB-DIP-020"] },
+      { action: "Refer to a joint diabetes and antenatal clinic promptly after diagnosis; teach self-monitoring; dietary advice (low glycaemic index) and regular exercise", claims: ["OB-DIP-001"] },
+      { action: "Unwell woman with type 1 diabetes: test ketones urgently and treat ketoacidosis as an emergency with obstetric and medical teams", claims: ["OB-DIP-001"] },
     ],
     firstLine: [
-      { action: "GDM with fasting glucose below 7 mmol/L: trial of diet and exercise for one to two weeks; add metformin if targets are not met; add insulin if still not met", claims: ["OB-DIP-020"] },
-      { action: "GDM with fasting glucose 7 mmol/L or above (or lower with macrosomia or polyhydramnios): insulin from the start, with or without metformin", claims: ["OB-DIP-020"] },
+      { action: "GDM with fasting glucose below 7 mmol/L: trial of diet and exercise for one to two weeks; add metformin if targets are not met; add insulin if still not met", claims: ["OB-DIP-001"] },
+      { action: "GDM with fasting glucose 7 mmol/L or above (consider it at 6.0 to 6.9 mmol/L with macrosomia or polyhydramnios): insulin from the start, with or without metformin", claims: ["OB-DIP-001"] },
     ],
     definitive: [
-      { action: "Pre-existing diabetes: pre-conception optimisation of HbA1c, folic acid 5 mg until 12 weeks, stop ACE inhibitors, angiotensin receptor blockers and statins, continue insulin and metformin, aspirin from 12 weeks to reduce pre-eclampsia risk", claims: ["OB-DIP-020"] },
-      { action: "Planned birth: by induction or caesarean section between 37 and 39 weeks for pre-existing diabetes; no later than about 41 weeks for uncomplicated GDM; glucose control in labour, with a variable-rate insulin infusion if needed", claims: ["OB-DIP-020"] },
+      { action: "Pre-existing diabetes: pre-conception optimisation of HbA1c, folic acid 5 mg until 12 weeks, stop ACE inhibitors, angiotensin receptor blockers and statins, continue insulin and metformin, aspirin from 12 weeks to reduce pre-eclampsia risk", claims: ["OB-DIP-001", "OB-DIP-020"] },
+      { action: "Planned birth: by induction or caesarean section between 37+0 and 38+6 weeks for uncomplicated type 1 or type 2 diabetes; by 40+6 weeks for GDM, offering induction or caesarean if not delivered; glucose control in labour, with intravenous dextrose and insulin if glucose is not kept between 4 and 7 mmol/L", claims: ["OB-DIP-001"] },
     ],
     escalation: [
-      { action: "After birth: feed the baby within 30 minutes and then frequently, with glucose checks; reduce insulin immediately to pre-pregnancy doses (or stop all treatment in GDM); fasting glucose at 6 to 13 weeks after GDM and annual HbA1c thereafter", claims: ["OB-DIP-020"] },
+      { action: "After birth: feed the baby within 30 minutes and then frequently, with blood glucose checks 2 to 4 hours after birth; reduce insulin immediately to pre-pregnancy doses (or stop all treatment in GDM); fasting glucose at 6 to 13 weeks after GDM and annual HbA1c thereafter", claims: ["OB-DIP-001", "OB-DIP-020"] },
     ],
   },
   reasoning: [
@@ -294,9 +294,10 @@ export const diabetesInPregnancyGestationalAndPreExisting: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng3, S.ukGuidance, S.textbook],
   claims: [
     { id: "OB-DIP-010", text: "Insulin resistance of pregnancy and its hormonal basis; placental transfer of glucose but not insulin; fetal hyperinsulinaemia causing macrosomia, polyhydramnios and neonatal hypoglycaemia; malformation risk with peri-conception hyperglycaemia; maternal complications; changing insulin requirements; continuous relation between glucose and outcome. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "OB-DIP-020", text: "Risk-factor-based OGTT at 24 to 28 weeks with diagnostic thresholds of fasting 5.6 and 2-hour 7.8 mmol/L; early testing after previous GDM; self-monitoring targets; stepwise treatment by fasting glucose with a 7 mmol/L threshold for immediate insulin; pre-conception care including folic acid 5 mg and stopping ACE inhibitors and statins; aspirin from 12 weeks; retinal screening; anomaly and growth scans; timing of birth; early neonatal feeding and glucose checks; stopping GDM treatment at birth and postnatal fasting glucose at 6 to 13 weeks with annual HbA1c. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "OB-DIP-001", text: "NICE NG3: preconception HbA1c target below 48 mmol/mol, avoid pregnancy above 86 mmol/mol; folic acid 5 mg daily until 12 weeks; stop statins, ACE inhibitors and ARBs; metformin may continue, other oral agents stopped; retinal and renal assessment. GDM: 75 g 2-hour OGTT at 24 to 28 weeks for risk factors (early self-monitoring or early OGTT after previous GDM); diagnose if fasting 5.6 mmol/L or more or 2-hour 7.8 mmol/L or more; joint diabetes antenatal clinic within 1 week; dietitian. Fasting below 7 mmol/L: diet and exercise, metformin if targets unmet in 1 to 2 weeks, then insulin; 7.0 or more: insulin immediately (consider at 6.0 to 6.9 with macrosomia or hydramnios). Targets below 5.3 fasting, 7.8 at 1 hour or 6.4 at 2 hours. HbA1c at booking in pre-existing diabetes; retinal assessment after booking and at 28 weeks; anomaly scan with fetal heart at 20 weeks; growth and liquor scans every 4 weeks from 28 to 36 weeks. Type 1: ketone strips, urgent admission to level 2 care for suspected DKA. Birth 37+0 to 38+6 in type 1 or 2, by 40+6 in GDM; dextrose and insulin in labour if glucose outside 4 to 7 mmol/L. Baby glucose 2 to 4 hours after birth. Reduce insulin immediately after birth; after GDM fasting glucose at 6 to 13 weeks (or HbA1c after 13 weeks), then annual HbA1c.", source: "nice-ng3", locator: "Recommendations 1.1.11, 1.1.18, 1.1.20, 1.1.21, 1.1.24, 1.1.25, 1.1.30, 1.1.32, 1.2.5 to 1.2.9, 1.2.16, 1.2.18 to 1.2.23, 1.3.5, 1.3.7, 1.3.21, 1.3.24, 1.3.25, 1.3.33, 1.3.34, 1.4.2, 1.4.4, 1.4.12, 1.5.3, 1.6.1, 1.6.11, 1.6.14", review: "unreviewed" },
+    { id: "OB-DIP-020", text: "Aspirin from 12 weeks for pre-eclampsia risk (see NG133); feeding the baby within 30 minutes; low glycaemic index dietary detail. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
