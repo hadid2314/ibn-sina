@@ -174,7 +174,7 @@ export const vasaPraevia: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Bleeding at membrane rupture with an abnormal fetal heart rate: emergency call, immediate (category 1) caesarean section; do not wait for tests", claims: ["OB-VP-020"] },
+      { action: "Bleeding at membrane rupture with an abnormal fetal heart rate: emergency call, immediate (category 1) caesarean section; do not wait for tests", claims: ["OB-VP-001", "OB-VP-020"] },
       { action: "Neonatal team present at birth with emergency uncrossmatched blood ready for immediate transfusion of the baby", claims: ["OB-VP-020"] },
     ],
     firstLine: [
@@ -182,8 +182,8 @@ export const vasaPraevia: TopicPage = {
       { action: "Antenatal corticosteroids in the early third trimester in anticipation of preterm birth; consider hospital admission from then, individualised to her risk of early labour", claims: ["OB-VP-020"] },
     ],
     definitive: [
-      { action: "Planned caesarean section before labour and before the membranes rupture, usually taught as around 34 to 36 weeks", claims: ["OB-VP-020"] },
-      { action: "Never perform artificial rupture of membranes when vasa praevia is known or suspected", claims: ["OB-VP-020"] },
+      { action: "Planned caesarean section before labour and before the membranes rupture, usually taught as around 34 to 36 weeks", claims: ["OB-VP-001", "OB-VP-020"] },
+      { action: "Never perform artificial rupture of membranes when vasa praevia is known or suspected", claims: ["OB-VP-001", "OB-VP-020"] },
     ],
     escalation: [
       { action: "Preterm rupture of membranes, labour or bleeding in a woman with known vasa praevia: emergency caesarean", claims: ["OB-VP-020"] },
@@ -296,9 +296,10 @@ export const vasaPraevia: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.rcogVasaPraevia, S.ukGuidance, S.textbook],
   claims: [
     { id: "OB-VP-010", text: "Normal cord insertion and Wharton's jelly; velamentous insertion and accessory placental lobes; types 1 and 2 vasa praevia and risk factors; vessel rupture at membrane rupture; small fetoplacental blood volume and rapid fetal hypovolaemia; bradycardia and sinusoidal trace; contrast with maternal bleeding in praevia and abruption; better survival with antenatal diagnosis; placental findings after birth. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "OB-VP-001", text: "RCOG GTG 27b summary: vasa praevia means fetal vessels running through the free membranes, unprotected by placenta or cord, so they are likely to rupture in labour or at amniotomy, especially over or near the cervix (type I with a velamentous cord, type II joining a succenturiate or accessory lobe). Diagnosed in labour (pulsating vessels at the os, or dark-red bleeding with acute fetal compromise after membrane rupture), fetal mortality is at least 60% despite urgent caesarean; with antenatal ultrasound diagnosis and planned caesarean, survival over 95% is reported. Prevalence is about 1 in 1200 to 1 in 5000 pregnancies.", source: "rcog-gtg27b-vasa-praevia", locator: "Summary page", review: "unreviewed" },
     { id: "OB-VP-020", text: "Targeted (not universal) antenatal detection by transvaginal colour Doppler in women with risk factors, with third-trimester confirmation; antenatal corticosteroids and consideration of admission in the early third trimester; planned caesarean before labour at about 34 to 36 weeks; avoidance of amniotomy; immediate caesarean for bleeding with fetal compromise without waiting for tests of fetal haemoglobin; neonatal resuscitation with emergency blood. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

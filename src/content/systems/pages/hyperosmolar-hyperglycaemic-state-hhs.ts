@@ -19,7 +19,7 @@ export const hyperosmolarHyperglycaemicStateHhs: TopicPage = {
     beginner:
       "In some people with type 2 diabetes, usually older and often during another illness, blood sugar climbs very high over several days. The sugar spills into the urine and takes a great deal of water with it. The person dries out, the blood becomes thick and concentrated, and they grow confused and drowsy. Treatment is a drip to replace the fluid slowly and safely.",
     student:
-      "Hyperosmolar hyperglycaemic state (HHS) is a diabetic emergency, typically in older people with type 2 diabetes, developing over days. Defining features: marked hypovolaemia, glucose of 30 mmol/L or more, serum osmolality of 320 mosmol/kg or more, without significant ketonaemia (below 3 mmol/L) or acidosis (pH above 7.3, bicarbonate above 15 mmol/L). Treat with intravenous 0.9% sodium chloride and potassium replacement; start low-dose intravenous insulin only when glucose is no longer falling with fluids alone, or at once if ketones are significantly raised. Lower osmolality gradually, give prophylactic low molecular weight heparin, protect the feet and treat the precipitant. Mortality is higher than in diabetic ketoacidosis.",
+      "Hyperosmolar hyperglycaemic state (HHS) is a diabetic emergency, typically in older people with type 2 diabetes, developing over days. Defining features: marked hypovolaemia, glucose of 30 mmol/L or more, serum osmolality of 320 mosmol/kg or more, without significant ketonaemia (3 mmol/L or below) or acidosis (pH above 7.3, bicarbonate of 15 mmol/L or more). Treat with intravenous 0.9% sodium chloride and potassium replacement; start low-dose intravenous insulin only when glucose is no longer falling with fluids alone, or at once if ketones are significantly raised. Lower osmolality gradually, give prophylactic low molecular weight heparin, protect the feet and treat the precipitant. Mortality is higher than in diabetic ketoacidosis.",
     advanced:
       "Calculated osmolality (2 x sodium + glucose + urea) is used to track treatment. Measured sodium often rises as glucose falls, because water moves back into cells; this is expected and is not a reason to switch to hypotonic fluid provided osmolality is falling. Over-rapid correction risks cerebral oedema and osmotic demyelination, while under-treatment prolongs a pro-thrombotic state. Mixed pictures with ketoacidosis occur and are managed with early insulin.",
   },
@@ -66,7 +66,7 @@ export const hyperosmolarHyperglycaemicStateHhs: TopicPage = {
       from: [{ id: "relative", verb: "produces", type: "reveals" }],
       why: {
         beginner: "The sugar is far above the meter's range, but the blood is not acidic.",
-        student: "Glucose 30 mmol/L or more; ketones below 3 mmol/L, pH above 7.3 and bicarbonate above 15 mmol/L separate HHS from ketoacidosis.",
+        student: "Glucose 30 mmol/L or more; ketones of 3 mmol/L or below, pH above 7.3 and bicarbonate of 15 mmol/L or more separate HHS from ketoacidosis.",
       },
       claims: ["EN-HHS-010"],
     },
@@ -156,7 +156,7 @@ export const hyperosmolarHyperglycaemicStateHhs: TopicPage = {
       { text: "No deep sighing (Kussmaul) breathing and no ketotic breath", node: "glucose" },
     ],
     labs: [
-      { text: "Glucose 30 mmol/L or more; ketones below 3 mmol/L; pH above 7.3", node: "glucose" },
+      { text: "Glucose 30 mmol/L or more; ketones of 3 mmol/L or below; pH above 7.3", node: "glucose" },
       { text: "Osmolality 320 mosmol/kg or more; raised sodium, urea and creatinine", node: "osm", presents: ["electrolyte-abnormalities"] },
     ],
   },
@@ -166,38 +166,38 @@ export const hyperosmolarHyperglycaemicStateHhs: TopicPage = {
         test: "Capillary and laboratory glucose, blood ketones, venous blood gas",
         shows: {
           beginner: "How high the sugar is and whether the blood is acidic. In this condition it is not.",
-          student: "Marked hyperglycaemia with ketones below 3 mmol/L, pH above 7.3 and bicarbonate above 15 mmol/L. A raised lactate suggests sepsis or poor perfusion.",
+          student: "Marked hyperglycaemia with ketones of 3 mmol/L or below, pH above 7.3 and bicarbonate of 15 mmol/L or more. A raised lactate suggests sepsis or poor perfusion.",
         },
         node: "glucose",
-        claims: ["EN-HHS-020"],
+        claims: ["EN-HHS-001"],
       },
-      { test: "Urea and electrolytes with calculated osmolality (2 x sodium + glucose + urea)", shows: "Osmolality of 320 mosmol/kg or more, the baseline for tracking treatment, with acute kidney injury and the potassium level.", node: "osm", claims: ["EN-HHS-020"] },
+      { test: "Urea and electrolytes with calculated osmolality (2 x sodium + glucose + urea)", shows: "Osmolality of 320 mosmol/kg or more, the baseline for tracking treatment, with acute kidney injury and the potassium level.", node: "osm", claims: ["EN-HHS-001"] },
     ],
     confirmatory: [
-      { test: "Search for the precipitant: full blood count, C-reactive protein, cultures, chest X-ray, urinalysis, ECG and troponin", shows: "Infection, silent myocardial infarction or another trigger that needs its own treatment.", node: "trigger", claims: ["EN-HHS-020"] },
+      { test: "Search for the precipitant: full blood count, C-reactive protein, cultures, chest X-ray, urinalysis, ECG and troponin", shows: "Infection, silent myocardial infarction or another trigger that needs its own treatment.", node: "trigger", claims: ["EN-HHS-001", "EN-HHS-020"] },
     ],
     definitive: [
-      { test: "Serial glucose, sodium, potassium and osmolality (hourly at first), with fluid balance and conscious level", shows: "That osmolality is falling steadily and not too fast, and when insulin is needed.", node: "shift", claims: ["EN-HHS-020"] },
-      { test: "CT head if conscious level falls or focal signs appear during treatment", shows: "Stroke or cerebral oedema.", node: "shift", claims: ["EN-HHS-020"] },
+      { test: "Serial glucose, sodium, potassium and osmolality (hourly at first), with fluid balance and conscious level", shows: "That osmolality is falling steadily and not too fast, and when insulin is needed.", node: "shift", claims: ["EN-HHS-001"] },
+      { test: "CT head if conscious level falls or focal signs appear during treatment", shows: "Stroke or cerebral oedema.", node: "shift", claims: ["EN-HHS-001", "EN-HHS-020"] },
     ],
   },
   management: {
     immediate: [
-      { action: "ABCDE assessment, senior and diabetes team involvement, and intravenous 0.9% sodium chloride to restore circulating volume", claims: ["EN-HHS-020"] },
-      { action: "Replace potassium according to the measured level, with cardiac monitoring", claims: ["EN-HHS-020"] },
+      { action: "ABCDE assessment, senior and diabetes team involvement, and intravenous 0.9% sodium chloride to restore circulating volume", claims: ["EN-HHS-001"] },
+      { action: "Replace potassium according to the measured level, with cardiac monitoring", claims: ["EN-HHS-001"] },
     ],
     firstLine: [
-      { action: "Continue 0.9% sodium chloride, aiming for a gradual fall in glucose and osmolality; an initial rise in sodium is expected and is not on its own a reason to change fluid", claims: ["EN-HHS-020"] },
-      { action: "Hold insulin at first. Start a low-dose fixed-rate intravenous insulin infusion when glucose stops falling with fluids alone, or straight away if ketones are significantly raised", claims: ["EN-HHS-020"] },
-      { action: "Prophylactic low molecular weight heparin unless contraindicated", claims: ["EN-HHS-020"] },
+      { action: "Continue 0.9% sodium chloride, aiming for a gradual fall in glucose and osmolality; an initial rise in sodium is expected and is not on its own a reason to change fluid", claims: ["EN-HHS-001"] },
+      { action: "Hold insulin at first. Start a low-dose fixed-rate intravenous insulin infusion when glucose stops falling with fluids alone, or straight away if ketones are significantly raised", claims: ["EN-HHS-001"] },
+      { action: "Prophylactic low molecular weight heparin unless contraindicated", claims: ["EN-HHS-001"] },
     ],
     definitive: [
-      { action: "Find and treat the precipitant: antibiotics for infection, review of steroids and diuretics, management of myocardial infarction or stroke", claims: ["EN-HHS-020"] },
-      { action: "Daily foot checks and heel protection; encourage eating and drinking as recovery allows; review long-term diabetes treatment with the diabetes team before discharge", claims: ["EN-HHS-020"] },
+      { action: "Find and treat the precipitant: antibiotics for infection, review of steroids and diuretics, management of myocardial infarction or stroke", claims: ["EN-HHS-001", "EN-HHS-020"] },
+      { action: "Daily foot checks and heel protection; encourage eating and drinking as recovery allows; review long-term diabetes treatment with the diabetes team before discharge", claims: ["EN-HHS-001"] },
     ],
     escalation: [
-      { action: "Critical care review for a very high osmolality, reduced conscious level, shock, severe electrolyte disturbance or serious comorbidity", claims: ["EN-HHS-020"] },
-      { action: "If osmolality is not falling despite adequate fluid balance, seek senior advice about a change to 0.45% sodium chloride", claims: ["EN-HHS-020"] },
+      { action: "Critical care review for a very high osmolality, reduced conscious level, shock, severe electrolyte disturbance or serious comorbidity", claims: ["EN-HHS-001"] },
+      { action: "If osmolality is not falling despite adequate fluid balance, seek senior advice about a change to 0.45% sodium chloride", claims: ["EN-HHS-001"] },
     ],
   },
   reasoning: [
@@ -303,7 +303,7 @@ export const hyperosmolarHyperglycaemicStateHhs: TopicPage = {
         },
         discriminate: "Charting glucose, sodium and osmolality hourly shows whether fluid alone is still working.",
         limits: "HHS is uncommon and affects frail people, so trial evidence is sparse and protocols are consensus-based.",
-        claims: ["EN-HHS-010", "EN-HHS-020"],
+        claims: ["EN-HHS-010", "EN-HHS-001"],
       },
       {
         question: "How fast is safe when correcting hyperosmolality?",
@@ -314,13 +314,14 @@ export const hyperosmolarHyperglycaemicStateHhs: TopicPage = {
         },
         discriminate: "Outcome data comparing rates of correction would refine the targets.",
         limits: "Targets are extrapolated from hypernatraemia and paediatric ketoacidosis; direct evidence in HHS is limited.",
-        claims: ["EN-HHS-020"],
+        claims: ["EN-HHS-001"],
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.jbdsHhs, S.ukGuidance, S.textbook],
   claims: [
     { id: "EN-HHS-010", text: "Relative insulin deficiency with suppressed ketogenesis, osmotic diuresis and free water loss, hyperosmolality and its effect on the brain, calculation of osmolality, defining biochemical features, precipitants, thrombotic risk, the expected rise in sodium during treatment, and the hazards of rapid correction. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "EN-HHS-020", text: "Diagnostic thresholds for glucose, osmolality, ketones and pH; initial investigations and the search for a precipitant; 0.9% sodium chloride as first treatment; potassium replacement; delayed low-dose insulin unless ketones are significantly raised; gradual correction with frequent monitoring; consideration of 0.45% sodium chloride; prophylactic low molecular weight heparin; foot protection; criteria for critical care. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "EN-HHS-001", text: "JBDS HHS (adults): diagnose clinically plus biochemistry, typically marked hypovolaemia, glucose 30 mmol/L or more, osmolality (2 x sodium + glucose + urea) 320 mOsm/kg or more, ketones 3.0 mmol/L or less, pH above 7.3 and bicarbonate 15 mmol/L or more; mixed DKA/HHS if ketones are above 3.0 with acidosis. Give 0.9% sodium chloride first (losses 100 to 220 mL/kg), replacing about half in 12 hours and the rest in the next 12; check osmolality hourly at first, aiming for a fall of 3 to 8 mOsm/kg/h, glucose falling no more than 5 mmol/L/h and sodium no more than 10 mmol/L in 24 hours; a sodium rise as glucose falls is expected. Switch to 0.45% sodium chloride only if osmolality stops falling despite adequate fluid. Start a fixed-rate insulin infusion at 0.05 units/kg/h only when glucose stops falling with fluid (at once if ketones are significant); add 5% or 10% glucose once below 14 mmol/L; target glucose 10 to 15 mmol/L in the first 24 hours. Potassium 40 mmol/L in fluids if 3.5 to 5.5, none if over 5.5, senior review if under 3.5 or 6.0 or more. Prophylactic LMWH for the whole admission unless contraindicated; daily foot checks; treat the precipitant; refer all cases to the diabetes team. Consider level 2 care for osmolality over 350, sodium over 160, pH below 7.1, GCS below 12, SpO2 below 92%, systolic BP below 90, pulse over 100 or under 60, low urine output, creatinine over 200 or AKI, hypothermia, or a vascular event. Resolution: osmolality below 300, urine output 0.5 mL/kg/h or more, cognition back to baseline, glucose below 15 mmol/L.", source: "jbds-hhs-2022", locator: "Sections 2 to 6 and table 2", review: "unreviewed" },
+    { id: "EN-HHS-020", text: "Imaging and cardiac tests in the search for a precipitant, CT head for neurological deterioration, specific precipitant management. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
