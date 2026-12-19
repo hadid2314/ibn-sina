@@ -177,7 +177,7 @@ export const leukaemia: TopicPage = {
   management: {
     immediate: [
       { action: "Suspected acute leukaemia: same-day discussion with haematology or the children's cancer centre and admission", claims: ["HAEM-LEUK-020"] },
-      { action: "Fever in a neutropenic patient: treat as neutropenic sepsis with immediate empirical broad-spectrum intravenous antibiotics, within one hour and before results are back", claims: ["HAEM-LEUK-020"] },
+      { action: "Fever in a neutropenic patient: treat as neutropenic sepsis with immediate empirical broad-spectrum intravenous antibiotics, within one hour and before results are back", claims: ["HAEM-LEUK-002", "HAEM-LEUK-020"] },
       { action: "Prevent tumour lysis with intravenous fluids and allopurinol or rasburicase; correct coagulopathy; transfuse red cells and platelets as needed", claims: ["HAEM-LEUK-020"] },
     ],
     firstLine: [
@@ -302,10 +302,11 @@ export const leukaemia: TopicPage = {
       },
     ],
   },
-  sources: [S.ng12, S.ukGuidance, S.textbook],
+  sources: [S.cg151, S.ng12, S.ukGuidance, S.textbook],
   claims: [
     { id: "HAEM-LEUK-010", text: "Normal haematopoiesis, clonal origin and maturation arrest, marrow failure and its three consequences, tissue infiltration, the clinical and film features of ALL, AML, CML and CLL, the Philadelphia chromosome and BCR-ABL1, acute promyelocytic leukaemia and DIC, tumour lysis and leucostasis, transformation of chronic leukaemias, and the outline of treatment-free remission in CML. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
     { id: "HAEM-LEUK-001", text: "NICE NG12 (updated April 2026): in adults with pallor, persistent fatigue, unexplained fever, unexplained persistent or recurrent infection, generalised lymphadenopathy, unexplained bruising, bleeding or petechiae, or hepatosplenomegaly, consider a very urgent (within 48 hours) full blood count. Refer children and young people for immediate specialist assessment if they have unexplained petechiae or hepatosplenomegaly, and offer a very urgent full blood count for pallor, persistent fatigue, unexplained fever, persistent infection, generalised lymphadenopathy, persistent or unexplained bone pain, or unexplained bruising or bleeding.", source: "nice-ng12", locator: "Recommendations 1.10.1 to 1.10.3", review: "unreviewed" },
+    { id: "HAEM-LEUK-002", text: "NICE CG151: suspect neutropenic sepsis in anyone having anticancer treatment who becomes unwell and refer immediately. Treat it as an acute medical emergency and offer empirical antibiotics immediately: piperacillin with tazobactam monotherapy, with no aminoglycoside and no empirical glycopeptide (even with a central line) unless there are specific indications, and do not remove the central line as part of initial management. Initial assessment: history, examination, full blood count, kidney and liver function with albumin, CRP, lactate and blood culture (plus a peripheral culture if there is a central line, and urinalysis in children under 5); no chest X-ray unless clinically indicated. Confirm the diagnosis when neutrophils are 0.5 x 10^9/L or lower with a temperature above 38 °C or other signs of sepsis. Assess risk within 24 hours with a validated score and consider outpatient antibiotics for low-risk patients. Offer adults expected to become significantly neutropenic on chemotherapy fluoroquinolone prophylaxis (ciprofloxacin is the licensed option; see MHRA fluoroquinolone warnings); do not routinely offer G-CSF for prevention. Give everyone on anticancer treatment written and oral information and 24-hour contact details.", source: "nice-cg151", locator: "Recommendations 1.1 to 1.5", review: "unreviewed" },
     { id: "HAEM-LEUK-020", text: "Marrow examination, flow cytometry and genetic testing, same-day haematology discussion, empirical intravenous antibiotics within one hour for suspected neutropenic sepsis, tumour lysis prevention with fluids and allopurinol or rasburicase, phased chemotherapy, tyrosine kinase inhibitors in CML, active monitoring in early CLL, stem cell transplantation, and immediate all-trans retinoic acid in suspected acute promyelocytic leukaemia. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

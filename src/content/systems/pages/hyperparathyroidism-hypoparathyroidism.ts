@@ -171,16 +171,16 @@ export const hyperparathyroidismHypoparathyroidism: TopicPage = {
           student: "Calcium and PTH read together give the diagnosis. Vitamin D deficiency and kidney disease point to secondary hyperparathyroidism; a low magnesium explains a low PTH.",
         },
         node: "highca",
-        claims: ["EN-PTH-020"],
+        claims: ["EN-PTH-001", "EN-PTH-020"],
       },
       { test: "ECG in significant hypercalcaemia or hypocalcaemia", shows: "A short QT interval with high calcium and a prolonged QT with low calcium.", node: "tetany", claims: ["EN-PTH-020"] },
     ],
     confirmatory: [
-      { test: "Urinary calcium excretion (calcium to creatinine clearance ratio)", shows: "A low value suggests familial hypocalciuric hypercalcaemia, which does not need surgery.", node: "highca", claims: ["EN-PTH-020"] },
-      { test: "DXA scan and renal tract imaging", shows: "Osteoporosis and stones or nephrocalcinosis: end-organ damage that favours surgery.", node: "endorgan", claims: ["EN-PTH-020"] },
+      { test: "Urinary calcium excretion (calcium to creatinine clearance ratio)", shows: "A low value suggests familial hypocalciuric hypercalcaemia, which does not need surgery.", node: "highca", claims: ["EN-PTH-001"] },
+      { test: "DXA scan and renal tract imaging", shows: "Osteoporosis and stones or nephrocalcinosis: end-organ damage that favours surgery.", node: "endorgan", claims: ["EN-PTH-001"] },
     ],
     definitive: [
-      { test: "Neck ultrasound and sestamibi scan once surgery is planned", shows: "Which gland is abnormal, to guide the operation. Imaging localises; it does not make the diagnosis.", node: "adenoma", claims: ["EN-PTH-020"] },
+      { test: "Neck ultrasound and sestamibi scan once surgery is planned", shows: "Which gland is abnormal, to guide the operation. Imaging localises; it does not make the diagnosis.", node: "adenoma", claims: ["EN-PTH-001"] },
     ],
   },
   management: {
@@ -189,15 +189,15 @@ export const hyperparathyroidismHypoparathyroidism: TopicPage = {
       { action: "Symptomatic hypocalcaemia (tetany, seizures, laryngospasm, long QT): intravenous calcium gluconate 10% given slowly with cardiac monitoring, then an infusion; correct low magnesium", claims: ["EN-PTH-020"] },
     ],
     firstLine: [
-      { action: "Primary hyperparathyroidism: refer for parathyroidectomy when there are symptoms, stones, osteoporosis or fragility fracture, or a markedly raised calcium", claims: ["EN-PTH-020"] },
-      { action: "If not for surgery: monitor calcium, renal function and bone density; keep well hydrated, replace vitamin D if deficient, avoid thiazides", claims: ["EN-PTH-020"] },
+      { action: "Primary hyperparathyroidism: refer for parathyroidectomy when there are symptoms, stones, osteoporosis or fragility fracture, or a calcium of 2.85 mmol/L or above; consider it for others", claims: ["EN-PTH-001"] },
+      { action: "If not for surgery: monitor calcium, renal function and bone density; keep well hydrated, replace vitamin D if deficient, avoid thiazides", claims: ["EN-PTH-001", "EN-PTH-020"] },
     ],
     definitive: [
       { action: "Hypoparathyroidism: oral calcium with an active vitamin D analogue (alfacalcidol or calcitriol), aiming for a calcium in the low-normal range", claims: ["EN-PTH-020"] },
       { action: "Secondary hyperparathyroidism: treat the cause (replace vitamin D; in kidney disease control phosphate and use active vitamin D under renal team guidance)", claims: ["EN-PTH-020"] },
     ],
     escalation: [
-      { action: "Cinacalcet to lower calcium when surgery is declined or unsuitable, and a bisphosphonate to reduce fracture risk", claims: ["EN-PTH-020"] },
+      { action: "Cinacalcet to lower calcium when surgery is declined or unsuitable, and a bisphosphonate to reduce fracture risk", claims: ["EN-PTH-001"] },
       { action: "After parathyroidectomy check calcium closely: a fall with tingling suggests hungry bone syndrome or hypoparathyroidism. Tertiary hyperparathyroidism is referred for surgery", claims: ["EN-PTH-020"] },
     ],
   },
@@ -319,9 +319,10 @@ export const hyperparathyroidismHypoparathyroidism: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng132, S.ukGuidance, S.textbook],
   claims: [
     { id: "EN-PTH-010", text: "Actions of PTH on bone, kidney and vitamin D; the calcium-sensing receptor; primary, secondary and tertiary hyperparathyroidism and their biochemistry; clinical effects of hypercalcaemia and end-organ damage; causes and biochemistry of hypoparathyroidism; neuromuscular features of hypocalcaemia; familial hypocalciuric hypercalcaemia, pseudohypoparathyroidism and the effect of low magnesium. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "EN-PTH-020", text: "Paired calcium and PTH with vitamin D, magnesium and renal function; urinary calcium excretion; DXA and renal imaging; localisation imaging only before surgery; indications for parathyroidectomy; monitoring and medical options when surgery is not done; emergency treatment of severe hypercalcaemia and of symptomatic hypocalcaemia; long-term calcium and active vitamin D in hypoparathyroidism; treatment of secondary and tertiary disease; post-operative calcium monitoring. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "EN-PTH-001", text: "NICE NG132: measure albumin-adjusted calcium for symptoms of hypercalcaemia, osteoporosis or fragility fracture, a renal stone or an incidental calcium of 2.6 mmol/L or above; do not measure ionised calcium; repeat a result of 2.6 or above (or 2.5 or above with features). Measure PTH with a concurrent calcium if calcium is 2.6 or above twice, or 2.5 or above twice with suspicion; seek specialist advice if PTH is above the midpoint of the reference range, or below the midpoint with calcium 2.6 or above; a PTH below the reference range points to another cause such as malignancy. In secondary care measure vitamin D and replace if needed, exclude familial hypocalciuric hypercalcaemia by urinary calcium excretion, and do eGFR, DXA of spine, radius and hip, and renal tract ultrasound. Refer for surgery if there are symptoms, end-organ disease (stones, fragility fracture, osteoporosis) or calcium of 2.85 mmol/L or above; consider it for others. Preoperative imaging is usually ultrasound then sestamibi; proceed with 4-gland exploration even if imaging finds no adenoma. Consider cinacalcet if surgery fails, is unsuitable or declined and calcium is 2.85 or above with symptoms or 3.0 or above; consider a bisphosphonate for fracture risk but not for the chronic hypercalcaemia.", source: "nice-ng132", locator: "Recommendations 1.1 to 1.5", review: "unreviewed" },
+    { id: "EN-PTH-020", text: "Magnesium and renal function alongside calcium; ECG; monitoring details when surgery is not done; emergency treatment of severe hypercalcaemia and of symptomatic hypocalcaemia; long-term calcium and active vitamin D in hypoparathyroidism; treatment of secondary and tertiary disease; post-operative calcium monitoring. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

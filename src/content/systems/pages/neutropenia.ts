@@ -158,12 +158,12 @@ export const neutropenia: TopicPage = {
           student: "Confirms and grades neutropenia and shows whether other lineages are affected. Antibiotics are not delayed for it.",
         },
         node: "count",
-        claims: ["HAEM-NEUT-020"],
+        claims: ["HAEM-NEUT-001"],
       },
-      { test: "Blood cultures (peripheral and from each line lumen), lactate, renal and liver function, C-reactive protein", shows: "Identifies the organism and the severity of sepsis.", node: "unchecked", claims: ["HAEM-NEUT-020"] },
+      { test: "Blood cultures (peripheral and from each line lumen), lactate, renal and liver function, C-reactive protein", shows: "Identifies the organism and the severity of sepsis.", node: "unchecked", claims: ["HAEM-NEUT-001"] },
     ],
     confirmatory: [
-      { test: "Directed tests: urine culture, chest radiograph, swabs, stool and respiratory viral tests as symptoms suggest", shows: "Looks for a focus, accepting that typical findings may be absent.", node: "muted", claims: ["HAEM-NEUT-020"] },
+      { test: "Directed tests: urine culture, chest radiograph, swabs, stool and respiratory viral tests as symptoms suggest", shows: "Looks for a focus, accepting that typical findings may be absent.", node: "muted", claims: ["HAEM-NEUT-001", "HAEM-NEUT-020"] },
     ],
     definitive: [
       { test: "Unexplained or persistent neutropenia: blood film, B12 and folate, HIV and hepatitis serology, autoimmune screen, medication review, bone marrow examination if other lineages are affected", shows: "The underlying cause outside the chemotherapy setting.", node: "cause", claims: ["HAEM-NEUT-020"] },
@@ -172,16 +172,16 @@ export const neutropenia: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Suspected neutropenic sepsis: treat as an emergency; cultures, then empirical intravenous piperacillin with tazobactam within one hour, without waiting for the count", claims: ["HAEM-NEUT-020"] },
+      { action: "Suspected neutropenic sepsis: treat as an emergency; cultures, then empirical intravenous piperacillin with tazobactam within one hour, without waiting for the count", claims: ["HAEM-NEUT-001", "HAEM-NEUT-020"] },
       { action: "Sepsis care alongside: oxygen if hypoxic, intravenous fluids, lactate, urine output, early senior and critical care review if shocked", claims: ["HAEM-NEUT-020"] },
     ],
     firstLine: [
-      { action: "Check penicillin allergy and local policy for the alternative; do not add an aminoglycoside or a glycopeptide routinely unless there is a specific indication", claims: ["HAEM-NEUT-020"] },
-      { action: "Review daily with culture results; assess risk of complications with a validated score, and step down to oral antibiotics or discharge those at low risk", claims: ["HAEM-NEUT-020"] },
+      { action: "Check penicillin allergy and local policy for the alternative; do not add an aminoglycoside or a glycopeptide routinely unless there is a specific indication", claims: ["HAEM-NEUT-001"] },
+      { action: "Review daily with culture results; assess risk of complications with a validated score, and step down to oral antibiotics or discharge those at low risk", claims: ["HAEM-NEUT-001"] },
     ],
     definitive: [
       { action: "Drug-induced agranulocytosis: stop the drug and do not re-challenge; clozapine requires registered blood monitoring", claims: ["HAEM-NEUT-020"] },
-      { action: "Prevention: written advice and a 24-hour contact number for everyone on chemotherapy; G-CSF or antibiotic prophylaxis for selected regimens", claims: ["HAEM-NEUT-020"] },
+      { action: "Prevention: written advice and a 24-hour contact number for everyone on chemotherapy; G-CSF or antibiotic prophylaxis for selected regimens", claims: ["HAEM-NEUT-001", "HAEM-NEUT-020"] },
     ],
     escalation: [
       { action: "Fever persisting beyond several days of antibiotics: discuss with microbiology and haematology, look for fungal infection and line infection, consider empirical antifungal treatment and line removal", claims: ["HAEM-NEUT-020"] },
@@ -294,9 +294,10 @@ export const neutropenia: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cg151, S.ukGuidance, S.textbook],
   claims: [
     { id: "HAEM-NEUT-010", text: "Neutrophil production, kinetics and function; causes of neutropenia by mechanism, including cytotoxic chemotherapy and idiosyncratic drug reactions; timing of the post-chemotherapy nadir; mucosal barrier injury and typical organisms; muted inflammatory signs; progression to septic shock; constitutional neutropenia and its genetic association. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "HAEM-NEUT-020", text: "Definition of neutropenic sepsis (neutrophils 0.5 x 10^9/L or lower with temperature above 38 °C or other signs of sepsis in a person having anticancer treatment); urgent blood count, cultures and lactate; empirical intravenous piperacillin with tazobactam within one hour without waiting for the count, with no routine aminoglycoside or glycopeptide; risk scoring and oral step-down for low-risk patients; work-up of unexplained neutropenia; stopping causative drugs and clozapine monitoring; patient information, G-CSF and antibiotic prophylaxis; investigation of persistent fever. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "HAEM-NEUT-001", text: "NICE CG151: suspect neutropenic sepsis in anyone having anticancer treatment who becomes unwell and refer immediately. Treat it as an acute medical emergency and offer empirical antibiotics immediately: piperacillin with tazobactam monotherapy, with no aminoglycoside and no empirical glycopeptide (even with a central line) unless there are specific indications, and do not remove the central line as part of initial management. Initial assessment: history, examination, full blood count, kidney and liver function with albumin, CRP, lactate and blood culture (plus a peripheral culture if there is a central line, and urinalysis in children under 5); no chest X-ray unless clinically indicated. Confirm the diagnosis when neutrophils are 0.5 x 10^9/L or lower with a temperature above 38 °C or other signs of sepsis. Assess risk within 24 hours with a validated score and consider outpatient antibiotics for low-risk patients. Offer adults expected to become significantly neutropenic on chemotherapy fluoroquinolone prophylaxis (ciprofloxacin is the licensed option; see MHRA fluoroquinolone warnings); do not routinely offer G-CSF for prevention. Give everyone on anticancer treatment written and oral information and 24-hour contact details.", source: "nice-cg151", locator: "Recommendations 1.1 to 1.5", review: "unreviewed" },
+    { id: "HAEM-NEUT-020", text: "Antibiotics within one hour (sepsis guidance); sepsis supportive care; work-up of unexplained neutropenia; stopping causative drugs and clozapine monitoring; investigation of persistent fever. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

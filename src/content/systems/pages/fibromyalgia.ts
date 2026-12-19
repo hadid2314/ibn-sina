@@ -34,7 +34,7 @@ export const fibromyalgia: TopicPage = {
     "The pain is real: the nervous system amplifies pain signals (central sensitisation).",
     "Exclude mimics once (inflammatory markers, thyroid, CK, calcium), then avoid repeated investigation.",
     "Explanation, graded exercise and psychological therapy are the core of management.",
-    "Avoid starting opioids; consider an antidepressant such as amitriptyline or duloxetine.",
+    "Do not start opioids, gabapentinoids, NSAIDs or paracetamol; consider an antidepressant such as amitriptyline or duloxetine.",
   ],
   mechanism: [
     {
@@ -159,7 +159,7 @@ export const fibromyalgia: TopicPage = {
           student: "Widespread pain with fatigue and sleep disturbance; look for synovitis, rash, weakness or neurological signs that suggest another diagnosis. Screen for depression and anxiety.",
         },
         node: "pain",
-        claims: ["MSK-FM-020"],
+        claims: ["MSK-FM-001"],
       },
       { test: "FBC, ESR, CRP, renal and liver function, calcium, CK, TSH, vitamin D", shows: "Excludes inflammatory, metabolic and muscle disease. Avoid repeated or extensive testing once normal.", node: "normal-tests", claims: ["MSK-FM-020"] },
     ],
@@ -172,17 +172,17 @@ export const fibromyalgia: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Give a clear diagnosis and explanation that the pain is real and caused by sensitised pain processing, not damage; agree shared goals", claims: ["MSK-FM-020"] },
+      { action: "Give a clear diagnosis and explanation that the pain is real and caused by sensitised pain processing, not damage; agree shared goals", claims: ["MSK-FM-001"] },
     ],
     firstLine: [
-      { action: "Graded, regular aerobic and strengthening exercise with pacing; sleep hygiene", claims: ["MSK-FM-020"] },
-      { action: "Psychological therapy such as cognitive behavioural therapy or acceptance and commitment therapy; treat coexisting depression or anxiety", claims: ["MSK-FM-020"] },
+      { action: "A supervised group exercise programme and staying physically active, with pacing; sleep hygiene", claims: ["MSK-FM-001", "MSK-FM-020"] },
+      { action: "Psychological therapy such as cognitive behavioural therapy or acceptance and commitment therapy; treat coexisting depression or anxiety", claims: ["MSK-FM-001", "MSK-FM-020"] },
     ],
     definitive: [
-      { action: "Consider an antidepressant (for example amitriptyline at night or duloxetine) after discussing benefits and harms; review effect", claims: ["MSK-FM-020"] },
+      { action: "Consider an antidepressant (for example amitriptyline at night or duloxetine) after discussing benefits and harms; review effect", claims: ["MSK-FM-001"] },
     ],
     escalation: [
-      { action: "Avoid starting opioids, gabapentinoids or long-term NSAIDs; plan careful reduction if already taking them. Refer to a multidisciplinary pain service if function remains poor", claims: ["MSK-FM-020"] },
+      { action: "Do not start opioids, gabapentinoids or other antiepileptics, NSAIDs, paracetamol, benzodiazepines, antipsychotics or trigger point injections; plan careful reduction if already taking them. Refer to a multidisciplinary pain service if function remains poor", claims: ["MSK-FM-001", "MSK-FM-020"] },
     ],
   },
   reasoning: [
@@ -290,9 +290,10 @@ export const fibromyalgia: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng193, S.ukGuidance, S.textbook],
   claims: [
     { id: "MSK-FM-010", text: "Biopsychosocial model of fibromyalgia: predisposing and precipitating factors, altered stress response and sleep (uncertain causal direction), central sensitisation and reduced descending serotonergic and noradrenergic inhibition, nociplastic pain, fear-avoidance and mood links (variable), clinical features and differentials, and research on small fibre neuropathy. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "MSK-FM-020", text: "Clinical diagnosis of chronic widespread pain after a limited set of tests to exclude mimics (FBC, ESR, CRP, renal and liver function, calcium, CK, TSH, vitamin D), avoiding repeated investigation; explanation and validation; graded exercise and pacing; psychological therapy (CBT or ACT); sleep hygiene; consider an antidepressant such as amitriptyline or duloxetine; avoid starting opioids, gabapentinoids or long-term NSAIDs; multidisciplinary pain service referral. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "MSK-FM-001", text: "NICE NG193 (chronic primary pain, pain for more than 3 months): offer a person-centred assessment of how the pain affects life and how life affects the pain, and agree a care and support plan; be sensitive when giving normal results. Offer a supervised group exercise programme and encourage staying active; consider acceptance and commitment therapy or CBT for pain; consider a single course of acupuncture in set conditions; do not offer biofeedback, TENS, ultrasound or interferential therapy. Consider an antidepressant (amitriptyline, citalopram, duloxetine, fluoxetine, paroxetine or sertraline) in adults after discussing benefits and harms. Do not start antiepileptics including gabapentinoids, antipsychotics, benzodiazepines, corticosteroid or local anaesthetic trigger point injections, ketamine, NSAIDs, opioids or paracetamol; if already taking them, review and agree a plan to continue or reduce safely.", source: "nice-ng193", locator: "Recommendations 1.1.1 to 1.1.23 and 1.2.1 to 1.2.11", review: "unreviewed" },
+    { id: "MSK-FM-020", text: "Diagnostic criteria for fibromyalgia and the limited set of tests to exclude mimics (FBC, ESR, CRP, renal and liver function, calcium, CK, TSH, vitamin D); sleep hygiene; treatment of coexisting depression or anxiety; multidisciplinary pain service referral. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

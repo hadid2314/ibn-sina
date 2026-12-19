@@ -161,15 +161,15 @@ export const hypercalcaemiaHypocalcaemia: TopicPage = {
         node: "level",
         claims: ["KID-CAL-020"],
       },
-      { test: "PTH", shows: "The branch point for both high and low calcium: appropriate or inappropriate for the calcium level.", node: "level", claims: ["KID-CAL-020"] },
+      { test: "PTH", shows: "The branch point for both high and low calcium: appropriate or inappropriate for the calcium level.", node: "level", claims: ["KID-CAL-001", "KID-CAL-020"] },
       { test: "ECG", shows: "QT interval and arrhythmia.", node: "heart", claims: ["KID-CAL-020"] },
     ],
     confirmatory: [
       { test: "If PTH is suppressed: chest radiograph, myeloma screen, vitamin D, serum ACE, thyroid function and further imaging for malignancy", shows: "The non-parathyroid cause.", node: "source", claims: ["KID-CAL-020"] },
-      { test: "If PTH is not suppressed: vitamin D and urinary calcium excretion", shows: "Separates primary hyperparathyroidism from familial hypocalciuric hypercalcaemia.", node: "source", claims: ["KID-CAL-020"] },
+      { test: "If PTH is not suppressed: vitamin D and urinary calcium excretion", shows: "Separates primary hyperparathyroidism from familial hypocalciuric hypercalcaemia.", node: "source", claims: ["KID-CAL-001", "KID-CAL-020"] },
     ],
     definitive: [
-      { test: "Parathyroid localisation (ultrasound and sestamibi scan) before surgery; bone density scan and renal imaging", shows: "The site of an adenoma for the surgeon, and end-organ damage that supports the decision to operate.", node: "stones", claims: ["KID-CAL-020"] },
+      { test: "Parathyroid localisation (ultrasound and sestamibi scan) before surgery; bone density scan and renal imaging", shows: "The site of an adenoma for the surgeon, and end-organ damage that supports the decision to operate.", node: "stones", claims: ["KID-CAL-001", "KID-CAL-020"] },
     ],
   },
   management: {
@@ -182,7 +182,7 @@ export const hypercalcaemiaHypocalcaemia: TopicPage = {
       { action: "Hypocalcaemia: correct magnesium, replace vitamin D, and give oral calcium", claims: ["KID-CAL-020"] },
     ],
     definitive: [
-      { action: "Primary hyperparathyroidism: parathyroidectomy for symptoms, end-organ damage or marked hypercalcaemia; otherwise monitoring", claims: ["KID-CAL-020"] },
+      { action: "Primary hyperparathyroidism: parathyroidectomy for symptoms, end-organ damage or calcium of 2.85 mmol/L or above; otherwise monitoring", claims: ["KID-CAL-001"] },
       { action: "Malignancy: treat the cancer; corticosteroids for hypercalcaemia of sarcoidosis, myeloma and lymphoma", claims: ["KID-CAL-020"] },
       { action: "Hypoparathyroidism: long-term activated vitamin D (alfacalcidol or calcitriol) with calcium", claims: ["KID-CAL-020"] },
     ],
@@ -295,9 +295,10 @@ export const hypercalcaemiaHypocalcaemia: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng132, S.ukGuidance, S.textbook],
   claims: [
     { id: "KID-CAL-010", text: "Calcium homeostasis by PTH and vitamin D, ionised and protein-bound calcium and the effect of pH, causes of hypercalcaemia and hypocalcaemia and their sorting by PTH, renal effects of hypercalcaemia and the dehydration cycle, neuromuscular and cardiac effects of high and low calcium, Chvostek and Trousseau signs, phosphate patterns, hypomagnesaemia and PTH, myeloma, familial hypocalciuric hypercalcaemia, and the evidence on surgery for symptomless primary hyperparathyroidism. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "KID-CAL-020", text: "Adjusted calcium with PTH as first tests and cause-directed further tests; emergency treatment of hypercalcaemia above 3.5 mmol/L or with significant symptoms using intravenous 0.9% sodium chloride followed by an intravenous bisphosphonate; stopping contributing medicines; indications for parathyroidectomy; corticosteroids, calcitonin and denosumab in selected cases; intravenous calcium gluconate with ECG monitoring for severe hypocalcaemia; magnesium, vitamin D and oral calcium replacement; activated vitamin D in hypoparathyroidism. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "KID-CAL-001", text: "NICE NG132: measure albumin-adjusted calcium for symptoms of hypercalcaemia, osteoporosis or fragility fracture, a renal stone or an incidental calcium of 2.6 mmol/L or above; do not measure ionised calcium; repeat a result of 2.6 or above (or 2.5 or above with features). Measure PTH with a concurrent calcium if calcium is 2.6 or above twice, or 2.5 or above twice with suspicion; seek specialist advice if PTH is above the midpoint of the reference range, or below the midpoint with calcium 2.6 or above; a PTH below the reference range points to another cause such as malignancy. In secondary care measure vitamin D and replace if needed, exclude familial hypocalciuric hypercalcaemia by urinary calcium excretion, and do eGFR, DXA of spine, radius and hip, and renal tract ultrasound. Refer for surgery if there are symptoms, end-organ disease (stones, fragility fracture, osteoporosis) or calcium of 2.85 mmol/L or above; consider it for others. Preoperative imaging is usually ultrasound then sestamibi; proceed with 4-gland exploration even if imaging finds no adenoma. Consider cinacalcet if surgery fails, is unsuitable or declined and calcium is 2.85 or above with symptoms or 3.0 or above; consider a bisphosphonate for fracture risk but not for the chronic hypercalcaemia.", source: "nice-ng132", locator: "Recommendations 1.1 to 1.5", review: "unreviewed" },
+    { id: "KID-CAL-020", text: "Cause-directed further tests when PTH is suppressed; emergency treatment of hypercalcaemia above 3.5 mmol/L or with significant symptoms using intravenous 0.9% sodium chloride followed by an intravenous bisphosphonate; stopping contributing medicines; corticosteroids, calcitonin and denosumab in selected cases; intravenous calcium gluconate with ECG monitoring for severe hypocalcaemia; magnesium, vitamin D and oral calcium replacement; activated vitamin D in hypoparathyroidism. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

@@ -175,12 +175,12 @@ export const cowMilkProteinAllergy: TopicPage = {
           student: "Timing after ingestion, reproducibility, organ systems involved, feeding history, atopy in the child and family, and growth. This separates IgE-mediated from non-IgE-mediated disease and decides the next test.",
         },
         node: "tolerance",
-        claims: ["PAED-CMPA-020"],
+        claims: ["PAED-CMPA-001"],
       },
     ],
     confirmatory: [
-      { test: "Skin-prick test or serum specific IgE to cow's milk (suspected IgE-mediated disease)", shows: "Sensitisation that supports the diagnosis when the history fits. A positive test alone is not allergy, and the tests are not useful in non-IgE disease.", node: "tests", claims: ["PAED-CMPA-020"] },
-      { test: "Trial of strict cow milk protein exclusion for a few weeks, then reintroduction (suspected non-IgE disease)", shows: "Symptoms settle on exclusion and return on reintroduction. Without the reintroduction step many infants are labelled allergic unnecessarily.", node: "delayed", claims: ["PAED-CMPA-020"] },
+      { test: "Skin-prick test or serum specific IgE to cow's milk (suspected IgE-mediated disease)", shows: "Sensitisation that supports the diagnosis when the history fits. A positive test alone is not allergy, and the tests are not useful in non-IgE disease.", node: "tests", claims: ["PAED-CMPA-001"] },
+      { test: "Trial of strict cow milk protein exclusion for 2 to 6 weeks, then reintroduction (suspected non-IgE disease)", shows: "Symptoms settle on exclusion and return on reintroduction. Without the reintroduction step many infants are labelled allergic unnecessarily.", node: "delayed", claims: ["PAED-CMPA-001"] },
     ],
     definitive: [
       { test: "Supervised oral food challenge in a specialist allergy service", shows: "The reference test when the diagnosis is uncertain or to prove tolerance in IgE-mediated disease, done where anaphylaxis can be treated.", node: "ige", claims: ["PAED-CMPA-020"] },
@@ -189,18 +189,18 @@ export const cowMilkProteinAllergy: TopicPage = {
   management: {
     immediate: [
       { action: "Anaphylaxis: call for help, intramuscular adrenaline into the anterolateral thigh, airway and breathing support, then admit and refer to allergy services", claims: ["PAED-CMPA-020"] },
-      { action: "Stop the suspected feed while the infant is assessed; do not change repeatedly between standard formulas", claims: ["PAED-CMPA-020"] },
+      { action: "Stop the suspected feed while the infant is assessed; do not change repeatedly between standard formulas", claims: ["PAED-CMPA-001", "PAED-CMPA-020"] },
     ],
     firstLine: [
-      { action: "Breastfed infant: continue breastfeeding; mother excludes cow milk protein from her own diet and takes calcium and vitamin D supplements", claims: ["PAED-CMPA-020"] },
-      { action: "Formula-fed infant: extensively hydrolysed formula; dietitian referral to keep the diet nutritionally complete, including milk-free weaning", claims: ["PAED-CMPA-020"] },
+      { action: "Breastfed infant: continue breastfeeding; mother excludes cow milk protein from her own diet and takes calcium and vitamin D supplements", claims: ["PAED-CMPA-001", "PAED-CMPA-020"] },
+      { action: "Formula-fed infant: extensively hydrolysed formula; dietitian referral to keep the diet nutritionally complete, including milk-free weaning", claims: ["PAED-CMPA-001", "PAED-CMPA-020"] },
     ],
     definitive: [
       { action: "Planned reintroduction after a period of exclusion using the milk ladder (baked milk first, fresh milk last): at home in mild non-IgE disease, under specialist supervision in IgE-mediated disease", claims: ["PAED-CMPA-020"] },
     ],
     escalation: [
       { action: "Amino acid formula if symptoms persist on extensively hydrolysed formula, or from the start in anaphylaxis or severe disease with faltering growth", claims: ["PAED-CMPA-020"] },
-      { action: "Refer to secondary care for IgE-mediated disease, any severe or acute systemic reaction, faltering growth, multiple food allergies, or no response to exclusion", claims: ["PAED-CMPA-020"] },
+      { action: "Refer to secondary care for IgE-mediated disease, any severe or acute systemic reaction, faltering growth, multiple food allergies, or no response to exclusion", claims: ["PAED-CMPA-001", "PAED-CMPA-020"] },
     ],
   },
   reasoning: [
@@ -309,9 +309,10 @@ export const cowMilkProteinAllergy: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cg116, S.ukGuidance, S.textbook],
   claims: [
     { id: "PAED-CMPA-010", text: "Oral tolerance and its failure; IgE-mediated (mast cell, immediate) and non-IgE-mediated (T cell, delayed) mechanisms of cow milk protein allergy and their clinical features; allergic proctocolitis and enterocolitis; anaphylaxis; faltering growth and iron deficiency; distinction from lactose intolerance; cross-reactivity of other mammalian milks; baked milk tolerance; the dual allergen exposure hypothesis. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "PAED-CMPA-020", text: "Allergy-focused history; skin-prick test or specific IgE for suspected IgE-mediated disease; exclusion for a few weeks then reintroduction for suspected non-IgE disease; supervised oral food challenge; intramuscular adrenaline for anaphylaxis; maternal cow milk exclusion with calcium and vitamin D while breastfeeding; extensively hydrolysed formula first, amino acid formula for severe disease or failure; dietitian input; milk ladder reintroduction at home in mild non-IgE disease and under supervision in IgE-mediated disease; referral criteria. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "PAED-CMPA-001", text: "NICE CG116: take an allergy-focused clinical history (atopy, family history, feeding history, timing and reproducibility of reactions, maternal diet if breastfed) and examine for growth and malnutrition before any testing. If IgE-mediated allergy is suspected, offer a skin prick test and/or specific IgE blood test, done only by competent staff and skin prick only where anaphylaxis can be managed; do not use atopy patch tests or oral food challenges in primary care. If non-IgE-mediated allergy is suspected, trial elimination of the allergen, normally for 2 to 6 weeks, then reintroduce, with dietitian advice. For suspected cows' milk allergy, offer food avoidance advice to breastfeeding mothers and advice on the most appropriate hypoallergenic formula for formula-fed babies. Refer to secondary or specialist care for faltering growth with gastrointestinal symptoms, no response to single-allergen elimination, acute systemic or severe delayed reactions, confirmed IgE-mediated allergy with asthma, significant eczema with suspected multiple allergies, persisting parental suspicion, or strong suspicion despite negative tests. Do not use vega testing, applied kinesiology, hair analysis or serum-specific IgG.", source: "nice-cg116", locator: "Recommendations 1.1.1 to 1.1.19", review: "unreviewed" },
+    { id: "PAED-CMPA-020", text: "Stopping repeated formula changes; intramuscular adrenaline for anaphylaxis; maternal calcium and vitamin D while breastfeeding; extensively hydrolysed formula first, amino acid formula for severe disease or failure; supervised oral food challenge; milk ladder reintroduction at home in mild non-IgE disease and under supervision in IgE-mediated disease. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
