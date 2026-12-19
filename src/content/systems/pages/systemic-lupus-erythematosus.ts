@@ -170,7 +170,7 @@ export const systemicLupusErythematosus: TopicPage = {
           student: "Cytopenias, raised ESR with normal CRP, and silent renal disease. Every patient with suspected or known lupus has urine tested.",
         },
         node: "bloods",
-        claims: ["MSK-SLE-001"],
+        claims: ["MSK-SLE-001", "MSK-SLE-020"],
       },
       { test: "ANA", shows: "Positive in nearly all; a negative ANA makes SLE unlikely, but a positive ANA alone is common in healthy people.", node: "autoab", claims: ["MSK-SLE-001", "MSK-SLE-020"] },
     ],

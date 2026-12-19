@@ -154,7 +154,7 @@ export const polymyositisAndDermatomyositis: TopicPage = {
           student: "Raised CK supports myositis; thyroid function excludes hypothyroid myopathy; ECG and troponin look for cardiac involvement. Raised ALT may be muscle, not liver.",
         },
         node: "ck",
-        claims: ["MSK-MYO-020"],
+        claims: ["MSK-MYO-002", "MSK-MYO-020"],
       },
     ],
     confirmatory: [
@@ -162,7 +162,7 @@ export const polymyositisAndDermatomyositis: TopicPage = {
       { test: "Muscle (or skin) biopsy", shows: "Perifascicular atrophy and perivascular inflammation in dermatomyositis; endomysial CD8 T cells in polymyositis; excludes mimics such as inclusion body myositis.", node: "immune", claims: ["MSK-MYO-020"] },
     ],
     definitive: [
-      { test: "Malignancy screen (examination, CT of chest, abdomen and pelvis, and age and sex-appropriate tests) and lung assessment (pulmonary function, HRCT), swallowing assessment", shows: "Detects associated cancer, ILD and aspiration risk, which change prognosis and treatment.", node: "cancer", claims: ["MSK-MYO-020"] },
+      { test: "Malignancy screen (examination, CT of chest, abdomen and pelvis, and age and sex-appropriate tests) and lung assessment (pulmonary function, HRCT), swallowing assessment", shows: "Detects associated cancer, ILD and aspiration risk, which change prognosis and treatment.", node: "cancer", claims: ["MSK-MYO-002", "MSK-MYO-020"] },
     ],
   },
   management: {
@@ -170,15 +170,15 @@ export const polymyositisAndDermatomyositis: TopicPage = {
       { action: "Dysphagia, respiratory muscle weakness, rapidly progressive ILD or myocarditis: admit; swallow assessment, monitor respiratory function, high-dose (often intravenous) corticosteroids and specialist immunosuppression", claims: ["MSK-MYO-001", "MSK-MYO-020"] },
     ],
     firstLine: [
-      { action: "Corticosteroids to induce remission, with bone protection and monitoring for steroid side effects", claims: ["MSK-MYO-020"] },
-      { action: "Physiotherapy to maintain strength and function; sun protection for skin disease", claims: ["MSK-MYO-020"] },
+      { action: "Corticosteroids to induce remission, with bone protection and monitoring for steroid side effects", claims: ["MSK-MYO-002"] },
+      { action: "Physiotherapy to maintain strength and function; sun protection for skin disease", claims: ["MSK-MYO-002", "MSK-MYO-020"] },
     ],
     definitive: [
-      { action: "Early steroid-sparing agent: methotrexate, azathioprine or mycophenolate (mycophenolate often favoured with ILD); hydroxychloroquine for skin disease", claims: ["MSK-MYO-020"] },
+      { action: "Early steroid-sparing agent: methotrexate, azathioprine or mycophenolate (mycophenolate often favoured with ILD); hydroxychloroquine for skin disease", claims: ["MSK-MYO-002", "MSK-MYO-020"] },
       { action: "Treat any associated cancer, which may improve the myositis", claims: ["MSK-MYO-020"] },
     ],
     escalation: [
-      { action: "Refractory disease: intravenous immunoglobulin, rituximab or cyclophosphamide under specialist care; reconsider the diagnosis (inclusion body myositis, necrotising myopathy, steroid myopathy)", claims: ["MSK-MYO-020"] },
+      { action: "Refractory disease: intravenous immunoglobulin, rituximab or cyclophosphamide under specialist care; reconsider the diagnosis (inclusion body myositis, necrotising myopathy, steroid myopathy)", claims: ["MSK-MYO-002", "MSK-MYO-020"] },
     ],
   },
   reasoning: [
@@ -286,10 +286,11 @@ export const polymyositisAndDermatomyositis: TopicPage = {
       },
     ],
   },
-  sources: [S.ng127, S.ukGuidance, S.textbook],
+  sources: [S.bsrIim2022, S.ng127, S.ukGuidance, S.textbook],
   claims: [
     { id: "MSK-MYO-010", text: "Pathology of dermatomyositis (complement-mediated capillary injury, perifascicular atrophy, interferon signature) and polymyositis (CD8 T cells, MHC class I); clinical features including proximal weakness, heliotrope rash, Gottron papules, mechanic's hands; extramuscular features (ILD, dysphagia, myocarditis); antibody associations (anti-Jo-1, anti-Mi-2, anti-TIF1-gamma, anti-MDA5, anti-HMGCR, anti-SRP); cancer association; inclusion body myositis and necrotising myopathy as mimics; steroid myopathy. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
     { id: "MSK-MYO-001", text: "NICE NG127: for adults with slowly progressive limb or neck weakness, or progressive slurred speech, refer for neuromuscular assessment; refer urgently if there is any swallowing impairment and immediately if there is breathlessness at rest or when lying flat.", source: "nice-ng127", locator: "Recommendations 1.7.5, 1.13.2", review: "unreviewed" },
+    { id: "MSK-MYO-002", text: "BSR idiopathic inflammatory myopathy (adults and children): test for myositis autoantibodies; use high-dose glucocorticoids to induce remission, tapering by response (usually from about 6 weeks), with DMARDs to control inflammation and reduce steroid burden (in children, high-dose glucocorticoid with methotrexate first line). Consider IVIG for severe or refractory muscle or skin disease, and rituximab or cyclophosphamide for refractory disease (in England under NHS England rules with a specialist centre). Screen high-risk adults for ILD and assess lung function routinely in children; manage ILD with respiratory specialists. Assess bone health in adults regardless of steroid use. Consider cancer risk in all adults, screening especially with older age, male sex, dysphagia, skin necrosis, rapid onset, resistance to treatment, anti-TIF1-gamma or anti-NXP2, or no myositis-specific antibody. Exercise is safe and helps; specialist physiotherapy and occupational therapy. Juvenile disease is managed by paediatric specialists.", source: "bsr-iim-2022", locator: "Recommendations (treatment, ILD, bone health, children, autoantibodies, cancer)", review: "unreviewed" },
     { id: "MSK-MYO-020", text: "CK, thyroid function, inflammatory markers, ANA and myositis antibodies, ECG; MRI and EMG; muscle biopsy; malignancy screening with cross-sectional imaging; lung function, HRCT and swallow assessment; corticosteroids with bone protection plus early methotrexate, azathioprine or mycophenolate; physiotherapy; IVIG, rituximab or cyclophosphamide for refractory or severe disease; admission for dysphagia, respiratory weakness, rapidly progressive ILD or myocarditis. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

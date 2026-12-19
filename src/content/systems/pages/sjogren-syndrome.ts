@@ -161,32 +161,32 @@ export const sjogrenSyndrome: TopicPage = {
           student: "Anti-Ro and anti-La support the diagnosis but are absent in a proportion; mild cytopenias and high IgG are common.",
         },
         node: "labs",
-        claims: ["MSK-SJO-020"],
+        claims: ["MSK-SJO-002", "MSK-SJO-020"],
       },
       { test: "Schirmer test and ocular surface staining", shows: "Reduced tear production and damaged corneal and conjunctival epithelium.", node: "sicca", claims: ["MSK-SJO-020"] },
     ],
     confirmatory: [
-      { test: "Minor salivary gland (lip) biopsy", shows: "Focal lymphocytic sialadenitis; useful when antibodies are negative.", node: "infiltrate", claims: ["MSK-SJO-020"] },
-      { test: "Salivary gland ultrasound", shows: "Characteristic inhomogeneous gland structure; also assesses swelling.", node: "infiltrate", claims: ["MSK-SJO-020"] },
+      { test: "Minor salivary gland (lip) biopsy", shows: "Focal lymphocytic sialadenitis; useful when antibodies are negative.", node: "infiltrate", claims: ["MSK-SJO-002", "MSK-SJO-020"] },
+      { test: "Salivary gland ultrasound", shows: "Characteristic inhomogeneous gland structure; also assesses swelling.", node: "infiltrate", claims: ["MSK-SJO-002"] },
     ],
     definitive: [
-      { test: "Biopsy of a persistent gland swelling or lymph node, with protein electrophoresis, complement and cryoglobulins", shows: "Excludes lymphoma when warning features are present.", node: "lymphoma", claims: ["MSK-SJO-020"] },
+      { test: "Biopsy of a persistent gland swelling or lymph node, with protein electrophoresis, complement and cryoglobulins", shows: "Excludes lymphoma when warning features are present.", node: "lymphoma", claims: ["MSK-SJO-002", "MSK-SJO-020"] },
     ],
   },
   management: {
     immediate: [
-      { action: "New persistent parotid swelling, lymphadenopathy or B symptoms: urgent assessment for lymphoma", claims: ["MSK-SJO-020"] },
+      { action: "New persistent parotid swelling, lymphadenopathy or B symptoms: urgent assessment for lymphoma", claims: ["MSK-SJO-002"] },
     ],
     firstLine: [
-      { action: "Artificial tears and lubricating ointments; saliva substitutes, sugar-free gum or lozenges, frequent sips of water", claims: ["MSK-SJO-001", "MSK-SJO-020"] },
-      { action: "Regular dental review with fluoride; treat oral candidiasis; avoid drugs with anticholinergic effects where possible", claims: ["MSK-SJO-020"] },
+      { action: "Artificial tears and lubricating ointments; saliva substitutes, sugar-free gum or lozenges, frequent sips of water", claims: ["MSK-SJO-001", "MSK-SJO-002"] },
+      { action: "Regular dental review with fluoride; treat oral candidiasis; avoid drugs with anticholinergic effects where possible", claims: ["MSK-SJO-002", "MSK-SJO-020"] },
     ],
     definitive: [
-      { action: "Pilocarpine for dryness if some gland function remains (watch for sweating and flushing); hydroxychloroquine for arthralgia and fatigue", claims: ["MSK-SJO-020"] },
-      { action: "Ophthalmology for persistent eye disease (for example punctal plugs or topical ciclosporin)", claims: ["MSK-SJO-001", "MSK-SJO-020"] },
+      { action: "Pilocarpine for dryness if some gland function remains (watch for sweating and flushing); hydroxychloroquine for arthralgia and fatigue", claims: ["MSK-SJO-002", "MSK-SJO-020"] },
+      { action: "Ophthalmology for persistent eye disease (for example punctal plugs or topical ciclosporin)", claims: ["MSK-SJO-001", "MSK-SJO-002", "MSK-SJO-020"] },
     ],
     escalation: [
-      { action: "Major organ involvement (lung, kidney, nerve, vasculitis): corticosteroids and immunosuppression, including rituximab, under specialist care; pregnancy with anti-Ro needs fetal heart monitoring", claims: ["MSK-SJO-020"] },
+      { action: "Major organ involvement (lung, kidney, nerve, vasculitis): corticosteroids and immunosuppression, including rituximab, under specialist care; pregnancy with anti-Ro needs fetal heart monitoring", claims: ["MSK-SJO-002", "MSK-SJO-020"] },
     ],
   },
   reasoning: [
@@ -295,10 +295,11 @@ export const sjogrenSyndrome: TopicPage = {
       },
     ],
   },
-  sources: [S.cksDryEye, S.ukGuidance, S.textbook],
+  sources: [S.bsrSjogren2024, S.cksDryEye, S.ukGuidance, S.textbook],
   claims: [
     { id: "MSK-SJO-010", text: "Lymphocytic infiltration of exocrine glands in Sjogren syndrome; primary and secondary forms; sicca features and their consequences (caries, candidiasis, corneal damage); B-cell hyperactivity with anti-Ro, anti-La, rheumatoid factor and hypergammaglobulinaemia; extraglandular features (interstitial lung disease, renal tubular acidosis, neuropathy, vasculitis); MALT lymphoma risk and warning features; anti-Ro and congenital heart block; proposed role of anti-M3 antibodies. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
     { id: "MSK-SJO-001", text: "Dry eye disease (CKS): causes include Meibomian gland dysfunction, blepharitis, ageing, primary or secondary Sjögren syndrome, rosacea, contact lenses, long-term eye drops and systemic medicines. Manage with lid hygiene and warm compresses where relevant, environmental changes, reducing contributory drugs, treating associated conditions and tear substitutes. Refer same day to ophthalmology for red flags, urgently for a suspected serious cause or complication, and routinely for an uncertain diagnosis, a suspected systemic condition such as Sjögren syndrome, abnormal lid anatomy, or symptoms not responding after 4 to 12 weeks.", source: "nice-cks-dry-eye-disease", locator: "Summary", review: "unreviewed" },
+    { id: "MSK-SJO-002", text: "BSR Sjögren disease: do not measure ANA without clinical indicators; salivary gland ultrasound supports the diagnosis, and a minor labial salivary gland biopsy is considered when clinical and serological features are not enough. Investigate early any new salivary gland swelling or symptoms suggesting lymphoma. For dry eyes: preservative-free lubricating drops (2 to 3 hourly) and a heated lid compress for 10 minutes daily; serum, steroid or ciclosporin drops and punctal plugs under ophthalmic supervision. For dry mouth: saliva substitutes, fluoride toothpaste, proactive dental care and xylitol products. Consider pilocarpine (5 mg once daily rising to 3 or 4 times daily) if some gland function remains. Consider hydroxychloroquine for 6 to 12 months for significant fatigue and systemic symptoms or hypergammaglobulinaemia; routine steroids, immunosuppressants, biologics and IVIG are kept for specific systemic complications. Low-dose aspirin in high-risk pregnancy; refer urgently if congenital heart block is detected.", source: "bsr-sjogren-2024", locator: "Recommendation statements, questions 1 to 18", review: "unreviewed" },
     { id: "MSK-SJO-020", text: "Antibody testing (ANA, anti-Ro, anti-La, rheumatoid factor), immunoglobulins and inflammatory markers; Schirmer test; lip biopsy when antibodies are negative; salivary ultrasound; assessment for lymphoma when glands stay swollen; artificial tears, saliva substitutes and dental care; pilocarpine for residual function; hydroxychloroquine for arthralgia and fatigue; specialist immunosuppression for organ disease; fetal heart monitoring with anti-Ro in pregnancy. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
