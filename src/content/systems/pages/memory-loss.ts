@@ -175,34 +175,34 @@ export const memoryLoss: TopicPage = {
           student: "Establishes time course and domains affected, screens for delirium and depression, and looks for focal signs and parkinsonism.",
         },
         node: "encode",
-        claims: ["NEP-MEM-020"],
+        claims: ["NEP-MEM-001"],
       },
-      { test: "Bloods: full blood count, renal, liver and thyroid function, calcium, glucose or HbA1c, B12 and folate", shows: "Reversible and contributing causes.", node: "bloods", claims: ["NEP-MEM-020"] },
+      { test: "Bloods: full blood count, renal, liver and thyroid function, calcium, glucose or HbA1c, B12 and folate", shows: "Reversible and contributing causes.", node: "bloods", claims: ["NEP-MEM-001"] },
       { test: "Medication review for anticholinergic and sedative burden", shows: "Drug contributions to poor memory.", node: "reversible", claims: ["NEP-MEM-020"] },
     ],
     confirmatory: [
-      { test: "Specialist memory assessment with detailed cognitive testing", shows: "Diagnosis and subtype of dementia or mild cognitive impairment.", node: "degeneration", claims: ["NEP-MEM-020"] },
-      { test: "CT or MRI brain", shows: "Atrophy pattern, vascular disease, and structural causes such as tumour, subdural haematoma or hydrocephalus.", node: "degeneration", claims: ["NEP-MEM-020"] },
+      { test: "Specialist memory assessment with detailed cognitive testing", shows: "Diagnosis and subtype of dementia or mild cognitive impairment.", node: "degeneration", claims: ["NEP-MEM-001", "NEP-MEM-020"] },
+      { test: "CT or MRI brain", shows: "Atrophy pattern, vascular disease, and structural causes such as tumour, subdural haematoma or hydrocephalus.", node: "degeneration", claims: ["NEP-MEM-001", "NEP-MEM-020"] },
     ],
     definitive: [
-      { test: "Specialist tests where subtype is uncertain (for example functional imaging or CSF markers)", shows: "Support for Alzheimer's disease or dementia with Lewy bodies when the diagnosis remains unclear.", node: "degeneration", claims: ["NEP-MEM-020"] },
+      { test: "Specialist tests where subtype is uncertain (for example functional imaging or CSF markers)", shows: "Support for Alzheimer's disease or dementia with Lewy bodies when the diagnosis remains unclear.", node: "degeneration", claims: ["NEP-MEM-001", "NEP-MEM-020"] },
     ],
   },
   management: {
     immediate: [
-      { action: "Acute confusion or rapid change: treat as delirium and find the cause; same-day imaging if head injury, anticoagulation or focal signs", claims: ["NEP-MEM-020"] },
+      { action: "Acute confusion or rapid change: treat as delirium and find the cause; same-day imaging if head injury, anticoagulation or focal signs", claims: ["NEP-MEM-002", "NEP-MEM-020"] },
       { action: "Suspected Wernicke encephalopathy: give parenteral thiamine without delay, before glucose where possible", claims: ["NEP-MEM-020"] },
     ],
     firstLine: [
-      { action: "Correct reversible causes: replace B12, treat thyroid disease, reduce anticholinergic and sedative medicines, treat depression", claims: ["NEP-MEM-020"] },
-      { action: "Refer to a memory assessment service when dementia is suspected after initial assessment", claims: ["NEP-MEM-020"] },
+      { action: "Correct reversible causes: replace B12, treat thyroid disease, reduce anticholinergic and sedative medicines, treat depression", claims: ["NEP-MEM-001", "NEP-MEM-020"] },
+      { action: "Refer to a memory assessment service when dementia is suspected after initial assessment", claims: ["NEP-MEM-001"] },
     ],
     definitive: [
-      { action: "Alzheimer's disease: specialist-initiated acetylcholinesterase inhibitor (donepezil, rivastigmine or galantamine) for mild to moderate disease; memantine for moderate to severe disease or when these are unsuitable", claims: ["NEP-MEM-020"] },
-      { action: "Non-drug care: cognitive stimulation, carer support, occupational therapy, advance care planning and lasting power of attorney while capacity allows", claims: ["NEP-MEM-020"] },
+      { action: "Alzheimer's disease: specialist-initiated acetylcholinesterase inhibitor (donepezil, rivastigmine or galantamine) for mild to moderate disease; memantine for moderate to severe disease or when these are unsuitable", claims: ["NEP-MEM-001", "NEP-MEM-020"] },
+      { action: "Non-drug care: cognitive stimulation, carer support, occupational therapy, advance care planning and lasting power of attorney while capacity allows", claims: ["NEP-MEM-001", "NEP-MEM-020"] },
     ],
     escalation: [
-      { action: "Rapidly progressive decline, young onset or focal signs: urgent neurology referral", claims: ["NEP-MEM-020"] },
+      { action: "Rapidly progressive decline, young onset or focal signs: urgent neurology referral", claims: ["NEP-MEM-001"] },
       { action: "Safety concerns: advise on driving and the duty to inform the licensing agency, social care assessment and safeguarding where needed", claims: ["NEP-MEM-020"] },
     ],
   },
@@ -312,9 +312,11 @@ export const memoryLoss: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cg103, S.ng97, S.ukGuidance, S.textbook],
   claims: [
     { id: "NEP-MEM-010", text: "Hippocampal and Papez circuit encoding and consolidation (Ribot gradient); Alzheimer pathology starting in the entorhinal cortex with cholinergic loss; causes of reversible cognitive impairment; depression versus dementia features; Wernicke encephalopathy and Korsakoff syndrome; dementia subtypes; amyloid hypothesis debate. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "NEP-MEM-001", text: "History from the person and an informant; examination, blood and urine tests and a validated brief cognitive instrument, a normal score not ruling dementia out; exclude reversible causes before memory service referral; neurology for rapidly progressive dementia; structural imaging; further subtype tests only when they would change management; group cognitive stimulation therapy; no acupuncture or supplements; acetylcholinesterase inhibitors and memantine for Alzheimer's disease; DLB, vascular and FTD medicine rules; structured assessment and psychosocial approaches for distress; antipsychotics only for harm or severe distress with 6-weekly review.", source: "nice-ng97", locator: "Recommendations 1.2.1 to 1.2.27, 1.4.2, 1.4.5, 1.4.6, 1.5.2 to 1.5.6, 1.5.10 to 1.5.15, 1.6.1, 1.7.1 to 1.7.7", review: "unreviewed" },
+    { id: "NEP-MEM-002", text: "CG103: assess everyone on arrival in hospital or long-term care for risk (65 or older, past or present cognitive impairment or dementia, current hip fracture, severe illness) and observe at least daily for recent changes in cognition, perception, physical function or behaviour, watching for hypoactive delirium. Assess indicators with the 4AT (CAM-ICU or ICDSC in critical care and recovery). Prevention: a tailored multicomponent package within 24 hours of admission (orientation, hydration, oxygen, infection, mobility, pain, medicines review, nutrition, sensory aids, sleep) and familiar staff without unnecessary moves. Treatment: find and manage causes; reorientate and reassure; de-escalate distress first; if ineffective, consider short-term haloperidol (usually 1 week or less) at the lowest dose, minding MHRA advice on cardiac and neurological risks, especially in Parkinson's disease and Lewy body dementia. If delirium does not resolve, re-evaluate causes and assess for dementia. If delirium and dementia cannot be separated, treat the delirium first.", source: "nice-cg103", locator: "Recommendations 1.2.1, 1.3.1, 1.3.2, 1.4.1 to 1.4.13, 1.5.1, 1.6.1 to 1.6.4, 1.7.1 to 1.7.5", review: "unreviewed" },
     { id: "NEP-MEM-020", text: "Collateral history, cognitive assessment, medication review and dementia bloods (full blood count, renal, liver and thyroid function, calcium, glucose or HbA1c, B12 and folate) before memory service referral; imaging for subtype and structural causes; delirium assessment for acute change; parenteral thiamine before glucose in suspected Wernicke encephalopathy; acetylcholinesterase inhibitors for mild to moderate Alzheimer's disease and memantine for moderate to severe; non-drug support, advance planning, driving advice and safeguarding. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

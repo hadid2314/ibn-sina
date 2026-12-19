@@ -198,19 +198,19 @@ export const feelingAnxious: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Acute panic: exclude dangerous physical causes (chest pain, hypoxia, arrhythmia), reassure calmly, explain the symptoms and slow breathing; avoid rebreathing into a bag", claims: ["PSP-ANX-020"] },
+      { action: "Acute panic: exclude dangerous physical causes (chest pain, hypoxia, arrhythmia), reassure calmly, explain the symptoms and slow breathing; avoid rebreathing into a bag", claims: ["PSP-ANX-002", "PSP-ANX-020"] },
       { action: "Suicidal thoughts or severe comorbid depression: assess risk and refer urgently as needed", claims: ["PSP-ANX-020"] },
     ],
     firstLine: [
-      { action: "Psychoeducation, reduce caffeine and alcohol, exercise and sleep advice; low-intensity interventions such as guided self-help and psychoeducational groups", claims: ["PSP-ANX-020"] },
-      { action: "Persisting or more severe GAD or panic: CBT (or applied relaxation for GAD), or an SSRI; sertraline is commonly used first; warn about early worsening and review soon after starting", claims: ["PSP-ANX-020"] },
+      { action: "Psychoeducation, reduce caffeine and alcohol, exercise and sleep advice; low-intensity interventions such as guided self-help and psychoeducational groups", claims: ["PSP-ANX-001"] },
+      { action: "Persisting or more severe GAD or panic: CBT (or applied relaxation for GAD), or an SSRI; sertraline is commonly used first; warn about early worsening and review soon after starting", claims: ["PSP-ANX-001", "PSP-ANX-002", "PSP-ANX-020"] },
     ],
     definitive: [
       { action: "Disorder-specific therapy: exposure-based CBT for phobias and social anxiety; trauma-focused CBT or EMDR for PTSD; CBT with exposure and response prevention for OCD", claims: ["PSP-ANX-020"] },
-      { action: "Treat physical mimics and stop or reduce causative substances; avoid benzodiazepines except very short-term in a crisis", claims: ["PSP-ANX-020"] },
+      { action: "Treat physical mimics and stop or reduce causative substances; avoid benzodiazepines except very short-term in a crisis", claims: ["PSP-ANX-001", "PSP-ANX-020"] },
     ],
     escalation: [
-      { action: "Refer to specialist mental health services for severe disorder with marked impairment, high risk, or failure of stepped care", claims: ["PSP-ANX-020"] },
+      { action: "Refer to specialist mental health services for severe disorder with marked impairment, high risk, or failure of stepped care", claims: ["PSP-ANX-001", "PSP-ANX-020"] },
     ],
   },
   reasoning: [
@@ -320,9 +320,11 @@ export const feelingAnxious: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cg113, S.ukGuidance, S.textbook],
   claims: [
     { id: "PSP-ANX-010", text: "Amygdala threat response, sympathetic and HPA activation and prefrontal regulation; fear extinction; cognitive models of GAD and panic disorder; conditioned fear in phobias, social anxiety, PTSD and OCD; physical and substance mimics of anxiety; hyperventilation, respiratory alkalosis and reduced ionised calcium; signs of anxiety and of mimics; complications including avoidance, depression, dependence and diagnostic overshadowing; avoidance and exposure. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "PSP-ANX-001", text: "CG113 GAD stepped care: step 1 identify, assess (distress and function, not only symptom count), educate and actively monitor; treat the more severe comorbid disorder first and harmful substance use first. Step 2 low-intensity CBT-based self-help or psychoeducational groups. Step 3 marked impairment or no response: high-intensity CBT or applied relaxation (12 to 15 weekly sessions) or drug treatment; SSRI (consider sertraline first), then another SSRI or an SNRI, pregabalin if SSRIs and SNRIs are not tolerated; no benzodiazepines except short term in crisis; no antipsychotics in primary care. Under 30s: review within 1 week and weekly for a month. Review every 2 to 4 weeks for 3 months; continue an effective drug for at least a year. Step 4 specialist care for severe impairment with risk, self-neglect, complex comorbidity or poor response.", source: "nice-cg113", locator: "Recommendations 1.2.1, 1.2.6 to 1.2.10, 1.2.12, 1.2.17 to 1.2.20, 1.2.23 to 1.2.27, 1.2.30, 1.2.32, 1.2.33, 1.2.37", review: "unreviewed" },
+    { id: "PSP-ANX-002", text: "CG113 panic disorder: in A&E, ask about current treatment, do the minimum investigations to exclude physical causes, usually do not admit, and refer to primary care. Mild to moderate: individual self-help (facilitated or not) and support groups. Moderate to severe: CBT (7 to 14 hours total, weekly, within 4 months) or an antidepressant; offer an SSRI licensed for panic disorder; if unsuitable or no improvement after 12 weeks, consider imipramine or clomipramine. Do not prescribe benzodiazepines, sedating antihistamines or antipsychotics. Review medication beyond 12 weeks every 8 to 12 weeks; taper antidepressants gradually.", source: "nice-cg113", locator: "Recommendations 1.3.6, 1.3.9, 1.3.10, 1.3.12, 1.3.15, 1.3.16, 1.3.20, 1.3.21, 1.3.25, 1.3.26, 1.3.28, 1.3.30, 1.3.43", review: "unreviewed" },
     { id: "PSP-ANX-020", text: "History, GAD-7 and screening for mood, substances and suicide risk; targeted examination; thyroid function, glucose and full blood count; 12-lead ECG and ambulatory monitoring; oxygen saturation and further tests for physical causes; talking therapies or specialist assessment; acute panic management without rebreathing; stepped care with psychoeducation and low-intensity interventions, then CBT, applied relaxation or an SSRI (sertraline commonly first); disorder-specific therapy including trauma-focused CBT, EMDR and exposure and response prevention; avoiding benzodiazepines except briefly; specialist referral criteria. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

@@ -180,9 +180,9 @@ export const alteredMood: TopicPage = {
           student: "Ask directly about thoughts, plans, intent, preparations, previous attempts, protective factors and dependants. Asking does not increase risk. Use the assessment to plan care, not to predict.",
         },
         node: "suicide",
-        claims: ["PSP-MOO-020"],
+        claims: ["PSP-MOO-001", "PSP-MOO-020"],
       },
-      { test: "Mood history including past highs, a severity measure such as PHQ-9, and collateral history", shows: "Grades depression and screens for bipolar disorder.", node: "lowsym", claims: ["PSP-MOO-020"] },
+      { test: "Mood history including past highs, a severity measure such as PHQ-9, and collateral history", shows: "Grades depression and screens for bipolar disorder.", node: "lowsym", claims: ["PSP-MOO-001", "PSP-MOO-020"] },
       { test: "Thyroid function, full blood count, glucose, calcium, renal and liver function", shows: "Medical causes of altered mood and a baseline before medication.", node: "screen", claims: ["PSP-MOO-020"] },
     ],
     confirmatory: [
@@ -195,19 +195,19 @@ export const alteredMood: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "High suicide risk, psychotic features, mania with risk, or not eating or drinking: urgent same-day referral to the crisis or liaison psychiatry team; do not leave the person alone if risk is immediate", claims: ["PSP-MOO-020"] },
+      { action: "High suicide risk, psychotic features, mania with risk, or not eating or drinking: urgent same-day referral to the crisis or liaison psychiatry team; do not leave the person alone if risk is immediate", claims: ["PSP-MOO-001", "PSP-MOO-020"] },
       { action: "Agree a safety plan and give crisis contacts; involve family or carers with consent; consider safeguarding of dependants", claims: ["PSP-MOO-020"] },
     ],
     firstLine: [
-      { action: "Less severe depression: guided self-help, behavioural activation, CBT or group therapy, exercise; active monitoring", claims: ["PSP-MOO-020"] },
-      { action: "More severe depression: psychological therapy combined with an antidepressant (usually an SSRI first); review early, especially in young people, because agitation and suicidal thoughts can increase at the start", claims: ["PSP-MOO-020"] },
+      { action: "Less severe depression: guided self-help, behavioural activation, CBT or group therapy, exercise; active monitoring", claims: ["PSP-MOO-001"] },
+      { action: "More severe depression: psychological therapy combined with an antidepressant (usually an SSRI first); review early, especially in young people, because agitation and suicidal thoughts can increase at the start", claims: ["PSP-MOO-001"] },
     ],
     definitive: [
-      { action: "Mania or hypomania: stop any antidepressant, urgent psychiatric referral, antipsychotic for acute mania, long-term mood stabiliser such as lithium under specialist care", claims: ["PSP-MOO-020"] },
+      { action: "Mania or hypomania: stop any antidepressant, urgent psychiatric referral, antipsychotic for acute mania, long-term mood stabiliser such as lithium under specialist care", claims: ["PSP-MOO-002", "PSP-MOO-020"] },
       { action: "Treat medical and drug causes; support grief and adjustment without medicalising them", claims: ["PSP-MOO-020"] },
     ],
     escalation: [
-      { action: "Home treatment or admission when risk is high; electroconvulsive therapy considered for severe, life-threatening or treatment-resistant depression; mental health law assessment if the person lacks insight and is at serious risk", claims: ["PSP-MOO-020"] },
+      { action: "Home treatment or admission when risk is high; electroconvulsive therapy considered for severe, life-threatening or treatment-resistant depression; mental health law assessment if the person lacks insight and is at serious risk", claims: ["PSP-MOO-001", "PSP-MOO-020"] },
     ],
   },
   reasoning: [
@@ -317,9 +317,11 @@ export const alteredMood: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cg185, S.ng222, S.ukGuidance, S.textbook],
   claims: [
     { id: "PSP-MOO-010", text: "Regulation of mood by limbic and prefrontal circuits, monoamines, the HPA axis and sleep; biopsychosocial model of depression; features of depressive, hypomanic and manic episodes and psychotic features; bipolar disorder triggers; medical and drug causes of mood change; grief and adjustment disorder; suicide risk factors and complications; theories of delayed antidepressant response. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "PSP-MOO-001", text: "Ask directly about suicidal ideation; urgent specialist referral for considerable immediate risk; PHQ-9 below 16 less severe, 16 or more more severe; less severe: least intensive first (guided self-help), no routine antidepressant unless the person prefers; more severe: shared choice, CBT plus antidepressant first in the table, SSRIs first choice for most; review usually within 2 weeks, at 1 week if aged 18 to 25 or suicide concern; at least 6 months of treatment; no response after 4 weeks at therapeutic dose prompts dose increase, switch or combination; augmentation options in specialist care; ECT criteria.", source: "nice-ng222", locator: "Recommendations 1.2.8 to 1.2.12, 1.4.3, 1.5.1 to 1.5.3 and table 1, 1.6.1 and table 2, 1.9.1 to 1.9.6, 1.13.1; terms used (less and more severe depression)", review: "unreviewed" },
+    { id: "PSP-MOO-002", text: "Mania: calm low-stimulation setting, consider stopping antidepressants, offer haloperidol, olanzapine, quetiapine or risperidone, then an alternative, then add lithium or valproate; no lamotrigine for mania; ECT for prolonged or severe mania. Bipolar depression: fluoxetine with olanzapine or quetiapine, alternatives olanzapine or lamotrigine, plus psychological therapy. Long term: lithium first line, then an antipsychotic, then valproate combinations under MHRA measures. Lithium baseline tests, level targets and monitoring intervals.", source: "nice-cg185", locator: "Recommendations 1.5.1 to 1.5.13, 1.6.1, 1.6.3, 1.7.5, 1.7.7 to 1.7.10, box 1, 1.10.14 to 1.10.21, 1.10.24", review: "unreviewed" },
     { id: "PSP-MOO-020", text: "Suicide risk assessment with safeguarding; mood history, past highs and PHQ-9; thyroid function, blood count, glucose, calcium, renal and liver function; medication and substance review; neurological assessment; specialist assessment; urgent crisis referral and safety planning; guided self-help, behavioural activation and CBT for less severe depression; therapy plus an SSRI for more severe depression with early review; stopping antidepressants and urgent referral in mania, antipsychotics and lithium under specialist care; treating organic causes; home treatment, admission, ECT and mental health law. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

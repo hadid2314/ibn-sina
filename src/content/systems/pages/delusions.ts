@@ -192,7 +192,7 @@ export const delusions: TopicPage = {
       { test: "Physical and neurological examination", shows: "Fever, focal signs, signs of thyroid disease, intoxication or withdrawal.", node: "organic", claims: ["PSP-DEL-020"] },
     ],
     confirmatory: [
-      { test: "Baseline physical health checks before antipsychotics: weight, waist, blood pressure, HbA1c or glucose, lipids, prolactin, and ECG when indicated", shows: "Baseline for metabolic, endocrine and cardiac side-effects.", node: "tests", claims: ["PSP-DEL-020"] },
+      { test: "Baseline physical health checks before antipsychotics: weight, waist, blood pressure, HbA1c or glucose, lipids, prolactin, and ECG when indicated", shows: "Baseline for metabolic, endocrine and cardiac side-effects.", node: "tests", claims: ["PSP-DEL-001"] },
       { test: "Brain imaging, EEG or lumbar puncture when neurological features, older age at onset or atypical features are present", shows: "Tumour, stroke, epilepsy, encephalitis.", node: "organic", claims: ["PSP-DEL-020"] },
     ],
     definitive: [
@@ -205,11 +205,11 @@ export const delusions: TopicPage = {
       { action: "Exclude and treat delirium and other organic causes first; treat intoxication and withdrawal", claims: ["PSP-DEL-020"] },
     ],
     firstLine: [
-      { action: "First episode of psychosis: urgent referral to the early intervention in psychosis service; avoid starting an antipsychotic in primary care before specialist assessment unless advised", claims: ["PSP-DEL-020"] },
-      { action: "Antipsychotic medication chosen with the person, at the lowest effective dose, with regular physical health monitoring", claims: ["PSP-DEL-020"] },
+      { action: "First episode of psychosis: urgent referral to the early intervention in psychosis service; avoid starting an antipsychotic in primary care before specialist assessment unless advised", claims: ["PSP-DEL-001", "PSP-DEL-020"] },
+      { action: "Antipsychotic medication chosen with the person, at the lowest effective dose, with regular physical health monitoring", claims: ["PSP-DEL-001", "PSP-DEL-020"] },
     ],
     definitive: [
-      { action: "CBT for psychosis and family intervention; support with education, work and housing; help to stop cannabis and other drugs", claims: ["PSP-DEL-020"] },
+      { action: "CBT for psychosis and family intervention; support with education, work and housing; help to stop cannabis and other drugs", claims: ["PSP-DEL-001", "PSP-DEL-020"] },
       { action: "Mood disorder with psychosis: treat the mood disorder alongside the psychosis; postpartum psychosis: urgent admission, ideally to a mother and baby unit", claims: ["PSP-DEL-020"] },
     ],
     escalation: [
@@ -323,9 +323,10 @@ export const delusions: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cg178, S.ukGuidance, S.textbook],
   claims: [
     { id: "PSP-DEL-010", text: "Definition and types of delusions; belief formation, salience and predictive processing; dopamine dysregulation and the aberrant salience hypothesis; risk factors for psychosis; primary psychotic, mood, organic and substance-induced causes; mental state features that separate schizophrenia, delusional disorder and delirium; risk of acting on delusions, suicide and self-neglect; cultural content of delusions. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "PSP-DEL-001", text: "First episode: offer an oral antipsychotic with family intervention and individual CBT; antipsychotic choice made jointly; baseline weight, waist, pulse, blood pressure, glucose or HbA1c, lipids, prolactin and movement disorders, with ECG in set circumstances; a 4 to 6 week trial at optimum dose; monitoring schedule; CBT of at least 16 sessions and family intervention of at least 10 sessions over 3 months to 1 year; depot antipsychotics when preferred or when avoiding covert non-adherence is a priority; clozapine after at least 2 antipsychotics including a non-clozapine second-generation drug.", source: "nice-cg178", locator: "Recommendations 1.3.4.1, 1.3.5.1, 1.3.6.1 to 1.3.6.5, 1.3.7.1, 1.3.7.2, 1.4.4.1, 1.4.4.2, 1.5.5.2, 1.5.5.3, 1.5.7.2", review: "unreviewed" },
     { id: "PSP-DEL-020", text: "Risk assessment and mental state examination with cognitive screen and collateral history; urine drug screen and bloods; physical and neurological examination; baseline physical health checks before antipsychotics; imaging, EEG or lumbar puncture when atypical; specialist assessment; managing immediate risk and mental health law; treating organic causes first; urgent referral to early intervention in psychosis; antipsychotics with monitoring; CBT for psychosis and family intervention; treatment of mood disorder; postpartum psychosis admission; home treatment, admission, clozapine for treatment resistance and safeguarding. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

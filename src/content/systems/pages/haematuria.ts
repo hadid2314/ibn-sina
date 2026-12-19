@@ -184,11 +184,11 @@ export const haematuria: TopicPage = {
       { test: "FBC and clotting if bleeding is heavy or anticoagulated", shows: "Anaemia and coagulopathy.", node: "clot", claims: ["KIP-HU-020"] },
     ],
     confirmatory: [
-      { test: "Cystoscopy (urology)", shows: "Direct view of the bladder for tumour.", node: "tumour", claims: ["KIP-HU-020"] },
+      { test: "Cystoscopy (urology)", shows: "Direct view of the bladder for tumour.", node: "tumour", claims: ["KIP-HU-002", "KIP-HU-020"] },
       { test: "Upper tract imaging: CT urography or ultrasound", shows: "Kidney and upper tract tumours and stones; CT KUB without contrast for suspected stone.", node: "stone", claims: ["KIP-HU-020"] },
     ],
     definitive: [
-      { test: "Biopsy: transurethral resection of a bladder tumour, or kidney biopsy for glomerular disease", shows: "Histological diagnosis and staging.", node: "glom", claims: ["KIP-HU-020"] },
+      { test: "Biopsy: transurethral resection of a bladder tumour, or kidney biopsy for glomerular disease", shows: "Histological diagnosis and staging.", node: "glom", claims: ["KIP-HU-002", "KIP-HU-020"] },
     ],
   },
   management: {
@@ -204,7 +204,7 @@ export const haematuria: TopicPage = {
       { action: "Treat the cause: urological cancer by multidisciplinary team, glomerular disease by nephrology", claims: ["KIP-HU-020"] },
     ],
     escalation: [
-      { action: "Suspected cancer referral: unexplained visible haematuria aged 45 and over, or visible haematuria persisting or recurring after treated UTI; unexplained non-visible haematuria aged 60 and over with dysuria or raised white cell count", claims: ["KIP-HU-020"] },
+      { action: "Suspected cancer referral: unexplained visible haematuria aged 45 and over, or visible haematuria persisting or recurring after treated UTI; unexplained non-visible haematuria aged 60 and over with dysuria or raised white cell count", claims: ["KIP-HU-001", "KIP-HU-020"] },
       { action: "Haematuria with proteinuria, hypertension or falling eGFR: nephrology referral, urgently if eGFR is falling quickly", claims: ["KIP-HU-020"] },
     ],
   },
@@ -314,9 +314,11 @@ export const haematuria: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng2, S.ng12, S.ukGuidance, S.textbook],
   claims: [
     { id: "KIP-HU-010", text: "Glomerular and urothelial barriers; dipstick sensitivity; causes of glomerular and urological haematuria; dysmorphic red cells and casts; urothelial cancer risk factors; painless bleeding from tumours and pain with stones and infection; mimics of haematuria; anticoagulation not explaining haematuria; timing of IgA nephropathy and post-infectious glomerulonephritis and proposed IgA mechanisms. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "KIP-HU-001", text: "NICE NG12 (updated April 2026): refer on the suspected cancer pathway at 45 and over with unexplained visible haematuria without urinary tract infection, or visible haematuria that persists or recurs after successful treatment of a urinary tract infection.", source: "nice-ng12", locator: "Recommendation 1.6.6", review: "unreviewed" },
+    { id: "KIP-HU-002", text: "NICE NG2: cystoscopy is not replaced by urinary biomarkers; white-light TURBT with photodynamic diagnosis, narrow-band imaging, cytology or a biomarker, obtaining detrusor muscle; single dose of intravesical mitomycin C with the first TURBT; CT or MRI staging for muscle-invasive or high-risk disease being considered for radical treatment; consider CT urography for upper tract involvement. Intermediate risk: at least 6 doses of intravesical mitomycin C. High risk: repeat TURBT within 6 weeks, then a choice of induction and maintenance intravesical BCG or radical cystectomy. Cystoscopic follow-up by risk (low risk at 3 and 12 months only). Muscle-invasive urothelial cancer: neoadjuvant cisplatin-based chemotherapy, then a choice of radical cystectomy (stoma or continent diversion) or radiotherapy with a radiosensitiser.", source: "nice-ng2", locator: "Recommendations 1.2.1 to 1.2.10, 1.3.3, 1.3.5, 1.3.6, 1.3.8, 1.4.3, 1.4.7, 1.4.9, 1.5.2, 1.5.5, 1.5.8", review: "unreviewed" },
     { id: "KIP-HU-020", text: "Dipstick, culture, ACR, eGFR and blood pressure in haematuria; recheck after treated UTI; cystoscopy and upper tract imaging; CT KUB for suspected stone; suspected cancer referral thresholds (unexplained visible haematuria aged 45 and over or persisting after UTI; non-visible haematuria aged 60 and over with dysuria or raised white cell count); nephrology referral for haematuria with proteinuria, hypertension or falling eGFR; clot retention management with three-way catheter and irrigation. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

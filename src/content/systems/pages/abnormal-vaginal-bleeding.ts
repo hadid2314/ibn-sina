@@ -178,14 +178,14 @@ export const abnormalVaginalBleeding: TopicPage = {
         node: "hcg",
         claims: ["GYP-AVB-020"],
       },
-      { test: "Full blood count; ferritin; coagulation and von Willebrand screen if heavy bleeding since menarche; thyroid tests if clinically suggested", shows: "Anaemia and iron stores; a bleeding disorder; an endocrine cause.", node: "anaemia", claims: ["GYP-AVB-020"] },
+      { test: "Full blood count; ferritin; coagulation and von Willebrand screen if heavy bleeding since menarche; thyroid tests if clinically suggested", shows: "Anaemia and iron stores; a bleeding disorder; an endocrine cause.", node: "anaemia", claims: ["GYP-AVB-001", "GYP-AVB-020"] },
       { test: "Abdominal, speculum and bimanual examination; chlamydia testing; check cervical screening status", shows: "Uterine size, cervical lesions, infection.", node: "local", claims: ["GYP-AVB-020"] },
     ],
     confirmatory: [
-      { test: "Transvaginal pelvic ultrasound", shows: "Fibroids, polyps, adenomyosis, endometrial thickness; pregnancy location if hCG positive.", node: "struct", claims: ["GYP-AVB-020"] },
+      { test: "Transvaginal pelvic ultrasound", shows: "Fibroids, polyps, adenomyosis, endometrial thickness; pregnancy location if hCG positive.", node: "struct", claims: ["GYP-AVB-001", "GYP-AVB-020"] },
     ],
     definitive: [
-      { test: "Hysteroscopy with endometrial biopsy", shows: "Polyps and submucosal fibroids directly; histology for hyperplasia or cancer, especially with postmenopausal bleeding or risk factors.", node: "danger", claims: ["GYP-AVB-020"] },
+      { test: "Hysteroscopy with endometrial biopsy", shows: "Polyps and submucosal fibroids directly; histology for hyperplasia or cancer, especially with postmenopausal bleeding or risk factors.", node: "danger", claims: ["GYP-AVB-001", "GYP-AVB-020"] },
     ],
   },
   management: {
@@ -194,12 +194,12 @@ export const abnormalVaginalBleeding: TopicPage = {
       { action: "Postmenopausal bleeding, or a suspicious cervix: urgent suspected cancer referral", claims: ["GYP-AVB-020"] },
     ],
     firstLine: [
-      { action: "Heavy menstrual bleeding without significant structural disease: LNG-IUS first; alternatives are tranexamic acid, an NSAID such as mefenamic acid, the combined hormonal contraceptive or a progestogen", claims: ["GYP-AVB-020"] },
+      { action: "Heavy menstrual bleeding without significant structural disease: LNG-IUS first; alternatives are tranexamic acid, an NSAID such as mefenamic acid, the combined hormonal contraceptive or a progestogen", claims: ["GYP-AVB-001", "GYP-AVB-020"] },
       { action: "Iron deficiency: oral iron and recheck haemoglobin", claims: ["GYP-AVB-020"] },
       { action: "Treat the specific cause: antibiotics for chlamydia, review contraception or anticoagulants", claims: ["GYP-AVB-020"] },
     ],
     definitive: [
-      { action: "Fibroids: medical treatment for small fibroids; myomectomy, uterine artery embolisation or hysterectomy by size, symptoms and fertility wishes", claims: ["GYP-AVB-020"] },
+      { action: "Fibroids: medical treatment for small fibroids; myomectomy, uterine artery embolisation or hysterectomy by size, symptoms and fertility wishes", claims: ["GYP-AVB-001", "GYP-AVB-020"] },
       { action: "Polyps: hysteroscopic removal. Endometrial ablation or hysterectomy when medical treatment fails and fertility is not wanted", claims: ["GYP-AVB-020"] },
     ],
     escalation: [
@@ -312,9 +312,10 @@ export const abnormalVaginalBleeding: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng88, S.ukGuidance, S.textbook],
   claims: [
     { id: "GYP-AVB-010", text: "Hormonal control of the endometrium and menstrual haemostasis; PALM-COEIN classification; mechanisms of bleeding from pregnancy complications, fibroids, polyps, adenomyosis, anovulation and unopposed oestrogen, cervical lesions, bleeding disorders and medicines; patterns of HMB, IMB, PCB and PMB; iron deficiency; endometrial hyperplasia and cancer risk; mechanisms of HMB with a normal uterus. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "GYP-AVB-001", text: "NICE NG88: full blood count for all women with heavy menstrual bleeding; examination before investigations or LNG-IUS fitting; pelvic ultrasound if the uterus is palpable, a pelvic mass is suggested or examination is difficult; outpatient hysteroscopy if submucosal fibroids, polyps or endometrial pathology are suspected, with biopsy only at hysteroscopy for those at high risk; ultrasound before embolisation or myomectomy, with MRI if more detail is needed. No pathology or fibroids under 3 cm without cavity distortion: consider an LNG-IUS first, otherwise tranexamic acid, NSAIDs, combined hormonal contraception or cyclical oral progestogens; hysteroscopic removal of submucosal fibroids. Fibroids 3 cm or more: consider specialist referral, with tranexamic acid and/or NSAIDs meanwhile; options include GnRH antagonists (technology appraisals), second-generation ablation, myomectomy, uterine artery embolisation or hysterectomy; ulipristal acetate only intermittently when surgery and embolisation are unsuitable, because of serious liver injury. Consider GnRH analogue pretreatment before hysterectomy or myomectomy for an enlarged or distorted uterus; embolisation or myomectomy may preserve fertility.", source: "nice-ng88", locator: "Recommendations 1.2.5, 1.2.6, 1.3.4, 1.3.10 to 1.3.12, 1.4.5, 1.5.2, 1.5.3, 1.5.7 to 1.5.11, 1.5.13 to 1.5.17, 1.5.19", review: "unreviewed" },
     { id: "GYP-AVB-020", text: "Pregnancy test first; resuscitation and urgent surgery for unstable bleeding or ruptured ectopic; full blood count, ferritin, coagulation and thyroid tests when indicated; speculum examination, chlamydia testing and screening status; transvaginal ultrasound; hysteroscopy and endometrial biopsy; urgent suspected cancer referral for PMB or a suspicious cervix; LNG-IUS first for HMB without significant structural disease, with tranexamic acid, NSAIDs, combined hormonal contraception or progestogens as alternatives; oral iron; fibroid and polyp treatments; ablation or hysterectomy; referral to oncology or haematology. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

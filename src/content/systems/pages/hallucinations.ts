@@ -195,10 +195,10 @@ export const hallucinations: TopicPage = {
     ],
     firstLine: [
       { action: "Suspected alcohol withdrawal: a benzodiazepine-based withdrawal regimen and parenteral thiamine", claims: ["PSP-HAL-020"] },
-      { action: "Suspected first-episode psychosis: urgent referral to an early intervention in psychosis service; avoid starting antipsychotics in primary care before specialist assessment unless advised", claims: ["PSP-HAL-020"] },
+      { action: "Suspected first-episode psychosis: urgent referral to an early intervention in psychosis service; avoid starting antipsychotics in primary care before specialist assessment unless advised", claims: ["PSP-HAL-001", "PSP-HAL-020"] },
     ],
     definitive: [
-      { action: "Primary psychosis: antipsychotic medication with psychological therapy (for example cognitive behavioural therapy for psychosis), family intervention and physical health monitoring", claims: ["PSP-HAL-020"] },
+      { action: "Primary psychosis: antipsychotic medication with psychological therapy (for example cognitive behavioural therapy for psychosis), family intervention and physical health monitoring", claims: ["PSP-HAL-001", "PSP-HAL-020"] },
       { action: "Charles Bonnet syndrome: explanation and reassurance that it is not mental illness, and optimise vision", claims: ["PSP-HAL-020"] },
     ],
     escalation: [
@@ -311,9 +311,10 @@ export const hallucinations: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cg178, S.ukGuidance, S.textbook],
   claims: [
     { id: "PSP-HAL-010", text: "Perception as a combination of sensory input and expectation; self-monitoring of inner speech; dopamine and aberrant salience in psychosis; delirium, intoxication and withdrawal; Lewy body dementia, Parkinson's disease, seizures, migraine and Charles Bonnet syndrome as causes of hallucinations; typical modality patterns; risks; non-clinical voice-hearing. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "PSP-HAL-001", text: "First episode: offer an oral antipsychotic with family intervention and individual CBT; antipsychotic choice made jointly; baseline weight, waist, pulse, blood pressure, glucose or HbA1c, lipids, prolactin and movement disorders, with ECG in set circumstances; a 4 to 6 week trial at optimum dose; monitoring schedule; CBT of at least 16 sessions and family intervention of at least 10 sessions over 3 months to 1 year; depot antipsychotics when preferred or when avoiding covert non-adherence is a priority; clozapine after at least 2 antipsychotics including a non-clozapine second-generation drug.", source: "nice-cg178", locator: "Recommendations 1.3.4.1, 1.3.5.1, 1.3.6.1 to 1.3.6.5, 1.3.7.1, 1.3.7.2, 1.4.4.1, 1.4.4.2, 1.5.5.2, 1.5.5.3, 1.5.7.2", review: "unreviewed" },
     { id: "PSP-HAL-020", text: "ABCDE, observations, glucose and delirium screening with attention testing; collateral history, mental state examination and risk assessment; delirium bloods, urinalysis and drug screen; medication review; neuroimaging and EEG when indicated; treat causes and non-drug delirium care; benzodiazepine regimen and parenteral thiamine for alcohol withdrawal; early intervention in psychosis referral; antipsychotics with psychological and family interventions for psychosis; caution with antipsychotics in Lewy body and Parkinson's disease; crisis team and Mental Health Act assessment for high risk. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

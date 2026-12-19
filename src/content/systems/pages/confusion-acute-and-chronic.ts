@@ -177,7 +177,7 @@ export const confusionAcuteAndChronic: TopicPage = {
           student: "Identifies immediately treatable causes and confirms delirium; collateral history establishes the baseline.",
         },
         node: "inattention",
-        claims: ["NEP-CONF-020"],
+        claims: ["NEP-CONF-001"],
       },
       { test: "FBC, CRP, sodium, potassium, calcium, glucose, renal and liver function; blood cultures if febrile; ECG; bladder scan", shows: "Infection, metabolic causes, retention.", node: "screen", claims: ["NEP-CONF-020"] },
     ],
@@ -186,20 +186,20 @@ export const confusionAcuteAndChronic: TopicPage = {
       { test: "CT head with focal signs, head injury, anticoagulation, or no cause found", shows: "Stroke, subdural haematoma, mass.", node: "structural", claims: ["NEP-CONF-020"] },
     ],
     definitive: [
-      { test: "For chronic confusion: B12, folate and thyroid function, cognitive assessment and referral to a memory service", shows: "Reversible mimics and the dementia subtype.", node: "reversible", claims: ["NEP-CONF-020"] },
+      { test: "For chronic confusion: B12, folate and thyroid function, cognitive assessment and referral to a memory service", shows: "Reversible mimics and the dementia subtype.", node: "reversible", claims: ["NEP-CONF-002"] },
     ],
   },
   management: {
     immediate: [
       { action: "Treat hypoxia, hypoglycaemia and sepsis at once; if alcohol misuse, give parenteral thiamine", claims: ["NEP-CONF-020"] },
-      { action: "Review all medicines and stop or reduce those that can cause delirium where safe", claims: ["NEP-CONF-020"] },
+      { action: "Review all medicines and stop or reduce those that can cause delirium where safe", claims: ["NEP-CONF-001", "NEP-CONF-020"] },
     ],
     firstLine: [
-      { action: "Treat every cause found: infection, retention, constipation, pain, dehydration, electrolytes", claims: ["NEP-CONF-020"] },
-      { action: "Non-drug care: familiar people, orientation, glasses and hearing aids, sleep, hydration, early mobilisation, avoid unnecessary moves and catheters", claims: ["NEP-CONF-020"] },
+      { action: "Treat every cause found: infection, retention, constipation, pain, dehydration, electrolytes", claims: ["NEP-CONF-001", "NEP-CONF-020"] },
+      { action: "Non-drug care: familiar people, orientation, glasses and hearing aids, sleep, hydration, early mobilisation, avoid unnecessary moves and catheters", claims: ["NEP-CONF-001"] },
     ],
     definitive: [
-      { action: "Short-term low-dose antipsychotic only if the patient is distressed or at risk of harm and other measures fail; avoid in Lewy body dementia and Parkinson's disease", claims: ["NEP-CONF-020"] },
+      { action: "Short-term low-dose antipsychotic only if the patient is distressed or at risk of harm and other measures fail; avoid in Lewy body dementia and Parkinson's disease", claims: ["NEP-CONF-001", "NEP-CONF-020"] },
       { action: "Assess mental capacity for each decision and act in the person's best interests when they lack it", claims: ["NEP-CONF-020"] },
     ],
     escalation: [
@@ -313,9 +313,11 @@ export const confusionAcuteAndChronic: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng97, S.cg103, S.ukGuidance, S.textbook],
   claims: [
     { id: "NEP-CONF-010", text: "Arousal and attention networks; delirium as acute fluctuating inattention arising from vulnerability plus insult; hyperactive and hypoactive delirium; causes of delirium; dementia subtypes and reversible mimics; outcomes of delirium and its relation to later dementia. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "NEP-CONF-001", text: "CG103: assess everyone on arrival in hospital or long-term care for risk (65 or older, past or present cognitive impairment or dementia, current hip fracture, severe illness) and observe at least daily for recent changes in cognition, perception, physical function or behaviour, watching for hypoactive delirium. Assess indicators with the 4AT (CAM-ICU or ICDSC in critical care and recovery). Prevention: a tailored multicomponent package within 24 hours of admission (orientation, hydration, oxygen, infection, mobility, pain, medicines review, nutrition, sensory aids, sleep) and familiar staff without unnecessary moves. Treatment: find and manage causes; reorientate and reassure; de-escalate distress first; if ineffective, consider short-term haloperidol (usually 1 week or less) at the lowest dose, minding MHRA advice on cardiac and neurological risks, especially in Parkinson's disease and Lewy body dementia. If delirium does not resolve, re-evaluate causes and assess for dementia. If delirium and dementia cannot be separated, treat the delirium first.", source: "nice-cg103", locator: "Recommendations 1.2.1, 1.3.1, 1.3.2, 1.4.1 to 1.4.13, 1.5.1, 1.6.1 to 1.6.4, 1.7.1 to 1.7.5", review: "unreviewed" },
+    { id: "NEP-CONF-002", text: "History from the person and an informant; examination, blood and urine tests and a validated brief cognitive instrument, a normal score not ruling dementia out; exclude reversible causes before memory service referral; neurology for rapidly progressive dementia; structural imaging; further subtype tests only when they would change management; group cognitive stimulation therapy; no acupuncture or supplements; acetylcholinesterase inhibitors and memantine for Alzheimer's disease; DLB, vascular and FTD medicine rules; structured assessment and psychosocial approaches for distress; antipsychotics only for harm or severe distress with 6-weekly review.", source: "nice-ng97", locator: "Recommendations 1.2.1 to 1.2.27, 1.4.2, 1.4.5, 1.4.6, 1.5.2 to 1.5.6, 1.5.10 to 1.5.15, 1.6.1, 1.7.1 to 1.7.7", review: "unreviewed" },
     { id: "NEP-CONF-020", text: "Assessment and management of confusion: ABCDE, capillary glucose, delirium screen such as the 4AT, blood tests, bladder scan, cultures, CT head when indicated; medicine review, treatment of all causes, non-drug measures, sparing short-term antipsychotic use with avoidance in Lewy body dementia and Parkinson's disease; thiamine in alcohol misuse; mental capacity assessment; dementia screen and memory service referral. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

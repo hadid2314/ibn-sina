@@ -181,27 +181,27 @@ export const lowerRespiratoryTractInfection: TopicPage = {
       { test: "Point-of-care CRP in primary care when it is unclear whether to prescribe an antibiotic", shows: "A low value makes pneumonia less likely and supports withholding antibiotics.", node: "tests", claims: ["RESP-LRTI-020"] },
     ],
     confirmatory: [
-      { test: "Chest X-ray for everyone with suspected pneumonia who is assessed in hospital", shows: "Confirms consolidation and shows effusion, multilobar disease or an alternative diagnosis.", node: "tests", claims: ["RESP-LRTI-020"] },
+      { test: "Chest X-ray for everyone with suspected pneumonia who is assessed in hospital", shows: "Confirms consolidation and shows effusion, multilobar disease or an alternative diagnosis.", node: "tests", claims: ["RESP-LRTI-001"] },
       { test: "Full blood count, urea and electrolytes, liver function, CRP; arterial blood gas if hypoxic", shows: "Severity (urea for CURB-65), organ dysfunction and respiratory failure.", node: "tests", claims: ["RESP-LRTI-020"] },
     ],
     definitive: [
-      { test: "Moderate or high severity: blood cultures and sputum culture, and consider pneumococcal and Legionella urinary antigen tests and viral testing", shows: "The organism, allowing antibiotics to be narrowed or changed.", node: "organism", claims: ["RESP-LRTI-020"] },
+      { test: "Moderate or high severity: blood cultures and sputum culture, and consider pneumococcal and Legionella urinary antigen tests and viral testing", shows: "The organism, allowing antibiotics to be narrowed or changed.", node: "organism", claims: ["RESP-LRTI-001", "RESP-LRTI-020"] },
       { test: "Repeat chest X-ray and CRP if not improving after about three days", shows: "Effusion, empyema, abscess or a wrong diagnosis.", node: "pleural", claims: ["RESP-LRTI-020"] },
     ],
   },
   management: {
     immediate: [
       { action: "Unwell patient: assess airway, breathing and circulation, screen for sepsis, give oxygen to reach target saturation and intravenous fluids if hypotensive or dehydrated", claims: ["RESP-LRTI-020"] },
-      { action: "Suspected pneumonia: start antibiotics promptly after diagnosis, and within the hour if sepsis is suspected", claims: ["RESP-LRTI-020"] },
+      { action: "Suspected pneumonia: start antibiotics promptly after diagnosis, and within the hour if sepsis is suspected", claims: ["RESP-LRTI-001", "RESP-LRTI-020"] },
     ],
     firstLine: [
-      { action: "Acute bronchitis in a well adult: no routine antibiotic; explain the expected course, advise self-care and safety-net", claims: ["RESP-LRTI-020"] },
-      { action: "Low-severity community-acquired pneumonia: a short course of oral amoxicillin (a macrolide or doxycycline if allergic to penicillin), usually at home", claims: ["RESP-LRTI-020"] },
+      { action: "Acute bronchitis in a well adult: no routine antibiotic; explain the expected course, advise self-care and safety-net", claims: ["RESP-LRTI-002"] },
+      { action: "Low-severity community-acquired pneumonia: a short course of oral amoxicillin (a macrolide or doxycycline if allergic to penicillin), usually at home", claims: ["RESP-LRTI-001", "RESP-LRTI-020"] },
       { action: "Advise that fever should settle within about a week but cough and tiredness can last several weeks, and to seek review if not improving within three days", claims: ["RESP-LRTI-020"] },
     ],
     definitive: [
-      { action: "Moderate severity: admit and give amoxicillin with a macrolide to cover atypical organisms", claims: ["RESP-LRTI-020"] },
-      { action: "High severity: intravenous broad-spectrum beta-lactam such as co-amoxiclav with a macrolide, by local policy; review route and spectrum with culture results", claims: ["RESP-LRTI-020"] },
+      { action: "Moderate severity: admit and give amoxicillin with a macrolide to cover atypical organisms", claims: ["RESP-LRTI-001", "RESP-LRTI-020"] },
+      { action: "High severity: intravenous broad-spectrum beta-lactam such as co-amoxiclav with a macrolide, by local policy; review route and spectrum with culture results", claims: ["RESP-LRTI-001", "RESP-LRTI-020"] },
       { action: "Hospital-acquired or aspiration pneumonia: antibiotic choice by local policy, severity and risk of resistant organisms", claims: ["RESP-LRTI-020"] },
     ],
     escalation: [
@@ -316,9 +316,11 @@ export const lowerRespiratoryTractInfection: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng120, S.ng250, S.ukGuidance, S.textbook],
   claims: [
     { id: "RESP-LRTI-010", text: "Lower airway defences, routes of infection and risk factors, usual organisms, the distinction between airway infection (bronchitis) and alveolar infection (pneumonia), consolidation, shunt and the origin of bronchial breathing, clinical features including atypical presentation in older people, complications, features of Legionella infection, and current understanding of the lung microbiota. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "RESP-LRTI-001", text: "CRB65 in primary care and CURB65 in hospital with clinical judgement (CURB65 0 to 1 low, 2 intermediate, 3 to 5 high risk); diagnosis including chest X-ray within 4 hours; consider baseline CRP; no routine microbiology in low severity, cultures and urinary antigens considered in moderate or high severity; antibiotics within 4 hours; amoxicillin for low severity, amoxicillin with clarithromycin if atypical organisms suspected for moderate, co-amoxiclav with clarithromycin for high severity (levofloxacin in penicillin allergy); 5-day courses; review intravenous antibiotics by 48 hours; consider corticosteroid in high severity; hospital-acquired pneumonia choices; CRP or procalcitonin at 3 to 4 days if failing; no routine follow-up chest X-ray, consider at 6 weeks in selected people.", source: "nice-ng250", locator: "Recommendations 1.2.1 to 1.2.9, 1.4.1 to 1.4.6, 1.5.1 to 1.5.6, 1.6.1 to 1.6.3, table 1, 1.7.2 to 1.7.5, table 3, 1.8.1, 1.8.2, 1.11.2 to 1.11.8, 1.12.1, 1.12.2", review: "unreviewed" },
+    { id: "RESP-LRTI-002", text: "NICE NG120: acute cough is usually self-limiting within 3 to 4 weeks; do not routinely offer an antibiotic for acute bronchitis unless the person is systemically very unwell (offer an immediate antibiotic) or at higher risk of complications (consider immediate or back-up), because antibiotics make little difference; do not offer bronchodilators or corticosteroids unless there is underlying airways disease, nor mucolytics; self-care options with limited evidence include honey (over 1 year), pelargonium, guaifenesin and non-codeine cough suppressants (12 and over); reassess if symptoms worsen rapidly, considering pneumonia or sepsis.", source: "nice-ng120", locator: "Recommendations 1.1.1-1.1.19, 1.2.1-1.2.2, 1.3.1", review: "unreviewed" },
     { id: "RESP-LRTI-020", text: "Clinical separation of bronchitis from pneumonia; point-of-care CRP in primary care; CRB-65 and CURB-65 criteria and severity bands; chest X-ray, bloods, cultures, urinary antigens and viral tests by severity; no routine antibiotic for acute bronchitis; amoxicillin for low-severity pneumonia, addition of a macrolide for moderate severity and a broad-spectrum beta-lactam with a macrolide for high severity; prompt antibiotics and sepsis care; hospital supportive care; review if not improving at three days; follow-up chest X-ray at about six weeks in those at risk; notification of Legionnaires' disease. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
