@@ -186,15 +186,15 @@ export const acuteBronchitis: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Check for features of pneumonia or sepsis; if present, assess and treat as pneumonia rather than bronchitis", claims: ["RESP-AB-020"] },
+      { action: "Check for features of pneumonia or sepsis; if present, assess and treat as pneumonia rather than bronchitis", claims: ["RESP-AB-001", "RESP-AB-020"] },
     ],
     firstLine: [
-      { action: "Explain that the illness is usually viral, that cough commonly lasts about three weeks and that antibiotics make little difference", claims: ["RESP-AB-020"] },
-      { action: "Self-care: fluids, rest, paracetamol or ibuprofen for fever and aches; advise stopping smoking", claims: ["RESP-AB-020"] },
-      { action: "Safety-net: return if breathless, chest pain, coughing blood, symptoms worsening rapidly, or not improving after three weeks", claims: ["RESP-AB-020"] },
+      { action: "Explain that the illness is usually viral, that cough usually settles within 3 to 4 weeks and that antibiotics make little difference", claims: ["RESP-AB-001"] },
+      { action: "Self-care: fluids, rest, paracetamol or ibuprofen for fever and aches; advise stopping smoking", claims: ["RESP-AB-001", "RESP-AB-020"] },
+      { action: "Safety-net: return if breathless, chest pain, coughing blood, symptoms worsening rapidly, or not improving after three weeks", claims: ["RESP-AB-001", "RESP-AB-020"] },
     ],
     definitive: [
-      { action: "Do not routinely offer an antibiotic; offer one if systemically very unwell, and consider an immediate or back-up prescription for people at higher risk of complications (for example older age with comorbidity, or immunosuppression)", claims: ["RESP-AB-020"] },
+      { action: "Do not routinely offer an antibiotic; offer one if systemically very unwell, and consider an immediate or back-up prescription for people at higher risk of complications (for example older age with comorbidity, or immunosuppression)", claims: ["RESP-AB-001"] },
     ],
     escalation: [
       { action: "Same-day hospital assessment if there are signs of severe illness such as low oxygen saturation, marked tachypnoea, hypotension or new confusion", claims: ["RESP-AB-020"] },
@@ -307,9 +307,10 @@ export const acuteBronchitis: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng120, S.ukGuidance, S.textbook],
   claims: [
     { id: "RESP-AB-010", text: "Viral causes of acute bronchitis, epithelial injury and impaired mucociliary clearance, neutrophilic inflammation and sputum colour, sensitised cough reflex and transient bronchial hyper-responsiveness, clinical distinction from pneumonia, and the usual duration of cough. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "RESP-AB-020", text: "Acute bronchitis is diagnosed clinically without routine tests; antibiotics are not routinely offered but are given to people who are systemically very unwell and considered for those at higher risk of complications; point-of-care C-reactive protein can support the antibiotic decision in primary care; self-care and safety-netting advice; chest X-ray for suspected pneumonia or cough lasting more than three weeks; hospital assessment for signs of severe illness. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "RESP-AB-001", text: "NICE NG120: acute cough is usually self-limiting within 3 to 4 weeks; do not routinely offer an antibiotic for acute bronchitis unless the person is systemically very unwell (offer an immediate antibiotic) or at higher risk of complications (consider immediate or back-up), because antibiotics make little difference; do not offer bronchodilators or corticosteroids unless there is underlying airways disease, nor mucolytics; self-care options with limited evidence include honey (over 1 year), pelargonium, guaifenesin and non-codeine cough suppressants (12 and over); reassess if symptoms worsen rapidly, considering pneumonia or sepsis.", source: "nice-ng120", locator: "Recommendations 1.1.1-1.1.19, 1.2.1-1.2.2, 1.3.1", review: "unreviewed" },
+    { id: "RESP-AB-020", text: "Clinical assessment, point-of-care CRP, chest X-ray and spirometry indications, safety-netting specifics, criteria for same-day hospital assessment and persistent cough with haemoptysis or weight loss. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

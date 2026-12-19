@@ -177,30 +177,30 @@ export const refeedingSyndrome: TopicPage = {
           student: "Commonly taught high-risk markers: body mass index below 16 kg/m2, unintentional weight loss of more than 15% in the last 3 to 6 months, little or no intake for more than 10 days, or low potassium, phosphate or magnesium before feeding. Lesser degrees of several of these together, or alcohol misuse, also confer high risk.",
         },
         node: "starve",
-        claims: ["EN-RFS-020"],
+        claims: ["EN-RFS-001", "EN-RFS-020"],
       },
-      { test: "Baseline phosphate, potassium, magnesium, calcium, sodium, renal function and glucose", shows: "A starting point. Normal results do not exclude depleted stores.", node: "deplete", claims: ["EN-RFS-020"] },
+      { test: "Baseline phosphate, potassium, magnesium, calcium, sodium, renal function and glucose", shows: "A starting point. Normal results do not exclude depleted stores.", node: "deplete", claims: ["EN-RFS-001", "EN-RFS-020"] },
     ],
     confirmatory: [
-      { test: "Daily phosphate, potassium, magnesium and glucose during the first days of feeding", shows: "A fall after feeding begins, particularly in phosphate, confirms the syndrome and guides replacement.", node: "lowlabs", claims: ["EN-RFS-020"] },
+      { test: "Daily phosphate, potassium, magnesium and glucose during the first days of feeding", shows: "A fall after feeding begins, particularly in phosphate, confirms the syndrome and guides replacement.", node: "lowlabs", claims: ["EN-RFS-001", "EN-RFS-020"] },
     ],
     definitive: [
-      { test: "ECG, with continuous cardiac monitoring in those at highest risk or with marked electrolyte disturbance", shows: "QT prolongation and arrhythmia.", node: "arrest", claims: ["EN-RFS-020"] },
+      { test: "ECG, with continuous cardiac monitoring in those at highest risk or with marked electrolyte disturbance", shows: "QT prolongation and arrhythmia.", node: "arrest", claims: ["EN-RFS-001", "EN-RFS-020"] },
       { test: "Daily fluid balance, weight and clinical examination", shows: "Early fluid overload and heart failure.", node: "fluid", claims: ["EN-RFS-020"] },
     ],
   },
   management: {
     immediate: [
       { action: "Established syndrome with arrhythmia, heart failure, respiratory weakness or seizures: ABCDE assessment, cardiac monitoring, senior and critical care review, intravenous electrolyte replacement by local protocol", claims: ["EN-RFS-020"] },
-      { action: "Reduce the feed rate rather than stopping nutrition altogether, and take dietitian or nutrition team advice", claims: ["EN-RFS-020"] },
+      { action: "Reduce the feed rate rather than stopping nutrition altogether, and take dietitian or nutrition team advice", claims: ["EN-RFS-001", "EN-RFS-020"] },
     ],
     firstLine: [
-      { action: "Give thiamine and a multivitamin before feeding starts and for the first days of feeding; use intravenous high-potency B vitamins where absorption is doubtful or alcohol is involved", claims: ["EN-RFS-020"] },
-      { action: "Start nutrition at a reduced energy rate and increase gradually over several days", detail: "A commonly taught starting ceiling for high-risk patients is 10 kcal/kg/day, lower still in the most severely malnourished, building to full needs over about 4 to 7 days.", claims: ["EN-RFS-020"] },
+      { action: "Give oral thiamine 200 to 300 mg daily, vitamin B co strong and a multivitamin immediately before feeding and for the first 10 days; use intravenous B vitamins if necessary", claims: ["EN-RFS-001"] },
+      { action: "Start nutrition at a reduced energy rate and increase gradually over several days", detail: "NICE suggests a maximum of 10 kcal/kg/day for high-risk patients (5 kcal/kg/day in extreme cases, such as BMI below 14 kg/m2 or negligible intake for more than 15 days), reaching full needs by 4 to 7 days.", claims: ["EN-RFS-001"] },
     ],
     definitive: [
-      { action: "Replace potassium, phosphate and magnesium (oral, enteral or intravenous) alongside feeding; low levels before feeding do not need to be fully corrected first", claims: ["EN-RFS-020"] },
-      { action: "Restore fluid carefully, avoiding sodium and fluid overload; monitor glucose", claims: ["EN-RFS-020"] },
+      { action: "Replace potassium, phosphate and magnesium (oral, enteral or intravenous) alongside feeding; low levels before feeding do not need to be fully corrected first", claims: ["EN-RFS-001"] },
+      { action: "Restore fluid carefully, avoiding sodium and fluid overload; monitor glucose", claims: ["EN-RFS-001", "EN-RFS-020"] },
     ],
     escalation: [
       { action: "Involve the nutrition support team; in anorexia nervosa follow specialist medical and psychiatric pathways for refeeding", claims: ["EN-RFS-020"] },
@@ -314,9 +314,10 @@ export const refeedingSyndrome: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cg32, S.ukGuidance, S.textbook],
   claims: [
     { id: "EN-RFS-010", text: "Metabolic adaptation to starvation and depletion of intracellular phosphate, potassium, magnesium and thiamine with preserved serum levels; the insulin response to carbohydrate and resulting intracellular shifts; sodium and water retention; consequences of hypophosphataemia, hypokalaemia and hypomagnesaemia for muscle, heart, red cells and brain; Wernicke's encephalopathy; uncertainty about optimal refeeding rates. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "EN-RFS-020", text: "Risk assessment before feeding, including the commonly taught high-risk markers (body mass index below 16 kg/m2, more than 15% weight loss in 3 to 6 months, more than 10 days of little or no intake, low electrolytes before feeding, alcohol misuse); baseline and daily electrolyte and glucose monitoring; ECG and fluid balance; thiamine and vitamins before and during early feeding; starting at a reduced energy rate (commonly taught ceiling of 10 kcal/kg/day for high-risk patients) and building over 4 to 7 days; replacing electrolytes alongside feeding without delaying it; management of the established syndrome. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "EN-RFS-001", text: "NICE CG32 (adults): screen inpatients on admission and weekly, outpatients at first appointment, care home residents on admission and GP patients at registration, using BMI and unintentional weight loss (MUST, for example); malnutrition is BMI below 18.5 kg/m2, unintentional weight loss over 10% in 3 to 6 months, or BMI below 20 with loss over 5%; high refeeding risk is one of BMI below 16, loss over 15% in 3 to 6 months, little or no intake for over 10 days, or low potassium, phosphate or magnesium before feeding, or two of BMI below 18.5, loss over 10%, little intake for over 5 days, or alcohol or drug history (insulin, chemotherapy, antacids, diuretics); for high risk start at no more than 10 kcal/kg/day (5 kcal/kg/day in extreme cases such as BMI below 14 or negligible intake for over 15 days, with cardiac monitoring), reaching full needs by 4 to 7 days; give oral thiamine 200 to 300 mg daily, vitamin B co strong and a multivitamin immediately before and for the first 10 days of feeding; give potassium, phosphate and magnesium supplements unless levels are high; enteral tube feeding if oral intake is inadequate or unsafe and the gut works, gastrostomy if 4 weeks or more is likely; parenteral nutrition if the gut is non-functional, inaccessible or perforated, started at no more than 50% of needs.", source: "nice-cg32", locator: "Recommendations 1.2.1-1.2.6, 1.3.1-1.3.3, 1.4.1-1.4.8 (box 1), 1.7.1-1.7.10, 1.8.1-1.8.4", review: "unreviewed" },
+    { id: "EN-RFS-020", text: "Daily electrolyte and glucose monitoring schedule, ECG thresholds, management of established refeeding syndrome with arrhythmia or heart failure, sodium and fluid restriction specifics, anorexia nervosa pathways and avoiding glucose without thiamine. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

@@ -92,7 +92,7 @@ export const postpartumDepression: TopicPage = {
       label: "Raised Edinburgh Postnatal Depression Scale score",
       from: [{ id: "mood", verb: "is measured by", type: "reveals" }],
       why: { beginner: "A short questionnaire about the past week helps to pick up depression and how severe it is.", student: "The EPDS is a 10-item self-report scale for the past seven days, including an item on self-harm. A raised score supports, but does not make, the diagnosis; any positive self-harm item needs a risk assessment." },
-      claims: ["PSY-PND-020"],
+      claims: ["PSY-PND-001", "PSY-PND-020"],
     },
     {
       id: "bonding",
@@ -145,32 +145,32 @@ export const postpartumDepression: TopicPage = {
           student: "Low mood or hopelessness, and little interest or pleasure, during the past month. A positive answer to either prompts fuller assessment; two anxiety questions are asked alongside.",
         },
         node: "mood",
-        claims: ["PSY-PND-020"],
+        claims: ["PSY-PND-001"],
       },
       { test: "Risk assessment: self-harm, suicide, harm to the baby, safeguarding and support at home", shows: "Determines urgency and setting of care. Ask directly; asking does not increase risk.", node: "risk", claims: ["PSY-PND-020"] },
     ],
     confirmatory: [
-      { test: "Edinburgh Postnatal Depression Scale or PHQ-9, with a clinical interview and mental state examination", shows: "Severity and a baseline for monitoring. The diagnosis is clinical.", node: "scale", claims: ["PSY-PND-020"] },
+      { test: "Edinburgh Postnatal Depression Scale or PHQ-9, with a clinical interview and mental state examination", shows: "Severity and a baseline for monitoring. The diagnosis is clinical.", node: "scale", claims: ["PSY-PND-001"] },
     ],
     definitive: [
       { test: "Thyroid function and full blood count", shows: "Exclude postpartum thyroiditis and anaemia as causes of fatigue and low mood.", node: "mood", claims: ["PSY-PND-020"] },
-      { test: "Screen for previous hypomania or mania", shows: "A bipolar illness changes the choice of medicine and the risk of psychosis.", node: "predisposing", claims: ["PSY-PND-020"] },
+      { test: "Screen for previous hypomania or mania", shows: "A bipolar illness changes the choice of medicine and the risk of psychosis.", node: "predisposing", claims: ["PSY-PND-001", "PSY-PND-020"] },
     ],
   },
   management: {
     immediate: [
-      { action: "If there is suicidal intent, psychotic features, severe self-neglect or risk to the baby: same-day referral to perinatal mental health or crisis services", claims: ["PSY-PND-020"] },
+      { action: "If there is suicidal intent, psychotic features, severe self-neglect or risk to the baby: same-day referral to perinatal mental health or crisis services", claims: ["PSY-PND-001", "PSY-PND-020"] },
       { action: "Agree a safety plan, involve the partner or family with consent, and tell the health visitor and GP", claims: ["PSY-PND-020"] },
     ],
     firstLine: [
-      { action: "Mild to moderate: facilitated self-help or a talking therapy such as cognitive behavioural therapy or interpersonal therapy, with practical support for sleep and feeding", claims: ["PSY-PND-020"] },
-      { action: "Moderate to severe, or if she prefers medicine: an SSRI, usually sertraline when breastfeeding, alone or with a high-intensity talking therapy", detail: "Discuss the benefits and the small amounts that pass into breast milk; breastfeeding can usually continue.", claims: ["PSY-PND-020"] },
+      { action: "Persistent subthreshold symptoms or mild to moderate depression: consider facilitated self-help, with practical support for sleep and feeding", claims: ["PSY-PND-001", "PSY-PND-020"] },
+      { action: "Moderate or severe: a high-intensity psychological intervention such as CBT, an antidepressant (TCA, SSRI or SNRI; sertraline is often chosen when breastfeeding) once the risks are understood, or both", detail: "Discuss the benefits and the small amounts that pass into breast milk; breastfeeding can usually continue.", claims: ["PSY-PND-001", "PSY-PND-020"] },
     ],
     definitive: [
-      { action: "Continue treatment to remission and beyond, review regularly, and plan for future pregnancies because recurrence is common", claims: ["PSY-PND-020"] },
+      { action: "Continue treatment to remission and beyond, review regularly, and plan for future pregnancies because recurrence is common", claims: ["PSY-PND-001", "PSY-PND-020"] },
     ],
     escalation: [
-      { action: "Severe or treatment-resistant illness: specialist perinatal mental health team; if admission is needed, a mother and baby unit so that they stay together; the Mental Health Act may be used when she will not accept necessary admission and the risk is high", claims: ["PSY-PND-020"] },
+      { action: "Severe or treatment-resistant illness: specialist perinatal mental health team; if admission is needed, a mother and baby unit so that they stay together; the Mental Health Act may be used when she will not accept necessary admission and the risk is high", claims: ["PSY-PND-001", "PSY-PND-020"] },
     ],
   },
   reasoning: [
@@ -280,9 +280,10 @@ export const postpartumDepression: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cg192, S.ukGuidance, S.textbook],
   claims: [
     { id: "PSY-PND-010", text: "Risk factors for postnatal depression, the baby blues and its timing, proposed hormonal and stress-axis mechanisms and their uncertainty, the clinical features, effects on bonding and infant development, maternal suicide as a leading cause of death in the postnatal year and the red-flag features. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "PSY-PND-020", text: "Use of the depression identification questions and the Edinburgh Postnatal Depression Scale, risk assessment, exclusion of thyroid disease and anaemia, screening for bipolar disorder, stepped treatment with self-help, talking therapy and an SSRI such as sertraline in breastfeeding, and referral to perinatal mental health services or a mother and baby unit for severe illness. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "PSY-PND-001", text: "NICE CG192: at booking and in the early postnatal period, and at later contacts in the first year, consider asking the 2 depression identification questions and the GAD-2; if positive, at risk or of concern, consider the EPDS or PHQ-9 as part of a full assessment or refer to the GP (or to mental health services if severe illness is suspected); refer all women with suspected or past severe mental illness to secondary (preferably perinatal) mental health services; refer suspected postpartum psychosis for assessment within 4 hours; for persistent subthreshold or mild to moderate depression consider facilitated self-help; for moderate or severe depression consider a high-intensity psychological intervention such as CBT and/or a TCA, SSRI or SNRI, weighing breastfeeding and medicine risks with specialist advice; no valproate or carbamazepine for mental health problems in women planning pregnancy, pregnant or breastfeeding; inpatient care within 12 months of childbirth should normally be in a specialist mother and baby unit.", source: "nice-cg192", locator: "Recommendations 1.4.2-1.4.36, 1.5.4-1.5.12, 1.8.1-1.8.8, 1.10.1", review: "unreviewed" },
+    { id: "PSY-PND-020", text: "Risk assessment specifics (self-harm, harm to the baby, safeguarding), thyroid function and blood count, interpersonal therapy, practical support, safety planning, continuing treatment to remission and Mental Health Act use. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

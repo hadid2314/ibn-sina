@@ -150,7 +150,7 @@ export const vitaminB12AndOrFolateDeficiency: TopicPage = {
     ],
     labs: [
       { text: "Macrocytic anaemia, hypersegmented neutrophils, sometimes pancytopenia", node: "megaloblast", presents: ["anaemia-presentation"], claims: ["GM-B12-001"] },
-      { text: "Low serum B12 or folate", node: "depletion", claims: ["GM-B12-020"] },
+      { text: "Low serum B12 or folate", node: "depletion", claims: ["GM-B12-001", "GM-B12-020"] },
     ],
   },
   investigations: {
@@ -164,29 +164,29 @@ export const vitaminB12AndOrFolateDeficiency: TopicPage = {
         node: "megaloblast",
         claims: ["GM-B12-020"],
       },
-      { test: "Serum B12 and folate; LFTs, TFTs, alcohol history", shows: "Confirms the deficiency and screens other causes of macrocytosis (alcohol, liver disease, hypothyroidism, drugs, myelodysplasia).", node: "depletion", claims: ["GM-B12-020"] },
+      { test: "Serum B12 and folate; LFTs, TFTs, alcohol history", shows: "Confirms the deficiency and screens other causes of macrocytosis (alcohol, liver disease, hypothyroidism, drugs, myelodysplasia).", node: "depletion", claims: ["GM-B12-001", "GM-B12-020"] },
     ],
     confirmatory: [
-      { test: "Intrinsic factor antibodies (parietal cell antibodies less specific)", shows: "Positive intrinsic factor antibodies confirm pernicious anaemia; a negative result does not exclude it.", node: "causes", claims: ["GM-B12-020"] },
+      { test: "Intrinsic factor antibodies (parietal cell antibodies less specific)", shows: "Positive intrinsic factor antibodies confirm pernicious anaemia; a negative result does not exclude it.", node: "causes", claims: ["GM-B12-001"] },
       { test: "Coeliac serology (tissue transglutaminase antibody) for unexplained folate deficiency", shows: "Malabsorption from coeliac disease.", node: "causes", claims: ["GM-B12-020"] },
     ],
     definitive: [
-      { test: "Methylmalonic acid or homocysteine when B12 is borderline; bone marrow if cause unclear or other cytopenias", shows: "Functional evidence of deficiency; marrow excludes myelodysplasia or leukaemia.", node: "dna", claims: ["GM-B12-020"] },
+      { test: "Methylmalonic acid or homocysteine when B12 is borderline; bone marrow if cause unclear or other cytopenias", shows: "Functional evidence of deficiency; marrow excludes myelodysplasia or leukaemia.", node: "dna", claims: ["GM-B12-001", "GM-B12-020"] },
     ],
   },
   management: {
     immediate: [
-      { action: "Neurological features: urgent intramuscular hydroxocobalamin on a more intensive loading schedule, with haematology advice", claims: ["GM-B12-020"] },
+      { action: "Neurological features: do not wait for results; start intramuscular hydroxocobalamin on a more intensive loading schedule, with haematology advice", claims: ["GM-B12-001", "GM-B12-020"] },
       { action: "If both B12 and folate are low, or B12 status is unknown, start B12 before folic acid", claims: ["GM-B12-020"] },
     ],
     firstLine: [
-      { action: "Pernicious anaemia or malabsorption: intramuscular hydroxocobalamin loading doses, then lifelong maintenance injections", claims: ["GM-B12-020"] },
-      { action: "Dietary B12 deficiency: oral cyanocobalamin and dietary advice", claims: ["GM-B12-020"] },
+      { action: "Autoimmune gastritis (pernicious anaemia), total gastrectomy or complete terminal ileal resection: lifelong intramuscular B12 (loading doses, then maintenance injections); other malabsorption: consider intramuscular, or oral at least 1 mg a day", claims: ["GM-B12-001", "GM-B12-020"] },
+      { action: "Dietary B12 deficiency: oral cyanocobalamin and dietary advice", claims: ["GM-B12-001", "GM-B12-020"] },
       { action: "Folate deficiency: oral folic acid, usually for about four months, and treat the cause", claims: ["GM-B12-020"] },
     ],
     definitive: [
-      { action: "Treat the cause: coeliac disease, alcohol, review metformin and acid suppression, prophylaxis after gastrectomy or ileal resection", claims: ["GM-B12-020"] },
-      { action: "Check the response: reticulocytes rise within days and haemoglobin recovers over weeks; watch for hypokalaemia and iron deficiency unmasked by brisk marrow recovery", claims: ["GM-B12-020"] },
+      { action: "Treat the cause: coeliac disease, alcohol, review metformin and acid suppression, prophylaxis after gastrectomy or ileal resection", claims: ["GM-B12-001", "GM-B12-020"] },
+      { action: "Check the response: reticulocytes rise within days and haemoglobin recovers over weeks; watch for hypokalaemia and iron deficiency unmasked by brisk marrow recovery", claims: ["GM-B12-001", "GM-B12-020"] },
     ],
     escalation: [
       { action: "Pernicious anaemia: be alert to gastric cancer and other autoimmune disease (thyroid, type 1 diabetes, vitiligo); investigate dyspepsia or alarm symptoms", claims: ["GM-B12-020"] },
@@ -299,10 +299,11 @@ export const vitaminB12AndOrFolateDeficiency: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng239, S.ukGuidance, S.textbook],
   claims: [
     { id: "GM-B12-001", text: "Clinical features of B12 and folate deficiency: anaemia symptoms, glossitis, mild jaundice, macrocytosis with hypersegmented neutrophils and possible pancytopenia; neurological features of B12 deficiency including peripheral neuropathy, subacute combined degeneration (loss of vibration and proprioception, positive Romberg test, extensor plantars with absent ankle jerks) and cognitive change. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
     { id: "GM-B12-010", text: "B12 absorption with intrinsic factor in the terminal ileum and folate absorption proximally; size of stores; causes of deficiency; folate and thymidine synthesis, the methyl folate trap and megaloblastic change; proposed mechanisms of B12-related demyelination; why folic acid alone corrects the marrow but not the neurology; neural tube defect risk; limitations of serum B12 assays and functional markers. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "GM-B12-020", text: "FBC, film, B12, folate and screen for other causes of macrocytosis; intrinsic factor antibodies and coeliac serology; methylmalonic acid or homocysteine in borderline cases and marrow if unclear; intramuscular hydroxocobalamin for pernicious anaemia or malabsorption with lifelong maintenance and more intensive loading with neurological features; oral cyanocobalamin for dietary deficiency; oral folic acid for folate deficiency; B12 before folate if both low; monitoring response, potassium and iron; awareness of gastric cancer and autoimmune associations in pernicious anaemia; periconceptual folic acid with a higher dose for higher-risk pregnancies. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "GM-B12-001", text: "NICE NG239 (over 16s): absence of anaemia or macrocytosis does not rule out B12 deficiency; test when there is a common symptom or sign and a risk factor; total B12 below 180 ng/L (133 pmol/L) or active B12 below 25 pmol/L confirms deficiency, 180 to 350 ng/L or 25 to 70 pmol/L is indeterminate (consider methylmalonic acid), above 350 ng/L or 70 pmol/L makes it unlikely; use active B12 in pregnancy and methylmalonic acid or homocysteine after nitrous oxide use; take samples before treatment but do not delay treatment with megaloblastic anaemia and neurological symptoms; consider anti-intrinsic factor antibodies if autoimmune gastritis is suspected, knowing a negative result does not exclude it, and coeliac serology if the cause is unknown; lifelong intramuscular B12 for autoimmune gastritis, total gastrectomy or complete terminal ileal resection; other malabsorption: consider intramuscular, or oral at least 1 mg a day; diet-related: oral replacement and dietary advice; follow up at 3 months (1 month in pregnancy).", source: "nice-ng239", locator: "Recommendations 1.2.1-1.2.6, 1.3.1-1.3.16 (table 1), 1.4.1-1.4.6, 1.5.1-1.5.17, 1.6.1-1.6.5", review: "unreviewed" },
+    { id: "GM-B12-020", text: "Folate deficiency (diagnosis, folic acid course, B12 before folate), blood film and screen for other causes of macrocytosis, bone marrow, the expected haematological response and hypokalaemia, pernicious anaemia associations and gastric cancer, and folic acid before pregnancy. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
