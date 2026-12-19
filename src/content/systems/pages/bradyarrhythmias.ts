@@ -192,18 +192,18 @@ export const bradyarrhythmias: TopicPage = {
   management: {
     immediate: [
       { action: "Assess with the ABCDE approach, give oxygen if hypoxic, obtain intravenous access, monitor and record a 12-lead ECG", claims: ["CV-BRA-020"] },
-      { action: "Adverse features present: atropine 500 micrograms intravenously, repeated every few minutes to a maximum of 3 mg", claims: ["CV-BRA-020"] },
+      { action: "Adverse features present: atropine 500 micrograms intravenously, repeated every few minutes to a maximum of 3 mg", claims: ["CV-BRA-001"] },
     ],
     firstLine: [
-      { action: "No response to atropine, or risk of asystole: transcutaneous pacing, or an isoprenaline or adrenaline infusion, while seeking expert help", detail: "Transcutaneous pacing is painful; give analgesia and sedation and confirm that each pacing spike produces a pulse.", claims: ["CV-BRA-020"] },
-      { action: "Identify and treat reversible causes: stop or reduce rate-slowing medicines, treat hyperkalaemia, hypothyroidism, hypothermia and myocardial infarction", claims: ["CV-BRA-020"] },
+      { action: "No response to atropine, or risk of asystole: transcutaneous pacing, or an isoprenaline or adrenaline infusion, while seeking expert help", detail: "Transcutaneous pacing is painful; give analgesia and sedation and confirm that each pacing spike produces a pulse.", claims: ["CV-BRA-001", "CV-BRA-020"] },
+      { action: "Identify and treat reversible causes: stop or reduce rate-slowing medicines, treat hyperkalaemia, hypothyroidism, hypothermia and myocardial infarction", claims: ["CV-BRA-001", "CV-BRA-020"] },
     ],
     definitive: [
       { action: "Permanent pacemaker for symptomatic sinus node disease, Mobitz II block and complete heart block that is not due to a reversible cause", claims: ["CV-BRA-020"] },
       { action: "No adverse features and no risk of asystole: observe; symptomless sinus bradycardia, first-degree block and Mobitz I usually need no treatment", claims: ["CV-BRA-020"] },
     ],
     escalation: [
-      { action: "Temporary transvenous pacing by a cardiologist as a bridge when external pacing or drugs are not holding the rate", claims: ["CV-BRA-020"] },
+      { action: "Temporary transvenous pacing by a cardiologist as a bridge when external pacing or drugs are not holding the rate", claims: ["CV-BRA-001", "CV-BRA-020"] },
       { action: "After syncope, advise about driving restrictions; the patient must tell the licensing authority where required", claims: ["CV-BRA-020"] },
     ],
   },
@@ -314,9 +314,10 @@ export const bradyarrhythmias: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.rcukAls2025, S.ukGuidance, S.textbook],
   claims: [
     { id: "CV-BRA-010", text: "Normal impulse formation and conduction, causes of sinus node dysfunction and atrioventricular block, ECG definitions of first-, second- and third-degree block, the relationship between level of block and escape rhythm, the determinants of cardiac output, Stokes-Adams attacks, signs of complete block, and the behaviour of block after inferior infarction. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "CV-BRA-001", text: "RCUK 2025 adult ALS (bradycardia): with adverse signs give atropine 500 micrograms IV, repeated every 3 to 5 minutes to a total of 3 mg; if ineffective consider isoprenaline (starting at 5 micrograms per minute) or adrenaline (2 to 10 micrograms per minute). Do not give atropine after cardiac transplant (use aminophylline, also an option in spinal cord injury) or in high-degree AV block with wide QRS. Consider glucagon if a beta-blocker or calcium channel blocker may be the cause. In unstable symptomatic bradycardia not responding to drugs, establish early transvenous pacing, using transcutaneous pacing as a bridge or when transvenous pacing is not available; fist pacing while waiting for equipment. In apparent asystole look for P waves, which may respond to pacing.", source: "rcuk-als-2025", locator: "Peri-arrest arrhythmias: bradycardia", review: "unreviewed" },
     { id: "CV-BRA-020", text: "Assessment for adverse features and risk of asystole; ECG, monitoring and blood tests for reversible causes; ambulatory monitoring and loop recorders; atropine 500 micrograms intravenously repeated to a maximum of 3 mg; transcutaneous pacing or isoprenaline or adrenaline infusion if atropine fails; transvenous pacing; permanent pacemaker for symptomatic sinus node disease, Mobitz II and complete heart block; observation of benign rhythms; driving advice. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

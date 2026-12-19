@@ -2771,7 +2771,7 @@ export const S = {
     version: "Published 27 October 2025",
     checked: "2026-12-19",
     status: "read",
-    note: "Key points and guideline sections on in-hospital arrest, defibrillation energy and number of shocks, vascular access, vasopressor, antiarrhythmic and thrombolytic drugs, fluids and ECPR read. Peri-arrest arrhythmia and post-resuscitation sections not read.",
+    note: "Key points and guideline sections on in-hospital arrest, defibrillation energy and number of shocks, vascular access, vasopressor, antiarrhythmic and thrombolytic drugs, fluids and ECPR read. Airway and ventilation section and the bradycardia part of peri-arrest arrhythmias also read 2026-12-19. Post-resuscitation sections not read.",
   },
   rcukBls2025: {
     id: "rcuk-bls-2025",

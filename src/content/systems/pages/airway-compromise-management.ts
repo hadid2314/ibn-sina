@@ -166,7 +166,7 @@ export const airwayCompromiseManagement: TopicPage = {
         node: "stridor",
         claims: ["ENT-AIR-020"],
       },
-      { test: "Continuous pulse oximetry and, once ventilated, waveform capnography", shows: "Saturation is a late sign. Capnography confirms that a tube is in the airway and that the lungs are being ventilated.", node: "gas", claims: ["ENT-AIR-020"] },
+      { test: "Continuous pulse oximetry and, once ventilated, waveform capnography", shows: "Saturation is a late sign. Capnography confirms that a tube is in the airway and that the lungs are being ventilated.", node: "gas", claims: ["ENT-AIR-001", "ENT-AIR-020"] },
     ],
     confirmatory: [
       { test: "Flexible nasendoscopy by an experienced ENT clinician", shows: "Level and cause of obstruction (supraglottic swelling, cord movement, tumour). Done only where the airway can be secured immediately; avoided in a distressed child.", node: "narrow", claims: ["ENT-AIR-020"] },
@@ -181,18 +181,18 @@ export const airwayCompromiseManagement: TopicPage = {
       { action: "Call for senior help at once: anaesthetist and ENT (and paediatrics for a child); use the emergency call system if the patient is deteriorating", claims: ["ENT-AIR-020"] },
       { action: "Leave the conscious patient in the position they choose (usually upright), keep them calm and give high-flow oxygen", claims: ["ENT-AIR-020"] },
       { action: "Unconscious patient: open the airway with head tilt and chin lift, or jaw thrust alone if cervical spine injury is possible; suction under direct vision; insert an oropharyngeal or nasopharyngeal airway", claims: ["ENT-AIR-020"] },
-      { action: "Choking with an ineffective cough: up to five back blows, then up to five abdominal thrusts (chest thrusts in infants), repeated; start cardiopulmonary resuscitation if the person becomes unresponsive", claims: ["ENT-AIR-020"] },
+      { action: "Choking with an ineffective cough: up to five back blows, then up to five abdominal thrusts (chest thrusts in infants), repeated; start cardiopulmonary resuscitation if the person becomes unresponsive", claims: ["ENT-AIR-002", "ENT-AIR-020"] },
     ],
     firstLine: [
-      { action: "Treat the cause in parallel: intramuscular adrenaline 500 micrograms (0.5 mL of 1 in 1000) in adults for anaphylaxis; nebulised adrenaline and a corticosteroid for inflammatory swelling; intravenous antibiotics for infection", claims: ["ENT-AIR-020"] },
-      { action: "If oxygenation cannot be maintained with simple measures: bag-valve-mask ventilation, then a supraglottic airway as a rescue device", claims: ["ENT-AIR-020"] },
+      { action: "Treat the cause in parallel: intramuscular adrenaline 500 micrograms (0.5 mL of 1 in 1000) in adults for anaphylaxis; nebulised adrenaline and a corticosteroid for inflammatory swelling; intravenous antibiotics for infection", claims: ["ENT-AIR-003", "ENT-AIR-020"] },
+      { action: "If oxygenation cannot be maintained with simple measures: bag-valve-mask ventilation, then a supraglottic airway as a rescue device", claims: ["ENT-AIR-001", "ENT-AIR-020"] },
     ],
     definitive: [
-      { action: "Tracheal intubation by the most experienced operator, with a planned sequence of back-up options and the equipment for a front-of-neck airway ready; awake techniques for the anticipated difficult airway", claims: ["ENT-AIR-020"] },
+      { action: "Tracheal intubation by the most experienced operator, with a planned sequence of back-up options and the equipment for a front-of-neck airway ready; awake techniques for the anticipated difficult airway", claims: ["ENT-AIR-001", "ENT-AIR-020"] },
       { action: "Surgical tracheostomy (sometimes under local anaesthetic) when obstruction at or above the larynx makes intubation unsafe or a prolonged airway is needed", claims: ["ENT-AIR-020"] },
     ],
     escalation: [
-      { action: "Cannot intubate, cannot oxygenate: declare it and perform emergency front-of-neck access through the cricothyroid membrane (scalpel, bougie, tube)", claims: ["ENT-AIR-020"] },
+      { action: "Cannot intubate, cannot oxygenate: declare it and perform emergency front-of-neck access through the cricothyroid membrane (scalpel, bougie, tube)", claims: ["ENT-AIR-001", "ENT-AIR-020"] },
       { action: "Tracheostomy or laryngectomy emergency: follow the bedhead sign and algorithm; apply oxygen to the face and the stoma (stoma only after laryngectomy), remove the inner tube, pass a suction catheter, deflate the cuff and remove a blocked tube if the patient is not improving", claims: ["ENT-AIR-020"] },
     ],
   },
@@ -304,9 +304,12 @@ export const airwayCompromiseManagement: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.rcukAnaphylaxis, S.rcukFirstAid2025, S.rcukAls2025, S.ukGuidance, S.textbook],
   claims: [
     { id: "ENT-AIR-010", text: "Causes of upper airway obstruction, the dependence of resistance on radius, localising value of stridor and voice change, compensation and fatigue, late desaturation and the oxygen-haemoglobin dissociation curve, paediatric airway differences, and the anatomy of a laryngectomy stoma. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "ENT-AIR-001", text: "RCUK 2025 adult ALS (airway and ventilation in cardiac arrest): start with basic airway techniques and progress stepwise according to skill; highest feasible inspired oxygen; optimise bag-mask seal, using a two-person technique if needed, each breath over 1 second to visible chest rise, avoiding hypo- and hyperventilation. Tracheal intubation only by rescuers with a high success rate (over 95% within two attempts), with continuous waveform capnography (a sustained ETCO2 trace excludes oesophageal placement); videolaryngoscopy is preferred where immediately available. With a tracheal tube or supraglottic airway ventilate at 10 per minute without pausing compressions. If standard airway strategies fail, trained rescuers should perform surgical cricothyroidotomy.", source: "rcuk-als-2025", locator: "Airway and ventilation", review: "unreviewed" },
+    { id: "ENT-AIR-002", text: "Adult choking: suspect it when a person suddenly cannot speak or cough, especially while eating; ask if they are choking and encourage coughing. If the cough is absent or becomes ineffective, give up to five back blows, then up to five abdominal thrusts; if still obstructed, call 999 and keep alternating five back blows and five abdominal thrusts until relieved or the person becomes unresponsive, then start CPR. No blind finger sweeps. Anyone treated with abdominal thrusts or chest compressions should be assessed by a healthcare practitioner afterwards.", source: "rcuk-first-aid-2025", locator: "Choking in an adult", review: "unreviewed" },
+    { id: "ENT-AIR-003", text: "Recognition by sudden airway, breathing or circulation problems usually with skin changes; call for help, remove trigger, lie flat (sit if breathing easier, left side if pregnant); IM adrenaline 1 mg/mL into the anterolateral thigh: over 12 years 500 micrograms, 6 to 12 years 300, 6 months to 6 years 150, under 6 months 100 to 150; airway, high-flow oxygen, pulse oximetry, ECG and BP monitoring; repeat IM adrenaline after 5 minutes and give a crystalloid bolus (adults 500 to 1,000 mL, children 10 mL/kg); refractory algorithm if no improvement after two doses; IV adrenaline only by experienced specialists.", source: "rcuk-anaphylaxis-2021", locator: "Anaphylaxis algorithm 2021 (one-page algorithm and its footnotes 1 to 3)", review: "unreviewed" },
     { id: "ENT-AIR-020", text: "Clinical assessment before tests; early senior anaesthetic and ENT help; upright posture and high-flow oxygen; stepwise airway manoeuvres, adjuncts, supraglottic airway, intubation and emergency front-of-neck access; adult choking sequence of five back blows and five abdominal thrusts; intramuscular adrenaline 500 micrograms for adult anaphylaxis; nebulised adrenaline and corticosteroid for airway swelling; tracheostomy and laryngectomy emergency steps; timing of nasendoscopy and imaging. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

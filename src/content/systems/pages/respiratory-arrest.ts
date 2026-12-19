@@ -156,7 +156,7 @@ export const respiratoryArrest: TopicPage = {
           student: "No breathing with a definite pulse is respiratory arrest. No pulse, doubt about the pulse, or agonal gasps is cardiac arrest: start CPR.",
         },
         node: "signs",
-        claims: ["RESP-RA-020"],
+        claims: ["RESP-RA-002", "RESP-RA-020"],
       },
       { test: "Attach monitoring: pulse oximetry, ECG, blood pressure; check capillary glucose", shows: "Depth of hypoxia, heart rhythm and rate, and hypoglycaemia as a reversible cause of unconsciousness.", node: "gas", claims: ["RESP-RA-020"] },
     ],
@@ -170,20 +170,20 @@ export const respiratoryArrest: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Call for help: the resuscitation team on 2222 in hospital, or 999 outside", claims: ["RESP-RA-020"] },
+      { action: "Call for help: the resuscitation team on 2222 in hospital, or 999 outside", claims: ["RESP-RA-002", "RESP-RA-020"] },
       { action: "Open the airway with head tilt and chin lift (jaw thrust if neck injury is possible); remove visible obstruction and suction", claims: ["RESP-RA-020"] },
       { action: "Pulse present but not breathing: ventilate with a bag-valve-mask and high-flow oxygen at about 10 breaths per minute, and recheck the pulse about every minute; start CPR if it is lost or in doubt", claims: ["RESP-RA-020"] },
     ],
     firstLine: [
-      { action: "Improve ventilation: oropharyngeal or nasopharyngeal airway, two-person bag-mask technique, then a supraglottic airway if trained", claims: ["RESP-RA-020"] },
+      { action: "Improve ventilation: oropharyngeal or nasopharyngeal airway, two-person bag-mask technique, then a supraglottic airway if trained", claims: ["RESP-RA-001", "RESP-RA-020"] },
       { action: "Reverse the cause: titrated naloxone for opioid toxicity, intramuscular adrenaline for anaphylaxis, back blows and abdominal thrusts for a choking person who is still conscious, decompression of a tension pneumothorax", claims: ["RESP-RA-020"] },
     ],
     definitive: [
-      { action: "Tracheal intubation and mechanical ventilation by a trained clinician, with transfer to critical care", claims: ["RESP-RA-020"] },
+      { action: "Tracheal intubation and mechanical ventilation by a trained clinician, with transfer to critical care", claims: ["RESP-RA-001", "RESP-RA-020"] },
       { action: "After opioid reversal, observe closely: naloxone wears off before most opioids, so repeat doses or an infusion may be needed", claims: ["RESP-RA-020"] },
     ],
     escalation: [
-      { action: "Loss of pulse: advanced life support. Cannot ventilate or intubate: emergency front-of-neck airway by the most experienced person present", claims: ["RESP-RA-020"] },
+      { action: "Loss of pulse: advanced life support. Cannot ventilate or intubate: emergency front-of-neck airway by the most experienced person present", claims: ["RESP-RA-001", "RESP-RA-020"] },
       { action: "Afterwards: review why warning signs were missed, the prescription, and the treatment escalation plan, including any valid decision not to attempt resuscitation", claims: ["RESP-RA-020"] },
     ],
   },
@@ -295,9 +295,11 @@ export const respiratoryArrest: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.rcukBls2025, S.rcukAls2025, S.ukGuidance, S.textbook],
   claims: [
     { id: "RESP-RA-010", text: "Control of breathing, causes of respiratory arrest, warning signs, oxygen stores and the time course of desaturation in apnoea, progression to bradycardia and non-shockable cardiac arrest, agonal breathing, respiratory muscle failure in neuromuscular disease, hypercapnia in exhausted asthma, and the physiology of pre-oxygenation (figures illustrative). Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "RESP-RA-001", text: "RCUK 2025 adult ALS (airway and ventilation in cardiac arrest): start with basic airway techniques and progress stepwise according to skill; highest feasible inspired oxygen; optimise bag-mask seal, using a two-person technique if needed, each breath over 1 second to visible chest rise, avoiding hypo- and hyperventilation. Tracheal intubation only by rescuers with a high success rate (over 95% within two attempts), with continuous waveform capnography (a sustained ETCO2 trace excludes oesophageal placement); videolaryngoscopy is preferred where immediately available. With a tracheal tube or supraglottic airway ventilate at 10 per minute without pausing compressions. If standard airway strategies fail, trained rescuers should perform surgical cricothyroidotomy.", source: "rcuk-als-2025", locator: "Airway and ventilation", review: "unreviewed" },
+    { id: "RESP-RA-002", text: "If a person is unresponsive with abnormal breathing, assume cardiac arrest and start chest compressions as soon as possible, at 100 to 120 per minute and 5 to 6 cm deep; with rescue breaths, use 30 compressions to 2 breaths and avoid over-ventilation.", source: "rcuk-bls-2025", locator: "Guidelines: chest compressions", review: "unreviewed" },
     { id: "RESP-RA-020", text: "Calling for help; airway opening manoeuvres; simultaneous breathing and pulse check for up to 10 seconds; bag-valve-mask ventilation with oxygen at about 10 breaths per minute with a pulse check about every minute; CPR if the pulse is absent or in doubt; airway adjuncts; reversal of causes including naloxone; intubation and critical care; front-of-neck access; observation after naloxone; review afterwards. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
