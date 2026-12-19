@@ -165,9 +165,9 @@ export const psoriasis: TopicPage = {
           student: "Morphology and distribution are diagnostic. Record severity (extent, for example body surface area or the Psoriasis Area and Severity Index) and impact (for example the Dermatology Life Quality Index).",
         },
         node: "plaque",
-        claims: ["SK-PSO-020"],
+        claims: ["SK-PSO-001", "SK-PSO-020"],
       },
-      { test: "Screen for psoriatic arthritis and cardiovascular risk", shows: "Joint symptoms prompt early rheumatology referral; blood pressure, weight, lipids, glucose, smoking and alcohol are addressed alongside the skin.", node: "arthritis", claims: ["SK-PSO-020"] },
+      { test: "Screen for psoriatic arthritis and cardiovascular risk", shows: "Annual psoriatic arthritis screening (for example the PEST questionnaire), with referral as soon as it is suspected; cardiovascular risk assessment at presentation and every 5 years in severe psoriasis, and lifestyle advice for all.", node: "arthritis", claims: ["SK-PSO-001"] },
     ],
     confirmatory: [
       { test: "Throat swab in guttate psoriasis; skin scrapings if fungal infection is possible", shows: "Streptococcal trigger, or tinea as an alternative cause of a scaly patch.", node: "trigger", claims: ["SK-PSO-020"] },
@@ -183,16 +183,16 @@ export const psoriasis: TopicPage = {
     ],
     firstLine: [
       { action: "Regular emollients; advice on triggers, smoking, alcohol and weight", claims: ["SK-PSO-020"] },
-      { action: "Trunk and limbs: a potent topical corticosteroid and a vitamin D analogue, each once daily at different times of day, for a limited course with review", claims: ["SK-PSO-020"] },
-      { action: "Scalp: potent topical corticosteroid, with a descaling preparation for thick scale. Face, flexures and genitals: short course of mild or moderate corticosteroid only", claims: ["SK-PSO-020"] },
+      { action: "Trunk and limbs (adults): a potent corticosteroid once daily plus a vitamin D analogue once daily at different times, for up to 4 weeks; if not controlled by 8 weeks, vitamin D analogue twice daily; then a twice-daily potent steroid for up to 4 weeks or coal tar; very potent steroids only in specialist care, maximum 4 weeks", claims: ["SK-PSO-001"] },
+      { action: "Scalp: potent corticosteroid once daily for up to 4 weeks, then another formulation or a descaling agent, then calcipotriol with betamethasone. Face, flexures and genitals: mild or moderate corticosteroid for a maximum of 2 weeks, then a calcineurin inhibitor (specialist initiated)", claims: ["SK-PSO-001"] },
     ],
     definitive: [
-      { action: "Phototherapy (narrowband UVB) for extensive plaque or guttate psoriasis not controlled topically", claims: ["SK-PSO-020"] },
-      { action: "Systemic non-biological treatment under specialist care: methotrexate, ciclosporin or acitretin, with blood monitoring and contraception advice as appropriate", claims: ["SK-PSO-020"] },
+      { action: "Narrowband UVB 2 or 3 times a week for plaque or guttate psoriasis not controlled topically; second-line treatment can start alongside topicals when disease is extensive (over 10% of body surface) or at least moderate", claims: ["SK-PSO-001"] },
+      { action: "Conventional systemic treatment in specialist care: methotrexate first choice; ciclosporin first when rapid control is needed, in palmoplantar pustulosis or when planning conception; acitretin if these fail or for pustular psoriasis; with blood monitoring and contraception advice", claims: ["SK-PSO-001", "SK-PSO-020"] },
     ],
     escalation: [
       { action: "Biologic treatment (TNF, IL-17 or IL-23 pathway inhibitors) for severe disease that has not responded to standard systemic treatment", claims: ["SK-PSO-020"] },
-      { action: "Refer to rheumatology promptly when psoriatic arthritis is suspected; offer psychological support where mood is affected", claims: ["SK-PSO-020"] },
+      { action: "Refer to rheumatology as soon as psoriatic arthritis is suspected; ask about mood, distress and impact on daily life and offer support", claims: ["SK-PSO-001"] },
     ],
   },
   reasoning: [
@@ -301,9 +301,10 @@ export const psoriasis: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cg153, S.ukGuidance, S.textbook],
   claims: [
     { id: "SK-PSO-010", text: "Epidermal turnover; genetic susceptibility and triggers including drugs; the IL-23 and Th17 pathway and keratinocyte hyperproliferation; plaque morphology, Auspitz sign and Koebner phenomenon; histology; nail disease; clinical subtypes; psoriatic arthritis; erythroderma and pustular psoriasis; association with cardiometabolic disease. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "SK-PSO-020", text: "Clinical diagnosis with severity and quality-of-life scoring; screening for arthritis and cardiovascular risk; swabs, scrapings and biopsy in selected cases; pre-treatment screening; emollients; potent topical corticosteroid with vitamin D analogue once daily each for trunk and limbs; weaker steroids for face and flexures; scalp treatment; narrowband UVB; methotrexate, ciclosporin, acitretin; biologics; emergency referral for erythrodermic and generalised pustular disease; rheumatology referral. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "SK-PSO-001", text: "Assessment of severity, impact, arthritis and comorbidities; annual psoriatic arthritis assessment and prompt rheumatology referral; cardiovascular risk assessment in severe psoriasis; topical first line; adult trunk and limb, scalp and face, flexure and genital topical steps with time limits; narrowband UVB; criteria for conventional systemic treatment with methotrexate first, ciclosporin in set situations and acitretin as an alternative.", source: "nice-cg153", locator: "Recommendations 1.2.1.1 to 1.2.1.8, 1.2.2.1 to 1.2.2.3, 1.2.3.1, 1.2.3.2, 1.3.1.1, 1.3.1.2, 1.3.2.1 to 1.3.2.5, 1.3.3.1 to 1.3.3.4, 1.3.4.1 to 1.3.4.3, 1.4.1.1, 1.5.1.1, 1.5.2.1 to 1.5.2.6", review: "unreviewed" },
+    { id: "SK-PSO-020", text: "Throat swab, scrapings and biopsy; pre-treatment screening bloods; management of erythrodermic and generalised pustular psoriasis; emollients; biologic choices. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

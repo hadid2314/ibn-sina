@@ -181,22 +181,22 @@ export const acneVulgaris: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Acne fulminans (sudden severe ulcerating acne with fever and joint pain): same-day referral to dermatology", claims: ["SK-ACN-020"] },
-      { action: "Explain the condition: not caused by poor hygiene; use a gentle non-alkaline cleanser, avoid picking and oily products; treatment needs weeks", claims: ["SK-ACN-020"] },
+      { action: "Acne fulminans (sudden severe ulcerating acne with fever and joint pain): same-day referral to the on-call hospital dermatology team, to be seen within 24 hours", claims: ["SK-ACN-001"] },
+      { action: "Explain the condition and that benefit takes 6 to 8 weeks; a non-alkaline syndet cleanser twice daily, no oil-based or comedogenic products, remove make-up at night, avoid picking; no specific diet is proven", claims: ["SK-ACN-001"] },
     ],
     firstLine: [
-      { action: "Any severity: a 12-week course of a fixed topical combination (adapalene with benzoyl peroxide, tretinoin with clindamycin, or benzoyl peroxide with clindamycin)", claims: ["SK-ACN-020"] },
-      { action: "Moderate to severe: topical adapalene with benzoyl peroxide (or azelaic acid) plus oral lymecycline or doxycycline", claims: ["SK-ACN-020"] },
-      { action: "Do not use a topical or oral antibiotic alone, or a topical and an oral antibiotic together", claims: ["SK-ACN-020"] },
+      { action: "Any severity: a 12-week course of a fixed topical combination (adapalene with benzoyl peroxide, or tretinoin with clindamycin); benzoyl peroxide with clindamycin for mild to moderate acne; benzoyl peroxide alone if the others are unsuitable. Start irritating topicals on alternate days or short contact", claims: ["SK-ACN-001"] },
+      { action: "Moderate to severe: topical adapalene with benzoyl peroxide (or azelaic acid) plus oral lymecycline or doxycycline (trimethoprim or a macrolide if these cannot be used); not in pregnancy or under 12", claims: ["SK-ACN-001"] },
+      { action: "Do not use a topical or oral antibiotic alone, or a topical and an oral antibiotic together", claims: ["SK-ACN-001"] },
     ],
     definitive: [
-      { action: "Review at about 12 weeks; stop the oral antibiotic when clear and limit courses; continue topical maintenance (retinoid or benzoyl peroxide) if relapse is likely", claims: ["SK-ACN-020"] },
-      { action: "Women needing contraception: the combined oral contraceptive can be used alongside topical treatment", claims: ["SK-ACN-020"] },
-      { action: "Avoid topical and oral retinoids and tetracyclines in pregnancy; tetracyclines are also avoided in young children", claims: ["SK-ACN-020"] },
+      { action: "Review at 12 weeks: if clear, consider stopping the oral antibiotic and continuing topical treatment; if improved, continue up to 12 more weeks; antibiotics beyond 6 months only exceptionally. If no response, try another option (adding an oral antibiotic for moderate to severe acne)", claims: ["SK-ACN-001", "SK-ACN-020"] },
+      { action: "Hormonal contraception: consider the combined pill in preference to the progestogen-only pill", claims: ["SK-ACN-001"] },
+      { action: "Topical retinoids and oral tetracyclines are contraindicated in pregnancy and when planning one, so effective contraception or another treatment is needed; tetracyclines are not used under 12", claims: ["SK-ACN-001"] },
     ],
     escalation: [
-      { action: "Refer to dermatology for nodulocystic acne, scarring, failure of adequate courses or marked psychological distress: oral isotretinoin with a pregnancy prevention programme and monitoring of mood", claims: ["SK-ACN-020"] },
-      { action: "Urgent mental health assessment if there is severe depression or suicidal thinking", claims: ["SK-ACN-020"] },
+      { action: "Refer for nodulocystic acne or acne conglobata or diagnostic doubt; consider referral for scarring, persistent pigment change, failure of 2 courses (mild to moderate) or of a course with an oral antibiotic (moderate to severe), or psychological distress. Oral isotretinoin over 12 years for severe resistant acne, following MHRA rules on mental health, sexual function and pregnancy prevention", claims: ["SK-ACN-001"] },
+      { action: "Consider mental health referral for significant distress, self-harm or suicidal thinking, severe depression or anxiety, or body dysmorphic disorder, especially before isotretinoin", claims: ["SK-ACN-001", "SK-ACN-020"] },
     ],
   },
   reasoning: [
@@ -306,9 +306,10 @@ export const acneVulgaris: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng198, S.ukGuidance, S.textbook],
   claims: [
     { id: "SK-ACN-010", text: "Structure and androgen control of the pilosebaceous unit; the four processes of acne (sebum excess, follicular hyperkeratinisation, C. acnes, inflammation); comedone formation; lesion types and distribution; scarring, pigment change and psychological impact; drug and endocrine aggravators; differential diagnosis; the state of evidence on diet. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "SK-ACN-020", text: "Clinical diagnosis and grading; hormone tests only with signs of androgen excess; skin care advice; 12-week fixed topical combinations; oral lymecycline or doxycycline with topical treatment for moderate to severe acne; avoiding antibiotic monotherapy and dual antibiotics; review at about 12 weeks and maintenance; combined oral contraceptive; avoiding retinoids and tetracyclines in pregnancy; referral criteria and specialist oral isotretinoin with pregnancy prevention and mood monitoring; same-day referral for acne fulminans. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "SK-ACN-001", text: "Skin care and diet advice; same-day referral for acne fulminans; referral criteria; 12-week first-line options by severity (fixed topical combinations, with oral lymecycline or doxycycline for moderate to severe acne); benzoyl peroxide alone as an alternative; no antibiotic monotherapy or topical plus oral antibiotics; review at 12 weeks and antibiotic limits; contraception and pregnancy rules; isotretinoin criteria under MHRA measures; mental health referral.", source: "nice-ng198", locator: "Recommendations 1.2.1 to 1.2.4, 1.3.1, 1.4.1 to 1.4.5, 1.5.1 to 1.5.21, table 1", review: "unreviewed" },
+    { id: "SK-ACN-020", text: "Hormone tests for androgen excess; specific baseline tests before isotretinoin; topical maintenance after clearance. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

@@ -159,32 +159,32 @@ export const chronicGlaucoma: TopicPage = {
           student: "Case finding in the UK is by community optometrists, who refer suspected glaucoma or ocular hypertension to the hospital eye service. No single test is enough.",
         },
         node: "iop",
-        claims: ["EYE-CGL-020"],
+        claims: ["EYE-CGL-001", "EYE-CGL-020"],
       },
     ],
     confirmatory: [
-      { test: "Goldmann applanation tonometry and central corneal thickness", shows: "Accurate pressure; a thick cornea overestimates and a thin cornea underestimates it.", node: "iop", claims: ["EYE-CGL-020"] },
-      { test: "Gonioscopy", shows: "An open drainage angle, excluding angle closure and secondary causes.", node: "outflow", claims: ["EYE-CGL-020"] },
-      { test: "Dilated slit-lamp examination of the optic disc, with disc imaging or OCT", shows: "Cupping and nerve fibre layer thinning, recorded as a baseline.", node: "cupping", claims: ["EYE-CGL-020"] },
+      { test: "Goldmann applanation tonometry and central corneal thickness", shows: "Accurate pressure; a thick cornea overestimates and a thin cornea underestimates it.", node: "iop", claims: ["EYE-CGL-001"] },
+      { test: "Gonioscopy", shows: "An open drainage angle, excluding angle closure and secondary causes.", node: "outflow", claims: ["EYE-CGL-001"] },
+      { test: "Dilated stereoscopic slit-lamp examination of the optic disc, with a baseline disc image or OCT", shows: "Cupping and nerve fibre layer thinning, recorded as a baseline.", node: "cupping", claims: ["EYE-CGL-001"] },
     ],
     definitive: [
-      { test: "Repeated standard automated perimetry over time", shows: "Reproducible field defects matching the disc, and the rate of progression, which sets how low the target pressure must be.", node: "field", claims: ["EYE-CGL-020"] },
+      { test: "Repeated standard automated perimetry over time", shows: "Reproducible field defects matching the disc, and the rate of progression, which sets how low the target pressure must be.", node: "field", claims: ["EYE-CGL-001", "EYE-CGL-020"] },
     ],
   },
   management: {
     immediate: [
-      { action: "Refer suspected chronic glaucoma (usually via the optometrist) to the hospital eye service; it is not an emergency unless there are features of acute angle closure", claims: ["EYE-CGL-020"] },
+      { action: "Optometrist case finding with perimetry, slit-lamp disc examination, Goldmann-type tonometry and angle assessment; refer for a disc or field abnormality or a pressure of 24 mmHg or more (repeated first), never on non-contact tonometry alone; it is not an emergency unless there are features of acute angle closure", claims: ["EYE-CGL-001"] },
     ],
     firstLine: [
-      { action: "Lower the pressure: selective laser trabeculoplasty, or a once-daily prostaglandin analogue drop such as latanoprost", detail: "Prostaglandin analogues increase uveoscleral outflow. Adverse effects: longer, darker lashes, darkening of the iris and skin around the eye, and redness.", claims: ["EYE-CGL-020"] },
-      { action: "Teach drop technique and the need for lifelong daily use; check adherence before changing treatment", claims: ["EYE-CGL-020"] },
+      { action: "Newly diagnosed, not advanced: offer 360° selective laser trabeculoplasty (not with pigment dispersion), or a generic prostaglandin analogue drop such as latanoprost if declined, unsuitable, awaiting laser or not enough alone; advanced disease at presentation goes to augmented surgery", detail: "Prostaglandin analogues increase uveoscleral outflow. Adverse effects: longer, darker lashes, darkening of the iris and skin around the eye, and redness.", claims: ["EYE-CGL-001"] },
+      { action: "Demonstrate and watch drop technique when first prescribed; check adherence and technique before changing treatment", claims: ["EYE-CGL-001"] },
     ],
     definitive: [
-      { action: "If the pressure target is not reached, switch or add a drop from another class: beta-blocker (timolol), carbonic anhydrase inhibitor (dorzolamide or brinzolamide) or alpha-2 agonist (brimonidine)", detail: "Beta-blockers and carbonic anhydrase inhibitors reduce aqueous production. Topical beta-blockers are absorbed systemically: avoid in asthma, bradycardia and heart block.", claims: ["EYE-CGL-020"] },
+      { action: "If pressure is not low enough despite good adherence, add or switch to another class, or offer laser or surgery: beta-blocker (timolol), carbonic anhydrase inhibitor (dorzolamide or brinzolamide) or alpha-2 agonist (brimonidine)", detail: "Beta-blockers and carbonic anhydrase inhibitors reduce aqueous production. Topical beta-blockers are absorbed systemically: avoid in asthma, bradycardia and heart block.", claims: ["EYE-CGL-001", "EYE-CGL-020"] },
       { action: "Lifelong monitoring of pressure, discs and fields at intervals set by risk of progression", claims: ["EYE-CGL-020"] },
     ],
     escalation: [
-      { action: "Progression despite maximal tolerated drops and laser, or advanced disease at presentation: surgery, most often trabeculectomy", claims: ["EYE-CGL-020"] },
+      { action: "Advanced disease, or progression despite drops from 2 classes and laser: glaucoma surgery (most often trabeculectomy) augmented with mitomycin C", claims: ["EYE-CGL-001"] },
       { action: "Advise on driving and the duty to tell the licensing agency when field loss affects fitness to drive; sight impairment registration and low vision support; advise first-degree relatives to have sight tests", claims: ["EYE-CGL-020"] },
     ],
   },
@@ -294,9 +294,10 @@ export const chronicGlaucoma: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng81, S.ukGuidance, S.textbook],
   claims: [
     { id: "EYE-CGL-010", text: "Aqueous production and trabecular outflow; open-angle mechanism and risk factors; approximate normal range of intraocular pressure; ganglion cell axon loss at the lamina cribrosa; disc cupping and arcuate field loss with late loss of acuity; ocular hypertension and normal-tension glaucoma; distinction from angle closure; hypotheses about nerve head susceptibility. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "EYE-CGL-020", text: "Case finding by optometrists and referral to the hospital eye service; Goldmann tonometry, corneal thickness, gonioscopy, disc assessment and perimetry; selective laser trabeculoplasty or a prostaglandin analogue as first treatment; second-line drop classes and their cautions, including beta-blockers in asthma and heart block; lifelong monitoring; trabeculectomy for progression; driving and licensing advice, sight impairment registration and sight tests for relatives. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "EYE-CGL-001", text: "Pre-referral tests (perimetry, stereoscopic disc examination, Goldmann-type tonometry, gonioscopy or van Herick); no referral on non-contact tonometry alone; referral at 24 mmHg or more or disc or field damage, after repeat; diagnostic tests including central corneal thickness and baseline disc image; 360° selective laser trabeculoplasty first for new non-advanced COAG and ocular hypertension at 24 mmHg or more with lifetime risk; generic prostaglandin analogue otherwise; drop technique; adding another class (beta-blocker, carbonic anhydrase inhibitor, sympathomimetic), laser or augmented surgery; surgery for advanced disease.", source: "nice-ng81", locator: "Recommendations 1.1.1 to 1.1.7, 1.2.1, 1.2.4, 1.2.6, 1.4.3 to 1.4.8, 1.4.14 to 1.4.23", review: "unreviewed" },
+    { id: "EYE-CGL-020", text: "Monitoring intervals; drop adverse effects and cautions; driving, sight impairment registration and advice to relatives. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
