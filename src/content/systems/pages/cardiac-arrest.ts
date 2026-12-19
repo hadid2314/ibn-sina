@@ -149,7 +149,7 @@ export const cardiacArrest: TopicPage = {
       { text: "Preceding deterioration on the ward: rising early warning score over hours", node: "cause", presents: ["deteriorating-patient"] },
     ],
     signs: [
-      { text: "Unresponsive with absent breathing or agonal gasps", node: "signs", presents: ["cardiorespiratory-arrest", "decreased-loss-of-consciousness"], claims: ["CV-CA-020"] },
+      { text: "Unresponsive with absent breathing or agonal gasps", node: "signs", presents: ["cardiorespiratory-arrest", "decreased-loss-of-consciousness"], claims: ["CV-CA-002"] },
       { text: "No palpable central pulse", node: "signs" },
       { text: "Brief seizure-like movements at onset", node: "nooutput", presents: ["fits-seizures"] },
       { text: "Clues to cause: distended neck veins, deviated trachea, bleeding, hypothermia", node: "mechanical" },
@@ -173,7 +173,7 @@ export const cardiacArrest: TopicPage = {
     ],
     confirmatory: [
       { test: "During CPR: blood gas, temperature, focused ultrasound by a trained operator, review of notes and drug chart", shows: "Reversible causes: hyperkalaemia, haemorrhage, hypothermia, tamponade, pneumothorax, signs of pulmonary embolism. Ultrasound must not prolong pauses in compressions.", node: "mechanical", claims: ["CV-CA-020"] },
-      { test: "Waveform capnography once the airway is secured", shows: "Confirms tube placement, reflects the quality of compressions and may give an early sign of ROSC.", node: "cpr", claims: ["CV-CA-020"] },
+      { test: "Waveform capnography once the airway is secured", shows: "Confirms tube placement, reflects the quality of compressions and may give an early sign of ROSC.", node: "cpr", claims: ["CV-CA-001", "CV-CA-020"] },
     ],
     definitive: [
       { test: "After ROSC: 12-lead ECG, chest radiograph, bloods, echocardiography; coronary angiography or CT of head and chest as the history suggests", shows: "The cause of the arrest and injuries from it, so that the cause can be treated.", node: "cause", claims: ["CV-CA-020"] },
@@ -181,16 +181,16 @@ export const cardiacArrest: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Confirm arrest, shout for help and call the resuscitation team (2222 in hospital, 999 outside); start CPR at 30 compressions to 2 breaths", claims: ["CV-CA-020"] },
-      { action: "Attach the defibrillator as soon as it arrives without stopping compressions; shock VF or pulseless VT, then resume CPR immediately for 2 minutes before reassessing", claims: ["CV-CA-020"] },
+      { action: "Confirm arrest, shout for help and call the resuscitation team (2222 in hospital, 999 outside); start CPR at 30 compressions to 2 breaths", claims: ["CV-CA-002", "CV-CA-001"] },
+      { action: "Attach the defibrillator as soon as it arrives without stopping compressions; shock VF or pulseless VT, then resume CPR immediately for 2 minutes before reassessing", claims: ["CV-CA-001"] },
     ],
     firstLine: [
-      { action: "Shockable rhythm: adrenaline 1 mg and amiodarone 300 mg intravenously after the third shock; repeat adrenaline every 3 to 5 minutes", claims: ["CV-CA-020"] },
-      { action: "Non-shockable rhythm: adrenaline 1 mg as soon as intravenous or intraosseous access is obtained, repeated every 3 to 5 minutes", claims: ["CV-CA-020"] },
-      { action: "High-quality CPR with minimal interruption, oxygen, airway management and a change of compressor every 2 minutes", claims: ["CV-CA-020"] },
+      { action: "Shockable rhythm: adrenaline 1 mg and amiodarone 300 mg intravenously after the third shock; repeat adrenaline every 3 to 5 minutes and give amiodarone 150 mg after the fifth shock", claims: ["CV-CA-001"] },
+      { action: "Non-shockable rhythm: adrenaline 1 mg as soon as intravenous or intraosseous access is obtained, repeated every 3 to 5 minutes", claims: ["CV-CA-001"] },
+      { action: "High-quality CPR with minimal interruption, oxygen, airway management and a change of compressor every 2 minutes", claims: ["CV-CA-001"] },
     ],
     definitive: [
-      { action: "Find and treat reversible causes: oxygenate, replace volume or blood, treat hyperkalaemia, rewarm, decompress a tension pneumothorax, drain tamponade, consider thrombolysis for pulmonary embolism, give antidotes", claims: ["CV-CA-020"] },
+      { action: "Find and treat reversible causes: oxygenate, replace volume or blood, treat hyperkalaemia, rewarm, decompress a tension pneumothorax, drain tamponade, consider thrombolysis for pulmonary embolism, give antidotes", claims: ["CV-CA-001", "CV-CA-020"] },
       { action: "After ROSC: ABCDE reassessment, oxygen titrated to a saturation of 94 to 98%, blood pressure support, 12-lead ECG and urgent coronary angiography when a coronary cause is likely", claims: ["CV-CA-020"] },
     ],
     escalation: [
@@ -304,9 +304,11 @@ export const cardiacArrest: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.rcukBls2025, S.rcukAls2025, S.ukGuidance, S.textbook],
   claims: [
     { id: "CV-CA-010", text: "Causes of adult cardiac arrest, the electrical and mechanical arrest rhythms and how one decays into another, the time course of loss of consciousness and brain injury, the physiology of chest compressions and coronary perfusion pressure, post-cardiac arrest syndrome, and the pharmacology and evidence debate around adrenaline. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "CV-CA-001", text: "Start ALS early: recognise arrest, call the team (2222 in hospital), start CPR, defibrillate shockable rhythms within 3 minutes. Single shocks each followed by 2 minutes of compressions (up to three stacked shocks only for a witnessed, monitored VF/pVT arrest with a defibrillator at hand); first biphasic shock at least 150 J. IV access first, intraosseous if IV fails within two attempts. Adrenaline 1 mg as soon as possible in non-shockable rhythms and after the third shock in shockable rhythms, repeated every 3 to 5 minutes; amiodarone 300 mg after three shocks and 150 mg after five (lidocaine 100 mg an alternative). Identify and treat reversible causes; consider thrombolysis for suspected PE; fluids only if hypovolaemia caused the arrest; no routine calcium, bicarbonate or steroids. Confirm tracheal tube position with waveform capnography; after an advanced airway, ventilate at 10 per minute with continuous compressions.", source: "rcuk-als-2025", locator: "Key points; treatment of in-hospital cardiac arrest; defibrillation; drugs and fluids", review: "unreviewed" },
+    { id: "CV-CA-002", text: "If a person is unresponsive with abnormal breathing, assume cardiac arrest and start chest compressions as soon as possible, at 100 to 120 per minute and 5 to 6 cm deep; with rescue breaths, use 30 compressions to 2 breaths and avoid over-ventilation.", source: "rcuk-bls-2025", locator: "Guidelines: chest compressions", review: "unreviewed" },
     { id: "CV-CA-020", text: "Recognition by unresponsiveness and abnormal breathing; calling for help; CPR at 30 to 2 with compressions 5 to 6 cm deep at 100 to 120 per minute; early defibrillation of VF and pulseless VT with 2-minute cycles; adrenaline 1 mg after the third shock or as soon as access is obtained in non-shockable rhythms, repeated every 3 to 5 minutes; amiodarone 300 mg after the third shock; the four Hs and four Ts; capnography and focused ultrasound; post-resuscitation oxygen target, coronary angiography, temperature control and delayed prognostication; decisions to stop. Resuscitation Council UK guidance was not read. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

@@ -143,7 +143,7 @@ export const cardiorespiratoryArrest: TopicPage = {
       { text: "Bleeding, trauma or sudden breathlessness beforehand (circulatory cause)", node: "circ", presents: ["massive-haemorrhage", "major-trauma"] },
     ],
     signs: [
-      { text: "Unresponsive with absent or agonal breathing", node: "collapse", presents: ["decreased-loss-of-consciousness"], claims: ["CVP-CRA-020"] },
+      { text: "Unresponsive with absent or agonal breathing", node: "collapse", presents: ["decreased-loss-of-consciousness"], claims: ["CVP-CRA-002"] },
       { text: "No central pulse on a check of no more than 10 seconds", node: "collapse", claims: ["CVP-CRA-020"] },
       { text: "Deteriorating observations before the arrest", node: "hypoxic", presents: ["deteriorating-patient", "shock-presentation"] },
       { text: "Distended neck veins with a deviated trachea or muffled heart sounds", node: "circ" },
@@ -168,7 +168,7 @@ export const cardiorespiratoryArrest: TopicPage = {
     ],
     confirmatory: [
       { test: "Blood gas during CPR", shows: "Hyper- or hypokalaemia, acidosis, haemoglobin, glucose: reversible causes.", node: "circ", claims: ["CVP-CRA-020"] },
-      { test: "Waveform capnography and point-of-care ultrasound by a trained operator", shows: "Tube position and quality of CPR; a sudden rise suggests ROSC. Ultrasound can show tamponade, an empty heart or right ventricular dilatation, without interrupting compressions for long.", node: "circ", claims: ["CVP-CRA-020"] },
+      { test: "Waveform capnography and point-of-care ultrasound by a trained operator", shows: "Tube position and quality of CPR; a sudden rise suggests ROSC. Ultrasound can show tamponade, an empty heart or right ventricular dilatation, without interrupting compressions for long.", node: "circ", claims: ["CVP-CRA-001", "CVP-CRA-020"] },
     ],
     definitive: [
       { test: "After ROSC: 12-lead ECG, chest radiograph, and CT or coronary angiography as indicated", shows: "ST elevation or other ischaemic cause, tube and line position, pulmonary embolism, intracranial cause.", node: "vf", claims: ["CVP-CRA-020"] },
@@ -176,16 +176,16 @@ export const cardiorespiratoryArrest: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Call for help (resuscitation team in hospital, 999 outside), start chest compressions at once, 30:2 with ventilation, swap compressors every 2 minutes", claims: ["CVP-CRA-020"] },
-      { action: "Attach the defibrillator as soon as it arrives and check the rhythm with minimal pause", claims: ["CVP-CRA-020"] },
+      { action: "Call for help (resuscitation team in hospital, 999 outside), start chest compressions at once, 30:2 with ventilation, swap compressors every 2 minutes", claims: ["CVP-CRA-001", "CVP-CRA-002"] },
+      { action: "Attach the defibrillator as soon as it arrives and check the rhythm with minimal pause", claims: ["CVP-CRA-001"] },
     ],
     firstLine: [
-      { action: "VF or pulseless VT: one shock, immediately resume CPR for 2 minutes, then reassess; adrenaline 1 mg IV and amiodarone 300 mg IV after the third shock; adrenaline every 3 to 5 minutes thereafter", claims: ["CVP-CRA-020"] },
-      { action: "PEA or asystole: continue CPR and give adrenaline 1 mg IV as soon as access is obtained, then every 3 to 5 minutes", claims: ["CVP-CRA-020"] },
+      { action: "VF or pulseless VT: one shock, immediately resume CPR for 2 minutes, then reassess; adrenaline 1 mg IV and amiodarone 300 mg IV after the third shock; adrenaline every 3 to 5 minutes thereafter, and amiodarone 150 mg IV after the fifth shock", claims: ["CVP-CRA-001"] },
+      { action: "PEA or asystole: continue CPR and give adrenaline 1 mg IV as soon as access is obtained, then every 3 to 5 minutes", claims: ["CVP-CRA-001"] },
     ],
     definitive: [
-      { action: "Treat the reversible cause found: oxygen and airway, fluids or blood, correct potassium, warming, needle or finger decompression, pericardiocentesis, thrombolysis for suspected pulmonary embolism, antidotes for toxins", claims: ["CVP-CRA-020"] },
-      { action: "Secure the airway with a supraglottic device or tracheal tube when skilled help arrives; then continuous compressions with ventilation", claims: ["CVP-CRA-020"] },
+      { action: "Treat the reversible cause found: oxygen and airway, fluids or blood, correct potassium, warming, needle or finger decompression, pericardiocentesis, thrombolysis for suspected pulmonary embolism, antidotes for toxins", claims: ["CVP-CRA-001", "CVP-CRA-020"] },
+      { action: "Secure the airway with a supraglottic device or tracheal tube when skilled help arrives; then continuous compressions with ventilation", claims: ["CVP-CRA-001", "CVP-CRA-020"] },
     ],
     escalation: [
       { action: "After ROSC: ABCDE, controlled oxygen to normal saturations, avoid hypotension, 12-lead ECG, urgent coronary angiography if a cardiac cause is likely, temperature control and transfer to critical care", claims: ["CVP-CRA-020"] },
@@ -299,9 +299,11 @@ export const cardiorespiratoryArrest: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.rcukBls2025, S.rcukAls2025, S.ukGuidance, S.textbook],
   claims: [
     { id: "CVP-CRA-010", text: "Oxygen delivery and cerebral reserve; mechanisms of VF and pulseless VT, hypoxic arrest and PEA from hypovolaemia or obstruction; agonal breathing; coronary perfusion during CPR; hypoxic-ischaemic brain injury and post-cardiac arrest syndrome; and the debated effect of adrenaline on neurological outcome. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "CVP-CRA-001", text: "Start ALS early: recognise arrest, call the team (2222 in hospital), start CPR, defibrillate shockable rhythms within 3 minutes. Single shocks each followed by 2 minutes of compressions (up to three stacked shocks only for a witnessed, monitored VF/pVT arrest with a defibrillator at hand); first biphasic shock at least 150 J. IV access first, intraosseous if IV fails within two attempts. Adrenaline 1 mg as soon as possible in non-shockable rhythms and after the third shock in shockable rhythms, repeated every 3 to 5 minutes; amiodarone 300 mg after three shocks and 150 mg after five (lidocaine 100 mg an alternative). Identify and treat reversible causes; consider thrombolysis for suspected PE; fluids only if hypovolaemia caused the arrest; no routine calcium, bicarbonate or steroids. Confirm tracheal tube position with waveform capnography; after an advanced airway, ventilate at 10 per minute with continuous compressions.", source: "rcuk-als-2025", locator: "Key points; treatment of in-hospital cardiac arrest; defibrillation; drugs and fluids", review: "unreviewed" },
+    { id: "CVP-CRA-002", text: "If a person is unresponsive with abnormal breathing, assume cardiac arrest and start chest compressions as soon as possible, at 100 to 120 per minute and 5 to 6 cm deep; with rescue breaths, use 30 compressions to 2 breaths and avoid over-ventilation.", source: "rcuk-bls-2025", locator: "Guidelines: chest compressions", review: "unreviewed" },
     { id: "CVP-CRA-020", text: "Recognition of arrest with a pulse check of no more than 10 seconds; CPR 30:2 at 100 to 120 per minute and 5 to 6 cm depth with minimal interruptions; shockable and non-shockable branches; single shock then 2 minutes of CPR; adrenaline 1 mg IV after the third shock in shockable rhythms and as soon as possible in non-shockable rhythms, then every 3 to 5 minutes; amiodarone 300 mg IV after the third shock; reversible causes (4 Hs and 4 Ts); blood gas, capnography and point-of-care ultrasound; airway management; post-ROSC care including ECG, oxygen and blood pressure targets, coronary angiography, temperature control and critical care; DNACPR decisions and stopping resuscitation; the Resuscitation Council UK guidelines have not been read for this page. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
