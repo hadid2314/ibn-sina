@@ -167,35 +167,35 @@ export const meningitis: TopicPage = {
           student: "Cultures before antibiotics if this causes no delay. Paired blood glucose is needed to interpret CSF glucose; clotting and platelets determine whether LP is safe.",
         },
         node: "invade",
-        claims: ["NEU-MEN-020"],
+        claims: ["NEU-MEN-001", "NEU-MEN-020"],
       },
-      { test: "Blood PCR for meningococcus and pneumococcus", shows: "Remains positive after antibiotics have been started.", node: "invade", claims: ["NEU-MEN-020"] },
+      { test: "Whole-blood PCR for meningococcus and pneumococcus, a bacterial throat swab for meningococcal culture, and an HIV test", shows: "PCR remains positive after antibiotics have been started. A normal CRP, procalcitonin or white cell count does not rule out bacterial meningitis.", node: "invade", claims: ["NEU-MEN-001"] },
     ],
     confirmatory: [
       {
         test: "Lumbar puncture: microscopy and Gram stain, culture, protein, glucose, bacterial and viral PCR",
-        shows: "Confirms meningitis and identifies the organism. Do it promptly unless contraindicated: signs of raised intracranial pressure, shock, a spreading purpuric rash, coagulopathy, respiratory compromise or infection at the site. Antibiotics are not delayed for it.",
+        shows: "Confirms meningitis and identifies the organism. Do it before antibiotics if safe and it will not significantly delay them, otherwise as soon as possible afterwards. Not with extensive or spreading purpura, infection at the site, or signs of raised pressure; stabilise airway, breathing, shock, seizures and bleeding risk first. Measure blood glucose just before, and have cell counts, protein and glucose back within 4 hours.",
         node: "csf",
-        claims: ["NEU-MEN-020"],
+        claims: ["NEU-MEN-001"],
       },
     ],
     definitive: [
-      { test: "CT head only when clinical features suggest raised intracranial pressure or a mass", shows: "Reduced or fluctuating conscious level, focal signs, papilloedema or seizures are the reasons to image before LP. A normal CT does not exclude raised pressure, and imaging must not delay antibiotics.", node: "oedema", claims: ["NEU-MEN-020"] },
+      { test: "CT head not routinely before LP; image when there are risk factors for a space-occupying lesion or signs of raised pressure", shows: "New focal features (including seizures or posturing), abnormal pupils, GCS 9 or less, or a sustained or rapid fall in consciousness. Take bloods, give antibiotics and stabilise before imaging. A normal CT does not exclude raised pressure, and imaging must not delay antibiotics.", node: "oedema", claims: ["NEU-MEN-001", "NEU-MEN-020"] },
     ],
   },
   management: {
     immediate: [
-      { action: "ABCDE, senior help and IV ceftriaxone as soon as bacterial meningitis or meningococcal sepsis is suspected, within 1 hour of arrival", claims: ["NEU-MEN-020"] },
-      { action: "In the community with suspected meningococcal disease: emergency ambulance; a dose of parenteral benzylpenicillin may be given provided it does not delay transfer", claims: ["NEU-MEN-020"] },
+      { action: "ABCDE, senior help and IV ceftriaxone (highest BNF dose) within 1 hour of arrival, after blood tests and, if it causes no significant delay, lumbar puncture; get infection specialist advice in every case", claims: ["NEU-MEN-001"] },
+      { action: "In the community: emergency transfer; for strongly suspected meningococcal disease give IV or IM ceftriaxone or benzylpenicillin unless it would delay transfer (for meningitis without a rash, only if transfer will be significantly delayed); not if severely allergic", claims: ["NEU-MEN-001"] },
       { action: "Treat shock with fluid resuscitation and early critical care involvement", claims: ["NEU-MEN-020"] },
     ],
     firstLine: [
-      { action: "Add IV amoxicillin when Listeria is possible (older adults, immunocompromised, pregnancy, young infants)", claims: ["NEU-MEN-020"] },
-      { action: "IV dexamethasone with or shortly before the first antibiotic dose when bacterial meningitis is strongly suspected; stop it if a cause other than pneumococcus is found", claims: ["NEU-MEN-020"] },
-      { action: "Add IV aciclovir if encephalitis cannot be excluded (confusion, seizures, focal signs)", claims: ["NEU-MEN-020"] },
+      { action: "Add IV amoxicillin when there are risk factors for Listeria (for example older adults, immunocompromise, pregnancy, young infants)", claims: ["NEU-MEN-001"] },
+      { action: "IV dexamethasone (over 3 months of age) with or before the first antibiotic dose when bacterial meningitis is strongly suspected, never delaying antibiotics; continue if pneumococcus or Haemophilus influenzae type b is found, stop for other organisms; not routinely in meningococcal disease", claims: ["NEU-MEN-001"] },
+      { action: "IV aciclovir is not routine: add it only when herpes simplex encephalitis is strongly suspected", claims: ["NEU-MEN-001"] },
     ],
     definitive: [
-      { action: "Tailor antibiotic and duration to the organism and sensitivities with microbiology advice; viral meningitis needs supportive care only", claims: ["NEU-MEN-020"] },
+      { action: "Tailor to the organism with infection specialist advice: meningococcus 5 days, Haemophilus 7 to 10 days, pneumococcus 10 days, group B streptococcus 14 days, Listeria (amoxicillin) and coliforms 21 days; culture-negative bacterial meningitis 10 days; viral meningitis needs supportive care only", claims: ["NEU-MEN-001"] },
       { action: "Notify the local health protection team urgently on clinical suspicion; close contacts of meningococcal disease are offered antibiotic prophylaxis (ciprofloxacin is usual)", claims: ["NEU-MEN-020"] },
     ],
     escalation: [
@@ -310,9 +310,10 @@ export const meningitis: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng240, S.ukGuidance, S.textbook],
   claims: [
     { id: "NEU-MEN-010", text: "Causative organisms by age, routes of CNS invasion, the inflammatory basis of meningism, cerebral oedema and sequelae, CSF patterns in bacterial, viral and tuberculous meningitis, the mechanism of the meningococcal rash and shock, and the rationale for adjunctive dexamethasone. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "NEU-MEN-020", text: "Blood tests and PCR; indications and contraindications for lumbar puncture and for CT before it; IV ceftriaxone within 1 hour without waiting for LP; pre-hospital benzylpenicillin without delaying transfer; amoxicillin for Listeria risk; dexamethasone with the first antibiotic dose; aciclovir if encephalitis possible; notification and contact prophylaxis with ciprofloxacin; hearing test and follow-up. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "NEU-MEN-001", text: "Emergency transfer; pre-hospital IV or IM ceftriaxone or benzylpenicillin for strongly suspected meningococcal disease unless it delays transfer, and for meningitis only if transfer is significantly delayed; senior assessment; antibiotics within 1 hour of arrival after bloods and, if safe and not delaying, LP; blood tests including whole-blood PCR and HIV test; throat swab; no routine imaging before LP, imaging criteria and LP contraindications; CSF tests within 4 hours; ceftriaxone (cefotaxime if contraindicated), amoxicillin for Listeria risk, no routine aciclovir; organism-specific durations; IV ceftriaxone 5 days for meningococcal disease; dexamethasone over 3 months, continued only for pneumococcus or Hib; no routine steroids in meningococcal disease.", source: "nice-ng240", locator: "Recommendations 1.2.1 to 1.8.7", review: "unreviewed" },
+    { id: "NEU-MEN-020", text: "Clotting and lactate before LP; shock resuscitation and critical care; public health notification and contact prophylaxis (ciprofloxacin); raised intracranial pressure management; hearing test and follow-up after discharge (NG240 sections 1.9 to 1.14 not read). Not yet checked.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

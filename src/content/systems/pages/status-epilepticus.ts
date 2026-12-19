@@ -172,18 +172,18 @@ export const statusEpilepticus: TopicPage = {
   management: {
     immediate: [
       { action: "Note the time; protect from injury; open the airway, give high-flow oxygen, secure intravenous access and check glucose", claims: ["NEU-SE-020"] },
-      { action: "At 5 minutes give a benzodiazepine: intravenous lorazepam, or buccal midazolam (rectal diazepam is an alternative) if there is no intravenous access; follow the person's own emergency plan if they have one", claims: ["NEU-SE-020"] },
+      { action: "At 5 minutes give a benzodiazepine: intravenous lorazepam, or buccal midazolam (rectal diazepam is an alternative) if there is no intravenous access; follow the person's own emergency plan if they have one", claims: ["NEU-SE-001"] },
       { action: "Correct hypoglycaemia; give intravenous thiamine if alcohol excess or poor nutrition is suspected", claims: ["NEU-SE-020"] },
     ],
     firstLine: [
-      { action: "If still seizing several minutes after the first dose, give one further benzodiazepine dose and call for senior and anaesthetic help", claims: ["NEU-SE-020"] },
+      { action: "If still seizing 5 to 10 minutes after the first dose, give a second benzodiazepine dose and seek expert help (call emergency services in the community)", claims: ["NEU-SE-001"] },
     ],
     definitive: [
-      { action: "If seizures continue after two benzodiazepine doses: an intravenous second-line agent (levetiracetam, phenytoin with cardiac monitoring, or sodium valproate, which is avoided in women and girls able to become pregnant)", claims: ["NEU-SE-020"] },
+      { action: "If seizures continue after two benzodiazepine doses: intravenous levetiracetam, phenytoin or sodium valproate (following MHRA valproate rules); levetiracetam may be quicker to give with fewer adverse effects. If one fails, try another under expert guidance", detail: "Phenytoin needs cardiac monitoring.", claims: ["NEU-SE-001", "NEU-SE-020"] },
       { action: "Find and treat the cause; restart or adjust the usual antiseizure medicines", claims: ["NEU-SE-020"] },
     ],
     escalation: [
-      { action: "Refractory status: rapid sequence induction and general anaesthesia (propofol, midazolam or thiopental) in intensive care with EEG monitoring", claims: ["NEU-SE-020"] },
+      { action: "Refractory status: phenobarbital or general anaesthesia under expert guidance, with intensive care and EEG monitoring", claims: ["NEU-SE-001", "NEU-SE-020"] },
       { action: "Seizures in the second half of pregnancy or soon after birth: treat as eclampsia with magnesium sulfate and involve obstetrics", claims: ["NEU-SE-020"] },
     ],
   },
@@ -293,9 +293,10 @@ export const statusEpilepticus: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng217, S.ukGuidance, S.textbook],
   claims: [
     { id: "NEU-SE-010", text: "Balance of excitation and inhibition, failure of seizure termination, GABA-A and NMDA receptor trafficking and time-dependent benzodiazepine resistance, compensated and decompensated phases, systemic complications, causes of status epilepticus, non-convulsive status and features of dissociative seizures. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "NEU-SE-020", text: "Treating a convulsion at 5 minutes; airway, oxygen and glucose; benzodiazepine first (intravenous lorazepam or buccal midazolam) with no more than two doses; second-line intravenous levetiracetam, phenytoin or sodium valproate; general anaesthesia and intensive care for refractory status; thiamine where alcohol or malnutrition is likely; investigations for cause; EEG for failure to wake; magnesium sulfate for eclampsia. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "NEU-SE-001", text: "Convulsive status epilepticus is a seizure lasting 5 minutes or more: resuscitate; follow an emergency plan if available, otherwise buccal midazolam or rectal diazepam in the community or IV lorazepam with access; second dose if not stopped 5 to 10 minutes after the first; then IV levetiracetam, phenytoin or valproate (levetiracetam may be quicker with fewer adverse effects), then an alternative second-line option, then phenobarbital or general anaesthesia under expert guidance; be aware of hypoglycaemia, eclampsia, alcohol withdrawal, non-adherence and dissociative seizures.", source: "nice-ng217", locator: "Recommendations 7.1.1 to 7.1.12", review: "unreviewed" },
+    { id: "NEU-SE-020", text: "Airway, oxygen, glucose and thiamine; blood tests, CT and lumbar puncture to find the cause; EEG; phenytoin cardiac monitoring; anaesthetic agents and intensive care for refractory status; magnesium sulfate for eclampsia. Not in NICE NG217 and not yet checked against other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

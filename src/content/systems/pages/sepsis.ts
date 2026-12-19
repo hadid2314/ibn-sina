@@ -171,16 +171,16 @@ export const sepsis: TopicPage = {
         test: "Full set of observations with NEWS2, conscious level, capillary refill and urine output",
         shows: {
           beginner: "A score built from pulse, breathing, blood pressure, oxygen, temperature and alertness shows how sick the person is.",
-          student: "An aggregate NEWS2 of 7 or more, or a single very abnormal observation, suggests high risk; the score supports and does not replace clinical judgement. Repeat frequently.",
+          student: "In hospital, NICE grades risk with NEWS2 and clinical judgement: 7 or more high, 5 to 6 medium, 1 to 4 low. A single parameter scoring 3 needs a prompt review by a doctor at FY2 level or above. Mottled skin, cyanosis or a non-blanching rash raise the risk. Recalculate every 30 minutes if high risk.",
         },
         node: "signs",
-        claims: ["INF-SEP-020"],
+        claims: ["INF-SEP-001"],
       },
-      { test: "Blood cultures before antibiotics, provided this causes no delay", shows: "Identifies the organism and sensitivities so that treatment can be narrowed. Take from a central line as well as peripherally if one is present.", node: "infection", claims: ["INF-SEP-020"] },
-      { test: "Venous or arterial blood gas with lactate and glucose", shows: "Lactate above 2 mmol/L indicates higher risk; above 4 mmol/L is very high risk. Repeat after fluids.", node: "lactate", claims: ["INF-SEP-020"] },
+      { test: "Blood cultures before antibiotics, provided this causes no delay", shows: "Identifies the organism and sensitivities so that treatment can be narrowed. Take from a central line as well as peripherally if one is present.", node: "infection", claims: ["INF-SEP-001"] },
+      { test: "Venous blood gas with lactate and glucose", shows: "A lactate over 2 mmol/L (or acute kidney injury) in someone at medium risk is evidence of poor perfusion: treat them as high risk. Repeat after fluids.", node: "lactate", claims: ["INF-SEP-001"] },
     ],
     confirmatory: [
-      { test: "Full blood count with differential, C-reactive protein, urea and electrolytes, liver function, clotting", shows: "Organ dysfunction, and the neutrophil count in anyone who has had chemotherapy.", node: "lactate", claims: ["INF-SEP-020"] },
+      { test: "Full blood count with differential, C-reactive protein, urea and electrolytes, liver function, clotting", shows: "Organ dysfunction, and the neutrophil count in anyone who has had chemotherapy.", node: "lactate", claims: ["INF-SEP-001"] },
       { test: "Source screen: urinalysis and culture, chest radiograph, swabs of wounds and line sites, sputum or stool as indicated; lumbar puncture if meningitis is suspected and safe", shows: "Locates the infection.", node: "infection", claims: ["INF-SEP-020"] },
     ],
     definitive: [
@@ -190,8 +190,8 @@ export const sepsis: TopicPage = {
   management: {
     immediate: [
       { action: "Call for senior help; assess airway, breathing and circulation; oxygen if saturation is low, titrated to target", claims: ["INF-SEP-020"] },
-      { action: "High risk: broad-spectrum IV antibiotics within one hour of recognition, after cultures, chosen from local guidelines for the likely source", claims: ["INF-SEP-020"] },
-      { action: "Hypotension or lactate above 2 mmol/L: IV crystalloid bolus (for example 500 mL over less than 15 minutes in an adult), reassess and repeat as needed, with caution in heart failure", claims: ["INF-SEP-020"] },
+      { action: "High risk: broad-spectrum IV antibiotics within 1 hour of the NEWS2 score, after cultures if this causes no delay. Medium risk: an FY2 or above may defer antibiotics for up to 3 hours to reach a diagnosis (up to 6 hours if low risk)", claims: ["INF-SEP-001"] },
+      { action: "High risk: IV fluid bolus within 1 hour unless contraindicated, using a balanced crystalloid such as Hartmann's (0.9% saline if unavailable): 250 mL over 10 to 15 minutes, reassessing after each, up to 1,000 mL in total; then senior advice if not improving", claims: ["INF-SEP-001"] },
       { action: "Suspected neutropenic sepsis: immediate empirical IV piperacillin with tazobactam (or the local alternative in penicillin allergy), without waiting for the neutrophil count", claims: ["INF-SEP-020"] },
     ],
     firstLine: [
@@ -203,7 +203,7 @@ export const sepsis: TopicPage = {
       { action: "Neutropenic sepsis: once stable, assess the risk of complications with a validated score; selected low-risk patients may step down to oral antibiotics or outpatient care on specialist advice", claims: ["INF-SEP-020"] },
     ],
     escalation: [
-      { action: "Refer to critical care if hypotension or raised lactate persists after fluid resuscitation, or for respiratory failure or falling consciousness: vasopressors (noradrenaline first), organ support", claims: ["INF-SEP-020"] },
+      { action: "If there is no response within 1 hour of an intervention, the senior decision maker attends and critical care is involved; vasopressors (peripherally if no central access) are decided with critical care, after a shared decision on whether escalation is appropriate", claims: ["INF-SEP-001"] },
       { action: "Where treatment may not be in the person's interests, agree ceilings of care early with the patient, family and senior team", claims: ["INF-SEP-020"] },
     ],
   },
@@ -314,9 +314,10 @@ export const sepsis: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng253, S.ukGuidance, S.textbook],
   claims: [
     { id: "INF-SEP-010", text: "Definitions of sepsis and septic shock (MAP of 65 mmHg, lactate above 2 mmol/L), innate immune activation, vasodilatation and capillary leak, distributive shock physiology, microcirculatory and mitochondrial dysfunction, meaning of lactate, organ dysfunction, atypical presentations in older and immunosuppressed people, timing and pathogenesis of chemotherapy-induced neutropenia, differential diagnosis of shock, and uncertainty over fluid strategy. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "INF-SEP-020", text: "Risk stratification with NEWS2 (7 or more as high risk) and clinical judgement; blood cultures, lactate (above 2 and above 4 mmol/L) and source screen; broad-spectrum IV antibiotics within one hour for high risk; crystalloid bolus of 500 mL over less than 15 minutes with reassessment; urine output monitoring; source control; antibiotic review and de-escalation; critical care referral and noradrenaline for fluid-refractory shock; neutropenic sepsis defined by neutrophils of 0.5 × 10⁹/L or lower with fever or signs of sepsis, immediate empirical piperacillin with tazobactam without waiting for the count, and later risk-scored step-down. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "INF-SEP-001", text: "Adults 16 and over (not pregnant or recently pregnant), hospital settings: grade risk with history, examination and NEWS2 using clinical judgement (7 or more high, 5 to 6 medium, 1 to 4 low, 0 very low); a single parameter scoring 3 needs high-priority review by FY2 or above; mottled or ashen skin, non-blanching rash or cyanosis, or deterioration, raise risk above the score. Recalculate every 30 minutes (high), hourly (medium), 4 to 6 hours (low). Take microbiological and blood samples before antimicrobials. High risk: urgent FY2+ assessment; venous gas with glucose and lactate, blood culture, FBC, CRP, U&E, creatinine, LFTs, clotting, consider procalcitonin; broad-spectrum IV antibiotics within 1 hour of the NEWS2 score; IV fluid bolus within 1 hour unless contraindicated, isotonic crystalloid (balanced such as Hartmann's, or 0.9% saline), 250 mL ideally over 10 to 15 minutes, repeat to 1,000 mL total with reassessment, then senior advice. Vasopressors after discussion with critical care, possibly peripherally. No response within 1 hour: senior decision maker attends, critical care involved. Medium risk with lactate over 2 mmol/L or AKI: treat as high risk; otherwise review within 1 hour and consider deferring antibiotics up to 3 hours (low risk up to 6 hours).", source: "nice-ng253", locator: "Recommendations 1.6.1 to 1.6.5, 1.8.1 to 1.8.9, 1.8.11, 1.8.15 to 1.8.23", review: "unreviewed" },
+    { id: "INF-SEP-020", text: "Oxygen, urine output monitoring, the source screen and imaging, source control, antibiotic review and de-escalation, noradrenaline as the usual first vasopressor, ceilings of care; neutropenic sepsis defined by neutrophils of 0.5 × 10⁹/L or lower with fever or signs of sepsis, immediate empirical piperacillin with tazobactam without waiting for the count, and later risk-scored step-down. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

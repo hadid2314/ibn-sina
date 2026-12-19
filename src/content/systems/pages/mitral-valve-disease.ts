@@ -195,17 +195,17 @@ export const mitralValveDisease: TopicPage = {
       { action: "Acute severe regurgitation (papillary muscle rupture or endocarditis): urgent echocardiography, cardiology and cardiac surgical review; support the circulation while awaiting surgery", claims: ["CV-MVD-020"] },
     ],
     firstLine: [
-      { action: "Diuretics for congestion; in stenosis, slowing the heart rate lengthens diastolic filling", claims: ["CV-MVD-020"] },
+      { action: "Diuretics for congestion; consider a beta-blocker in moderate to severe mitral stenosis with heart failure, as slowing the heart rate lengthens diastolic filling", claims: ["CV-MVD-001", "CV-MVD-020"] },
       { action: "Atrial fibrillation: rate control and anticoagulation; with moderate or severe mitral stenosis use warfarin rather than a direct oral anticoagulant", claims: ["CV-MVD-020"] },
-      { action: "Secondary regurgitation: optimise heart failure treatment first, as the leak may lessen when the ventricle recovers", claims: ["CV-MVD-020"] },
+      { action: "Secondary regurgitation: offer heart failure treatment when surgery is unsuitable (the leak may lessen as the ventricle recovers); consider repair or replacement only if the person is having heart surgery for another reason", claims: ["CV-MVD-001"] },
     ],
     definitive: [
-      { action: "Symptomatic significant stenosis with suitable anatomy and no atrial thrombus: percutaneous balloon mitral valvotomy; otherwise surgical valve replacement", claims: ["CV-MVD-020"] },
-      { action: "Severe primary regurgitation with symptoms, or with a falling ejection fraction or enlarging ventricle: surgery, with repair preferred to replacement where feasible", claims: ["CV-MVD-020"] },
+      { action: "Symptomatic rheumatic severe stenosis: consider transcatheter (balloon) valvotomy if the valve is suitable and there is no atrial thrombus; otherwise offer surgical valve replacement", claims: ["CV-MVD-001", "CV-MVD-020"] },
+      { action: "Severe primary regurgitation with symptoms, or without symptoms but ejection fraction below 60%, end-systolic diameter above 45 mm (index above 22 mm/m²) or pulmonary artery systolic pressure above 60 mmHg on exercise: offer surgical repair, or replacement if the valve cannot be repaired", claims: ["CV-MVD-001"] },
     ],
     escalation: [
-      { action: "High surgical risk: discuss transcatheter options such as edge-to-edge repair at a heart valve multidisciplinary meeting", claims: ["CV-MVD-020"] },
-      { action: "After a mechanical valve replacement: lifelong warfarin; all valve patients need dental care and advice about endocarditis", claims: ["CV-MVD-020"] },
+      { action: "Surgery unsuitable: consider transcatheter edge-to-edge repair for symptomatic severe primary regurgitation, or for secondary regurgitation that stays symptomatic on heart failure treatment", claims: ["CV-MVD-001"] },
+      { action: "After a mechanical valve replacement: lifelong warfarin; no anticoagulation after a biological valve unless there is another reason such as atrial fibrillation; all valve patients need dental care and advice about endocarditis", claims: ["CV-MVD-001", "CV-MVD-020"] },
     ],
   },
   reasoning: [
@@ -326,9 +326,10 @@ export const mitralValveDisease: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng208, S.ukGuidance, S.textbook],
   claims: [
     { id: "CV-MVD-010", text: "Mitral valve apparatus and function; causes of stenosis and of primary and secondary regurgitation; haemodynamics of each lesion, including the effect of heart rate in stenosis and of acute versus chronic regurgitation; left atrial enlargement, atrial fibrillation and embolism; pulmonary hypertension and right heart failure; auscultatory signs and their mechanisms; interpretation of ejection fraction in regurgitation. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "CV-MVD-020", text: "ECG, chest X-ray and bloods as first tests; transthoracic echocardiography to confirm and grade; transoesophageal echocardiography before valvotomy, repair or cardioversion; angiography before surgery in selected patients; treatment of pulmonary oedema; diuretics and rate control; warfarin rather than a direct oral anticoagulant for atrial fibrillation with moderate or severe mitral stenosis; heart failure treatment first in secondary regurgitation; balloon valvotomy or replacement for stenosis; repair in preference to replacement for severe primary regurgitation and its timing; transcatheter options; anticoagulation after mechanical valve replacement. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "CV-MVD-001", text: "Consider a beta-blocker in moderate to severe mitral stenosis with heart failure; consider transcatheter valvotomy for suitable rheumatic severe stenosis, otherwise surgical replacement; intervention criteria in asymptomatic severe primary regurgitation; surgical repair preferred to replacement; transcatheter edge-to-edge repair when surgery is unsuitable; medical management for secondary regurgitation; no anticoagulation after biological valves without another reason.", source: "nice-ng208", locator: "Recommendations 1.2.1, 1.3.1, 1.3.7, 1.5.6 to 1.5.14, 1.7.1", review: "unreviewed" },
+    { id: "CV-MVD-020", text: "ECG, chest X-ray, bloods and transoesophageal echocardiography; angiography before surgery; treatment of acute pulmonary oedema and acute severe regurgitation; rate control and warfarin rather than a direct oral anticoagulant for atrial fibrillation with moderate or severe mitral stenosis; exclusion of atrial thrombus before valvotomy; warfarin for mechanical valves; dental care and endocarditis advice. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

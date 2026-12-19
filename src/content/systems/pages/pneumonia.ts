@@ -19,7 +19,7 @@ export const pneumonia: TopicPage = {
     beginner:
       "Pneumonia is an infection deep in the lung. The tiny air sacs fill with fluid and pus, so oxygen cannot pass into the blood there. It causes fever, cough, breathlessness and often a sharp pain on breathing in. Antibiotics treat it. A short checklist tells doctors who can stay at home and who needs hospital.",
     student:
-      "Pneumonia is infection of the lung parenchyma with consolidation. Community-acquired pneumonia (CAP) is most often due to Streptococcus pneumoniae; others include Haemophilus influenzae, the atypical organisms (Mycoplasma pneumoniae, Legionella pneumophila, Chlamydophila) and viruses. Hospital-acquired pneumonia (HAP) begins 48 hours or more after admission and more often involves Gram-negative bacilli and Staphylococcus aureus. Diagnose on symptoms, focal chest signs and new shadowing on chest radiograph. Grade severity with CURB-65 (confusion, urea above 7 mmol/L, respiratory rate 30 or more, systolic blood pressure below 90 or diastolic 60 mmHg or less, age 65 or over), or CRB-65 without urea in primary care. Low severity: oral amoxicillin at home. Moderate: add a macrolide. High: intravenous beta-lactamase-stable penicillin with a macrolide. Give oxygen, fluids and analgesia, and review.",
+      "Pneumonia is infection of the lung parenchyma with consolidation. Community-acquired pneumonia (CAP) is most often due to Streptococcus pneumoniae; others include Haemophilus influenzae, the atypical organisms (Mycoplasma pneumoniae, Legionella pneumophila, Chlamydophila) and viruses. Hospital-acquired pneumonia (HAP) begins 48 hours or more after admission and more often involves Gram-negative bacilli and Staphylococcus aureus. Diagnose on symptoms, focal chest signs and new shadowing on chest radiograph. Grade severity with CURB-65 (confusion, urea above 7 mmol/L, respiratory rate 30 or more, systolic blood pressure below 90 or diastolic 60 mmHg or less, age 65 or over), or CRB-65 without urea in primary care. Low severity: oral amoxicillin for 5 days. Moderate: amoxicillin, adding clarithromycin if atypical organisms are suspected. High: co-amoxiclav with clarithromycin, and consider a corticosteroid. Give oxygen, fluids and analgesia, and review.",
     advanced:
       "Lobar and bronchopneumonia describe patterns, not organisms, and clinical features do not reliably separate typical from atypical infection. CURB-65 predicts mortality but under-scores young people with severe hypoxia or sepsis and says nothing about social circumstances, so it supports judgement instead of replacing it. Hypoxaemia is from shunt and is only partly corrected by oxygen. A causative organism is found in a minority of cases even with full testing.",
   },
@@ -167,37 +167,37 @@ export const pneumonia: TopicPage = {
           student: "One point each for confusion, urea above 7 mmol/L, respiratory rate 30 or more, low blood pressure and age 65 or over. 0 to 1 low severity, 2 moderate, 3 to 5 high. Interpret with clinical judgement, oxygen saturation and home circumstances.",
         },
         node: "sepsis",
-        claims: ["RESP-PNA-020"],
+        claims: ["RESP-PNA-001"],
       },
-      { test: "Chest radiograph for people seen in hospital", shows: "Confirms consolidation and shows effusion, cavitation or multilobar disease.", node: "tests", claims: ["RESP-PNA-020"] },
-      { test: "FBC, urea and electrolytes, CRP, liver tests; pulse oximetry, and blood gas if saturation is low", shows: "Severity, urea for scoring, and type of respiratory failure.", node: "tests", claims: ["RESP-PNA-020"] },
+      { test: "Chest radiograph for people seen in hospital, with the diagnosis made within 4 hours of arrival", shows: "Confirms consolidation and shows effusion, cavitation or multilobar disease. Lung ultrasound can also be used, for example at the bedside in a deteriorating patient.", node: "tests", claims: ["RESP-PNA-001"] },
+      { test: "FBC, urea and electrolytes, CRP, liver tests; pulse oximetry, and blood gas if saturation is low", shows: "Severity, urea for scoring, and type of respiratory failure. NICE suggests considering a baseline CRP on admission.", node: "tests", claims: ["RESP-PNA-001", "RESP-PNA-020"] },
     ],
     confirmatory: [
-      { test: "Blood and sputum cultures in moderate or high severity", shows: "The organism and its sensitivities, ideally taken before antibiotics without delaying them.", node: "organism", claims: ["RESP-PNA-020"] },
-      { test: "Urinary pneumococcal and Legionella antigens in moderate or high severity; viral swabs in season", shows: "A rapid microbiological diagnosis that can narrow treatment.", node: "organism", claims: ["RESP-PNA-020"] },
+      { test: "Moderate or high severity: consider blood cultures (for example if sepsis is suspected) and sputum culture", shows: "The organism and its sensitivities. Microbiology is not routinely sent in low-severity pneumonia.", node: "organism", claims: ["RESP-PNA-001"] },
+      { test: "Moderate or high severity: consider a pneumococcal urinary antigen, and a Legionella urinary antigen if there are risk factors", shows: "A rapid diagnosis that can support switching to a narrower antibiotic.", node: "organism", claims: ["RESP-PNA-001"] },
     ],
     definitive: [
       { test: "Thoracic ultrasound and pleural aspiration if an effusion is present", shows: "Whether the fluid is infected and needs a drain.", node: "pleural", claims: ["RESP-PNA-020"] },
-      { test: "Repeat chest radiograph at about six weeks if symptoms or signs persist or the person is at higher risk of lung cancer", shows: "Resolution, or an underlying tumour that was hidden by the consolidation.", node: "tests", claims: ["RESP-PNA-020"] },
+      { test: "No routine follow-up chest radiograph; consider one at 6 weeks after discharge if there are lung cancer risk factors (for example smoking or age over 50), persisting symptoms or unexplained weight loss", shows: "Resolution, or an underlying tumour that was hidden by the consolidation.", node: "tests", claims: ["RESP-PNA-001"] },
     ],
   },
   management: {
     immediate: [
       { action: "Oxygen to a target saturation of 94 to 98%, or 88 to 92% if at risk of hypercapnia; intravenous fluids if hypotensive or dehydrated; assess for sepsis", claims: ["RESP-PNA-020"] },
-      { action: "Start antibiotics promptly once the diagnosis is made; do not wait for culture results", claims: ["RESP-PNA-020"] },
+      { action: "Start antibiotics as soon as the diagnosis is made and within 4 hours of arrival at hospital; do not wait for culture results. Follow sepsis guidance if sepsis is suspected", claims: ["RESP-PNA-001"] },
     ],
     firstLine: [
-      { action: "Low severity: a short course of oral amoxicillin at home (doxycycline or clarithromycin if allergic to penicillin), following local policy", claims: ["RESP-PNA-020"] },
-      { action: "Moderate severity: amoxicillin with a macrolide such as clarithromycin, usually in hospital", claims: ["RESP-PNA-020"] },
+      { action: "Low severity: oral amoxicillin 500 mg three times a day for 5 days (doxycycline or clarithromycin if allergic to penicillin; erythromycin in pregnancy)", claims: ["RESP-PNA-001"] },
+      { action: "Moderate severity: oral amoxicillin, adding clarithromycin only if atypical organisms are suspected (doxycycline or clarithromycin if allergic to penicillin)", claims: ["RESP-PNA-001"] },
       { action: "Analgesia for pleuritic pain, fluids, venous thromboembolism prophylaxis for inpatients, early mobilisation", claims: ["RESP-PNA-020"] },
     ],
     definitive: [
-      { action: "High severity: intravenous co-amoxiclav with a macrolide, reviewed against culture results and switched to oral treatment when improving", claims: ["RESP-PNA-020"] },
-      { action: "Hospital-acquired or aspiration pneumonia: broader cover chosen from local guidance and recent microbiology", claims: ["RESP-PNA-020"] },
+      { action: "High severity: co-amoxiclav with clarithromycin (levofloxacin if allergic to penicillin); review intravenous treatment by 48 hours and switch to oral when possible", detail: "Stop after 5 days in adults unless cultures suggest otherwise or the person is not clinically stable. Consider a corticosteroid (starting with intravenous hydrocortisone) for 4 to 7 days in high-severity pneumonia.", claims: ["RESP-PNA-001"] },
+      { action: "Hospital-acquired pneumonia: oral co-amoxiclav if non-severe and not at higher risk of resistance; intravenous options such as piperacillin with tazobactam if severe or at higher risk, guided by local data", detail: "Aspiration pneumonia is not covered separately by NICE and follows local guidance.", claims: ["RESP-PNA-001", "RESP-PNA-020"] },
     ],
     escalation: [
       { action: "Persistent hypoxia, rising CURB-65, hypotension despite fluids or exhaustion: urgent senior and critical care review for respiratory support", claims: ["RESP-PNA-020"] },
-      { action: "No improvement by about 72 hours: repeat the radiograph and CRP, look for effusion, empyema or abscess, review the organism and the diagnosis", claims: ["RESP-PNA-020"] },
+      { action: "Not improving as expected: reassess, consider CRP or procalcitonin at 3 to 4 days, send sputum if not already sent, look for effusion, empyema or abscess, and think of viral causes such as influenza", claims: ["RESP-PNA-001", "RESP-PNA-020"] },
     ],
   },
   reasoning: [
@@ -306,9 +306,10 @@ export const pneumonia: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng250, S.ukGuidance, S.textbook],
   claims: [
     { id: "RESP-PNA-010", text: "Lung defences, pathogenesis of consolidation, shunt physiology, causative organisms and their classical associations, clinical features and signs, complications, and the general state of trial evidence on corticosteroids. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "RESP-PNA-020", text: "CURB-65 and CRB-65 components, thresholds and severity bands; chest radiograph and blood tests; cultures and urinary antigens in moderate or high severity; oxygen targets; prompt antibiotics; amoxicillin for low severity, added macrolide for moderate, intravenous co-amoxiclav with a macrolide for high severity; review at about 72 hours; repeat radiograph at about six weeks in selected patients; notification of Legionnaires' disease. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "RESP-PNA-001", text: "CRB65 in primary care and CURB65 in hospital with clinical judgement (CURB65 0 to 1 low, 2 intermediate, 3 to 5 high risk); diagnosis including chest X-ray within 4 hours; consider baseline CRP; no routine microbiology in low severity, cultures and urinary antigens considered in moderate or high severity; antibiotics within 4 hours; amoxicillin for low severity, amoxicillin with clarithromycin if atypical organisms suspected for moderate, co-amoxiclav with clarithromycin for high severity (levofloxacin in penicillin allergy); 5-day courses; review intravenous antibiotics by 48 hours; consider corticosteroid in high severity; hospital-acquired pneumonia choices; CRP or procalcitonin at 3 to 4 days if failing; no routine follow-up chest X-ray, consider at 6 weeks in selected people.", source: "nice-ng250", locator: "Recommendations 1.2.1 to 1.2.9, 1.4.1 to 1.4.6, 1.5.1 to 1.5.6, 1.6.1 to 1.6.3, table 1, 1.7.2 to 1.7.5, table 3, 1.8.1, 1.8.2, 1.11.2 to 1.11.8, 1.12.1, 1.12.2", review: "unreviewed" },
+    { id: "RESP-PNA-020", text: "Oxygen saturation targets; fluids and VTE prophylaxis; pleural ultrasound and aspiration; viral swabs; escalation triggers; aspiration pneumonia; notification of Legionnaires' disease. Not in NICE NG250 and not yet checked against other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

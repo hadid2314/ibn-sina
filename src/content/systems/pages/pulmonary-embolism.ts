@@ -164,37 +164,37 @@ export const pulmonaryEmbolism: TopicPage = {
           student: "More than 4 points: PE likely, go to imaging. 4 points or fewer: PE unlikely, measure D-dimer and image only if it is raised.",
         },
         node: "virchow",
-        claims: ["CV-PE-020"],
+        claims: ["CV-PE-001"],
       },
-      { test: "ECG, chest X-ray, FBC, renal and liver function, clotting", shows: "Alternative diagnoses and baseline values before anticoagulation.", node: "gas", claims: ["CV-PE-020"] },
-      { test: "D-dimer when PE is unlikely on Wells score", shows: "Sensitive but not specific: a negative result excludes PE in a low-probability patient; a positive one needs imaging.", node: "dvt", claims: ["CV-PE-020"] },
+      { test: "ECG, chest X-ray, FBC, renal and liver function, clotting", shows: "Alternative diagnoses and baseline values before anticoagulation.", node: "gas", claims: ["CV-PE-001", "CV-PE-020"] },
+      { test: "D-dimer when PE is unlikely (Wells score 4 or fewer)", shows: "The result should be back within 4 hours. Sensitive but not specific: a negative result makes PE unlikely in a low-probability patient; a positive one needs CTPA. An age-adjusted threshold can be considered in people over 50.", node: "dvt", claims: ["CV-PE-001"] },
     ],
     confirmatory: [
-      { test: "CT pulmonary angiography", shows: "Filling defects in the pulmonary arteries. The standard confirmatory test.", node: "embolus", claims: ["CV-PE-020"] },
-      { test: "Ventilation-perfusion (V/Q) scan", shows: "Perfusion defects with preserved ventilation. Used when contrast is unsuitable, for example in severe renal impairment or contrast allergy, and often in pregnancy.", node: "vq", claims: ["CV-PE-020"] },
+      { test: "CT pulmonary angiography (CTPA)", shows: "Filling defects in the pulmonary arteries. Done immediately when PE is likely (Wells above 4), or when the D-dimer is raised.", node: "embolus", claims: ["CV-PE-001"] },
+      { test: "Ventilation-perfusion (V/Q) scan", shows: "Perfusion defects with preserved ventilation. Considered instead of CTPA in contrast allergy, severe renal impairment (creatinine clearance below 30 mL/min) or high radiation risk, and often used in pregnancy.", node: "vq", claims: ["CV-PE-001", "CV-PE-020"] },
     ],
     definitive: [
       { test: "Echocardiography in the unstable patient", shows: "Right ventricular dilatation and strain at the bedside when the person is too unwell for CT.", node: "rv", claims: ["CV-PE-020"] },
-      { test: "Look for a cause in unprovoked PE", shows: "History, examination and baseline bloods for an underlying cancer; further tests guided by findings.", node: "virchow", claims: ["CV-PE-020"] },
+      { test: "Look for a cause in unprovoked PE", shows: "History, examination and baseline bloods. NICE advises no further tests for cancer unless there are relevant symptoms or signs.", node: "virchow", claims: ["CV-PE-001"] },
     ],
   },
   management: {
     immediate: [
       { action: "ABCDE assessment, oxygen to target saturation, analgesia", claims: ["CV-PE-020"] },
-      { action: "Start anticoagulation without waiting if imaging will be delayed and PE is likely", claims: ["CV-PE-020"] },
-      { action: "Haemodynamic instability (massive PE): systemic thrombolysis, for example alteplase, with senior and critical care input", claims: ["CV-PE-020"] },
+      { action: "Start interim therapeutic anticoagulation if CTPA or the D-dimer result will be delayed beyond 4 hours", claims: ["CV-PE-001"] },
+      { action: "Haemodynamic instability (massive PE): consider systemic thrombolysis and an unfractionated heparin infusion, with senior and critical care input", detail: "Thrombolysis is not offered to people who are haemodynamically stable, even with right ventricular dysfunction.", claims: ["CV-PE-001"] },
     ],
     firstLine: [
-      { action: "A DOAC, apixaban or rivaroxaban, for confirmed PE in most people", detail: "Alternatives such as low molecular weight heparin followed by dabigatran, edoxaban or warfarin are used when these are unsuitable.", claims: ["CV-PE-020"] },
-      { action: "Consider outpatient treatment for low-risk PE using a validated severity score", claims: ["CV-PE-020"] },
+      { action: "Apixaban or rivaroxaban for confirmed PE in most people", detail: "If neither suits: low molecular weight heparin (LMWH) for at least 5 days then dabigatran or edoxaban, or LMWH with a vitamin K antagonist such as warfarin until the INR is at least 2.0 on two consecutive readings.", claims: ["CV-PE-001"] },
+      { action: "Consider outpatient treatment for low-risk PE using a validated risk tool", claims: ["CV-PE-001"] },
     ],
     definitive: [
-      { action: "Anticoagulate for at least three months, then review: stop if the PE was provoked and the provoking factor has gone; consider continuing if unprovoked, weighing bleeding risk", claims: ["CV-PE-020"] },
-      { action: "Choose the anticoagulant with specialist advice in pregnancy (low molecular weight heparin), severe renal impairment, active cancer and antiphospholipid syndrome", claims: ["CV-PE-020"] },
+      { action: "Anticoagulate for at least three months, then review: consider stopping if the PE was provoked and the factor has gone; consider continuing if unprovoked, weighing bleeding risk", detail: "NICE suggests a validated tool such as HAS-BLED; a score of 4 or more is a reason to discuss stopping.", claims: ["CV-PE-001"] },
+      { action: "Choose the anticoagulant with care in active cancer (3 to 6 months, consider a DOAC), triple-positive antiphospholipid syndrome (LMWH then a vitamin K antagonist), severe renal impairment and pregnancy (LMWH)", claims: ["CV-PE-001", "CV-PE-020"] },
     ],
     escalation: [
       { action: "Catheter-directed therapy or surgical embolectomy when thrombolysis is contraindicated or has failed", claims: ["CV-PE-020"] },
-      { action: "Inferior vena cava filter when anticoagulation is contraindicated or PE recurs despite adequate anticoagulation", claims: ["CV-PE-020"] },
+      { action: "Inferior vena cava filter only when anticoagulation is contraindicated, or PE recurs on adequate anticoagulation after other steps have been tried", claims: ["CV-PE-001"] },
     ],
   },
   reasoning: [
@@ -304,9 +304,10 @@ export const pulmonaryEmbolism: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng158, S.ukGuidance, S.textbook],
   claims: [
     { id: "CV-PE-010", text: "Virchow's triad and risk factors, embolisation from deep veins, ventilation-perfusion mismatch and blood gas findings, ECG changes, pulmonary infarction and the dual blood supply of the lung, right ventricular failure and obstructive shock in massive PE, and chronic thromboembolic pulmonary hypertension. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "CV-PE-020", text: "Two-level Wells score with D-dimer when PE is unlikely and CTPA when likely; V/Q scanning when contrast is unsuitable; interim anticoagulation if imaging is delayed; apixaban or rivaroxaban first line with alternatives in pregnancy, renal impairment, cancer and antiphospholipid syndrome; at least three months of treatment with review; outpatient care for low-risk PE; thrombolysis for haemodynamic instability; embolectomy and vena cava filters in selected cases; assessment for cancer in unprovoked PE. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "CV-PE-001", text: "Two-level Wells score (PE likely above 4); CTPA immediately if likely; D-dimer within 4 hours if unlikely, with an age-adjusted threshold considered over 50; V/Q SPECT if contrast allergy, creatinine clearance below 30 mL/min or high radiation risk; interim anticoagulation if tests are delayed beyond 4 hours; no further cancer tests without symptoms or signs; apixaban or rivaroxaban first, else LMWH then dabigatran or edoxaban, or LMWH with a vitamin K antagonist; outpatient care for low-risk PE; thrombolysis and unfractionated heparin only with haemodynamic instability; at least 3 months then review; cancer and antiphospholipid syndrome choices; vena cava filters in limited cases.", source: "nice-ng158", locator: "Recommendations 1.1.1 to 1.9.5 (diagnosis, treatment, duration, cancer, antiphospholipid syndrome, filters)", review: "unreviewed" },
+    { id: "CV-PE-020", text: "ECG and echocardiography in the unstable patient; oxygen and analgesia; LMWH and V/Q scanning in pregnancy; catheter-directed therapy or surgical embolectomy. Not in NICE NG158 and not yet checked against other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

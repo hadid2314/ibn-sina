@@ -174,11 +174,11 @@ export const gravesDisease: TopicPage = {
         node: "tfts",
         claims: ["EN-GD-020"],
       },
-      { test: "Full blood count and liver function tests before antithyroid tablets", shows: "A baseline, because the tablets can rarely lower the white cell count or upset the liver, and thyrotoxicosis itself can alter both.", node: "hormone", claims: ["EN-GD-020"] },
+      { test: "Full blood count and liver function tests before antithyroid tablets", shows: "A baseline, because the tablets can rarely lower the white cell count or upset the liver, and thyrotoxicosis itself can alter both.", node: "hormone", claims: ["EN-GD-001"] },
     ],
     confirmatory: [
-      { test: "TSH receptor antibodies", shows: "Positive in Graves disease; distinguishes it from toxic nodular disease and thyroiditis.", node: "trab", claims: ["EN-GD-020"] },
-      { test: "Isotope (technetium) uptake scan when antibodies are negative or the picture is unclear", shows: "Diffuse increased uptake in Graves; patchy or single hot areas in nodular disease; low uptake in thyroiditis.", node: "gland", claims: ["EN-GD-020"] },
+      { test: "TSH receptor antibodies", shows: "Positive in Graves disease; distinguishes it from toxic nodular disease and thyroiditis.", node: "trab", claims: ["EN-GD-001"] },
+      { test: "Isotope (technetium) uptake scan when antibodies are negative or the picture is unclear", shows: "Diffuse increased uptake in Graves; patchy or single hot areas in nodular disease; low uptake in thyroiditis.", node: "gland", claims: ["EN-GD-001"] },
     ],
     definitive: [
       { test: "Ophthalmology assessment with orbital CT or MRI for significant eye disease", shows: "Activity and severity, enlarged extraocular muscles and crowding of the optic nerve at the orbital apex.", node: "sight", claims: ["EN-GD-020"] },
@@ -190,17 +190,17 @@ export const gravesDisease: TopicPage = {
       { action: "Reduced colour vision, falling acuity or a cornea that cannot be covered: same-day ophthalmology", claims: ["EN-GD-020"] },
     ],
     firstLine: [
-      { action: "Carbimazole, either titrated to thyroid function or as block and replace with levothyroxine, usually for 12 to 18 months", claims: ["EN-GD-020"] },
-      { action: "Safety advice with carbimazole: sore throat, mouth ulcers or fever means stop the tablets and have an urgent full blood count for agranulocytosis", claims: ["EN-GD-020"] },
+      { action: "Carbimazole for 12 to 18 months, titrated or as block and replace, then review: offered as a choice alongside radioiodine when remission is likely (mild, uncomplicated disease), or when radioiodine and surgery are unsuitable; propylthiouracil instead after carbimazole side effects, pancreatitis, or pregnancy within 6 months", claims: ["EN-GD-001"] },
+      { action: "Safety advice with carbimazole: sore throat, mouth ulcers or fever means stop the tablets and have an urgent full blood count for agranulocytosis; after agranulocytosis no antithyroid drug is restarted", claims: ["EN-GD-001", "EN-GD-020"] },
       { action: "Eye care: stop smoking, lubricating drops, raise the head of the bed, prisms for diplopia, and keep thyroid function normal", claims: ["EN-GD-020"] },
     ],
     definitive: [
-      { action: "Radioiodine: one capsule, usually followed by lifelong levothyroxine; not in pregnancy or breastfeeding, and avoided or given with steroid cover in active eye disease", claims: ["EN-GD-020"] },
-      { action: "Total thyroidectomy for a large goitre, suspected malignancy, significant eye disease or patient preference, after making the person euthyroid", claims: ["EN-GD-020"] },
+      { action: "Radioiodine: first-line definitive treatment for most adults, usually followed by lifelong levothyroxine; unsuitable with compression, suspected cancer, pregnancy or planned conception within 4 to 6 months, or active eye disease; thyroid tests every 6 weeks for 6 months afterwards", claims: ["EN-GD-001", "EN-GD-020"] },
+      { action: "Total thyroidectomy for compression, suspected malignancy, or when radioiodine and tablets are unsuitable, after making the person euthyroid; radioiodine or surgery for relapse after tablets", claims: ["EN-GD-001", "EN-GD-020"] },
     ],
     escalation: [
       { action: "Active moderate to severe eye disease: specialist thyroid eye clinic, intravenous methylprednisolone; urgent decompression if the optic nerve is threatened", claims: ["EN-GD-020"] },
-      { action: "Pregnancy or planning pregnancy: specialist care; propylthiouracil is preferred around conception and in the first trimester", claims: ["EN-GD-020"] },
+      { action: "Pregnancy or planning pregnancy: specialist care; consider propylthiouracil when pregnant or trying to conceive within 6 months", claims: ["EN-GD-001", "EN-GD-020"] },
     ],
   },
   reasoning: [
@@ -322,9 +322,10 @@ export const gravesDisease: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng145, S.ukGuidance, S.textbook],
   claims: [
     { id: "EN-GD-010", text: "TSH receptor antibodies as the cause of Graves disease, diffuse goitre, feedback suppression of TSH, features of thyrotoxicosis, features specific to Graves (orbitopathy, pretibial myxoedema, acropachy), the orbital fibroblast model, smoking as a risk factor for eye disease, and sight-threatening complications. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "EN-GD-020", text: "Thyroid function tests and TSH receptor antibodies for diagnosis, isotope scan when unclear, baseline bloods before antithyroid drugs, beta-blocker for symptoms, carbimazole regimens and duration, agranulocytosis warning, radioiodine and thyroidectomy as definitive treatment with their cautions, propylthiouracil around conception and early pregnancy, relapse rate after tablets, and the stepped management of thyroid eye disease. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "EN-GD-001", text: "TSH receptor antibodies to confirm Graves disease, technetium scan if negative; full blood count and liver tests before antithyroid drugs; radioiodine as first-line definitive treatment unless remission with tablets is likely or it is unsuitable; carbimazole for 12 to 18 months by titration or block and replace; propylthiouracil after carbimazole reactions, with pancreatitis or around pregnancy; total thyroidectomy criteria; treatment of relapse; monitoring after radioiodine; no restart after agranulocytosis.", source: "nice-ng145", locator: "Recommendations 1.6.1, 1.6.10 to 1.6.14, 1.6.21, 1.6.22, 1.6.25, 1.6.26, 1.7.1", review: "unreviewed" },
+    { id: "EN-GD-020", text: "Thyroid function tests and isotope scan interpretation; beta-blocker for symptoms; carbimazole sore throat warning; same-day ophthalmology for sight threat; eye care and intravenous methylprednisolone for active eye disease; specialist pregnancy care; relapse rate after tablets; orbital imaging. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

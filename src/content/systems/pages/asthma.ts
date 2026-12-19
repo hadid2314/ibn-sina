@@ -179,19 +179,19 @@ export const asthma: TopicPage = {
         test: "Structured history, then blood eosinophil count or FeNO",
         shows: {
           beginner: "The story of symptoms that come and go is the main clue. A blood or breath test can show allergic inflammation in the airways.",
-          student: "A raised eosinophil count or FeNO supports the diagnosis in a person with a suggestive history. Do not diagnose on history alone.",
+          student: "Adults: diagnose if eosinophils are above the laboratory range or FeNO is 50 ppb or more (children 5 to 16: FeNO 35 ppb or more). Never confirm asthma without a suggestive history and a supporting objective test.",
         },
         node: "tests",
-        claims: ["RESP-ASTH-020"],
+        claims: ["RESP-ASTH-001"],
       },
       { test: "In an acute attack: PEF as a percentage of best or predicted, oxygen saturation, and arterial blood gas if saturation is below 92% or there are life-threatening features", shows: "Grades severity; a normal or raised PaCO2 signals impending respiratory failure.", node: "failure", claims: ["RESP-ASTH-020"] },
     ],
     confirmatory: [
-      { test: "Spirometry with bronchodilator reversibility", shows: "Airflow obstruction that improves after a bronchodilator.", node: "tests", claims: ["RESP-ASTH-020"] },
-      { test: "Peak flow diary, twice daily for two weeks", shows: "Excessive day-to-day and diurnal variability.", node: "tests", claims: ["RESP-ASTH-020"] },
+      { test: "Spirometry with bronchodilator reversibility", shows: "Next if eosinophils and FeNO do not confirm it: asthma if FEV1 rises by 12% or more and 200 mL or more (or 10% or more of predicted).", node: "tests", claims: ["RESP-ASTH-001"] },
+      { test: "Peak flow diary, twice daily for two weeks", shows: "Used if spirometry is unavailable or delayed: asthma if variability (amplitude percentage mean) is 20% or more.", node: "tests", claims: ["RESP-ASTH-001"] },
     ],
     definitive: [
-      { test: "Bronchial challenge test when other tests are inconclusive", shows: "Demonstrates hyper-responsiveness; a negative test makes asthma unlikely.", node: "hyper", claims: ["RESP-ASTH-020"] },
+      { test: "Bronchial challenge test when other tests are inconclusive", shows: "Demonstrates hyper-responsiveness; a negative test makes asthma unlikely.", node: "hyper", claims: ["RESP-ASTH-001"] },
       { test: "Chest X-ray in an acute attack only if pneumothorax, consolidation or life-threatening asthma is suspected, or the response to treatment is poor", shows: "Complications and alternative diagnoses.", node: "trapping", claims: ["RESP-ASTH-020"] },
     ],
   },
@@ -202,12 +202,12 @@ export const asthma: TopicPage = {
       { action: "Add nebulised ipratropium in severe or life-threatening attacks or when the response to salbutamol is poor", claims: ["RESP-ASTH-020"] },
     ],
     firstLine: [
-      { action: "Newly diagnosed, aged 12 and over: a combined low-dose ICS and formoterol inhaler used as needed for symptoms; do not prescribe a SABA without an ICS", claims: ["RESP-ASTH-020"] },
+      { action: "Newly diagnosed, aged 12 and over: a combined low-dose ICS and formoterol inhaler used as needed for symptoms; do not prescribe a SABA without an ICS", claims: ["RESP-ASTH-001"] },
       { action: "Education, inhaler technique, a written personalised asthma action plan, trigger avoidance, stopping smoking, vaccination and regular review", claims: ["RESP-ASTH-020"] },
     ],
     definitive: [
-      { action: "If uncontrolled: low-dose MART (the same ICS and formoterol inhaler taken regularly and for relief), then moderate-dose MART", claims: ["RESP-ASTH-020"] },
-      { action: "If still uncontrolled: measure FeNO and eosinophils and consider adding a leukotriene receptor antagonist or a long-acting muscarinic antagonist, or refer to a specialist", claims: ["RESP-ASTH-020"] },
+      { action: "If uncontrolled: low-dose MART (the same ICS and formoterol inhaler taken regularly and for relief), then moderate-dose MART", claims: ["RESP-ASTH-001"] },
+      { action: "If uncontrolled on moderate-dose MART despite good adherence: check FeNO and eosinophils and refer to an asthma specialist if either is raised; if neither is, trial a leukotriene receptor antagonist or a long-acting muscarinic antagonist for 8 to 12 weeks, then the other; refer if still uncontrolled", claims: ["RESP-ASTH-001"] },
     ],
     escalation: [
       { action: "Acute attack not responding or life-threatening: senior and intensive care review, a single dose of intravenous magnesium sulfate, and preparation for intubation and ventilation", claims: ["RESP-ASTH-020"] },
@@ -322,9 +322,10 @@ export const asthma: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng245, S.ukGuidance, S.textbook],
   claims: [
     { id: "RESP-ASTH-010", text: "Control of airway calibre, atopy and triggers, type 2 inflammation with IgE, mast cells and eosinophils, bronchial hyper-responsiveness, early and late responses, variable airflow obstruction and the tests that show it, air trapping and gas exchange in acute attacks including the meaning of a normal PaCO2, airway remodelling, clinical features and differential diagnosis, non-type 2 asthma, and circadian variation. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "RESP-ASTH-020", text: "Diagnosis needs an objective test (eosinophils or FeNO, bronchodilator reversibility, peak flow variability, bronchial challenge); grading of acute attacks by PEF, observations and blood gas; acute treatment with oxygen to 94 to 98%, salbutamol, ipratropium, systemic corticosteroid for at least five days and intravenous magnesium sulfate, with intensive care referral; long-term treatment starting with as-needed low-dose ICS and formoterol, stepping up through MART to add-on therapy and specialist referral; no SABA without ICS; education, action plans, inhaler technique and review after attacks; biologics for severe asthma. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "RESP-ASTH-001", text: "Do not confirm asthma without a suggestive history and a supporting objective test. Adults: diagnose if eosinophil count is above the reference range or FeNO is 50 ppb or more; if not, bronchodilator reversibility (FEV1 rise of 12% or more and 200 mL or more, or 10% or more of predicted); if spirometry unavailable, PEF twice daily for 2 weeks with variability 20% or more; if still unconfirmed, refer for bronchial challenge. Children 5 to 16: FeNO 35 ppb or more first. Do not prescribe a SABA without an ICS at any age. Age 12 and over, newly diagnosed: offer as-needed low-dose ICS/formoterol (AIR); if uncontrolled, low-dose then moderate-dose MART; then check FeNO and eosinophils (refer if raised) or trial an LTRA or LAMA for 8 to 12 weeks; refer if uncontrolled after both. Review 8 to 12 weeks after any change. Offer a self-management programme with a personalised action plan.", source: "nice-ng245", locator: "Recommendations 1.1.2, 1.2.1 to 1.2.5, 1.6.3, 1.6.4, 1.7.1 to 1.7.6, 1.14.1", review: "unreviewed" },
+    { id: "RESP-ASTH-020", text: "Grading of acute attacks by PEF, observations and blood gas; acute treatment with oxygen to 94 to 98%, salbutamol, ipratropium, systemic corticosteroid for at least five days and intravenous magnesium sulfate, with intensive care referral; long-term treatment starting with as-needed low-dose ICS and formoterol, stepping up through MART to add-on therapy and specialist referral; no SABA without ICS; education, action plans, inhaler technique and review after attacks; biologics for severe asthma. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

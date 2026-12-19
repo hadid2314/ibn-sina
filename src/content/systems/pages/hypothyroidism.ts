@@ -173,13 +173,13 @@ export const hypothyroidism: TopicPage = {
           student: "The first test when primary thyroid disease is suspected. If raised, measure free T4. If pituitary disease is suspected, request TSH and free T4 together.",
         },
         node: "tfts",
-        claims: ["EN-HYPO-020"],
+        claims: ["EN-HYPO-001"],
       },
-      { test: "Free T4", shows: "Low in overt hypothyroidism; normal with a raised TSH in subclinical disease.", node: "tfts", claims: ["EN-HYPO-020"] },
+      { test: "Free T4", shows: "Low in overt hypothyroidism; normal with a raised TSH in subclinical disease.", node: "tfts", claims: ["EN-HYPO-001"] },
     ],
     confirmatory: [
-      { test: "Thyroid peroxidase (TPO) antibodies", shows: "Support an autoimmune cause and predict progression of subclinical disease to overt disease.", node: "cause", claims: ["EN-HYPO-020"] },
-      { test: "Repeat TSH and free T4 after an interval when subclinical", shows: "A raised TSH can be transient (for example after illness), so confirm that it persists before deciding on treatment.", node: "tsh", claims: ["EN-HYPO-020"] },
+      { test: "Thyroid peroxidase (TPO) antibodies", shows: "Support an autoimmune cause and predict progression of subclinical disease to overt disease. In adults, consider measuring once when TSH is raised, and do not repeat.", node: "cause", claims: ["EN-HYPO-001", "EN-HYPO-020"] },
+      { test: "Repeat TSH and free T4 after an interval when subclinical", shows: "A raised TSH can be transient, so treatment decisions rest on 2 results 3 months apart. Do not test during an acute illness unless thyroid disease may be the cause, and ask about biotin supplements, which distort results.", node: "tsh", claims: ["EN-HYPO-001"] },
     ],
     definitive: [
       { test: "Pituitary assessment when free T4 is low with a low or normal TSH", shows: "9 am cortisol, other pituitary hormones and pituitary MRI look for secondary hypothyroidism.", node: "lowt4", claims: ["EN-HYPO-020"] },
@@ -195,12 +195,12 @@ export const hypothyroidism: TopicPage = {
       },
     ],
     firstLine: [
-      { action: "Levothyroxine once daily for overt primary hypothyroidism, taken on an empty stomach at the same time each day", claims: ["EN-HYPO-020"] },
-      { action: "Start with a low dose and titrate slowly in older people and those with ischaemic heart disease", detail: "Restoring metabolic rate raises myocardial oxygen demand and can provoke angina or arrhythmia.", claims: ["EN-HYPO-020"] },
+      { action: "Levothyroxine as first line for primary hypothyroidism (liothyronine not routinely; natural thyroid extract not offered), once daily taken on an empty stomach at the same time each day", claims: ["EN-HYPO-001", "EN-HYPO-020"] },
+      { action: "Under 65 with no cardiovascular disease, consider starting at 1.6 micrograms/kg/day (to the nearest 25 micrograms); at 65 or over, or with cardiovascular disease, start at 25 to 50 micrograms a day and titrate", detail: "Restoring metabolic rate raises myocardial oxygen demand and can provoke angina or arrhythmia.", claims: ["EN-HYPO-001"] },
     ],
     definitive: [
-      { action: "Adjust the dose by TSH, waiting for a steady state (a matter of weeks to months) after each change, then check yearly once stable", claims: ["EN-HYPO-020"] },
-      { action: "Subclinical hypothyroidism: treat if TSH is persistently above 10 mU/L; below that, consider a trial in younger symptomatic adults, otherwise monitor", claims: ["EN-HYPO-020"] },
+      { action: "Aim for TSH within the reference range without suppressing it: check TSH every 3 months until stable (2 similar results 3 months apart), then yearly. A very high starting TSH can take up to 6 months to normalise", claims: ["EN-HYPO-001"] },
+      { action: "Subclinical hypothyroidism: consider levothyroxine if TSH is 10 mU/L or higher on 2 occasions 3 months apart; under 65 with symptoms and a lower raised TSH, consider a 6-month trial; untreated, recheck TSH and free T4 yearly if there are features of thyroid disease, otherwise every 2 to 3 years", claims: ["EN-HYPO-001"] },
     ],
     escalation: [
       { action: "Pregnancy or planning pregnancy: levothyroxine requirements rise early, so arrange prompt dose review and specialist advice", claims: ["EN-HYPO-020"] },
@@ -315,9 +315,10 @@ export const hypothyroidism: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng145, S.ukGuidance, S.textbook],
   claims: [
     { id: "EN-HYPO-010", text: "The hypothalamic-pituitary-thyroid axis and feedback; causes of primary and secondary hypothyroidism; effects of thyroid hormone deficiency on metabolic rate, heart, gut, skin, lipids and blood count; clinical features; myxoedema coma; deiodination of T4 to T3 and the debate about persistent symptoms on levothyroxine. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "EN-HYPO-020", text: "TSH as the first test with free T4 if abnormal; TPO antibodies; confirming a persistently raised TSH in subclinical disease; levothyroxine for overt disease with a low starting dose and slow titration in older people and ischaemic heart disease; adjusting by TSH at steady state and yearly review; treating subclinical disease when TSH is persistently above 10 mU/L; dose review in pregnancy; interacting medicines; pituitary assessment and cortisol replacement before levothyroxine in secondary disease; emergency treatment of myxoedema coma. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "EN-HYPO-001", text: "TSH alone first when pituitary disease is not suspected, with free T4 on the same sample if raised; TSH and free T4 together if pituitary disease is suspected; no testing in acute illness; biotin interference; TPO antibodies once; levothyroxine first line with starting doses by age and cardiovascular disease; TSH targets and monitoring intervals; thresholds and monitoring for subclinical hypothyroidism.", source: "nice-ng145", locator: "Recommendations 1.2.6, 1.2.8, 1.2.9, 1.2.11, 1.3.1, 1.3.3 to 1.3.7, 1.4.1 to 1.4.3, 1.5.3, 1.5.4, 1.5.7", review: "unreviewed" },
+    { id: "EN-HYPO-020", text: "Pituitary assessment in secondary hypothyroidism and replacing cortisol first; dose review in pregnancy; causes of a persistently high TSH on a full dose. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

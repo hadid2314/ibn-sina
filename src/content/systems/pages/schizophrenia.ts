@@ -142,7 +142,7 @@ export const schizophrenia: TopicPage = {
       { test: "Physical examination, urine drug screen and bloods (full blood count, urea and electrolytes, liver and thyroid function, HbA1c, lipids, prolactin)", shows: "Exclude substance and organic causes and record a baseline.", node: "tests", claims: ["PSY-SCZ-020"] },
     ],
     confirmatory: [
-      { test: "Weight, waist, pulse, blood pressure and ECG before an antipsychotic, repeated during treatment", shows: "Baseline and monitoring for metabolic and cardiac adverse effects.", node: "tests", claims: ["PSY-SCZ-020"] },
+      { test: "Before an antipsychotic: weight, waist, pulse, blood pressure, fasting glucose or HbA1c, lipids, prolactin, movement disorders and diet; ECG if the drug's product information asks for one, or there is cardiovascular risk, known cardiovascular disease or an inpatient admission", shows: "A recorded baseline for metabolic, hormonal, movement and cardiac adverse effects.", node: "tests", claims: ["PSY-SCZ-001"] },
     ],
     definitive: [
       { test: "Brain imaging or EEG when the presentation is atypical", shows: "Not routine; used when neurological signs, seizures, late onset or a rapid course suggest another cause.", node: "tests", claims: ["PSY-SCZ-020"] },
@@ -153,15 +153,15 @@ export const schizophrenia: TopicPage = {
       { action: "Assess risk; for an acute episode with serious risk and refusal of care, arrange a Mental Health Act assessment; involve crisis or early intervention services", claims: ["PSY-SCZ-020"] },
     ],
     firstLine: [
-      { action: "Oral antipsychotic chosen jointly after discussing likely side effects, reviewed for response and tolerability over several weeks", claims: ["PSY-SCZ-020"] },
-      { action: "CBT for psychosis and family intervention alongside medicine", claims: ["PSY-SCZ-020"] },
-      { action: "Physical health: stop-smoking support, diet and activity advice, and regular checks of weight, blood pressure, glucose and lipids", claims: ["PSY-SCZ-020"] },
+      { action: "Oral antipsychotic chosen jointly after discussing likely side effects, started at the low end of the licensed range and given a trial at optimum dose for 4 to 6 weeks", claims: ["PSY-SCZ-001"] },
+      { action: "Offer CBT for psychosis (one to one, at least 16 planned sessions) and family intervention (at least 10 planned sessions over 3 months to 1 year) alongside medicine; both can start in the acute phase, including on a ward", claims: ["PSY-SCZ-001"] },
+      { action: "Physical health: stop-smoking support, diet and activity advice, and weight weekly for 6 weeks, then at 12 weeks, 1 year and yearly; pulse, blood pressure, glucose and lipids at 12 weeks, 1 year and yearly; waist yearly", claims: ["PSY-SCZ-001", "PSY-SCZ-020"] },
     ],
     definitive: [
-      { action: "Maintenance treatment to prevent relapse, a care plan with a named coordinator, support with housing, employment and carers; consider a long-acting injectable antipsychotic if preferred or if adherence is poor", claims: ["PSY-SCZ-020"] },
+      { action: "Maintenance treatment to prevent relapse, a care plan with a named coordinator, support with housing, employment and carers; consider a depot (long-acting injectable) antipsychotic if the person prefers it after an acute episode, or if avoiding hidden non-adherence is a clinical priority; do not use intermittent dosing only when relapse threatens routinely", claims: ["PSY-SCZ-001", "PSY-SCZ-020"] },
     ],
     escalation: [
-      { action: "Treatment resistance (inadequate response to two antipsychotics taken at adequate dose and duration): offer clozapine, with mandatory full blood count monitoring", detail: "Warn about infection symptoms, constipation and chest symptoms; stopping smoking raises clozapine levels.", claims: ["PSY-SCZ-020"] },
+      { action: "No adequate response to at least 2 antipsychotics in sequence at adequate dose and duration, at least one of them a non-clozapine second-generation drug: offer clozapine, with mandatory full blood count monitoring", detail: "Warn about infection symptoms, constipation and chest symptoms; stopping smoking raises clozapine levels.", claims: ["PSY-SCZ-001", "PSY-SCZ-020"] },
       { action: "Recognise antipsychotic emergencies: acute dystonia (treat with an antimuscarinic such as procyclidine) and neuroleptic malignant syndrome (stop the antipsychotic and arrange urgent medical care)", claims: ["PSY-SCZ-020"] },
     ],
   },
@@ -272,9 +272,10 @@ export const schizophrenia: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cg178, S.ukGuidance, S.textbook],
   claims: [
     { id: "PSY-SCZ-010", text: "Epidemiology and risk factors of schizophrenia, the neurodevelopmental and dopamine hypotheses and their limits, the four dopamine pathways, first-rank, negative and cognitive symptoms, mental state findings, prognostic factors, suicide risk and reduced life expectancy from cardiovascular disease. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "PSY-SCZ-020", text: "Clinical diagnosis with exclusion of substance and organic causes, baseline and ongoing cardiometabolic, prolactin and ECG monitoring, treatment with an antipsychotic, CBT for psychosis and family intervention, long-acting injectables, clozapine after two antipsychotics with blood monitoring, use of the Mental Health Act, and recognition of acute dystonia and neuroleptic malignant syndrome. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "PSY-SCZ-001", text: "First episode: offer an oral antipsychotic with family intervention and individual CBT; antipsychotic choice made jointly; baseline weight, waist, pulse, blood pressure, glucose or HbA1c, lipids, prolactin and movement disorders, with ECG in set circumstances; a 4 to 6 week trial at optimum dose; monitoring schedule; CBT of at least 16 sessions and family intervention of at least 10 sessions over 3 months to 1 year; depot antipsychotics when preferred or when avoiding covert non-adherence is a priority; clozapine after at least 2 antipsychotics including a non-clozapine second-generation drug.", source: "nice-cg178", locator: "Recommendations 1.3.4.1, 1.3.5.1, 1.3.6.1 to 1.3.6.5, 1.3.7.1, 1.3.7.2, 1.4.4.1, 1.4.4.2, 1.5.5.2, 1.5.5.3, 1.5.7.2", review: "unreviewed" },
+    { id: "PSY-SCZ-020", text: "Exclusion of substance and organic causes, which bloods and when to image, use of the Mental Health Act, the clozapine blood monitoring scheme and its warnings, and recognition and treatment of acute dystonia and neuroleptic malignant syndrome. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

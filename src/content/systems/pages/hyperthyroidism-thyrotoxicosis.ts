@@ -161,31 +161,31 @@ export const hyperthyroidismThyrotoxicosis: TopicPage = {
           student: "Confirms primary thyrotoxicosis and its severity; identifies T3 toxicosis and subclinical disease.",
         },
         node: "tfts",
-        claims: ["EN-THY-020"],
+        claims: ["EN-THY-001"],
       },
       { test: "ECG", shows: "Sinus tachycardia or atrial fibrillation.", node: "heartbone", claims: ["EN-THY-020"] },
     ],
     confirmatory: [
-      { test: "TSH receptor antibodies", shows: "Positive in Graves disease.", node: "cause", claims: ["EN-THY-020"] },
-      { test: "Isotope (technetium) uptake scan when antibodies are negative", shows: "Diffuse uptake in Graves, patchy in multinodular goitre, a single hot nodule in toxic adenoma, and low uptake in thyroiditis or with exogenous hormone.", node: "cause", claims: ["EN-THY-020"] },
+      { test: "TSH receptor antibodies", shows: "Positive in Graves disease; measured to confirm it and separate it from thyrotoxicosis without hyperthyroidism (for example transient thyroiditis).", node: "cause", claims: ["EN-THY-001"] },
+      { test: "Isotope (technetium) uptake scan when antibodies are negative", shows: "Diffuse uptake in Graves, patchy in multinodular goitre, a single hot nodule in toxic adenoma, and low uptake in thyroiditis or with exogenous hormone.", node: "cause", claims: ["EN-THY-001"] },
     ],
     definitive: [
-      { test: "Thyroid ultrasound for palpable nodules", shows: "Nodule structure and whether any needs sampling.", node: "cause", claims: ["EN-THY-020"] },
-      { test: "Full blood count and liver function tests before antithyroid drugs; bone density assessment in prolonged disease", shows: "A baseline for drug monitoring and the effect on bone.", node: "heartbone", claims: ["EN-THY-020"] },
+      { test: "Thyroid ultrasound only if a nodule is palpable", shows: "Nodule structure and whether any needs sampling.", node: "cause", claims: ["EN-THY-001"] },
+      { test: "Full blood count and liver function tests before antithyroid drugs; bone density assessment in prolonged disease", shows: "A baseline; blood count and liver tests are not repeated routinely unless agranulocytosis or liver dysfunction is suspected.", node: "heartbone", claims: ["EN-THY-001", "EN-THY-020"] },
     ],
   },
   management: {
     immediate: [
       { action: "Suspected thyroid storm: emergency admission and high-dependency care; beta-blocker, propylthiouracil, then iodine, with hydrocortisone, fluids, cooling and treatment of the trigger", claims: ["EN-THY-020"] },
-      { action: "Beta-blocker (propranolol) for symptom relief and rate control; assess stroke risk and anticoagulation if in atrial fibrillation", claims: ["EN-THY-020"] },
+      { action: "Beta-blocker (propranolol) for symptom relief and rate control; assess stroke risk and anticoagulation if in atrial fibrillation", claims: ["EN-THY-001", "EN-THY-020"] },
     ],
     firstLine: [
-      { action: "Graves disease or toxic nodular disease: carbimazole to restore normal thyroid function, with advice to stop and have an urgent full blood count for sore throat or fever", claims: ["EN-THY-020"] },
-      { action: "Thyroiditis: no antithyroid drugs; beta-blocker for symptoms, simple analgesia or a short steroid course for pain, and repeat thyroid function to catch the hypothyroid phase", claims: ["EN-THY-020"] },
+      { action: "Graves disease or toxic nodular disease: consider carbimazole with supportive treatment while awaiting specialist care (MHRA advice on contraception and pancreatitis applies), checking TSH, free T4 and free T3 every 6 weeks until TSH normalises, then every 3 months; advise stopping it and having an urgent full blood count for sore throat or fever, and never restart an antithyroid drug after agranulocytosis", claims: ["EN-THY-001", "EN-THY-020"] },
+      { action: "Thyroiditis (thyrotoxicosis without hyperthyroidism): usually supportive treatment only, such as a beta-blocker, simple analgesia or a short steroid course for pain, and repeat thyroid function to catch the hypothyroid phase", claims: ["EN-THY-001", "EN-THY-020"] },
     ],
     definitive: [
-      { action: "Radioiodine for toxic multinodular goitre and toxic adenoma, and for Graves disease that relapses or as a first choice; not in pregnancy or breastfeeding", claims: ["EN-THY-020"] },
-      { action: "Thyroidectomy for large or compressive goitre, suspected malignancy or when radioiodine is unsuitable; lifelong levothyroxine afterwards and after most radioiodine", claims: ["EN-THY-020"] },
+      { action: "Radioiodine is first-line definitive treatment for Graves disease (unless tablets are likely to bring remission) and for toxic multinodular goitre; radioiodine or hemithyroidectomy for a single toxic nodule. Unsuitable with compression, suspected cancer, pregnancy or planned conception within 4 to 6 months, or active thyroid eye disease", claims: ["EN-THY-001"] },
+      { action: "Total thyroidectomy for compression, suspected malignancy or when radioiodine and tablets are unsuitable (lifelong carbimazole is an alternative in nodular disease); lifelong levothyroxine afterwards and after most radioiodine", claims: ["EN-THY-001"] },
     ],
     escalation: [
       { action: "Refer all new thyrotoxicosis to endocrinology; urgently if pregnant, in atrial fibrillation or heart failure, or on amiodarone", claims: ["EN-THY-020"] },
@@ -308,9 +308,10 @@ export const hyperthyroidismThyrotoxicosis: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng145, S.ukGuidance, S.textbook],
   claims: [
     { id: "EN-THY-010", text: "Thyroid hormone synthesis, storage and feedback; causes of thyrotoxicosis with and without increased synthesis; tissue effects of excess thyroid hormone; clinical features including apathetic presentation; cardiac and skeletal complications; features and precipitants of thyroid storm; the mechanism of carbimazole. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "EN-THY-020", text: "TSH with free T4 and T3, TSH receptor antibodies and isotope uptake scanning to establish the cause; ECG and baseline bloods; beta-blocker for symptoms; carbimazole with agranulocytosis advice; conservative management of thyroiditis; radioiodine and surgery as definitive treatment; emergency management of thyroid storm; referral; and the approach to subclinical hyperthyroidism. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "EN-THY-001", text: "TSH first, with free T4 and free T3 if TSH is low; TSH receptor antibodies to confirm Graves disease and technetium scanning if negative; ultrasound only for a palpable nodule; supportive treatment for transient thyroiditis; antithyroid drugs while awaiting specialist care; definitive treatment choices for Graves disease, multinodular and single-nodule disease; full blood count and liver tests before antithyroid drugs but not routinely afterwards; monitoring intervals on antithyroid drugs; stop permanently after agranulocytosis.", source: "nice-ng145", locator: "Recommendations 1.2.8, 1.6.1, 1.6.2, 1.6.5, 1.6.6, 1.6.10 to 1.6.17, 1.6.21, 1.6.24 to 1.6.26, 1.7.9, 1.7.10", review: "unreviewed" },
+    { id: "EN-THY-020", text: "ECG and bone density assessment; beta-blocker choice and anticoagulation in atrial fibrillation; carbimazole sore throat advice; analgesia and steroids in painful thyroiditis; emergency management of thyroid storm; urgent referral criteria; the approach to subclinical hyperthyroidism. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

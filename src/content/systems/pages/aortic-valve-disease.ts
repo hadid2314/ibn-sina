@@ -185,7 +185,7 @@ export const aorticValveDisease: TopicPage = {
       },
     ],
     confirmatory: [
-      { test: "Transthoracic echocardiography", shows: "Confirms the lesion and its cause, grades severity, and measures LV size, ejection fraction and aortic root dimensions. Repeated at intervals in symptomless disease.", node: "echo", claims: ["CV-AV-020"] },
+      { test: "Transthoracic echocardiography", shows: "Confirms the lesion and its cause, grades severity, and measures LV size, ejection fraction and aortic root dimensions. Repeated with clinical review every 6 to 12 months in symptomless severe disease, and every 3 to 5 years can be considered for mild stenosis.", node: "echo", claims: ["CV-AV-001", "CV-AV-020"] },
     ],
     definitive: [
       { test: "Assessment before intervention: coronary angiography or CT, and CT of the aortic root and access vessels if transcatheter implantation is planned", shows: "Coexisting coronary disease and the anatomy that decides between surgery and a transcatheter approach.", node: "stenosis", claims: ["CV-AV-020"] },
@@ -194,18 +194,18 @@ export const aorticValveDisease: TopicPage = {
   management: {
     immediate: [
       { action: "Acute severe aortic regurgitation with pulmonary oedema or shock: resuscitate and refer for emergency surgery; treat the cause (endocarditis, dissection)", claims: ["CV-AV-020"] },
-      { action: "Aortic stenosis with syncope, angina or heart failure: urgent echocardiography and cardiology referral", claims: ["CV-AV-020"] },
+      { action: "Systolic murmur with exertional syncope: urgent (within 2 weeks) specialist assessment including echocardiography; consider the same for angina or breathlessness on minimal exertion or at rest", claims: ["CV-AV-001"] },
     ],
     firstLine: [
-      { action: "Symptomless mild or moderate disease: regular clinical review and echocardiography; ask at each visit about breathlessness, chest pain and syncope", claims: ["CV-AV-020"] },
+      { action: "Refer anyone with moderate or severe disease, or a bicuspid valve of any severity, to a specialist. Symptomless severe disease not yet needing intervention: review with echocardiography every 6 to 12 months; ask at each visit about breathlessness, chest pain and syncope", claims: ["CV-AV-001", "CV-AV-020"] },
       { action: "Treat hypertension and cardiovascular risk; in regurgitation, vasodilators such as ACE inhibitors treat hypertension or heart failure. No medicine slows calcific stenosis", claims: ["CV-AV-020"] },
     ],
     definitive: [
-      { action: "Severe aortic stenosis with symptoms, or with reduced LV ejection fraction: valve replacement, surgical or transcatheter, chosen by a heart team according to age, surgical risk and anatomy", claims: ["CV-AV-020"] },
-      { action: "Severe chronic aortic regurgitation with symptoms, falling ejection fraction or marked LV dilatation: surgical valve replacement or repair, with root replacement if the aorta is dilated", claims: ["CV-AV-020"] },
+      { action: "Severe aortic stenosis with symptoms: offer intervention. Surgery is first line at low or intermediate surgical risk; TAVI (transcatheter aortic valve implantation) for non-bicuspid severe stenosis at high surgical risk or when surgery is unsuitable. Without symptoms, consider intervention if peak jet velocity is above 5 m/s, valve area below 0.6 cm², ejection fraction below 55%, BNP or NT-proBNP above twice normal, or symptoms appear on exercise testing", claims: ["CV-AV-001"] },
+      { action: "Severe chronic aortic regurgitation with symptoms, or without symptoms but ejection fraction below 55% or end-systolic diameter above 50 mm (index above 24 mm/m²): surgical valve replacement or repair, with root replacement if the aorta is dilated", claims: ["CV-AV-001", "CV-AV-020"] },
     ],
     escalation: [
-      { action: "After valve replacement: lifelong anticoagulation with warfarin for a mechanical valve; follow-up for prosthetic valve function and endocarditis", claims: ["CV-AV-020"] },
+      { action: "After valve replacement: lifelong warfarin for a mechanical valve; no anticoagulation after a surgical biological valve unless there is another reason; consider aspirin (clopidogrel if not tolerated) after TAVI; follow-up for prosthetic valve function and endocarditis", claims: ["CV-AV-001", "CV-AV-020"] },
       { action: "Where intervention is not possible: heart failure treatment with careful use of diuretics and vasodilators, and palliative care planning", claims: ["CV-AV-020"] },
     ],
   },
@@ -315,9 +315,10 @@ export const aorticValveDisease: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng208, S.ukGuidance, S.textbook],
   claims: [
     { id: "CV-AV-010", text: "Causes of aortic stenosis and regurgitation, pressure and volume overload, concentric and eccentric hypertrophy, the mechanisms of angina, syncope and breathlessness, physical signs of both lesions, echocardiographic criteria for severe stenosis, the difference between acute and chronic regurgitation, and the failure of statins to slow stenosis. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "CV-AV-020", text: "Echocardiography to confirm, grade and follow valve disease; assessment before intervention; surveillance of symptomless disease; blood pressure and heart failure treatment; valve replacement for symptomatic severe stenosis or regurgitation or for falling left ventricular function, with surgical or transcatheter routes chosen by a heart team; emergency surgery for acute regurgitation; anticoagulation for mechanical valves. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "CV-AV-001", text: "Echocardiography referral and urgent (2 week) specialist assessment criteria; specialist referral for moderate or severe disease or any bicuspid valve; intervention for symptomatic severe disease; intervention criteria in asymptomatic severe aortic stenosis and regurgitation; surgery first line at low or intermediate risk, TAVI at high risk; review every 6 to 12 months in asymptomatic severe disease and 3 to 5 yearly echo for mild stenosis; no anticoagulation after biological valves without another reason; aspirin or clopidogrel after TAVI.", source: "nice-ng208", locator: "Recommendations 1.1.2 to 1.1.5, 1.3.1 to 1.3.6, 1.4.1, 1.4.2, 1.5.3, 1.5.4, 1.7.1, 1.7.2", review: "unreviewed" },
+    { id: "CV-AV-020", text: "Pre-intervention coronary and CT assessment; emergency surgery for acute severe aortic regurgitation; blood pressure treatment and vasodilators in regurgitation; root replacement for a dilated aorta; warfarin for mechanical valves; palliative heart failure care. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

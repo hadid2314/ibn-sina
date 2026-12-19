@@ -159,17 +159,17 @@ export const transientIschaemicAttacksTia: TopicPage = {
       { test: "ECG, full blood count, renal function, lipids, HbA1c", shows: "AF and modifiable vascular risk.", node: "tests", claims: ["NEU-TIA-020"] },
     ],
     confirmatory: [
-      { test: "Brain imaging chosen by the specialist, with diffusion-weighted MRI preferred", shows: "Whether infarction has occurred and in which territory, and alternative diagnoses. CT is not done routinely unless a different diagnosis that CT could show is suspected, or the person is on an anticoagulant.", node: "tests", claims: ["NEU-TIA-020"] },
+      { test: "Brain imaging chosen by the specialist, with diffusion-weighted MRI preferred", shows: "Whether infarction has occurred and in which territory, and alternative diagnoses. CT is not done routinely unless a different diagnosis that CT could show is suspected, or the person is on an anticoagulant.", node: "tests", claims: ["NEU-TIA-001"] },
     ],
     definitive: [
-      { test: "Urgent carotid imaging (duplex ultrasound, CT or MR angiography) in anyone who would be a candidate for surgery", shows: "Significant stenosis on the symptomatic side, which is an indication for endarterectomy.", node: "source", claims: ["NEU-TIA-020"] },
+      { test: "Urgent carotid imaging (duplex ultrasound, CT or MR angiography) in anyone who would be a candidate for surgery", shows: "Significant stenosis on the symptomatic side, which is an indication for endarterectomy.", node: "source", claims: ["NEU-TIA-001"] },
       { test: "Prolonged rhythm monitoring and echocardiography where a cardiac source is suspected", shows: "Paroxysmal AF or structural heart disease.", node: "source", claims: ["NEU-TIA-020"] },
     ],
   },
   management: {
     immediate: [
-      { action: "Aspirin 300 mg immediately unless contraindicated; if the person takes an anticoagulant or has a bleeding disorder, arrange urgent assessment and imaging to exclude haemorrhage instead", claims: ["NEU-TIA-020"] },
-      { action: "Refer for specialist assessment and investigation within 24 hours of symptom onset (within a week if the event was more than a week ago)", claims: ["NEU-TIA-020"] },
+      { action: "Aspirin 300 mg immediately unless contraindicated; if the person takes an anticoagulant or has a bleeding disorder, arrange urgent assessment and imaging to exclude haemorrhage instead", claims: ["NEU-TIA-001", "NEU-TIA-020"] },
+      { action: "Refer for specialist assessment and investigation within 24 hours of symptom onset (within a week if the event was more than a week ago)", claims: ["NEU-TIA-001", "NEU-TIA-020"] },
       { action: "Advise to call 999 if symptoms return, and not to drive until seen", claims: ["NEU-TIA-020"] },
     ],
     firstLine: [
@@ -178,7 +178,7 @@ export const transientIschaemicAttacksTia: TopicPage = {
     ],
     definitive: [
       { action: "AF or another cardioembolic source: anticoagulation, started promptly once haemorrhage has been excluded, in place of long-term antiplatelet treatment", claims: ["NEU-TIA-020"] },
-      { action: "Significant symptomatic carotid stenosis: urgent carotid endarterectomy", claims: ["NEU-TIA-020"] },
+      { action: "Significant symptomatic carotid stenosis: urgent carotid endarterectomy", claims: ["NEU-TIA-001"] },
     ],
     escalation: [
       { action: "Recurrent (crescendo) TIAs or any persisting deficit: emergency admission to a stroke unit", claims: ["NEU-TIA-020"] },
@@ -291,9 +291,10 @@ export const transientIschaemicAttacksTia: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng128, S.ukGuidance, S.textbook],
   claims: [
     { id: "NEU-TIA-010", text: "Arterial supply of brain and retina, embolic and haemodynamic mechanisms of transient ischaemia, flow thresholds for electrical failure and infarction, clinical features by territory including amaurosis fugax, mimics, time-based and tissue-based definitions, and the early risk of stroke after TIA. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "NEU-TIA-001", text: "Suspected TIA: offer aspirin 300 mg daily started immediately unless contraindicated; refer immediately for specialist assessment within 24 hours of symptom onset; do not use scoring systems such as ABCD2 to decide urgency; secondary prevention as soon as the diagnosis is confirmed. Do not offer CT unless an alternative diagnosis CT could detect is suspected; after specialist assessment consider same-day MRI with diffusion-weighted and blood-sensitive sequences. Urgent carotid imaging for candidates for endarterectomy; urgent endarterectomy for symptomatic stenosis of 50 to 99% (NASCET) or 70 to 99% (ECST), with best medical treatment.", source: "nice-ng128", locator: "Recommendations 1.1.4 to 1.1.7, 1.2.1 to 1.2.5", review: "unreviewed" },
     { id: "NEU-TIA-020", text: "Immediate aspirin 300 mg; specialist assessment within 24 hours without triage by risk score; urgent imaging to exclude haemorrhage in people on anticoagulants; MRI as preferred brain imaging; carotid imaging and endarterectomy for significant symptomatic stenosis; dual then single antiplatelet treatment with clopidogrel 75 mg; statin and blood pressure control; anticoagulation for atrial fibrillation; admission for crescendo TIA; one month off driving (DVLA rules not checked). Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

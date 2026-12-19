@@ -164,7 +164,7 @@ export const anaphylaxisPresentation: TopicPage = {
       { text: "Cardiac arrest", node: "arrest", presents: ["cardiorespiratory-arrest"] },
     ],
     labs: [
-      { text: "Raised mast cell tryptase compared with baseline", node: "tryptase", claims: ["GMP-ANA-020"] },
+      { text: "Raised mast cell tryptase compared with baseline", node: "tryptase", claims: ["GMP-ANA-002"] },
       { text: "Arterial blood gas: hypoxaemia, lactate rise in shock", node: "circulation" },
     ],
   },
@@ -179,7 +179,7 @@ export const anaphylaxisPresentation: TopicPage = {
         node: "abc",
         claims: ["GMP-ANA-020"],
       },
-      { test: "Timed mast cell tryptase: as soon as feasible after treatment starts, again a few hours later, and a baseline at follow-up", shows: "A rise above baseline supports anaphylaxis and helps the allergy clinic later.", node: "tryptase", claims: ["GMP-ANA-020"] },
+      { test: "Timed mast cell tryptase: as soon as possible after treatment starts, again ideally 1 to 2 hours (no later than 4 hours) after onset, and a baseline at follow-up", shows: "A rise above baseline supports anaphylaxis and helps the allergy clinic later.", node: "tryptase", claims: ["GMP-ANA-002"] },
     ],
     confirmatory: [
       { test: "Careful record of the exposure, timing, treatment given and response", shows: "Identifies the likely trigger and severity for the allergy specialist.", node: "release", claims: ["GMP-ANA-020"] },
@@ -191,20 +191,20 @@ export const anaphylaxisPresentation: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Call for help, remove the trigger if possible (stop infusion), and lie the patient flat with legs raised; sit them up only if breathing is easier and blood pressure allows; never stand them", claims: ["GMP-ANA-020"] },
-      { action: "Intramuscular adrenaline into the anterolateral thigh: adult and child over 12 years 500 micrograms (0.5 mL of 1 mg/mL); child 6 to 12 years 300 micrograms; child 6 months to 6 years 150 micrograms; under 6 months 100 to 150 micrograms", claims: ["GMP-ANA-020"] },
-      { action: "Repeat IM adrenaline after 5 minutes if not improving; give high-flow oxygen and an intravenous crystalloid fluid bolus; start CPR if cardiac arrest", claims: ["GMP-ANA-020"] },
+      { action: "Call for help, remove the trigger if possible (stop infusion), and lie the patient flat (legs raised or not); sitting may make breathing easier; on the left side if pregnant; never stand them", claims: ["GMP-ANA-001"] },
+      { action: "Intramuscular adrenaline into the anterolateral thigh: adult and child over 12 years 500 micrograms (0.5 mL of 1 mg/mL); child 6 to 12 years 300 micrograms; child 6 months to 6 years 150 micrograms; under 6 months 100 to 150 micrograms", claims: ["GMP-ANA-001"] },
+      { action: "Repeat IM adrenaline after 5 minutes if not improving; give high-flow oxygen and an intravenous crystalloid fluid bolus; start CPR if cardiac arrest", claims: ["GMP-ANA-001", "GMP-ANA-020"] },
     ],
     firstLine: [
       { action: "After stabilisation: non-sedating oral antihistamine for skin symptoms; corticosteroids are no longer routine emergency treatment; inhaled bronchodilator for persisting wheeze", claims: ["GMP-ANA-020"] },
-      { action: "Observe after resolution, for a period set by severity and response, because of the risk of a biphasic reaction", claims: ["GMP-ANA-020"] },
+      { action: "Observe after resolution because of the risk of a biphasic reaction: from 2 hours (one prompt dose, full response) to at least 6 hours (2 doses) or at least 12 hours (more than 2 doses, severe breathing problems, out-of-hours)", claims: ["GMP-ANA-002"] },
     ],
     definitive: [
-      { action: "Before discharge: two adrenaline auto-injectors with training, written emergency plan, avoidance advice and referral to a specialist allergy service", claims: ["GMP-ANA-020"] },
+      { action: "Before discharge: two adrenaline auto-injectors with training, written emergency plan, avoidance advice and referral to a specialist allergy service", claims: ["GMP-ANA-002"] },
       { action: "Venom immunotherapy is considered by specialists after anaphylaxis to wasp or bee stings", claims: ["GMP-ANA-020"] },
     ],
     escalation: [
-      { action: "Refractory anaphylaxis (no improvement after two IM doses): critical care support for an adrenaline infusion and further fluid", claims: ["GMP-ANA-020"] },
+      { action: "Refractory anaphylaxis (no improvement after two IM doses): critical care support for an adrenaline infusion and further fluid", claims: ["GMP-ANA-001", "GMP-ANA-020"] },
       { action: "Airway swelling or stridor: immediate senior anaesthetic help for a difficult airway", claims: ["GMP-ANA-020"] },
       { action: "On a beta-blocker and not responding: specialist advice on glucagon", claims: ["GMP-ANA-020"] },
     ],
@@ -316,9 +316,11 @@ export const anaphylaxisPresentation: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.rcukAnaphylaxis, S.ng258, S.ukGuidance, S.textbook],
   claims: [
     { id: "GMP-ANA-010", text: "Mast cell mediators and systemic release in anaphylaxis; mechanisms of upper airway oedema, bronchospasm, vasodilatation and capillary leak; the empty ventricle and upright posture; skin features and their absence; tryptase kinetics; biphasic reactions; and hypotheses for cofactor-dependent anaphylaxis. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "GMP-ANA-020", text: "Clinical recognition of anaphylaxis by sudden ABC problems; positioning; intramuscular adrenaline doses by age (500, 300, 150 and 100 to 150 micrograms) repeated after 5 minutes; oxygen and intravenous fluid; refractory anaphylaxis and adrenaline infusion; antihistamine after stabilisation and corticosteroids no longer routine; timed tryptase; observation for biphasic reactions; two auto-injectors, training and allergy referral; venom immunotherapy; glucagon with beta-blockade. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "GMP-ANA-001", text: "Recognition by sudden airway, breathing or circulation problems usually with skin changes; call for help, remove trigger, lie flat (sit if breathing easier, left side if pregnant); IM adrenaline 1 mg/mL into the anterolateral thigh: over 12 years 500 micrograms, 6 to 12 years 300, 6 months to 6 years 150, under 6 months 100 to 150; airway, high-flow oxygen, pulse oximetry, ECG and BP monitoring; repeat IM adrenaline after 5 minutes and give a crystalloid bolus (adults 500 to 1,000 mL, children 10 mL/kg); refractory algorithm if no improvement after two doses; IV adrenaline only by experienced specialists.", source: "rcuk-anaphylaxis-2021", locator: "Anaphylaxis algorithm 2021 (one-page algorithm and its footnotes 1 to 3)", review: "unreviewed" },
+    { id: "GMP-ANA-002", text: "Tryptase: first sample as soon as possible after emergency treatment starts, second ideally 1 to 2 hours (no later than 4 hours) from onset in people 16 and over, considered in under 16s for venom, drug or idiopathic causes; baseline at allergy follow-up. Observation: consider discharge 2 hours after resolution if a single prompt IM dose worked fully and two in-date auto-injectors are held; at least 6 hours if 2 doses were needed or previous biphasic reaction; at least 12 hours if more than 2 doses, severe asthma or severe respiratory compromise, continuing absorption, out-of-hours presentation or poor access to care. Discharge with information, a brand-specific auto-injector demonstration and 2 in-date auto-injectors (unless an easily avoided drug was the cause); referral to a specialist allergy service.", source: "nice-ng258", locator: "Recommendations 1.1.4 to 1.1.10, 1.1.14 to 1.1.16", review: "unreviewed" },
+    { id: "GMP-ANA-020", text: "Antihistamines and corticosteroids, inhaled bronchodilators, adrenaline infusion and critical care details for refractory anaphylaxis, airway expertise, glucagon with beta-blockers, specialist allergy testing and venom immunotherapy. Not in the parts of the Resuscitation Council UK algorithm or NICE NG258 that were read; not yet checked.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
