@@ -184,7 +184,7 @@ export const behaviouralDifficultiesInChildhood: TopicPage = {
           student: "Onset, duration, settings, triggers and impact; development and learning; sleep; family, school and peer relationships; adverse experiences and safeguarding concerns.",
         },
         node: "info",
-        claims: ["PDP-BEH-020"],
+        claims: ["PDP-BEH-001", "PDP-BEH-020"],
       },
       { test: "Examination including growth, hearing and vision", shows: "Sensory impairment, dysmorphic features, signs of neglect or injury.", node: "medical", claims: ["PDP-BEH-020"] },
     ],
@@ -200,7 +200,7 @@ export const behaviouralDifficultiesInChildhood: TopicPage = {
       { action: "If there is any concern about abuse, neglect or risk of harm, follow local safeguarding procedures and discuss with the safeguarding lead the same day", claims: ["PDP-BEH-020"] },
     ],
     firstLine: [
-      { action: "Offer a group parent training programme for conduct problems, with consistent routines, praise for positive behaviour and calm, predictable consequences", claims: ["PDP-BEH-020"] },
+      { action: "Offer a group parent training programme for conduct problems, with consistent routines, praise for positive behaviour and calm, predictable consequences", claims: ["PDP-BEH-001", "PDP-BEH-020"] },
       { action: "Work with school: special educational needs support, adjustments and a shared plan", claims: ["PDP-BEH-020"] },
     ],
     definitive: [
@@ -208,7 +208,7 @@ export const behaviouralDifficultiesInChildhood: TopicPage = {
       { action: "Correct medical and sensory contributors (hearing aids, glasses, management of sleep problems)", claims: ["PDP-BEH-020"] },
     ],
     escalation: [
-      { action: "Refer to CAMHS for severe or persistent problems, risk to self or others, or suspected neurodevelopmental or mental health disorder", claims: ["PDP-BEH-020"] },
+      { action: "Refer to CAMHS for severe or persistent problems, risk to self or others, or suspected neurodevelopmental or mental health disorder", claims: ["PDP-BEH-001", "PDP-BEH-020"] },
       { action: "Involve children's social care and early help services when family stress, domestic abuse or neglect is part of the picture", claims: ["PDP-BEH-020"] },
     ],
   },
@@ -318,9 +318,10 @@ export const behaviouralDifficultiesInChildhood: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksConduct, S.ukGuidance, S.textbook],
   claims: [
     { id: "PDP-BEH-010", text: "Development of self-regulation; the biopsychosocial model of childhood behaviour problems; features of ADHD, autism, learning difficulties, oppositional defiant and conduct disorders; effects of adversity, trauma and coercive parenting cycles; medical and sensory causes including hearing loss, sleep problems and absence seizures; consequences of persistent conduct problems; and debate about rising diagnosis rates. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "PDP-BEH-001", text: "Conduct disorders (oppositional defiant disorder and conduct dissocial disorder) are persistent behavioural problems across settings, usually diagnosed over 3 years of age (early onset before 10, adolescent onset after). Suspect them, once maltreatment is not considered likely, when antisocial behaviour is persistent and marked; assess symptoms across settings, impact, family situation, medical history and mental health. Refer to CAMHS if there is a coexisting mental health problem, a neurodevelopmental condition (especially ADHD or autism), a learning disability or difficulty, or substance misuse; otherwise refer directly for parent training, a child-focused programme or a multimodal intervention depending on age.", source: "nice-cks-conduct-disorders-in-children-young-people", locator: "Summary", review: "unreviewed" },
     { id: "PDP-BEH-020", text: "Assessment with history from parents, child and school, examination including growth, hearing and vision, and specialist assessment with rating scales; targeted tests such as sleep study or EEG when indicated; safeguarding procedures and discussion with the safeguarding lead when abuse or neglect is suspected; parent training programmes as first-line management of conduct problems; school support; specialist treatment of ADHD including medication after diagnosis; correction of sensory and medical contributors; and referral to CAMHS, children's social care and early help. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

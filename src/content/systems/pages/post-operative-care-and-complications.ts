@@ -190,7 +190,7 @@ export const postOperativeCareAndComplications: TopicPage = {
       { action: "Bleeding: apply pressure where possible, resuscitate with blood products, correct coagulopathy and call the surgical team", claims: ["OTP-PSC-020"] },
     ],
     firstLine: [
-      { action: "Routine care: early warning score observations, multimodal analgesia, fluid balance and early oral intake, early mobilisation, chest physiotherapy and VTE prophylaxis", claims: ["OTP-PSC-020"] },
+      { action: "Routine care: early warning score observations, multimodal analgesia, fluid balance and early oral intake, early mobilisation, chest physiotherapy and VTE prophylaxis", claims: ["OTP-PSC-001", "OTP-PSC-020"] },
       { action: "Oliguria: check and flush or insert a catheter, assess volume status, give a fluid challenge if hypovolaemic, stop nephrotoxic drugs", claims: ["OTP-PSC-020"] },
     ],
     definitive: [
@@ -307,9 +307,10 @@ export const postOperativeCareAndComplications: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng89, S.ukGuidance, S.textbook],
   claims: [
     { id: "OTP-PSC-010", text: "Physiology of the post-operative stress response; time course of complications (primary, reactionary and secondary haemorrhage; atelectasis and pneumonia; wound, urinary, line and intra-abdominal infection; anastomotic leak typically days 3 to 7; ileus; urinary retention; AKI; delirium; DVT and PE from Virchow's triad; dehiscence, hernia and adhesions); causes of post-operative fever; oliguria threshold of about 0.5 mL/kg/h; failure to rescue; and the debated role of atelectasis in early fever. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "OTP-PSC-001", text: "Assess every surgical and trauma patient for VTE and bleeding risk on admission or by the first consultant review with a published tool, and reassess at consultant review or if the condition changes; start pharmacological prophylaxis within 14 hours of the decision to admit when used. Abdominal surgery at increased risk: mechanical prophylaxis (anti-embolism stockings or intermittent pneumatic compression) from admission until mobility returns, plus LMWH or fondaparinux for at least 7 days if VTE risk outweighs bleeding risk; consider extending to 28 days after major abdominal cancer surgery. No anti-embolism stockings in peripheral arterial disease, peripheral neuropathy, fragile skin, severe leg oedema or poor fit.", source: "nice-ng89", locator: "Recommendations 1.1.5 to 1.1.8, 1.3.1 and 1.14.1 to 1.14.4", review: "unreviewed" },
     { id: "OTP-PSC-020", text: "Post-operative care and response to complications: early warning score observations, multimodal analgesia, fluid balance and early feeding, mobilisation, physiotherapy, VTE prophylaxis; ABCDE and sepsis pathway; bleeding management with blood products and coagulopathy correction; investigations (blood count, renal function, CRP trend, clotting, lactate, cultures, chest radiograph, urine and wound cultures, CT with contrast for leak or collection, CT pulmonary angiography or leg ultrasound for VTE); oliguria approach starting with the catheter and bladder; source control and return to theatre; ileus and delirium care; immediate decompression of a neck haematoma after thyroid surgery; senior and critical care escalation. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

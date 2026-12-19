@@ -189,19 +189,19 @@ export const elderAbuse: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Treat injuries and medical problems, and keep the person safe; call the police if there is immediate danger or a crime", claims: ["OTP-EAB-020"] },
+      { action: "Treat injuries and medical problems, and keep the person safe; call the police if there is immediate danger or a crime", claims: ["OTP-EAB-001"] },
     ],
     firstLine: [
       { action: "Speak to the person alone, ask what they want, and assess capacity for the specific decisions involved", claims: ["OTP-EAB-020"] },
-      { action: "Document accurately with a body map, and discuss with the safeguarding lead", claims: ["OTP-EAB-020"] },
+      { action: "Document accurately with a body map, and discuss with the safeguarding lead", claims: ["OTP-EAB-001", "OTP-EAB-020"] },
     ],
     definitive: [
-      { action: "Raise a safeguarding concern with the local authority adult safeguarding team; contribute to the enquiry and protection plan", claims: ["OTP-EAB-020"] },
+      { action: "Raise a safeguarding concern with the local authority adult safeguarding team; contribute to the enquiry and protection plan", claims: ["OTP-EAB-001", "OTP-EAB-020"] },
       { action: "Address carer strain, care package, nutrition, pressure care and medicines as part of the plan", claims: ["OTP-EAB-020"] },
     ],
     escalation: [
       { action: "Person lacks capacity: act in their best interests, consider an independent advocate, and check any power of attorney is being used properly", claims: ["OTP-EAB-020"] },
-      { action: "Concern about a care home or other residents: raise it so the wider service can be reviewed", claims: ["OTP-EAB-020"] },
+      { action: "Concern about a care home or other residents: raise it so the wider service can be reviewed", claims: ["OTP-EAB-001"] },
     ],
   },
   reasoning: [
@@ -311,9 +311,10 @@ export const elderAbuse: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksSafeAdultsCH, S.ukGuidance, S.textbook],
   claims: [
     { id: "OTP-EAB-010", text: "Categories of adult abuse and neglect in older people; risk factors including dependency, dementia, isolation and carer stress; clinical clues such as patterned bruising, pressure ulcers, malnutrition, dehydration and medicine misuse; mimics such as falls, anticoagulants and senile purpura; consequences of unrecognised abuse; and uncertainty about prevalence. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "OTP-EAB-001", text: "The local authority is the lead agency for adult safeguarding and should be notified whenever abuse or neglect is suspected. Abuse may be physical, sexual, psychological, financial or material, discriminatory, domestic, neglect or omission, or organisational. If the person is in immediate danger, call 999, give medical care and stay with them; if a crime is suspected and the person cannot or will not report it (for example through coercion or lack of capacity), report it to the police yourself. Suspected individual abuse: once safe, gather information and report to a senior colleague and the safeguarding lead as soon as practical. Suspected organisational abuse: make a safeguarding referral to the local authority.", source: "nice-cks-safeguarding-adults-in-care-homes", locator: "Summary (care home setting)", review: "unreviewed" },
     { id: "OTP-EAB-020", text: "Bloods to exclude mimics and show dehydration and malnutrition; imaging and medicine review; speaking to the person alone; decision-specific capacity assessment and best-interests decisions; documentation with a body map; discussion with the safeguarding lead; raising a concern with the local authority, which decides on a safeguarding enquiry for adults with care and support needs who cannot protect themselves; police involvement for crime or immediate danger; advocacy and checking power of attorney; respecting informed choices of capacitous adults; and review of care settings when others may be at risk. Not yet checked against NICE or other UK guidance or legislation.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

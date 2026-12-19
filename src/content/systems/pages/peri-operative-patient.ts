@@ -114,7 +114,7 @@ export const periOperativePatient: TopicPage = {
       ],
       why: {
         beginner: "Blood tests and a heart tracing are chosen according to the person's health and the size of the operation.",
-        student: "Blood count (anaemia), renal function and electrolytes (drugs, contrast, fluids), HbA1c in diabetes, clotting if on anticoagulants or liver disease, ECG for cardiac disease or older age with major surgery, group and save or crossmatch by bleeding risk, pregnancy test where relevant, sickle cell screen if at risk.",
+        student: "Blood count (anaemia), renal function and electrolytes (drugs, contrast, fluids), HbA1c in diabetes, clotting if on anticoagulants or liver disease, ECG for cardiac disease or older age with major surgery, group and save or crossmatch by bleeding risk, pregnancy test where relevant, ask about sickle cell disease in the person and family rather than testing routinely; HbA1c only if not tested in the last 3 months.",
       },
       claims: ["OTP-POP-020"],
     },
@@ -155,7 +155,7 @@ export const periOperativePatient: TopicPage = {
     ],
     labs: [
       { text: "Anaemia, abnormal renal function or electrolytes", node: "tests", presents: ["anaemia-presentation"] },
-      { text: "Raised HbA1c in diabetes", node: "tests", claims: ["OTP-POP-020"] },
+      { text: "Raised HbA1c in diabetes", node: "tests", claims: ["OTP-POP-001"] },
       { text: "Arrhythmia or ischaemic changes on ECG", node: "tests", presents: ["palpitations"] },
     ],
   },
@@ -168,12 +168,12 @@ export const periOperativePatient: TopicPage = {
           student: "Functional capacity, comorbidity, anaesthetic history, medicines and allergies; identifies patients who need anaesthetic review or further tests.",
         },
         node: "fitness",
-        claims: ["OTP-POP-020"],
+        claims: ["OTP-POP-001", "OTP-POP-020"],
       },
-      { test: "Tests chosen by comorbidity and operation size: blood count, renal function, HbA1c, ECG, clotting, group and save, pregnancy test", shows: "Anaemia, renal impairment, poor glycaemic control, arrhythmia or ischaemia, coagulopathy; blood availability.", node: "tests", claims: ["OTP-POP-020"] },
+      { test: "Tests chosen by comorbidity and operation size: blood count, renal function, HbA1c, ECG, clotting, group and save, pregnancy test", shows: "Anaemia, renal impairment, poor glycaemic control, arrhythmia or ischaemia, coagulopathy; blood availability.", node: "tests", claims: ["OTP-POP-001", "OTP-POP-020"] },
     ],
     confirmatory: [
-      { test: "Echocardiography if a significant murmur or suspected heart failure", shows: "Valve disease (especially aortic stenosis) and ventricular function.", node: "limited", claims: ["OTP-POP-020"] },
+      { test: "Resting echocardiography only for a murmur with any cardiac symptom, or signs or symptoms of heart failure, after an ECG discussed with an anaesthetist", shows: "Valve disease (especially aortic stenosis) and ventricular function.", node: "limited", claims: ["OTP-POP-001"] },
       { test: "Haematinics for anaemia", shows: "Iron deficiency that can be corrected before elective surgery.", node: "optimise", claims: ["OTP-POP-020"] },
     ],
     definitive: [
@@ -190,7 +190,7 @@ export const periOperativePatient: TopicPage = {
       { action: "Write a peri-operative medicine plan: anticoagulant and antiplatelet stopping and restarting (with bridging only when indicated), SGLT2 inhibitors withheld, diabetes regimen adjusted, steroid cover for long-term steroid users", claims: ["OTP-POP-020"] },
     ],
     definitive: [
-      { action: "VTE risk assessment with mechanical and pharmacological prophylaxis according to risk and bleeding risk", claims: ["OTP-POP-020"] },
+      { action: "VTE risk assessment with mechanical and pharmacological prophylaxis according to risk and bleeding risk", claims: ["OTP-POP-002", "OTP-POP-020"] },
       { action: "Informed consent: procedure, benefits, alternatives (including no operation), material risks, and the patient's own priorities; assess capacity", claims: ["OTP-POP-020"] },
       { action: "Enhanced recovery: shorter fasting, carbohydrate loading where appropriate, early feeding and mobilisation, multimodal analgesia", claims: ["OTP-POP-020"] },
     ],
@@ -305,9 +305,11 @@ export const periOperativePatient: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng89, S.ng45, S.ukGuidance, S.textbook],
   claims: [
     { id: "OTP-POP-010", text: "The surgical stress response and effects of anaesthesia; cardiorespiratory reserve and functional capacity; reversible risk factors (anaemia, diabetes, hypertension, smoking, nutrition, frailty); hypothalamic-pituitary-adrenal suppression by long-term steroids; SGLT2 inhibitor-associated ketoacidosis; aortic stenosis and anaesthesia; peri-operative complications; and evidence on prehabilitation. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "OTP-POP-020", text: "Pre-operative assessment: history, airway, ASA grading, tests tailored to comorbidity and operation size (blood count, renal function, HbA1c, ECG, clotting, group and save, pregnancy and sickle screening), echocardiography for murmurs, cardiopulmonary exercise testing for major surgery; optimisation of anaemia, glycaemia, blood pressure, smoking and nutrition; medicine plans for anticoagulants, antiplatelets, SGLT2 inhibitors, diabetes drugs and steroid cover; VTE risk assessment and prophylaxis; fasting; informed consent and capacity; enhanced recovery; emergency surgery pathway; specialist escalation. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "OTP-POP-001", text: "Routine preoperative tests for elective surgery depend on surgery grade and ASA grade. Do not routinely offer chest X-ray, urine dipstick, resting echocardiography, sickle cell testing or HbA1c in people without diabetes; ask on the day of surgery whether a woman could be pregnant and test with consent if in doubt; offer HbA1c in diabetes if not done in the last 3 months. Major or complex surgery: full blood count for all; kidney function for ASA 2 and above (consider in ASA 1 at risk of AKI); ECG for ASA 2 and above (consider over 65 in ASA 1). Intermediate surgery: kidney function and ECG for ASA 3 or 4. Consider resting echocardiography for a murmur with any cardiac symptom or for signs of heart failure, after an ECG discussed with an anaesthetist.", source: "nice-ng45", locator: "Recommendations 1.3 to 1.9 and tables 1 to 3", review: "unreviewed" },
+    { id: "OTP-POP-002", text: "Assess every surgical and trauma patient for VTE and bleeding risk on admission or by the first consultant review with a published tool, and reassess at consultant review or if the condition changes; start pharmacological prophylaxis within 14 hours of the decision to admit when used. Abdominal surgery at increased risk: mechanical prophylaxis (anti-embolism stockings or intermittent pneumatic compression) from admission until mobility returns, plus LMWH or fondaparinux for at least 7 days if VTE risk outweighs bleeding risk; consider extending to 28 days after major abdominal cancer surgery. No anti-embolism stockings in peripheral arterial disease, peripheral neuropathy, fragile skin, severe leg oedema or poor fit.", source: "nice-ng89", locator: "Recommendations 1.1.5 to 1.1.8, 1.3.1 and 1.14.1 to 1.14.4", review: "unreviewed" },
+    { id: "OTP-POP-020", text: "Pre-operative assessment: history, airway, ASA grading, tests tailored to comorbidity and operation size (blood count, renal function, HbA1c, ECG, clotting, group and save, pregnancy status), echocardiography for murmurs, cardiopulmonary exercise testing for major surgery; optimisation of anaemia, glycaemia, blood pressure, smoking and nutrition; medicine plans for anticoagulants, antiplatelets, SGLT2 inhibitors, diabetes drugs and steroid cover; VTE risk assessment and prophylaxis; fasting; informed consent and capacity; enhanced recovery; emergency surgery pathway; specialist escalation. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
