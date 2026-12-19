@@ -1317,7 +1317,7 @@
   .ex .sys-head > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.1rem 0.9rem; }
   .ex .sys-hero h1 { font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.25rem); line-height: 1.1; max-width: none; margin: 0; }
   .ex .sys-hero .lede { font-size: 1rem; margin: 0; max-width: none; color: var(--ink-2); }
-  .ex .sys-hero .meta { margin-top: 0; font-size: 0.8rem; }
+  .ex .sys-hero .meta { margin-top: 0; font-size: 0.875rem; }
   .ex .sys-hero + .controls .wrap { padding-block: 0.45rem; }
   .ex .grid-section:has(#h-conditions) { padding-top: 0.75rem; }
   .ex :is(#h-conditions, #h-presentations) { font-size: clamp(1.35rem, 1.15rem + 0.7vw, 1.75rem); }
@@ -1358,3 +1358,11 @@
 .ex .legal .crumbs span[aria-current] { color: var(--ink); font-weight: 700; }
 .ex .site-foot .foot-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.25rem 1.25rem; margin-top: 0.75rem; }
 .ex .site-foot .foot-links a { display: inline-flex; align-items: center; min-height: 44px; }
+/* Phones and tablets (2026-12-19): touch needs bigger targets than a mouse.
+   Breadcrumb links and the Beginner / Student / Advanced switch get a 44 px tall tap area;
+   the text itself stays the same size, so the layout barely moves. */
+@media (pointer: coarse) {
+  .ex .crumbs { align-items: center; row-gap: 0; }
+  .ex .crumbs a { display: inline-flex; align-items: center; min-height: 44px; }
+  .ex .level-switch button { min-height: 44px; }
+}
