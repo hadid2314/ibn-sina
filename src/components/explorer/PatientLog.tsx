@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useId, useMemo, useState } from "react";
 import { allEntries, getMlaEntry, hrefFor, mlaName } from "@/content/mla";
-import { breakdown, type Reading } from "@/lib/logParse";
+import { breakdown, type Finding, type Reading } from "@/lib/logParse";
 import { identifierWarnings, useToday, type LogEntry } from "@/lib/useLocal";
 
 const settings = ["Ward", "Clinic", "GP surgery", "Emergency department", "Theatre or endoscopy", "Other"];
@@ -65,22 +65,61 @@ function AddTag({ onAdd }: { onAdd: (slug: string) => void }) {
   );
 }
 
-function Readings({ title, items }: { title: string; items: Reading[] }) {
+const FLAG_TEXT: Record<string, string> = { high: "High", low: "Low", abnormal: "Abnormal", positive: "Positive" };
+const readingText = (r: { label: string; value: string; flag?: string }) => `${r.label} ${r.value}${r.flag && FLAG_TEXT[r.flag] ? ` (${FLAG_TEXT[r.flag].toLowerCase()})` : ""}`;
+
+function Readings({ title, items, hideEmpty }: { title: string; items: Reading[]; hideEmpty?: boolean }) {
+  if (hideEmpty && !items.length) return null;
   return (
     <div className="bd-group">
-      <h4>{title}</h4>
+      <h3 className="bd-h">{title}</h3>
       {items.length ? (
         <dl>
           {items.map((r) => (
             <div key={r.label}>
               <dt>{r.label}</dt>
-              <dd className="num">{r.value}</dd>
+              <dd className="num">
+                {r.value}
+                {r.flag && (
+                  <span className={`flag ${r.flag}`} title={r.range ? `Typical range: ${r.range}` : undefined}>
+                    {FLAG_TEXT[r.flag]}
+                  </span>
+                )}
+              </dd>
             </div>
           ))}
         </dl>
       ) : (
         <p className="level-hint">None found yet.</p>
       )}
+    </div>
+  );
+}
+
+function Findings({ items }: { items: Finding[] }) {
+  if (!items.length) return null;
+  return (
+    <div className="bd-group">
+      <h3 className="bd-h">Findings</h3>
+      <ul className="bd-list">
+        {items.map((f) => (
+          <li key={f.label} title={f.because}>
+            {f.label}
+            {f.status === "suspected" ? " (query)" : ""} <span className="level-hint">{f.group}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function Words({ title, items, hint }: { title: string; items: string[]; hint?: string }) {
+  if (!items.length) return null;
+  return (
+    <div className="bd-group">
+      <h3 className="bd-h">{title}</h3>
+      <p className="bd-words">{items.join(", ")}</p>
+      {hint && <p className="level-hint">{hint}</p>}
     </div>
   );
 }
@@ -109,7 +148,10 @@ export function LogForm({
   const parsed = useMemo(() => breakdown(noticed), [noticed]);
   const picked = useMemo(() => {
     const slugs = [...parsed.suggestions.map((x) => x.slug), ...added].filter((s, i, a) => a.indexOf(s) === i && !removed.includes(s));
-    return slugs.map((slug) => ({ slug, kind: getMlaEntry(slug)?.kind ?? "condition", because: parsed.suggestions.find((x) => x.slug === slug)?.because }));
+    return slugs.map((slug) => {
+      const s = parsed.suggestions.find((x) => x.slug === slug);
+      return { slug, kind: getMlaEntry(slug)?.kind ?? "condition", because: s?.because, status: s?.status, detail: s?.detail };
+    });
   }, [parsed, added, removed]);
 
   const save = () => {
@@ -123,6 +165,9 @@ export function LogForm({
       patient: parsed.patient,
       obs: parsed.obs,
       bloods: parsed.bloods,
+      urine: parsed.urine,
+      signs: parsed.signs.map((s) => s.label),
+      negatives: parsed.negatives,
       conditions: picked.filter((p) => p.kind === "condition").map((p) => p.slug),
       presentations: picked.filter((p) => p.kind === "presentation").map((p) => p.slug),
       tags: tags
@@ -172,7 +217,7 @@ export function LogForm({
         What did you see?
       </label>
       <p className="level-hint" id="log-noticed-hint">
-        Write it as you would say it on the ward. Shorthand works: &ldquo;sob&rdquo;, &ldquo;cp&rdquo;, &ldquo;sats 92%&rdquo;, &ldquo;HR 110&rdquo;, &ldquo;CRP 150&rdquo;.
+        Write it as you would say it on the ward. Shorthand and long hand both work: &ldquo;SOB&rdquo;, &ldquo;HR 110&rdquo; or &ldquo;heart rate 110 bpm&rdquo;, &ldquo;CRT 3s&rdquo;, &ldquo;sats 92% on 2L&rdquo;, &ldquo;Na 128&rdquo;, &ldquo;raised CRP&rdquo;, &ldquo;bibasal creps&rdquo;, &ldquo;no CP&rdquo;, &ldquo;?PE&rdquo;, &ldquo;PMH T2DM&rdquo;.
       </p>
       <textarea
         id="log-noticed"
@@ -188,8 +233,12 @@ export function LogForm({
           <Readings title="Patient" items={parsed.patient} />
           <Readings title="Observations" items={parsed.obs} />
           <Readings title="Bloods and tests" items={parsed.bloods} />
+          <Readings title="Urine" items={parsed.urine} hideEmpty />
+          <Findings items={parsed.signs} />
+          <Words title="Not present" items={parsed.negatives} hint="Pertinent negatives. Not tagged." />
+          <Words title="Family history" items={parsed.family} hint="Not tagged as this patient's." />
           <div className="bd-group bd-tags">
-            <h4>Tags</h4>
+            <h3 className="bd-h">Tags</h3>
             {picked.length ? (
               <ul className="picked">
                 {picked.map((p) => (
@@ -197,6 +246,9 @@ export function LogForm({
                     <span className={`lt ${p.kind === "condition" ? "cond" : "pres"}`} title={p.because}>
                       {entryName(p.slug)}
                     </span>
+                    {(p.detail || p.status) && (
+                      <span className="lt-note">{[p.detail, p.status === "suspected" ? "query" : p.status === "history" ? "past history" : undefined].filter(Boolean).join(", ")}</span>
+                    )}
                     <button type="button" className="x" aria-label={`Remove tag ${entryName(p.slug)}`} onClick={() => setRemoved((r) => [...r, p.slug])}>
                       ×
                     </button>
@@ -206,8 +258,11 @@ export function LogForm({
             ) : (
               <p className="level-hint">No tags found. Add one below.</p>
             )}
-            <p className="level-hint">Suggested from your words. They are starting points to read about, not a diagnosis. Remove any that do not fit.</p>
+            <p className="level-hint">Suggested from your words and numbers. They are starting points to read about, not a diagnosis. Remove any that do not fit.</p>
           </div>
+          <p className="level-hint bd-note">
+            High and low compare with typical UK adult ranges, shown when you point at a flag. Your laboratory&rsquo;s range, the patient&rsquo;s age and pregnancy change them. A learning aid, not a clinical tool.
+          </p>
         </section>
       )}
 
@@ -308,7 +363,7 @@ export function LogList({ entries, onDelete, onPick, active }: { entries: LogEnt
               {onDelete && <DeleteMenu onDelete={() => onDelete(d.id)} />}
             </div>
             <p className="log-seen">{d.noticed}</p>
-            {(d.patient?.length || d.obs?.length || d.bloods?.length) ? (
+            {(d.patient?.length || d.obs?.length || d.bloods?.length || d.urine?.length || d.signs?.length || d.negatives?.length) ? (
               <div className="log-readings">
                 {d.patient?.length ? (
                   <p>
@@ -317,12 +372,27 @@ export function LogList({ entries, onDelete, onPick, active }: { entries: LogEnt
                 ) : null}
                 {d.obs?.length ? (
                   <p>
-                    <b>Obs</b> {d.obs.map((r) => `${r.label} ${r.value}`).join(" · ")}
+                    <b>Obs</b> {d.obs.map(readingText).join(" · ")}
                   </p>
                 ) : null}
                 {d.bloods?.length ? (
                   <p>
-                    <b>Bloods</b> {d.bloods.map((r) => `${r.label} ${r.value}`).join(" · ")}
+                    <b>Bloods</b> {d.bloods.map(readingText).join(" · ")}
+                  </p>
+                ) : null}
+                {d.urine?.length ? (
+                  <p>
+                    <b>Urine</b> {d.urine.map(readingText).join(" · ")}
+                  </p>
+                ) : null}
+                {d.signs?.length ? (
+                  <p>
+                    <b>Findings</b> {d.signs.join(" · ")}
+                  </p>
+                ) : null}
+                {d.negatives?.length ? (
+                  <p>
+                    <b>Not present</b> {d.negatives.join(" · ")}
                   </p>
                 ) : null}
               </div>

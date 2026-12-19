@@ -151,10 +151,21 @@ test.describe("gastroenterology explorer", () => {
 
     // Everyday phrasing and a typo still give tags and the patient details.
     await page.locator("#log-noticed").fill("26 yr old male , adominal bloating , past 3 days , intermittent diffuse pain ,");
-    await expect(bd.locator(".lt")).toHaveText(["Abdominal distension", "Abdominal pain"]);
+    await expect(bd.locator(".lt")).toHaveText(["Abdominal pain", "Abdominal distension"]);
     await expect(bd).toContainText("26 years");
     await expect(bd).toContainText("3 days");
     await expect(bd).toContainText("intermittent");
+
+    // Long hand, flags, negatives, suspected and past history.
+    await page.locator("#log-noticed").fill("72M, PMH T2DM. heart rate 124 bpm, CRT 4s, Na 128. Bibasal creps. No chest pain. ?PE");
+    await expect(bd).toContainText("Heart rate");
+    await expect(bd.locator("dd", { hasText: "124" })).toContainText("High");
+    await expect(bd.locator("dd", { hasText: "128" })).toContainText("Low");
+    await expect(bd).toContainText("Crackles");
+    await expect(bd).toContainText("Not present");
+    await expect(bd.locator(".bd-words")).toContainText("Chest pain");
+    await expect(bd.locator(".picked li", { hasText: "Pulmonary embolism" })).toContainText("query");
+    await expect(bd.locator(".picked li", { hasText: "Diabetes mellitus" })).toContainText("past history");
 
     await page.locator("#log-noticed").fill("woman with sob cp, sats 91%, HR 118, trop 340");
     await expect(bd.locator(".lt")).toHaveText(["Breathlessness", "Chest pain"]);

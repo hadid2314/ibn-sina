@@ -145,8 +145,13 @@ export type LogEntry = {
   noticed: string;
   /** Observations and results read from the note when it was saved. */
   patient?: { label: string; value: string }[];
-  obs?: { label: string; value: string }[];
-  bloods?: { label: string; value: string }[];
+  obs?: { label: string; value: string; flag?: string; range?: string }[];
+  bloods?: { label: string; value: string; flag?: string; range?: string }[];
+  urine?: { label: string; value: string; flag?: string; range?: string }[];
+  /** Examination, ECG and imaging findings read from the note. */
+  signs?: string[];
+  /** Things the note says were absent ("no chest pain"). */
+  negatives?: string[];
   /** Content map slugs. */
   conditions: string[];
   presentations: string[];

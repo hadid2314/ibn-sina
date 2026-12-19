@@ -1227,13 +1227,24 @@
 
   /* Patient log */
   .ex .log-form { gap: 0.8rem; }
-  .ex .breakdown { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 0.75rem; padding: 0.9rem 1rem; border: 1px dashed var(--line); border-radius: 16px; }
-  .ex .bd-group h4 { font-size: 0.95rem; color: var(--ink-2); margin-bottom: 0.35rem; text-transform: none; }
+  .ex .breakdown { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 0.75rem; padding: 0.9rem 1rem; border: 1px dashed var(--line); border-radius: 16px; }
+  .ex .bd-group h4, .ex .bd-group h3.bd-h { font-size: 0.95rem; color: var(--ink-2); margin-bottom: 0.35rem; text-transform: none; }
   .ex .bd-group dl { margin: 0; display: grid; gap: 0.2rem; }
   .ex .bd-group dl div { display: flex; justify-content: space-between; gap: 0.5rem; border-bottom: 1px solid var(--line); padding-block: 0.15rem; }
   .ex .bd-group dt { color: var(--ink-2); font-size: 0.95rem; }
   .ex .bd-group dd { margin: 0; color: #e9ebe4; font-weight: 600; }
   @media (max-width: 760px) { .ex .breakdown { grid-template-columns: 1fr; } }
+  .ex .bd-group dd .flag { display: inline-block; margin-left: 0.45rem; padding: 0 0.45rem; border-radius: 999px; font: 700 0.78rem var(--body); letter-spacing: 0.02em; vertical-align: 0.1em; border: 1px solid currentColor; }
+  .ex .bd-group dd .flag.high, .ex .bd-group dd .flag.positive { color: #f3a27a; }
+  .ex .bd-group dd .flag.low { color: #8fc4f0; }
+  .ex .bd-group dd .flag.abnormal { color: #e9c46a; }
+  .ex .bd-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.2rem; }
+  .ex .bd-list li { border-bottom: 1px solid var(--line); padding-block: 0.15rem; color: #e9ebe4; font-size: 0.95rem; font-weight: 600; }
+  .ex .bd-tags { grid-column: 1 / -1; }
+  .ex .bd-list .level-hint { font-size: 0.85rem; font-weight: 400; }
+  .ex .bd-words { color: #e9ebe4; margin: 0; font-size: 0.95rem; font-weight: 600; }
+  .ex .bd-note { grid-column: 1 / -1; margin: 0; }
+  .ex .picked .lt-note { font-size: 0.8rem; color: var(--ink-2); margin-left: 0.3rem; font-style: italic; }
   .ex .more-tags summary { cursor: pointer; color: var(--forest); min-height: 44px; display: flex; align-items: center; }
   .ex .more-tags[open] { display: grid; gap: 0.5rem; }
   .ex .log-entry-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
