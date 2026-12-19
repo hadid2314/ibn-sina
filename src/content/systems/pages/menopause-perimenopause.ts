@@ -149,7 +149,7 @@ export const menopausePerimenopause: TopicPage = {
       { text: "Loss of height or kyphosis from vertebral fractures (late)", node: "bone" },
     ],
     labs: [
-      { text: "Raised FSH (useful only in selected women)", node: "fsh", claims: ["GYN-MENO-020"] },
+      { text: "Raised FSH (useful only in selected women)", node: "fsh", claims: ["GYN-MENO-001"] },
       { text: "Low bone density on DXA in those assessed for fracture risk", node: "bone" },
     ],
   },
@@ -162,7 +162,7 @@ export const menopausePerimenopause: TopicPage = {
           student: "Over 45: perimenopause if vasomotor symptoms with irregular periods; menopause after 12 months of amenorrhoea (or symptoms alone after hysterectomy). No laboratory test is needed.",
         },
         node: "cycles",
-        claims: ["GYN-MENO-020"],
+        claims: ["GYN-MENO-001"],
       },
       { test: "Pregnancy test and thyroid function where the picture is not typical", shows: "Pregnancy, thyroid disease and other causes of amenorrhoea, sweats or mood change are excluded when the history does not fit.", node: "cycles", claims: ["GYN-MENO-020"] },
     ],
@@ -171,34 +171,34 @@ export const menopausePerimenopause: TopicPage = {
         test: "Serum FSH",
         shows: {
           beginner: "A high level of the brain's ovary-stimulating hormone supports the diagnosis in younger women.",
-          student: "Consider in women aged 40 to 45 with symptoms and a change in cycle, and in women under 40 in whom POI is suspected (two raised results some weeks apart). Unreliable on combined hormonal contraception or high-dose progestogen.",
+          student: "Consider in women aged 40 to 45 with symptoms and a change in cycle, and in women under 40 in whom POI is suspected (two raised results 4 to 6 weeks apart; never a single test). Unreliable on combined hormonal contraception or high-dose progestogen.",
         },
         node: "fsh",
-        claims: ["GYN-MENO-020"],
+        claims: ["GYN-MENO-001"],
       },
     ],
     definitive: [
-      { test: "Assessment before and on HRT: blood pressure, body mass index, breast and clot history; fracture risk assessment and DXA where indicated", shows: "Identifies contraindications and the safest route, and finds osteoporosis that needs treatment.", node: "bone", claims: ["GYN-MENO-020"] },
+      { test: "Assessment before and on HRT: blood pressure, body mass index, breast and clot history; bone health advice at reviews; fracture risk assessment and DXA where indicated", shows: "Identifies contraindications and the safest route, and finds osteoporosis that needs treatment.", node: "bone", claims: ["GYN-MENO-001", "GYN-MENO-020"] },
       { test: "Transvaginal ultrasound and endometrial sampling for postmenopausal or persistent unscheduled bleeding", shows: "Endometrial thickness and histology, to exclude hyperplasia and cancer.", node: "cycles", claims: ["GYN-MENO-020"] },
     ],
   },
   management: {
     immediate: [
       { action: "Explain the stages, the likely course and the options; give lifestyle advice (exercise, weight, alcohol, smoking, sleep, light clothing)", claims: ["GYN-MENO-020"] },
-      { action: "Advise on contraception: HRT is not contraceptive; continue for 2 years after the last period if under 50 and 1 year if over 50", claims: ["GYN-MENO-020"] },
+      { action: "Share information on contraception: HRT is not contraceptive; continue for 2 years after the last period if under 50 and 1 year if over 50", claims: ["GYN-MENO-020"] },
     ],
     firstLine: [
-      { action: "Offer HRT for vasomotor symptoms after discussing benefits and risks: oestrogen alone if no uterus, oestrogen plus a progestogen if the uterus is present", claims: ["GYN-MENO-020"] },
-      { action: "Choose the regimen: sequential combined while still having periods, continuous combined once postmenopausal; prefer transdermal oestrogen if there is raised clot risk or obesity", claims: ["GYN-MENO-020"] },
-      { action: "Vaginal oestrogen for genitourinary symptoms, alone or with systemic HRT, with moisturisers and lubricants", claims: ["GYN-MENO-020"] },
+      { action: "Offer HRT for vasomotor symptoms after discussing benefits and risks, at the lowest effective dose: oestrogen alone after total hysterectomy, combined HRT with a uterus; menopause-specific CBT can be added or used instead", claims: ["GYN-MENO-001"] },
+      { action: "Choose the regimen: sequential combined while still having periods, continuous combined once postmenopausal; consider transdermal rather than oral oestrogen with raised clot risk, including BMI over 30, and haematology advice with thrombophilia or a strong family history", claims: ["GYN-MENO-001", "GYN-MENO-020"] },
+      { action: "Offer vaginal oestrogen for genitourinary symptoms, alone or with systemic HRT and with moisturisers or lubricants; after breast cancer, moisturisers first, then consider vaginal oestrogen (with the specialist if on an aromatase inhibitor); no vaginal laser outside trials", claims: ["GYN-MENO-001"] },
     ],
     definitive: [
-      { action: "If HRT is unsuitable or declined: cognitive behavioural therapy; non-hormonal medicines for flushes (for example an SSRI or SNRI, clonidine or gabapentin)", claims: ["GYN-MENO-020"] },
-      { action: "Review after about three months and then yearly; unscheduled bleeding is common in the first months but needs investigation if it persists", claims: ["GYN-MENO-020"] },
+      { action: "If HRT is unsuitable or declined: menopause-specific CBT; fezolinetant for moderate to severe flushes when HRT is unsuitable. SSRIs, SNRIs and clonidine are not routinely first line for vasomotor symptoms alone", claims: ["GYN-MENO-001"] },
+      { action: "Review at 3 months and then yearly; bleeding is common in the first 6 months of HRT or within 3 months of a change, but unscheduled bleeding beyond that needs prompt assessment", claims: ["GYN-MENO-001"] },
     ],
     escalation: [
-      { action: "Premature ovarian insufficiency: offer hormone replacement (HRT or a combined contraceptive) at least until the usual age of menopause, and refer for specialist advice", claims: ["GYN-MENO-020"] },
-      { action: "Refer to a menopause specialist when treatment fails, there is a history of hormone-dependent cancer, or risks are complex; urgent suspected cancer referral for postmenopausal bleeding", claims: ["GYN-MENO-020"] },
+      { action: "Premature ovarian insufficiency (under 40, symptoms with raised FSH on 2 samples 4 to 6 weeks apart): offer HRT or a combined hormonal contraceptive until at least the usual age of menopause, explaining that HRT is not a contraceptive; refer if the diagnosis is in doubt", claims: ["GYN-MENO-001"] },
+      { action: "Refer to a menopause specialist when treatment fails, there is a history of hormone-dependent cancer, or risks are complex; urgent suspected cancer referral for postmenopausal bleeding", claims: ["GYN-MENO-001", "GYN-MENO-020"] },
     ],
   },
   reasoning: [
@@ -307,9 +307,10 @@ export const menopausePerimenopause: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng23, S.ukGuidance, S.textbook],
   claims: [
     { id: "GYN-MENO-010", text: "Follicle depletion, loss of oestradiol and inhibin feedback with rising FSH, erratic hormone levels in the perimenopause, hypothalamic thermoregulatory mechanism of vasomotor symptoms, genitourinary atrophy, postmenopausal bone loss, the debated cardiovascular link, and causes of premature ovarian insufficiency. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "GYN-MENO-020", text: "Clinical diagnosis over 45 without hormone tests; FSH in women aged 40 to 45 and in suspected premature ovarian insufficiency under 40; HRT regimens by uterus and menopausal stage; transdermal route and clot risk; vaginal oestrogen; non-hormonal options; contraception for 2 years after the last period under 50 and 1 year over 50; hormone replacement in premature ovarian insufficiency until the usual age of menopause; review intervals; urgent referral for postmenopausal bleeding. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "GYN-MENO-001", text: "Identify perimenopause and menopause clinically at 45 or over without tests; no AMH, inhibin, oestradiol or ovarian imaging; no FSH on combined contraception; FSH only at 40 to 45 or under 40; POI diagnosis on 2 FSH samples 4 to 6 weeks apart and hormone replacement until natural menopause age; information on contraception and bone health; offer HRT for vasomotor symptoms, combined with a uterus and oestrogen-only after hysterectomy, lowest dose; menopause-specific CBT; fezolinetant when HRT unsuitable; no routine SSRI, SNRI or clonidine first line; vaginal oestrogen and breast cancer rules; transdermal HRT with raised VTE risk; bleeding expectations; review at 3 months then yearly; referral when treatment fails or HRT is contraindicated.", source: "nice-ng23", locator: "Recommendations 1.2.3, 1.2.4, 1.3.1 to 1.3.6, 1.5.1 to 1.5.20, 1.5.26 to 1.5.29, 1.7.2 to 1.7.7, 1.8.1 to 1.8.4, 1.9.2, 1.9.3", review: "unreviewed" },
+    { id: "GYN-MENO-020", text: "Pregnancy and thyroid tests when atypical; investigation of postmenopausal bleeding; the 2-year and 1-year contraception rule; sequential versus continuous combined regimens by menopausal stage. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

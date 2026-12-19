@@ -156,7 +156,7 @@ export const menopausePerimenopausePresentation: TopicPage = {
       { text: "Tremor, tachycardia or goitre suggest thyrotoxicosis instead", node: "vaso" },
     ],
     labs: [
-      { text: "Raised FSH on repeated testing (under 45)", node: "fsh", claims: ["GYP-MEN-020"] },
+      { text: "Raised FSH on 2 tests 4 to 6 weeks apart under 40; considered at 40 to 45", node: "fsh", claims: ["GYP-MEN-001"] },
       { text: "Low bone mineral density on DEXA scan in those at risk", node: "bone", claims: ["GYP-MEN-020"] },
     ],
   },
@@ -169,9 +169,9 @@ export const menopausePerimenopausePresentation: TopicPage = {
           student: "Over 45 with typical vasomotor symptoms and irregular or absent periods, diagnose perimenopause or menopause without FSH. Ask about breast cancer, VTE, cardiovascular and liver disease before HRT.",
         },
         node: "flush",
-        claims: ["GYP-MEN-020"],
+        claims: ["GYP-MEN-001", "GYP-MEN-020"],
       },
-      { test: "FSH (on two occasions weeks apart) under 40, and considered from 40 to 45 with atypical symptoms", shows: "Raised FSH supports POI or early menopause; unreliable on combined hormonal contraception.", node: "fsh", claims: ["GYP-MEN-020"] },
+      { test: "FSH (2 samples 4 to 6 weeks apart) under 40, and considered from 40 to 45 with symptoms and a cycle change", shows: "Raised FSH supports POI or early menopause; unreliable on combined hormonal contraception.", node: "fsh", claims: ["GYP-MEN-001"] },
     ],
     confirmatory: [
       { test: "TSH, pregnancy test or other tests when the picture is atypical", shows: "Excludes thyrotoxicosis, pregnancy and other causes of flushing or amenorrhoea.", node: "vaso", claims: ["GYP-MEN-020"] },
@@ -185,16 +185,16 @@ export const menopausePerimenopausePresentation: TopicPage = {
       { action: "Postmenopausal bleeding, or persistent unexpected bleeding on HRT: urgent suspected cancer referral for endometrial assessment", claims: ["GYP-MEN-020"] },
     ],
     firstLine: [
-      { action: "Explain the transition; discuss benefits and risks of HRT individually. With a uterus: oestrogen plus a progestogen (cyclical if still having periods, continuous after); after hysterectomy: oestrogen alone", claims: ["GYP-MEN-020"] },
-      { action: "Transdermal oestrogen when VTE risk is raised (for example obesity or past VTE after specialist advice); vaginal oestrogen for genitourinary symptoms, which can be used alongside systemic HRT", claims: ["GYP-MEN-020"] },
-      { action: "Lifestyle: sleep, exercise, weight, smoking and alcohol; cognitive behavioural therapy can help vasomotor and mood symptoms", claims: ["GYP-MEN-020"] },
+      { action: "Explain the transition; discuss benefits and risks of HRT individually. With a uterus: oestrogen plus a progestogen (cyclical if still having periods, continuous after); after hysterectomy: oestrogen alone", claims: ["GYP-MEN-001", "GYP-MEN-020"] },
+      { action: "Consider transdermal oestrogen when VTE risk is raised, including BMI over 30 (haematology advice if thrombophilia or strong family history); vaginal oestrogen for genitourinary symptoms, which can be used alongside systemic HRT", claims: ["GYP-MEN-001"] },
+      { action: "Lifestyle: sleep, exercise, weight, smoking and alcohol; menopause-specific CBT can help vasomotor symptoms, sleep and low mood", claims: ["GYP-MEN-001", "GYP-MEN-020"] },
     ],
     definitive: [
-      { action: "When HRT is contraindicated or declined (for example after breast cancer): non-hormonal options for vasomotor symptoms, such as certain antidepressants, with specialist advice; vaginal moisturisers and lubricants", claims: ["GYP-MEN-020"] },
-      { action: "Contraception until 2 years after the last period if under 50, or 1 year if over 50; bone health assessment; review HRT at least yearly", claims: ["GYP-MEN-020"] },
+      { action: "When HRT is contraindicated or declined (for example after breast cancer): menopause-specific CBT, fezolinetant when HRT is unsuitable, and specialist advice (SSRIs, SNRIs and clonidine are not routinely first line for flushes alone); vaginal moisturisers and lubricants", claims: ["GYP-MEN-001", "GYP-MEN-020"] },
+      { action: "Contraception until 2 years after the last period if under 50, or 1 year if over 50; bone health assessment; review treatment at 3 months, then yearly", claims: ["GYP-MEN-001", "GYP-MEN-020"] },
     ],
     escalation: [
-      { action: "Specialist menopause service for POI, treatment failure, complex medical history or contraindications; oncology input after hormone-sensitive cancer", claims: ["GYP-MEN-020"] },
+      { action: "Specialist menopause service for POI, treatment failure, complex medical history or contraindications; oncology input after hormone-sensitive cancer", claims: ["GYP-MEN-001", "GYP-MEN-020"] },
     ],
   },
   reasoning: [
@@ -303,9 +303,10 @@ export const menopausePerimenopausePresentation: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng23, S.ukGuidance, S.textbook],
   claims: [
     { id: "GYP-MEN-010", text: "Follicle depletion, inhibin, FSH and oestradiol changes across the menopausal transition; definition and average age of menopause; anovulatory bleeding; hypothalamic mechanism of vasomotor symptoms; genitourinary syndrome of menopause; mood, sleep and cognitive change; bone loss and cardiovascular risk; postmenopausal oestrogen sources and endometrial cancer risk; variation in vasomotor symptoms. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "GYP-MEN-001", text: "Clinical identification at 45 or over; FSH only at 40 to 45 with symptoms and cycle change or under 40, on 2 samples 4 to 6 weeks apart for POI; HRT type by uterus; transdermal route with raised VTE risk; menopause-specific CBT; fezolinetant when HRT is unsuitable; SSRIs, SNRIs and clonidine not routine first line; review at 3 months then yearly; specialist referral.", source: "nice-ng23", locator: "Recommendations 1.3.1, 1.3.6, 1.5.1 to 1.5.4, 1.5.24, 1.5.26, 1.5.28, 1.5.29, 1.7.2, 1.8.1, 1.9.2", review: "unreviewed" },
     { id: "GYP-MEN-020", text: "Clinical diagnosis over 45; FSH from 40 to 45 with atypical features and under 40; TSH and pregnancy tests when atypical; urgent referral for postmenopausal or unexpected bleeding on HRT with ultrasound and endometrial sampling; DEXA scan; individual HRT counselling; oestrogen plus progestogen with a uterus and oestrogen alone after hysterectomy; cyclical versus continuous regimens; transdermal route when VTE risk is raised; vaginal oestrogen; CBT and lifestyle; non-hormonal options; contraception for 2 years after the last period under 50 and 1 year over 50; annual review; specialist referral. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
