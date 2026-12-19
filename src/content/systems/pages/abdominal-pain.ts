@@ -182,7 +182,7 @@ export const abdominalPain: TopicPage = {
           student: "Exclude pregnancy, urinary infection or stones, diabetic ketoacidosis and inferior myocardial infarction early.",
         },
         node: "extra",
-        claims: ["GIP-AP-020"],
+        claims: ["GIP-AP-001", "GIP-AP-020"],
       },
       { test: "FBC, U&E, LFT, CRP, lipase or amylase, calcium, venous gas with lactate, group and save", shows: "Inflammation, pancreatitis, biliary disease, ischaemia and readiness for theatre.", node: "tests", claims: ["GIP-AP-020"] },
     ],
@@ -191,23 +191,23 @@ export const abdominalPain: TopicPage = {
       { test: "Ultrasound", shows: "Gallstones and cholecystitis, pelvic pathology, free fluid; bedside aortic scan in suspected aneurysm.", node: "inflammation", claims: ["GIP-AP-020"] },
     ],
     definitive: [
-      { test: "CT abdomen and pelvis (CT angiography if ischaemia suspected; non-contrast CT for renal colic)", shows: "Defines most surgical causes in adults.", node: "ischaemia", claims: ["GIP-AP-020"] },
+      { test: "CT abdomen and pelvis (CT angiography if ischaemia suspected; non-contrast CT for renal colic)", shows: "Defines most surgical causes in adults.", node: "ischaemia", claims: ["GIP-AP-002", "GIP-AP-020"] },
     ],
   },
   management: {
     immediate: [
-      { action: "ABCDE; large-bore access, fluids and blood if shocked; sepsis bundle if septic; early senior and surgical or gynaecology review", claims: ["GIP-AP-020"] },
+      { action: "ABCDE; large-bore access, fluids and blood if shocked; sepsis bundle if septic; early senior and surgical or gynaecology review", claims: ["GIP-AP-003", "GIP-AP-020"] },
       { action: "Analgesia early, including opioids if needed, with an antiemetic; nil by mouth if surgery is possible", claims: ["GIP-AP-020"] },
     ],
     firstLine: [
-      { action: "Treat the cause: antibiotics for intra-abdominal sepsis, NSAID for renal colic if not contraindicated, decompression for obstruction", claims: ["GIP-AP-020"] },
+      { action: "Treat the cause: antibiotics for intra-abdominal sepsis, NSAID for renal colic if not contraindicated, decompression for obstruction", claims: ["GIP-AP-002", "GIP-AP-020"] },
     ],
     definitive: [
       { action: "Source control: appendicectomy, cholecystectomy, laparotomy, endovascular or open aneurysm repair, or radiological drainage", claims: ["GIP-AP-020"] },
       { action: "Chronic pain: positive diagnosis of irritable bowel syndrome after coeliac serology, FBC and CRP; faecal calprotectin when inflammatory bowel disease is possible", claims: ["GIP-AP-020"] },
     ],
     escalation: [
-      { action: "Shock, peritonitis, suspected ruptured aneurysm or ectopic, or rising lactate: immediate senior, theatre and critical care involvement", claims: ["GIP-AP-020"] },
+      { action: "Shock, peritonitis, suspected ruptured aneurysm or ectopic, or rising lactate: immediate senior, theatre and critical care involvement", claims: ["GIP-AP-001", "GIP-AP-020"] },
     ],
   },
   reasoning: [
@@ -317,9 +317,12 @@ export const abdominalPain: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng253, S.ng118, S.cksAbdoPainAcute, S.ukGuidance, S.textbook],
   claims: [
     { id: "GIP-AP-010", text: "Visceral, parietal and referred pain pathways and embryological pain localisation; inflammatory, obstructive, ischaemic and extra-abdominal causes of abdominal pain; peritonism versus colic; mesenteric ischaemia with pain out of proportion; ectopic pregnancy and aneurysm rupture; non-specific abdominal pain. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "GIP-AP-001", text: "CKS acute abdominal pain (under 7 days): causes are gastrointestinal, genitourinary, gynaecological or obstetric, hepatobiliary and pancreatic, or other; most common in primary care are gastroenteritis, IBS, urological causes and gastritis; appendicitis is among the commonest emergencies (lifetime risk 7 to 8%); non-specific abdominal pain makes up 13 to 40% of surgical admissions with abdominal pain; up to 10% in emergency departments have a severe cause or need surgery. Assess history, vital signs and examination guided by site (rectal, pelvic or testicular examination as appropriate) with appropriate investigations. Emergency admission for suspected life-threatening causes or severe illness; urgent referral for red flags; other referral by clinical judgement.", source: "nice-cks-abdominal-pain-acute", locator: "Summary", review: "unreviewed" },
+    { id: "GIP-AP-002", text: "NG118: suspected renal colic, urgent (within 24 hours) low-dose non-contrast CT in adults; ultrasound in pregnancy and first in children. Analgesia: NSAID by any route first, IV paracetamol if not suitable or insufficient, then consider opioids; no antispasmodics. Consider alpha-blockers for distal ureteric stones under 10 mm. Ureteric stone with colic: surgical treatment within 48 hours if pain not tolerated or stone unlikely to pass. Tables: renal under 10 mm offer SWL; 10 to 20 mm consider URS or SWL; over 20 mm offer PCNL. Ureteric under 10 mm offer SWL; 10 to 20 mm offer URS. Watchful waiting for asymptomatic renal stones under 5 mm. Measure serum calcium; consider stone analysis. Prevention: 2.5 to 3 L water, lemon juice, avoid carbonated drinks, salt 6 g or less, normal calcium; potassium citrate or thiazide for recurrent calcium oxalate stones.", source: "nice-ng118", locator: "Recommendations 1.1.1 to 1.1.3, 1.2.1 to 1.2.4, 1.3.1, 1.5.1 to 1.5.5 (tables 1 and 2), 1.7.1, 1.7.2, 1.8.1 to 1.8.5", review: "unreviewed" },
+    { id: "GIP-AP-003", text: "Adults 16 and over (not pregnant or recently pregnant), hospital settings: grade risk with history, examination and NEWS2 using clinical judgement (7 or more high, 5 to 6 medium, 1 to 4 low, 0 very low); a single parameter scoring 3 needs high-priority review by FY2 or above; mottled or ashen skin, non-blanching rash or cyanosis, or deterioration, raise risk above the score. Recalculate every 30 minutes (high), hourly (medium), 4 to 6 hours (low). Take microbiological and blood samples before antimicrobials. High risk: urgent FY2+ assessment; venous gas with glucose and lactate, blood culture, FBC, CRP, U&E, creatinine, LFTs, clotting, consider procalcitonin; broad-spectrum IV antibiotics within 1 hour of the NEWS2 score; IV fluid bolus within 1 hour unless contraindicated, isotonic crystalloid (balanced such as Hartmann's, or 0.9% saline), 250 mL ideally over 10 to 15 minutes, repeat to 1,000 mL total with reassessment, then senior advice. Vasopressors after discussion with critical care, possibly peripherally. No response within 1 hour: senior decision maker attends, critical care involved. Medium risk with lactate over 2 mmol/L or AKI: treat as high risk; otherwise review within 1 hour and consider deferring antibiotics up to 3 hours (low risk up to 6 hours).", source: "nice-ng253", locator: "Recommendations 1.6.1 to 1.6.5, 1.8.1 to 1.8.9, 1.8.11, 1.8.15 to 1.8.23", review: "unreviewed" },
     { id: "GIP-AP-020", text: "Pregnancy test first in anyone who could be pregnant; bedside tests, bloods with lactate and group and save; ECG; erect chest X-ray, ultrasound and CT; early analgesia including opioids; resuscitation, sepsis care and source control; NSAID for renal colic; chronic pain work-up with coeliac serology, FBC, CRP and faecal calprotectin; senior, theatre and critical care escalation. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
