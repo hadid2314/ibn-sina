@@ -20,7 +20,7 @@ export const intellectualDisability: TopicPage = {
     beginner:
       "Intellectual disability (often called learning disability in UK services) means a person finds it much harder than most people to learn, understand and manage everyday life, and this started in childhood. It ranges from mild, where a person may live fairly independently with support, to profound, where a person needs help with everything. Causes include differences in genes, problems before or around birth, and illness or injury in early childhood, but often no cause is found. People with intellectual disability have more health problems and may not be able to say when they are unwell, so changes in behaviour need careful attention.",
     student:
-      "Intellectual disability is defined by significant limitations in intellectual functioning and in adaptive behaviour (conceptual, social and practical skills), with onset during the developmental period. Severity is graded mild, moderate, severe and profound, based mainly on adaptive functioning and support needs. Causes: genetic (Down syndrome, fragile X syndrome, other chromosomal and single-gene conditions), antenatal (fetal alcohol spectrum disorder, congenital infection), perinatal (hypoxic-ischaemic injury, extreme prematurity), postnatal (meningitis, encephalitis, head injury, severe neglect); many have no identified cause. Associated conditions: epilepsy, sensory impairment, autism, cerebral palsy, dysphagia and aspiration, constipation, reflux, obesity, mental illness and dental disease. Diagnostic overshadowing (attributing symptoms to the disability) is a major cause of avoidable harm. Care uses reasonable adjustments, communication aids, annual health checks, health action plans and the Mental Capacity Act from age 16 in England and Wales.",
+      "Intellectual disability is defined by significant limitations in intellectual functioning and in adaptive behaviour (conceptual, social and practical skills), with onset during the developmental period. Severity is graded mild, moderate, severe and profound, based mainly on adaptive functioning and support needs. Causes: genetic (Down syndrome, fragile X syndrome, other chromosomal and single-gene conditions), antenatal (fetal alcohol spectrum disorder, congenital infection), perinatal (hypoxic-ischaemic injury, extreme prematurity), postnatal (meningitis, encephalitis, head injury, severe neglect); many have no identified cause. Associated conditions: epilepsy, sensory impairment, autism, cerebral palsy, dysphagia and aspiration, constipation, reflux, obesity, mental illness and dental disease. Diagnostic overshadowing (attributing symptoms to the disability) is a major cause of avoidable harm. Care uses reasonable adjustments, communication aids, annual health checks (offered from age 14), health action plans and the Mental Capacity Act from age 16 in England and Wales.",
     advanced:
       "Intellectual disability is a functional description, not a single disease, and IQ scores are only one input: adaptive functioning and support needs drive services and severity. The term 'learning disability' in UK health services is not the same as 'learning difficulty' (a specific problem such as dyslexia) in education. Behaviour that challenges is best understood functionally (what is the behaviour achieving or communicating?), so the first response is to look for pain, illness, environmental change or unmet need, not medication; antipsychotics in particular are overused in this group and need regular review.",
   },
@@ -172,7 +172,7 @@ export const intellectualDisability: TopicPage = {
     ],
     labs: [
       { text: "Chromosomal microarray or fragile X result", node: "assessment" },
-      { text: "Standardised cognitive and adaptive assessment", node: "assessment", claims: ["PDP-IDD-020"] },
+      { text: "Standardised cognitive and adaptive assessment", node: "assessment", claims: ["PDP-IDD-001", "PDP-IDD-020"] },
       { text: "Abnormal thyroid function (for example in Down syndrome)", node: "comorbid" },
     ],
   },
@@ -194,7 +194,7 @@ export const intellectualDisability: TopicPage = {
       { test: "Hearing and vision assessment", shows: "Sensory impairment contributing to communication and behaviour difficulties.", node: "comorbid", claims: ["PDP-IDD-020"] },
     ],
     definitive: [
-      { test: "Diagnostic assessment of intellectual disability: cognitive and adaptive testing; genetic testing (chromosomal microarray, fragile X) and metabolic tests as indicated", shows: "Confirms and grades intellectual disability and may identify a cause.", node: "assessment", claims: ["PDP-IDD-020"] },
+      { test: "Diagnostic assessment of intellectual disability: cognitive and adaptive testing; genetic testing (chromosomal microarray, fragile X) and metabolic tests as indicated", shows: "Confirms and grades intellectual disability and may identify a cause.", node: "assessment", claims: ["PDP-IDD-001", "PDP-IDD-020"] },
     ],
   },
   management: {
@@ -206,12 +206,12 @@ export const intellectualDisability: TopicPage = {
       { action: "Assess capacity for each decision; if the person lacks capacity, act in their best interests, consulting family and carers, under mental capacity legislation", claims: ["PDP-IDD-020"] },
     ],
     definitive: [
-      { action: "Multidisciplinary support through community learning disability teams: speech and language therapy, psychology, positive behaviour support, occupational therapy and education", claims: ["PDP-IDD-020"] },
-      { action: "Offer regular health checks and a health action plan, screen for associated conditions, and review psychotropic medicines regularly to avoid overmedication", claims: ["PDP-IDD-020"] },
+      { action: "Multidisciplinary support through community learning disability teams: speech and language therapy, psychology, positive behaviour support, occupational therapy and education", claims: ["PDP-IDD-001", "PDP-IDD-020"] },
+      { action: "Offer an annual health check from age 14 and a health action plan, screen for associated conditions, and review psychotropic medicines regularly to avoid overmedication", claims: ["PDP-IDD-001", "PDP-IDD-020"] },
     ],
     escalation: [
       { action: "Refer to learning disability psychiatry for suspected mental illness or behaviour that remains challenging after physical causes are excluded", claims: ["PDP-IDD-020"] },
-      { action: "Any concern about abuse or neglect: follow safeguarding procedures for children or adults as appropriate", claims: ["PDP-IDD-020"] },
+      { action: "Any concern about abuse or neglect: follow safeguarding procedures for children or adults as appropriate", claims: ["PDP-IDD-001"] },
     ],
   },
   reasoning: [
@@ -321,9 +321,10 @@ export const intellectualDisability: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksLearningDis, S.ukGuidance, S.textbook],
   claims: [
     { id: "PDP-IDD-010", text: "Definition of intellectual disability by intellectual and adaptive functioning with onset in childhood and grading by support needs; genetic and acquired causes including Down syndrome and fragile X syndrome; associated conditions such as epilepsy, sensory impairment, autism, dysphagia, constipation and hypothyroidism in Down syndrome; behaviour change as communication of pain or illness; diagnostic overshadowing; and reduced life expectancy with some avoidable deaths. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "PDP-IDD-001", text: "A learning disability has three core criteria: lower intellectual ability (usually IQ under 70), significant impairment of social or adaptive functioning, and onset in childhood. Suspected cases are referred to the local learning disability team, with clinical genetics referral if a chromosomal or genetic cause is suspected and safeguarding referral for concerns about exploitation, abuse or neglect. Adults and young people over 14 are offered an annual health check in primary care; drug treatment is reviewed and monitored.", source: "nice-cks-learning-disabilities", locator: "Summary; Management, suspected and confirmed learning disability", review: "unreviewed" },
     { id: "PDP-IDD-020", text: "Assessment of behaviour change with history from carers, baseline, examination with reasonable adjustments and medicine review; targeted tests including dental and swallowing assessment; hearing and vision testing; diagnostic cognitive and adaptive assessment with chromosomal microarray and fragile X testing; treating physical causes before psychotropic medicine; reasonable adjustments and communication aids; capacity assessment and best interests decisions under mental capacity legislation; community learning disability team support; regular health checks, health action plans and psychotropic review; psychiatry referral; and safeguarding procedures. Not yet checked against NICE, legislation or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

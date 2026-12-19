@@ -11,7 +11,7 @@ export const vaccination: TopicPage = {
   slug: "vaccination",
   vignette: {
     text:
-      "A mother brings her 13-month-old son to the practice nurse for his routine vaccinations, including measles, mumps and rubella (MMR). He has had a runny nose for 2 days but is feeding, playing and has no fever. His mother has read online that MMR causes autism and is unsure whether to go ahead. He has no known allergies, no previous reaction to vaccines and no condition or treatment that weakens his immune system.",
+      "A mother brings her 13-month-old son to the practice nurse for his routine vaccinations, including the combined measles, mumps, rubella and varicella vaccine (MMRV). He has had a runny nose for 2 days but is feeding, playing and has no fever. His mother has read online that MMR causes autism and is unsure whether to go ahead. He has no known allergies, no previous reaction to vaccines and no condition or treatment that weakens his immune system.",
     question: "Should the vaccination go ahead today, and what is the first thing to do?",
     reveal:
       "Yes, if his mother consents. A minor illness without fever is not a reason to postpone, and there is no contraindication to a live vaccine. The first step is a conversation that explores her concern and gives clear, honest information: large studies have found no link between MMR and autism, and the original report claiming one was retracted. Measles is highly infectious and can cause pneumonia, encephalitis and death, and vaccination protects him and others. Record the discussion and the decision; if she declines today, leave the door open and offer a later appointment.",
@@ -169,7 +169,7 @@ export const vaccination: TopicPage = {
           student: "Identifies doses due and gaps needing catch-up; unknown history is generally treated as unvaccinated.",
         },
         node: "check",
-        claims: ["INP-VAC-020"],
+        claims: ["INP-VAC-001", "INP-VAC-020"],
       },
       { test: "Pre-vaccination screen: previous reactions, allergies, immunosuppression, pregnancy, current febrile illness", shows: "True contraindications and precautions.", node: "check", claims: ["INP-VAC-020"] },
     ],
@@ -182,7 +182,7 @@ export const vaccination: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Anaphylaxis after vaccination: call for help, IM adrenaline 500 micrograms (0.5 mL of 1 in 1000) in adults with age-adjusted doses in children, repeated if no improvement; ABCDE and emergency transfer", claims: ["INP-VAC-020"] },
+      { action: "Anaphylaxis after vaccination: call for help, IM adrenaline 500 micrograms (0.5 mL of 1 in 1000) in adults with age-adjusted doses in children, repeated if no improvement; ABCDE and emergency transfer", claims: ["INP-VAC-002"] },
     ],
     firstLine: [
       { action: "No contraindication: give the vaccines due today, using correct site, technique and cold chain", claims: ["INP-VAC-020"] },
@@ -303,9 +303,11 @@ export const vaccination: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.rcukAnaphylaxis, S.cksImmChild, S.ukGuidance, S.textbook],
   claims: [
     { id: "INP-VAC-010", text: "Adaptive immunity and immunological memory after vaccination; germinal centres and long-lived plasma cells; live attenuated, inactivated, subunit, toxoid, conjugate and mRNA vaccines; T-cell help in conjugate vaccines; expected reactions; anaphylaxis and vaccine-strain disease in immunosuppression; herd immunity and outbreaks; durability of protection; absence of a link between MMR and autism. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "INP-VAC-001", text: "UK routine childhood schedule: DTaP/IPV/Hib/HepB at 8, 12 and 16 weeks with a fourth dose at 18 months (children born on or after 1 July 2024); rotavirus at 8 and 12 weeks; MenB at 8 and 12 weeks with a booster at 1 year; PCV at 16 weeks with a booster at 1 year; MMRV at 1 year, then MMRV and DTaP/IPV boosters from 3 years 4 months; live attenuated nasal influenza yearly from age 2 through school years (inactivated vaccine if unsuitable and in a clinical risk group); HPV at 12 to 13 years; Td/IPV and MenACWY at 14 years. High-risk children and close contacts of immunocompromised people may need extra vaccines.", source: "nice-cks-immunizations-childhood", locator: "Summary", review: "unreviewed" },
+    { id: "INP-VAC-002", text: "Recognition by sudden airway, breathing or circulation problems usually with skin changes; call for help, remove trigger, lie flat (sit if breathing easier, left side if pregnant); IM adrenaline 1 mg/mL into the anterolateral thigh: over 12 years 500 micrograms, 6 to 12 years 300, 6 months to 6 years 150, under 6 months 100 to 150; airway, high-flow oxygen, pulse oximetry, ECG and BP monitoring; repeat IM adrenaline after 5 minutes and give a crystalloid bolus (adults 500 to 1,000 mL, children 10 mL/kg); refractory algorithm if no improvement after two doses; IV adrenaline only by experienced specialists.", source: "rcuk-anaphylaxis-2021", locator: "Anaphylaxis algorithm 2021 (one-page algorithm and its footnotes 1 to 3)", review: "unreviewed" },
     { id: "INP-VAC-020", text: "Vaccination encounters and programmes in general terms; checking records against the current UK schedule (Green Book); screening for contraindications and precautions; true contraindications (anaphylaxis, live vaccines in significant immunosuppression and pregnancy); conditions that are not contraindications; postponing for acute febrile illness; valid consent and documentation; addressing hesitancy; selected serology; anaphylaxis treatment with IM adrenaline 500 micrograms in adults; catch-up; specialist advice; Yellow Card reporting. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

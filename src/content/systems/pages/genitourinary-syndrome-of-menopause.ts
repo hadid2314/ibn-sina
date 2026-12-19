@@ -177,16 +177,16 @@ export const genitourinarySyndromeOfMenopause: TopicPage = {
       { action: "Refer any unexplained postmenopausal bleeding on a suspected cancer pathway before starting treatment for atrophy", claims: ["GYN-GSM-020"] },
     ],
     firstLine: [
-      { action: "Vaginal moisturisers used regularly and lubricants for intercourse; these can be used alone or with vaginal oestrogen", claims: ["GYN-GSM-020"] },
-      { action: "Low-dose vaginal oestrogen (pessary, cream, gel or ring). No progestogen is needed, it can be used alongside systemic HRT, and it is continued for as long as needed because symptoms return on stopping", claims: ["GYN-GSM-020"] },
+      { action: "Vaginal moisturisers used regularly and lubricants for intercourse; these can be used alone or with vaginal oestrogen", claims: ["GYN-GSM-001"] },
+      { action: "Low-dose vaginal oestrogen (pessary, cream, gel or ring). No progestogen is needed, it can be used alongside systemic HRT, and it is continued for as long as needed because symptoms return on stopping", claims: ["GYN-GSM-001", "GYN-GSM-020"] },
     ],
     definitive: [
-      { action: "Review at about three months; if symptoms persist, check technique and adherence, consider a different preparation and reconsider the diagnosis", claims: ["GYN-GSM-020"] },
+      { action: "Review at about three months; if symptoms persist, check technique and adherence, consider a different preparation and reconsider the diagnosis", claims: ["GYN-GSM-001", "GYN-GSM-020"] },
       { action: "Recurrent UTI after the menopause: vaginal oestrogen reduces recurrence and is tried before long-term antibiotic prophylaxis", claims: ["GYN-GSM-020"] },
     ],
     escalation: [
-      { action: "History of breast cancer: non-hormonal treatments first; vaginal oestrogen only after discussion with the breast cancer team", claims: ["GYN-GSM-020"] },
-      { action: "No response, or oestrogen unsuitable: referral to a menopause specialist, where other licensed vaginal or oral treatments may be considered", claims: ["GYN-GSM-020"] },
+      { action: "History of breast cancer: offer non-hormonal moisturisers or lubricants first; consider vaginal oestrogen if symptoms continue, working with the breast cancer specialist if she is taking an aromatase inhibitor", claims: ["GYN-GSM-001"] },
+      { action: "No response to or intolerance of vaginal oestrogen or moisturisers: consider vaginal prasterone; consider oral ospemifene if local treatment is impractical, for example because of disability", claims: ["GYN-GSM-001"] },
     ],
   },
   reasoning: [
@@ -294,9 +294,10 @@ export const genitourinarySyndromeOfMenopause: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng23, S.ukGuidance, S.textbook],
   claims: [
     { id: "GYN-GSM-010", text: "Oestrogen dependence of vaginal, vulval, urethral and trigonal epithelium, glycogen, lactobacilli and vaginal pH, the changes of atrophy and their symptoms and signs, mechanisms of recurrent urinary infection, other low-oestrogen states, the progressive course compared with vasomotor symptoms, and the differential diagnosis including lichen sclerosus. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "GYN-GSM-001", text: "Offer vaginal oestrogen for genitourinary symptoms associated with menopause, including in people using systemic HRT, choosing cream, gel, tablet, pessary or ring together, with regular review; serious adverse effects are very rare and absorption is minimal; symptoms often return on stopping. It can be used alone or with non-hormonal moisturisers or lubricants, which are considered alone if oestrogen is contraindicated or not wanted. Consider vaginal prasterone if these fail or are not tolerated, and oral ospemifene if local treatment is impractical. With a history of breast cancer, offer non-hormonal moisturisers or lubricants first, consider vaginal oestrogen if symptoms continue, and work with a breast cancer specialist for people on adjuvant aromatase inhibitors.", source: "nice-ng23", locator: "Recommendations 1.5.5 to 1.5.19", review: "unreviewed" },
     { id: "GYN-GSM-020", text: "Clinical diagnosis; urine testing for urinary symptoms; swabs only when in doubt; urgent referral and endometrial assessment for postmenopausal bleeding; vulval biopsy for suspicious lesions; moisturisers and lubricants; low-dose vaginal oestrogen without progestogen, usable with systemic HRT and continued long term; review at about three months; vaginal oestrogen for recurrent urinary tract infection after the menopause; non-hormonal treatment first and specialist advice after breast cancer; referral to a menopause specialist if no response. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

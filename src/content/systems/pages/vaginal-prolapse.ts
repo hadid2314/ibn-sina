@@ -176,39 +176,39 @@ export const vaginalProlapse: TopicPage = {
           student: "The diagnosis is clinical. Record the compartment and stage, the state of the epithelium and pelvic floor muscle strength, and examine the abdomen for a mass.",
         },
         node: "speculum",
-        claims: ["GYN-POP-020"],
+        claims: ["GYN-POP-001"],
       },
-      { test: "Urinalysis and post-void residual volume when there are urinary symptoms", shows: "Infection and incomplete emptying.", node: "residual", claims: ["GYN-POP-020"] },
+      { test: "Urinalysis and post-void residual volume when there are urinary symptoms", shows: "Infection and incomplete emptying.", node: "residual", claims: ["GYN-POP-001", "GYN-POP-020"] },
     ],
     confirmatory: [
-      { test: "Staging with POP-Q; validated symptom questionnaire", shows: "A reproducible baseline to judge treatment and plan surgery.", node: "speculum", claims: ["GYN-POP-020"] },
+      { test: "Staging with POP-Q; validated symptom questionnaire", shows: "A reproducible baseline to judge treatment and plan surgery.", node: "speculum", claims: ["GYN-POP-001", "GYN-POP-020"] },
       { test: "Renal function and renal tract ultrasound in complete prolapse or a high residual", shows: "Hydronephrosis from ureteric kinking.", node: "complications", claims: ["GYN-POP-020"] },
     ],
     definitive: [
-      { test: "Urodynamic studies in selected women with troublesome urinary symptoms before surgery; imaging of defaecation for complex posterior symptoms", shows: "Detrusor overactivity, voiding dysfunction or stress incontinence hidden by the prolapse, which changes surgical planning.", node: "voiding", claims: ["GYN-POP-020"] },
+      { test: "Urodynamic studies in selected women with troublesome urinary symptoms before surgery; imaging of defaecation for complex posterior symptoms", shows: "Detrusor overactivity, voiding dysfunction or stress incontinence hidden by the prolapse, which changes surgical planning.", node: "voiding", claims: ["GYN-POP-001", "GYN-POP-020"] },
     ],
   },
   management: {
     immediate: [
-      { action: "Reassure that prolapse is common and not dangerous in most women, and that treatment depends on how much it bothers her; no treatment is needed for an asymptomatic mild prolapse", claims: ["GYN-POP-020"] },
+      { action: "Reassure that prolapse is common and not dangerous in most women, and that treatment depends on how much it bothers her; no treatment is needed for an asymptomatic mild prolapse", claims: ["GYN-POP-002"] },
       { action: "Irreducible or ulcerated complete prolapse, urinary retention or renal impairment: urgent gynaecology review, reduction, catheterisation if needed and vaginal oestrogen to heal the epithelium", claims: ["GYN-POP-020"] },
     ],
     firstLine: [
-      { action: "Lifestyle: weight loss if body mass index is raised, treat constipation and chronic cough, stop smoking, avoid heavy lifting", claims: ["GYN-POP-020"] },
-      { action: "Supervised pelvic floor muscle training for symptomatic mild to moderate prolapse, continued for several months", claims: ["GYN-POP-020"] },
-      { action: "Vaginal oestrogen for women with atrophy", claims: ["GYN-POP-020"] },
+      { action: "Lifestyle: weight loss if body mass index is over 30 kg/m2, treat constipation and chronic cough, stop smoking, avoid heavy lifting", claims: ["GYN-POP-002", "GYN-POP-020"] },
+      { action: "Supervised pelvic floor muscle training for symptomatic mild to moderate prolapse, for at least 16 weeks (POP-Q stage 1 or 2), continued afterwards if it helps", claims: ["GYN-POP-002"] },
+      { action: "Vaginal oestrogen for women with atrophy", claims: ["GYN-POP-002"] },
     ],
     definitive: [
       {
         action: "Vaginal pessary (ring first, then shelf or Gellhorn types if a ring is not retained), fitted alone or with pelvic floor training",
-        detail: "Review and change at regular intervals. Complications are discharge, bleeding, ulceration and, if neglected, fistula. Treat atrophy first.",
-        claims: ["GYN-POP-020"],
+        detail: "More than one fitting may be needed; remove it at least every 6 months, with 6-monthly clinic review if she may struggle to manage it. Complications are discharge, bleeding, ulceration and, if neglected, fistula. Treat atrophy first.",
+        claims: ["GYN-POP-002", "GYN-POP-020"],
       },
-      { action: "Surgery if symptoms persist or the woman prefers it: anterior or posterior colporrhaphy for the walls; vaginal hysterectomy, sacrospinous fixation, sacrohysteropexy or sacrocolpopexy for the apex", claims: ["GYN-POP-020"] },
+      { action: "Surgery if symptoms persist or the woman prefers it: anterior or posterior colporrhaphy for the walls; vaginal hysterectomy, sacrospinous fixation, sacrohysteropexy or sacrocolpopexy for the apex", claims: ["GYN-POP-003"] },
     ],
     escalation: [
-      { action: "Recurrent or complex prolapse: discussion at a specialist urogynaecology multidisciplinary team; synthetic mesh inserted through the vagina for prolapse is not in routine UK use", claims: ["GYN-POP-020"] },
-      { action: "Frail women who do not wish to keep vaginal intercourse: colpocleisis (closing the vagina) is an option", claims: ["GYN-POP-020"] },
+      { action: "Recurrent or complex prolapse: discussion at a specialist urogynaecology multidisciplinary team; transvaginal mesh repair of the vaginal walls is used only in research", claims: ["GYN-POP-003", "GYN-POP-020"] },
+      { action: "Frail women who do not wish to keep vaginal intercourse: colpocleisis (closing the vagina) is an option", claims: ["GYN-POP-003"] },
     ],
   },
   reasoning: [
@@ -317,9 +317,12 @@ export const vaginalProlapse: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng123, S.ukGuidance, S.textbook],
   claims: [
     { id: "GYN-POP-010", text: "Levator ani and endopelvic fascial support in three levels; risk factors; mechanisms of anterior, posterior and apical prolapse; symptoms and their dependence on posture; urethral kinking and masked stress incontinence; ulceration and upper tract obstruction in procidentia; poor correlation of stage and symptoms. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "GYN-POP-020", text: "Clinical diagnosis with Sims speculum and POP-Q staging; urinalysis, post-void residual, renal imaging and urodynamics in selected women; no treatment for asymptomatic prolapse; lifestyle measures; supervised pelvic floor muscle training; vaginal oestrogen; pessary types and follow-up; surgical options by compartment; colpocleisis; restricted use of transvaginal mesh; urgent care of irreducible or obstructing prolapse. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "GYN-POP-001", text: "For women with symptoms or an incidental finding of vaginal prolapse in primary care, take a history of prolapse, urinary, bowel and sexual symptoms, examine to rule out a pelvic mass or other pathology and document the prolapse, discuss preferences and refer if needed. Specialists record each compartment with POP-Q, assess pelvic floor activity and vaginal atrophy; consider a validated symptom questionnaire; do not routinely image a prolapse found on examination; consider re-examining standing or squatting if symptoms are unexplained; consider investigating bothersome urinary symptoms when surgery is an option, obstructed defaecation or faecal incontinence, and pain.", source: "nice-ng123", locator: "Recommendations 1.6.1 to 1.6.7", review: "unreviewed" },
+    { id: "GYN-POP-002", text: "Discuss no treatment, non-surgical and surgical options. Consider lifestyle advice (weight loss if body mass index over 30 kg/m2, minimise heavy lifting, prevent or treat constipation); consider vaginal oestrogen for genitourinary symptoms of menopause; consider supervised pelvic floor muscle training for at least 16 weeks first for symptomatic POP-Q stage 1 or 2 prolapse; consider a vaginal pessary alone or with training, explaining that more than one fitting may be needed and that it should be removed at least every 6 months, with 6-monthly pessary clinic review for women at risk of complications.", source: "nice-ng123", locator: "Recommendations 1.7.1 to 1.7.9", review: "unreviewed" },
+    { id: "GYN-POP-003", text: "Offer surgery when symptoms have not improved with, or the woman has declined, non-surgical treatment, using a decision aid. Uterine prolapse: vaginal hysterectomy with or without sacrospinous fixation, sacrospinous hysteropexy, Manchester repair or sacrohysteropexy with mesh. Vault prolapse: sacrospinous fixation or sacrocolpopexy with mesh. Consider colpocleisis for women not intending penetrative vaginal sex who are at higher operative risk. Anterior and posterior repair without mesh; transvaginal mesh for wall prolapse only in research (IPG599). Do not add continence surgery for women without incontinence. Review 6 months after surgery with vaginal examination.", source: "nice-ng123", locator: "Recommendations 1.8.1 to 1.8.24", review: "unreviewed" },
+    { id: "GYN-POP-020", text: "Renal function and ultrasound in complete prolapse or a high residual; urodynamic studies before surgery; ring, shelf and Gellhorn pessary types; urgent care of irreducible, ulcerated or obstructing prolapse; regional multidisciplinary review for recurrent or complex prolapse. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

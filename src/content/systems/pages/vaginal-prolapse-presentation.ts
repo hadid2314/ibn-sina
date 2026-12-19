@@ -174,14 +174,14 @@ export const vaginalProlapsePresentation: TopicPage = {
           student: "Assess each compartment on straining; examine standing if the history is stronger than the findings; check pelvic floor contraction and exclude a mass.",
         },
         node: "exam",
-        claims: ["GYP-VPP-020"],
+        claims: ["GYP-VPP-001"],
       },
       { test: "Urine dipstick and culture; bladder scan for post-void residual", shows: "Infection and voiding dysfunction.", node: "retention", claims: ["GYP-VPP-020"] },
-      { test: "Bladder and bowel symptom questionnaires and impact on quality of life", shows: "Defines what bothers her and so the target of treatment.", node: "bulge", claims: ["GYP-VPP-020"] },
+      { test: "Bladder and bowel symptom questionnaires and impact on quality of life", shows: "Defines what bothers her and so the target of treatment.", node: "bulge", claims: ["GYP-VPP-001"] },
     ],
     confirmatory: [
-      { test: "POP-Q or grade 1 to 4 classification", shows: "Standardised stage of each compartment, for planning and follow-up.", node: "exam", claims: ["GYP-VPP-020"] },
-      { test: "Pelvic ultrasound if a mass is suspected; renal function and renal ultrasound in severe prolapse with retention", shows: "Excludes a pelvic mass pushing organs down; detects hydronephrosis.", node: "retention", claims: ["GYP-VPP-020"] },
+      { test: "POP-Q or grade 1 to 4 classification", shows: "Standardised stage of each compartment, for planning and follow-up.", node: "exam", claims: ["GYP-VPP-001", "GYP-VPP-020"] },
+      { test: "Pelvic ultrasound if a mass is suspected; renal function and renal ultrasound in severe prolapse with retention", shows: "Excludes a pelvic mass pushing organs down; detects hydronephrosis.", node: "retention", claims: ["GYP-VPP-001", "GYP-VPP-020"] },
     ],
     definitive: [
       { test: "Urodynamics before surgery when incontinence or voiding dysfunction coexists", shows: "Detects occult stress incontinence and detrusor problems that affect surgical choice.", node: "anterior", claims: ["GYP-VPP-020"] },
@@ -192,13 +192,13 @@ export const vaginalProlapsePresentation: TopicPage = {
       { action: "Acute urinary retention: catheterise and reduce the prolapse; ulcerated procidentia: reduce, start vaginal oestrogen and arrange prompt gynaecology review", claims: ["GYP-VPP-020"] },
     ],
     firstLine: [
-      { action: "Asymptomatic or mild: reassurance and watchful waiting", claims: ["GYP-VPP-020"] },
-      { action: "Lifestyle: weight loss, treat chronic cough and constipation, avoid heavy lifting; supervised pelvic floor muscle training for at least several months", claims: ["GYP-VPP-020"] },
-      { action: "Vaginal oestrogen for postmenopausal women with atrophy, alongside other treatment", claims: ["GYP-VPP-020"] },
+      { action: "Asymptomatic or mild: reassurance and watchful waiting", claims: ["GYP-VPP-002"] },
+      { action: "Lifestyle: weight loss if body mass index is over 30 kg/m2, treat chronic cough and constipation, avoid heavy lifting; supervised pelvic floor muscle training for at least 16 weeks", claims: ["GYP-VPP-002", "GYP-VPP-020"] },
+      { action: "Vaginal oestrogen for postmenopausal women with atrophy, alongside other treatment", claims: ["GYP-VPP-002"] },
     ],
     definitive: [
-      { action: "Vaginal pessary (ring, shelf or cube) fitted and changed regularly, for women who prefer to avoid or are unfit for surgery", claims: ["GYP-VPP-020"] },
-      { action: "Surgery after shared decision-making: anterior or posterior repair, vaginal hysterectomy with apical support, sacrospinous fixation or sacrocolpopexy, or colpocleisis for women who are not sexually active; mesh only with restrictions", claims: ["GYP-VPP-020"] },
+      { action: "Vaginal pessary (ring, shelf or cube) fitted (more than one fitting may be needed) and removed at least every 6 months, for women who prefer to avoid or are unfit for surgery", claims: ["GYP-VPP-002", "GYP-VPP-020"] },
+      { action: "Surgery after shared decision-making: anterior or posterior repair, vaginal hysterectomy with apical support, sacrospinous fixation or sacrocolpopexy, or colpocleisis for women who are not sexually active; no mesh for anterior or posterior wall repair outside research", claims: ["GYP-VPP-003"] },
     ],
     escalation: [
       { action: "Refer to gynaecology or urogynaecology for bothersome symptoms not helped by conservative care, voiding dysfunction, recurrent infection, ulceration or suspected hydronephrosis", claims: ["GYP-VPP-020"] },
@@ -310,9 +310,12 @@ export const vaginalProlapsePresentation: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng123, S.ukGuidance, S.textbook],
   claims: [
     { id: "GYP-VPP-010", text: "Levels of pelvic organ support and the role of levator ani; effects of vaginal birth, menopause, ageing, obesity, chronic cough, constipation and connective tissue disorders; anterior, apical and posterior prolapse and their symptoms; retention, hydronephrosis, infection and ulceration; poor correlation of grade with symptoms; occult stress incontinence; prevention debate on pelvic floor training. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "GYP-VPP-001", text: "For women with symptoms or an incidental finding of vaginal prolapse in primary care, take a history of prolapse, urinary, bowel and sexual symptoms, examine to rule out a pelvic mass or other pathology and document the prolapse, discuss preferences and refer if needed. Specialists record each compartment with POP-Q, assess pelvic floor activity and vaginal atrophy; consider a validated symptom questionnaire; do not routinely image a prolapse found on examination; consider re-examining standing or squatting if symptoms are unexplained; consider investigating bothersome urinary symptoms when surgery is an option, obstructed defaecation or faecal incontinence, and pain.", source: "nice-ng123", locator: "Recommendations 1.6.1 to 1.6.7", review: "unreviewed" },
+    { id: "GYP-VPP-002", text: "Discuss no treatment, non-surgical and surgical options. Consider lifestyle advice (weight loss if body mass index over 30 kg/m2, minimise heavy lifting, prevent or treat constipation); consider vaginal oestrogen for genitourinary symptoms of menopause; consider supervised pelvic floor muscle training for at least 16 weeks first for symptomatic POP-Q stage 1 or 2 prolapse; consider a vaginal pessary alone or with training, explaining that more than one fitting may be needed and that it should be removed at least every 6 months, with 6-monthly pessary clinic review for women at risk of complications.", source: "nice-ng123", locator: "Recommendations 1.7.1 to 1.7.9", review: "unreviewed" },
+    { id: "GYP-VPP-003", text: "Offer surgery when symptoms have not improved with, or the woman has declined, non-surgical treatment, using a decision aid. Uterine prolapse: vaginal hysterectomy with or without sacrospinous fixation, sacrospinous hysteropexy, Manchester repair or sacrohysteropexy with mesh. Vault prolapse: sacrospinous fixation or sacrocolpopexy with mesh. Consider colpocleisis for women not intending penetrative vaginal sex who are at higher operative risk. Anterior and posterior repair without mesh; transvaginal mesh for wall prolapse only in research (IPG599). Do not add continence surgery for women without incontinence. Review 6 months after surgery with vaginal examination.", source: "nice-ng123", locator: "Recommendations 1.8.1 to 1.8.24", review: "unreviewed" },
     { id: "GYP-VPP-020", text: "Examination with a Sims speculum in the left lateral position and on standing; urinalysis and post-void residual; symptom questionnaires; POP-Q or grade 1 to 4 classification; ultrasound for a suspected mass, renal function and renal ultrasound in severe prolapse; urodynamics before surgery; catheterisation and reduction for retention; vaginal oestrogen; watchful waiting; lifestyle change and supervised pelvic floor muscle training; pessaries; surgical options including repair, hysterectomy with apical support, sacrospinous fixation, sacrocolpopexy and colpocleisis; restricted use of mesh; referral criteria. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
