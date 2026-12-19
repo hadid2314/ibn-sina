@@ -177,14 +177,14 @@ export const delusionalDisorder: TopicPage = {
     ],
     firstLine: [
       { action: "Build a trusting relationship: listen, acknowledge the distress, neither argue with nor agree with the belief, and find shared goals such as better sleep or less stress", claims: ["PSY-DEL-020"] },
-      { action: "Refer to secondary care mental health services; offer an antipsychotic, started at a low dose, with monitoring for metabolic and movement side effects", claims: ["PSY-DEL-020"] },
+      { action: "Refer to secondary care mental health services; offer an antipsychotic, started at a low dose, with monitoring for metabolic and movement side effects", claims: ["PSY-DEL-001", "PSY-DEL-020"] },
     ],
     definitive: [
-      { action: "Cognitive behavioural therapy for psychosis, aimed at distress, preoccupation and safety behaviours as much as at conviction", claims: ["PSY-DEL-020"] },
+      { action: "Cognitive behavioural therapy for psychosis, aimed at distress, preoccupation and safety behaviours as much as at conviction", claims: ["PSY-DEL-001", "PSY-DEL-020"] },
       { action: "Treat coexisting depression and anxiety; correct hearing or visual impairment; reduce isolation and alcohol use; support the family", claims: ["PSY-DEL-020"] },
     ],
     escalation: [
-      { action: "Poor response or non-adherence: review the diagnosis, consider a different antipsychotic or a long-acting injection under specialist care", claims: ["PSY-DEL-020"] },
+      { action: "Poor response or non-adherence: review the diagnosis, consider a different antipsychotic or a long-acting injection under specialist care", claims: ["PSY-DEL-001", "PSY-DEL-020"] },
       { action: "Escalating threats, stalking or violence: urgent multi-agency risk management including the police where necessary", claims: ["PSY-DEL-020"] },
     ],
   },
@@ -295,9 +295,10 @@ export const delusionalDisorder: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cg178, S.ukGuidance, S.textbook],
   claims: [
     { id: "PSY-DEL-010", text: "Definition and types of delusional disorder and its duration criterion, distinction from schizophrenia, predisposing, precipitating and perpetuating factors, aberrant salience and reasoning-bias models, mental state findings, organic and other differential diagnoses, and risks including violence in delusional jealousy and stalking in erotomania. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "PSY-DEL-020", text: "Collateral history, risk assessment and protection of people at risk; physical, cognitive and blood investigations with selective brain imaging; engagement without confrontation or collusion; referral to mental health services; antipsychotic medicine with monitoring; cognitive behavioural therapy for psychosis; treatment of coexisting depression; use of the Mental Health Act. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "PSY-DEL-001", text: "NICE CG178 (adults with onset before 60; psychosis here includes schizophrenia, schizoaffective, schizophreniform and delusional disorder): early intervention in psychosis services for anyone with a first episode, assessed without delay, with crisis resolution and home treatment if urgent help is needed; first episode: offer an oral antipsychotic chosen jointly, with individual CBT and family intervention; baseline weight, waist, pulse, blood pressure, glucose or HbA1c, lipids, prolactin and movement assessment, with an ECG if the product requires it, there is cardiovascular risk or history, or on admission; secondary care monitors physical health for at least 12 months, then primary care at least annually; help to stop smoking; rapid tranquillisation follows the violence and aggression guideline; clozapine after adequate trials of at least 2 antipsychotics including a non-clozapine second-generation drug.", source: "nice-cg178", locator: "Recommendations 1.2.3, 1.3.1.1-1.3.1.4, 1.3.3.5, 1.3.4.1-1.3.7.2, 1.4.1.1, 1.4.5.1-1.4.6.5, 1.5.1.1, 1.5.3.2, 1.5.7.2 and Context", review: "unreviewed" },
+    { id: "PSY-DEL-020", text: "Collateral history, cognitive screen, hearing and vision checks, blood tests and brain imaging for late onset, risk to named people and safeguarding, engagement without confronting the belief, coexisting depression and anxiety, and multi-agency risk management. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

@@ -138,7 +138,7 @@ export const schizoaffectiveDisorder: TopicPage = {
       { test: "Physical examination, urine drug screen and bloods (full blood count, urea and electrolytes, liver and thyroid function, calcium, HbA1c, lipids, prolactin)", shows: "Exclude substance and organic causes; baseline before an antipsychotic or lithium.", node: "timeline", claims: ["PSY-SZA-020"] },
     ],
     confirmatory: [
-      { test: "Weight, blood pressure and ECG before treatment; renal and thyroid function before lithium", shows: "Baselines for the adverse effects of antipsychotics and mood stabilisers.", node: "timeline", claims: ["PSY-SZA-020"] },
+      { test: "Weight, blood pressure and ECG before treatment; renal and thyroid function before lithium", shows: "Baselines for the adverse effects of antipsychotics and mood stabilisers.", node: "timeline", claims: ["PSY-SZA-001", "PSY-SZA-020"] },
     ],
     definitive: [
       { test: "Review of the diagnosis over time", shows: "The label is often revised as the course becomes clear; brain imaging or EEG only when an organic cause is suspected.", node: "timeline", claims: ["PSY-SZA-020"] },
@@ -149,15 +149,15 @@ export const schizoaffectiveDisorder: TopicPage = {
       { action: "Assess risk of suicide, self-neglect, exploitation and harm to others; arrange crisis team support or admission, using the Mental Health Act if serious risk is combined with refusal of care", claims: ["PSY-SZA-020"] },
     ],
     firstLine: [
-      { action: "Antipsychotic medicine for psychotic and manic symptoms", claims: ["PSY-SZA-020"] },
+      { action: "Antipsychotic medicine for psychotic and manic symptoms", claims: ["PSY-SZA-001", "PSY-SZA-020"] },
       { action: "Manic type: add a mood stabiliser such as lithium; stop any antidepressant during mania", detail: "Valproate is avoided in women and girls who could become pregnant.", claims: ["PSY-SZA-020"] },
       { action: "Depressive type: add an antidepressant to the antipsychotic, watching for a switch to mania", claims: ["PSY-SZA-020"] },
     ],
     definitive: [
-      { action: "Maintenance medicine, CBT and family intervention, relapse-prevention planning based on early warning signs, help with substance use, and regular physical health and medicine monitoring", claims: ["PSY-SZA-020"] },
+      { action: "Maintenance medicine, CBT and family intervention, relapse-prevention planning based on early warning signs, help with substance use, and regular physical health and medicine monitoring", claims: ["PSY-SZA-001", "PSY-SZA-020"] },
     ],
     escalation: [
-      { action: "Treatment resistance: clozapine; severe depression, catatonia or life-threatening mania not responding to medicine: electroconvulsive therapy", claims: ["PSY-SZA-020"] },
+      { action: "Treatment resistance: clozapine; severe depression, catatonia or life-threatening mania not responding to medicine: electroconvulsive therapy", claims: ["PSY-SZA-001", "PSY-SZA-020"] },
     ],
   },
   reasoning: [
@@ -266,9 +266,10 @@ export const schizoaffectiveDisorder: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cg178, S.ukGuidance, S.textbook],
   claims: [
     { id: "PSY-SZA-010", text: "Definition and subtypes of schizoaffective disorder, its distinction from schizophrenia and from mood disorders with psychotic features, overlapping familial and genetic risk, proposed dopamine and mood-regulation mechanisms, precipitating and perpetuating factors, risks, intermediate prognosis and diagnostic instability. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "PSY-SZA-020", text: "Diagnosis from a longitudinal history with exclusion of substance and organic causes, baseline tests before antipsychotics and lithium, treatment with an antipsychotic plus a mood stabiliser or antidepressant according to subtype, avoidance of valproate in women who could become pregnant, psychological and family interventions, clozapine and electroconvulsive therapy for resistant or severe illness, and use of the Mental Health Act. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "PSY-SZA-001", text: "NICE CG178 (adults with onset before 60; psychosis here includes schizophrenia, schizoaffective, schizophreniform and delusional disorder): early intervention in psychosis services for anyone with a first episode, assessed without delay, with crisis resolution and home treatment if urgent help is needed; first episode: offer an oral antipsychotic chosen jointly, with individual CBT and family intervention; baseline weight, waist, pulse, blood pressure, glucose or HbA1c, lipids, prolactin and movement assessment, with an ECG if the product requires it, there is cardiovascular risk or history, or on admission; secondary care monitors physical health for at least 12 months, then primary care at least annually; help to stop smoking; rapid tranquillisation follows the violence and aggression guideline; clozapine after adequate trials of at least 2 antipsychotics including a non-clozapine second-generation drug.", source: "nice-cg178", locator: "Recommendations 1.2.3, 1.3.1.1-1.3.1.4, 1.3.3.5, 1.3.4.1-1.3.7.2, 1.4.1.1, 1.4.5.1-1.4.6.5, 1.5.1.1, 1.5.3.2, 1.5.7.2 and Context", review: "unreviewed" },
+    { id: "PSY-SZA-020", text: "Longitudinal diagnosis and review, risk assessment and Mental Health Act use, mood stabilisers (lithium) for the manic type and antidepressants for the depressive type (see the bipolar and depression guidelines), and electroconvulsive therapy. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

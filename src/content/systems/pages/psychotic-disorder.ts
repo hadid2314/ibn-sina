@@ -142,7 +142,7 @@ export const psychoticDisorder: TopicPage = {
     ],
     confirmatory: [
       { test: "Urine drug screen; bloods (full blood count, urea and electrolytes, liver and thyroid function, glucose or HbA1c, calcium, lipids, prolactin)", shows: "Screens for substances and medical causes and gives a baseline before an antipsychotic.", node: "screen", claims: ["PSY-PSD-020"] },
-      { test: "Weight, waist, pulse, blood pressure and ECG before treatment", shows: "Baseline cardiometabolic measures, because antipsychotics can cause weight gain, diabetes, dyslipidaemia and QT prolongation.", node: "screen", claims: ["PSY-PSD-020"] },
+      { test: "Weight, waist, pulse, blood pressure and ECG before treatment", shows: "Baseline cardiometabolic measures, because antipsychotics can cause weight gain, diabetes, dyslipidaemia and QT prolongation.", node: "screen", claims: ["PSY-PSD-001"] },
     ],
     definitive: [
       { test: "Brain imaging, EEG, lumbar puncture or antibody tests when the picture is atypical", shows: "Considered with neurological signs, seizures, confusion, very rapid onset or late age of onset, to exclude structural, epileptic or autoimmune causes.", node: "screen", claims: ["PSY-PSD-020"] },
@@ -150,18 +150,18 @@ export const psychoticDisorder: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Assess and manage risk; if there is serious risk and the person will not accept help, arrange a Mental Health Act assessment; use de-escalation before any medicine for acute disturbance", claims: ["PSY-PSD-020"] },
+      { action: "Assess and manage risk; if there is serious risk and the person will not accept help, arrange a Mental Health Act assessment; use de-escalation before any medicine for acute disturbance", claims: ["PSY-PSD-001", "PSY-PSD-020"] },
       { action: "Treat any organic or substance cause found", claims: ["PSY-PSD-020"] },
     ],
     firstLine: [
-      { action: "Refer a first episode urgently to an early intervention in psychosis service", claims: ["PSY-PSD-020"] },
-      { action: "Oral antipsychotic chosen with the person after discussing side effects, together with CBT for psychosis and family intervention", detail: "Side effects to discuss: metabolic (weight gain, diabetes), extrapyramidal, raised prolactin, sedation and cardiac (QT prolongation).", claims: ["PSY-PSD-020"] },
+      { action: "Refer a first episode to an early intervention in psychosis service, which should assess without delay (crisis team if urgent help is needed)", claims: ["PSY-PSD-001"] },
+      { action: "Oral antipsychotic chosen with the person after discussing side effects, together with CBT for psychosis and family intervention", detail: "Side effects to discuss: metabolic (weight gain, diabetes), extrapyramidal, raised prolactin, sedation and cardiac (QT prolongation).", claims: ["PSY-PSD-001"] },
     ],
     definitive: [
-      { action: "Continue treatment after recovery to prevent relapse, with regular physical health checks, help to stop cannabis and other drugs, and support with education, work and housing", claims: ["PSY-PSD-020"] },
+      { action: "Continue treatment after recovery to prevent relapse, with regular physical health checks, help to stop cannabis and other drugs, and support with education, work and housing", claims: ["PSY-PSD-001", "PSY-PSD-020"] },
     ],
     escalation: [
-      { action: "Poor response: check the diagnosis, adherence and substance use, try a different antipsychotic, then consider clozapine if two have failed; consider a long-acting injectable when adherence is the problem", claims: ["PSY-PSD-020"] },
+      { action: "Poor response: check the diagnosis, adherence and substance use, try a different antipsychotic, then consider clozapine if two have failed; consider a long-acting injectable when adherence is the problem", claims: ["PSY-PSD-001", "PSY-PSD-020"] },
     ],
   },
   reasoning: [
@@ -270,9 +270,10 @@ export const psychoticDisorder: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cg178, S.ukGuidance, S.textbook],
   claims: [
     { id: "PSY-PSD-010", text: "Definition of psychosis, its primary, affective, substance-induced and organic causes, risk factors, the dopamine and aberrant salience model, cognitive models of delusion formation, mental state findings, features that suggest an organic cause, factors that maintain illness, and the association between cannabis and psychosis. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "PSY-PSD-020", text: "Assessment and risk management in a first episode of psychosis, organic and drug screening, baseline cardiometabolic measures and ECG before an antipsychotic, urgent referral to early intervention services, treatment with an antipsychotic, CBT for psychosis and family intervention, use of the Mental Health Act, and escalation to clozapine or a long-acting injectable. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "PSY-PSD-001", text: "NICE CG178 (adults with onset before 60; psychosis here includes schizophrenia, schizoaffective, schizophreniform and delusional disorder): early intervention in psychosis services for anyone with a first episode, assessed without delay, with crisis resolution and home treatment if urgent help is needed; first episode: offer an oral antipsychotic chosen jointly, with individual CBT and family intervention; baseline weight, waist, pulse, blood pressure, glucose or HbA1c, lipids, prolactin and movement assessment, with an ECG if the product requires it, there is cardiovascular risk or history, or on admission; secondary care monitors physical health for at least 12 months, then primary care at least annually; help to stop smoking; rapid tranquillisation follows the violence and aggression guideline; clozapine after adequate trials of at least 2 antipsychotics including a non-clozapine second-generation drug.", source: "nice-cg178", locator: "Recommendations 1.2.3, 1.3.1.1-1.3.1.4, 1.3.3.5, 1.3.4.1-1.3.7.2, 1.4.1.1, 1.4.5.1-1.4.6.5, 1.5.1.1, 1.5.3.2, 1.5.7.2 and Context", review: "unreviewed" },
+    { id: "PSY-PSD-020", text: "Psychiatric and collateral history, physical and neurological examination, urine drug screen and bloods, brain imaging, EEG, lumbar puncture or antibody tests for atypical presentations, Mental Health Act use and treating organic or substance causes. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

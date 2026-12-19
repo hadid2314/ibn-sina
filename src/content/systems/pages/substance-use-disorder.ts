@@ -138,12 +138,12 @@ export const substanceUseDisorder: TopicPage = {
   },
   investigations: {
     initial: [
-      { test: "Substance use history for every substance, with a screening questionnaire such as AUDIT for alcohol", shows: { beginner: "How much, how often, for how long, what happens on stopping and what harm it is causing.", student: "Quantity, frequency, route, features of dependence, previous withdrawal complications, mental state, risk, social circumstances, children at home and driving." }, node: "markers", claims: ["PSY-SUD-020"] },
+      { test: "Substance use history for every substance, with a screening questionnaire such as AUDIT for alcohol", shows: { beginner: "How much, how often, for how long, what happens on stopping and what harm it is causing.", student: "Quantity, frequency, route, features of dependence, previous withdrawal complications, mental state, risk, social circumstances, children at home and driving." }, node: "markers", claims: ["PSY-SUD-001", "PSY-SUD-020"] },
       { test: "Examination for withdrawal, intoxication, liver disease, injection-related problems and nutrition", shows: "Severity of withdrawal (scored with a scale such as CIWA-Ar for alcohol) and physical complications.", node: "withdrawal", claims: ["PSY-SUD-020"] },
     ],
     confirmatory: [
       { test: "Bloods: full blood count, liver function, clotting, urea and electrolytes, magnesium, glucose", shows: "Markers of heavy alcohol use, liver injury and electrolyte disturbance that worsens withdrawal.", node: "markers", claims: ["PSY-SUD-020"] },
-      { test: "Urine or oral fluid drug testing", shows: "Confirms opioid use before substitution treatment is started.", node: "markers", claims: ["PSY-SUD-020"] },
+      { test: "Urine or oral fluid drug testing", shows: "Confirms opioid use before substitution treatment is started.", node: "markers", claims: ["PSY-SUD-002", "PSY-SUD-020"] },
     ],
     definitive: [
       { test: "Blood-borne virus testing (hepatitis B, hepatitis C, HIV) and assessment for liver fibrosis where indicated", shows: "Finds treatable complications of injecting and of long-term alcohol use.", node: "physical", claims: ["PSY-SUD-020"] },
@@ -152,19 +152,19 @@ export const substanceUseDisorder: TopicPage = {
   management: {
     immediate: [
       { action: "Opioid toxicity with respiratory depression: support the airway and breathing and give naloxone", claims: ["PSY-SUD-020"] },
-      { action: "Alcohol withdrawal: a benzodiazepine such as chlordiazepoxide in a reducing or symptom-triggered regimen; admit if there is a risk of seizures or delirium tremens; give parenteral thiamine to anyone at risk of Wernicke's encephalopathy, before any glucose", claims: ["PSY-SUD-020"] },
+      { action: "Alcohol withdrawal: a benzodiazepine such as chlordiazepoxide in a reducing or symptom-triggered regimen; admit if there is a risk of seizures or delirium tremens; give parenteral thiamine to anyone at risk of Wernicke's encephalopathy, before any glucose", claims: ["PSY-SUD-001", "PSY-SUD-020"] },
     ],
     firstLine: [
-      { action: "Brief advice and motivational interviewing matched to readiness to change; agree goals of abstinence or reduced harm", claims: ["PSY-SUD-020"] },
-      { action: "Refer to community alcohol and drug services for a planned, supported withdrawal; advise dependent drinkers not to stop suddenly without it", claims: ["PSY-SUD-020"] },
-      { action: "Opioid dependence: substitution treatment with methadone or buprenorphine, started and supervised by specialist services, with take-home naloxone", claims: ["PSY-SUD-020"] },
+      { action: "Brief advice and motivational interviewing matched to readiness to change; agree goals of abstinence or reduced harm", claims: ["PSY-SUD-001", "PSY-SUD-020"] },
+      { action: "Refer to community alcohol and drug services for a planned, supported withdrawal; advise dependent drinkers not to stop suddenly without it", claims: ["PSY-SUD-001"] },
+      { action: "Opioid dependence: substitution treatment with methadone or buprenorphine, started and supervised by specialist services, with take-home naloxone", claims: ["PSY-SUD-002", "PSY-SUD-020"] },
     ],
     definitive: [
-      { action: "Relapse prevention after alcohol withdrawal: acamprosate or oral naltrexone with psychological therapy; disulfiram as an alternative; mutual aid groups and help with housing, work and family", claims: ["PSY-SUD-020"] },
+      { action: "Relapse prevention after alcohol withdrawal: acamprosate or oral naltrexone with psychological therapy; disulfiram as an alternative; mutual aid groups and help with housing, work and family", claims: ["PSY-SUD-001"] },
       { action: "Harm reduction and health care: needle and syringe programmes, hepatitis B vaccination, blood-borne virus treatment, oral thiamine and nutrition, treatment of co-existing mental illness", claims: ["PSY-SUD-020"] },
     ],
     escalation: [
-      { action: "Inpatient or residential detoxification for severe dependence, previous withdrawal seizures or delirium tremens, significant physical or psychiatric illness, pregnancy or lack of support at home", claims: ["PSY-SUD-020"] },
+      { action: "Inpatient or residential detoxification for severe dependence, previous withdrawal seizures or delirium tremens, significant physical or psychiatric illness, pregnancy or lack of support at home", claims: ["PSY-SUD-001", "PSY-SUD-020"] },
       { action: "Act on safeguarding concerns for children and adults at risk, and advise on driving and the duty to inform the DVLA", claims: ["PSY-SUD-020"] },
     ],
   },
@@ -275,9 +275,11 @@ export const substanceUseDisorder: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cg52, S.cg115, S.ukGuidance, S.textbook],
   claims: [
     { id: "PSY-SUD-010", text: "Definitions of harmful use and dependence, risk factors, the mesolimbic reward pathway, neuroadaptation with tolerance and withdrawal including GABA and glutamate changes in alcohol dependence, timing and features of alcohol and opioid withdrawal, factors that maintain use, physical complications including Wernicke's encephalopathy and blood-borne viruses, psychosocial harms, and the debate over the brain-disease model. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "PSY-SUD-020", text: "Screening with AUDIT and assessment of withdrawal with CIWA-Ar, blood and drug testing, the low-risk drinking limit of 14 units a week, assisted alcohol withdrawal with chlordiazepoxide and thiamine before glucose, relapse prevention with acamprosate, naltrexone or disulfiram, opioid substitution with methadone or buprenorphine, naloxone for opioid toxicity and as take-home supply, harm reduction and blood-borne virus care, indications for inpatient detoxification, safeguarding and DVLA advice. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "PSY-SUD-001", text: "NICE CG115: use AUDIT to identify harmful drinking and dependence, with a comprehensive assessment if the AUDIT score is above 15; SADQ for severity and CIWA-Ar for withdrawal. Offer community-based assisted withdrawal to people drinking more than 15 units a day or scoring 20 or more on AUDIT; consider inpatient or residential withdrawal if they drink more than 30 units a day, score above 30 on SADQ, or have a history of epilepsy, withdrawal seizures or delirium tremens. Use a fixed-dose regimen reducing to zero over 7 to 10 days in the community, preferably chlordiazepoxide or diazepam, dispensing no more than 2 days of medicine at a time; do not offer clomethiazole in the community; consider lorazepam if there is liver impairment. After withdrawal, offer acamprosate or oral naltrexone with a psychological intervention; consider disulfiram as an alternative.", source: "nice-cg115", locator: "Recommendations 1.2 and 1.3", review: "unreviewed" },
+    { id: "PSY-SUD-002", text: "NICE CG52: confirm opioid use with urinalysis at assessment. Offer methadone or buprenorphine as first-line treatment for opioid detoxification; consider lofexidine for some people; do not routinely use clonidine or dihydrocodeine, and do not offer ultra-rapid detoxification. Detoxification normally lasts up to 4 weeks as an inpatient and up to 12 weeks in the community.", source: "nice-cg52", locator: "Recommendations 1.2 and 1.3", review: "unreviewed" },
+    { id: "PSY-SUD-020", text: "Wider bloods and drug testing, the low-risk drinking limit of 14 units a week, thiamine before glucose, naloxone for opioid toxicity and as take-home supply, harm reduction and blood-borne virus care, safeguarding and DVLA advice. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
