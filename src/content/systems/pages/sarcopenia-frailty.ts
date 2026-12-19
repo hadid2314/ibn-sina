@@ -164,7 +164,7 @@ export const sarcopeniaFrailty: TopicPage = {
         node: "measure",
         claims: ["GM-FRA-020"],
       },
-      { test: "Gait speed or timed up and go; grip strength; chair stand test", shows: "Objective function and strength; screens for sarcopenia and falls risk.", node: "measure", claims: ["GM-FRA-020"] },
+      { test: "Gait speed or timed up and go; grip strength; chair stand test", shows: "Objective function and strength; screens for sarcopenia and falls risk.", node: "measure", claims: ["GM-FRA-002", "GM-FRA-020"] },
     ],
     confirmatory: [
       { test: "Comprehensive Geriatric Assessment, including medicines review, cognition, mood, nutrition, continence and home situation", shows: "Finds reversible contributors and sets a shared plan.", node: "reserve", claims: ["GM-FRA-020"] },
@@ -183,7 +183,7 @@ export const sarcopeniaFrailty: TopicPage = {
       { action: "Adequate energy and protein intake, with dietitian input if undernourished; vitamin D if deficient", claims: ["GM-FRA-020"] },
     ],
     definitive: [
-      { action: "Comprehensive Geriatric Assessment with an individualised plan; structured medicines review and deprescribing of drugs that cause falls or confusion", claims: ["GM-FRA-020"] },
+      { action: "Comprehensive Geriatric Assessment with an individualised plan; structured medicines review and deprescribing of drugs that cause falls or confusion", claims: ["GM-FRA-002", "GM-FRA-020"] },
       { action: "Occupational therapy, home adaptations, care package and carer support", claims: ["GM-FRA-020"] },
     ],
     escalation: [
@@ -295,10 +295,11 @@ export const sarcopeniaFrailty: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng56, S.ukGuidance, S.textbook],
   claims: [
     { id: "GM-FRA-001", text: "Features of frailty (phenotype: slow gait, weakness, exhaustion, low activity, weight loss; three or more frail, one or two pre-frail) and frailty syndromes (falls, immobility, delirium, incontinence, susceptibility to medicine side effects). Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
     { id: "GM-FRA-010", text: "Concepts of physiological reserve and threshold, the cumulative deficit and phenotype models, mechanisms of sarcopenia (motor unit loss, anabolic resistance, inflammation, inactivity), consequences of frailty for outcomes, differential diagnoses of new weakness, and evidence on reversibility with exercise and nutrition. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "GM-FRA-002", text: "Multimorbidity is 2 or more long-term conditions, including symptom complexes such as frailty. Use a multimorbidity approach for anyone on 15 or more regular medicines and consider it at 10 to 14; consider tools such as the eFI to find people at risk of unplanned admission. Consider assessing frailty in people with multimorbidity, cautiously in acute illness and without physical performance tests then. Primary care: informal gait speed, self-rated health 6 or less out of 10, more than 5 seconds to walk 4 metres, or PRISMA-7 score 3 or more. Hospital outpatients: also Timed Up and Go over 12 seconds.", source: "nice-ng56", locator: "Recommendations 1.1.1 and 1.3.2 to 1.4.5", review: "unreviewed" },
     { id: "GM-FRA-020", text: "Clinical Frailty Scale 1 to 9, 5 or more frail, scored on function about two weeks before acute illness; grip strength, chair stand, gait speed and timed up and go; sarcopenia defined by low strength, confirmed by low muscle mass and graded by performance; Comprehensive Geriatric Assessment; strength and balance exercise, protein and energy, vitamin D if deficient, medicines review and deprescribing; delirium prevention and early mobilisation in acute illness; advance care planning. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

@@ -2823,6 +2823,16 @@ export const S = {
     status: "read",
     note: "Recommendations 1.3.10 to 1.3.20 (p.r.n. medication, de-escalation) and 1.4.37 to 1.4.52 (rapid tranquillisation, seclusion) read. Other sections not read.",
   },
+  ng56: {
+    id: "nice-ng56",
+    title: "Multimorbidity: clinical assessment and management (NG56)",
+    issuer: "National Institute for Health and Care Excellence (NICE)",
+    url: "https://www.nice.org.uk/guidance/ng56",
+    version: "Published 21 September 2016",
+    checked: "2026-12-19",
+    status: "read",
+    note: "Recommendations 1.1 to 1.4 read (multimorbidity definition, identification, number of medicines, assessing frailty). Sections 1.5 onwards not read.",
+  },
   textbook: {
     id: "physiology-text",
     title: "Physiology and pathology textbook (edition to be chosen by the editor)",

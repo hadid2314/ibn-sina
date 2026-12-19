@@ -176,14 +176,14 @@ export const frailty: TopicPage = {
           student: "Score the baseline state, not the acutely unwell state; a high score prompts comprehensive geriatric assessment and informs shared decisions about treatment intensity.",
         },
         node: "score",
-        claims: ["GMP-GFR-020"],
+        claims: ["GMP-GFR-001", "GMP-GFR-020"],
       },
       { test: "Look for the acute stressor: observations, full blood count, urea and electrolytes, calcium, glucose, CRP, urinalysis, ECG", shows: "Infection, dehydration, acute kidney injury, hyponatraemia, hypercalcaemia, hypoglycaemia or arrhythmia behind the new syndrome.", node: "stressor", claims: ["GMP-GFR-020"] },
       { test: "Delirium screen and cognitive assessment (for example the 4AT)", shows: "Delirium needs its cause treated; underlying dementia is assessed once the acute illness settles.", node: "brain", claims: ["GMP-GFR-020"] },
     ],
     confirmatory: [
-      { test: "Full medication review against explicit criteria (for example STOPP/START)", shows: "Medicines causing falls, confusion or dehydration, and medicines with no current benefit.", node: "drugs", claims: ["GMP-GFR-020"] },
-      { test: "Gait, balance and lying and standing blood pressure", shows: "Fall risk, orthostatic hypotension and need for walking aids.", node: "muscle", claims: ["GMP-GFR-020"] },
+      { test: "Full medication review against explicit criteria (for example STOPP/START)", shows: "Medicines causing falls, confusion or dehydration, and medicines with no current benefit.", node: "drugs", claims: ["GMP-GFR-001", "GMP-GFR-020"] },
+      { test: "Gait, balance and lying and standing blood pressure", shows: "Fall risk, orthostatic hypotension and need for walking aids.", node: "muscle", claims: ["GMP-GFR-001", "GMP-GFR-020"] },
     ],
     definitive: [
       { test: "Comprehensive geriatric assessment", shows: "A multidisciplinary picture of medical, functional, psychological, social and environmental needs, producing a shared, written plan.", node: "decline", claims: ["GMP-GFR-020"] },
@@ -314,9 +314,10 @@ export const frailty: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng56, S.ukGuidance, S.textbook],
   claims: [
     { id: "GMP-GFR-010", text: "Frailty as loss of physiological reserve across systems; phenotype and cumulative deficit models; sarcopenia, cognitive reserve, multimorbidity, polypharmacy, nutrition and isolation as contributors; minor stressors and atypical presentation; frailty syndromes; deconditioning and adverse outcomes; evidence on multicomponent interventions. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "GMP-GFR-001", text: "Multimorbidity is 2 or more long-term conditions, including symptom complexes such as frailty. Use a multimorbidity approach for anyone on 15 or more regular medicines and consider it at 10 to 14; consider tools such as the eFI to find people at risk of unplanned admission. Consider assessing frailty in people with multimorbidity, cautiously in acute illness and without physical performance tests then. Primary care: informal gait speed, self-rated health 6 or less out of 10, more than 5 seconds to walk 4 metres, or PRISMA-7 score 3 or more. Hospital outpatients: also Timed Up and Go over 12 seconds.", source: "nice-ng56", locator: "Recommendations 1.1.1 and 1.3.2 to 1.4.5", review: "unreviewed" },
     { id: "GMP-GFR-020", text: "Recognition with a validated tool (Clinical Frailty Scale scored on baseline function, electronic frailty index in primary care); gait speed, timed up and go and grip strength; search for the acute trigger with observations, bloods, urinalysis and ECG; delirium screen such as the 4AT; medication review with explicit criteria such as STOPP/START; lying and standing blood pressure; comprehensive geriatric assessment; hospital harm prevention; deprescribing; strength and balance exercise; nutrition and vitamin D; advance care planning; referral to geriatric, falls, social and palliative care services. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
