@@ -161,7 +161,7 @@ export const hypoglycaemia: TopicPage = {
         node: "low",
         claims: ["EN-HGLY-020"],
       },
-      { test: "Review of the cause: food, exercise, alcohol, doses and injection sites, new medicines, renal function", shows: "Why it happened and how to prevent the next episode.", node: "mismatch", claims: ["EN-HGLY-020"] },
+      { test: "Review of the cause: food, exercise, alcohol, doses and injection sites, new medicines, renal function", shows: "Why it happened and how to prevent the next episode.", node: "mismatch", claims: ["EN-HGLY-001"] },
     ],
     confirmatory: [
       { test: "In people without diabetes: Whipple's triad (symptoms, a low laboratory glucose, relief when glucose is corrected)", shows: "That the symptoms are truly caused by hypoglycaemia before a cause is pursued.", node: "low", claims: ["EN-HGLY-020"] },
@@ -175,19 +175,19 @@ export const hypoglycaemia: TopicPage = {
   management: {
     immediate: [
       { action: "Conscious and able to swallow: 15 to 20 g of fast-acting carbohydrate (glucose tablets, a sugary drink or fruit juice); recheck after 10 to 15 minutes and repeat if still below 4.0 mmol/L", claims: ["EN-HGLY-020"] },
-      { action: "Unconscious, fitting or unable to swallow safely: nothing by mouth; intramuscular glucagon 1 mg or intravenous glucose (10% or 20%) through a large vein, with airway care", claims: ["EN-HGLY-020"] },
+      { action: "Unconscious, fitting or unable to swallow safely: nothing by mouth; intramuscular glucagon 1 mg or intravenous glucose (10% or 20%) through a large vein, with airway care", claims: ["EN-HGLY-001", "EN-HGLY-020"] },
     ],
     firstLine: [
       { action: "Once glucose is above 4.0 mmol/L and the person is alert, give long-acting carbohydrate such as bread, biscuits or the next meal", claims: ["EN-HGLY-020"] },
       { action: "Do not omit the next insulin dose in type 1 diabetes; review the dose instead", claims: ["EN-HGLY-020"] },
     ],
     definitive: [
-      { action: "Find and correct the cause: education on carbohydrate, exercise and alcohol, dose adjustment, injection technique, review of sulfonylureas and renal function", claims: ["EN-HGLY-020"] },
+      { action: "Find and correct the cause: education on carbohydrate, exercise and alcohol, dose adjustment, injection technique, review of sulfonylureas and renal function", claims: ["EN-HGLY-001"] },
       { action: "Driving advice: check glucose before and during journeys, do not drive below 5 mmol/L, stop and treat if low and wait until fully recovered; severe episodes may need to be reported to the DVLA", claims: ["EN-HGLY-020"] },
     ],
     escalation: [
       { action: "Sulfonylurea or long-acting insulin overdose, or no recovery after treatment: admit for prolonged monitoring and a glucose infusion", claims: ["EN-HGLY-020"] },
-      { action: "Recurrent severe episodes or impaired awareness: specialist diabetes review, structured education, continuous glucose monitoring with alarms, and a glucagon kit for family", claims: ["EN-HGLY-020"] },
+      { action: "Recurrent severe episodes or impaired awareness: specialist diabetes review, structured education, continuous glucose monitoring with alarms, and a glucagon kit for family", claims: ["EN-HGLY-001", "EN-HGLY-020"] },
     ],
   },
   reasoning: [
@@ -296,9 +296,10 @@ export const hypoglycaemia: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng17, S.ukGuidance, S.textbook],
   claims: [
     { id: "EN-HGLY-010", text: "Glucose counter-regulation, why exogenous insulin and sulfonylureas cause hypoglycaemia, the effects of exercise and alcohol, autonomic and neuroglycopenic symptoms, severe hypoglycaemia and its consequences, loss of the glucagon response in type 1 diabetes, impaired awareness, dependence of glucagon on liver glycogen, and the meaning of insulin and C-peptide patterns. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "EN-HGLY-020", text: "The 4.0 mmol/L threshold; capillary glucose testing; 15 to 20 g fast-acting carbohydrate with recheck at 10 to 15 minutes; intramuscular glucagon 1 mg or intravenous glucose when unable to swallow; long-acting carbohydrate afterwards; not omitting insulin; admission for sulfonylurea-related episodes; investigation of hypoglycaemia without diabetes; driving advice; and specialist measures for recurrent episodes. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "EN-HGLY-001", text: "NICE NG17 (type 1 diabetes in adults): assess hypoglycaemia awareness at each annual review with the Gold or Clarke score; impaired awareness of glucose below 3 mmol/L carries a much higher risk of severe hypoglycaemia. For impaired awareness: structured education in flexible basal-bolus insulin therapy, then extra hypoglycaemia education; do not relax glucose targets; review regimens and offer an insulin pump or real-time continuous glucose monitoring; refer to a specialist centre if severe episodes recur. A fast-acting glucose is needed if the person can swallow. With reduced consciousness: intramuscular glucagon by a trained family member or friend (or intravenous glucose by skilled professionals), check at 10 minutes and give intravenous glucose if not improving, then oral carbohydrate when safe, with observation for relapse. If hypoglycaemia becomes problematic, review the insulin regimen, meals, activity and alcohol, injection technique and sites, organic causes such as gastroparesis, insulin sensitivity (renin-angiotensin drugs, renal failure), mental health and self-management skills.", source: "nice-ng17", locator: "Recommendations 1.9.1 to 1.9.16", review: "unreviewed" },
+    { id: "EN-HGLY-020", text: "The 4.0 mmol/L threshold; capillary glucose testing; 15 to 20 g fast-acting carbohydrate with recheck at 10 to 15 minutes; glucagon dose; long-acting carbohydrate afterwards; not omitting insulin; admission for sulfonylurea-related episodes; investigation of hypoglycaemia without diabetes; driving advice. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

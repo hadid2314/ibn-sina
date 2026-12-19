@@ -188,14 +188,14 @@ export const autonomicNeuropathy: TopicPage = {
       { action: "Acute autonomic failure with limb weakness (possible Guillain-Barré syndrome): admit for cardiac and respiratory monitoring", claims: ["PNS-AN-020"] },
     ],
     firstLine: [
-      { action: "Review and reduce medicines that lower blood pressure (antihypertensives, diuretics, nitrates, alpha-blockers, tricyclic antidepressants)", claims: ["PNS-AN-020"] },
+      { action: "Review and reduce medicines that lower blood pressure (antihypertensives, diuretics, nitrates, alpha-blockers, tricyclic antidepressants)", claims: ["PNS-AN-001", "PNS-AN-020"] },
       { action: "Physical measures: rise in stages, adequate fluid and salt intake, smaller meals, avoid alcohol and heat, raise the head of the bed, compression garments, counter-pressure manoeuvres", claims: ["PNS-AN-020"] },
       { action: "Treat the cause: optimise glycaemic control, replace vitamin B12, stop alcohol", claims: ["PNS-AN-020"] },
     ],
     definitive: [
       { action: "Persistent symptomatic orthostatic hypotension: fludrocortisone or midodrine, watching for supine hypertension, oedema and hypokalaemia", claims: ["PNS-AN-020"] },
-      { action: "Gastroparesis: small, frequent, low-fat and low-fibre meals; a prokinetic such as metoclopramide, domperidone or erythromycin for a short course, with attention to their cardiac and neurological cautions", claims: ["PNS-AN-020"] },
-      { action: "Erectile dysfunction: a phosphodiesterase-5 inhibitor if not contraindicated. Bladder: timed voiding or intermittent self-catheterisation", claims: ["PNS-AN-020"] },
+      { action: "Gastroparesis: a small-particle (mashed or pureed) diet and small, frequent meals; no antiemetic has strong evidence, but domperidone (strongest evidence), erythromycin or metoclopramide help some people, with attention to their cardiac and neurological cautions; consider an insulin pump in type 1 diabetes", claims: ["PNS-AN-001", "PNS-AN-020"] },
+      { action: "Erectile dysfunction: a phosphodiesterase-5 inhibitor if not contraindicated. Bladder: timed voiding or intermittent self-catheterisation", claims: ["PNS-AN-001", "PNS-AN-020"] },
     ],
     escalation: [
       { action: "Refer to a specialist service for refractory syncope, intractable vomiting with weight loss (nutritional support, gastric electrical stimulation in selected cases), or features of a central cause", claims: ["PNS-AN-020"] },
@@ -307,9 +307,10 @@ export const autonomicNeuropathy: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng17, S.ukGuidance, S.textbook],
   claims: [
     { id: "PNS-AN-010", text: "Organisation of the autonomic nervous system and the baroreflex; causes of autonomic neuropathy; length-dependent small fibre loss with early vagal involvement; definition and mechanism of neurogenic orthostatic hypotension; gastroparesis, enteropathy, bladder, sexual and sudomotor dysfunction; loss of heart rate variability; silent ischaemia and hypoglycaemia unawareness; supine hypertension; amyloidosis and central causes as differentials. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "PNS-AN-001", text: "NICE NG17 (type 1 diabetes in adults): think of gut autonomic neuropathy with unexplained diarrhoea, particularly at night, and investigate bladder emptying problems for autonomic neuropathy unless another cause is found. Take care that antihypertensives do not worsen orthostatic hypotension, and treat specific manifestations such as abnormal sweating and postural hypotension; anaesthetists should be aware of cardiac autonomic neuropathy. Gastroparesis can only be diagnosed when glucose is not high at the time of testing; advise a small-particle-size (mashed or pureed) diet, consider insulin pump therapy, and explain that no antiemetic has strong evidence, though domperidone (strongest evidence, with cardiac risks), erythromycin or metoclopramide help some people.", source: "nice-ng17", locator: "Recommendations 1.14.14 to 1.14.22", review: "unreviewed" },
     { id: "PNS-AN-020", text: "Lying and standing blood pressure at 1 and 3 minutes; blood tests and ECG; autonomic function tests, bladder scan and gastric emptying study; medicines review and physical measures first; fludrocortisone or midodrine for persistent orthostatic hypotension; dietary measures and short-course prokinetics for gastroparesis; phosphodiesterase-5 inhibitors and intermittent self-catheterisation; monitoring in acute autonomic failure; specialist referral. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

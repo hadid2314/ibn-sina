@@ -163,7 +163,7 @@ export const subduralHaemorrhage: TopicPage = {
       { test: "Full blood count, clotting screen and INR, group and save", shows: "Coagulopathy to correct and readiness for surgery.", node: "risk", claims: ["NEU-SDH-020"] },
     ],
     confirmatory: [
-      { test: "Non-contrast CT head", shows: "The collection, its age by density, its thickness and any midline shift. A low threshold applies to head injury in people on anticoagulants and to older people with unexplained confusion or falls.", node: "ct", claims: ["NEU-SDH-020"] },
+      { test: "Non-contrast CT head", shows: "The collection, its age by density, its thickness and any midline shift. A low threshold applies to head injury in people on anticoagulants and to older people with unexplained confusion or falls.", node: "ct", claims: ["NEU-SDH-001", "NEU-SDH-020"] },
     ],
     definitive: [
       { test: "MRI head when CT is equivocal", shows: "Isodense or small bilateral collections that CT can miss.", node: "ct", claims: ["NEU-SDH-020"] },
@@ -171,9 +171,9 @@ export const subduralHaemorrhage: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "ABCDE with cervical spine care after trauma; regular neurological observations", claims: ["NEU-SDH-020"] },
-      { action: "Reverse anticoagulation urgently (for warfarin, prothrombin complex concentrate with intravenous vitamin K; specific reversal agents for direct oral anticoagulants where available) and withhold antiplatelets on specialist advice", claims: ["NEU-SDH-020"] },
-      { action: "Discuss with the neurosurgical team and send the images", claims: ["NEU-SDH-020"] },
+      { action: "ABCDE with cervical spine care after trauma; regular neurological observations", claims: ["NEU-SDH-001", "NEU-SDH-020"] },
+      { action: "Reverse anticoagulation urgently (for warfarin, prothrombin complex concentrate with intravenous vitamin K; specific reversal agents for direct oral anticoagulants where available) and withhold antiplatelets on specialist advice", claims: ["NEU-SDH-001", "NEU-SDH-020"] },
+      { action: "Discuss with the neurosurgical team and send the images", claims: ["NEU-SDH-001", "NEU-SDH-020"] },
     ],
     firstLine: [
       { action: "Small collection with few or no symptoms: observe, with repeat CT and a plan agreed with neurosurgery", claims: ["NEU-SDH-020"] },
@@ -294,9 +294,10 @@ export const subduralHaemorrhage: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng232, S.ukGuidance, S.textbook],
   claims: [
     { id: "NEU-SDH-010", text: "Meningeal layers and bridging veins, effect of atrophy and anticoagulation, the latent interval and intracranial volume compensation, membrane formation and growth of chronic collections, CT appearances by age and by compartment, herniation signs, and the contrast with extradural haematoma. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "NEU-SDH-001", text: "NICE NG232: Adults: CT head within 1 hour for GCS 12 or less initially, below 15 at 2 hours, suspected open, depressed or basal skull fracture, post-traumatic seizure, focal deficit or more than one vomit; within 8 hours with loss of consciousness or amnesia plus age 65 or over, bleeding disorder, dangerous mechanism or over 30 minutes' retrograde amnesia; consider within 8 hours on anticoagulant or antiplatelet (not aspirin alone); separate under-16 criteria; CT not MRI first, no skull X-ray; CT cervical spine criteria; ABC first, intoxication assumed only after brain injury excluded; early airway help at GCS 8 or less; consider tranexamic acid at GCS 12 or less within 2 hours; reversal of anticoagulation; admission criteria; neurosurgical discussion criteria.", source: "nice-ng232", locator: "Recommendations 1.3.17, 1.4.1 to 1.4.16, 1.5.1 to 1.5.13, 1.6.1 to 1.6.11, 1.9.1", review: "unreviewed" },
     { id: "NEU-SDH-020", text: "Neurological observations and CT head with a low threshold in older people and those on anticoagulants; MRI when CT is equivocal; urgent reversal of anticoagulation; neurosurgical discussion; observation of small asymptomatic collections, burr-hole drainage of symptomatic chronic collections and craniotomy for acute collections; emergency measures for herniation; safeguarding in infants; later decisions on anticoagulation and falls. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

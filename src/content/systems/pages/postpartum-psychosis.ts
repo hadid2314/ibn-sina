@@ -31,7 +31,7 @@ export const postpartumPsychosis: TopicPage = {
     "Onset within days to two weeks of birth; about 1 to 2 per 1,000 births.",
     "Bipolar disorder or a previous postpartum psychosis are the strongest risk factors.",
     "Mania or depression with delusions, hallucinations, perplexity and rapid fluctuation.",
-    "A psychiatric emergency: same-day specialist assessment and usually admission to a mother and baby unit.",
+    "A psychiatric emergency: specialist assessment within 4 hours and usually admission to a mother and baby unit.",
     "Exclude physical causes of an acute confusional state after birth.",
     "Plan future pregnancies with perinatal mental health services.",
   ],
@@ -148,15 +148,15 @@ export const postpartumPsychosis: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Treat as an emergency: same-day assessment by perinatal mental health or crisis services; do not leave the mother unsupervised with the baby", claims: ["PSY-PPP-020"] },
-      { action: "Admit, ideally to a mother and baby unit; use the Mental Health Act if she lacks insight and refuses necessary admission", claims: ["PSY-PPP-020"] },
+      { action: "Treat as an emergency: referral for assessment by perinatal mental health or crisis services within 4 hours; do not leave the mother unsupervised with the baby", claims: ["PSY-PPP-001", "PSY-PPP-020"] },
+      { action: "Admit, ideally to a mother and baby unit; use the Mental Health Act if she lacks insight and refuses necessary admission", claims: ["PSY-PPP-001", "PSY-PPP-020"] },
     ],
     firstLine: [
       { action: "Antipsychotic medicine, with a short-term benzodiazepine for agitation and sleep", detail: "The choice takes breastfeeding into account and is made by the specialist team.", claims: ["PSY-PPP-020"] },
       { action: "Support the relationship with the baby, involve the partner and family, and safeguard the infant", claims: ["PSY-PPP-020"] },
     ],
     definitive: [
-      { action: "Add or restart a mood stabiliser such as lithium where indicated; lithium is generally not combined with breastfeeding, and valproate is avoided in women who could become pregnant", claims: ["PSY-PPP-020"] },
+      { action: "Add or restart a mood stabiliser such as lithium where indicated; lithium is generally not combined with breastfeeding, and valproate is avoided in women who could become pregnant", claims: ["PSY-PPP-001", "PSY-PPP-020"] },
       { action: "After recovery: follow-up for the depressive phase, relapse prevention, contraception advice and a written plan for future pregnancies", claims: ["PSY-PPP-020"] },
     ],
     escalation: [
@@ -190,8 +190,8 @@ export const postpartumPsychosis: TopicPage = {
       kind: "recognition",
       stem: "A midwife visits a woman on day 6. She is suspicious, has not slept for two nights, and says the baby is not hers. An hour later she seems calm and chats normally.",
       prompt: "What is the diagnosis and does the calm spell change the urgency?",
-      keyPoints: ["Onset in the first two weeks", "Delusion about the baby", "Fluctuation with lucid intervals", "Still needs same-day assessment"],
-      model: "Postpartum psychosis. Lucid intervals are typical and do not lower the urgency; she needs same-day specialist assessment and should not be left alone with the baby.",
+      keyPoints: ["Onset in the first two weeks", "Delusion about the baby", "Fluctuation with lucid intervals", "Still needs assessment within 4 hours"],
+      model: "Postpartum psychosis. Lucid intervals are typical and do not lower the urgency; she needs specialist assessment within 4 hours and should not be left alone with the baby.",
       answerLabel: "Postpartum psychosis",
       rule: "Lucid intervals do not reassure.",
     },
@@ -270,9 +270,10 @@ export const postpartumPsychosis: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cg192, S.ukGuidance, S.textbook],
   claims: [
     { id: "PSY-PPP-010", text: "Incidence and timing of postpartum psychosis, its link with bipolar disorder and family history, proposed hormonal, sleep and immune triggers and their uncertainty, the clinical features including perplexity and fluctuation, risks to mother and infant, and recurrence. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "PSY-PPP-001", text: "NICE CG192: at booking and in the early postnatal period, and at later contacts in the first year, consider asking the 2 depression identification questions and the GAD-2; if positive, at risk or of concern, consider the EPDS or PHQ-9 as part of a full assessment or refer to the GP (or to mental health services if severe illness is suspected); refer all women with suspected or past severe mental illness to secondary (preferably perinatal) mental health services; refer suspected postpartum psychosis for assessment within 4 hours; for persistent subthreshold or mild to moderate depression consider facilitated self-help; for moderate or severe depression consider a high-intensity psychological intervention such as CBT and/or a TCA, SSRI or SNRI, weighing breastfeeding and medicine risks with specialist advice; no valproate or carbamazepine for mental health problems in women planning pregnancy, pregnant or breastfeeding; inpatient care within 12 months of childbirth should normally be in a specialist mother and baby unit.", source: "nice-cg192", locator: "Recommendations 1.4.2-1.4.36, 1.5.4-1.5.12, 1.8.1-1.8.8, 1.10.1", review: "unreviewed" },
     { id: "PSY-PPP-020", text: "Emergency same-day assessment, exclusion of organic causes with examination, bloods, urine and selective imaging, admission to a mother and baby unit, use of the Mental Health Act, antipsychotic and mood stabiliser treatment with attention to breastfeeding, avoidance of valproate, electroconvulsive therapy for severe illness and planning for future pregnancies. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

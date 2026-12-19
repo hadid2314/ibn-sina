@@ -168,7 +168,7 @@ export const diabeticRetinopathy: TopicPage = {
           student: "Offered to everyone with diabetes aged 12 and over, at intervals set by previous results, and more often in pregnancy. Images are graded for retinopathy and maculopathy and referable disease goes to hospital eye services.",
         },
         node: "photo",
-        claims: ["EN-DR-020"],
+        claims: ["EN-DR-002", "EN-DR-020"],
       },
       { test: "HbA1c, blood pressure, lipids, urine albumin:creatinine ratio", shows: "Modifiable drivers and accompanying microvascular disease.", node: "glucose", claims: ["EN-DR-020"] },
     ],
@@ -183,20 +183,20 @@ export const diabeticRetinopathy: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Sudden visual loss, new floaters, or a painful red eye in someone with diabetes: same-day ophthalmology assessment", claims: ["EN-DR-020"] },
-      { action: "New vessels or pre-retinal haemorrhage found at screening: urgent referral to hospital eye services", claims: ["EN-DR-020"] },
+      { action: "Sudden visual loss, new floaters, or a painful red eye in someone with diabetes: same-day ophthalmology assessment", claims: ["EN-DR-002", "EN-DR-020"] },
+      { action: "New vessels or pre-retinal haemorrhage found at screening: urgent referral to hospital eye services", claims: ["EN-DR-002", "EN-DR-020"] },
     ],
     firstLine: [
-      { action: "Optimise glucose, blood pressure and lipids, and support stopping smoking, at every stage", detail: "Where HbA1c is to be lowered quickly, arrange a retinal check first if retinopathy is already present.", claims: ["EN-DR-020"] },
+      { action: "Optimise glucose, blood pressure and lipids, and support stopping smoking, at every stage", detail: "Where HbA1c is to be lowered quickly, arrange a retinal check first if retinopathy is already present.", claims: ["EN-DR-001", "EN-DR-020"] },
       { action: "Background retinopathy without maculopathy: continue screening; no eye treatment is needed", claims: ["EN-DR-020"] },
     ],
     definitive: [
-      { action: "Proliferative retinopathy: pan-retinal photocoagulation (laser); anti-VEGF injections are sometimes used as well", detail: "Laser reduces the risk of severe visual loss but can reduce peripheral and night vision, which may affect driving.", claims: ["EN-DR-020"] },
-      { action: "Centre-involving macular oedema with reduced vision: intravitreal anti-VEGF injections, repeated; intravitreal steroid implant or macular laser as alternatives", claims: ["EN-DR-020"] },
+      { action: "Proliferative retinopathy: pan-retinal photocoagulation (laser) offered at diagnosis, started within 4 weeks (at most 6) and completed within 4 weeks; anti-VEGF if it stays active after complete laser, or as a temporary measure (for example vitreous haemorrhage blocking laser)", detail: "Laser reduces the risk of severe visual loss but can reduce peripheral and night vision, which may affect driving.", claims: ["EN-DR-001"] },
+      { action: "Macular oedema: macular laser if not centre-involving; centre-involving with good vision, laser or observation; centre-involving with reduced vision and retinal thickness 400 micrometres or more, intravitreal anti-VEGF; under 400, anti-VEGF or laser; steroid as an option to discuss", claims: ["EN-DR-001"] },
     ],
     escalation: [
       { action: "Vitrectomy for vitreous haemorrhage that does not clear or for tractional retinal detachment threatening the macula", claims: ["EN-DR-020"] },
-      { action: "Pregnancy: retinal assessment early in pregnancy and again later; closer follow-up if retinopathy is present", claims: ["EN-DR-020"] },
+      { action: "Pregnancy: retinal assessment early in pregnancy and again later; closer follow-up if retinopathy is present", claims: ["EN-DR-001", "EN-DR-020"] },
       { action: "Sight impairment: low vision services, certification where eligible, and advice about DVLA visual standards for driving", claims: ["EN-DR-020"] },
     ],
   },
@@ -306,9 +306,11 @@ export const diabeticRetinopathy: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng17, S.ng242, S.ukGuidance, S.textbook],
   claims: [
     { id: "EN-DR-010", text: "Retinal capillary structure and the blood-retinal barrier; pericyte loss, leakage and capillary closure in diabetes; features of background, pre-proliferative and proliferative retinopathy and maculopathy; VEGF-driven neovascularisation; vitreous haemorrhage, tractional detachment and neovascular glaucoma; risk factors including pregnancy; early worsening after rapid glycaemic improvement; mechanism of pan-retinal laser. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "EN-DR-020", text: "Diabetic eye screening by digital retinal photography from age 12 with more frequent review in pregnancy; assessment of systemic risk factors; slit-lamp examination, optical coherence tomography, fluorescein angiography and ultrasound; urgent and same-day referral criteria; risk factor control; pan-retinal photocoagulation for proliferative disease; intravitreal anti-VEGF, steroid implant or macular laser for macular oedema; vitrectomy; low vision support and driving advice. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "EN-DR-001", text: "NICE NG242: discuss how long-term diabetes control protects vision; tell the ophthalmologist before treatment likely to cause a rapid, large fall in HbA1c; manage blood pressure in people with hypertension (but not to prevent retinopathy in those without), and ophthalmologists should consider fenofibrate in type 2 diabetes with non-proliferative retinopathy. Hospital eye services consider review every 6 to 12 months for moderate and every 3 to 6 months for severe non-proliferative retinopathy. Proliferative retinopathy: offer panretinal photocoagulation at diagnosis, starting within 4 weeks (at most 6) and completing within 4 weeks, same day for high-risk features; offer anti-VEGF if disease stays active after complete laser; consider anti-VEGF temporarily for vitreous haemorrhage preventing laser or before cataract surgery. Macular oedema: offer treatment when clinically significant; macular laser for non-centre-involving oedema; laser or observation for centre-involving oedema with good vision; anti-VEGF for centre-involving oedema with visual impairment and central retinal thickness 400 micrometres or more, and anti-VEGF or laser below 400. Retinal assessment in pregnancy follows the diabetes in pregnancy guideline.", source: "nice-ng242", locator: "Recommendations 1.1 to 1.6", review: "unreviewed" },
+    { id: "EN-DR-002", text: "NICE NG17 (type 1 diabetes in adults): refer to the local eye screening service at diagnosis and encourage attendance. Arrange emergency ophthalmology review for sudden loss of vision, rubeosis iridis, pre-retinal or vitreous haemorrhage, or retinal detachment, and refer a large sudden unexplained drop in visual acuity in line with UK National Screening Committee criteria.", source: "nice-ng17", locator: "Recommendations 1.14.4 to 1.14.7", review: "unreviewed" },
+    { id: "EN-DR-020", text: "Screening from age 12 by digital retinal photography; slit-lamp examination, optical coherence tomography, fluorescein angiography and ultrasound; vitrectomy; low vision support and driving advice. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

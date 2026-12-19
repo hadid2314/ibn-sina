@@ -1553,6 +1553,16 @@ export const S = {
     status: "read",
     note: "Read recommendations 1.1 to 1.5 (risk factors, causes, early signs, red flags, multidisciplinary care). Later sections on comorbidities not yet read.",
   },
+  ng242: {
+    id: "nice-ng242",
+    title: "Diabetic retinopathy: management and monitoring (NG242)",
+    issuer: "National Institute for Health and Care Excellence (NICE)",
+    url: "https://www.nice.org.uk/guidance/ng242",
+    version: "Published 13 August 2024",
+    checked: "2026-12-19",
+    status: "read",
+    note: "Read recommendations 1.1 to 1.6 (vitrectomy subsection not read in full).",
+  },
   textbook: {
     id: "physiology-text",
     title: "Physiology and pathology textbook (edition to be chosen by the editor)",

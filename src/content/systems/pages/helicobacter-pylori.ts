@@ -183,11 +183,11 @@ export const helicobacterPylori: TopicPage = {
       },
     ],
     confirmatory: [
-      { test: "Carbon-13 urea breath test or stool antigen test", shows: "Active infection. Valid only after 2 weeks without a PPI and 4 weeks without antibiotics. Laboratory serology is acceptable only where locally validated and cannot be used after treatment.", node: "test", claims: ["INF-HP-020"] },
+      { test: "Carbon-13 urea breath test or stool antigen test", shows: "Active infection. Valid only after 2 weeks without a PPI and 4 weeks without antibiotics. Laboratory serology is acceptable only where locally validated and cannot be used after treatment.", node: "test", claims: ["INF-HP-001"] },
     ],
     definitive: [
       { test: "Upper gastrointestinal endoscopy with biopsies (rapid urease test, histology, and culture for sensitivities after treatment failure)", shows: "Ulcers, gastritis, atrophy and malignancy. Gastric ulcers are biopsied and re-examined after treatment to confirm healing and exclude cancer.", node: "ulcer", claims: ["INF-HP-020"] },
-      { test: "Retest with a urea breath test after eradication where confirmation matters", shows: "Not needed routinely. Used after a complicated or gastric ulcer, MALT lymphoma, persistent symptoms or doubtful adherence, once the washout periods have passed.", node: "test", claims: ["INF-HP-020"] },
+      { test: "Retest with a urea breath test after eradication where confirmation matters", shows: "Not needed routinely. Used after a complicated or gastric ulcer, MALT lymphoma, persistent symptoms or doubtful adherence, once the washout periods have passed.", node: "test", claims: ["INF-HP-001", "INF-HP-020"] },
     ],
   },
   management: {
@@ -196,7 +196,7 @@ export const helicobacterPylori: TopicPage = {
       { action: "Alarm features: refer for urgent endoscopy on the suspected cancer pathway (dysphagia at any age; age 55 or over with weight loss and upper abdominal pain, reflux or dyspepsia)", claims: ["INF-HP-020"] },
     ],
     firstLine: [
-      { action: "Positive test: 7 days of twice-daily PPI plus amoxicillin plus either clarithromycin or metronidazole", detail: { beginner: "Three medicines taken together twice a day for a week. Finishing the course matters.", student: "Choose the regimen with attention to previous clarithromycin or metronidazole exposure, since prior use predicts resistance. Penicillin allergy: PPI, clarithromycin and metronidazole." }, claims: ["INF-HP-020"] },
+      { action: "Positive test: 7 days of twice-daily PPI plus amoxicillin plus either clarithromycin or metronidazole", detail: { beginner: "Three medicines taken together twice a day for a week. Finishing the course matters.", student: "Choose the regimen with attention to previous clarithromycin or metronidazole exposure, since prior use predicts resistance. Penicillin allergy: PPI, clarithromycin and metronidazole." }, claims: ["INF-HP-001"] },
       { action: "Review and where possible stop NSAIDs; advise on smoking, alcohol and adherence", claims: ["INF-HP-020"] },
     ],
     definitive: [
@@ -204,7 +204,7 @@ export const helicobacterPylori: TopicPage = {
     ],
     escalation: [
       { action: "Persistent infection after first-line treatment: a second-line regimen using the antibiotic not used before, or a quinolone, tetracycline or bismuth-containing regimen", claims: ["INF-HP-020"] },
-      { action: "Failure of second-line treatment: seek gastroenterology or microbiology advice, with endoscopic culture and sensitivity testing", claims: ["INF-HP-020"] },
+      { action: "Failure of second-line treatment: seek gastroenterology or microbiology advice, with endoscopic culture and sensitivity testing", claims: ["INF-HP-001", "INF-HP-020"] },
     ],
   },
   reasoning: [
@@ -314,9 +314,10 @@ export const helicobacterPylori: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cg184, S.ukGuidance, S.textbook],
   claims: [
     { id: "INF-HP-010", text: "Control of gastric acid by gastrin and somatostatin and mucosal defence; H. pylori microbiology, urease, motility, CagA and VacA; chronic gastritis; antral-predominant gastritis with hypergastrinaemia and duodenal ulcer versus corpus gastritis with atrophy, hypochlorhydria, intestinal metaplasia and cancer; MALT lymphoma; associations with iron and vitamin B12 deficiency and immune thrombocytopenia; clinical features and complications of peptic ulcer; the basis of the urea breath test and of false negatives; determinants of differing outcomes. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "INF-HP-001", text: "NICE CG184: 2-week washout after PPI before breath or stool antigen test; test with carbon-13 urea breath test, stool antigen or locally validated laboratory serology; retest with breath test; no office-based serology. First-line eradication: 7-day twice-daily PPI, amoxicillin and clarithromycin or metronidazole (lowest acquisition cost, previous exposure); penicillin allergy: PPI, clarithromycin, metronidazole; gastroenterology advice if second-line fails. Gastric ulcer and H pylori: repeat endoscopy 6 to 8 weeks after beginning treatment; peptic ulcer and H pylori: retest 6 to 8 weeks after beginning treatment. Offer people with GORD a full-dose PPI for 4 or 8 weeks; if symptoms recur, the lowest dose possible; H2RA if inadequate response. Uninvestigated dyspepsia: full-dose PPI for 4 weeks and H pylori test and treat.", source: "nice-cg184", locator: "Recommendations 1.4.2 to 1.4.4, 1.6.2 to 1.6.5, 1.7.3, 1.7.4, 1.9.1 to 1.9.5 and 1.9.12", review: "unreviewed" },
     { id: "INF-HP-020", text: "Test and treat for dyspepsia without alarm features; carbon-13 urea breath test or stool antigen test after 2 weeks without a PPI and 4 weeks without antibiotics; limits of serology; urgent endoscopy criteria (dysphagia; age 55 or over with weight loss and upper abdominal pain, reflux or dyspepsia); 7-day twice-daily triple therapy with a PPI, amoxicillin and clarithromycin or metronidazole, and the penicillin-allergy regimen; regimen choice by previous antibiotic exposure; PPI continuation and repeat endoscopy for gastric ulcer; indications for retesting; second-line regimens and referral after failure. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

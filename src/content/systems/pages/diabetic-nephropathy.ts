@@ -166,17 +166,17 @@ export const diabeticNephropathy: TopicPage = {
           student: "An ACR of 3 mg/mmol or more is abnormal. Because exercise, fever, urinary infection, menstruation and heart failure raise it transiently, an abnormal result in the lower range is confirmed on a repeat early morning sample.",
         },
         node: "albumin",
-        claims: ["EN-DN-020"],
+        claims: ["EN-DN-001"],
       },
-      { test: "Serum creatinine and eGFR, every year", shows: "Level and rate of change of kidney function; some people lose eGFR without albuminuria.", node: "gfr", claims: ["EN-DN-020"] },
+      { test: "Serum creatinine and eGFR, every year", shows: "Level and rate of change of kidney function; some people lose eGFR without albuminuria.", node: "gfr", claims: ["EN-DN-001"] },
     ],
     confirmatory: [
-      { test: "Urine dipstick for blood, and urine culture if symptomatic", shows: "Haematuria suggests a different or additional kidney disease; infection can falsely raise ACR.", node: "albumin", claims: ["EN-DN-020"] },
+      { test: "Urine dipstick for blood, and urine culture if symptomatic", shows: "Haematuria suggests a different or additional kidney disease; infection can falsely raise ACR.", node: "albumin", claims: ["EN-DN-001", "EN-DN-020"] },
       { test: "Blood pressure, HbA1c, lipids, potassium and retinal screening result", shows: "Drivers of progression, safety for renin-angiotensin blockade and whether retinopathy accompanies the kidney disease.", node: "bp", claims: ["EN-DN-020"] },
     ],
     definitive: [
-      { test: "Renal ultrasound when the picture is atypical or eGFR is falling quickly", shows: "Kidney size and obstruction; kidneys are often normal-sized or large in diabetic disease.", node: "gfr", claims: ["EN-DN-020"] },
-      { test: "Kidney biopsy, only when another diagnosis is suspected", shows: "Basement membrane thickening, mesangial expansion and nodular glomerulosclerosis, or an alternative disease. The diagnosis is usually clinical.", node: "structure", claims: ["EN-DN-020"] },
+      { test: "Renal ultrasound when the picture is atypical or eGFR is falling quickly", shows: "Kidney size and obstruction; kidneys are often normal-sized or large in diabetic disease.", node: "gfr", claims: ["EN-DN-001", "EN-DN-020"] },
+      { test: "Kidney biopsy, only when another diagnosis is suspected", shows: "Basement membrane thickening, mesangial expansion and nodular glomerulosclerosis, or an alternative disease. The diagnosis is usually clinical.", node: "structure", claims: ["EN-DN-001", "EN-DN-020"] },
     ],
   },
   management: {
@@ -185,16 +185,16 @@ export const diabeticNephropathy: TopicPage = {
       { action: "Treat hyperkalaemia, fluid overload or acute kidney injury as emergencies in their own right", claims: ["EN-DN-020"] },
     ],
     firstLine: [
-      { action: "ACE inhibitor or ARB (not both together), titrated to the highest licensed dose tolerated, for confirmed albuminuria even if blood pressure is normal", detail: "Check creatinine and potassium one to two weeks after starting and after each dose increase. A small rise in creatinine is expected. Avoid in pregnancy.", claims: ["EN-DN-020"] },
-      { action: "SGLT2 inhibitor in addition, where kidney function allows", claims: ["EN-DN-020"] },
-      { action: "Blood pressure control, statin, stopping smoking, weight and salt reduction", claims: ["EN-DN-020"] },
+      { action: "ACE inhibitor or ARB (not both together), titrated to the highest licensed dose tolerated, for confirmed albuminuria even if blood pressure is normal", detail: "Check creatinine and potassium one to two weeks after starting and after each dose increase. A small rise in creatinine is expected. Avoid in pregnancy.", claims: ["EN-DN-002", "EN-DN-020"] },
+      { action: "SGLT2 inhibitor in addition, where kidney function allows", claims: ["EN-DN-002", "EN-DN-020"] },
+      { action: "Blood pressure control, statin, stopping smoking, weight and salt reduction", claims: ["EN-DN-002", "EN-DN-020"] },
     ],
     definitive: [
       { action: "Individualised glycaemic control, adjusting medicines as eGFR falls: review metformin dose and stop it at low eGFR; reduce insulin and sulfonylurea doses because hypoglycaemia risk rises", claims: ["EN-DN-020"] },
       { action: "Avoid nephrotoxins (NSAIDs; care with contrast) and manage CKD complications: anaemia, bone-mineral disorder, acidosis", claims: ["EN-DN-020"] },
     ],
     escalation: [
-      { action: "Refer to nephrology for a rapid or sustained fall in eGFR, low eGFR, heavy albuminuria, uncontrolled hypertension on several agents, or features suggesting non-diabetic kidney disease", claims: ["EN-DN-020"] },
+      { action: "Refer to nephrology for a rapid or sustained fall in eGFR, low eGFR, heavy albuminuria, uncontrolled hypertension on several agents, or features suggesting non-diabetic kidney disease", claims: ["EN-DN-002", "EN-DN-020"] },
       { action: "Advanced disease: timely preparation for dialysis, transplantation (kidney alone or with pancreas in selected people with type 1 diabetes) or conservative care", claims: ["EN-DN-020"] },
     ],
   },
@@ -304,9 +304,11 @@ export const diabeticNephropathy: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng203, S.ng17, S.ukGuidance, S.textbook],
   claims: [
     { id: "EN-DN-010", text: "Glomerular filtration barrier, arteriolar control of filtration pressure and tubuloglomerular feedback; hyperfiltration, basement membrane thickening, mesangial expansion and nodular glomerulosclerosis in diabetes; natural history from albuminuria to falling GFR; non-albuminuric disease; hypertension as cause and consequence; cardiovascular risk; features suggesting non-diabetic kidney disease; proposed mechanisms of SGLT2 inhibitor benefit. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "EN-DN-020", text: "Annual early morning ACR and eGFR with a threshold of 3 mg/mmol and confirmation on repeat; dipstick, ultrasound and biopsy for atypical features; ACE inhibitor or ARB titrated up for confirmed albuminuria regardless of blood pressure, with creatinine and potassium monitoring; SGLT2 inhibitor; blood pressure, glucose and lipid management; dose adjustment of glucose-lowering drugs; sick day withholding of medicines; avoiding nephrotoxins; nephrology referral and renal replacement planning. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "EN-DN-001", text: "NICE NG17 (type 1 diabetes in adults): once a year ask for an early morning urine sample for albumin:creatinine ratio (urine albumin concentration alone is a poor alternative) and measure eGFR at the same time. Suspect other renal disease if progressive retinopathy is absent, blood pressure is particularly high, proteinuria develops suddenly, there is significant haematuria, or the person is systemically unwell. Maintain blood pressure targets, advise avoiding a high-protein diet, and manage kidney disease in line with the chronic kidney disease guideline.", source: "nice-ng17", locator: "Recommendations 1.14.8 to 1.14.13", review: "unreviewed" },
+    { id: "EN-DN-002", text: "NICE NG203: Renal ultrasound indications; BP targets by ACR (below 140/90 if ACR under 70, below 130/80 if 70 or more); ACE inhibitor or ARB thresholds (diabetes ACR 3 or more; no diabetes ACR 70 or more; hypertension with ACR above 30); potassium and eGFR checks before and 1 to 2 weeks after; potassium above 5.0 do not routinely start, 6.0 stop; accept eGFR fall under 25% or creatinine rise under 30%; no dual RAS blockade; SGLT2 inhibitor criteria; finerenone; antiplatelets for secondary prevention; referral criteria including the Kidney Failure Risk Equation above 5% at 5 years.", source: "nice-ng203", locator: "Recommendations 1.2.5, 1.5.5, 1.6.1 to 1.6.23", review: "unreviewed" },
+    { id: "EN-DN-020", text: "Threshold of 3 mg/mmol and confirmation on repeat; creatinine and potassium monitoring; glucose and lipid management; dose adjustment of glucose-lowering drugs; sick day withholding of medicines; avoiding nephrotoxins; renal replacement planning. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

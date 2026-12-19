@@ -165,7 +165,7 @@ export const extraduralHaemorrhage: TopicPage = {
           student: "A falling GCS or a new pupillary or motor asymmetry indicates an expanding lesion. Record the trend, not a single value.",
         },
         node: "gcs",
-        claims: ["NEU-EDH-020"],
+        claims: ["NEU-EDH-001", "NEU-EDH-020"],
       },
       { test: "Capillary glucose, full blood count, clotting screen, group and save", shows: "Excludes hypoglycaemia as a cause of drowsiness and identifies coagulopathy that needs correcting before surgery.", node: "clot", claims: ["NEU-EDH-020"] },
     ],
@@ -177,7 +177,7 @@ export const extraduralHaemorrhage: TopicPage = {
           student: "First-line imaging after head injury with risk features such as reduced or failing GCS, suspected skull fracture, focal deficit, seizure or repeated vomiting; standard UK teaching is a scan within 1 hour when these are present. Biconvex hyperdense collection confirms the diagnosis.",
         },
         node: "ct",
-        claims: ["NEU-EDH-020"],
+        claims: ["NEU-EDH-001"],
       },
     ],
     definitive: [
@@ -186,13 +186,13 @@ export const extraduralHaemorrhage: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Airway with cervical spine protection, oxygen, and intubation if GCS is 8 or less or falling rapidly", claims: ["NEU-EDH-020"] },
+      { action: "Airway with cervical spine protection, oxygen, and intubation if GCS is 8 or less or falling rapidly", claims: ["NEU-EDH-001", "NEU-EDH-020"] },
       { action: "Avoid hypoxia and hypotension: both worsen secondary brain injury", claims: ["NEU-EDH-020"] },
-      { action: "Immediate discussion with neurosurgery once CT shows the collection", claims: ["NEU-EDH-020"] },
+      { action: "Immediate discussion with neurosurgery once CT shows the collection", claims: ["NEU-EDH-001", "NEU-EDH-020"] },
     ],
     firstLine: [
       { action: "While awaiting theatre: nurse head-up at about 30 degrees, keep the neck in a neutral position, and give an osmotic agent (mannitol or hypertonic saline) on neurosurgical or critical care advice", claims: ["NEU-EDH-020"] },
-      { action: "Reverse anticoagulation and correct coagulopathy", claims: ["NEU-EDH-020"] },
+      { action: "Reverse anticoagulation and correct coagulopathy", claims: ["NEU-EDH-001", "NEU-EDH-020"] },
     ],
     definitive: [
       { action: "Urgent craniotomy, evacuation of the clot and control of the bleeding vessel", claims: ["NEU-EDH-020"] },
@@ -309,9 +309,10 @@ export const extraduralHaemorrhage: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng232, S.ukGuidance, S.textbook],
   claims: [
     { id: "NEU-EDH-010", text: "Anatomy of the dura and middle meningeal artery, the Monro-Kellie doctrine and pressure-volume curve, the lucid interval, CT appearance of extradural versus subdural collections, uncal herniation with third nerve compression, false localising signs and Cushing's response. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "NEU-EDH-001", text: "NICE NG232: Adults: CT head within 1 hour for GCS 12 or less initially, below 15 at 2 hours, suspected open, depressed or basal skull fracture, post-traumatic seizure, focal deficit or more than one vomit; within 8 hours with loss of consciousness or amnesia plus age 65 or over, bleeding disorder, dangerous mechanism or over 30 minutes' retrograde amnesia; consider within 8 hours on anticoagulant or antiplatelet (not aspirin alone); separate under-16 criteria; CT not MRI first, no skull X-ray; CT cervical spine criteria; ABC first, intoxication assumed only after brain injury excluded; early airway help at GCS 8 or less; consider tranexamic acid at GCS 12 or less within 2 hours; reversal of anticoagulation; admission criteria; neurosurgical discussion criteria.", source: "nice-ng232", locator: "Recommendations 1.3.17, 1.4.1 to 1.4.16, 1.5.1 to 1.5.13, 1.6.1 to 1.6.11, 1.9.1", review: "unreviewed" },
     { id: "NEU-EDH-020", text: "Head injury assessment with serial GCS; CT head as first-line imaging with risk features, within 1 hour; intubation at GCS 8 or less; avoidance of hypoxia and hypotension; head-up positioning and osmotic therapy as temporising measures; reversal of anticoagulation; urgent neurosurgical referral and craniotomy; observation of small collections. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

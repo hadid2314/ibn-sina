@@ -175,12 +175,12 @@ export const hypertensiveRetinopathy: TopicPage = {
           student: "Grade of retinopathy. Haemorrhages or disc swelling with a blood pressure of 180/120 mmHg or more identify accelerated hypertension. Fundoscopy is part of the assessment of every person with newly diagnosed hypertension.",
         },
         node: "exudative",
-        claims: ["EYE-HTR-020"],
+        claims: ["EYE-HTR-001", "EYE-HTR-020"],
       },
-      { test: "Urine dipstick and albumin-to-creatinine ratio, creatinine and electrolytes, 12-lead ECG, glucose or HbA1c and lipids", shows: "Other target organ damage and overall cardiovascular risk.", node: "organs", claims: ["EYE-HTR-020"] },
+      { test: "Urine dipstick and albumin-to-creatinine ratio, creatinine and electrolytes, 12-lead ECG, glucose or HbA1c and lipids", shows: "Other target organ damage and overall cardiovascular risk.", node: "organs", claims: ["EYE-HTR-001"] },
     ],
     confirmatory: [
-      { test: "Ambulatory or home blood pressure monitoring when the clinic reading is raised but not severe and there are no signs of accelerated hypertension", shows: "Confirms sustained hypertension before lifelong treatment.", node: "bp", claims: ["EYE-HTR-020"] },
+      { test: "Ambulatory or home blood pressure monitoring when the clinic reading is raised but not severe and there are no signs of accelerated hypertension", shows: "Confirms sustained hypertension before lifelong treatment.", node: "bp", claims: ["EYE-HTR-001", "EYE-HTR-020"] },
       { test: "Retinal photography, with optical coherence tomography if vision is reduced", shows: "A record of the grade; macular oedema or serous detachment.", node: "exudative", claims: ["EYE-HTR-020"] },
     ],
     definitive: [
@@ -189,11 +189,11 @@ export const hypertensiveRetinopathy: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Blood pressure of 180/120 mmHg or more with retinal haemorrhage or papilloedema, or with life-threatening symptoms such as confusion, chest pain or heart failure: same-day specialist referral", claims: ["EYE-HTR-020"] },
+      { action: "Blood pressure of 180/120 mmHg or more with retinal haemorrhage or papilloedema, or with life-threatening symptoms such as confusion, chest pain or heart failure: same-day specialist referral", claims: ["EYE-HTR-001"] },
       { action: "Lower the pressure in a controlled, gradual way over hours to days under specialist care; avoid sudden falls", detail: "Chronically hypertensive vessels autoregulate at higher pressures, so abrupt normalisation risks cerebral, coronary, renal and optic nerve ischaemia.", claims: ["EYE-HTR-020"] },
     ],
     firstLine: [
-      { action: "Mild retinopathy with confirmed hypertension: antihypertensive drug treatment chosen by age, family origin and comorbidity (ACE inhibitor or angiotensin receptor blocker, calcium-channel blocker, thiazide-like diuretic), with lifestyle advice", claims: ["EYE-HTR-020"] },
+      { action: "Mild retinopathy with confirmed hypertension: antihypertensive drug treatment chosen by age, family origin and comorbidity (ACE inhibitor or angiotensin receptor blocker, calcium-channel blocker, thiazide-like diuretic), with lifestyle advice", claims: ["EYE-HTR-001", "EYE-HTR-020"] },
       { action: "Treat overall cardiovascular risk: smoking, lipids, diabetes", claims: ["EYE-HTR-020"] },
     ],
     definitive: [
@@ -312,9 +312,10 @@ export const hypertensiveRetinopathy: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng136, S.ukGuidance, S.textbook],
   claims: [
     { id: "EYE-HTR-010", text: "Retinal autoregulation and the blood-retinal barrier; vasoconstrictive, sclerotic and exudative phases of hypertensive retinopathy; Keith-Wagener-Barker grades 1 to 4; pathology of flame haemorrhages, cotton wool spots, hard exudates and disc swelling; choroidal involvement; rightward shift of autoregulation in chronic hypertension; ocular complications; distinction from diabetic retinopathy; association of retinopathy with stroke and other target organ damage. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "EYE-HTR-001", text: "NICE NG136: Measure in both arms; if clinic BP is 140/90 mmHg or higher and below 180/120, offer ABPM (HBPM if unsuitable or not tolerated) to confirm; confirm hypertension with clinic 140/90 or higher and daytime ABPM or HBPM average 135/85 or higher. Postural hypotension: fall of 20 mmHg systolic or 10 mmHg diastolic or more after standing at least 1 minute. For all with hypertension offer: urine ACR and haematuria dipstick; HbA1c, electrolytes, creatinine, eGFR, total and HDL cholesterol; fundal examination; 12-lead ECG. Assess cardiovascular risk and target organ damage. Clinic BP 180/120 mmHg or higher: same-day specialist referral if retinal haemorrhage or papilloedema (accelerated hypertension) or life-threatening symptoms such as new confusion, chest pain, signs of heart failure or acute kidney injury; same-day referral if suspected phaeochromocytoma (for example labile or postural hypotension, headache, palpitations, pallor, abdominal pain or diaphoresis). Otherwise investigate target organ damage as soon as possible: if found, consider starting treatment immediately; if not, repeat clinic BP within 7 days.", source: "nice-ng136", locator: "Recommendations 1.1.1 to 1.1.6, 1.2.3, 1.2.4, 1.2.8, 1.3.1 to 1.3.3, 1.5.1 to 1.5.3", review: "unreviewed" },
     { id: "EYE-HTR-020", text: "Fundoscopy and target organ assessment (urine, creatinine, ECG, glucose, lipids) in hypertension; ambulatory or home monitoring to confirm non-severe hypertension; definition of accelerated hypertension as 180/120 mmHg or more with retinal haemorrhage or papilloedema and same-day specialist referral; gradual controlled lowering of blood pressure; antihypertensive drug classes and cardiovascular risk management; investigation for secondary causes; ophthalmology referral for reduced vision or vascular occlusion; obstetric assessment in pregnancy. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
