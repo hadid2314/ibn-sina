@@ -57,7 +57,7 @@ export const fitNotes: TopicPage = {
         beginner: "For the first week, people tell their employer themselves that they are off sick.",
         student: "Self-certification covers the first seven calendar days; a fit note is for longer absences or when the person needs evidence for benefits.",
       },
-      claims: ["OTP-FIT-020"],
+      claims: ["OTP-FIT-001"],
     },
     {
       id: "assess",
@@ -102,7 +102,7 @@ export const fitNotes: TopicPage = {
         beginner: "If the person cannot do any work for now, the note says so for a set time.",
         student: "Used when the condition prevents work of any kind, for example after major surgery, during acute illness or intensive treatment; state the period and whether review is needed.",
       },
-      claims: ["OTP-FIT-020"],
+      claims: ["OTP-FIT-001", "OTP-FIT-020"],
     },
     {
       id: "mayfit",
@@ -151,7 +151,7 @@ export const fitNotes: TopicPage = {
   ],
   presentation: {
     symptoms: [
-      { text: "Request for a note after more than a week off work", node: "assess", claims: ["OTP-FIT-020"] },
+      { text: "Request for a note after more than a week off work", node: "assess", claims: ["OTP-FIT-001", "OTP-FIT-020"] },
       { text: "Pain, fatigue or low mood limiting particular tasks", node: "function", presents: ["back-pain", "fatigue", "altered-mood"] },
       { text: "Worry about returning to work or losing the job", node: "worry", presents: ["feeling-anxious"] },
     ],
@@ -190,12 +190,12 @@ export const fitNotes: TopicPage = {
       { action: "Treat the underlying condition and act on any red flags before considering work advice", claims: ["OTP-FIT-020"] },
     ],
     firstLine: [
-      { action: "Absence of seven days or fewer: explain self-certification; no fit note is needed", claims: ["OTP-FIT-020"] },
-      { action: "Prefer 'may be fit for work' with specific advice when some work is possible: phased return, altered hours, amended duties or adaptations", claims: ["OTP-FIT-020"] },
+      { action: "Absence of seven days or fewer: explain self-certification; no fit note is needed", claims: ["OTP-FIT-001"] },
+      { action: "Prefer 'may be fit for work' with specific advice when some work is possible: phased return, altered hours, amended duties or adaptations", claims: ["OTP-FIT-001"] },
     ],
     definitive: [
-      { action: "Use 'not fit for work' when the condition prevents any work, for a stated period, and plan review", claims: ["OTP-FIT-020"] },
-      { action: "Hospital teams issue a fit note for absence resulting from hospital care, rather than redirecting to the GP", claims: ["OTP-FIT-020"] },
+      { action: "Use 'not fit for work' when the condition prevents any work, for a stated period (at most three months at a time in the first six months), and plan review", claims: ["OTP-FIT-001"] },
+      { action: "Hospital teams issue a fit note for absence resulting from hospital care, rather than redirecting to the GP", claims: ["OTP-FIT-001"] },
     ],
     escalation: [
       { action: "Prolonged or recurrent absence: suggest occupational health input and workplace support schemes, and address psychological barriers", claims: ["OTP-FIT-020"] },
@@ -308,9 +308,10 @@ export const fitNotes: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.dwpFitNote, S.ukGuidance, S.textbook],
   claims: [
     { id: "OTP-FIT-010", text: "Health benefits of suitable work and harms of prolonged sickness absence; functional rather than diagnostic thinking about work; fear avoidance and low mood as barriers to return; activity in non-specific back pain; and research on use of the 'may be fit' option. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "OTP-FIT-001", text: "People self-certify the first 7 calendar days of sickness absence (including weekends and bank holidays), so no fit note is needed then. Doctors, nurses, occupational therapists, pharmacists and physiotherapists can certify fit notes after an assessment face to face, by video or telephone, or from another professional's written report; the professional responsible for the episode of care (including hospital and A&E teams when absence will exceed 7 days) should issue it. In the first six months of a condition a note lasts at most three months. Always consider 'may be fit for work' with adjustments (amended duties, altered hours, phased return, workplace adaptations); use 'not fit for work' only when the person cannot do any work.", source: "dwp-fit-note-guidance", locator: "Sections 1.3, 2.1 to 2.2; annex B", review: "unreviewed" },
     { id: "OTP-FIT-020", text: "Self-certification for the first seven days of sickness; the Statement of Fitness for Work and its 'not fit' and 'may be fit' options with phased return, altered hours, amended duties and workplace adaptations; assessment in person, remotely or from a report; advice about work in general; employers deciding on adjustments and treating notes as 'not fit' when they cannot; issuing by doctors and some other registered professionals including nurses, pharmacists, occupational therapists and physiotherapists; hospital teams issuing notes for hospital care; no requirement to be 'signed fit'; occupational health and workplace support schemes; and attention to safety-critical work. Not yet checked against current Department for Work and Pensions or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

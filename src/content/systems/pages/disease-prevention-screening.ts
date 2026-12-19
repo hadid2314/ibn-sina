@@ -158,7 +158,7 @@ export const diseasePreventionScreening: TopicPage = {
           student: "FIT for bowel, mammography for breast, HPV testing with cytology triage for cervical, single abdominal ultrasound for AAA, retinal photography for diabetic eye disease.",
         },
         node: "test",
-        claims: ["OTH-SCR-020"],
+        claims: ["OTH-SCR-001", "OTH-SCR-020"],
       },
     ],
     confirmatory: [
@@ -170,11 +170,11 @@ export const diseasePreventionScreening: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Give balanced information on benefits and harms so the person can make an informed choice to take part or decline", claims: ["OTH-SCR-020"] },
+      { action: "Give balanced information on benefits and harms so the person can make an informed choice to take part or decline", claims: ["OTH-SCR-001", "OTH-SCR-020"] },
     ],
     firstLine: [
       { action: "Primary prevention at every contact: smoking cessation, immunisation, weight, alcohol and activity advice, cardiovascular risk assessment", claims: ["OTH-SCR-020"] },
-      { action: "Encourage uptake of the national programmes for which the person is eligible and explain how results are given", claims: ["OTH-SCR-020"] },
+      { action: "Encourage uptake of the national programmes for which the person is eligible and explain how results are given", claims: ["OTH-SCR-001", "OTH-SCR-020"] },
     ],
     definitive: [
       { action: "Positive screen: prompt diagnostic test and treatment of confirmed disease through the programme pathway", claims: ["OTH-SCR-020"] },
@@ -290,9 +290,10 @@ export const diseasePreventionScreening: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.nhsScreeningOverviews, S.ukGuidance, S.textbook],
   claims: [
     { id: "OTH-SCR-010", text: "Levels of prevention, natural history and preclinical phase, Wilson and Jungner screening principles, sensitivity, specificity and predictive values and their dependence on prevalence, lead-time, length-time and overdiagnosis bias, and methods for estimating overdiagnosis. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "OTH-SCR-001", text: "England screening target populations: bowel cancer, people aged 50 to 74 every 2 years with a home test kit (75 and over can request one); breast, women aged 50 up to their 71st birthday; cervical, women and people with a cervix aged 25 to 64, invited every 5 years (first invitation at 24.5); abdominal aortic aneurysm, men in the screening year they turn 65 (older men can self-refer; women and younger men are not routinely screened); diabetic eye screening, everyone with diabetes aged 12 or over, every 2 years if no retinopathy at the last 2 tests and more often otherwise. Taking part is a choice and people can opt out.", source: "nhs-england-screening-programme-overviews", locator: "Target population sections", review: "unreviewed" },
     { id: "OTH-SCR-020", text: "UK screening programmes and their tests (bowel FIT, breast mammography, cervical HPV testing, AAA ultrasound in men at 65, diabetic eye screening), informed choice, diagnostic follow-up of positive screens, primary prevention advice, symptomatic people assessed outside screening, and enhanced surveillance for high familial risk. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
