@@ -178,30 +178,30 @@ export const tinnitus: TopicPage = {
         node: "gain",
         claims: ["ENP-TNT-020"],
       },
-      { test: "Pure-tone audiometry (and tympanometry when conductive loss is suspected)", shows: "Type, degree and symmetry of hearing loss; middle ear function.", node: "audiogram", claims: ["ENP-TNT-020"] },
+      { test: "Pure-tone audiometry (and tympanometry when conductive loss is suspected)", shows: "Type, degree and symmetry of hearing loss; middle ear function.", node: "audiogram", claims: ["ENP-TNT-001"] },
     ],
     confirmatory: [
-      { test: "MRI of the internal acoustic meatus for unilateral tinnitus with asymmetric sensorineural loss or neurological signs", shows: "Vestibular schwannoma or other cerebellopontine angle lesion.", node: "schwannoma", claims: ["ENP-TNT-020"] },
+      { test: "MRI of the internal auditory meati for non-pulsatile tinnitus with neurological, otological or head and neck features (consider it for unilateral or asymmetric tinnitus alone; no imaging for symmetrical tinnitus without such features)", shows: "Vestibular schwannoma or other cerebellopontine angle lesion.", node: "schwannoma", claims: ["ENP-TNT-001"] },
       { test: "Full blood count and thyroid function in pulsatile tinnitus", shows: "Anaemia or thyrotoxicosis causing a high-output state.", node: "vascular", claims: ["ENP-TNT-020"] },
     ],
     definitive: [
-      { test: "CT or MR angiography and venography, or catheter angiography, for pulsatile tinnitus", shows: "Dural fistula, carotid disease, venous sinus stenosis, glomus tumour.", node: "pulsatile", claims: ["ENP-TNT-020"] },
+      { test: "CT or MR angiography and venography, or catheter angiography, for pulsatile tinnitus", shows: "Dural fistula, carotid disease, venous sinus stenosis, glomus tumour.", node: "pulsatile", claims: ["ENP-TNT-001", "ENP-TNT-020"] },
     ],
   },
   management: {
     immediate: [
-      { action: "Suicidal thoughts or severe distress: immediate assessment of risk and same-day mental health referral where needed", claims: ["ENP-TNT-020"] },
-      { action: "Sudden sensorineural hearing loss with tinnitus: same-day ENT assessment, as early corticosteroid treatment may help; tinnitus with acute focal neurology: stroke pathway", claims: ["ENP-TNT-020"] },
+      { action: "High risk of suicide: refer immediately to the crisis mental health team and keep the person safe while waiting", claims: ["ENP-TNT-001"] },
+      { action: "Sudden sensorineural hearing loss with tinnitus: same-day ENT assessment, as early corticosteroid treatment may help; tinnitus with acute focal neurology: stroke pathway", claims: ["ENP-TNT-001", "ENP-TNT-020"] },
     ],
     firstLine: [
-      { action: "Explain that tinnitus is common, usually not dangerous and often becomes less intrusive; remove wax; review ototoxic medicines; advise hearing protection", claims: ["ENP-TNT-020"] },
-      { action: "Treat hearing loss with hearing aids; offer sound enrichment, sleep advice and psychological therapies such as CBT for distress", claims: ["ENP-TNT-020"] },
+      { action: "Explain that tinnitus is common, usually not dangerous and often becomes less intrusive; remove wax; review ototoxic medicines; advise hearing protection", claims: ["ENP-TNT-001", "ENP-TNT-020"] },
+      { action: "Amplification if hearing loss affects communication (not without hearing loss); ask about sleep; stepped psychological therapy for persisting distress (digital CBT, then group therapy, then individual CBT); do not offer betahistine", claims: ["ENP-TNT-001"] },
     ],
     definitive: [
       { action: "Vestibular schwannoma: monitoring with serial MRI, stereotactic radiosurgery or microsurgery depending on size and growth; vascular causes: specialist neurovascular treatment", claims: ["ENP-TNT-020"] },
     ],
     escalation: [
-      { action: "Refer to ENT or audiovestibular medicine for unilateral or pulsatile tinnitus, asymmetric hearing loss, or tinnitus causing significant distress despite first-line care; urgent referral for pulsatile tinnitus with papilloedema or neurological signs", claims: ["ENP-TNT-020"] },
+      { action: "Refer to ENT or audiovestibular medicine for unilateral or pulsatile tinnitus, asymmetric hearing loss, or tinnitus causing significant distress despite first-line care; urgent referral for pulsatile tinnitus with papilloedema or neurological signs", claims: ["ENP-TNT-001"] },
     ],
   },
   reasoning: [
@@ -310,9 +310,10 @@ export const tinnitus: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng155, S.ukGuidance, S.textbook],
   claims: [
     { id: "ENP-TNT-010", text: "Cochlear transduction and central auditory gain; mechanisms of tinnitus in sensorineural and conductive hearing loss; ototoxic drugs; Ménière's disease; vascular causes of pulsatile tinnitus including dural fistula, carotid disease, glomus tumour, idiopathic intracranial hypertension and high-output states; vestibular schwannoma and neurofibromatosis type 2; tuning fork interpretation; distress networks and psychological consequences. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "ENP-TNT-020", text: "History, otoscopy, tuning forks and cranial nerve examination; screening for distress and suicidal thoughts; pure-tone audiometry and tympanometry; MRI of the internal acoustic meatus for asymmetric loss; full blood count, thyroid function and vascular imaging for pulsatile tinnitus; same-day ENT for sudden sensorineural loss with early steroids; explanation, wax removal, medicine review, hearing protection, hearing aids, sound enrichment and CBT; schwannoma monitoring, radiosurgery or surgery; referral criteria. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "ENP-TNT-001", text: "Reassure at first contact that tinnitus is common, may resolve and is rarely linked to other physical problems apart from hearing loss. Refer immediately: high suicide risk (crisis team), sudden significant neurological signs, acute uncontrolled vestibular symptoms or suspected stroke. Within 24 hours: sudden hearing loss (over 3 days or less) in the past 30 days. Within 2 weeks: distress despite first support, or sudden loss over 30 days ago or rapidly worsening loss over 4 to 90 days. Refer by local pathway for bothersome tinnitus despite support, persistent objective tinnitus or unilateral or asymmetric hearing loss; consider for persistent pulsatile or unilateral tinnitus. Offer audiological assessment; consider tympanometry for suspected conductive causes; no psychoacoustic tests. MRI of the internal auditory meati for non-pulsatile tinnitus with neurological, otological or head and neck features; consider it for unilateral or asymmetric tinnitus alone; no imaging for symmetrical tinnitus without features. Offer imaging for pulsatile tinnitus (MR angiogram or MRI of head, neck, temporal bone and IAM; CT temporal bone if a bony or middle-ear lesion is suspected). Amplification for hearing loss affecting communication, not without hearing loss; stepped psychological therapy (digital CBT, group therapies, individual CBT); do not offer betahistine.", source: "nice-ng155", locator: "NG155 1.1.3, 1.2.1 to 1.2.7, 1.3.5, 1.4.1 to 1.4.9, 1.5.1 to 1.5.5", review: "unreviewed" },
+    { id: "ENP-TNT-020", text: "Otoscopy, tuning forks and cranial nerve examination; blood count and thyroid function in pulsatile tinnitus; catheter angiography; wax removal, medicine review and hearing protection; corticosteroids for sudden sensorineural loss; vestibular schwannoma and vascular cause treatment. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

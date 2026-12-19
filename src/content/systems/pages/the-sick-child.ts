@@ -156,7 +156,7 @@ export const theSickChild: TopicPage = {
   presentation: {
     symptoms: [
       { text: "Drowsy, floppy, weak or high-pitched cry, not responding normally", node: "neuro", presents: ["decreased-loss-of-consciousness"] },
-      { text: "Fever, especially in an infant under 3 months", node: "sepsis", presents: ["fever"], claims: ["PDP-SIC-020"] },
+      { text: "Fever, especially in an infant under 3 months", node: "sepsis", presents: ["fever"], claims: ["PDP-SIC-001", "PDP-SIC-020"] },
       { text: "Not feeding, vomiting, diarrhoea, few wet nappies", node: "fluid", presents: ["dehydration", "vomiting", "diarrhoea"] },
       { text: "Noisy or fast breathing, pauses in breathing", node: "resp", presents: ["breathlessness", "stridor", "wheeze"] },
       { text: "Parent or carer says the child is not their usual self", node: "signs", presents: ["worried-parent"] },
@@ -187,7 +187,7 @@ export const theSickChild: TopicPage = {
       { test: "Capillary glucose and blood gas with lactate", shows: "Hypoglycaemia, ketoacidosis, hypoperfusion and respiratory failure.", node: "gas", claims: ["PDP-SIC-020"] },
     ],
     confirmatory: [
-      { test: "Blood culture, full blood count, CRP, electrolytes, coagulation; urine sample", shows: "Infection source and severity, electrolyte disturbance, coagulopathy in sepsis.", node: "sepsis", claims: ["PDP-SIC-020"] },
+      { test: "Blood culture, full blood count, CRP, electrolytes, coagulation; urine sample", shows: "Infection source and severity, electrolyte disturbance, coagulopathy in sepsis.", node: "sepsis", claims: ["PDP-SIC-001", "PDP-SIC-020"] },
       { test: "Chest X-ray where respiratory signs suggest pneumonia or other lung disease", shows: "Consolidation, effusion, pneumothorax, foreign body signs.", node: "resp", claims: ["PDP-SIC-020"] },
     ],
     definitive: [
@@ -318,9 +318,10 @@ export const theSickChild: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng143, S.ukGuidance, S.textbook],
   claims: [
     { id: "PDP-SIC-010", text: "Paediatric physiology and limited reserve; age-dependent vital signs; mechanisms of sepsis, respiratory failure, hypovolaemia, neurological and metabolic emergencies in children; compensation by tachycardia and vasoconstriction with late hypotension; respiratory failure as the main route to paediatric arrest; features of bronchiolitis and other causes; and research on clinician and parental gut feeling. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "PDP-SIC-001", text: "NICE NG143 (under 5s with fever): assess with the traffic light system; children with red features need urgent face-to-face assessment within 2 hours or specialist referral, amber features need face-to-face assessment or a safety net; test urine for urinary tract infection as set out in the UTI guideline; infants under 3 months need blood count, culture, CRP and urine testing, with lumbar puncture under 1 month and in unwell 1 to 3 month olds; consider immediate parenteral antibiotics with reduced consciousness and look for meningitis and herpes simplex encephalitis; antipyretics do not prevent febrile convulsions and should not be used for this purpose, nor solely to lower temperature, but may be used for distress; do not rely on response to antipyretics to judge severity.", source: "nice-ng143", locator: "Recommendations 1.2.3-1.2.14, 1.3.2-1.3.5, 1.4.2-1.4.8, 1.5.2-1.5.21, 1.6.1-1.6.5, 1.7.1", review: "unreviewed" },
     { id: "PDP-SIC-020", text: "ABCDE assessment with age-specific vital signs, early warning scores and a traffic-light approach to fever including red features such as capillary refill of 3 seconds or more and non-blanching rash; fever under 3 months as high risk; glucose, blood gas, lactate, cultures, blood tests, urine, chest X-ray, lumbar puncture when safe and imaging; senior help, oxygen, intravenous or intraosseous access; pre-hospital benzylpenicillin for suspected meningococcal disease; antibiotics within the first hour for sepsis; small isotonic fluid boluses with reassessment; cause-specific treatment for respiratory failure, status epilepticus and DKA; escalation to paediatric intensive care and retrieval; safety-netting. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

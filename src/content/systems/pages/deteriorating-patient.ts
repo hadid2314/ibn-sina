@@ -161,7 +161,7 @@ export const deterioratingPatient: TopicPage = {
       { text: "Fever, rigors or feeling generally unwell", node: "sepsis", presents: ["fever"] },
       { text: "New confusion or agitation", node: "organ", presents: ["confusion-acute-and-chronic", "agitation"] },
       { text: "Chest pain, palpitations or collapse", node: "cardneuro", presents: ["chest-pain", "palpitations"] },
-      { text: "Staff or family say the patient is 'not right'", node: "compensate", claims: ["GMP-DET-020"] },
+      { text: "Staff or family say the patient is 'not right'", node: "compensate", claims: ["GMP-DET-001"] },
     ],
     signs: [
       { text: "Raised respiratory rate, falling oxygen saturation", node: "compensate", presents: ["cyanosis"] },
@@ -172,7 +172,7 @@ export const deterioratingPatient: TopicPage = {
       { text: "Wound ooze, drain output or melaena", node: "volume", presents: ["melaena", "massive-haemorrhage"] },
     ],
     labs: [
-      { text: "Raised NEWS2 or a rising trend", node: "score", claims: ["GMP-DET-020"] },
+      { text: "Raised NEWS2 or a rising trend", node: "score", claims: ["GMP-DET-001"] },
       { text: "Raised lactate, metabolic acidosis", node: "score" },
       { text: "Low capillary glucose", node: "cardneuro" },
       { text: "Rising creatinine, falling haemoglobin, raised CRP and white cells", node: "organ" },
@@ -187,7 +187,7 @@ export const deterioratingPatient: TopicPage = {
           student: "Airway patency; respiratory rate, saturation, chest signs; pulse, blood pressure, capillary refill, urine output; consciousness (ACVPU), pupils, glucose; temperature, wounds, drains, calves and abdomen. Compare with the trend.",
         },
         node: "score",
-        claims: ["GMP-DET-020"],
+        claims: ["GMP-DET-001", "GMP-DET-020"],
       },
       { test: "Arterial or venous blood gas with lactate", shows: "Hypoxaemia, hypercapnia, acidosis, raised lactate, potassium and haemoglobin within minutes.", node: "score", claims: ["GMP-DET-020"] },
       { test: "Blood cultures, full blood count, renal and liver function, CRP, coagulation, group and save; 12-lead ECG", shows: "Infection, bleeding, kidney injury, ischaemia or arrhythmia.", node: "organ", claims: ["GMP-DET-020"] },
@@ -211,11 +211,11 @@ export const deterioratingPatient: TopicPage = {
     ],
     definitive: [
       { action: "Source control or specialist treatment: surgery or drainage, endoscopy, reperfusion, non-invasive ventilation", claims: ["GMP-DET-020"] },
-      { action: "Agree and document a treatment escalation plan and resuscitation decision with the patient or family where appropriate", claims: ["GMP-DET-020"] },
+      { action: "Agree and document a treatment escalation plan and resuscitation decision with the patient or family where appropriate", claims: ["GMP-DET-001", "GMP-DET-020"] },
     ],
     escalation: [
-      { action: "Escalate by early warning score and trend: a medium score needs urgent review by a clinician competent in acute illness; a high score needs an emergency response including critical care outreach; communicate with SBAR", claims: ["GMP-DET-020"] },
-      { action: "Reassess after each intervention and escalate again if not improving; take patient, family and nursing concern as a trigger for review", claims: ["GMP-DET-020"] },
+      { action: "Escalate by early warning score and trend: a medium score needs urgent review by a clinician competent in acute illness; a high score needs an emergency response including critical care outreach; communicate with SBAR", claims: ["GMP-DET-001"] },
+      { action: "Reassess after each intervention and escalate again if not improving; take patient, family and nursing concern as a trigger for review", claims: ["GMP-DET-001"] },
     ],
   },
   reasoning: [
@@ -325,9 +325,10 @@ export const deterioratingPatient: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cg50, S.ukGuidance, S.textbook],
   claims: [
     { id: "GMP-DET-010", text: "Oxygen delivery and its determinants; mechanisms of sepsis, hypovolaemia, respiratory, cardiac, neurological and metabolic deterioration; sympathetic and respiratory compensation and why hypotension is late; lactate and tissue hypoperfusion; antecedent abnormal observations before in-hospital cardiac arrest; and the evidence debate on early warning and rapid response systems. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "GMP-DET-001", text: "Adults in acute hospital settings: record heart rate, respiratory rate, systolic blood pressure, level of consciousness, oxygen saturation and temperature at admission, with a written monitoring plan; observe at least every 12 hours unless a senior decides otherwise, more often if abnormal. Use an aggregate weighted track and trigger system (NEWS2 endorsed by NHS England); add urine output, lactate, glucose, base deficit, pH or pain assessment when relevant. Response is triggered by the score or by clinical concern. Graded response: low score, more frequent observations and alert the nurse in charge; medium score, urgent call to the primary team and to staff with acute illness competencies (for example outreach); high score, emergency call to a team with critical care and advanced airway skills, immediate response. Clinical emergencies bypass the grading. For medium and high scores, intervene, assess response and plan location and level of care; critical care admission decided by the ward consultant and the critical care consultant together. Avoid transfer out of critical care between 10 pm and 7 am.", source: "nice-cg50", locator: "CG50 1.1 to 1.14", review: "unreviewed" },
     { id: "GMP-DET-020", text: "ABCDE assessment with glucose; early warning scores (NEWS2) and graded urgent and emergency responses; target oxygen saturations of 94 to 98% or 88 to 92% in those at risk of hypercapnia; blood gas, cultures and bloods, ECG and imaging; sepsis care within the first hour; cause-specific treatments including naloxone; SBAR escalation and critical care outreach; treatment escalation plans and resuscitation decisions; staff and family concern as a trigger for review. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

@@ -57,7 +57,7 @@ export const deathAndDying: TopicPage = {
         beginner: "Seeing that someone is in their last days lets the team focus on comfort and on the family.",
         student: "Signs include increasing weakness and drowsiness, reduced intake, changes in breathing and mottled skin. Plan: DNACPR decision, stop unhelpful tests and medicines, anticipatory medicines, preferred place of death, regular review.",
       },
-      claims: ["OTP-DAD-010", "OTP-DAD-020"],
+      claims: ["OTP-DAD-010", "OTP-DAD-001", "OTP-DAD-020"],
     },
     {
       id: "verify",
@@ -181,7 +181,7 @@ export const deathAndDying: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "When dying is recognised: agree a DNACPR decision and a comfort-focused plan, prescribe anticipatory medicines, and tell the family", claims: ["OTP-DAD-020"] },
+      { action: "When dying is recognised: agree a DNACPR decision and a comfort-focused plan, prescribe anticipatory medicines, and tell the family", claims: ["OTP-DAD-001", "OTP-DAD-020"] },
       { action: "After death: verify and document, inform the responsible team, and give the family time, privacy and a clear explanation", claims: ["OTP-DAD-020"] },
     ],
     firstLine: [
@@ -304,9 +304,10 @@ export const deathAndDying: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng31, S.ukGuidance, S.textbook],
   claims: [
     { id: "OTP-DAD-010", text: "Recognition of the dying phase; the definition of death and its confirmation after cardiorespiratory arrest; the purposes of death certification; the needs of bereaved families; the harms of missed reportable deaths and vague certificates; and debate about single underlying causes in multimorbidity. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "OTP-DAD-001", text: "Adults in the last days of life: signs include agitation, Cheyne-Stokes breathing, falling consciousness, mottled skin, noisy secretions and progressive weight loss; improvement may mean stabilising. Avoid investigations unlikely to change care; reassess at least every 24 hours; seek experienced advice when uncertain. Discuss prognosis honestly (unless the person does not wish it), explore advance statements, advance decisions and lasting power of attorney, and make an individualised care plan with a named lead professional. Support drinking, frequent mouth care; assess hydration daily and consider a trial of clinically assisted hydration for distressing symptoms, monitored at least every 12 hours. Stop medicines without symptomatic benefit; avoid intramuscular injections (use subcutaneous or intravenous); consider a syringe pump if more than 2 or 3 as-required doses in 24 hours; start low and reassess at least daily. Do not routinely start oxygen for breathlessness (only for symptomatic hypoxaemia); consider an opioid, benzodiazepine or both. Obstructive bowel nausea: hyoscine butylbromide, then octreotide after 24 hours. Agitation: treat reversible causes, consider benzodiazepine or antipsychotic. Noisy secretions: reassure; consider atropine, glycopyrronium, hyoscine butylbromide or hyoscine hydrobromide. Prescribe individualised anticipatory medicines early with indications and doses.", source: "nice-ng31", locator: "NG31 1.1 to 1.6", review: "unreviewed" },
     { id: "OTP-DAD-020", text: "Comfort-focused planning with DNACPR decisions and anticipatory medicines when dying is recognised; the verification of death examination over a period of observation and its documentation; completion of the Medical Certificate of Cause of Death with a disease sequence and contributing conditions; medical examiner scrutiny; categories of death reportable to the coroner, including unknown cause, violence, injury, poisoning, self-harm, neglect, industrial disease, treatment-related deaths and deaths in state detention; post-mortem examination and inquest; recording implanted devices and infection risk before cremation; organ donation referral; and bereavement and registration information. Not yet checked against NICE or other UK guidance or legislation.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

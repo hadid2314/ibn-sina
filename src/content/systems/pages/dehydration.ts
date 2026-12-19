@@ -142,9 +142,9 @@ export const dehydration: TopicPage = {
       { text: "Dizziness on standing in adults", node: "defence", presents: ["dizziness"] },
     ],
     signs: [
-      { text: "Sunken eyes, dry mucous membranes, reduced skin turgor", node: "signs", claims: ["KIP-DEH-020"] },
+      { text: "Sunken eyes, dry mucous membranes, reduced skin turgor", node: "signs", claims: ["KIP-DEH-001"] },
       { text: "Tachycardia and tachypnoea", node: "signs" },
-      { text: "Cold, mottled peripheries, prolonged capillary refill, weak pulses", node: "shock", presents: ["shock-presentation"], claims: ["KIP-DEH-020"] },
+      { text: "Cold, mottled peripheries, prolonged capillary refill, weak pulses", node: "shock", presents: ["shock-presentation"], claims: ["KIP-DEH-001"] },
       { text: "Postural or frank hypotension (late in children)", node: "shock", presents: ["low-blood-pressure"] },
       { text: "Weight loss compared with a recent weight", node: "signs" },
     ],
@@ -164,13 +164,13 @@ export const dehydration: TopicPage = {
           student: "Separates no clinical dehydration, clinical dehydration and shock; a recent weight allows the deficit to be estimated.",
         },
         node: "signs",
-        claims: ["KIP-DEH-020"],
+        claims: ["KIP-DEH-001"],
       },
       { test: "Capillary glucose", shows: "Hypoglycaemia in a child who has not eaten; hyperglycaemia as a cause.", node: "renal", claims: ["KIP-DEH-020"] },
     ],
     confirmatory: [
-      { test: "U&E, sodium, glucose and venous gas when intravenous fluid is needed or the picture is unclear", shows: "Sodium abnormality, AKI and acid-base disturbance; guide fluid type and rate.", node: "labs", claims: ["KIP-DEH-020"] },
-      { test: "Stool culture if blood in stool, recent travel or immunosuppression", shows: "Infective cause.", node: "gi", claims: ["KIP-DEH-020"] },
+      { test: "Sodium, potassium, urea, creatinine and glucose if intravenous fluid is needed or hypernatraemia is suspected; venous gas and chloride if shocked (not routine otherwise)", shows: "Sodium abnormality, AKI and acid-base disturbance; guide fluid type and rate.", node: "labs", claims: ["KIP-DEH-001"] },
+      { test: "Stool culture if suspected septicaemia, blood or mucus in stool or immunocompromised; consider after travel abroad or if not better by day 7", shows: "Infective cause.", node: "gi", claims: ["KIP-DEH-001"] },
     ],
     definitive: [
       { test: "Investigation of the cause: urine osmolality for suspected diabetes insipidus, imaging for obstruction", shows: "Targets the source of loss.", node: "renal", claims: ["KIP-DEH-020"] },
@@ -178,21 +178,21 @@ export const dehydration: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Shock: intravenous crystalloid bolus, reassess after each bolus, and escalate early", claims: ["KIP-DEH-020"] },
+      { action: "Shock in a child: rapid 10 mL/kg 0.9% sodium chloride bolus, repeat once if still shocked and consider other causes; paediatric intensive care advice if shock persists after the second", claims: ["KIP-DEH-001", "KIP-DEH-020"] },
       { action: "Correct hypoglycaemia; treat diabetic ketoacidosis by its own protocol", claims: ["KIP-DEH-020"] },
     ],
     firstLine: [
-      { action: "Clinical dehydration without shock: oral rehydration solution little and often (about 50 mL/kg over 4 hours in children, plus maintenance); continue breast feeding", claims: ["KIP-DEH-020"] },
-      { action: "Nasogastric rehydration if the child cannot drink enough or vomits persistently", claims: ["KIP-DEH-020"] },
+      { action: "Clinical dehydration without shock: low-osmolarity oral rehydration solution little and often (50 mL/kg over 4 hours in children, plus maintenance); continue breast feeding, no solid food during rehydration", claims: ["KIP-DEH-001"] },
+      { action: "Nasogastric rehydration if the child cannot drink enough or vomits persistently", claims: ["KIP-DEH-001"] },
       { action: "Adults: oral fluids where possible; review diuretics and other medicines during acute illness", claims: ["KIP-DEH-020"] },
     ],
     definitive: [
-      { action: "Intravenous fluid to replace deficit plus maintenance when oral or nasogastric rehydration fails; monitor sodium and glucose", claims: ["KIP-DEH-020"] },
+      { action: "Intravenous isotonic fluid when oral or nasogastric rehydration fails: deficit 50 mL/kg (100 mL/kg if shocked at first) plus maintenance; monitor sodium, potassium and glucose", claims: ["KIP-DEH-001"] },
       { action: "Treat the cause (gastroenteritis is usually self-limiting; obstruction, hyperglycaemia or diabetes insipidus by their own pathways)", claims: ["KIP-DEH-020"] },
     ],
     escalation: [
       { action: "Signs of shock not responding to fluid, hypernatraemia, bilious vomiting or a surgical abdomen: senior paediatric or medical review and critical care input", claims: ["KIP-DEH-020"] },
-      { action: "Hypernatraemic dehydration: lower sodium slowly with close monitoring to avoid cerebral oedema", claims: ["KIP-DEH-020"] },
+      { action: "Hypernatraemic dehydration needing intravenous fluid: urgent expert advice, replace the deficit over about 48 hours, sodium falling less than 0.5 mmol/L per hour", claims: ["KIP-DEH-001"] },
     ],
   },
   reasoning: [
@@ -300,9 +300,10 @@ export const dehydration: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cg84, S.ukGuidance, S.textbook],
   claims: [
     { id: "KIP-DEH-010", text: "Water balance and its regulation by thirst, ADH and aldosterone; infant vulnerability; causes of water and salt loss; isotonic, hypernatraemic and hyponatraemic dehydration; sympathetic compensation and late hypotension in children; urea-creatinine disproportion; sodium-glucose cotransport as the basis of oral rehydration. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "KIP-DEH-020", text: "Clinical assessment of dehydration and shock with red flag signs in children; glucose and electrolyte testing when intravenous fluid is needed; stool culture indications; oral rehydration solution about 50 mL/kg over 4 hours plus maintenance in children, continuing breast feeding, nasogastric route if needed; intravenous crystalloid bolus for shock with reassessment; slow correction of hypernatraemia; escalation criteria. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "KIP-DEH-001", text: "In children under 5 with gastroenteritis: table 1 separates no clinical dehydration, clinical dehydration (red flags include unwell appearance, altered responsiveness, sunken eyes, tachycardia, tachypnoea, reduced skin turgor) and shock (cold pale or mottled skin, weak pulses, prolonged capillary refill, hypotension when decompensated). No routine bloods; sodium, potassium, urea, creatinine and glucose if intravenous fluid is needed or hypernatraemia suspected; venous gas and chloride if shocked. Stool microbiology if septicaemia suspected, blood or mucus in stool or immunocompromised; consider after travel abroad, if not better by day 7 or diagnosis uncertain. Low-osmolarity oral rehydration solution 50 ml/kg over 4 hours plus maintenance, small and often, nasogastric if unable to drink or persistent vomiting; continue breastfeeding, no solids during rehydration. Shock: rapid 10 ml/kg 0.9% sodium chloride, repeat once and consider other causes, consider paediatric intensive care advice if still shocked. Intravenous rehydration with isotonic fluid, deficit 100 ml/kg if shocked at first or 50 ml/kg if not, plus maintenance. Hypernatraemic dehydration on intravenous fluid: urgent expert advice, replace deficit over about 48 hours, sodium falling less than 0.5 mmol/l per hour.", source: "nice-cg84", locator: "CG84 1.1.2, 1.2.1 (table 1), 1.2.2, 1.3.2, 1.3.3, 1.4.1", review: "unreviewed" },
+    { id: "KIP-DEH-020", text: "Hypoglycaemia correction and diabetic ketoacidosis pathway; adult rehydration and medicine review; investigating the cause (urine osmolality, imaging); escalation for bilious vomiting or a surgical abdomen; signs in adults (postural hypotension). Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

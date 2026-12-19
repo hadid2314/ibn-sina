@@ -204,7 +204,7 @@ export const wheeze: TopicPage = {
   management: {
     immediate: [
       { action: "ABCDE; sit the patient up; oxygen to a target of 94 to 98%, or 88 to 92% if at risk of hypercapnia", claims: ["RSP-WHZ-020"] },
-      { action: "Acute asthma or COPD exacerbation: nebulised salbutamol, with ipratropium in severe cases; oral prednisolone or intravenous hydrocortisone", claims: ["RSP-WHZ-020"] },
+      { action: "Acute asthma or COPD exacerbation: nebulised salbutamol, with ipratropium in severe cases; oral prednisolone or intravenous hydrocortisone", claims: ["RSP-WHZ-001", "RSP-WHZ-020"] },
       { action: "Anaphylaxis: intramuscular adrenaline 500 micrograms (0.5 mL of 1 mg/mL) in adults, repeated after 5 minutes if needed", claims: ["RSP-WHZ-020"] },
     ],
     firstLine: [
@@ -218,7 +218,7 @@ export const wheeze: TopicPage = {
     ],
     escalation: [
       { action: "Severe asthma not responding or any life-threatening feature: intravenous magnesium sulfate, senior and critical care review", claims: ["RSP-WHZ-020"] },
-      { action: "Hypercapnic acidosis in COPD despite treatment: non-invasive ventilation; invasive ventilation if appropriate", claims: ["RSP-WHZ-020"] },
+      { action: "Hypercapnic acidosis in COPD despite treatment: non-invasive ventilation; invasive ventilation if appropriate", claims: ["RSP-WHZ-001"] },
     ],
   },
   reasoning: [
@@ -328,9 +328,10 @@ export const wheeze: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng115, S.ukGuidance, S.textbook],
   claims: [
     { id: "RSP-WHZ-010", text: "Generation of wheeze by airway narrowing and wall oscillation; expiratory airway compression; bronchospasm and inflammation in asthma and anaphylaxis; loss of elastic recoil in COPD; cardiac wheeze and bronchiolitis; fixed monophonic wheeze from single obstruction; distinguishing wheeze from stridor; variable versus fixed obstruction; silent chest and life-threatening features; preschool wheeze phenotypes. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "RSP-WHZ-001", text: "Exacerbations: hospital investigations (chest X-ray, arterial gases with inspired oxygen, ECG, FBC, U&E, theophylline level, sputum culture if purulent, blood cultures if febrile); nebuliser or hand-held inhaler, driven by air if hypercapnic or acidotic; oral corticosteroid for all admitted and for community exacerbations limiting daily activity, as prednisolone 30 mg daily for 5 days; oxygen to an individualised target; NIV as treatment of choice for persistent hypercapnic failure despite optimal therapy; doxapram only when NIV unavailable or inappropriate; spirometry before discharge.", source: "nice-ng115", locator: "Recommendations 1.3.3, 1.3.8, 1.3.11, 1.3.13, 1.3.14, 1.3.16, 1.3.25, 1.3.27, 1.3.29 to 1.3.32, 1.3.41", review: "unreviewed" },
     { id: "RSP-WHZ-020", text: "Severity assessment with PEF as a percentage of best or predicted (33 to 50% severe, below 33% life-threatening), saturations and arterial blood gas; chest radiograph when indicated; spirometry with reversibility, exhaled nitric oxide and peak flow monitoring; CT and bronchoscopy for localised wheeze; echocardiogram for cardiac wheeze; oxygen targets of 94 to 98% or 88 to 92%; nebulised salbutamol and ipratropium, steroids; intramuscular adrenaline 500 micrograms for adult anaphylaxis; diuretics for pulmonary oedema; antibiotics for infective COPD exacerbations; discharge checks and action plans; long-term inhaled therapy; intravenous magnesium and critical care review; non-invasive ventilation. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

@@ -139,7 +139,7 @@ export const endOfLifeCareSymptomsOfTerminalIllness: TopicPage = {
         beginner: "Medicines are prescribed in advance so that nurses can ease pain, sickness, restlessness or noisy breathing quickly.",
         student: "Subcutaneous as-required medicines for pain and breathlessness (an opioid), agitation (a benzodiazepine such as midazolam), nausea (an antiemetic) and secretions (an antimuscarinic); a syringe driver when regular doses are needed; stop non-essential medicines and observations.",
       },
-      claims: ["OTP-EOL-020"],
+      claims: ["OTP-EOL-001", "OTP-EOL-020"],
     },
   ],
   mindMap: [
@@ -178,9 +178,9 @@ export const endOfLifeCareSymptomsOfTerminalIllness: TopicPage = {
           student: "Mechanism of pain, breathlessness or nausea; opioid toxicity; constipation and urinary retention as causes of agitation.",
         },
         node: "symptoms",
-        claims: ["OTP-EOL-020"],
+        claims: ["OTP-EOL-001", "OTP-EOL-020"],
       },
-      { test: "Bloods (corrected calcium, renal function, full blood count) if they would change care", shows: "Hypercalcaemia, renal impairment affecting opioid choice, anaemia, infection.", node: "calcium", claims: ["OTP-EOL-020"] },
+      { test: "Bloods (corrected calcium, renal function, full blood count) if they would change care", shows: "Hypercalcaemia, renal impairment affecting opioid choice, anaemia, infection.", node: "calcium", claims: ["OTP-EOL-001", "OTP-EOL-020"] },
     ],
     confirmatory: [
       { test: "Imaging guided by goals: chest X-ray for effusion, urgent MRI of the whole spine for suspected cord compression", shows: "Effusion that could be drained; spinal cord compression that needs urgent treatment.", node: "emergency", claims: ["OTP-EOL-020"] },
@@ -195,15 +195,15 @@ export const endOfLifeCareSymptomsOfTerminalIllness: TopicPage = {
     ],
     firstLine: [
       { action: "Pain: regular analgesia by the ladder, opioid for moderate to severe pain with a laxative and an as-required dose; adjuvants for neuropathic pain; radiotherapy for painful bone metastases", claims: ["OTP-EOL-020"] },
-      { action: "Nausea: choose the antiemetic by mechanism; breathlessness: treat causes, fan and positioning, low-dose opioid", claims: ["OTP-EOL-020"] },
+      { action: "Nausea: choose the antiemetic by mechanism; breathlessness: treat causes, fan and positioning, consider an opioid, a benzodiazepine or both; no routine oxygen unless hypoxaemic", claims: ["OTP-EOL-001", "OTP-EOL-020"] },
       { action: "Hypercalcaemia: intravenous fluids and a bisphosphonate, if appropriate to goals", claims: ["OTP-EOL-020"] },
     ],
     definitive: [
-      { action: "Last days of life: stop non-essential medicines and observations, give mouth care, discuss hydration, and prescribe anticipatory subcutaneous medicines for pain, agitation, nausea and secretions", claims: ["OTP-EOL-020"] },
-      { action: "Use a syringe driver when regular medicines are needed and swallowing is lost", claims: ["OTP-EOL-020"] },
+      { action: "Last days of life: stop non-essential medicines and observations, give mouth care, discuss hydration, and prescribe anticipatory subcutaneous medicines for pain, agitation, nausea and secretions", claims: ["OTP-EOL-001"] },
+      { action: "Consider a syringe pump if more than 2 or 3 as-required doses are needed in 24 hours; give injections subcutaneously or intravenously, not intramuscularly", claims: ["OTP-EOL-001"] },
     ],
     escalation: [
-      { action: "Complex or uncontrolled symptoms, or renal impairment affecting opioid choice: involve specialist palliative care", claims: ["OTP-EOL-020"] },
+      { action: "Complex or uncontrolled symptoms, or renal impairment affecting opioid choice: involve specialist palliative care", claims: ["OTP-EOL-001", "OTP-EOL-020"] },
       { action: "Advance care planning: preferred place of care and death, DNACPR decision, and family support, reviewed as things change", claims: ["OTP-EOL-020"] },
     ],
   },
@@ -314,9 +314,10 @@ export const endOfLifeCareSymptomsOfTerminalIllness: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng31, S.ukGuidance, S.textbook],
   claims: [
     { id: "OTP-EOL-010", text: "Mechanisms of pain, breathlessness, nausea, constipation and delirium in advanced illness; opioid side effects and accumulation of morphine metabolites in renal impairment; oncological emergencies including spinal cord compression, superior vena cava obstruction, neutropenic sepsis and hypercalcaemia; signs of the last days of life; total pain; and uncertainty about assisted hydration in the last days. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "OTP-EOL-001", text: "Adults in the last days of life: signs include agitation, Cheyne-Stokes breathing, falling consciousness, mottled skin, noisy secretions and progressive weight loss; improvement may mean stabilising. Avoid investigations unlikely to change care; reassess at least every 24 hours; seek experienced advice when uncertain. Discuss prognosis honestly (unless the person does not wish it), explore advance statements, advance decisions and lasting power of attorney, and make an individualised care plan with a named lead professional. Support drinking, frequent mouth care; assess hydration daily and consider a trial of clinically assisted hydration for distressing symptoms, monitored at least every 12 hours. Stop medicines without symptomatic benefit; avoid intramuscular injections (use subcutaneous or intravenous); consider a syringe pump if more than 2 or 3 as-required doses in 24 hours; start low and reassess at least daily. Do not routinely start oxygen for breathlessness (only for symptomatic hypoxaemia); consider an opioid, benzodiazepine or both. Obstructive bowel nausea: hyoscine butylbromide, then octreotide after 24 hours. Agitation: treat reversible causes, consider benzodiazepine or antipsychotic. Noisy secretions: reassure; consider atropine, glycopyrronium, hyoscine butylbromide or hyoscine hydrobromide. Prescribe individualised anticipatory medicines early with indications and doses.", source: "nice-ng31", locator: "NG31 1.1 to 1.6", review: "unreviewed" },
     { id: "OTP-EOL-020", text: "Symptom assessment and medicines review; bloods for calcium and renal function when they would change care; whole-spine MRI and corticosteroid for suspected spinal cord compression; analgesic ladder with laxative alongside opioids; antiemetic choice by mechanism; breathlessness measures; intravenous fluids and bisphosphonate for hypercalcaemia; stopping non-essential medicines in the last days; anticipatory subcutaneous medicines for pain, agitation, nausea and secretions; syringe drivers; specialist palliative care referral; and advance care planning including preferred place of death and DNACPR decisions. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

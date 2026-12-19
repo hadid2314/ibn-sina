@@ -172,7 +172,7 @@ export const soreThroat: TopicPage = {
           student: "Stridor, drooling or inability to swallow saliva change the pathway to an airway emergency; otherwise the score guides antibiotic decisions.",
         },
         node: "score",
-        claims: ["ENP-STH-020"],
+        claims: ["ENP-STH-001"],
       },
       { test: "Full blood count urgently in anyone taking a drug that can cause neutropenia, or who is immunosuppressed", shows: "Agranulocytosis or neutropenia needing urgent treatment.", node: "airway", claims: ["ENP-STH-020"] },
     ],
@@ -190,15 +190,15 @@ export const soreThroat: TopicPage = {
       { action: "Suspected neutropenic sepsis: stop the causative drug, urgent full blood count and immediate IV antibiotics", claims: ["ENP-STH-020"] },
     ],
     firstLine: [
-      { action: "All: paracetamol or ibuprofen, fluids, and safety-netting about red flags and expected duration of about a week", claims: ["ENP-STH-020"] },
-      { action: "Low clinical score: no antibiotic. Intermediate: consider no or a delayed prescription. High: consider an immediate antibiotic, phenoxymethylpenicillin first line, clarithromycin if penicillin-allergic", claims: ["ENP-STH-020"] },
+      { action: "All: paracetamol or ibuprofen, fluids, and safety-netting about red flags and expected duration of about a week", claims: ["ENP-STH-001"] },
+      { action: "Low clinical score: no antibiotic. Intermediate: consider no or a delayed prescription. High: consider an immediate antibiotic, phenoxymethylpenicillin first line, clarithromycin if penicillin-allergic", claims: ["ENP-STH-001"] },
     ],
     definitive: [
       { action: "Quinsy: needle aspiration or incision and drainage, IV antibiotics, analgesia and fluids; deep neck abscess: IV antibiotics and surgical drainage", claims: ["ENP-STH-020"] },
       { action: "Glandular fever: supportive care, avoid amoxicillin, and avoid contact sport while the spleen may be enlarged; recurrent severe tonsillitis: consider tonsillectomy", claims: ["ENP-STH-020"] },
     ],
     escalation: [
-      { action: "Same-day ENT for quinsy, deep neck infection, inability to swallow fluids or suspected supraglottitis; suspected cancer pathway referral for a persistent unexplained sore throat with red flags", claims: ["ENP-STH-020"] },
+      { action: "Same-day ENT for quinsy, deep neck infection, inability to swallow fluids or suspected supraglottitis; suspected cancer pathway referral for a persistent unexplained sore throat with red flags", claims: ["ENP-STH-001", "ENP-STH-020"] },
     ],
   },
   reasoning: [
@@ -308,9 +308,10 @@ export const soreThroat: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng84, S.ukGuidance, S.textbook],
   claims: [
     { id: "ENP-STH-010", text: "Innervation of the pharynx and referred otalgia; deep neck spaces; mechanisms and features of viral pharyngitis, group A streptococcal tonsillitis and scarlet fever, infectious mononucleosis, peritonsillar and deep neck abscess, supraglottitis, Lemierre syndrome and drug-induced agranulocytosis; post-streptococcal complications; evidence on antibiotic benefit. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "ENP-STH-001", text: "NG84: acute sore throat is self-limiting (about 1 week); use FeverPAIN or Centor. FeverPAIN 0 to 1 or Centor 0 to 2: no antibiotic. FeverPAIN 2 to 3: no antibiotic or back-up prescription (use if no improvement in 3 to 5 days). FeverPAIN 4 to 5 or Centor 3 to 4: immediate or back-up antibiotic. Systemically very unwell or high risk: immediate antibiotic. Refer to hospital for severe systemic infection or suppurative complications (quinsy, parapharyngeal or retropharyngeal abscess, Lemierre syndrome). Rapid strep A tests are not for routine use. Adults: phenoxymethylpenicillin 5 to 10 days; clarithromycin 5 days if allergic (erythromycin in pregnancy). Paracetamol or ibuprofen, fluids, medicated lozenges for some adults.", source: "nice-ng84", locator: "Recommendations 1.1.3 to 1.1.13, 1.2.1 to 1.2.3, 1.3.1 (table 1)", review: "unreviewed" },
     { id: "ENP-STH-020", text: "Airway assessment first; FeverPAIN and Centor scores and their elements; urgent full blood count for patients on neutropenia-causing drugs; full blood count, film and heterophile antibody test for glandular fever; throat swab in selected cases; CT neck and nasendoscopy for deep infection; airway emergency management without throat examination; neutropenic sepsis treatment; analgesia and safety-netting; no, delayed or immediate antibiotics with phenoxymethylpenicillin first line and clarithromycin in penicillin allergy; drainage of quinsy; avoiding amoxicillin and contact sport in glandular fever; tonsillectomy for recurrent tonsillitis; ENT and suspected cancer referral. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

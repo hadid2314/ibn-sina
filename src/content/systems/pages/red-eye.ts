@@ -189,7 +189,7 @@ export const redEye: TopicPage = {
         claims: ["EYP-RED-020"],
       },
       { test: "Blood pressure (and INR if anticoagulated) in subconjunctival haemorrhage", shows: "Uncontrolled hypertension or excessive anticoagulation.", node: "bleed", claims: ["EYP-RED-020"] },
-      { test: "Conjunctival swabs in neonates and in severe or persistent conjunctivitis", shows: "Gonococcus, chlamydia or other organisms.", node: "conj", claims: ["EYP-RED-020"] },
+      { test: "Conjunctival swabs in neonates and in severe or persistent conjunctivitis", shows: "Gonococcus, chlamydia or other organisms.", node: "conj", claims: ["EYP-RED-001", "EYP-RED-020"] },
     ],
     confirmatory: [
       { test: "Slit lamp and tonometry by an eye specialist", shows: "Anterior chamber cells and flare in uveitis, corneal infiltrates, high pressure and a closed angle.", node: "acuity", claims: ["EYP-RED-020"] },
@@ -201,16 +201,16 @@ export const redEye: TopicPage = {
   management: {
     immediate: [
       { action: "Acute angle closure: lower pressure with systemic acetazolamide and topical drops, analgesia and antiemetic, and emergency ophthalmology", claims: ["EYP-RED-020"] },
-      { action: "Red flag features (reduced acuity, real pain, photophobia, abnormal pupil, corneal opacity, contact lens keratitis): same-day ophthalmology", claims: ["EYP-RED-020"] },
-      { action: "Neonatal conjunctivitis: urgent same-day assessment, swabs and systemic treatment as advised; assess and treat the parents for sexually transmitted infection", claims: ["EYP-RED-020"] },
+      { action: "Red flag features (reduced acuity, real pain, photophobia, abnormal pupil, corneal opacity, contact lens keratitis): same-day ophthalmology", claims: ["EYP-RED-001", "EYP-RED-020"] },
+      { action: "Neonatal conjunctivitis: urgent same-day assessment, swabs and systemic treatment as advised; assess and treat the parents for sexually transmitted infection", claims: ["EYP-RED-001", "EYP-RED-020"] },
     ],
     firstLine: [
-      { action: "Bacterial conjunctivitis: lid cleaning and hand hygiene; topical antibiotic if severe or persistent", claims: ["EYP-RED-020"] },
+      { action: "Bacterial conjunctivitis: lid cleaning and hand hygiene; consider topical chloramphenicol or fusidic acid if bacterial infection is suspected, possibly as a delayed prescription; avoid contact lenses", claims: ["EYP-RED-001"] },
       { action: "Viral conjunctivitis: lubricants, cool compresses and advice to limit spread; allergic conjunctivitis: topical antihistamine or mast cell stabiliser", claims: ["EYP-RED-020"] },
       { action: "Subconjunctival haemorrhage: reassure that it fades over a couple of weeks; treat high blood pressure or anticoagulant excess if found", claims: ["EYP-RED-020"] },
     ],
     definitive: [
-      { action: "Anterior uveitis: topical steroid and cycloplegic under ophthalmology; scleritis: systemic anti-inflammatory or immunosuppressive treatment", claims: ["EYP-RED-020"] },
+      { action: "Anterior uveitis: topical steroid and cycloplegic under ophthalmology; scleritis: systemic anti-inflammatory or immunosuppressive treatment", claims: ["EYP-RED-002", "EYP-RED-020"] },
       { action: "Microbial keratitis: intensive topical antibiotics; herpes simplex keratitis: topical antiviral, no steroid; herpes zoster ophthalmicus: oral antiviral and eye review", claims: ["EYP-RED-020"] },
     ],
     escalation: [
@@ -324,9 +324,11 @@ export const redEye: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksUveitis, S.cksConjInf, S.ukGuidance, S.textbook],
   claims: [
     { id: "EYP-RED-010", text: "Conjunctival, ciliary, episcleral and scleral vessels and the patterns of redness; bacterial, viral, allergic and neonatal conjunctivitis; keratitis (contact lens, herpes simplex, herpes zoster); anterior uveitis, scleritis and episcleritis and their associations; acute angle closure; subconjunctival haemorrhage; complications; the modest, self-limiting course of bacterial conjunctivitis. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "EYP-RED-001", text: "Infective conjunctivitis is most often viral (adenovirus); bacterial causes are mainly Streptococcus pneumoniae, Staphylococcus aureus and Haemophilus influenzae; hyperacute disease is typically gonococcal. Viral usually resolves within 7 days and bacterial within 5 to 10 days; viral and bacterial are hard to tell apart clinically. Exclude serious causes of red eye. Do not swab routinely; swab if not needing referral and not responding. Refer urgently with red flags, ophthalmia neonatorum, suspected gonococcal, chlamydial or herpes infection, orbital or periorbital cellulitis, severe disease (corneal ulcer, keratitis, pseudomembrane), recent intraocular surgery, severe systemic disease or corneal involvement with soft contact lenses. Primary care: reassure, lid cleaning, cool compresses, lubricants, avoid contact lenses, infection control, and judicious topical chloramphenicol or fusidic acid if bacterial is suspected, possibly as a delayed prescription.", source: "nice-cks-conjunctivitis-infective", locator: "CKS Conjunctivitis - infective: Summary", review: "unreviewed" },
+    { id: "EYP-RED-002", text: "Uveitis is inflammation of the iris, ciliary body and choroid, classified as anterior (most common), intermediate, posterior or panuveitis; more than half is idiopathic, the rest linked to autoimmune disease, infection, trauma or neoplasia. Acute anterior uveitis: dull ache worse when the pupil constricts, redness, photophobia, blurred vision and watering; intermediate and posterior uveitis: blurred vision and floaters without pain. Examination: perilimbal (ciliary) injection, reduced acuity, small pupil, direct and consensual photophobia; pressure may be normal or low, rising as inflammation settles. Diagnosis needs slit-lamp examination and dilated fundoscopy, so uveitis is managed by ophthalmology: refer the same day for new or recurrent suspected uveitis; primary care may continue treatment under shared care.", source: "nice-cks-uveitis", locator: "CKS Uveitis: Summary", review: "unreviewed" },
     { id: "EYP-RED-020", text: "Visual acuity, pupils, pattern of redness and fluorescein staining; blood pressure and INR in subconjunctival haemorrhage; swabs in neonates and severe cases; slit lamp and tonometry; corneal scrapes and systemic work-up; acetazolamide, topical drops and emergency referral for angle closure; same-day ophthalmology for red flags; urgent management of neonatal conjunctivitis and parental assessment; hygiene and topical antibiotic if severe for bacterial conjunctivitis; lubricants for viral and antihistamine or mast cell stabiliser for allergic conjunctivitis; reassurance for haemorrhage; steroid and cycloplegic for uveitis under ophthalmology; systemic treatment for scleritis; antibiotics for keratitis, antiviral and no steroid for herpes simplex, oral antiviral for zoster; no steroid for undiagnosed red eye in primary care. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
