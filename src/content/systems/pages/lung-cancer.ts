@@ -168,30 +168,30 @@ export const lungCancer: TopicPage = {
       { test: "FBC, renal function, sodium, calcium, liver tests", shows: "Anaemia, hyponatraemia, hypercalcaemia and clues to liver or bone spread.", node: "para", claims: ["RESP-LC-020"] },
     ],
     confirmatory: [
-      { test: "Contrast-enhanced CT of the chest and upper abdomen", shows: "Size and position of the tumour, nodes, and the liver and adrenals. Done before biopsy so the sample can be taken from the site that gives both diagnosis and stage.", node: "mass", claims: ["RESP-LC-020"] },
-      { test: "PET-CT when treatment with curative intent is being considered", shows: "Metabolically active nodes and distant disease that CT missed.", node: "mets", claims: ["RESP-LC-020"] },
+      { test: "Contrast-enhanced CT of the chest, including the liver, adrenals and lower neck", shows: "Size and position of the tumour, nodes, and the liver and adrenals. Done before biopsy so the sample can be taken from the site that gives both diagnosis and stage.", node: "mass", claims: ["RESP-LC-001"] },
+      { test: "PET-CT when treatment with curative intent is being considered", shows: "Metabolically active nodes and distant disease that CT missed.", node: "mets", claims: ["RESP-LC-001"] },
     ],
     definitive: [
-      { test: "Tissue diagnosis: bronchoscopy, endobronchial ultrasound-guided node sampling, or CT-guided biopsy", shows: "Histological type, plus molecular markers (such as EGFR, ALK and PD-L1) in NSCLC to guide systemic treatment.", node: "mutation", claims: ["RESP-LC-020"] },
-      { test: "Lung function and performance status", shows: "Whether the person is fit for surgery or radical radiotherapy.", claims: ["RESP-LC-020"] },
+      { test: "Tissue diagnosis: bronchoscopy, endobronchial ultrasound-guided node sampling, or CT-guided biopsy", shows: "Histological type, plus molecular markers (such as EGFR, ALK and PD-L1) in NSCLC to guide systemic treatment.", node: "mutation", claims: ["RESP-LC-001"] },
+      { test: "Lung function and performance status", shows: "Whether the person is fit for surgery or radical radiotherapy.", claims: ["RESP-LC-001"] },
     ],
   },
   management: {
     immediate: [
-      { action: "Recognise and treat emergencies: superior vena cava obstruction, stridor, spinal cord compression, hypercalcaemia, massive haemoptysis", claims: ["RESP-LC-020"] },
+      { action: "Recognise and treat emergencies: superior vena cava obstruction, stridor, spinal cord compression, hypercalcaemia, massive haemoptysis", claims: ["RESP-LC-001", "RESP-LC-020"] },
       { action: "Suspected cancer pathway referral; help to stop smoking at every stage", claims: ["RESP-LC-020"] },
     ],
     firstLine: [
-      { action: "All cases discussed by the lung cancer multidisciplinary team; a lung cancer nurse specialist supports the patient throughout", claims: ["RESP-LC-020"] },
-      { action: "Early-stage NSCLC in a fit person: surgical resection (usually lobectomy) with lymph node sampling", claims: ["RESP-LC-020"] },
+      { action: "All cases discussed by the lung cancer multidisciplinary team; a lung cancer nurse specialist supports the patient throughout", claims: ["RESP-LC-001"] },
+      { action: "Early-stage NSCLC in a fit person: surgical resection (usually lobectomy) with lymph node sampling", claims: ["RESP-LC-001"] },
     ],
     definitive: [
-      { action: "Early NSCLC not suitable for surgery: radical radiotherapy, including stereotactic techniques; locally advanced disease: combined chemotherapy and radiotherapy", claims: ["RESP-LC-020"] },
-      { action: "Advanced NSCLC: systemic treatment chosen by molecular markers (targeted therapy, immunotherapy, chemotherapy)", claims: ["RESP-LC-020"] },
-      { action: "Small cell: platinum-based chemotherapy, with radiotherapy to the chest in limited-stage disease", claims: ["RESP-LC-020"] },
+      { action: "Early NSCLC not suitable for surgery: radical radiotherapy, including stereotactic techniques; locally advanced disease: combined chemotherapy and radiotherapy", claims: ["RESP-LC-001"] },
+      { action: "Advanced NSCLC: systemic treatment chosen by molecular markers (targeted therapy, immunotherapy, chemotherapy)", claims: ["RESP-LC-001", "RESP-LC-020"] },
+      { action: "Small cell: platinum-based chemotherapy, with radiotherapy to the chest in limited-stage disease", claims: ["RESP-LC-001"] },
     ],
     escalation: [
-      { action: "Early palliative care alongside active treatment: palliative radiotherapy for haemoptysis, bone pain or brain metastases; pleural drainage; opioids for breathlessness and pain", claims: ["RESP-LC-020"] },
+      { action: "Early palliative care alongside active treatment: palliative radiotherapy for haemoptysis, bone pain or brain metastases; pleural drainage; opioids for breathlessness and pain", claims: ["RESP-LC-001", "RESP-LC-020"] },
     ],
   },
   reasoning: [
@@ -299,9 +299,10 @@ export const lungCancer: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng122, S.ukGuidance, S.textbook],
   claims: [
     { id: "RESP-LC-010", text: "Carcinogenesis from tobacco smoke, histological types and their typical sites, effects of airway obstruction and local invasion, paraneoplastic syndromes, patterns of metastasis, anatomy of the recurrent laryngeal nerve and Pancoast tumour, and the general findings of screening trials. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "RESP-LC-020", text: "Urgent chest radiograph and suspected cancer referral for unexplained symptoms or haemoptysis in people aged 40 and over; contrast-enhanced CT before biopsy; PET-CT before curative treatment; tissue diagnosis with molecular markers; multidisciplinary team decisions; surgery or radical radiotherapy for early NSCLC; chemoradiotherapy and systemic treatment for later stages; chemotherapy with radiotherapy for small cell; emergencies and palliative care. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "RESP-LC-001", text: "NICE NG122: contrast-enhanced CT of the chest, liver, adrenals and lower neck before any biopsy; PET-CT for everyone who could have treatment with curative intent; EBUS-TBNA for paratracheal and peribronchial lesions, sampling enlarged nodes (10 mm or more short axis) in preference to the primary when nodal stage affects treatment; samples adequate for subtyping and molecular markers; spirometry and transfer factor before curative treatment; all cases discussed at the lung cancer MDT, with a lung cancer nurse specialist. Advise stopping smoking as soon as cancer is suspected, without delaying surgery. Lobectomy (open or thoracoscopic) with hilar and mediastinal node sampling for fit people with NSCLC; SABR or sublobar resection for stage 1 to 2a when lobectomy is declined or contraindicated; consider chemoradiotherapy for stage 2 or 3 not suitable for surgery. Limited-stage SCLC: 4 to 6 cycles of cisplatin-based chemotherapy with concurrent twice-daily thoracic radiotherapy if fit, and prophylactic cranial irradiation; extensive-stage: platinum-based chemotherapy up to 6 cycles. Palliation: radiotherapy, pleural drainage and talc pleurodesis, opioids for cough, chemotherapy and radiotherapy or stenting for superior vena cava obstruction, dexamethasone for symptomatic brain metastases, single-fraction radiotherapy for painful bone metastases.", source: "nice-ng122", locator: "Recommendations 1.2.2, 1.2.4, 1.2.8, 1.2.11, 1.2.14, 1.2.17, 1.2.31, 1.2.32, 1.2.34, 1.3.2, 1.3.3, 1.4.9, 1.5.1, 1.5.3, 1.5.5, 1.6.16, 1.10.1, 1.10.2, 1.10.5, 1.11.1, 1.11.2, 1.13.1, 1.15.1, 1.15.2, 1.15.5, 1.15.7, 1.15.8, 1.16.1, 1.17.1", review: "unreviewed" },
+    { id: "RESP-LC-020", text: "Urgent chest radiograph and suspected cancer referral thresholds (see NG12); baseline bloods; molecular-guided systemic treatment for advanced NSCLC (NICE technology appraisals not read); stridor, cord compression and hypercalcaemia as emergencies. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
