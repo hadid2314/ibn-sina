@@ -157,10 +157,10 @@ export const delirium: TopicPage = {
         test: "Bedside cognitive screen (4AT) and a collateral history of baseline function",
         shows: {
           beginner: "A short set of questions shows whether attention has failed, and a relative confirms whether this is new.",
-          student: "Establishes the syndrome and that it is an acute change. Hypoactive cases are missed unless everyone at risk is screened.",
+          student: "Establishes the syndrome and that it is an acute change. Hypoactive cases are missed unless everyone at risk (65 and over, cognitive impairment, hip fracture, severe illness) is observed daily; use the 4AT, or CAM-ICU or ICDSC in critical care.",
         },
         node: "screen",
-        claims: ["NEU-DEL-020"],
+        claims: ["NEU-DEL-001"],
       },
       { test: "Observations, oxygen saturation, capillary glucose, pain assessment, full examination including bladder and rectum, and medicines review", shows: "The quickest route to the common causes. Review every recent addition, dose change and omission, including alcohol.", node: "insult", claims: ["NEU-DEL-020"] },
     ],
@@ -177,15 +177,15 @@ export const delirium: TopicPage = {
       { action: "Stop or reduce culprit medicines; treat alcohol withdrawal with a benzodiazepine and give thiamine", claims: ["NEU-DEL-020"] },
     ],
     firstLine: [
-      { action: "Supportive care: reorientation, glasses and hearing aids, familiar people and objects, good lighting by day and quiet at night, hydration and nutrition, early mobilisation, continuity of staff, avoiding bed moves, catheters and restraint", claims: ["NEU-DEL-020"] },
-      { action: "If distressed or agitated: verbal and non-verbal de-escalation first; involve family or carers", claims: ["NEU-DEL-020"] },
+      { action: "Supportive care: reorientation, glasses and hearing aids, familiar people and objects, good lighting by day and quiet at night, hydration and nutrition, early mobilisation, continuity of staff, avoiding bed moves, catheters and restraint", claims: ["NEU-DEL-001"] },
+      { action: "If distressed or agitated: verbal and non-verbal de-escalation first; involve family or carers", claims: ["NEU-DEL-001"] },
     ],
     definitive: [
-      { action: "If the person is a risk to themselves or others, or severely distressed, and de-escalation has failed: short-term low-dose haloperidol, reviewed daily and stopped as soon as possible", detail: "Avoid antipsychotics in Parkinson's disease and dementia with Lewy bodies, and check the QT interval; a small dose of lorazepam is the usual alternative.", claims: ["NEU-DEL-020"] },
+      { action: "If the person is a risk to themselves or others, or severely distressed, and de-escalation has failed: consider short-term haloperidol (usually 1 week or less), starting at the lowest dose and titrating cautiously", detail: "Avoid antipsychotics in Parkinson's disease and dementia with Lewy bodies, and check the QT interval; a small dose of lorazepam is the usual alternative.", claims: ["NEU-DEL-001","NEU-DEL-020"] },
       { action: "Assess mental capacity for each decision and act in the person's best interests where it is lacking; explain delirium to the patient and family; reassess cognition after recovery, as an underlying dementia may be revealed", claims: ["NEU-DEL-020"] },
     ],
     escalation: [
-      { action: "Not improving, or no cause found: re-examine from the start, repeat tests, consider intracranial causes and non-convulsive seizures, and involve geriatric medicine or liaison psychiatry", claims: ["NEU-DEL-020"] },
+      { action: "Not improving, or no cause found: re-examine from the start, repeat tests, consider intracranial causes and non-convulsive seizures, and involve geriatric medicine or liaison psychiatry", claims: ["NEU-DEL-001","NEU-DEL-020"] },
     ],
   },
   reasoning: [
@@ -294,9 +294,10 @@ export const delirium: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cg103, S.ukGuidance, S.textbook],
   claims: [
     { id: "NEU-DEL-010", text: "Definition and subtypes of delirium; predisposing and precipitating factors and the threshold model; proposed mechanisms (cholinergic deficiency, dopamine excess, neuroinflammation) and their uncertainty; core clinical features and distinction from dementia; complications and association with mortality, institutionalisation and later dementia. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "NEU-DEL-020", text: "Screening with the 4AT (score of 4 or more suggests delirium) and collateral history; bedside assessment, medicines review, blood tests, ECG, chest radiograph, bladder scan and selective urine culture, CT head, EEG and lumbar puncture; treating all causes; non-pharmacological supportive care and de-escalation; short-term low-dose haloperidol only for severe distress or risk, avoiding antipsychotics in Parkinson's disease and dementia with Lewy bodies, with lorazepam as the alternative; benzodiazepines and thiamine in alcohol withdrawal; capacity and best interests; cognitive follow-up. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "NEU-DEL-001", text: "CG103: assess everyone on arrival in hospital or long-term care for risk (65 or older, past or present cognitive impairment or dementia, current hip fracture, severe illness) and observe at least daily for recent changes in cognition, perception, physical function or behaviour, watching for hypoactive delirium. Assess indicators with the 4AT (CAM-ICU or ICDSC in critical care and recovery). Prevention: a tailored multicomponent package within 24 hours of admission (orientation, hydration, oxygen, infection, mobility, pain, medicines review, nutrition, sensory aids, sleep) and familiar staff without unnecessary moves. Treatment: find and manage causes; reorientate and reassure; de-escalate distress first; if ineffective, consider short-term haloperidol (usually 1 week or less) at the lowest dose, minding MHRA advice on cardiac and neurological risks, especially in Parkinson's disease and Lewy body dementia. If delirium does not resolve, re-evaluate causes and assess for dementia. If delirium and dementia cannot be separated, treat the delirium first.", source: "nice-cg103", locator: "Recommendations 1.2.1, 1.3.1, 1.3.2, 1.4.1 to 1.4.13, 1.5.1, 1.6.1 to 1.6.4, 1.7.1 to 1.7.5", review: "unreviewed" },
+    { id: "NEU-DEL-020", text: "Specific investigations (bloods, ECG, chest radiograph, CT head, EEG, lumbar puncture); alcohol withdrawal treatment; mental capacity. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

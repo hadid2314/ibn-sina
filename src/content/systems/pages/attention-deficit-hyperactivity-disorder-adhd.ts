@@ -169,11 +169,11 @@ export const attentionDeficitHyperactivityDisorderAdhd: TopicPage = {
       { test: "Check hearing, vision, sleep and general physical health", shows: "Excludes common mimics of inattention.", node: "inattention", claims: ["PSY-ADHD-020"] },
     ],
     confirmatory: [
-      { test: "Specialist assessment with standardised rating scales and, where useful, school observation", shows: "Diagnosis by a paediatrician, psychiatrist or other specialist trained in ADHD; scales support the clinical judgement.", node: "scales", claims: ["PSY-ADHD-020"] },
+      { test: "Specialist assessment with standardised rating scales and, where useful, school observation", shows: "Diagnosis by a paediatrician, psychiatrist or other specialist trained in ADHD; scales support but never make the diagnosis on their own. Primary care should not make the first diagnosis or start medicine.", node: "scales", claims: ["PSY-ADHD-001"] },
     ],
     definitive: [
       { test: "Assessment for coexisting conditions: autism, learning difficulties, tics, mood and anxiety disorders, substance use", shows: "Coexisting conditions are common and change the plan.", node: "cycle", claims: ["PSY-ADHD-020"] },
-      { test: "Before medicine: height, weight, pulse, blood pressure and cardiovascular history; ECG only if there are cardiac risk features", shows: "Baseline for monitoring and identifies people who need a cardiology opinion first.", node: "scales", claims: ["PSY-ADHD-020"] },
+      { test: "Before medicine: height, weight, pulse, blood pressure and cardiovascular history; ECG only if there are cardiac risk features", shows: "Baseline for monitoring and identifies people who need a cardiology opinion first.", node: "scales", claims: ["PSY-ADHD-001"] },
     ],
   },
   management: {
@@ -182,15 +182,15 @@ export const attentionDeficitHyperactivityDisorderAdhd: TopicPage = {
     ],
     firstLine: [
       { action: "Environmental adjustments at home and school: clear routines, short tasks, seating, movement breaks, immediate feedback; liaise with the school", claims: ["PSY-ADHD-020"] },
-      { action: "Parent training and support programme, especially for younger children", claims: ["PSY-ADHD-020"] },
+      { action: "ADHD-focused support and information for parents of all children; under 5s: group parent training first, with no medicine without a second specialist opinion", claims: ["PSY-ADHD-001"] },
     ],
     definitive: [
-      { action: "If significant impairment persists in a child of school age: methylphenidate first, started and titrated by a specialist; lisdexamfetamine if not effective", claims: ["PSY-ADHD-020"] },
-      { action: "Adults: lisdexamfetamine or methylphenidate first; atomoxetine if stimulants are unsuitable", claims: ["PSY-ADHD-020"] },
+      { action: "Aged 5 and over with significant impairment after environmental changes: methylphenidate first, started by a specialist; lisdexamfetamine after an adequate 6-week trial without enough benefit; dexamfetamine if lisdexamfetamine works but lasts too long", claims: ["PSY-ADHD-001"] },
+      { action: "Adults: lisdexamfetamine or methylphenidate first; switch between them after a 6-week trial; atomoxetine if both are not tolerated or not effective", claims: ["PSY-ADHD-001"] },
       { action: "Monitor height and weight, pulse and blood pressure, appetite, sleep, tics and mood; review the need for medicine at least yearly", claims: ["PSY-ADHD-020"] },
     ],
     escalation: [
-      { action: "Atomoxetine or guanfacine if stimulants are not tolerated or not effective; refer back to the specialist for poor response or new tics, psychosis, mania or cardiac symptoms", claims: ["PSY-ADHD-020"] },
+      { action: "Children: atomoxetine or guanfacine if methylphenidate and lisdexamfetamine are not tolerated or not effective (guanfacine in adults only with tertiary advice); refer back to the specialist for poor response or new tics, psychosis, mania or cardiac symptoms", claims: ["PSY-ADHD-001","PSY-ADHD-020"] },
       { action: "Stimulants are controlled drugs: prescribe and store accordingly and be alert to diversion; plan transition to adult services", claims: ["PSY-ADHD-020"] },
     ],
   },
@@ -300,9 +300,10 @@ export const attentionDeficitHyperactivityDisorderAdhd: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng87, S.ukGuidance, S.textbook],
   claims: [
     { id: "PSY-ADHD-010", text: "Heritability and early-life associations of ADHD, fronto-striatal and catecholamine models, executive function deficits, core features in children and adults, coexisting conditions, differential diagnosis, long-term outcomes, mechanism of stimulant medicines and the relative-age effect. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "PSY-ADHD-020", text: "Specialist diagnosis using information from more than one setting and rating scales; exclusion of mimics; environmental adjustments and parent training; methylphenidate first in school-age children, lisdexamfetamine or methylphenidate in adults, atomoxetine or guanfacine as alternatives; baseline and continuing monitoring of growth, pulse and blood pressure with ECG only for cardiac risk features; annual review; controlled drug handling. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "PSY-ADHD-001", text: "NG87: primary care should not make the first diagnosis or start medicine in children; consider watchful waiting up to 10 weeks and parent support before diagnosis; refer adults with typical features to a trained specialist. Do not diagnose on rating scales or observation alone. Under 5s: group parent training first; no medication without a second specialist opinion. Aged 5 and over: medication only if significant impairment persists after environmental changes. Baseline before medication: height, weight, pulse, blood pressure, cardiovascular assessment; ECG only with cardiac risk features; refer for cardiology opinion with specific features; child BP above 95th centile needs a specialist first. Children 5 and over: methylphenidate first, lisdexamfetamine after a 6-week trial, dexamfetamine if lisdexamfetamine is too long acting, atomoxetine or guanfacine if neither works or is tolerated. Adults: lisdexamfetamine or methylphenidate first, switch after 6 weeks, atomoxetine third.", source: "nice-ng87", locator: "Recommendations 1.2.7, 1.2.9, 1.2.10, 1.3.2, 1.5.7 to 1.5.16, 1.7.2, 1.7.4 to 1.7.15, 1.7.17", review: "unreviewed" },
+    { id: "PSY-ADHD-020", text: "Hearing, vision and sleep checks; coexisting condition assessment; school adjustments; monitoring schedule and annual review; controlled drug prescribing and transition. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

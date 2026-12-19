@@ -182,7 +182,7 @@ export const wernickeEncephalopathyWernickeKorsakoffSyndrome: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "High-dose parenteral thiamine immediately on suspicion, for several days, in a setting able to treat anaphylaxis (a rare reaction)", claims: ["NEU-WKS-020"] },
+      { action: "High-dose parenteral thiamine immediately on suspicion, for at least 5 days unless the diagnosis is excluded, then oral, in a setting able to treat anaphylaxis (a rare reaction)", claims: ["NEU-WKS-001","NEU-WKS-020"] },
       { action: "Give thiamine before or with intravenous glucose; treat hypoglycaemia without delay", claims: ["NEU-WKS-020"] },
     ],
     firstLine: [
@@ -190,8 +190,8 @@ export const wernickeEncephalopathyWernickeKorsakoffSyndrome: TopicPage = {
       { action: "Manage alcohol withdrawal with a benzodiazepine regimen guided by a symptom score", claims: ["NEU-WKS-020"] },
     ],
     definitive: [
-      { action: "Continue oral thiamine after the parenteral course for as long as the person is at risk; address diet and offer referral to alcohol services", claims: ["NEU-WKS-020"] },
-      { action: "Prophylactic thiamine (parenteral if malnourished, unwell or in withdrawal) for people at risk who do not yet have signs", claims: ["NEU-WKS-020"] },
+      { action: "Continue oral thiamine after the parenteral course for as long as the person is at risk; address diet and offer referral to alcohol services", claims: ["NEU-WKS-001"] },
+      { action: "Prophylactic thiamine for harmful or dependent drinkers: oral if malnourished, with decompensated liver disease or in withdrawal; parenteral then oral if malnourished or with decompensated liver disease and attending the emergency department or admitted", claims: ["NEU-WKS-001"] },
     ],
     escalation: [
       { action: "Reduced consciousness, hypothermia or hypotension: higher-level care and a search for coexisting sepsis, head injury and hepatic encephalopathy", claims: ["NEU-WKS-020"] },
@@ -305,9 +305,10 @@ export const wernickeEncephalopathyWernickeKorsakoffSyndrome: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cg100, S.ukGuidance, S.textbook],
   claims: [
     { id: "NEU-WKS-010", text: "Thiamine absorption, storage and its role as a cofactor for pyruvate dehydrogenase, alpha-ketoglutarate dehydrogenase and transketolase; causes of deficiency; regional vulnerability of the mammillary bodies, medial thalamus, periaqueductal grey and cerebellar vermis; the clinical triad and its incompleteness; precipitation by glucose; and the features and anatomy of Korsakoff syndrome. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "NEU-WKS-020", text: "Clinical diagnosis and treatment on suspicion; immediate high-dose parenteral thiamine before or with glucose; correction of magnesium; management of alcohol withdrawal and refeeding risk; supportive role of MRI and CT; oral thiamine afterwards and prophylaxis for people at risk; long-term support in Korsakoff syndrome. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "NEU-WKS-001", text: "CG100: offer thiamine at the upper end of the BNF dose range. Oral prophylaxis for harmful or dependent drinkers who are malnourished or at risk, have decompensated liver disease, are in acute withdrawal or before planned withdrawal. Parenteral then oral if malnourished or with decompensated liver disease and attending the emergency department or admitted with acute illness or injury. Suspected Wernicke's encephalopathy: parenteral thiamine for at least 5 days unless excluded, then oral; keep a high level of suspicion, especially when intoxicated.", source: "nice-cg100", locator: "Recommendations 1.2.1.1 to 1.2.1.4", review: "unreviewed" },
+    { id: "NEU-WKS-020", text: "Thiamine before glucose; electrolyte and magnesium correction; imaging; anaphylaxis precautions; Korsakoff care. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

@@ -174,25 +174,25 @@ export const eatingDisorders: TopicPage = {
       { test: "Tests to exclude other causes of weight loss as indicated: coeliac serology, thyroid function, inflammatory markers, glucose", shows: "Organic illness can coexist with or mimic an eating disorder.", node: "symptoms", claims: ["PSY-ED-020"] },
     ],
     definitive: [
-      { test: "Assessment by a specialist eating disorder service; bone density scan after prolonged low weight", shows: "Confirms the diagnosis, sets the treatment plan and identifies low bone density.", node: "complications", claims: ["PSY-ED-020"] },
+      { test: "Assessment by a specialist eating disorder service; consider a bone density scan after 2 years of underweight in adults or 1 year in children (earlier with bone pain or fractures)", shows: "Confirms the diagnosis, sets the treatment plan and identifies low bone density.", node: "complications", claims: ["PSY-ED-001"] },
     ],
   },
   management: {
     immediate: [
-      { action: "Medical risk assessment at every contact; signs of high risk (marked bradycardia, hypotension, hypothermia, electrolyte disturbance, ECG change, rapid weight loss, weakness) need same-day medical assessment and usually admission", claims: ["PSY-ED-020"] },
+      { action: "Medical risk assessment at every contact; signs of high risk (marked bradycardia, hypotension, hypothermia, electrolyte disturbance, ECG change, rapid weight loss, weakness) need same-day medical assessment and usually admission", claims: ["PSY-ED-001","PSY-ED-020"] },
       { action: "Ask about self-harm and suicidal thoughts and agree a safety plan", claims: ["PSY-ED-020"] },
     ],
     firstLine: [
-      { action: "Refer early to a community eating disorder service; do not wait for weight to fall further and do not use BMI alone to decide", claims: ["PSY-ED-020"] },
-      { action: "Children and young people: family therapy focused on anorexia or bulimia. Adults with anorexia: CBT-ED or another specialist psychological therapy, with dietetic advice and a multivitamin", claims: ["PSY-ED-020"] },
-      { action: "Bulimia and binge eating disorder in adults: guided self-help first, then CBT-ED if this is not enough; medicine is not the sole treatment", claims: ["PSY-ED-020"] },
+      { action: "Refer immediately to a community, age-appropriate eating disorder service; do not use SCOFF alone; do not wait for weight to fall further and do not use BMI alone to decide", claims: ["PSY-ED-001"] },
+      { action: "Children and young people: family therapy focused on anorexia (FT-AN) or bulimia (FT-BN). Adults with anorexia: consider CBT-ED, MANTRA or specialist supportive clinical management; dietary advice only within a multidisciplinary approach, with dietetic advice and a multivitamin", claims: ["PSY-ED-001"] },
+      { action: "Binge eating disorder: guided self-help, then group CBT-ED (16 weekly sessions) if not effective after 4 weeks. Bulimia in adults: consider guided self-help, then individual CBT-ED (up to 20 sessions). Medication is never the sole treatment", claims: ["PSY-ED-001"] },
     ],
     definitive: [
       { action: "Regular monitoring of weight, observations, bloods and ECG, shared between primary care and the eating disorder service; dental review for people who vomit", claims: ["PSY-ED-020"] },
-      { action: "Avoid medicines that prolong the QT interval or worsen electrolyte loss; correct electrolytes; advise not brushing the teeth straight after vomiting", claims: ["PSY-ED-020"] },
+      { action: "Avoid medicines that prolong the QT interval or worsen electrolyte loss; correct electrolytes; advise not brushing the teeth straight after vomiting", claims: ["PSY-ED-001","PSY-ED-020"] },
     ],
     escalation: [
-      { action: "Inpatient refeeding under a specialist team with a dietitian: check phosphate, potassium and magnesium before and frequently during refeeding, replace as needed and give thiamine", claims: ["PSY-ED-020"] },
+      { action: "Inpatient refeeding under a specialist team with a dietitian: check phosphate, potassium and magnesium before and frequently during refeeding, replace as needed and give thiamine", claims: ["PSY-ED-001","PSY-ED-020"] },
       { action: "If life is at risk and treatment is refused: assess capacity and consider the Mental Health Act, under which treatment for an eating disorder, including feeding, can be given", claims: ["PSY-ED-020"] },
     ],
   },
@@ -302,9 +302,10 @@ export const eatingDisorders: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng69, S.ukGuidance, S.textbook],
   claims: [
     { id: "PSY-ED-010", text: "Definitions of anorexia nervosa, bulimia nervosa, binge eating disorder and ARFID; predisposing, precipitating and perpetuating factors; overvaluation of weight and shape; endocrine and cardiovascular effects of starvation; signs and biochemical effects of purging; refeeding syndrome; bone, growth and mortality outcomes; psychological effects of starvation. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "PSY-ED-020", text: "Assessment of eating behaviour and risk, including SCOFF as a prompt; medical risk assessment using observations, muscle strength, bloods and ECG rather than BMI alone; early referral to an eating disorder service; family therapy for young people, CBT-ED for adults, guided self-help first for bulimia and binge eating disorder; shared medical monitoring and dental care; supervised refeeding with electrolyte monitoring and thiamine; admission criteria and use of the Mental Health Act. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "PSY-ED-001", text: "NG69: do not use screening tools such as SCOFF alone or single measures such as BMI to decide on treatment; refer immediately to a community eating disorder service when suspected. Anorexia: adults consider CBT-ED, MANTRA or SSCM; children and young people consider FT-AN; encourage a multivitamin; medication never the sole treatment. Binge eating disorder: guided self-help, then group CBT-ED. Bulimia: adults guided self-help then CBT-ED; young people FT-BN. Assess fluids and electrolytes with compensatory behaviours; acute medical care for severe electrolyte imbalance, malnutrition, dehydration or organ failure; oral electrolyte replacement unless severe. ECG monitoring with medicines that affect the heart. Consider bone density scan after 2 years underweight (adults) or 1 year (children); no routine oestrogen for low bone density in young people. No absolute BMI threshold for admission; admit for medical stabilisation and starting refeeding when outpatient care is unsafe.", source: "nice-ng69", locator: "Recommendations 1.2.5 to 1.2.10, 1.3.4 to 1.3.24, 1.4.2 to 1.4.9, 1.5.2 to 1.5.11, 1.8.17, 1.10.1 to 1.10.23, 1.11.1 to 1.11.5", review: "unreviewed" },
+    { id: "PSY-ED-020", text: "Physical risk thresholds and observations (MEED guidance); blood tests; refeeding electrolyte and thiamine protocol; dental advice; Mental Health Act use. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

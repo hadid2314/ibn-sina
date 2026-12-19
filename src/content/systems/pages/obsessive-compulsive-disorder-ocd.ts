@@ -179,16 +179,16 @@ export const obsessiveCompulsiveDisorderOcd: TopicPage = {
       { action: "Assess suicide risk and depression; explain the diagnosis and that intrusive thoughts are not wishes or intentions", claims: ["PSY-OCD-020"] },
     ],
     firstLine: [
-      { action: "Mild impairment: low-intensity CBT including ERP (brief individual, group or guided self-help formats)", claims: ["PSY-OCD-020"] },
-      { action: "Moderate impairment: a choice of more intensive CBT with ERP or an SSRI", claims: ["PSY-OCD-020"] },
-      { action: "Severe impairment: combined SSRI and intensive CBT with ERP", claims: ["PSY-OCD-020"] },
+      { action: "Mild impairment: low-intensity CBT including exposure and response prevention (ERP), up to 10 therapist hours; if not enough, a choice of SSRI or more intensive CBT", claims: ["PSY-OCD-001"] },
+      { action: "Moderate impairment: a choice of more intensive CBT with ERP (over 10 therapist hours) or an SSRI (fluoxetine, fluvoxamine, paroxetine, sertraline or citalopram)", claims: ["PSY-OCD-001"] },
+      { action: "Severe impairment: combined SSRI and intensive CBT with ERP", claims: ["PSY-OCD-001"] },
     ],
     definitive: [
-      { action: "Give an SSRI an adequate trial (about 12 weeks) before judging response; if effective, continue for at least 12 months and withdraw gradually", claims: ["PSY-OCD-020"] },
-      { action: "If one SSRI fails: a different SSRI or clomipramine; involve family so that they stop taking part in rituals", claims: ["PSY-OCD-020"] },
+      { action: "Give an SSRI an adequate trial (about 12 weeks) before judging response; if effective, continue for at least 12 months and withdraw gradually", claims: ["PSY-OCD-001"] },
+      { action: "No adequate response to an SSRI or CBT alone: multidisciplinary review, then combined SSRI and CBT; then a different SSRI or clomipramine; involve family so that they stop taking part in rituals", claims: ["PSY-OCD-001","PSY-OCD-020"] },
     ],
     escalation: [
-      { action: "Refer to specialist OCD or community mental health services for severe, treatment-resistant illness, significant risk or self-neglect; augmentation with an antipsychotic and intensive or inpatient programmes are specialist decisions", claims: ["PSY-OCD-020"] },
+      { action: "Refer to specialist OCD or community mental health services for severe, treatment-resistant illness, significant risk or self-neglect; augmentation with an antipsychotic and intensive or inpatient programmes are specialist decisions", claims: ["PSY-OCD-001","PSY-OCD-020"] },
     ],
   },
   reasoning: [
@@ -297,9 +297,10 @@ export const obsessiveCompulsiveDisorderOcd: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cg31, S.ukGuidance, S.textbook],
   claims: [
     { id: "PSY-OCD-010", text: "Definitions of obsessions and compulsions, common themes, cognitive appraisal model, negative reinforcement and the rationale for ERP, cortico-striatal circuit findings, the Y-BOCS, distinction from obsessive-compulsive personality disorder and psychosis, perinatal OCD, comorbidity and suicide risk, and the serotonin hypothesis. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "PSY-OCD-020", text: "Screening questions and risk assessment; treatment matched to mild, moderate or severe impairment with CBT including ERP, an SSRI or both; an SSRI trial of about 12 weeks and continuation for at least 12 months if effective; a different SSRI or clomipramine after failure; specialist referral and antipsychotic augmentation for resistant illness. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "PSY-OCD-001", text: "CG31 (2005): adults with mild impairment, low-intensity CBT including ERP (up to 10 therapist hours); mild impairment not helped or moderate impairment, a choice of SSRI or more intensive CBT with ERP; severe impairment, combined SSRI and CBT with ERP. First SSRIs: fluoxetine, fluvoxamine, paroxetine, sertraline or citalopram; raise the dose gradually after 4 to 6 weeks if needed; monitor under 30s closely for suicidal thoughts. Inadequate response within 12 weeks: multidisciplinary review and combined treatment; then a different SSRI or clomipramine. Continue an effective SSRI for at least 12 months; taper over several weeks. Antipsychotics alone should not normally be used. Children: guided self-help for mild OCD, CBT with ERP involving the family for moderate to severe; SSRI only if psychological treatment is declined, with careful monitoring.", source: "nice-cg31", locator: "Recommendations 1.5.1.1 to 1.5.1.11, 1.5.3.3, 1.5.3.8, 1.5.3.13, 1.5.3.15, 1.5.3.18, 1.5.3.21, 1.5.4.1 to 1.5.4.5", review: "unreviewed" },
+    { id: "PSY-OCD-020", text: "Y-BOCS severity rating; risk assessment and intrusive harm thoughts; antipsychotic augmentation specifics; family involvement in rituals. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

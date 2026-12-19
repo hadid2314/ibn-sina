@@ -170,7 +170,7 @@ export const alcoholWithdrawalAndOpioidWithdrawal: TopicPage = {
         node: "dependence",
         claims: ["PSY-WDL-020"],
       },
-      { test: "Observations, capillary glucose and a withdrawal scale (CIWA-Ar or COWS), repeated", shows: "Severity and trend; guides symptom-triggered treatment.", node: "score", claims: ["PSY-WDL-020"] },
+      { test: "Observations, capillary glucose and a withdrawal scale (CIWA-Ar or COWS), repeated", shows: "Severity and trend; guides symptom-triggered treatment.", node: "score", claims: ["PSY-WDL-001","PSY-WDL-020"] },
     ],
     confirmatory: [
       { test: "Urea and electrolytes, magnesium, phosphate, liver function, full blood count, clotting", shows: "Electrolyte depletion, liver injury and macrocytosis; guides choice of benzodiazepine.", node: "score", claims: ["PSY-WDL-020"] },
@@ -182,8 +182,8 @@ export const alcoholWithdrawalAndOpioidWithdrawal: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Alcohol: benzodiazepine (chlordiazepoxide or diazepam), symptom-triggered or as a reducing regimen; lorazepam for delirium tremens, seizures or significant liver impairment", claims: ["PSY-WDL-020"] },
-      { action: "Parenteral thiamine for anyone at risk of or with suspected Wernicke's encephalopathy, given before glucose", claims: ["PSY-WDL-020"] },
+      { action: "Alcohol: a benzodiazepine (such as chlordiazepoxide or diazepam) or carbamazepine, symptom-triggered in hospital; oral lorazepam first for delirium tremens; a quick-acting benzodiazepine such as lorazepam after a withdrawal seizure, never phenytoin; specialist advice with decompensated liver disease", claims: ["PSY-WDL-001"] },
+      { action: "Thiamine: oral for dependent drinkers in withdrawal; parenteral then oral if malnourished or with decompensated liver disease when attending hospital; parenteral for at least 5 days if Wernicke's encephalopathy is suspected", claims: ["PSY-WDL-001"] },
     ],
     firstLine: [
       { action: "Alcohol: fluids, correct potassium, magnesium and phosphate, quiet well-lit room, regular observations", claims: ["PSY-WDL-020"] },
@@ -195,7 +195,7 @@ export const alcoholWithdrawalAndOpioidWithdrawal: TopicPage = {
       { action: "Opioids: explain loss of tolerance, supply take-home naloxone, offer blood-borne virus testing", claims: ["PSY-WDL-020"] },
     ],
     escalation: [
-      { action: "Delirium tremens or repeated seizures: senior review, higher-dose benzodiazepine, consider critical care", claims: ["PSY-WDL-020"] },
+      { action: "Delirium tremens or repeated seizures: senior review, higher-dose benzodiazepine, consider critical care", claims: ["PSY-WDL-001","PSY-WDL-020"] },
       { action: "Pregnancy: do not stop opioids abruptly; seek specialist advice", claims: ["PSY-WDL-020"] },
     ],
   },
@@ -308,9 +308,10 @@ export const alcoholWithdrawalAndOpioidWithdrawal: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cg100, S.ukGuidance, S.textbook],
   claims: [
     { id: "PSY-WDL-010", text: "Neuroadaptation to alcohol (GABA-A and NMDA) and to opioids (noradrenergic rebound), the clinical features and time course of both withdrawal syndromes, withdrawal seizures and delirium tremens, Wernicke's encephalopathy and Korsakoff syndrome, and loss of opioid tolerance. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "PSY-WDL-020", text: "Assessment with withdrawal scales and bloods; benzodiazepines for alcohol withdrawal with lorazepam in delirium tremens or liver impairment; parenteral thiamine before glucose; electrolyte correction; methadone or buprenorphine for opioid dependence, lofexidine and symptomatic relief; take-home naloxone; relapse prevention; specialist care in pregnancy. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "PSY-WDL-001", text: "CG100 (alcohol withdrawal): admit for assisted withdrawal if at high risk of seizures or delirium tremens (lower threshold if vulnerable or 16 to 17; always under 16); dependent drinkers not admitted should avoid stopping suddenly. Consider CIWA-Ar alongside judgement. Consider a benzodiazepine or carbamazepine (clomethiazole inpatient only); symptom-triggered regimen in hospital. Delirium tremens: oral lorazepam first, parenteral lorazepam or haloperidol if persisting. Withdrawal seizures: consider quick-acting benzodiazepine; do not offer phenytoin. Thiamine: oral prophylaxis in acute withdrawal; parenteral then oral if malnourished or decompensated liver disease and attending ED or admitted; parenteral for at least 5 days for suspected Wernicke's encephalopathy.", source: "nice-cg100", locator: "Recommendations 1.1.1.1 to 1.1.1.4, 1.1.2.2, 1.1.3.1 to 1.1.3.4, 1.1.4.1, 1.1.5.1 to 1.1.5.3, 1.2.1.1 to 1.2.1.4", review: "unreviewed" },
+    { id: "PSY-WDL-020", text: "Opioid withdrawal and substitution treatment (NICE CG52 and technology appraisals not read); blood tests; urine drug screen; relapse prevention drugs (CG115 not read); naloxone; pregnancy. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
