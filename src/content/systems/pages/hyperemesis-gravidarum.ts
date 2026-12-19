@@ -196,9 +196,9 @@ export const hyperemesisGravidarum: TopicPage = {
       { action: "Thiamine (oral, or intravenous if vomiting is prolonged or she cannot absorb tablets)", claims: ["OB-HG-020"] },
     ],
     firstLine: [
-      { action: "Antiemetic safe in pregnancy: an antihistamine (cyclizine, promethazine), a phenothiazine (prochlorperazine) or doxylamine with pyridoxine; given parenterally or rectally if tablets are vomited; combine drugs from different classes if one is not enough", claims: ["OB-HG-020"] },
-      { action: "Mild to moderate NVP without dehydration is managed in the community with oral antiemetics, small frequent meals, rest and reassurance", claims: ["OB-HG-020"] },
-      { action: "Low molecular weight heparin while admitted, unless contraindicated; stop at discharge if vomiting has resolved", claims: ["OB-HG-020"] },
+      { action: "Antiemetic safe in pregnancy: an antihistamine (cyclizine, promethazine), a phenothiazine (prochlorperazine) or doxylamine with pyridoxine; given parenterally or rectally if tablets are vomited; combine drugs from different classes if one is not enough", claims: ["OB-HG-001", "OB-HG-020"] },
+      { action: "Mild to moderate NVP without dehydration is managed in the community with oral antiemetics, small frequent meals, rest and reassurance", claims: ["OB-HG-001", "OB-HG-020"] },
+      { action: "Low molecular weight heparin while admitted, unless contraindicated; stop at discharge if vomiting has resolved", claims: ["OB-HG-001", "OB-HG-020"] },
     ],
     definitive: [
       { action: "Second line: metoclopramide (short courses, because of extrapyramidal effects) or ondansetron (discuss the small possible increase in cleft lip and palate with first-trimester use)", claims: ["OB-HG-020"] },
@@ -316,9 +316,10 @@ export const hyperemesisGravidarum: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng201, S.ukGuidance, S.textbook],
   claims: [
     { id: "OB-HG-010", text: "Time course of nausea and vomiting of pregnancy; roles proposed for hCG, GDF15 and progesterone; definition of hyperemesis gravidarum (protracted vomiting, more than 5% weight loss, dehydration, electrolyte imbalance); risk factors; hypochloraemic hypokalaemic alkalosis; hCG-driven thyroid changes; complications including Wernicke encephalopathy, venous thromboembolism, Mallory-Weiss tear, osmotic demyelination and low birth weight. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "OB-HG-001", text: "NICE NG201: reassure that mild to moderate nausea and vomiting are common and usually settle by 16 to 20 weeks; suggest ginger for those preferring a non-drug option; offer an antiemetic chosen with the woman (NICE table 1 sets out the options); for moderate to severe symptoms consider intravenous fluids, ideally as an outpatient, and acupressure as an adjunct; consider inpatient care if vomiting is severe and not responding, including hyperemesis gravidarum, following the RCOG guideline, and assess venous thromboembolism risk after any admission.", source: "nice-ng201", locator: "Recommendations 1.4.1 to 1.4.7", review: "unreviewed" },
     { id: "OB-HG-020", text: "Assessment with weight, hydration and PUQE score; urine, electrolytes and ultrasound; community management of mild disease; stepwise antiemetics (antihistamine, phenothiazine or doxylamine with pyridoxine first; metoclopramide or ondansetron second; corticosteroids third); 0.9% sodium chloride with potassium and avoidance of glucose before thiamine; thiamine; low molecular weight heparin during admission; ambulatory care; nutritional and psychological support. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

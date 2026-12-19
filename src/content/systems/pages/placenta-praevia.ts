@@ -173,7 +173,7 @@ export const placentaPraevia: TopicPage = {
       { test: "Gentle speculum examination by a senior clinician once praevia is known or excluded", shows: "The amount of bleeding and any local cervical or vaginal cause. This is not a digital examination.", node: "bleed", claims: ["OB-PP-020"] },
     ],
     definitive: [
-      { test: "Third-trimester repeat scan for a low placenta found at 20 weeks (commonly taught as around 32 weeks, and again at 36 weeks if still low)", shows: "Whether the placenta is now clear of the os, which decides the mode of birth.", node: "low", claims: ["OB-PP-020"] },
+      { test: "Third-trimester repeat scan for a low placenta found at 20 weeks (commonly taught as around 32 weeks, and again at 36 weeks if still low)", shows: "Whether the placenta is now clear of the os, which decides the mode of birth.", node: "low", claims: ["OB-PP-001", "OB-PP-020"] },
       { test: "Specialist ultrasound, with MRI where needed, when the placenta lies over a previous caesarean scar", shows: "Features of placenta accreta spectrum, so that delivery can be planned in a specialist centre.", node: "accreta", claims: ["OB-PP-020"] },
     ],
   },
@@ -183,8 +183,8 @@ export const placentaPraevia: TopicPage = {
       { action: "No digital vaginal examination until placenta praevia has been excluded by ultrasound", claims: ["OB-PP-020"] },
     ],
     firstLine: [
-      { action: "Admit for observation after a bleed; if bleeding settles and mother and baby are stable, manage expectantly to gain maturity", claims: ["OB-PP-020"] },
-      { action: "Antenatal corticosteroids if preterm birth is likely; anti-D immunoglobulin if RhD negative; treat anaemia with iron", claims: ["OB-PP-020"] },
+      { action: "Admit for observation after a bleed; if bleeding settles and mother and baby are stable, manage expectantly to gain maturity", claims: ["OB-PP-001", "OB-PP-020"] },
+      { action: "Antenatal corticosteroids if preterm birth is likely; anti-D immunoglobulin if RhD negative; treat anaemia with iron", claims: ["OB-PP-001", "OB-PP-020"] },
       { action: "Symptomless low placenta: advise to attend urgently with any bleeding, pain or contractions, and to avoid intercourse; make sure she can reach hospital quickly", claims: ["OB-PP-020"] },
     ],
     definitive: [
@@ -303,9 +303,10 @@ export const placentaPraevia: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng201, S.ukGuidance, S.textbook],
   claims: [
     { id: "OB-PP-010", text: "Normal implantation site and formation of the lower uterine segment; risk factors for low implantation; shearing of the placental edge as the cause of painless maternal bleeding; soft uterus, high presenting part and abnormal lie; apparent placental migration; deficient decidua over a caesarean scar and placenta accreta spectrum; poor contraction of the lower segment and postpartum haemorrhage. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "OB-PP-001", text: "NICE NG201: offer a full blood count, blood group and rhesus D status at booking, a scan at 18+0 to 20+6 weeks that includes placental location, and at 28 weeks a repeat blood count, group and antibodies with routine anti-D prophylaxis for rhesus D-negative women not known to be sensitised (TA156). For unexplained vaginal bleeding after 13 weeks: offer anti-D to rhesus D-negative women at risk of isoimmunisation, refer to secondary care, assess whether to admit (considering the risk of abruption and preterm birth, the amount of bleeding and access to emergency care), offer ultrasound placental localisation if the site is unknown, consider corticosteroids if preterm birth within 48 hours is likely, and discuss the raised risk of preterm birth.", source: "nice-ng201", locator: "Recommendations 1.2.12 to 1.2.18 and 1.4.1 to 1.4.21", review: "unreviewed" },
     { id: "OB-PP-020", text: "Definitions (placenta covering the os; low-lying if the edge is within 20 mm of the os after 16 weeks); identification at the anomaly scan with third-trimester transvaginal rescans (taught as about 32 and 36 weeks); no digital vaginal examination before ultrasound; resuscitation, bloods, crossmatch, Kleihauer and anti-D in RhD-negative women; antenatal corticosteroids; expectant management when stable; planned caesarean at about 36 to 37 weeks for uncomplicated praevia; emergency caesarean for major bleeding; specialist-centre delivery for suspected accreta. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

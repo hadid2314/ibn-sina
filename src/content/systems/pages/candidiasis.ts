@@ -186,7 +186,7 @@ export const candidiasis: TopicPage = {
       { action: "Suspected candidaemia: blood cultures, start an intravenous antifungal (an echinocandin first line), remove or change central lines and involve microbiology", claims: ["INF-CAN-020"] },
     ],
     firstLine: [
-      { action: "Vulvovaginal: a single oral dose of fluconazole, or an intravaginal clotrimazole pessary if oral treatment is unsuitable; add topical clotrimazole cream for vulval symptoms", detail: { beginner: "One tablet or one pessary usually works within a few days.", student: "Pregnancy: intravaginal clotrimazole only, usually for a longer course; avoid oral fluconazole. Partners are treated only if symptomatic." }, claims: ["INF-CAN-020"] },
+      { action: "Vulvovaginal: a single oral dose of fluconazole, or an intravaginal clotrimazole pessary if oral treatment is unsuitable; add topical clotrimazole cream for vulval symptoms", detail: { beginner: "One tablet or one pessary usually works within a few days.", student: "Pregnancy: intravaginal clotrimazole only, usually for a longer course; avoid oral fluconazole. Partners are treated only if symptomatic." }, claims: ["INF-CAN-001", "INF-CAN-020"] },
       { action: "Oral: miconazole oral gel or nystatin suspension; oral fluconazole for extensive or severe disease or immunocompromise; rinse the mouth after inhaled corticosteroids and use a spacer; clean and remove dentures at night", claims: ["INF-CAN-020"] },
       { action: "General advice: avoid soaps and perfumed products on the vulva, use an emollient as a soap substitute, wear loose clothing", claims: ["INF-CAN-020"] },
     ],
@@ -305,9 +305,10 @@ export const candidiasis: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng201, S.ukGuidance, S.textbook],
   claims: [
     { id: "INF-CAN-010", text: "Candida as a commensal; risk factors for overgrowth; the yeast-to-hypha switch and epithelial damage; why vaginal pH stays normal; clinical features of vulvovaginal, oral, cutaneous, oesophageal and invasive candidiasis; the link between T-cell failure and mucosal disease and between neutropenia or lines and invasive disease; non-albicans species and azole resistance; features separating candidiasis from bacterial vaginosis and trichomoniasis; hypotheses for recurrent vulvovaginal disease. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "INF-CAN-001", text: "NICE NG201: vaginal discharge is common in pregnancy, but itching, soreness, an unpleasant smell or dysuria suggest infection needing investigation; consider a vaginal swab if the cause is unclear; offer a vaginal imidazole (such as clotrimazole or econazole) to treat vaginal candidiasis in pregnancy.", source: "nice-ng201", locator: "Recommendations 1.4.10 to 1.4.13", review: "unreviewed" },
     { id: "INF-CAN-020", text: "Clinical diagnosis of uncomplicated cases with pH; swabs for recurrent, severe or uncertain cases; HbA1c and HIV testing where indicated; single-dose oral fluconazole or intravaginal clotrimazole for vulvovaginal disease; intravaginal treatment only in pregnancy; miconazole gel or nystatin for oral disease with inhaler and denture advice; fluconazole for oesophageal disease; definition of recurrence as four or more episodes a year with induction and about six months of maintenance; echinocandin, line removal, eye and heart assessment and duration of treatment in candidaemia. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

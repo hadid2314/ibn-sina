@@ -164,7 +164,7 @@ export const bloodGroupIncompatibilityInPregnancy: TopicPage = {
           student: "Identifies RhD negative women who need prophylaxis and any woman with a clinically significant alloantibody. The 28-week sample is taken before routine anti-D is given.",
         },
         node: "screen",
-        claims: ["OB-RHD-020"],
+        claims: ["OB-RHD-001"],
       },
       { test: "Kleihauer test after a sensitising event from 20 weeks and after birth", shows: "Estimates the volume of fetal red cells in maternal blood so that enough anti-D is given.", node: "fmh", claims: ["OB-RHD-020"] },
     ],
@@ -178,10 +178,10 @@ export const bloodGroupIncompatibilityInPregnancy: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "After a potentially sensitising event in a non-sensitised RhD negative woman: anti-D immunoglobulin as soon as possible and within 72 hours, with a Kleihauer test from 20 weeks and more anti-D if the bleed is large", claims: ["OB-RHD-020"] },
+      { action: "After a potentially sensitising event in a non-sensitised RhD negative woman: anti-D immunoglobulin as soon as possible and within 72 hours, with a Kleihauer test from 20 weeks and more anti-D if the bleed is large", claims: ["OB-RHD-001", "OB-RHD-020"] },
     ],
     firstLine: [
-      { action: "Routine antenatal anti-D prophylaxis in the third trimester for non-sensitised RhD negative women (not needed if fetal genotyping shows an RhD negative fetus)", claims: ["OB-RHD-020"] },
+      { action: "Routine antenatal anti-D prophylaxis in the third trimester for non-sensitised RhD negative women (not needed if fetal genotyping shows an RhD negative fetus)", claims: ["OB-RHD-001", "OB-RHD-020"] },
       { action: "After birth: test cord blood; if the baby is RhD positive give the mother anti-D within 72 hours", claims: ["OB-RHD-020"] },
     ],
     definitive: [
@@ -298,9 +298,10 @@ export const bloodGroupIncompatibilityInPregnancy: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng201, S.ukGuidance, S.textbook],
   claims: [
     { id: "OB-RHD-010", text: "Placental IgG transfer; fetomaternal haemorrhage and sensitising events; primary and secondary antibody responses; extravascular haemolysis of fetal red cells; fetal anaemia, hydrops and neonatal jaundice with kernicterus; ABO and Kell incompatibility; proposed mechanisms of anti-D prophylaxis. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "OB-RHD-001", text: "NICE NG201: offer a full blood count, blood group and rhesus D status at booking, a scan at 18+0 to 20+6 weeks that includes placental location, and at 28 weeks a repeat blood count, group and antibodies with routine anti-D prophylaxis for rhesus D-negative women not known to be sensitised (TA156). For unexplained vaginal bleeding after 13 weeks: offer anti-D to rhesus D-negative women at risk of isoimmunisation, refer to secondary care, assess whether to admit (considering the risk of abruption and preterm birth, the amount of bleeding and access to emergency care), offer ultrasound placental localisation if the site is unknown, consider corticosteroids if preterm birth within 48 hours is likely, and discuss the raised risk of preterm birth.", source: "nice-ng201", locator: "Recommendations 1.2.12 to 1.2.18 and 1.4.1 to 1.4.21", review: "unreviewed" },
     { id: "OB-RHD-020", text: "Group and antibody screen at booking and 28 weeks; routine antenatal anti-D prophylaxis; anti-D within 72 hours of a sensitising event and after birth of an RhD positive baby; Kleihauer testing from 20 weeks; cell-free fetal DNA genotyping; monitoring of sensitised pregnancies with antibody levels and MCA Doppler; intrauterine transfusion; neonatal phototherapy, exchange transfusion and immunoglobulin. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

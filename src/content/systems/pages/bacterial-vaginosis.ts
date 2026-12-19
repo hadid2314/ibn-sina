@@ -205,7 +205,7 @@ export const bacterialVaginosis: TopicPage = {
     ],
     definitive: [
       { action: "Asymptomatic non-pregnant women usually need no treatment; male partners are not routinely treated in standard UK teaching", claims: ["GYN-BV-020"] },
-      { action: "Pregnant women with symptoms are treated with a standard course of oral metronidazole or a topical agent", claims: ["GYN-BV-020"] },
+      { action: "Pregnant women with symptoms are treated with a standard course of oral metronidazole or a topical agent", claims: ["GYN-BV-001", "GYN-BV-020"] },
     ],
     escalation: [
       { action: "Recurrent or persistent BV: confirm the diagnosis with microscopy, test for other infections, review triggers (douching, copper intrauterine device) and seek sexual health advice about suppressive regimens", claims: ["GYN-BV-020"] },
@@ -317,9 +317,10 @@ export const bacterialVaginosis: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng201, S.ukGuidance, S.textbook],
   claims: [
     { id: "GYN-BV-010", text: "Normal vaginal flora and pH; loss of lactobacilli, anaerobic overgrowth and biofilm; amine production and the whiff test; absence of inflammation; clue cells; risk factors; associations with preterm birth, late miscarriage, postpartum endometritis, STI acquisition and post-procedure infection; features that separate BV from candidiasis and trichomoniasis; the debate about sexual transmission. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "GYN-BV-001", text: "NICE NG201: vaginal discharge is common in pregnancy, but itching, soreness, an unpleasant smell or dysuria suggest infection needing investigation; consider a vaginal swab if the cause is unclear and STI tests if one is suspected; offer a vaginal imidazole (such as clotrimazole or econazole) for candidiasis, and consider oral or vaginal antibiotics for bacterial vaginosis in pregnancy.", source: "nice-ng201", locator: "Recommendations 1.4.10 to 1.4.14", review: "unreviewed" },
     { id: "GYN-BV-020", text: "Diagnosis by Amsel or Hay-Ison criteria and vaginal pH; empirical treatment in typical low-risk cases; STI testing when at risk; oral metronidazole for 5 to 7 days first line with topical metronidazole or clindamycin as alternatives; no routine treatment for asymptomatic non-pregnant women or male partners; treatment of symptomatic pregnant women; advice against douching; approach to recurrence. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

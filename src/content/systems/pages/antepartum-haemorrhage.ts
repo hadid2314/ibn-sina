@@ -180,7 +180,7 @@ export const antepartumHaemorrhage: TopicPage = {
       { test: "Full blood count, clotting screen with fibrinogen, group and cross-match, urea and electrolytes; Kleihauer test if RhD negative", shows: "Anaemia, coagulopathy, renal function, and the size of any fetomaternal haemorrhage to guide the anti-D dose.", node: "dic", claims: ["OB-APH-020"] },
     ],
     confirmatory: [
-      { test: "Ultrasound for placental site (transvaginal is more accurate and is safe)", shows: "Confirms or excludes placenta praevia. A normal scan does not exclude abruption, which is a clinical diagnosis.", node: "praevia", claims: ["OB-APH-020"] },
+      { test: "Ultrasound for placental site (transvaginal is more accurate and is safe)", shows: "Confirms or excludes placenta praevia. A normal scan does not exclude abruption, which is a clinical diagnosis.", node: "praevia", claims: ["OB-APH-001", "OB-APH-020"] },
     ],
     definitive: [
       { test: "Speculum examination once praevia is excluded", shows: "Local causes such as ectropion, polyp or cervical cancer, and whether the cervix is dilating.", node: "painless", claims: ["OB-APH-020"] },
@@ -192,8 +192,8 @@ export const antepartumHaemorrhage: TopicPage = {
       { action: "Continuous CTG; do not perform a digital vaginal examination until placenta praevia is excluded", claims: ["OB-APH-020"] },
     ],
     firstLine: [
-      { action: "Admit for observation after any significant bleed; anti-D immunoglobulin for RhD negative women; antenatal corticosteroids if preterm birth is likely", claims: ["OB-APH-020"] },
-      { action: "Minor bleed with stable mother and fetus: observe and plan follow-up; low-lying placenta at the anomaly scan is rescanned in the third trimester (commonly at 32 weeks)", claims: ["OB-APH-020"] },
+      { action: "Admit for observation after any significant bleed; anti-D immunoglobulin for RhD negative women; antenatal corticosteroids if preterm birth is likely", claims: ["OB-APH-001", "OB-APH-020"] },
+      { action: "Minor bleed with stable mother and fetus: observe and plan follow-up; low-lying placenta at the anomaly scan is rescanned in the third trimester (commonly at 32 weeks)", claims: ["OB-APH-001", "OB-APH-020"] },
     ],
     definitive: [
       { action: "Placenta praevia: planned caesarean section, usually late preterm to early term, earlier if bleeding recurs; consultant-led with blood available", claims: ["OB-APH-020"] },
@@ -310,9 +310,10 @@ export const antepartumHaemorrhage: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng201, S.ukGuidance, S.textbook],
   claims: [
     { id: "OB-APH-010", text: "Definition of antepartum haemorrhage from 24 weeks; risk factors, mechanisms and clinical features of placenta praevia, placental abruption and vasa praevia; concealed haemorrhage; masking of blood loss by pregnancy hypervolaemia; coagulopathy in abruption; apparent placental migration. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "OB-APH-001", text: "NICE NG201: offer a full blood count, blood group and rhesus D status at booking, a scan at 18+0 to 20+6 weeks that includes placental location, and at 28 weeks a repeat blood count, group and antibodies with routine anti-D prophylaxis for rhesus D-negative women not known to be sensitised (TA156). For unexplained vaginal bleeding after 13 weeks: offer anti-D to rhesus D-negative women at risk of isoimmunisation, refer to secondary care, assess whether to admit (considering the risk of abruption and preterm birth, the amount of bleeding and access to emergency care), offer ultrasound placental localisation if the site is unknown, consider corticosteroids if preterm birth within 48 hours is likely, and discuss the raised risk of preterm birth.", source: "nice-ng201", locator: "Recommendations 1.2.12 to 1.2.18 and 1.4.1 to 1.4.21", review: "unreviewed" },
     { id: "OB-APH-020", text: "Avoiding digital vaginal examination until praevia is excluded; resuscitation, bloods including clotting, fibrinogen, cross-match and Kleihauer; CTG; ultrasound for placental site with third-trimester rescan of a low-lying placenta; anti-D for RhD negative women; antenatal corticosteroids when preterm birth is likely; planned caesarean for praevia; urgent delivery for abruption with compromise and vaginal birth after fetal death; massive haemorrhage protocol. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

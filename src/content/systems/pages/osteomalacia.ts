@@ -156,7 +156,7 @@ export const osteomalacia: TopicPage = {
         node: "bloods",
         claims: ["MSK-OMAL-020"],
       },
-      { test: "25-hydroxyvitamin D and parathyroid hormone", shows: "Low vitamin D with secondary hyperparathyroidism.", node: "bloods", claims: ["MSK-OMAL-020"] },
+      { test: "25-hydroxyvitamin D and parathyroid hormone", shows: "Low vitamin D with secondary hyperparathyroidism.", node: "bloods", claims: ["MSK-OMAL-001", "MSK-OMAL-020"] },
     ],
     confirmatory: [
       { test: "Coeliac serology, and tests for other causes as indicated (urine phosphate, FGF23)", shows: "Malabsorption and phosphate-wasting disorders.", node: "cause", claims: ["MSK-OMAL-020"] },
@@ -180,7 +180,7 @@ export const osteomalacia: TopicPage = {
     ],
     escalation: [
       { action: "Hypophosphataemic or atypical osteomalacia: specialist metabolic bone referral (phosphate, active vitamin D or targeted therapy; search for an FGF23-secreting tumour)", claims: ["MSK-OMAL-020"] },
-      { action: "Children with rickets: paediatric management and family screening; vitamin D supplements for at-risk infants and children", claims: ["MSK-OMAL-020"] },
+      { action: "Children with rickets: paediatric management and family screening; vitamin D supplements for at-risk infants and children", claims: ["MSK-OMAL-001", "MSK-OMAL-020"] },
     ],
   },
   reasoning: [
@@ -288,9 +288,10 @@ export const osteomalacia: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ph56, S.ukGuidance, S.textbook],
   claims: [
     { id: "MSK-OMAL-010", text: "Vitamin D synthesis and activation; calcium and phosphate absorption; secondary hyperparathyroidism and renal phosphate loss; FGF23 and phosphate-wasting disorders; defective osteoid mineralisation; causes and risk groups; bone pain, proximal myopathy, Looser zones and rickets; CKD-mineral and bone disorder; hypocalcaemia with bisphosphonates in deficiency; debate on vitamin D supplementation and fractures. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "MSK-OMAL-001", text: "NICE PH56: groups at risk who should take a daily supplement providing the reference nutrient intake are infants and children under 4, pregnant and breastfeeding women (particularly teenagers and young women), people over 65, people with low or no sun exposure (covering the skin, housebound or confined indoors) and people with dark skin (for example of African, African-Caribbean or South Asian family origin). Sunlight in the UK only makes vitamin D from about April to October. Do not routinely test vitamin D status unless there are symptoms of deficiency, a particularly high risk, or a clinical reason such as osteomalacia or a fall.", source: "nice-ph56", locator: "Recommendations 1, 3 and 7", review: "unreviewed" },
     { id: "MSK-OMAL-020", text: "Bone profile, renal and liver function, 25-hydroxyvitamin D and PTH; coeliac serology and phosphate studies for other causes; X-ray for Looser zones; bone biopsy rarely; emergency treatment of symptomatic hypocalcaemia with intravenous calcium; colecalciferol loading then maintenance with adequate calcium; check calcium after starting; treat the cause; active vitamin D in severe CKD; specialist referral for hypophosphataemic forms; paediatric management of rickets and supplementation of at-risk children. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

@@ -161,7 +161,7 @@ export const vitaminDDeficiency: TopicPage = {
           student: "Below 25 nmol/L deficient. Test when there are symptoms, a bone condition, or before starting a bone-active drug; routine testing of well people is not needed.",
         },
         node: "low",
-        claims: ["GM-VD-020"],
+        claims: ["GM-VD-001", "GM-VD-020"],
       },
       { test: "Bone profile (calcium, phosphate, ALP), U&E, LFTs", shows: "Secondary hyperparathyroidism pattern and kidney or liver causes.", node: "pth", claims: ["GM-VD-020"] },
     ],
@@ -178,11 +178,11 @@ export const vitaminDDeficiency: TopicPage = {
     ],
     firstLine: [
       { action: "Deficiency with symptoms, bone disease or before an antiresorptive drug: oral colecalciferol as a loading regimen, then maintenance", claims: ["GM-VD-020"] },
-      { action: "Ensure adequate dietary calcium; advise safe sun exposure and foods containing vitamin D", claims: ["GM-VD-020"] },
+      { action: "Ensure adequate dietary calcium; advise safe sun exposure and foods containing vitamin D", claims: ["GM-VD-001", "GM-VD-020"] },
     ],
     definitive: [
       { action: "Check adjusted calcium about a month after loading; a rise to hypercalcaemia suggests primary hyperparathyroidism unmasked", claims: ["GM-VD-020"] },
-      { action: "Long-term daily supplement for at-risk groups, including pregnancy, breastfeeding, infants and young children, and people with little sun exposure", claims: ["GM-VD-020"] },
+      { action: "Long-term daily supplement for at-risk groups, including pregnancy, breastfeeding, infants and young children, and people with little sun exposure", claims: ["GM-VD-001"] },
     ],
     escalation: [
       { action: "Chronic kidney disease, malabsorption or failure to respond: specialist input; active vitamin D analogues (alfacalcidol, calcitriol) in advanced kidney disease; consider other causes such as hypophosphataemic rickets", claims: ["GM-VD-020"] },
@@ -293,10 +293,11 @@ export const vitaminDDeficiency: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ph56, S.ukGuidance, S.textbook],
   claims: [
     { id: "GM-VD-001", text: "Clinical features of osteomalacia (bone pain and tenderness, proximal myopathy, waddling gait) and rickets (bowed legs, widened wrists, rachitic rosary, frontal bossing, delayed walking and dentition, faltering growth). Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
     { id: "GM-VD-010", text: "Vitamin D synthesis and activation (skin, liver, kidney), regulation by PTH, phosphate and FGF23; risk factors for deficiency; secondary hyperparathyroidism with low phosphate and raised ALP; failure of osteoid mineralisation; Looser zones, fractures and hypocalcaemic complications; differential bone profile patterns; and the debated evidence on non-skeletal effects of supplementation. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "GM-VD-001", text: "NICE PH56: groups at risk who should take a daily supplement providing the reference nutrient intake are infants and children under 4, pregnant and breastfeeding women (particularly teenagers and young women), people over 65, people with low or no sun exposure (covering the skin, housebound or confined indoors) and people with dark skin (for example of African, African-Caribbean or South Asian family origin). Sunlight in the UK only makes vitamin D from about April to October. Do not routinely test vitamin D status unless there are symptoms of deficiency, a particularly high risk, or a clinical reason such as osteomalacia or a fall.", source: "nice-ph56", locator: "Recommendations 1, 3 and 7", review: "unreviewed" },
     { id: "GM-VD-020", text: "Serum 25-hydroxyvitamin D with below 25 nmol/L as deficient; testing when symptomatic, with bone disease or before antiresorptive treatment; bone profile, PTH, coeliac serology and X-rays; emergency intravenous calcium for symptomatic hypocalcaemia; oral colecalciferol loading then maintenance; checking calcium after loading for unmasked primary hyperparathyroidism; replacing vitamin D before bisphosphonates; daily supplements for at-risk groups; active analogues and specialist input in kidney disease or poor response. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

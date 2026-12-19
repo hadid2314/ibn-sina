@@ -189,8 +189,8 @@ export const placentalAbruption: TopicPage = {
     ],
     definitive: [
       { action: "Fetal death: aim for vaginal birth (induce or augment labour) with correction of coagulopathy, unless the mother's condition demands caesarean", claims: ["OB-ABR-020"] },
-      { action: "Small abruption, preterm, mother and fetus stable: admit, observe closely, antenatal corticosteroids, then plan timing of birth with serial growth scans", claims: ["OB-ABR-020"] },
-      { action: "Anti-D immunoglobulin for RhD-negative women; active management of the third stage and readiness for postpartum haemorrhage", claims: ["OB-ABR-020"] },
+      { action: "Small abruption, preterm, mother and fetus stable: admit, observe closely, antenatal corticosteroids, then plan timing of birth with serial growth scans", claims: ["OB-ABR-001", "OB-ABR-020"] },
+      { action: "Anti-D immunoglobulin for RhD-negative women; active management of the third stage and readiness for postpartum haemorrhage", claims: ["OB-ABR-001", "OB-ABR-020"] },
     ],
     escalation: [
       { action: "Continuing haemorrhage, DIC or kidney injury: high-dependency or intensive care, massive transfusion, and surgical control of bleeding after delivery if the uterus does not contract", claims: ["OB-ABR-020"] },
@@ -303,9 +303,10 @@ export const placentalAbruption: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng201, S.ukGuidance, S.textbook],
   claims: [
     { id: "OB-ABR-010", text: "Normal placental attachment and spiral artery remodelling; risk factors for abruption; decidual vessel rupture and retroplacental haematoma; revealed and concealed haemorrhage; uterine hypertonus and pain; fetal hypoxia from lost exchange area; tissue factor release and consumptive coagulopathy; Couvelaire uterus; maternal and fetal complications; appearance of the delivered placenta; the proposed link with pre-eclampsia and growth restriction. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "OB-ABR-001", text: "NICE NG201: offer a full blood count, blood group and rhesus D status at booking, a scan at 18+0 to 20+6 weeks that includes placental location, and at 28 weeks a repeat blood count, group and antibodies with routine anti-D prophylaxis for rhesus D-negative women not known to be sensitised (TA156). For unexplained vaginal bleeding after 13 weeks: offer anti-D to rhesus D-negative women at risk of isoimmunisation, refer to secondary care, assess whether to admit (considering the risk of abruption and preterm birth, the amount of bleeding and access to emergency care), offer ultrasound placental localisation if the site is unknown, consider corticosteroids if preterm birth within 48 hours is likely, and discuss the raised risk of preterm birth.", source: "nice-ng201", locator: "Recommendations 1.2.12 to 1.2.18 and 1.4.1 to 1.4.21", review: "unreviewed" },
     { id: "OB-ABR-020", text: "Clinical diagnosis with poor sensitivity of ultrasound; initial bloods including coagulation screen with fibrinogen and crossmatch; CTG; Kleihauer and anti-D in RhD-negative women; resuscitation and major haemorrhage protocol; emergency caesarean for a live compromised fetus; vaginal birth usually aimed for after fetal death; expectant management with corticosteroids for a small preterm abruption with both stable; correction of coagulopathy; anticipation of postpartum haemorrhage; planning for future pregnancies. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

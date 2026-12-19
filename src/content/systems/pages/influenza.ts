@@ -178,7 +178,7 @@ export const influenza: TopicPage = {
           student: "No test is needed for an otherwise well person in the community when influenza is known to be circulating. Record temperature, pulse, blood pressure, respiratory rate, oxygen saturation and mental state, and whether the person is in an at-risk group.",
         },
         node: "symptoms",
-        claims: ["INF-FLU-020"],
+        claims: ["INF-FLU-001", "INF-FLU-020"],
       },
     ],
     confirmatory: [
@@ -195,7 +195,7 @@ export const influenza: TopicPage = {
     ],
     firstLine: [
       { action: "Uncomplicated illness in a previously healthy person: rest, fluids, paracetamol or ibuprofen, staying at home while symptomatic, and advice on when to seek help. No antibiotic and usually no antiviral", claims: ["INF-FLU-020"] },
-      { action: "At-risk group or severe illness, when influenza is circulating: a neuraminidase inhibitor (oral oseltamivir, or inhaled zanamivir), started within 48 hours of onset where possible; in hospital it is started without waiting for the swab result", claims: ["INF-FLU-020"] },
+      { action: "At-risk group or severe illness, when influenza is circulating: a neuraminidase inhibitor (oral oseltamivir, or inhaled zanamivir), started within 48 hours of onset where possible; in hospital it is started without waiting for the swab result", claims: ["INF-FLU-001", "INF-FLU-020"] },
     ],
     definitive: [
       { action: "Secondary bacterial pneumonia: antibiotics by local policy, including cover for Staphylococcus aureus, with severity assessment as for community-acquired pneumonia", claims: ["INF-FLU-020"] },
@@ -203,7 +203,7 @@ export const influenza: TopicPage = {
     ],
     escalation: [
       { action: "Progressive respiratory failure: critical care referral for respiratory support", claims: ["INF-FLU-020"] },
-      { action: "Post-exposure antiviral prophylaxis may be offered to unvaccinated at-risk contacts and in care home outbreaks, on public health advice", claims: ["INF-FLU-020"] },
+      { action: "Post-exposure antiviral prophylaxis may be offered to unvaccinated at-risk contacts and in care home outbreaks, on public health advice", claims: ["INF-FLU-001", "INF-FLU-020"] },
       { action: "Do not give aspirin to children under 16 because of the association with Reye syndrome", claims: ["INF-FLU-020"] },
     ],
   },
@@ -313,9 +313,10 @@ export const influenza: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ta168, S.ukGuidance, S.textbook],
   claims: [
     { id: "INF-FLU-010", text: "Influenza A and B virology, haemagglutinin and neuraminidase function, antigenic drift and shift, droplet transmission and incubation of 1 to 4 days, cytokine-mediated systemic symptoms, destruction of ciliated epithelium, clinical features and course, secondary bacterial pneumonia and its organisms, viral pneumonia and other complications, at-risk groups, and the state of evidence for neuraminidase inhibitors. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "INF-FLU-001", text: "NICE TA168: oseltamivir or zanamivir are recommended for influenza in adults and children when national surveillance shows influenza A or B is circulating, the person is in an at-risk group, and treatment can start within 48 hours of symptom onset (36 hours for zanamivir in children). At-risk means chronic respiratory (including asthma and COPD), heart, kidney, liver or neurological disease, diabetes, age 65 or over, or possible immunosuppression. Choose between them with the patient, taking the cheaper if all else is equal. In localised outbreaks outside circulating periods they may be offered to at-risk care home residents when influenza is virologically likely. Amantadine is not recommended.", source: "nice-ta168", locator: "Recommendations 1.1 to 1.5", review: "unreviewed" },
     { id: "INF-FLU-020", text: "Clinical diagnosis in the community when influenza is circulating; respiratory PCR for hospital patients and outbreaks; investigations for suspected pneumonia; supportive care for uncomplicated illness; oseltamivir or zanamivir for at-risk or severely ill patients started within 48 hours of onset where possible; antibiotics with staphylococcal cover for secondary pneumonia; isolation with droplet precautions; annual vaccination groups and live attenuated nasal vaccine for children with inactivated vaccine for the severely immunocompromised; post-exposure prophylaxis on public health advice; avoiding aspirin under 16. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
