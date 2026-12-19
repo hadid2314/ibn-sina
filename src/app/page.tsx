@@ -185,10 +185,13 @@ export default function Landing() {
             <Link href="/progress">My progress</Link>
             <Link href="/account">Account</Link>
             <a href="#about">About</a>
+            <Link href="/accuracy">Accuracy</Link>
+            <Link href="/privacy">Privacy</Link>
+            <Link href="/terms">Terms</Link>
           </nav>
           <p className="cine-disclaimer">
             <b>For education only.</b> The Foundations of Pathophysiology is a learning resource for students. It is not medical advice and must not be used to
-            diagnose or treat anyone. Content is a teaching draft that has not been clinically reviewed. In practice, follow current national guidance, local
+            diagnose or treat anyone. Content is still being written and may not be accurate yet; we are beginning to involve clinicians to review and fact-check it. In practice, follow current national guidance, local
             protocols and senior advice. Patient cases are invented for teaching. If you are unwell, contact your GP, NHS 111 or, in an emergency, 999.
           </p>
         </div>

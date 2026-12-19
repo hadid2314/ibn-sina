@@ -154,7 +154,10 @@ export default function AuthPanel({ mode }: { mode: Mode }) {
         )}
       </p>
       <p className="cine-small">
-        We keep only your email and how you signed in. Never enter patient details. This is a private teaching draft, not clinically reviewed.
+        Your account keeps your email and the progress, notes and Patient log you save, so they follow you to any device. Never enter patient details.
+        {mode === "join" ? " By creating an account you agree to the " : " See our "}
+        <Link href="/terms">terms of use</Link> and <Link href="/privacy">privacy policy</Link>. Content is still being reviewed by clinicians:{" "}
+        <Link href="/accuracy">how accurate it is</Link>.
       </p>
     </div>
   );

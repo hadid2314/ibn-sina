@@ -1345,3 +1345,16 @@
   .ex .mtile:hover b, .ex .mtile:focus-visible b { color: #fff3e6; }
   .ex .mtile:hover .mtile-note, .ex .mtile:focus-visible .mtile-note { color: #ffcfa3; }
 }
+
+/* Privacy, terms and accuracy pages (2026-12-19): plain reading columns. */
+.ex .legal { padding-block: 0 4rem; max-width: 52rem; }
+.ex .legal h1 { font-size: clamp(2.4rem, 1.8rem + 2.5vw, 3.6rem); margin-top: 1.5rem; }
+.ex .legal h2 { font-size: clamp(1.5rem, 1.25rem + 1vw, 2rem); margin-top: 2.5rem; margin-bottom: 0.75rem; }
+.ex .legal p, .ex .legal li { font-size: 1.125rem; line-height: 1.6; max-width: 68ch; }
+.ex .legal ul { padding-left: 1.25rem; display: grid; gap: 0.4rem; }
+.ex .legal a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.ex .legal .legal-lede { font-size: 1.25rem; color: var(--ink); margin-top: 1rem; }
+.ex .legal .legal-date { color: var(--ink-2); font-size: var(--t-small); }
+.ex .legal .crumbs span[aria-current] { color: var(--ink); font-weight: 700; }
+.ex .site-foot .foot-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.25rem 1.25rem; margin-top: 0.75rem; }
+.ex .site-foot .foot-links a { display: inline-flex; align-items: center; min-height: 44px; }

@@ -488,3 +488,8 @@ p.cine-meta { display: block; margin-top: 1.25rem; color: var(--mist); font-size
 .cine-auth-side h1, .cine-panel h2, .cine-account h1 { font-weight: 700; }
 @media (prefers-reduced-motion: reduce) { .cine-head { transition: none; } }
 .cine-sec .watch-row { grid-template-columns: repeat(auto-fill, minmax(min(100%, 190px), 1fr)); align-items: start; }
+
+/* Account page: confirm before deleting (2026-12-19). */
+.cine-confirm { margin-top: 1rem; padding: 1rem 1.1rem; border: 1px solid rgba(233, 120, 120, 0.55); border-radius: 14px; }
+.cine-confirm p { margin: 0 0 0.5rem; }
+.cine-small a { text-decoration: underline; text-underline-offset: 3px; }

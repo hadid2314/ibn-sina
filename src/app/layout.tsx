@@ -23,7 +23,7 @@ const sans = Atkinson_Hyperlegible_Next({ variable: "--font-sans", subsets: ["la
 
 export const metadata: Metadata = {
   title: "The Foundations of Pathophysiology",
-  description: "A private teaching draft of an interactive pathophysiology atlas. Not clinically reviewed.",
+  description: "A free interactive pathophysiology atlas for UK medical students. For education only; clinical review in progress.",
   robots: { index: false, follow: false },
 };
 

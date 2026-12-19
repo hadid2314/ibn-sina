@@ -41,9 +41,14 @@ export function SiteFoot() {
     <footer className="site-foot">
       <div className="wrap">
         <p>
-          For education only. Not medical advice and not clinically reviewed. Patient cases are invented for teaching. Your progress and patient log stay in
-          this browser, and in your account if you sign in.
+          For education only, not medical advice. This content is still being written and may not be accurate yet: we are beginning to involve clinicians to
+          review and fact-check it. Patient cases are invented for teaching. Your progress and patient log stay in this browser, and in your account if you sign in.
         </p>
+        <nav className="foot-links" aria-label="Site information">
+          <Link href="/accuracy">Accuracy and clinical review</Link>
+          <Link href="/privacy">Privacy policy</Link>
+          <Link href="/terms">Terms of use</Link>
+        </nav>
       </div>
     </footer>
   );
