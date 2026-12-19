@@ -2403,6 +2403,16 @@ export const S = {
     status: "read",
     note: "Recommendations 1.1 to 1.6 read; the overview page invites stakeholder registration, so an update may be in progress.",
   },
+  ng39: {
+    id: "nice-ng39",
+    title: "Major trauma: assessment and initial management (NG39)",
+    issuer: "National Institute for Health and Care Excellence (NICE)",
+    url: "https://www.nice.org.uk/guidance/ng39/chapter/Recommendations",
+    version: "Published 17 February 2016",
+    checked: "2026-12-19",
+    status: "read",
+    note: "Recommendations 1.1 to 1.5 read (to whole-body CT, 1.5.36).",
+  },
   textbook: {
     id: "physiology-text",
     title: "Physiology and pathology textbook (edition to be chosen by the editor)",

@@ -178,12 +178,12 @@ export const urinarySymptoms: TopicPage = {
         node: "utilab",
         claims: ["KIP-LUTS-020"],
       },
-      { test: "Frequency-volume chart and symptom score", shows: "Separates polyuria and nocturnal polyuria from bladder causes; grades severity.", node: "storage", claims: ["KIP-LUTS-020"] },
+      { test: "Frequency-volume chart and symptom score", shows: "Separates polyuria and nocturnal polyuria from bladder causes; grades severity.", node: "storage", claims: ["KIP-LUTS-001", "KIP-LUTS-020"] },
       { test: "Abdominal and rectal examination; bladder scan for post-void residual", shows: "Prostate size and character; retention.", node: "outlet", claims: ["KIP-LUTS-020"] },
       { test: "U&E; glucose or HbA1c", shows: "Kidney function in suspected obstruction; diabetes as a cause of polyuria.", node: "retention", claims: ["KIP-LUTS-020"] },
     ],
     confirmatory: [
-      { test: "PSA after counselling, in men with LUTS or an abnormal prostate", shows: "Raised in cancer but also in benign enlargement, infection and after retention or catheterisation.", node: "outlet", claims: ["KIP-LUTS-020"] },
+      { test: "PSA after counselling, in men with LUTS or an abnormal prostate", shows: "Raised in cancer but also in benign enlargement, infection and after retention or catheterisation.", node: "outlet", claims: ["KIP-LUTS-001", "KIP-LUTS-020"] },
       { test: "Renal ultrasound when retention, raised creatinine or recurrent infection", shows: "Hydronephrosis and stones.", node: "retention", claims: ["KIP-LUTS-020"] },
     ],
     definitive: [
@@ -198,12 +198,12 @@ export const urinarySymptoms: TopicPage = {
     ],
     firstLine: [
       { action: "Uncomplicated lower UTI: antibiotics per local guidance, with a short course in non-pregnant women and a longer course in men", claims: ["KIP-LUTS-020"] },
-      { action: "Storage symptoms: fluid and caffeine advice, bladder training, pelvic floor exercises", claims: ["KIP-LUTS-020"] },
-      { action: "Bothersome voiding symptoms with prostatic enlargement: alpha-blocker (such as tamsulosin)", claims: ["KIP-LUTS-020"] },
+      { action: "Storage symptoms: fluid and caffeine advice, bladder training, pelvic floor exercises", claims: ["KIP-LUTS-002", "KIP-LUTS-020"] },
+      { action: "Bothersome voiding symptoms with prostatic enlargement: alpha-blocker (such as tamsulosin)", claims: ["KIP-LUTS-001", "KIP-LUTS-020"] },
     ],
     definitive: [
-      { action: "Large prostate or high risk of progression: add a 5-alpha reductase inhibitor (such as finasteride)", claims: ["KIP-LUTS-020"] },
-      { action: "Overactive bladder not helped by conservative measures: antimuscarinic (weigh anticholinergic burden in older adults) or mirabegron", claims: ["KIP-LUTS-020"] },
+      { action: "Large prostate or high risk of progression: add a 5-alpha reductase inhibitor (such as finasteride)", claims: ["KIP-LUTS-001", "KIP-LUTS-020"] },
+      { action: "Overactive bladder not helped by conservative measures: antimuscarinic (weigh anticholinergic burden in older adults) or mirabegron", claims: ["KIP-LUTS-001", "KIP-LUTS-020"] },
       { action: "Surgery (for example transurethral resection of the prostate) for refractory obstruction or complications", claims: ["KIP-LUTS-020"] },
     ],
     escalation: [
@@ -316,9 +316,11 @@ export const urinarySymptoms: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng123, S.cg97, S.ukGuidance, S.textbook],
   claims: [
     { id: "KIP-LUTS-010", text: "Neural control of storage and voiding; grouping of LUTS into storage, voiding and post-micturition; mechanisms of UTI, overactive bladder, bladder outlet obstruction with secondary detrusor overactivity, and neurogenic bladder; polyuria and nocturnal polyuria; drugs that impair emptying; theories of idiopathic overactive bladder. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "KIP-LUTS-001", text: "Initial assessment with history, medicines review, examination including DRE, frequency-volume chart and urine dipstick; PSA counselling criteria; creatinine only if renal impairment is suspected; no routine cystoscopy, upper tract imaging, flow rate or residual volume initially; IPSS baseline; referral criteria; conservative management first; alpha-blockers for moderate to severe LUTS; anticholinergics for overactive bladder; 5-alpha reductase inhibitor thresholds (over 30 g or PSA over 1.4 ng/mL); review intervals; no PDE-5 inhibitors; surgery types by prostate size.", source: "nice-cg97", locator: "Recommendations 1.1.1 to 1.1.15, 1.2.5 to 1.2.8, 1.3.4, 1.4.1 to 1.4.16, 1.5.1 to 1.5.5", review: "unreviewed" },
+    { id: "KIP-LUTS-002", text: "NICE NG123 (women): bladder diary for at least 3 days; urine dipstick in all, with culture only if symptomatic or dipstick positive for leucocytes or nitrites; digital check of pelvic floor contraction; post-void residual by bladder scan if voiding dysfunction or recurrent UTI; no routine imaging. Lifestyle: caffeine reduction for overactive bladder, adjust high or low fluid intake, weight loss if BMI over 30. Supervised pelvic floor muscle training for at least 3 months first line for stress or mixed incontinence; bladder training for at least 6 weeks first line for urgency or mixed. Anticholinergic with the lowest acquisition cost, considering cognitive load; no immediate-release oxybutynin for frail older women; mirabegron or vibegron if anticholinergics are unsuitable; vaginal oestrogen with menopausal genitourinary symptoms; catheterisation (intermittent preferred) for persistent retention that cannot be corrected. Refractory overactive bladder: urodynamics, then botulinum toxin A 100 units after MDT review (with willingness to self-catheterise), percutaneous sacral nerve stimulation, then augmentation or diversion. Stress incontinence surgery as above; duloxetine not first line.", source: "nice-ng123", locator: "Recommendations 1.3.4, 1.3.5, 1.3.9, 1.3.10, 1.3.13, 1.3.19 to 1.3.21, 1.4.1 to 1.4.4, 1.4.11, 1.4.19, 1.4.20, 1.4.26, 1.4.29 to 1.4.32, 1.4.35, 1.4.37, 1.4.43, 1.4.44, 1.4.48, 1.4.52, 1.4.55, 1.4.56, 1.5.2, 1.5.3", review: "unreviewed" },
     { id: "KIP-LUTS-020", text: "Dipstick and culture use and its limits in older adults; frequency-volume chart and symptom score; rectal examination and bladder scan; U&E; PSA with counselling and its false positives; ultrasound and urodynamics indications; catheterisation for retention and post-obstructive diuresis; emergency MRI for suspected cauda equina syndrome; antibiotic course principles for UTI; conservative measures, alpha-blocker, 5-alpha reductase inhibitor, antimuscarinic or mirabegron, and surgery; urology referral criteria. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

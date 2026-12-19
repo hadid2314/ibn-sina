@@ -163,7 +163,7 @@ export const urethralDischargeAndGenitalUlcersWarts: TopicPage = {
       { text: "Soft papillomatous or flat lesions on the genitals or perianal skin", node: "ulcers", presents: ["skin-lesion"] },
     ],
     labs: [
-      { text: "Positive NAAT for gonorrhoea or chlamydia; Gram-negative intracellular diplococci", node: "naat", claims: ["MHP-UGU-020"] },
+      { text: "Positive NAAT for gonorrhoea or chlamydia; Gram-negative intracellular diplococci", node: "naat", claims: ["MHP-UGU-001", "MHP-UGU-020"] },
       { text: "HSV PCR positive from ulcer; reactive syphilis serology", node: "ulcers", claims: ["MHP-UGU-020"] },
     ],
   },
@@ -178,10 +178,10 @@ export const urethralDischargeAndGenitalUlcersWarts: TopicPage = {
         node: "epi",
         claims: ["MHP-UGU-020"],
       },
-      { test: "First-void urine NAAT for gonorrhoea and chlamydia; urethral swab for microscopy and gonococcal culture if discharge", shows: "Identifies the organism; culture gives antibiotic sensitivities.", node: "naat", claims: ["MHP-UGU-020"] },
+      { test: "First-void urine NAAT for gonorrhoea and chlamydia; urethral swab for microscopy and gonococcal culture if discharge", shows: "Identifies the organism; culture gives antibiotic sensitivities.", node: "naat", claims: ["MHP-UGU-001", "MHP-UGU-020"] },
     ],
     confirmatory: [
-      { test: "Swab from the ulcer base for HSV PCR (and Treponema PCR where available); syphilis serology", shows: "Confirms herpes or syphilis and the stage of syphilis.", node: "ulcers", claims: ["MHP-UGU-020"] },
+      { test: "Swab from the ulcer base for HSV PCR (and Treponema PCR where available); syphilis serology", shows: "Confirms herpes or syphilis and the stage of syphilis.", node: "ulcers", claims: ["MHP-UGU-003", "MHP-UGU-020"] },
       { test: "HIV test, and hepatitis B and C testing according to risk", shows: "Coinfection, which changes management and partner advice.", node: "comp", claims: ["MHP-UGU-020"] },
     ],
     definitive: [
@@ -190,12 +190,12 @@ export const urethralDischargeAndGenitalUlcersWarts: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Assess for complications (fever, testicular pain, joint or skin involvement, urinary retention); refer to a sexual health clinic; advise no sex until the patient and partners are treated", claims: ["MHP-UGU-020"] },
+      { action: "Assess for complications (fever, testicular pain, joint or skin involvement, urinary retention); refer to a sexual health clinic; advise no sex until the patient and partners are treated", claims: ["MHP-UGU-001", "MHP-UGU-020"] },
     ],
     firstLine: [
-      { action: "Gonorrhoea: antibiotics according to current sexual health guidance and culture sensitivities, with a test of cure. Chlamydia: oral antibiotic course (doxycycline first line outside pregnancy)", claims: ["MHP-UGU-020"] },
-      { action: "Genital herpes: oral antiviral (aciclovir or valaciclovir) started early, analgesia, saline bathing; suppressive treatment for frequent recurrences", claims: ["MHP-UGU-020"] },
-      { action: "Syphilis: intramuscular benzathine benzylpenicillin, with follow-up serology", claims: ["MHP-UGU-020"] },
+      { action: "Gonorrhoea: antibiotics according to current sexual health guidance and culture sensitivities, with a test of cure. Chlamydia: oral antibiotic course (doxycycline first line outside pregnancy)", claims: ["MHP-UGU-002", "MHP-UGU-020"] },
+      { action: "Genital herpes: oral antiviral (aciclovir or valaciclovir) started early, analgesia, saline bathing; suppressive treatment for frequent recurrences", claims: ["MHP-UGU-003", "MHP-UGU-020"] },
+      { action: "Syphilis: intramuscular benzathine benzylpenicillin, with follow-up serology", claims: ["MHP-UGU-004", "MHP-UGU-020"] },
     ],
     definitive: [
       { action: "Genital warts: topical podophyllotoxin or imiquimod, or cryotherapy; HPV vaccination is offered as prevention", claims: ["MHP-UGU-020"] },
@@ -311,9 +311,13 @@ export const urethralDischargeAndGenitalUlcersWarts: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksSyphilis, S.cksHSVGenital, S.cksChlamydia, S.cksGonorrhoea, S.ukGuidance, S.textbook],
   claims: [
     { id: "MHP-UGU-010", text: "Target epithelia of sexually transmitted pathogens; mechanisms of gonococcal and chlamydial urethritis, herpes simplex infection and latency, stages of syphilis and HPV-driven proliferation with low-risk and high-risk types; clinical features separating discharge, painful and painless ulcers and warts; complications including ascending and disseminated infection, neurosyphilis and increased HIV transmission; uncertainty about tubal damage after chlamydia. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "MHP-UGU-001", text: "Gonorrhoea infects the urethra, endocervix, rectum, pharynx and conjunctiva; it is symptomatic in over 90% of men (discharge, dysuria 2 to 8 days after exposure) and about 50% of women; rectal and pharyngeal infection is usually asymptomatic. Diagnose by NAAT or culture. Refer all suspected cases to a sexual health service. Admit suspected disseminated gonorrhoea and severe or complicated PID; refer conjunctival infection, other complications, treatment failure or allergy, and suspected ascending infection. Take a culture before antibiotics where possible; screen for other STIs and HIV; patient-led partner notification; follow up at 1 week. Test of cure for everyone, prioritising persistent symptoms, pharyngeal infection, non-first-line treatment or acquisition in the Asia-Pacific region.", source: "nice-cks-gonorrhoea", locator: "CKS Gonorrhoea: Summary", review: "unreviewed" },
+    { id: "MHP-UGU-002", text: "Chlamydia is the most common bacterial STI in the UK and is asymptomatic in at least 70% of women and 50% of men. The National Chlamydia Screening Programme recommends annual screening for sexually active women under 25, or more often with a change of partner. Sample of choice: vulvovaginal swab in women, first-void urine in men. Treat promptly; ideally refer to genitourinary medicine for treatment, STI screening and partner notification. First line: doxycycline 100 mg twice daily for 7 days (contraindicated in pregnancy); in pregnancy or breastfeeding, after specialist discussion, azithromycin, amoxicillin or erythromycin. No sex, even with condoms, until the person and partners have completed treatment (or 7 days after azithromycin). Test of cure in pregnancy, poor adherence or persisting symptoms. Repeat test 3 to 6 months after treatment for under 25s.", source: "nice-cks-chlamydia-uncomplicated-genital", locator: "CKS Chlamydia - uncomplicated genital: Summary", review: "unreviewed" },
+    { id: "MHP-UGU-003", text: "HSV-1 is the most common cause of oro-labial and genital herpes in the UK; HSV-2 more often causes recurrent genital herpes. Primary HSV-2 infection is mostly asymptomatic; the virus becomes latent in sensory ganglia, and asymptomatic shedding can transmit infection. After a first symptomatic HSV-2 episode, people average 4 to 5 recurrences a year, decreasing over time. Complications include urinary retention, proctitis, autoinoculation, systemic infection and neonatal transmission. Consider a viral swab and STI screen if the person cannot attend sexual health services. Discuss oral antivirals for a first episode, and episodic or suppressive treatment for recurrences; advise on reducing transmission. Refer if severely unwell, diagnosis uncertain, no response, immunocompromised with severe symptoms, breakthrough on suppression, or pregnant (urgent sexual health referral for a suspected first episode).", source: "nice-cks-herpes-simplex-genital", locator: "CKS Herpes simplex - genital: Summary", review: "unreviewed" },
+    { id: "MHP-UGU-004", text: "Syphilis (Treponema pallidum) is mostly sexually transmitted from infectious lesions. Early syphilis (within 2 years: primary, secondary, early latent) and late syphilis (late latent, tertiary); untreated, about a third progress. Complications: neurosyphilis at any stage, cardiovascular disease (aortic aneurysm, aortic regurgitation), gummas, adverse pregnancy outcomes and easier HIV transmission. Suspect with a solitary painless indurated chancre, non-itchy rash on palms and soles, condylomata lata, oral patches, generalised lymphadenopathy or unexplained neurological or eye symptoms. Refer all suspected syphilis to a sexual health service; advise no sexual contact until syphilis is excluded or treatment success is confirmed. Testing may include lesion swabs and serology; interpretation needs specialist input and often repeat testing. Offer other STI screening and partner notification through the clinic.", source: "nice-cks-syphilis", locator: "CKS Syphilis: Summary", review: "unreviewed" },
     { id: "MHP-UGU-020", text: "Sexual history and examination; first-void urine NAAT with urethral microscopy and gonococcal culture; HSV and Treponema PCR from ulcers and syphilis serology; HIV and hepatitis testing; biopsy of atypical ulcers; sexual health referral, abstinence until treated and partner notification; gonorrhoea treatment by current guidance with test of cure; doxycycline for chlamydia outside pregnancy; oral antivirals for herpes; benzathine benzylpenicillin for syphilis; topical treatments or cryotherapy for warts; HPV vaccination, condoms and pre-exposure prophylaxis; admission for disseminated infection or neurosyphilis; catheterisation for herpes-related retention; safeguarding for STI in a child. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

@@ -165,10 +165,10 @@ export const majorTrauma: TopicPage = {
         claims: ["GMP-MTR-020"],
       },
       { test: "Blood gas (lactate, base deficit, haemoglobin), group and crossmatch, full blood count, coagulation and fibrinogen, urea and electrolytes; pregnancy test where relevant", shows: "Severity of shock, coagulopathy and blood product needs.", node: "imaging", claims: ["GMP-MTR-020"] },
-      { test: "Extended FAST ultrasound and chest and pelvic radiographs in the resuscitation room", shows: "Free fluid in abdomen or pericardium, pneumothorax, haemothorax, pelvic fracture.", node: "imaging", claims: ["GMP-MTR-020"] },
+      { test: "Unstable and not responding to resuscitation: only the minimum imaging needed to direct intervention (chest and pelvic X-ray or FAST); a negative FAST does not exclude bleeding", shows: "Free fluid in abdomen or pericardium, pneumothorax, haemothorax, pelvic fracture.", node: "imaging", claims: ["GMP-MTR-001"] },
     ],
     confirmatory: [
-      { test: "Whole-body CT for patients stable enough to go to the scanner", shows: "Head, spine, chest, abdomen and pelvic injuries and active bleeding.", node: "imaging", claims: ["GMP-MTR-020"] },
+      { test: "Immediate whole-body CT (vertex to mid-thigh) for adults with blunt major trauma who are responding to resuscitation or stable, without FAST first", shows: "Head, spine, chest, abdomen and pelvic injuries and active bleeding.", node: "imaging", claims: ["GMP-MTR-001"] },
     ],
     definitive: [
       { test: "Secondary survey (head-to-toe) and a tertiary survey later", shows: "Injuries missed during resuscitation, especially limb, hand and spinal injuries.", node: "energy", claims: ["GMP-MTR-020"] },
@@ -176,22 +176,22 @@ export const majorTrauma: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Control catastrophic external bleeding: direct pressure, haemostatic dressings, tourniquet; pelvic binder for suspected pelvic fracture", claims: ["GMP-MTR-020"] },
-      { action: "Airway with cervical spine protection; high-flow oxygen; definitive airway if the airway is threatened or GCS is 8 or less", claims: ["GMP-MTR-020"] },
-      { action: "Decompress tension pneumothorax immediately; chest drain for haemothorax; seal open pneumothorax", claims: ["GMP-MTR-020"] },
+      { action: "Control catastrophic external bleeding: direct pressure, haemostatic dressings, tourniquet; pelvic binder for suspected pelvic fracture", claims: ["GMP-MTR-001", "GMP-MTR-020"] },
+      { action: "Airway with cervical spine protection; high-flow oxygen; definitive airway if the airway is threatened or GCS is 8 or less", claims: ["GMP-MTR-001", "GMP-MTR-020"] },
+      { action: "Tension pneumothorax with haemodynamic instability or severe respiratory compromise: decompress before imaging by open thoracostomy and chest drain; occlusive dressing for an open pneumothorax; chest drain for haemothorax", claims: ["GMP-MTR-001", "GMP-MTR-020"] },
     ],
     firstLine: [
-      { action: "Activate the major haemorrhage protocol; transfuse red cells and plasma early in a balanced ratio with platelets and fibrinogen replacement guided by tests; minimise crystalloid", claims: ["GMP-MTR-020"] },
-      { action: "Tranexamic acid as early as possible for significant bleeding, within 3 hours of injury", claims: ["GMP-MTR-020"] },
-      { action: "Permissive hypotension until bleeding is controlled, except in significant traumatic brain injury where cerebral perfusion pressure must be maintained", claims: ["GMP-MTR-020"] },
-      { action: "Prevent hypothermia: warmed products, warm room and blankets; analgesia; reverse anticoagulants", claims: ["GMP-MTR-020"] },
+      { action: "Activate the major haemorrhage protocol; transfuse red cells and plasma early in a balanced ratio with platelets and fibrinogen replacement guided by tests; minimise crystalloid", claims: ["GMP-MTR-001", "GMP-MTR-020"] },
+      { action: "Intravenous tranexamic acid as soon as possible for active or suspected bleeding; not more than 3 hours after injury unless there is hyperfibrinolysis", claims: ["GMP-MTR-001"] },
+      { action: "Permissive hypotension until bleeding is controlled, except in significant traumatic brain injury where cerebral perfusion pressure must be maintained", claims: ["GMP-MTR-001"] },
+      { action: "Prevent hypothermia: warmed products, warm room and blankets; analgesia; reverse anticoagulants", claims: ["GMP-MTR-001", "GMP-MTR-020"] },
     ],
     definitive: [
       { action: "Damage control surgery or interventional radiology to stop bleeding; definitive repair once physiology is restored", claims: ["GMP-MTR-020"] },
       { action: "Neurosurgery for expanding intracranial haematoma; fracture stabilisation; rehabilitation planning from early on", claims: ["GMP-MTR-020"] },
     ],
     escalation: [
-      { action: "Trauma team activation; transfer to a major trauma centre within the regional trauma network; critical care after resuscitation", claims: ["GMP-MTR-020"] },
+      { action: "Trauma team activation; transfer to a major trauma centre within the regional trauma network; critical care after resuscitation", claims: ["GMP-MTR-001", "GMP-MTR-020"] },
     ],
   },
   reasoning: [
@@ -300,9 +300,10 @@ export const majorTrauma: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng39, S.ukGuidance, S.textbook],
   claims: [
     { id: "GMP-MTR-010", text: "Mechanisms of injury; haemorrhage into body spaces and compensatory physiology of haemorrhagic shock; airway and chest injuries including tension pneumothorax; primary and secondary brain injury and intracranial pressure; trauma-induced coagulopathy and the lethal triad; neurogenic shock; causes of early and late death; uncertainty about blood product strategies. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "GMP-MTR-001", text: "Major trauma: destination usually a major trauma centre. Drug-assisted rapid sequence induction is the definitive airway if the patient cannot maintain airway or ventilation, ideally within 45 minutes of the call. Decompress suspected tension pneumothorax only with haemodynamic instability or severe respiratory compromise, by open thoracostomy then chest drain; occlusive dressing for open pneumothorax. Direct pressure for external bleeding, tourniquet if that fails in major limb trauma, pelvic binder for suspected pelvic bleeding after blunt high-energy trauma. Intravenous tranexamic acid as soon as possible with active or suspected bleeding, not after 3 hours unless hyperfibrinolysis. Rapidly reverse anticoagulation when bleeding: prothrombin complex concentrate for vitamin K antagonists (not plasma), haematology advice for others. Activate the major haemorrhage protocol on haemodynamic status and response to volume. Restrictive volume resuscitation until bleeding is controlled (less restrictive if brain injury dominates); no crystalloids for active bleeding in hospital; plasma to red cells 1:1, then switch to a protocol guided by coagulation results. Unstable and not responding: minimal imaging (chest and pelvis X-ray or FAST) to direct intervention; negative FAST does not exclude bleeding; immediate CT if responding or stable, without FAST first; whole-body CT for adults with blunt major trauma and suspected multiple injuries.", source: "nice-ng39", locator: "NG39 1.1.1, 1.2.1 to 1.2.3, 1.3.4 to 1.3.7, 1.4.1 to 1.4.5, 1.5.1 to 1.5.34", review: "unreviewed" },
     { id: "GMP-MTR-020", text: "<C>ABCDE primary survey with trauma team; blood gas, crossmatch, coagulation and fibrinogen; extended FAST and resuscitation-room radiographs; whole-body CT for stable patients; secondary and tertiary surveys; tourniquets and pelvic binder; airway with cervical spine protection and definitive airway at GCS 8 or less; decompression of tension pneumothorax and chest drain; major haemorrhage protocol with balanced blood products and limited crystalloid; tranexamic acid within 3 hours of injury; permissive hypotension except in traumatic brain injury; prevention of hypothermia and reversal of anticoagulants; damage control surgery and interventional radiology; major trauma centre transfer and critical care. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

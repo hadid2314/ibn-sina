@@ -179,7 +179,7 @@ export const painfulEar: TopicPage = {
       { test: "Temperature and observations in children; capillary glucose in adults with otitis externa", shows: "Systemic illness that changes the antibiotic decision; undiagnosed or poorly controlled diabetes.", node: "aom", claims: ["ENP-PEA-020"] },
     ],
     confirmatory: [
-      { test: "Ear swab for culture when discharge persists or fails to respond to treatment", shows: "Bacterial or fungal organism and sensitivities.", node: "canal", claims: ["ENP-PEA-020"] },
+      { test: "Ear swab for culture when discharge persists or fails to respond to treatment", shows: "Bacterial or fungal organism and sensitivities.", node: "canal", claims: ["ENP-PEA-002", "ENP-PEA-020"] },
       { test: "Inflammatory markers and CT or MRI of the temporal bone and skull base", shows: "Mastoiditis, abscess, necrotising otitis externa or intracranial spread.", node: "necrot", claims: ["ENP-PEA-020"] },
     ],
     definitive: [
@@ -188,15 +188,15 @@ export const painfulEar: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Analgesia (paracetamol or ibuprofen) for all; assess for systemic illness, mastoiditis, facial palsy and meningism", claims: ["ENP-PEA-020"] },
-      { action: "Mastoiditis, intracranial signs or a very unwell child: same-day ENT and paediatric assessment, IV antibiotics and imaging", claims: ["ENP-PEA-020"] },
+      { action: "Analgesia (paracetamol or ibuprofen) for all; assess for systemic illness, mastoiditis, facial palsy and meningism", claims: ["ENP-PEA-001", "ENP-PEA-020"] },
+      { action: "Mastoiditis, intracranial signs or a very unwell child: same-day ENT and paediatric assessment, IV antibiotics and imaging", claims: ["ENP-PEA-001", "ENP-PEA-020"] },
     ],
     firstLine: [
-      { action: "Acute otitis media: most settle within a few days; no antibiotic or a delayed prescription, with immediate antibiotics (amoxicillin first line) if systemically unwell, at high risk of complications, or with discharge or bilateral infection in very young children", claims: ["ENP-PEA-020"] },
-      { action: "Otitis externa: keep the ear dry, remove debris, and use acidifying or antibiotic (with or without steroid) ear drops; an ear wick if the canal is too swollen for drops", claims: ["ENP-PEA-020"] },
+      { action: "Acute otitis media: most settle within a few days; no antibiotic or a delayed prescription, with immediate antibiotics (amoxicillin first line) if systemically unwell, at high risk of complications, or with discharge or bilateral infection in very young children", claims: ["ENP-PEA-001"] },
+      { action: "Otitis externa: keep the ear dry, remove debris, and use acidifying or antibiotic (with or without steroid) ear drops; an ear wick if the canal is too swollen for drops", claims: ["ENP-PEA-002"] },
     ],
     definitive: [
-      { action: "Necrotising otitis externa: urgent ENT admission, prolonged IV antipseudomonal antibiotics, glucose control and imaging follow-up", claims: ["ENP-PEA-020"] },
+      { action: "Necrotising otitis externa: urgent ENT admission, prolonged IV antipseudomonal antibiotics, glucose control and imaging follow-up", claims: ["ENP-PEA-002", "ENP-PEA-020"] },
       { action: "Ramsay Hunt syndrome: prompt antiviral and corticosteroid treatment with eye protection if closure is incomplete; referred pain: treat the dental, TMJ or throat source", claims: ["ENP-PEA-020"] },
     ],
     escalation: [
@@ -309,9 +309,11 @@ export const painfulEar: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksOtitisExterna, S.ng91, S.ukGuidance, S.textbook],
   claims: [
     { id: "ENP-PEA-010", text: "Sensory innervation of the ear (V3, VII, IX, X, C2 to C3) and referred otalgia; mechanisms and features of otitis externa, acute otitis media, Eustachian tube dysfunction, temporomandibular and dental pain, pharyngeal and laryngeal causes; complications including mastoiditis, facial palsy, intracranial infection and necrotising otitis externa; evidence on antibiotic benefit in acute otitis media. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "ENP-PEA-001", text: "NG91: acute otitis media is self-limiting (about 3 days, up to 1 week); regular paracetamol or ibuprofen; consider phenazone with lidocaine eardrops if no immediate antibiotic and no perforation or discharge. Most children: no antibiotic or back-up prescription (use if no improvement in 3 days). Otorrhoea, or under 2 with bilateral infection: consider no, back-up or immediate antibiotic. Systemically very unwell or high risk: immediate antibiotic; refer to hospital for severe systemic infection or complications such as mastoiditis. Amoxicillin 5 to 7 days first choice; clarithromycin if allergic (erythromycin in pregnancy). Decongestants and antihistamines do not help.", source: "nice-ng91", locator: "Recommendations 1.1.3 to 1.1.14, 1.2.1 (table 1)", review: "unreviewed" },
+    { id: "ENP-PEA-002", text: "Acute otitis externa (under 6 weeks) is usually bacterial (Pseudomonas aeruginosa or Staphylococcus aureus); chronic (over 3 months) may be fungal; necrotising otitis externa is a life-threatening osteomyelitis of the temporal bone, associated with diabetes, immunocompromise, older age and radiotherapy, with unremitting pain, discharge, granulation tissue and possible facial palsy. Examine the canal, pinna and local nodes. Swab for microscopy, culture and sensitivity if treatment fails, infection is severe, recurrent or chronic, the canal is occluded or cellulitis spreads beyond it. Self-care: avoid ear trauma, keep the ear clean and dry, consider over-the-counter acetic acid 2% drops or spray; analgesia; aural toilet for debris; consider a topical antibiotic or antifungal with or without corticosteroid; follow-up or specialist referral for persistent or severe symptoms, immunocompromise or canal stenosis.", source: "nice-cks-otitis-externa", locator: "CKS Otitis externa: Summary", review: "unreviewed" },
     { id: "ENP-PEA-020", text: "Otoscopy and examination of the jaw, mouth, throat, neck and cranial nerves; glucose in otitis externa; ear swab when discharge persists; inflammatory markers and CT or MRI for complications; nasendoscopy for referred otalgia; analgesia; no, delayed or immediate antibiotics for acute otitis media with amoxicillin first line; aural care and ear drops for otitis externa; IV antipseudomonal antibiotics for necrotising otitis externa; antivirals and corticosteroids for Ramsay Hunt syndrome; same-day ENT for complications and cancer pathway referral. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

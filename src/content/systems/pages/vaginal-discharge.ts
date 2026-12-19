@@ -187,7 +187,7 @@ export const vaginalDischarge: TopicPage = {
     ],
     confirmatory: [
       { test: "High vaginal swab or microscopy", shows: "Clue cells, candida, trichomonas; culture for recurrent or resistant candida species.", node: "swab", claims: ["GYP-VDS-020"] },
-      { test: "NAAT for chlamydia and gonorrhoea (and trichomonas), with gonorrhoea culture if positive", shows: "Confirms STI; culture gives antibiotic sensitivities.", node: "swab", claims: ["GYP-VDS-020"] },
+      { test: "NAAT for chlamydia and gonorrhoea (and trichomonas), with gonorrhoea culture if positive", shows: "Confirms STI; culture gives antibiotic sensitivities.", node: "swab", claims: ["GYP-VDS-003", "GYP-VDS-020"] },
     ],
     definitive: [
       { test: "Colposcopy or biopsy for an abnormal-looking cervix; full STI screen including HIV and syphilis serology", shows: "Excludes cervical malignancy; detects co-infections.", node: "local", claims: ["GYP-VDS-020"] },
@@ -200,10 +200,10 @@ export const vaginalDischarge: TopicPage = {
     firstLine: [
       { action: "Bacterial vaginosis: metronidazole (oral or vaginal gel) or clindamycin cream; avoid douching; partner treatment not needed", claims: ["GYP-VDS-020"] },
       { action: "Candida: topical imidazole (for example clotrimazole) or oral fluconazole; avoid oral azoles in pregnancy and use topical treatment", claims: ["GYP-VDS-020"] },
-      { action: "Trichomonas: metronidazole for the patient and current partners, with abstinence until both are treated", claims: ["GYP-VDS-020"] },
+      { action: "Trichomonas: oral metronidazole twice daily for 7 days for the patient and current partners, with abstinence until both are treated", claims: ["GYP-VDS-001", "GYP-VDS-020"] },
     ],
     definitive: [
-      { action: "Chlamydia: doxycycline (azithromycin or another option in pregnancy). Gonorrhoea: ceftriaxone intramuscularly, guided by culture, with a test of cure", claims: ["GYP-VDS-020"] },
+      { action: "Chlamydia: doxycycline 100 mg twice daily for 7 days (azithromycin or another option in pregnancy). Gonorrhoea: ceftriaxone intramuscularly, guided by culture, with a test of cure", claims: ["GYP-VDS-002", "GYP-VDS-020"] },
       { action: "All STIs: partner notification, full STI screen, safer sex and contraception advice; recurrent BV or candida: look for triggers (diabetes, immunosuppression) and consider suppressive treatment", claims: ["GYP-VDS-020"] },
     ],
     escalation: [
@@ -316,9 +316,12 @@ export const vaginalDischarge: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksGonorrhoea, S.cksChlamydia, S.cksTrich, S.ukGuidance, S.textbook],
   claims: [
     { id: "GYP-VDS-010", text: "Physiological discharge and the vaginal flora (oestrogen, glycogen, lactobacilli, acid pH); mechanisms and features of bacterial vaginosis, vulvovaginal candidiasis, trichomonas, chlamydial and gonococcal cervicitis, foreign body, ectropion, malignancy and fistula; ascending infection and PID; associations with preterm birth and neonatal infection; recurrence and partner treatment debate in BV. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "GYP-VDS-001", text: "Trichomoniasis is the most common non-viral STI worldwide; up to 50% of women and 15 to 50% of men are asymptomatic. Complications include preterm birth, low birthweight, infertility and increased HIV transmission. Test women with a high vaginal swab from the posterior fornix (urine or self-taken swab if microscopy is unavailable) and men with a urethral swab and/or urine; offer tests for chlamydia, gonorrhoea, HIV and syphilis. Treat with oral metronidazole 400 to 500 mg twice daily for 7 days (400 mg in breastfeeding and symptomatic pregnancy; 500 mg in HIV; specialist advice if asymptomatic in pregnancy). Treat current partners and those from the previous 4 weeks. Abstain for at least 1 week and until partners are treated and followed up. No routine test of cure. For persistent symptoms: check adherence and reinfection, reconsider the diagnosis, consider a repeat 7-day course, and seek GUM advice.", source: "nice-cks-trichomoniasis", locator: "CKS Trichomoniasis: Summary", review: "unreviewed" },
+    { id: "GYP-VDS-002", text: "Chlamydia is the most common bacterial STI in the UK and is asymptomatic in at least 70% of women and 50% of men. The National Chlamydia Screening Programme recommends annual screening for sexually active women under 25, or more often with a change of partner. Sample of choice: vulvovaginal swab in women, first-void urine in men. Treat promptly; ideally refer to genitourinary medicine for treatment, STI screening and partner notification. First line: doxycycline 100 mg twice daily for 7 days (contraindicated in pregnancy); in pregnancy or breastfeeding, after specialist discussion, azithromycin, amoxicillin or erythromycin. No sex, even with condoms, until the person and partners have completed treatment (or 7 days after azithromycin). Test of cure in pregnancy, poor adherence or persisting symptoms. Repeat test 3 to 6 months after treatment for under 25s.", source: "nice-cks-chlamydia-uncomplicated-genital", locator: "CKS Chlamydia - uncomplicated genital: Summary", review: "unreviewed" },
+    { id: "GYP-VDS-003", text: "Gonorrhoea infects the urethra, endocervix, rectum, pharynx and conjunctiva; it is symptomatic in over 90% of men (discharge, dysuria 2 to 8 days after exposure) and about 50% of women; rectal and pharyngeal infection is usually asymptomatic. Diagnose by NAAT or culture. Refer all suspected cases to a sexual health service. Admit suspected disseminated gonorrhoea and severe or complicated PID; refer conjunctival infection, other complications, treatment failure or allergy, and suspected ascending infection. Take a culture before antibiotics where possible; screen for other STIs and HIV; patient-led partner notification; follow up at 1 week. Test of cure for everyone, prioritising persistent symptoms, pharyngeal infection, non-first-line treatment or acquisition in the Asia-Pacific region.", source: "nice-cks-gonorrhoea", locator: "CKS Gonorrhoea: Summary", review: "unreviewed" },
     { id: "GYP-VDS-020", text: "Sexual history and speculum examination; vaginal pH; microscopy or high vaginal swab; NAAT for chlamydia, gonorrhoea and trichomonas with gonorrhoea culture; pregnancy test; colposcopy or biopsy for a suspicious cervix; full STI screen; removal of foreign body; empirical PID treatment; metronidazole or clindamycin for BV; topical or oral azoles for candida (topical in pregnancy); metronidazole for trichomonas with partner treatment; doxycycline for chlamydia; ceftriaxone for gonorrhoea with test of cure; partner notification; management of recurrence; sexual health, urgent cancer and safeguarding referral. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

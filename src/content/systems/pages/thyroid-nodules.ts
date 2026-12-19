@@ -173,10 +173,10 @@ export const thyroidNodules: TopicPage = {
         node: "tests",
         claims: ["ENT-TN-020"],
       },
-      { test: "Neck ultrasound", shows: "Confirms the nodule is thyroid, measures it, shows whether it is solitary, and grades it U1 (normal), U2 (benign), U3 (indeterminate), U4 (suspicious) or U5 (malignant). Examines the neck nodes.", node: "tests", claims: ["ENT-TN-020"] },
+      { test: "Neck ultrasound", shows: "Confirms the nodule is thyroid, measures it, shows whether it is solitary, and grades it U1 (normal), U2 (benign), U3 (indeterminate), U4 (suspicious) or U5 (malignant). Examines the neck nodes.", node: "tests", claims: ["ENT-TN-001"] },
     ],
     confirmatory: [
-      { test: "Ultrasound-guided fine-needle aspiration cytology for U3 to U5 nodules", shows: "Thy1 non-diagnostic (repeat), Thy2 benign, Thy3 follicular lesion or atypia, Thy4 suspicious, Thy5 malignant.", node: "tests", claims: ["ENT-TN-020"] },
+      { test: "Ultrasound-guided fine-needle aspiration cytology for U3 to U5 nodules", shows: "Thy1 non-diagnostic (repeat), Thy2 benign, Thy3 follicular lesion or atypia, Thy4 suspicious, Thy5 malignant.", node: "tests", claims: ["ENT-TN-001", "ENT-TN-020"] },
       { test: "Radionuclide (technetium or iodine) uptake scan when TSH is suppressed", shows: "A hot nodule with suppression of the rest of the gland: autonomous adenoma. Fine-needle aspiration is not usually needed.", node: "toxic", claims: ["ENT-TN-020"] },
     ],
     definitive: [
@@ -197,7 +197,7 @@ export const thyroidNodules: TopicPage = {
     definitive: [
       { action: "Toxic nodule: control symptoms with a beta-blocker and an antithyroid medicine, then definitive treatment with radioactive iodine or surgery", claims: ["ENT-TN-020"] },
       { action: "Compressive symptoms or cosmetic concern: thyroid lobectomy or thyroidectomy", claims: ["ENT-TN-020"] },
-      { action: "Thy3: diagnostic hemithyroidectomy. Thy4 or Thy5: thyroid cancer multidisciplinary team", claims: ["ENT-TN-020"] },
+      { action: "Thy3: diagnostic hemithyroidectomy. Thy4 or Thy5: thyroid cancer multidisciplinary team", claims: ["ENT-TN-001", "ENT-TN-020"] },
     ],
     escalation: [
       { action: "Confirmed malignancy: completion or total thyroidectomy and further treatment as planned by the cancer team", claims: ["ENT-TN-020"] },
@@ -310,9 +310,10 @@ export const thyroidNodules: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng230, S.ukGuidance, S.textbook],
   claims: [
     { id: "ENT-TN-010", text: "Thyroid follicular physiology and TSH as a growth factor; heterogeneity of follicular cell growth and formation of hyperplastic nodules, cysts and adenomas; activating TSH receptor pathway mutations in autonomous nodules; high prevalence of nodules with a small malignant minority (about 5%); risk factors for malignancy; compression, retrosternal extension and haemorrhage; thyroglossal cyst as a differential. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "ENT-TN-001", text: "NICE NG230: calcitonin only if medullary cancer is suspected; greyscale ultrasound with a grading system as the first test; ultrasound-guided FNAC when the grade meets the threshold, reported with the RCPath/BTA Thy system; no radioisotope scans for initial diagnosis; CT or MRI staging for T3 or T4, nodal or metastatic disease. Surgery by stage as above; completion thyroidectomy if histology indicates; no preventive neck dissection. Radioactive iodine after total or completion thyroidectomy when total thyroidectomy criteria are met (1.1 GBq, or 3.7 GBq for high-risk features), with thyrotropin alfa stimulation. TSH suppression below 0.1 mIU/L until 9 to 12 month dynamic risk review, then 0.3 to 2.0 mIU/L unless persistent disease; review long-term suppression after 10 years. Thyroglobulin with thyroglobulin antibodies for follow-up.", source: "nice-ng230", locator: "Recommendations 1.2.1, 1.2.4 to 1.2.9, 1.2.11, 1.2.12, 1.2.14, 1.3.1 to 1.3.8, 1.3.12, 1.3.14, 1.3.17, 1.3.18, 1.4.1 to 1.4.6, 1.5.1, 1.5.2", review: "unreviewed" },
     { id: "ENT-TN-020", text: "Assessment sequence of TSH, ultrasound graded U1 to U5 and fine-needle aspiration graded Thy1 to Thy5 for U3 to U5 nodules; radionuclide scan rather than aspiration when TSH is suppressed; diagnostic hemithyroidectomy for Thy3; reassurance for benign nodules; aspiration of cysts; radioactive iodine or surgery for toxic nodules after symptom control; surgery for compression; emergency assessment for stridor and urgent suspected cancer referral for red flags. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

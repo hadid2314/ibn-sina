@@ -180,21 +180,21 @@ export const massiveHaemorrhage: TopicPage = {
     ],
     confirmatory: [
       { test: "Viscoelastic testing where available", shows: "Clot strength and fibrinolysis in real time.", node: "coagulopathy", claims: ["HAP-MH-020"] },
-      { test: "Bedside ultrasound (FAST), chest and pelvic X-ray in trauma", shows: "Free fluid, haemothorax, pelvic fracture.", node: "trauma", claims: ["HAP-MH-020"] },
+      { test: "Trauma, unstable and not responding: only the imaging needed to direct intervention (FAST, chest and pelvic X-ray); a negative FAST does not exclude bleeding", shows: "Free fluid, haemothorax, pelvic fracture.", node: "trauma", claims: ["HAP-MH-001"] },
     ],
     definitive: [
-      { test: "CT with contrast if stable enough, or straight to theatre, interventional radiology or endoscopy", shows: "The bleeding source, and the route to stop it.", node: "nontrauma", claims: ["HAP-MH-020"] },
+      { test: "CT with contrast if stable enough, or straight to theatre, interventional radiology or endoscopy", shows: "The bleeding source, and the route to stop it.", node: "nontrauma", claims: ["HAP-MH-001", "HAP-MH-020"] },
     ],
   },
   management: {
     immediate: [
-      { action: "Control catastrophic external bleeding first: direct pressure, haemostatic dressings, tourniquet; splint the pelvis with a binder", claims: ["HAP-MH-020"] },
-      { action: "Call for senior help and activate the major haemorrhage protocol; two large-bore cannulae or intraosseous access", claims: ["HAP-MH-020"] },
+      { action: "Control catastrophic external bleeding first: direct pressure, haemostatic dressings, tourniquet; splint the pelvis with a binder", claims: ["HAP-MH-001", "HAP-MH-020"] },
+      { action: "Call for senior help and activate the major haemorrhage protocol; two large-bore cannulae or intraosseous access", claims: ["HAP-MH-001", "HAP-MH-020"] },
     ],
     firstLine: [
-      { action: "Transfuse early: emergency group O red cells (RhD negative for women of childbearing potential) until group-specific blood is available, with plasma, then platelets and fibrinogen replacement guided by tests", claims: ["HAP-MH-020"] },
-      { action: "Tranexamic acid as early as possible in trauma, within 3 hours of injury; minimise crystalloid; keep warm; give calcium", claims: ["HAP-MH-020"] },
-      { action: "Reverse anticoagulants", claims: ["HAP-MH-020"] },
+      { action: "Transfuse early: emergency group O red cells (RhD negative for women of childbearing potential) until group-specific blood is available, with plasma, then platelets and fibrinogen replacement guided by tests", claims: ["HAP-MH-001", "HAP-MH-020"] },
+      { action: "Tranexamic acid as early as possible in trauma, not after 3 hours unless hyperfibrinolysis; no crystalloid for active bleeding in hospital; keep warm; give calcium", claims: ["HAP-MH-001", "HAP-MH-020"] },
+      { action: "Reverse anticoagulants rapidly: prothrombin complex concentrate for warfarin (not plasma); haematology advice for other anticoagulants", claims: ["HAP-MH-001"] },
     ],
     definitive: [
       { action: "Control the source: damage control surgery, interventional radiology, endoscopy, obstetric procedures or aneurysm repair", claims: ["HAP-MH-020"] },
@@ -310,9 +310,10 @@ export const massiveHaemorrhage: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng39, S.ukGuidance, S.textbook],
   claims: [
     { id: "HAP-MH-010", text: "Blood volume and oxygen delivery, sources of concealed bleeding, sympathetic compensation and late hypotension, trauma-induced coagulopathy (dilution, acidosis, hypothermia, hypocalcaemia, fibrinolysis), early preservation of haemoglobin concentration, lactate as a perfusion marker, hypovolaemic cardiac arrest, transfusion complications, and the rationale and limits of permissive hypotension. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "HAP-MH-001", text: "Major trauma: destination usually a major trauma centre. Drug-assisted rapid sequence induction is the definitive airway if the patient cannot maintain airway or ventilation, ideally within 45 minutes of the call. Decompress suspected tension pneumothorax only with haemodynamic instability or severe respiratory compromise, by open thoracostomy then chest drain; occlusive dressing for open pneumothorax. Direct pressure for external bleeding, tourniquet if that fails in major limb trauma, pelvic binder for suspected pelvic bleeding after blunt high-energy trauma. Intravenous tranexamic acid as soon as possible with active or suspected bleeding, not after 3 hours unless hyperfibrinolysis. Rapidly reverse anticoagulation when bleeding: prothrombin complex concentrate for vitamin K antagonists (not plasma), haematology advice for others. Activate the major haemorrhage protocol on haemodynamic status and response to volume. Restrictive volume resuscitation until bleeding is controlled (less restrictive if brain injury dominates); no crystalloids for active bleeding in hospital; plasma to red cells 1:1, then switch to a protocol guided by coagulation results. Unstable and not responding: minimal imaging (chest and pelvis X-ray or FAST) to direct intervention; negative FAST does not exclude bleeding; immediate CT if responding or stable, without FAST first; whole-body CT for adults with blunt major trauma and suspected multiple injuries.", source: "nice-ng39", locator: "NG39 1.5.1 to 1.5.34 (major trauma only)", review: "unreviewed" },
     { id: "HAP-MH-020", text: "Catastrophic haemorrhage control before airway, pelvic binder, major haemorrhage protocol activation, large-bore or intraosseous access, group and crossmatch and serial tests, emergency group O red cells (RhD negative for women of childbearing potential), early plasma then platelets and fibrinogen, tranexamic acid within 3 hours of injury in trauma, limiting crystalloid, warming, calcium, anticoagulant reversal, viscoelastic testing, FAST and imaging, source control, critical care and stand-down. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
