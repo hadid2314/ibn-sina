@@ -190,7 +190,7 @@ export const lossOfRedReflex: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Any abnormal red reflex or reported white pupil in a child: urgent referral to paediatric ophthalmology, following the local newborn and infant screening pathway", claims: ["EYP-RRX-020"] },
+      { action: "Any abnormal red reflex or reported white pupil in a child: urgent referral to paediatric ophthalmology, following the local newborn and infant screening pathway", claims: ["EYP-RRX-001", "EYP-RRX-020"] },
       { action: "Explain to parents why the referral is urgent without causing undue alarm; give written information and confirm the appointment", claims: ["EYP-RRX-020"] },
     ],
     firstLine: [
@@ -312,9 +312,10 @@ export const lossOfRedReflex: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng12, S.ukGuidance, S.textbook],
   claims: [
     { id: "EYP-RRX-010", text: "Optics of the red reflex and the Brückner test; corneal clouding and congenital glaucoma; causes of congenital cataract; retinoblastoma, RB1 and the two-hit model; vitreoretinal causes of leukocoria (retinopathy of prematurity, detachment, Coats disease, persistent fetal vasculature, toxocariasis, vitreous haemorrhage); squint and nystagmus from poor vision; deprivation amblyopia and the critical period; spread of retinoblastoma. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "EYP-RRX-001", text: "NICE NG12 (updated April 2026): refer children and young people with unexplained petechiae or hepatosplenomegaly for immediate specialist assessment for leukaemia, and offer a very urgent full blood count for pallor, persistent fatigue, unexplained fever or persistent infection, generalised lymphadenopathy, persistent or unexplained bone pain, or unexplained bruising or bleeding. Consider very urgent referral (within 48 hours) for a palpable abdominal mass or unexplained enlarged abdominal organ (neuroblastoma, Wilms tumour; also unexplained visible haematuria for Wilms tumour), and for X-ray findings suggesting bone sarcoma. Consider a suspected cancer pathway referral to ophthalmology for an absent red reflex. Take parents' and carers' persistent concern into account when deciding to refer.", source: "nice-ng12", locator: "Recommendations 1.10.2, 1.10.3, 1.11.2, 1.12.1 to 1.12.3 and 1.13.1", review: "unreviewed" },
     { id: "EYP-RRX-020", text: "Red reflex check at the newborn and 6 to 8 week examinations and when parents report a white pupil; history; urgent paediatric ophthalmology referral; examination under anaesthesia, ocular ultrasound and MRI; genetic, infection and metabolic testing; early cataract surgery with optical correction and patching; surgery for congenital glaucoma; specialist retinoblastoma centre care; genetic counselling and screening of relatives; safeguarding; long-term follow-up. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

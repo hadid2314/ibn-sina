@@ -165,9 +165,9 @@ export const biliaryAtresia: TopicPage = {
           student: "A raised conjugated fraction is never physiological and prompts urgent referral to a paediatric liver unit.",
         },
         node: "conjugated",
-        claims: ["PAED-BA-020"],
+        claims: ["PAED-BA-001", "PAED-BA-020"],
       },
-      { test: "Look at the stool and urine yourself; stool colour chart", shows: "Persistently pale stools and yellow urine support cholestasis. Parents' descriptions can mislead.", node: "jaundice", claims: ["PAED-BA-020"] },
+      { test: "Look at the stool and urine yourself; stool colour chart", shows: "Persistently pale stools and yellow urine support cholestasis. Parents' descriptions can mislead.", node: "jaundice", claims: ["PAED-BA-001", "PAED-BA-020"] },
       { test: "Liver function tests, clotting, full blood count, glucose", shows: "Cholestatic picture; a prolonged prothrombin time needs vitamin K at once.", node: "bleeding", claims: ["PAED-BA-020"] },
     ],
     confirmatory: [
@@ -303,9 +303,10 @@ export const biliaryAtresia: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cg98, S.ukGuidance, S.textbook],
   claims: [
     { id: "PAED-BA-010", text: "Normal bilirubin conjugation and bile flow, progressive fibro-obliteration of the extrahepatic bile ducts of uncertain cause, obstructive cholestasis with conjugated hyperbilirubinaemia, pale stools and dark urine, fat-soluble vitamin malabsorption and vitamin K deficiency bleeding, progression to biliary cirrhosis and portal hypertension, causes of neonatal conjugated jaundice, and continuing intrahepatic disease after surgery. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "PAED-BA-001", text: "NICE CG98: higher risk if under 38 weeks, a sibling needed phototherapy, exclusive breastfeeding intended, or jaundice in the first 24 hours; do not rely on visual inspection to estimate bilirubin. Jaundice in the first 24 hours: serum bilirubin urgently (within 2 hours), then every 6 hours until below threshold and stable or falling. Serum measurement under 24 hours old or under 35 weeks; transcutaneous meter at 35 weeks or more and over 24 hours old, with serum if the reading is above 250 micromol/L. Plot against age in hours on the threshold graphs; do not subtract conjugated bilirubin. Phototherapy at or above the threshold (not below), with eye protection, supine, temperature and hydration monitoring; repeat bilirubin 4 to 6 hours after starting then every 6 to 12 hours; stop when 50 micromol/L below threshold and check for rebound 12 to 18 hours later. Encourage frequent breastfeeding with feeding support. Significant hyperbilirubinaemia: packed cell volume, mother and baby blood groups and DAT, with FBC, film, G6PD and cultures as indicated. Prolonged jaundice (over 14 days at 37 weeks or more, over 21 days if under 37 weeks): stool and urine colour, conjugated bilirubin, FBC, blood group and DAT; expert advice if conjugated bilirubin is above 25 micromol/L. IVIG 500 mg/kg as an adjunct in rhesus or ABO haemolysis rising more than 8.5 micromol/L per hour; double-volume exchange transfusion at the exchange threshold or with encephalopathy.", source: "nice-cg98", locator: "Recommendations 1.2.1, 1.2.6, 1.2.10, 1.2.11, 1.2.13, 1.2.15, 1.2.16, 1.3.2, 1.3.6, 1.4.3 to 1.4.6, 1.4.12, 1.4.13, 1.5.1, 1.6.1, 1.6.2, 1.7.1, 1.7.2, 1.8.1, 1.9.2", review: "unreviewed" },
     { id: "PAED-BA-020", text: "Split bilirubin for jaundice beyond 14 days in term and 21 days in preterm babies; urgent specialist referral for conjugated jaundice; liver function tests, clotting, ultrasound, screen for other causes, radioisotope scan, biopsy and operative cholangiography; vitamin K; Kasai hepatoportoenterostomy ideally before about 8 weeks; fat-soluble vitamins and medium-chain triglyceride feeds; ursodeoxycholic acid and antibiotics after surgery; treatment of cholangitis; liver transplantation. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

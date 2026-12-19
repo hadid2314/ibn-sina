@@ -206,7 +206,7 @@ export const amnesia: TopicPage = {
       { action: "Treat the cause: antiseizure medicine for epileptic amnesia, stroke secondary prevention, alcohol treatment and long-term oral thiamine", claims: ["NEP-AMN-020"] },
     ],
     escalation: [
-      { action: "Neurology referral for recurrent, atypical or persistent amnesia; memory service for progressive memory loss; psychiatry for suspected dissociative amnesia", claims: ["NEP-AMN-020"] },
+      { action: "Neurology referral for recurrent, atypical or persistent amnesia; memory service for progressive memory loss; psychiatry for suspected dissociative amnesia", claims: ["NEP-AMN-001", "NEP-AMN-020"] },
     ],
   },
   reasoning: [
@@ -316,9 +316,10 @@ export const amnesia: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng97, S.ukGuidance, S.textbook],
   claims: [
     { id: "NEP-AMN-010", text: "The Papez circuit and hippocampus in episodic memory, consolidation and the temporal gradient of retrograde amnesia; features of transient global amnesia, transient epileptic amnesia, Wernicke-Korsakoff syndrome, herpes simplex encephalitis, stroke and hypoxic injury; dissociative amnesia with loss of identity; proposed mechanisms of TGA. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "NEP-AMN-001", text: "History from the person and an informant; examination, blood and urine tests and a validated brief cognitive instrument, a normal score not ruling dementia out; exclude reversible causes before memory service referral; neurology for rapidly progressive dementia; structural imaging; further subtype tests only when they would change management; group cognitive stimulation therapy; no acupuncture or supplements; acetylcholinesterase inhibitors and memantine for Alzheimer's disease; DLB, vascular and FTD medicine rules; structured assessment and psychosocial approaches for distress; antipsychotics only for harm or severe distress with 6-weekly review.", source: "nice-ng97", locator: "Recommendations 1.2.1 to 1.2.27, 1.4.2, 1.4.5, 1.4.6, 1.5.2 to 1.5.6, 1.5.10 to 1.5.15, 1.6.1, 1.7.1 to 1.7.7", review: "unreviewed" },
     { id: "NEP-AMN-020", text: "Assessment and management of amnesia: capillary glucose and examination, metabolic bloods, CT or MRI brain, lumbar puncture with viral PCR, EEG for recurrent episodes; parenteral thiamine before or with glucose when Wernicke encephalopathy is possible; intravenous aciclovir on suspicion of encephalitis; observation and reassurance in typical TGA; referral routes. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

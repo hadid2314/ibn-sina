@@ -186,9 +186,9 @@ export const behaviourPersonalityChange: TopicPage = {
           student: "Timeline, onset (sudden or gradual), insight, risk and family history; bedside frontal tests and primitive reflexes; screening cognitive tests may miss early frontal disease.",
         },
         node: "neurosigns",
-        claims: ["PSP-BPC-020"],
+        claims: ["PSP-BPC-001", "PSP-BPC-020"],
       },
-      { test: "Bloods: full blood count, renal and liver function, calcium, glucose, thyroid function, B12 and folate; syphilis and HIV serology when indicated", shows: "Reversible metabolic, endocrine and infective causes.", node: "imaging", claims: ["PSP-BPC-020"] },
+      { test: "Bloods: full blood count, renal and liver function, calcium, glucose, thyroid function, B12 and folate; syphilis and HIV serology when indicated", shows: "Reversible metabolic, endocrine and infective causes.", node: "imaging", claims: ["PSP-BPC-001", "PSP-BPC-020"] },
       { test: "Medication, alcohol and drug review", shows: "Dopamine agonists, steroids, alcohol and illicit drugs.", node: "psychdrug", claims: ["PSP-BPC-020"] },
     ],
     confirmatory: [
@@ -196,7 +196,7 @@ export const behaviourPersonalityChange: TopicPage = {
       { test: "Lumbar puncture, EEG and autoantibodies when encephalitis is possible", shows: "Inflammatory CSF, encephalopathic or epileptiform EEG, specific antibodies.", node: "inflam", claims: ["PSP-BPC-020"] },
     ],
     definitive: [
-      { test: "Specialist cognitive neurology or memory service assessment, with neuropsychology and genetic testing when appropriate", shows: "Confirms the dementia subtype or other cause; genetic counselling for familial frontotemporal dementia or Huntington disease.", node: "degen", claims: ["PSP-BPC-020"] },
+      { test: "Specialist cognitive neurology or memory service assessment, with neuropsychology and genetic testing when appropriate", shows: "Confirms the dementia subtype or other cause; genetic counselling for familial frontotemporal dementia or Huntington disease.", node: "degen", claims: ["PSP-BPC-001", "PSP-BPC-020"] },
     ],
   },
   management: {
@@ -209,7 +209,7 @@ export const behaviourPersonalityChange: TopicPage = {
       { action: "Refer psychiatric causes to mental health services; address alcohol and drug use", claims: ["PSP-BPC-020"] },
     ],
     definitive: [
-      { action: "Neurodegenerative causes: diagnosis and support through specialist services, structured routines, carer education, occupational therapy; medicines for behaviour only with specialist advice", claims: ["PSP-BPC-020"] },
+      { action: "Neurodegenerative causes: diagnosis and support through specialist services, structured routines, carer education, occupational therapy; medicines for behaviour only with specialist advice", claims: ["PSP-BPC-001", "PSP-BPC-020"] },
       { action: "Advance care planning, lasting power of attorney while capacity allows, and assessment of capacity for specific decisions", claims: ["PSP-BPC-020"] },
     ],
     escalation: [
@@ -323,9 +323,10 @@ export const behaviourPersonalityChange: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng97, S.ukGuidance, S.textbook],
   claims: [
     { id: "PSP-BPC-010", text: "Frontal, temporal and frontal-subcortical networks in personality and social behaviour; frontal syndromes; structural, neurodegenerative, inflammatory, infective, metabolic, psychiatric and drug causes of personality change, including behavioural variant frontotemporal dementia, Huntington disease, autoimmune encephalitis and dopamine agonist impulse control disorders; primitive reflexes and frontal signs; complications; loss of insight. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "PSP-BPC-001", text: "History from the person and an informant; examination, blood and urine tests and a validated brief cognitive instrument, a normal score not ruling dementia out; exclude reversible causes before memory service referral; neurology for rapidly progressive dementia; structural imaging; further subtype tests only when they would change management; group cognitive stimulation therapy; no acupuncture or supplements; acetylcholinesterase inhibitors and memantine for Alzheimer's disease; DLB, vascular and FTD medicine rules; structured assessment and psychosocial approaches for distress; antipsychotics only for harm or severe distress with 6-weekly review.", source: "nice-ng97", locator: "Recommendations 1.2.1 to 1.2.27, 1.4.2, 1.4.5, 1.4.6, 1.5.2 to 1.5.6, 1.5.10 to 1.5.15, 1.6.1, 1.7.1 to 1.7.7", review: "unreviewed" },
     { id: "PSP-BPC-020", text: "Collateral history and neurological and cognitive examination; bloods including thyroid function, B12, calcium, glucose and syphilis and HIV serology when indicated; medication and substance review; MRI or urgent CT brain; lumbar puncture, EEG and autoantibodies for possible encephalitis; specialist cognitive assessment and genetic testing; same-day assessment for red flags; risk, driving, finance and safeguarding; treat the cause; dopamine agonist reduction under specialist advice; support, advance care planning, lasting power of attorney and capacity; carer support and mental health law in general terms. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

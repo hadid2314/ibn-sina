@@ -194,10 +194,10 @@ export const nippleDischarge: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Discharge with a lump, skin change, or in a man: urgent suspected cancer referral; galactorrhoea with visual loss: urgent assessment for pituitary macroadenoma", claims: ["BRP-NIP-020"] },
+      { action: "Discharge with a lump, skin change, or in a man: urgent suspected cancer referral; galactorrhoea with visual loss: urgent assessment for pituitary macroadenoma", claims: ["BRP-NIP-001", "BRP-NIP-020"] },
     ],
     firstLine: [
-      { action: "Single-duct, spontaneous or blood-stained discharge: refer to a breast clinic for assessment", claims: ["BRP-NIP-020"] },
+      { action: "Single-duct, spontaneous or blood-stained discharge: refer to a breast clinic for assessment", claims: ["BRP-NIP-001", "BRP-NIP-020"] },
       { action: "Physiological multi-duct discharge on squeezing with normal examination: reassure and advise against repeated expression", claims: ["BRP-NIP-020"] },
     ],
     definitive: [
@@ -314,9 +314,10 @@ export const nippleDischarge: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng12, S.ukGuidance, S.textbook],
   claims: [
     { id: "BRP-NIP-010", text: "Lactiferous duct anatomy and prolactin control by dopamine; causes of hyperprolactinaemia and galactorrhoea; duct ectasia and periductal mastitis; intraductal papilloma; DCIS and invasive carcinoma presenting with discharge; Paget's disease of the nipple; pituitary macroadenoma and chiasmal compression; limits of cytology and imaging in pathological discharge. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "BRP-NIP-001", text: "NICE NG12 (read 2026-12-19): refer on a suspected cancer pathway for breast cancer at 30 and over with an unexplained breast lump with or without pain, or at 50 and over with discharge, retraction or other concerning change in one nipple only; consider suspected cancer referral for skin changes suggesting breast cancer or an unexplained axillary lump at 30 and over; consider non-urgent referral under 30 with an unexplained breast lump.", source: "nice-ng12", locator: "Recommendations 1.4.1 to 1.4.3", review: "unreviewed" },
     { id: "BRP-NIP-020", text: "Breast examination with trigger point; pregnancy test; prolactin, thyroid and renal function and medicine review for galactorrhoea; breast clinic mammography and ultrasound for single-duct, spontaneous or blood-stained discharge; pituitary MRI and visual fields; core biopsy or duct excision; urgent referral for lump, skin change or discharge in a man; reassurance for physiological discharge; dopamine agonist for prolactinoma under endocrinology; management of duct ectasia; endocrine and breast surgical referral. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

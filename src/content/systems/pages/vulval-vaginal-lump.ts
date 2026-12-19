@@ -188,7 +188,7 @@ export const vulvalVaginalLump: TopicPage = {
       { test: "Blood glucose if recurrent abscesses or skin infections", shows: "Diabetes predisposing to infection.", node: "abscess", claims: ["GYP-VVL-020"] },
     ],
     confirmatory: [
-      { test: "Biopsy of any solid, persistent, ulcerated, pigmented or atypical lump, and of new Bartholin's swellings in older women", shows: "Excludes VIN, squamous cell carcinoma, Bartholin's gland carcinoma and melanoma.", node: "biopsy", claims: ["GYP-VVL-020"] },
+      { test: "Biopsy of any solid, persistent, ulcerated, pigmented or atypical lump, and of new Bartholin's swellings in older women", shows: "Excludes VIN, squamous cell carcinoma, Bartholin's gland carcinoma and melanoma.", node: "biopsy", claims: ["GYP-VVL-001", "GYP-VVL-020"] },
       { test: "Ultrasound or MRI if a deep, cystic or urethral lesion is unclear", shows: "Urethral diverticulum, Gartner's duct cyst, extent of a mass.", node: "lump", claims: ["GYP-VVL-020"] },
     ],
     definitive: [
@@ -209,7 +209,7 @@ export const vulvalVaginalLump: TopicPage = {
       { action: "Vulval or vaginal cancer: management by a gynaecological oncology team, usually surgical excision with groin node assessment, with radiotherapy where appropriate", claims: ["GYP-VVL-020"] },
     ],
     escalation: [
-      { action: "Urgent suspected cancer referral for an unexplained vulval lump, ulcer or bleeding; specialist referral for recurrent abscess, uncertain diagnosis or symptomatic prolapse; safeguarding for genital warts or lumps in a child", claims: ["GYP-VVL-020"] },
+      { action: "Urgent suspected cancer referral for an unexplained vulval lump, ulcer or bleeding; specialist referral for recurrent abscess, uncertain diagnosis or symptomatic prolapse; safeguarding for genital warts or lumps in a child", claims: ["GYP-VVL-001", "GYP-VVL-020"] },
     ],
   },
   reasoning: [
@@ -318,9 +318,10 @@ export const vulvalVaginalLump: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng12, S.ukGuidance, S.textbook],
   claims: [
     { id: "GYP-VVL-010", text: "Anatomy of the Bartholin's and Skene's glands, vulval skin, veins, vaginal support and lymphatic drainage; Bartholin's cyst and abscess formation and organisms; skin cysts, folliculitis, hidradenitis, warts and molluscum; prolapse, urethral lesions, Gartner's cyst and varicosities; vulval and vaginal cancers, Bartholin's gland carcinoma and melanoma; recurrence, cellulitis and nodal spread; the debate over drainage methods. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "GYP-VVL-001", text: "NICE NG12 (updated April 2026): consider a suspected cancer pathway referral for an unexplained vulval lump, ulceration or bleeding.", source: "nice-ng12", locator: "Recommendation 1.5.17", review: "unreviewed" },
     { id: "GYP-VVL-020", text: "Examination of vulva, vagina, perineum and groins; pus swab, NAAT and STI screen; blood glucose for recurrent infection; biopsy of solid, persistent, ulcerated, pigmented or atypical lumps and new Bartholin's swellings in older women; ultrasound or MRI for deep lesions; staging; Word catheter or marsupialisation for Bartholin's abscess with antibiotics if cellulitis; management of vulval haematoma; observation of asymptomatic cysts; topical treatment or cryotherapy for warts; marsupialisation or excision for recurrence; prolapse management; oncology-led surgery and radiotherapy for cancer; urgent suspected cancer, specialist and safeguarding referral. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

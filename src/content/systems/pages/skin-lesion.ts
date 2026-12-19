@@ -166,26 +166,26 @@ export const skinLesion: TopicPage = {
           student: "Score pigmented lesions with the weighted 7-point checklist or ABCDE; look for the ugly duckling; examine all skin and the draining lymph nodes.",
         },
         node: "change",
-        claims: ["SKP-SLN-020"],
+        claims: ["SKP-SLN-001", "SKP-SLN-020"],
       },
-      { test: "Dermoscopy and medical photography where available", shows: "Structures that separate benign from malignant lesions, and a baseline for monitoring change.", node: "histo", claims: ["SKP-SLN-020"] },
+      { test: "Dermoscopy and medical photography where available", shows: "Structures that separate benign from malignant lesions, and a baseline for monitoring change.", node: "histo", claims: ["SKP-SLN-002", "SKP-SLN-020"] },
     ],
     confirmatory: [
       { test: "Excision biopsy of a suspected melanoma, with a narrow margin, by the specialist team", shows: "Diagnosis and Breslow thickness, which set staging and the definitive excision margin.", node: "histo", claims: ["SKP-SLN-020"] },
       { test: "Punch or incisional biopsy for non-melanocytic lesions when the diagnosis is uncertain", shows: "BCC subtype, SCC or Bowen disease.", node: "histo", claims: ["SKP-SLN-020"] },
     ],
     definitive: [
-      { test: "Staging (sentinel lymph node biopsy, cross-sectional imaging) for melanoma and high-risk SCC as decided by the skin cancer team", shows: "Nodal and distant spread.", node: "spread", claims: ["SKP-SLN-020"] },
+      { test: "Staging (sentinel lymph node biopsy, cross-sectional imaging) for melanoma and high-risk SCC as decided by the skin cancer team", shows: "Nodal and distant spread.", node: "spread", claims: ["SKP-SLN-002", "SKP-SLN-020"] },
     ],
   },
   management: {
     immediate: [
-      { action: "Suspected melanoma or SCC: refer on the urgent suspected skin cancer pathway; do not shave, punch or treat it in primary care", claims: ["SKP-SLN-020"] },
+      { action: "Suspected melanoma or SCC: refer on the urgent suspected skin cancer pathway; do not shave, punch or treat it in primary care", claims: ["SKP-SLN-001", "SKP-SLN-020"] },
     ],
     firstLine: [
       { action: "Benign lesions: explain and reassure; remove only if symptomatic or diagnosis uncertain; give advice on what change to look for", claims: ["SKP-SLN-020"] },
       { action: "Actinic keratoses: sun protection and topical field treatment or cryotherapy; review lesions that thicken, grow or become tender", claims: ["SKP-SLN-020"] },
-      { action: "Suspected BCC: usually routine referral, sooner if size or site (for example near the eye or nose) makes treatment difficult", claims: ["SKP-SLN-020"] },
+      { action: "Suspected BCC: usually routine referral, sooner if size or site (for example near the eye or nose) makes treatment difficult", claims: ["SKP-SLN-001", "SKP-SLN-020"] },
     ],
     definitive: [
       { action: "Melanoma and SCC: wide local excision with margins set by histology, with staging and multidisciplinary team care", claims: ["SKP-SLN-020"] },
@@ -301,9 +301,11 @@ export const skinLesion: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng14, S.ng12, S.ukGuidance, S.textbook],
   claims: [
     { id: "SKP-SLN-010", text: "Cell types of the epidermis and dermis and the lesions each gives rise to; ultraviolet damage and other risk factors; features of naevi, melanoma, seborrhoeic and actinic keratosis, Bowen disease, SCC, BCC, dermatofibroma, cysts, angiomas and warts; patterns of spread; the relation between naevus count and melanoma. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "SKP-SLN-001", text: "NICE NG12 (updated April 2026): refer on the suspected cancer pathway for a suspicious pigmented lesion scoring 3 or more on the weighted 7-point checklist (major features 2 points each: change in size, irregular shape, irregular colour; minor 1 point each: diameter 7 mm or more, inflammation, oozing, change in sensation), or if dermoscopy suggests melanoma; consider it for a lesion suggesting nodular melanoma or squamous cell carcinoma. For suspected basal cell carcinoma (rolled edge ulcer, fine surface vessels, pearly nodule) consider non-urgent referral, and a suspected cancer pathway referral only if delay could matter because of site or size.", source: "nice-ng12", locator: "Recommendations 1.7.1 to 1.7.7", review: "unreviewed" },
+    { id: "SKP-SLN-002", text: "NICE NG14: assess pigmented lesions in secondary care with dermoscopy, using baseline photography and review at 3 months for an atypical lesion not needing excision. Do not offer imaging or sentinel lymph node biopsy for stage IA melanoma; consider sentinel node biopsy for Breslow thickness 0.8 to 1.0 mm with ulceration, lymphovascular invasion or mitotic index 2 or more, and above 1.0 mm. CT staging: consider for stage IIB, offer for stage IIC to IV. BRAF analysis: not for stage IA or IB, consider for IIA, do for IIB to IV. Excision clinical margins: at least 0.5 cm for stage 0, 1 cm for stage I, 2 cm for stage II (1 cm if 2 cm would cause unacceptable morbidity); consider topical imiquimod for stage 0 if surgery is unacceptable.", source: "nice-ng14", locator: "Recommendations 1.3.1 to 1.3.10, 1.4.1 to 1.4.7, 1.5.1 to 1.5.4", review: "unreviewed" },
     { id: "SKP-SLN-020", text: "Weighted 7-point checklist (major: change in size, irregular shape, irregular colour, 2 points each; minor: diameter 7 mm or more, inflammation, oozing, change in sensation, 1 point each; 3 or more prompts referral) and ABCDE; full skin and node examination; dermoscopy and photography; urgent suspected cancer referral for melanoma and SCC, usually routine referral for BCC; excision biopsy with narrow margin for suspected melanoma and no shave or punch biopsy; Breslow thickness; wide local excision, Mohs surgery, staging and oncology; treatment of actinic keratoses. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

@@ -197,7 +197,7 @@ export const opticNeuritis: TopicPage = {
       { action: "Advise about driving while vision is reduced, and safety-net for failure to improve", claims: ["EYE-ON-020"] },
     ],
     definitive: [
-      { action: "Neurology follow-up with the MRI result; discuss the risk of multiple sclerosis honestly; start disease-modifying treatment when MS is diagnosed", claims: ["EYE-ON-020"] },
+      { action: "Neurology follow-up with the MRI result; discuss the risk of multiple sclerosis honestly; start disease-modifying treatment when MS is diagnosed", claims: ["EYE-ON-001", "EYE-ON-020"] },
     ],
     escalation: [
       { action: "Atypical, severe or bilateral attacks, or positive aquaporin-4 or MOG antibodies: prompt high-dose steroids, plasma exchange if there is no response, and long-term immunosuppression under specialist care", claims: ["EYE-ON-020"] },
@@ -310,9 +310,10 @@ export const opticNeuritis: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng220, S.ukGuidance, S.textbook],
   claims: [
     { id: "EYE-ON-010", text: "Myelination and anatomy of the optic nerve and the pupillary light reflex; inflammatory demyelination, conduction block and Uhthoff phenomenon; typical age and sex distribution; clinical features (pain on eye movement, dyschromatopsia, central scotoma, relative afferent pupillary defect, normal disc in about two-thirds); time course of loss and recovery; association with multiple sclerosis; aquaporin-4 and MOG antibody disease; optic atrophy; differential diagnosis; effect of corticosteroids on speed of recovery but not final outcome. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "EYE-ON-001", text: "NG220: do not suspect MS from fatigue, depression, dizziness or vague sensory symptoms alone; confirm a neurological episode, exclude commoner causes and refer to a consultant neurologist; diagnose with history, examination, MRI and laboratory findings using the 2024 revised McDonald criteria; refer isolated optic neuritis to neurology. Relapse: new or worsening symptoms over 24 hours after stability without infection; exclude UTI and chest infection; not a relapse beyond 3 months; treat disabling relapses within 14 days with oral methylprednisolone 0.5 g daily for 5 days, IV 1 g daily for 3 to 5 days if oral fails or admission needed; no lower doses, no home supply. Fatigue: look for other causes, self-management, exercise, consider amantadine or modafinil via a specialist; no vitamin B12 injections or hyperbaric oxygen. Spasticity: oral baclofen first, gabapentin second, combination, then specialist team. Oscillopsia: gabapentin then memantine. Encourage exercise; annual comprehensive review including bone health. Disease-modifying treatment follows NICE technology appraisals.", source: "nice-ng220", locator: "Recommendations 1.1.3 to 1.1.9, 1.4.1, 1.5.3 to 1.5.35, 1.6.1 to 1.6.10, 1.7.1 to 1.7.10, 1.8.1", review: "unreviewed" },
     { id: "EYE-ON-020", text: "Clinical assessment with acuity, colour vision, fields, swinging torch test and fundoscopy; inflammatory markers and emergency steroids for suspected giant cell arteritis in older patients; MRI of brain and orbits with gadolinium; aquaporin-4 and MOG antibody testing for atypical features; lumbar puncture and visual evoked potentials in selected cases; urgent ophthalmology or neurology referral; high-dose methylprednisolone to speed recovery and avoidance of low-dose oral prednisolone alone; driving advice; neurology follow-up and disease-modifying treatment for multiple sclerosis; plasma exchange and immunosuppression for antibody-mediated disease; re-evaluation when there is no recovery. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
