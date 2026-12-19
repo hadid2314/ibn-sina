@@ -184,7 +184,7 @@ export const rightHeartValveDisease: TopicPage = {
       { action: "Treat the underlying cause: left heart failure or valve disease, lung disease, pulmonary hypertension; control atrial fibrillation", claims: ["CV-RVD-020"] },
     ],
     definitive: [
-      { action: "Severe tricuspid regurgitation: repair (annuloplasty) in preference to replacement, most often at the time of left-sided valve surgery", claims: ["CV-RVD-020"] },
+      { action: "Tricuspid regurgitation: consider repair (annuloplasty) during mitral valve surgery if moderate or severe, or during aortic valve surgery if severe", claims: ["CV-RVD-001", "CV-RVD-020"] },
       { action: "Significant pulmonary stenosis: balloon valvuloplasty; severe pulmonary regurgitation after tetralogy repair: pulmonary valve replacement, surgical or transcatheter", claims: ["CV-RVD-020"] },
     ],
     escalation: [
@@ -297,9 +297,10 @@ export const rightHeartValveDisease: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng208, S.ukGuidance, S.textbook],
   claims: [
     { id: "CV-RVD-010", text: "Anatomy of the tricuspid and pulmonary valves, effects of respiration on right-sided murmurs, secondary tricuspid regurgitation from right ventricular dilatation, primary causes of each right-sided lesion, jugular venous and hepatic signs, systemic venous congestion, congestive liver disease, and the natural history of secondary tricuspid regurgitation after left-sided surgery. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "CV-RVD-020", text: "Echocardiography as the key investigation with further imaging in selected cases; blood cultures and intravenous antibiotics for suspected endocarditis; diuretics and treatment of the underlying cause for secondary tricuspid regurgitation; tricuspid repair usually at the time of left-sided surgery; balloon valvuloplasty for pulmonary stenosis; pulmonary valve replacement after tetralogy repair; specialist referral. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "CV-RVD-001", text: "Consider surgical tricuspid repair at the time of mitral valve surgery when regurgitation is moderate or severe, and at the time of aortic valve surgery when it is severe.", source: "nice-ng208", locator: "Recommendations 1.5.15, 1.5.16", review: "unreviewed" },
+    { id: "CV-RVD-020", text: "Echocardiography as the key investigation with further imaging in selected cases; blood cultures and intravenous antibiotics for suspected endocarditis; diuretics and treatment of the underlying cause for secondary tricuspid regurgitation; isolated tricuspid surgery; balloon valvuloplasty for pulmonary stenosis; pulmonary valve replacement after tetralogy repair; specialist referral. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
