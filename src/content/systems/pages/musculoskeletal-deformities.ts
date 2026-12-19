@@ -198,11 +198,11 @@ export const musculoskeletalDeformities: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Neurological deficit with spinal deformity, or a painful deformity with systemic illness: urgent same-day specialist assessment", claims: ["MSP-DEF-020"] },
+      { action: "Neurological deficit with spinal deformity, or a painful deformity with systemic illness: urgent same-day specialist assessment", claims: ["MSP-DEF-001", "MSP-DEF-020"] },
       { action: "Physiological variants: explain the natural history, reassure and arrange review if it worsens or becomes asymmetric", claims: ["MSP-DEF-020"] },
     ],
     firstLine: [
-      { action: "Rickets: vitamin D and calcium replacement with monitoring; dietary and sunlight advice; check family members", claims: ["MSP-DEF-020"] },
+      { action: "Rickets: vitamin D and calcium replacement with monitoring; dietary and sunlight advice; check family members", claims: ["MSP-DEF-002", "MSP-DEF-020"] },
       { action: "DDH in infancy: harness treatment under specialist care; talipes: serial casting (Ponseti method)", claims: ["MSP-DEF-020"] },
     ],
     definitive: [
@@ -319,9 +319,11 @@ export const musculoskeletalDeformities: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ph56, S.ng127, S.ukGuidance, S.textbook],
   claims: [
     { id: "MSP-DEF-010", text: "Growth plate biology, mineralisation and muscle balance in alignment; physiological variants in childhood; DDH, talipes and idiopathic scoliosis; rickets, Paget's disease and osteoporotic kyphosis; neuromuscular deformity; rheumatoid, osteoarthritic and post-traumatic deformity; growth plate arrest; early arthritis, restrictive lung disease and cord compression; uncertain causes of idiopathic scoliosis. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "MSP-DEF-001", text: "NICE NG127 (children): refer immediately to the emergency department a child with abnormal neck posture after recent head or neck trauma, with cervical spine immobilisation; without trauma, check for painful cervical lymphadenopathy; refer for neurological assessment a child who develops abnormal limb posture with no apparent musculoskeletal cause; abnormal head tilt can be a sign of a posterior fossa tumour.", source: "nice-ng127", locator: "Recommendations 1.26.1 to 1.26.4", review: "unreviewed" },
+    { id: "MSP-DEF-002", text: "NICE PH56: groups at risk who should take a daily supplement providing the reference nutrient intake are infants and children under 4, pregnant and breastfeeding women (particularly teenagers and young women), people over 65, people with low or no sun exposure (covering the skin, housebound or confined indoors) and people with dark skin (for example of African, African-Caribbean or South Asian family origin). Sunlight in the UK only makes vitamin D from about April to October. Do not routinely test vitamin D status unless there are symptoms of deficiency, a particularly high risk, or a clinical reason such as osteomalacia or a fall.", source: "nice-ph56", locator: "Recommendations 1, 3 and 7", review: "unreviewed" },
     { id: "MSP-DEF-020", text: "Examination including growth chart and forward bend test; bone profile, vitamin D and PTH; radiographs and standing spine films; infant hip ultrasound; spinal MRI for atypical scoliosis; urgent referral for neurological deficit; reassurance for physiological variants; vitamin D and calcium for rickets; harness for DDH; Ponseti casting for talipes; observation, bracing or fusion for scoliosis; multidisciplinary neuromuscular care; specialist referral. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

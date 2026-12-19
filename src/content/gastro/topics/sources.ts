@@ -1641,7 +1641,7 @@ export const S = {
     version: "Published 1 May 2019, last updated 2 October 2023",
     checked: "2026-12-19",
     status: "read",
-    note: "Read the adult sections on dizziness and vertigo (1.2), facial pain (1.3), limb or facial weakness including Bell's palsy and cauda equina (1.7), sensory symptoms (1.10), smell or taste (1.12), speech (1.13), tics and involuntary movements (1.14) and tremor (1.15); children's sections on head shape (1.22), hypotonia (1.23), limb weakness (1.24), motor delay (1.25), speech (1.29) and squint (1.30).",
+    note: "Read the adult sections on dizziness and vertigo (1.2), facial pain (1.3), limb or facial weakness including Bell's palsy and cauda equina (1.7), sensory symptoms (1.10), smell or taste (1.12), speech (1.13), tics and involuntary movements (1.14) and tremor (1.15); children's sections on head shape (1.22), hypotonia (1.23), limb weakness (1.24), motor delay (1.25), posture distortion (1.26), speech (1.29) and squint (1.30).",
   },
   ng95: {
     id: "nice-ng95",

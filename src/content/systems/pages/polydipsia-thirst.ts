@@ -180,7 +180,7 @@ export const polydipsiaThirst: TopicPage = {
           student: "Hyperglycaemia with ketones in a young person suggests type 1 diabetes or DKA; check a venous blood gas.",
         },
         node: "glucose",
-        claims: ["EDP-PDX-020"],
+        claims: ["EDP-PDX-001", "EDP-PDX-020"],
       },
       { test: "Urea and electrolytes, calcium, glucose, HbA1c; urine dipstick", shows: "Sodium, renal function, calcium and potassium causes; glycosuria.", node: "labs", claims: ["EDP-PDX-020"] },
       { test: "Fluid intake and urine output chart (or 24-hour urine volume) with paired serum and urine osmolality", shows: "Confirms polyuria and whether the urine is inappropriately dilute.", node: "polyuria", claims: ["EDP-PDX-020"] },
@@ -195,7 +195,7 @@ export const polydipsiaThirst: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Suspected type 1 diabetes or DKA: same-day hospital or specialist assessment; DKA is treated with IV fluids, fixed-rate insulin and potassium replacement", claims: ["EDP-PDX-020"] },
+      { action: "Suspected type 1 diabetes or DKA: same-day hospital or specialist assessment; DKA is treated with IV fluids, fixed-rate insulin and potassium replacement", claims: ["EDP-PDX-001", "EDP-PDX-020"] },
       { action: "Known diabetes insipidus who is unwell or nil by mouth: ensure desmopressin is given and monitor sodium and fluid balance closely", claims: ["EDP-PDX-020"] },
     ],
     firstLine: [
@@ -317,9 +317,10 @@ export const polydipsiaThirst: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.jbdsDka, S.ukGuidance, S.textbook],
   claims: [
     { id: "EDP-PDX-010", text: "Osmotic and volume control of thirst and AVP; AVP action through aquaporin-2; osmotic diuresis in diabetes mellitus; AVP deficiency and AVP resistance and their causes; primary polydipsia; definition of polyuria in adults (about 3 litres a day); DKA and hyperosmolar state; dehydration, hypernatraemia and hyponatraemia; anticipatory satiety of thirst. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "EDP-PDX-001", text: "Diagnosis: capillary glucose above 11 mmol/L, ketones above 3 mmol/L (or urine ketones ++), venous pH below 7.3 and/or bicarbonate below 15 mmol/L; 0.9% sodium chloride (500 mL over 10 to 15 minutes if SBP below 90, else 1 L over 60 minutes, then 1 L over 2 h, 2 h, 4 h, 4 h, 6 h); FRIII 0.1 units/kg/hour; continue long-acting insulin; potassium by level (over 5.5 nil, 3.5 to 5.5 40 mmol/L, below 3.5 senior review); 10% glucose 125 mL/hour below 14 mmol/L with optional reduction to 0.05 units/kg/hour; targets ketones falling 0.5 mmol/L/hour, bicarbonate rising and glucose falling 3 mmol/L/hour; precipitant investigations; LMWH thromboprophylaxis; resolution ketones below 0.6 mmol/L and pH above 7.3; stop FRIII 30 minutes after subcutaneous insulin; specialist team review; paediatric (BSPED) protocol for those under paediatric care. NICE NG17 agrees: isotonic saline, IV insulin infusion, glucose-containing fluids at 10 to 15 mmol/L, early potassium, no routine bicarbonate or phosphate.", source: "jbds-dka-2023", locator: "JBDS 02 single page treatment pathway (March 2023, updated), boxes 1 to 6; NICE NG17 recommendations 1.10.2 to 1.10.12", review: "unreviewed" },
     { id: "EDP-PDX-020", text: "Capillary glucose and ketones first; U&E, calcium, HbA1c, urine dipstick; intake and output chart with paired osmolalities; water deprivation with desmopressin or copeptin testing; lithium level; MRI pituitary and pituitary function; same-day assessment for suspected type 1 diabetes; DKA treated with IV fluids, fixed-rate insulin and potassium; desmopressin continuity in hospital; correcting calcium and potassium; desmopressin for AVP deficiency; thiazide and low solute intake for AVP resistance; graded reduction of intake for primary polydipsia; escalation. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
