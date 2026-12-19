@@ -175,32 +175,32 @@ export const macularDegeneration: TopicPage = {
           student: "Reduced acuity that does not correct with a pinhole, and metamorphopsia or a central scotoma. Each eye is tested separately because the better eye masks early loss.",
         },
         node: "distortion",
-        claims: ["EYE-AMD-020"],
+        claims: ["EYE-AMD-001", "EYE-AMD-020"],
       },
-      { test: "Dilated fundus examination", shows: "Drusen, pigment change, atrophy, or haemorrhage and exudate at the macula; excludes other causes such as diabetic maculopathy or vein occlusion.", node: "fundus", claims: ["EYE-AMD-020"] },
+      { test: "Dilated fundus examination", shows: "Drusen, pigment change, atrophy, or haemorrhage and exudate at the macula; excludes other causes such as diabetic maculopathy or vein occlusion.", node: "fundus", claims: ["EYE-AMD-001", "EYE-AMD-020"] },
     ],
     confirmatory: [
-      { test: "Optical coherence tomography (OCT)", shows: "Cross-sectional imaging of the macula: confirms AMD, separates dry from wet by showing fluid, and monitors response to treatment.", node: "oct", claims: ["EYE-AMD-020"] },
+      { test: "Optical coherence tomography (OCT)", shows: "Cross-sectional imaging of the macula: confirms AMD, separates dry from wet by showing fluid, and monitors response to treatment.", node: "oct", claims: ["EYE-AMD-001"] },
     ],
     definitive: [
-      { test: "Fluorescein angiography (or OCT angiography) when the diagnosis of neovascular disease is uncertain", shows: "The site and pattern of leakage from choroidal new vessels.", node: "cnv", claims: ["EYE-AMD-020"] },
+      { test: "Fluorescein angiography (or OCT angiography) when the diagnosis of neovascular disease is uncertain", shows: "The site and pattern of leakage from choroidal new vessels.", node: "cnv", claims: ["EYE-AMD-001"] },
     ],
   },
   management: {
     immediate: [
-      { action: "Suspected wet AMD (new distortion or rapid central loss): urgent referral directly to a macular service", claims: ["EYE-AMD-020"] },
+      { action: "Suspected wet AMD (new distortion or rapid central loss): urgent referral to a macular service, normally within 1 working day, whatever the acuity; treatment within 14 days of referral", claims: ["EYE-AMD-001"] },
     ],
     firstLine: [
-      { action: "Wet AMD: intravitreal anti-VEGF injections (for example ranibizumab or aflibercept), repeated at intervals guided by acuity and OCT", claims: ["EYE-AMD-020"] },
+      { action: "Wet AMD: intravitreal anti-VEGF injections (for example ranibizumab or aflibercept), repeated at intervals guided by acuity and OCT", claims: ["EYE-AMD-001"] },
       { action: "All AMD: support to stop smoking and manage cardiovascular risk; advise a diet rich in leafy green vegetables", claims: ["EYE-AMD-020"] },
     ],
     definitive: [
-      { action: "Dry AMD: no treatment restores lost vision; teach self-monitoring of each eye and to report new distortion promptly", claims: ["EYE-AMD-020"] },
-      { action: "Low-vision assessment: magnifiers, lighting and electronic aids; offer certification of vision impairment and tell the person about driving rules", claims: ["EYE-AMD-020"] },
+      { action: "Dry AMD: no treatment restores lost vision; teach self-monitoring of each eye and to report new distortion promptly", claims: ["EYE-AMD-001", "EYE-AMD-020"] },
+      { action: "Low-vision assessment: magnifiers, lighting and electronic aids; offer certification of vision impairment and tell the person about driving rules", claims: ["EYE-AMD-001"] },
     ],
     escalation: [
-      { action: "Poor response or recurrent fluid: review the diagnosis, switch anti-VEGF agent or consider photodynamic therapy in selected subtypes", claims: ["EYE-AMD-020"] },
-      { action: "Ask about low mood, falls and visual hallucinations, and refer for support", claims: ["EYE-AMD-020"] },
+      { action: "Poor response or recurrent fluid: review the diagnosis; switching anti-VEGF agent brings limited benefit; stop if the eye becomes inactive with no prospect of improvement; photodynamic therapy only within trials", claims: ["EYE-AMD-001"] },
+      { action: "Ask about low mood, falls and visual hallucinations, and refer for support", claims: ["EYE-AMD-001", "EYE-AMD-020"] },
     ],
   },
   reasoning: [
@@ -310,9 +310,10 @@ export const macularDegeneration: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng82, S.ukGuidance, S.textbook],
   claims: [
     { id: "EYE-AMD-010", text: "Macular anatomy and the role of the retinal pigment epithelium, Bruch membrane and choriocapillaris; risk factors for AMD; drusen, geographic atrophy and choroidal neovascularisation driven by VEGF; clinical features of dry and wet AMD including metamorphopsia and central scotoma with preserved peripheral field; disciform scarring and Charles Bonnet syndrome; the complement association and the state of treatment for geographic atrophy. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "EYE-AMD-020", text: "Acuity and Amsler grid testing of each eye; dilated fundus examination; OCT for diagnosis and monitoring; fluorescein or OCT angiography in selected cases; urgent referral of suspected wet AMD to a macular service; intravitreal anti-VEGF treatment; smoking cessation and dietary advice; self-monitoring in dry AMD; low-vision services, certification of vision impairment and driving advice; attention to mood, falls and hallucinations. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "EYE-AMD-001", text: "NICE NG82: do not call late AMD (wet inactive) dry AMD; do not refer asymptomatic early AMD; refer late dry AMD only for certification, low-vision access or new symptoms. Suspected late wet active AMD: urgent referral to a macula service, normally within 1 working day; OCT for all, fluorescein angiography only if OCT does not exclude neovascularisation; treat within 14 days of referral. Intravitreal anti-VEGF (no clinically significant differences between agents), ranibizumab or aflibercept criteria including acuity 6/12 to 6/96; no photodynamic therapy alone or as first-line adjunct, no intravitreal steroid adjunct; switching has limited benefit; stop if wet inactive with no prospect of improvement. Ongoing OCT monitoring of both eyes; self-monitoring; certification of visual impairment as soon as eligible; low-vision services; be alert to depression.", source: "nice-ng82", locator: "Recommendations 1.1.2, 1.4.3, 1.4.5 to 1.4.10, 1.5.1 to 1.5.6, 1.5.9, 1.5.11 to 1.5.18, 1.6.2, 1.6.4, 1.6.5, 1.7.2 to 1.7.8", review: "unreviewed" },
+    { id: "EYE-AMD-020", text: "Acuity and Amsler grid; smoking cessation, cardiovascular risk and diet advice; driving rules; visual hallucinations and falls. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

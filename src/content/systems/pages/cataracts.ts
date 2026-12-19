@@ -168,21 +168,21 @@ export const cataracts: TopicPage = {
       { test: "Dilated slit-lamp examination and fundus examination", shows: "Confirms the type and density of cataract and looks for macular degeneration, diabetic retinopathy or glaucoma that would limit the result of surgery.", node: "opacity", claims: ["EYE-CAT-020"] },
     ],
     definitive: [
-      { test: "Biometry before surgery", shows: "Axial length and corneal curvature are measured to calculate the power of the intraocular lens.", node: "myopia", claims: ["EYE-CAT-020"] },
+      { test: "Biometry before surgery", shows: "Axial length and corneal curvature are measured to calculate the power of the intraocular lens.", node: "myopia", claims: ["EYE-CAT-001"] },
       { test: "Ocular ultrasound (B-scan) if the fundus cannot be seen", shows: "Excludes retinal detachment or tumour behind a dense cataract.", node: "opacity", claims: ["EYE-CAT-020"] },
     ],
   },
   management: {
     immediate: [
       { action: "Infant with an absent or abnormal red reflex: urgent ophthalmology referral", detail: "Dense congenital cataract must be treated within weeks to prevent amblyopia, and retinoblastoma must be excluded.", claims: ["EYE-CAT-020"] },
-      { action: "Advise on driving: the person must meet the legal visual standard and should not drive if they cannot", claims: ["EYE-CAT-020"] },
+      { action: "Advise on driving: the person must meet the legal visual standard and should not drive if they cannot", claims: ["EYE-CAT-001", "EYE-CAT-020"] },
     ],
     firstLine: [
       { action: "Early cataract: update glasses, improve lighting, reduce glare and optimise diabetes control; no drops or medicines reverse cataract", claims: ["EYE-CAT-020"] },
-      { action: "Refer for surgery when symptoms affect daily activities or quality of life, after discussing risks and benefits; acuity alone should not decide", claims: ["EYE-CAT-020"] },
+      { action: "Refer for surgery when symptoms affect daily activities or quality of life, after discussing risks and benefits; acuity alone should not decide", claims: ["EYE-CAT-001"] },
     ],
     definitive: [
-      { action: "Phacoemulsification with intraocular lens implantation, usually as a day case under local anaesthetic", detail: { beginner: "The cloudy lens is broken up with ultrasound through a tiny cut and removed, and a clear plastic lens is placed in the lens bag.", student: "The posterior capsule is kept to support the IOL. Postoperative steroid and antibiotic drops are usual; the second eye is done later or, in selected people, at the same sitting." }, claims: ["EYE-CAT-020"] },
+      { action: "Phacoemulsification with intraocular lens implantation, usually as a day case under sub-Tenon\'s or topical anaesthesia (not retrobulbar), with intracameral cefuroxime against endophthalmitis", detail: { beginner: "The cloudy lens is broken up with ultrasound through a tiny cut and removed, and a clear plastic lens is placed in the lens bag.", student: "The posterior capsule is kept to support the IOL. Postoperative steroid and antibiotic drops are usual; the second eye is done later or, in selected people, at the same sitting." }, claims: ["EYE-CAT-001"] },
     ],
     escalation: [
       { action: "Pain, redness and falling vision in the days after surgery: same-day referral for suspected endophthalmitis", claims: ["EYE-CAT-020"] },
@@ -296,9 +296,10 @@ export const cataracts: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng77, S.ukGuidance, S.textbook],
   claims: [
     { id: "EYE-CAT-010", text: "Lens structure, transparency and refractive role; lifelong retention of lens proteins; causes and morphological types of cataract; light scatter, glare and index myopia; red reflex changes; phacomorphic and phacolytic glaucoma; amblyopia from congenital cataract and the differential of leukocoria; complications of surgery including endophthalmitis and posterior capsule opacification; state of research on medical treatment. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "EYE-CAT-020", text: "Assessment with acuity, red reflex, refraction and dilated slit-lamp examination; biometry and B-scan ultrasound; conservative measures for early cataract; referral for surgery on the basis of symptoms and quality of life and not acuity alone; phacoemulsification with intraocular lens as day-case surgery; driving advice; urgent referral for an abnormal red reflex in an infant; same-day referral for suspected endophthalmitis; YAG capsulotomy; assessment for retinal detachment. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "EYE-CAT-001", text: "NICE NG77: base referral for surgery on how the cataract affects vision and quality of life, whether one or both eyes are affected and the risks and benefits; do not restrict access by visual acuity; second-eye surgery on the same criteria. Optical biometry (ultrasound if not possible) with keratometry to calculate lens power; no multifocal lenses. Sub-Tenon\'s or topical anaesthesia, peribulbar if both contraindicated, never retrobulbar. Intracameral cefuroxime to prevent endophthalmitis; topical steroids and/or NSAIDs afterwards; no routine in-person first-day review after uncomplicated surgery; give information on driving restrictions and warning symptoms after surgery.", source: "nice-ng77", locator: "Recommendations 1.1.5, 1.2.1, 1.2.2, 1.3.1 to 1.3.3, 1.4.2, 1.6.2, 1.7.1 to 1.7.3, 1.8.5, 1.8.8, 1.9.3", review: "unreviewed" },
+    { id: "EYE-CAT-020", text: "Assessment with acuity, red reflex and slit lamp; B-scan if fundus not seen; congenital cataract referral; early conservative measures; driving vision standard; posterior capsule opacification and YAG capsulotomy; endophthalmitis and retinal detachment warning signs. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
