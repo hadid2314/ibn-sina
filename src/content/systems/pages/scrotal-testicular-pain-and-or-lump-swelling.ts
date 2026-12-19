@@ -172,12 +172,12 @@ export const scrotalTesticularPainAndOrLumpSwelling: TopicPage = {
           student: "Torsion is a clinical diagnosis; imaging must not delay exploration. A normal-looking Doppler does not exclude intermittent or partial torsion.",
         },
         node: "torsion",
-        claims: ["MHP-SCR-020"],
+        claims: ["MHP-SCR-001"],
       },
-      { test: "Urinalysis, midstream urine culture and first-void urine nucleic acid amplification test (NAAT) for chlamydia and gonorrhoea", shows: "Supports epididymo-orchitis and identifies the organism; urethral swab if discharge.", node: "infect", claims: ["MHP-SCR-020"] },
+      { test: "Urinalysis, midstream urine culture and first-void urine nucleic acid amplification test (NAAT) for chlamydia and gonorrhoea", shows: "Supports epididymo-orchitis and identifies the organism; urethral swab if discharge.", node: "infect", claims: ["MHP-SCR-001", "MHP-SCR-020"] },
     ],
     confirmatory: [
-      { test: "Scrotal ultrasound with Doppler (urgent for any testicular mass)", shows: "Intratesticular solid mass versus extratesticular cyst, hydrocele or varicocele; inflamed epididymis; abscess.", node: "markers", claims: ["MHP-SCR-020"] },
+      { test: "Scrotal ultrasound with Doppler (urgent for any testicular mass)", shows: "Intratesticular solid mass versus extratesticular cyst, hydrocele or varicocele; inflamed epididymis; abscess.", node: "markers", claims: ["MHP-SCR-002", "MHP-SCR-020"] },
       { test: "Tumour markers: AFP, beta-hCG and LDH before orchidectomy", shows: "Support the diagnosis, help classify the tumour and act as a baseline for follow-up.", node: "markers", claims: ["MHP-SCR-020"] },
     ],
     definitive: [
@@ -186,18 +186,18 @@ export const scrotalTesticularPainAndOrLumpSwelling: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Suspected torsion: analgesia, nil by mouth, immediate urology or paediatric surgical referral for scrotal exploration, detorsion and fixation of both testes (orchidectomy if non-viable)", claims: ["MHP-SCR-020"] },
+      { action: "Suspected torsion: analgesia, nil by mouth, immediate urology or paediatric surgical referral for scrotal exploration, detorsion and fixation of both testes (orchidectomy if non-viable)", claims: ["MHP-SCR-001", "MHP-SCR-020"] },
     ],
     firstLine: [
       { action: "Epididymo-orchitis: antibiotics guided by likely organism (cover for gonorrhoea and chlamydia if sexually acquired; for enteric organisms if urinary source), analgesia, scrotal support; sexual health referral and partner notification", claims: ["MHP-SCR-020"] },
-      { action: "Suspected testicular cancer: urgent suspected cancer referral to urology", claims: ["MHP-SCR-020"] },
+      { action: "Suspected testicular cancer: urgent suspected cancer referral to urology", claims: ["MHP-SCR-003", "MHP-SCR-020"] },
     ],
     definitive: [
       { action: "Testicular cancer: radical inguinal orchidectomy, then surveillance, chemotherapy or radiotherapy by type and stage; offer sperm banking before treatment", claims: ["MHP-SCR-020"] },
-      { action: "Benign swelling: reassure if asymptomatic; surgery for large or symptomatic hydroceles, cysts, varicoceles; refer hernias for repair", claims: ["MHP-SCR-020"] },
+      { action: "Benign swelling: reassure if asymptomatic; surgery for large or symptomatic hydroceles, cysts, varicoceles; refer hernias for repair", claims: ["MHP-SCR-002", "MHP-SCR-020"] },
     ],
     escalation: [
-      { action: "Any doubt about torsion: explore. Abscess, Fournier gangrene or sepsis: urgent urology and senior review. Right-sided or non-emptying varicocele: image the kidney", claims: ["MHP-SCR-020"] },
+      { action: "Any doubt about torsion: explore. Abscess, Fournier gangrene or sepsis: urgent urology and senior review. Right-sided or non-emptying varicocele: image the kidney", claims: ["MHP-SCR-001", "MHP-SCR-020"] },
     ],
   },
   reasoning: [
@@ -307,9 +307,12 @@ export const scrotalTesticularPainAndOrLumpSwelling: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng12, S.cksScrotal, S.ukGuidance, S.textbook],
   claims: [
     { id: "MHP-SCR-010", text: "Descent, blood supply and visceral innervation of the testis with referred pain; mechanism of torsion and the bell-clapper deformity; ascending infection in epididymo-orchitis by age group; hydrocele, epididymal cyst, varicocele and inguinoscrotal hernia and how to tell them apart on examination; germ cell tumours and their risk factors; complications of delayed diagnosis; uncertain causes of rising incidence. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "MHP-SCR-001", text: "Suspect testicular torsion in anyone with acute scrotal pain and/or swelling before other causes are considered. Assessment covers the pain history, swelling, previous episodes, systemic symptoms, sexual history, trauma and urinary symptoms, and examination of the scrotum and groins (testicular lie, size, tenderness, transillumination), with STI or UTI tests if indicated. Arrange emergency admission to urology or paediatric surgery for suspected torsion, strangulated hernia, severe epididymo-orchitis with possible sepsis or abscess, or a haematocele after acute trauma.", source: "nice-cks-scrotal-pain-swelling", locator: "CKS Scrotal pain and swelling: Summary", review: "unreviewed" },
+    { id: "MHP-SCR-002", text: "Suspect testicular torsion first in any acute scrotal pain or swelling. Examine testicular lie, size, consistency, transillumination and the groins. Arrange urgent scrotal ultrasound for non-acute swelling when the diagnosis is uncertain, symptoms persist or are unexplained, it is unclear whether a swelling is testicular, a hydrocele occurs at age 18 to 40, or after trauma with pain. Emergency admission for suspected torsion or strangulated hernia. Refer hydrocele to paediatric surgery or urology depending on age, size and symptoms.", source: "nice-cks-scrotal-pain-swelling", locator: "CKS Scrotal pain and swelling: Summary", review: "unreviewed" },
+    { id: "MHP-SCR-003", text: "NICE NG12 (updated April 2026): consider a suspected cancer pathway referral for a non-painful enlargement or change in shape or texture of the testis, and consider an urgent direct access ultrasound for unexplained or persistent testicular symptoms.", source: "nice-ng12", locator: "Recommendations 1.6.7 and 1.6.8", review: "unreviewed" },
     { id: "MHP-SCR-020", text: "Torsion as a clinical diagnosis with immediate exploration, detorsion and bilateral fixation without waiting for imaging, and salvage falling after about 6 hours; urinalysis, culture and first-void NAAT for epididymo-orchitis with antibiotics by likely organism, sexual health referral and partner notification; urgent scrotal ultrasound and AFP, beta-hCG and LDH for a testicular mass; urgent suspected cancer referral, radical inguinal orchidectomy, staging and sperm banking; surgery for symptomatic benign swellings; imaging the kidney for a non-emptying or right-sided varicocele; escalation for abscess or Fournier gangrene. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

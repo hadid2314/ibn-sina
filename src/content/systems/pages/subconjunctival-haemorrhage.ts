@@ -161,7 +161,7 @@ export const subconjunctivalHaemorrhage: TopicPage = {
           student: "A clinical diagnosis. Reduced acuity, pain, photophobia, corneal staining, pupil abnormality or a history of significant trauma point to another diagnosis.",
         },
         node: "patch",
-        claims: ["EYE-SCH-020"],
+        claims: ["EYE-SCH-001", "EYE-SCH-020"],
       },
       { test: "Blood pressure", shows: "Undiagnosed or poorly controlled hypertension.", node: "tests", claims: ["EYE-SCH-020"] },
     ],
@@ -295,9 +295,10 @@ export const subconjunctivalHaemorrhage: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksRedEye, S.ukGuidance, S.textbook],
   claims: [
     { id: "EYE-SCH-010", text: "Anatomy of the bulbar conjunctiva and its vessels; causes of subconjunctival haemorrhage including Valsalva, minor trauma, contact lenses, hypertension, antithrombotic medicines and bleeding disorders; clinical appearance and absence of pain or visual loss; natural history of resorption over about one to two weeks; significance of an absent posterior border after trauma; features of globe rupture; significance in infants; differential diagnosis of the red eye; reported association with hypertension. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "EYE-SCH-001", text: "NICE CKS Red eye (revised March 2026): serious or sight-threatening causes include acute glaucoma, anterior uveitis, corneal ulcer, contact lens-related keratitis or corneal foreign body, ophthalmia neonatorum, trauma (penetrating injury or high-velocity foreign body), chemical injury, scleritis and endophthalmitis. Assessment covers onset, pain, visual change, discharge, photophobia, contact lens use, trauma or chemical exposure, then inspection, visual acuity, fluorescein staining and pupil size and reactions. Red flags: reduced acuity, moderate to severe pain, headache, photophobia, ciliary injection, corneal staining, abnormal pupils, pain on pupil constriction, loss of red reflex, hyphaema or hypopyon. Referral need and urgency depend on the suspected cause and red flags.", source: "nice-cks-red-eye", locator: "CKS Red eye: Summary", review: "unreviewed" },
     { id: "EYE-SCH-020", text: "Clinical diagnosis with acuity and pupil examination; blood pressure measurement; INR for people on warfarin; full blood count and clotting screen for recurrent, bilateral or unexplained haemorrhage; reassurance and lubricants; continuing anticoagulant and antiplatelet medicines for an uncomplicated haemorrhage; same-day referral and imaging after significant trauma or with pain, reduced vision or pupil abnormality; paediatric assessment for an unexplained haemorrhage in an infant. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

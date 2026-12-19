@@ -181,10 +181,10 @@ export const eyeTrauma: TopicPage = {
           student: "Reduced acuity, RAPD, a peaked pupil or shallow chamber change the pathway. Do not press on a possibly open globe.",
         },
         node: "opensign",
-        claims: ["EYP-ETR-020"],
+        claims: ["EYP-ETR-001", "EYP-ETR-020"],
       },
       { test: "Tear pH with indicator paper before and after irrigation", shows: "Irrigation continues until the pH is neutral.", node: "chem", claims: ["EYP-ETR-020"] },
-      { test: "Fluorescein staining and Seidel test", shows: "Abrasion, foreign body tracks, or aqueous leak from a full-thickness wound.", node: "opensign", claims: ["EYP-ETR-020"] },
+      { test: "Fluorescein staining and Seidel test", shows: "Abrasion, foreign body tracks, or aqueous leak from a full-thickness wound.", node: "opensign", claims: ["EYP-ETR-001", "EYP-ETR-020"] },
     ],
     confirmatory: [
       { test: "CT orbits (thin slice); never MRI if a metallic foreign body is possible", shows: "Intraocular or orbital foreign body, fracture with entrapment, retrobulbar haemorrhage.", node: "ct", claims: ["EYP-ETR-020"] },
@@ -318,9 +318,10 @@ export const eyeTrauma: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksRedEye, S.ukGuidance, S.textbook],
   claims: [
     { id: "EYP-ETR-010", text: "Protective anatomy of the orbit and globe; mechanisms of blunt injury (hyphaema, lens subluxation, commotio retinae, retinal tears, orbital floor fracture and entrapment), open globe and intraocular foreign body, alkali versus acid chemical injury and limbal ischaemia, retrobulbar haemorrhage as an orbital compartment syndrome; their signs and complications including endophthalmitis and sympathetic ophthalmia; the oculocardiac reflex. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "EYP-ETR-001", text: "NICE CKS Red eye (revised March 2026): serious or sight-threatening causes include acute glaucoma, anterior uveitis, corneal ulcer, contact lens-related keratitis or corneal foreign body, ophthalmia neonatorum, trauma (penetrating injury or high-velocity foreign body), chemical injury, scleritis and endophthalmitis. Assessment covers onset, pain, visual change, discharge, photophobia, contact lens use, trauma or chemical exposure, then inspection, visual acuity, fluorescein staining and pupil size and reactions. Red flags: reduced acuity, moderate to severe pain, headache, photophobia, ciliary injection, corneal staining, abnormal pupils, pain on pupil constriction, loss of red reflex, hyphaema or hypopyon. Referral need and urgency depend on the suspected cause and red flags.", source: "nice-cks-red-eye", locator: "CKS Red eye: Summary", review: "unreviewed" },
     { id: "EYP-ETR-020", text: "Immediate irrigation to neutral pH for chemical injury; visual acuity, pupils, RAPD, eye movements, fluorescein and Seidel test; CT orbits and no MRI with possible metallic foreign body; slit lamp, pressure and fundal examination, B-scan; shield, no drops, nil by mouth, antiemetic, tetanus and antibiotics for open globe; lateral canthotomy and cantholysis for retrobulbar haemorrhage without waiting for imaging; abrasion and foreign body care; hyphaema care and sickle cell enquiry; orbital fracture advice and referral; surgical repair; emergency referral and safeguarding. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

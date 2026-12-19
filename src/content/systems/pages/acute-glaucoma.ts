@@ -171,7 +171,7 @@ export const acuteGlaucoma: TopicPage = {
           student: "Reduced acuity, corneal haze and a fixed mid-dilated pupil make the diagnosis likely enough to refer immediately; do not delay for tests.",
         },
         node: "pupil",
-        claims: ["EYE-AG-020"],
+        claims: ["EYE-AG-001", "EYE-AG-020"],
       },
     ],
     confirmatory: [
@@ -184,7 +184,7 @@ export const acuteGlaucoma: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Same-day emergency referral to ophthalmology; do not wait for the pain to settle", claims: ["EYE-AG-020"] },
+      { action: "Same-day emergency referral to ophthalmology; do not wait for the pain to settle", claims: ["EYE-AG-001", "EYE-AG-020"] },
       { action: "While awaiting transfer: lie the person flat on their back without a pillow, give analgesia and an antiemetic, and do not cover or patch the eye", detail: "Lying supine lets the lens fall back from the iris; darkness or a patch dilates the pupil.", claims: ["EYE-AG-020"] },
     ],
     firstLine: [
@@ -305,9 +305,10 @@ export const acuteGlaucoma: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksRedEye, S.ukGuidance, S.textbook],
   claims: [
     { id: "EYE-AG-010", text: "Aqueous humour production and outflow and the normal intraocular pressure range; risk factors and precipitants for angle closure; relative pupillary block, iris bombe and appositional closure; corneal oedema, iris ischaemia and the fixed mid-dilated pupil; systemic symptoms; optic nerve damage; fellow eye risk and peripheral anterior synechiae; plateau iris and phacomorphic closure; differentiation from anterior uveitis. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "EYE-AG-001", text: "NICE CKS Red eye (revised March 2026): serious or sight-threatening causes include acute glaucoma, anterior uveitis, corneal ulcer, contact lens-related keratitis or corneal foreign body, ophthalmia neonatorum, trauma (penetrating injury or high-velocity foreign body), chemical injury, scleritis and endophthalmitis. Assessment covers onset, pain, visual change, discharge, photophobia, contact lens use, trauma or chemical exposure, then inspection, visual acuity, fluorescein staining and pupil size and reactions. Red flags: reduced acuity, moderate to severe pain, headache, photophobia, ciliary injection, corneal staining, abnormal pupils, pain on pupil constriction, loss of red reflex, hyphaema or hypopyon. Referral need and urgency depend on the suspected cause and red flags.", source: "nice-cks-red-eye", locator: "CKS Red eye: Summary", review: "unreviewed" },
     { id: "EYE-AG-020", text: "Bedside recognition, tonometry, slit-lamp examination and gonioscopy; same-day emergency ophthalmology referral; supine positioning without covering the eye, analgesia and antiemetic; topical pilocarpine, topical beta-blocker and systemic acetazolamide; osmotic agents; laser peripheral iridotomy to both eyes; lens extraction or drainage surgery; review of pupil-dilating medicines. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

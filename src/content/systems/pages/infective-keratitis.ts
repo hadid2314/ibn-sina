@@ -175,7 +175,7 @@ export const infectiveKeratitis: TopicPage = {
           student: "Acuity is the vital sign of the eye and is recorded first. Fluorescein shows the epithelial defect and its shape (round ulcer or dendritic).",
         },
         node: "infiltrate",
-        claims: ["EYE-IK-020"],
+        claims: ["EYE-IK-001", "EYE-IK-020"],
       },
     ],
     confirmatory: [
@@ -187,12 +187,12 @@ export const infectiveKeratitis: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Stop contact lens wear and refer to ophthalmology the same day; keep the lenses and case", claims: ["EYE-IK-020"] },
+      { action: "Stop contact lens wear and refer to ophthalmology the same day; keep the lenses and case", claims: ["EYE-IK-001", "EYE-IK-020"] },
       { action: "Do not give topical steroid, and do not send the person home with topical anaesthetic drops", detail: "Steroid can worsen herpetic and fungal infection; repeated anaesthetic drops are toxic to the epithelium and mask progression.", claims: ["EYE-IK-020"] },
     ],
     firstLine: [
       { action: "Intensive broad-spectrum topical antibiotic after the scrape (commonly a fluoroquinolone), initially very frequent including overnight", claims: ["EYE-IK-020"] },
-      { action: "Herpes simplex epithelial keratitis: topical antiviral (aciclovir or ganciclovir)", claims: ["EYE-IK-020"] },
+      { action: "Herpes simplex epithelial keratitis: topical antiviral (aciclovir or ganciclovir)", claims: ["EYE-IK-002", "EYE-IK-020"] },
       { action: "Pain relief: oral analgesia and a cycloplegic drop to relieve ciliary spasm", claims: ["EYE-IK-020"] },
     ],
     definitive: [
@@ -312,9 +312,11 @@ export const infectiveKeratitis: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksHsvOcular, S.cksRedEye, S.ukGuidance, S.textbook],
   claims: [
     { id: "EYE-IK-010", text: "Corneal structure, transparency and innervation; epithelial barrier and tear film defences; contact lens-related hypoxia and biofilm; neutrophil and protease-mediated stromal melt; the organisms of infective keratitis and their classical appearances (dendritic ulcer, ring infiltrate, satellite lesions); hypopyon; scarring, perforation and endophthalmitis; the debate over adjunctive steroid. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "EYE-IK-001", text: "NICE CKS Red eye (revised March 2026): serious or sight-threatening causes include acute glaucoma, anterior uveitis, corneal ulcer, contact lens-related keratitis or corneal foreign body, ophthalmia neonatorum, trauma (penetrating injury or high-velocity foreign body), chemical injury, scleritis and endophthalmitis. Assessment covers onset, pain, visual change, discharge, photophobia, contact lens use, trauma or chemical exposure, then inspection, visual acuity, fluorescein staining and pupil size and reactions. Red flags: reduced acuity, moderate to severe pain, headache, photophobia, ciliary injection, corneal staining, abnormal pupils, pain on pupil constriction, loss of red reflex, hyphaema or hypopyon. Referral need and urgency depend on the suspected cause and red flags.", source: "nice-cks-red-eye", locator: "CKS Red eye: Summary", review: "unreviewed" },
+    { id: "EYE-IK-002", text: "NICE CKS Herpes simplex - ocular (revised May 2024): usually HSV-1; recurrent infection typically causes keratitis, most often epithelial (50 to 80% of cases), with stromal keratitis or a metaherpetic ulcer less often; about 25% with epithelial keratitis develop stromal keratitis or iritis. Diagnosis in primary care is clinical: pain, watering, photophobia, blurred vision, red eye, lid vesicles, reduced corneal sensation; fluorescein staining shows a dendritic or amoeboid ulcer. Refer all suspected ocular HSV to eye casualty or an emergency eye service for same-day assessment; if that is not possible, seek specialist advice before starting treatment.", source: "nice-cks-herpes-simplex-ocular", locator: "CKS Herpes simplex - ocular: Summary", review: "unreviewed" },
     { id: "EYE-IK-020", text: "Acuity and fluorescein examination; same-day ophthalmology referral for suspected microbial keratitis, particularly in contact lens wearers; stopping lens wear and culturing lenses and case; corneal scrape for microscopy, culture, PCR or confocal microscopy; intensive topical broad-spectrum antibiotic (commonly a fluoroquinolone); topical aciclovir or ganciclovir for herpes simplex epithelial keratitis; cycloplegic and oral analgesia; avoiding topical steroid and take-home topical anaesthetic in primary care; specific antifungal and anti-amoebic treatment; admission, glue or graft for severe disease or perforation. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
