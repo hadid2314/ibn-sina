@@ -2803,6 +2803,16 @@ export const S = {
     status: "read",
     note: "Foreign body airway obstruction section read. Other sections not yet read.",
   },
+  rcukSpecial2025: {
+    id: "rcuk-special-circumstances-2025",
+    title: "Special circumstances guidelines (2025 Resuscitation Guidelines)",
+    issuer: "Resuscitation Council UK",
+    url: "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/special-circumstances-guidelines",
+    version: "2025 guidelines",
+    checked: "2026-12-19",
+    status: "read",
+    note: "Summary sections on hyperthermia and accidental hypothermia read. Other special circumstances not yet read.",
+  },
   textbook: {
     id: "physiology-text",
     title: "Physiology and pathology textbook (edition to be chosen by the editor)",

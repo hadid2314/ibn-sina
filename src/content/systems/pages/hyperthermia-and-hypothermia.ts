@@ -163,7 +163,7 @@ export const hyperthermiaAndHypothermia: TopicPage = {
           student: "Grades hypothermia and confirms heat stroke. Do not delay cooling in suspected heat stroke to get a reading.",
         },
         node: "imbalance",
-        claims: ["GM-THRM-020"],
+        claims: ["GM-THRM-001", "GM-THRM-020"],
       },
       { test: "ECG and cardiac monitoring; capillary glucose", shows: "Arrhythmias and J waves; hypoglycaemia as a cause or effect.", node: "ecg", claims: ["GM-THRM-020"] },
     ],
@@ -176,7 +176,7 @@ export const hyperthermiaAndHypothermia: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Heat stroke: ABCDE and immediate whole-body cooling, ideally cold water immersion for exertional heat stroke, otherwise evaporative cooling with fans and water spray plus ice packs; stop when core temperature falls to around 39 °C to avoid overshoot", claims: ["GM-THRM-020"] },
+      { action: "Heat stroke: ABCDE and immediate whole-body cooling, ideally cold water immersion for exertional heat stroke, otherwise evaporative cooling with fans and water spray plus ice packs; stop when core temperature falls to around 39 °C to avoid overshoot", claims: ["GM-THRM-001", "GM-THRM-020"] },
       { action: "Hypothermia: ABCDE, handle gently and keep horizontal, remove wet clothing, insulate, cardiac monitoring, check glucose", claims: ["GM-THRM-020"] },
     ],
     firstLine: [
@@ -187,7 +187,7 @@ export const hyperthermiaAndHypothermia: TopicPage = {
       { action: "Treat complications and the cause: rhabdomyolysis and AKI with fluids and monitoring, correct electrolytes and coagulopathy; treat sepsis, hypothyroidism or intoxication; investigate falls and social circumstances in older people", claims: ["GM-THRM-020"] },
     ],
     escalation: [
-      { action: "Severe hypothermia or arrest: critical care; extracorporeal rewarming in cardiac arrest or instability; in cardiac arrest withhold adrenaline below 30 °C and limit shocks until warmer; continue resuscitation until rewarmed. Heat stroke with organ failure: critical care support", claims: ["GM-THRM-020"] },
+      { action: "Severe hypothermia or arrest: critical care; extracorporeal rewarming in cardiac arrest or instability; refer early to an extracorporeal rewarming centre if heart rate is under 45, systolic pressure under 90 mmHg, ventricular arrhythmia or core temperature under 30 °C; in cardiac arrest no further shocks after three until above 30 °C, adrenaline withheld below 30 °C and given every 6 to 10 minutes at 30 to 35 °C; continue resuscitation until rewarmed. Heat stroke with organ failure: critical care support", claims: ["GM-THRM-001", "GM-THRM-020"] },
     ],
   },
   reasoning: [
@@ -295,9 +295,10 @@ export const hyperthermiaAndHypothermia: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.rcukSpecial2025, S.ukGuidance, S.textbook],
   claims: [
     { id: "GM-THRM-010", text: "Hypothalamic thermoregulation and routes of heat loss; fever versus hyperthermia; causes of heat illness and hypothermia; heat exhaustion versus heat stroke (core usually above 40 °C with CNS dysfunction); cellular heat injury, gut barrier leak and systemic inflammation; rhabdomyolysis, AKI, liver failure and DIC; hypothermia grades (mild 32 to 35, moderate 28 to 32, severe below 28 °C), loss of shivering, bradycardia, J waves, myocardial irritability; drug-induced hyperthermias including malignant hyperthermia (RYR1); cerebral protection by cold. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "GM-THRM-001", text: "Hyperthermia: measure core temperature, move to a cool place; heat syncope and exhaustion need simple external cooling and fluids; heat stroke needs the fastest active cooling, such as ice and cold-water immersion. Accidental hypothermia: check vital signs for up to 1 minute; diagnose with a low-reading core thermometer, or use Swiss staging (I conscious and shivering, 35 to 32 °C; II impaired consciousness, 32 to 28 °C; III unconscious with vital signs, 28 to 24 °C; IV no vital signs, below 24 °C). Transfer to an extracorporeal rewarming centre if heart rate under 45, systolic under 90 mmHg, ventricular arrhythmia, core under 30 °C or cardiac arrest. In arrest: delay or intermittent CPR below 28 °C if continuous CPR is not feasible; no more than three shocks until above 30 °C; adrenaline withheld below 30 °C and spaced to 6 to 10 minutes at 30 to 35 °C; one amiodarone 300 mg dose until above 30 °C.", source: "rcuk-special-circumstances-2025", locator: "Hyperthermia; accidental hypothermia", review: "unreviewed" },
     { id: "GM-THRM-020", text: "Core temperature with low-reading thermometer; ECG, glucose, blood gas, U&E, CK, liver tests, coagulation; tests for the cause; immediate whole-body cooling in heat stroke with cold water immersion for exertional cases, stopping near 39 °C; no antipyretics; benzodiazepines for agitation; dantrolene for malignant hyperthermia; gentle handling, passive and active external rewarming and warmed fluids in hypothermia; extracorporeal rewarming in arrest; withholding adrenaline below 30 °C and limiting shocks; critical care escalation. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
