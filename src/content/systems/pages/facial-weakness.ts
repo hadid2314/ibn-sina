@@ -179,12 +179,12 @@ export const facialWeakness: TopicPage = {
           student: "UMN versus LMN; vesicles, ear disease or parotid mass; other neurological signs. Bell's palsy is diagnosed when examination finds nothing else.",
         },
         node: "forehead",
-        claims: ["NEP-FACE-020"],
+        claims: ["NEP-FACE-001", "NEP-FACE-020"],
       },
       { test: "Blood pressure and blood glucose", shows: "Hypertension and diabetes.", node: "tests", claims: ["NEP-FACE-020"] },
     ],
     confirmatory: [
-      { test: "Urgent brain imaging if UMN pattern or other neurological signs (stroke pathway)", shows: "Infarct or haemorrhage, tumour.", node: "umn", claims: ["NEP-FACE-020"] },
+      { test: "Urgent brain imaging if UMN pattern or other neurological signs (stroke pathway)", shows: "Infarct or haemorrhage, tumour.", node: "umn", claims: ["NEP-FACE-002", "NEP-FACE-020"] },
     ],
     definitive: [
       { test: "MRI of the facial nerve course, audiometry or parotid imaging for atypical, progressive or non-recovering palsy", shows: "Tumour, cholesteatoma or other structural cause.", node: "secondary", claims: ["NEP-FACE-020"] },
@@ -192,18 +192,18 @@ export const facialWeakness: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "UMN facial weakness with limb or speech signs: treat as acute stroke (emergency referral to stroke service)", claims: ["NEP-FACE-020"] },
+      { action: "UMN facial weakness with limb or speech signs: treat as acute stroke (emergency referral to stroke service)", claims: ["NEP-FACE-002", "NEP-FACE-020"] },
       { action: "Eye protection for incomplete closure: lubricating drops by day, ointment and taping the eyelid closed at night, sunglasses", claims: ["NEP-FACE-020"] },
     ],
     firstLine: [
-      { action: "Bell's palsy presenting within 72 hours: a short course of oral prednisolone", claims: ["NEP-FACE-020"] },
+      { action: "Bell's palsy presenting within 72 hours: a short course of oral prednisolone", claims: ["NEP-FACE-001", "NEP-FACE-020"] },
       { action: "Ramsay Hunt syndrome: oral antiviral and corticosteroid, analgesia; ENT input", claims: ["NEP-FACE-020"] },
     ],
     definitive: [
       { action: "Treat secondary causes: otitis media or cholesteatoma (ENT), parotid tumour (head and neck team), Lyme disease (antibiotics)", claims: ["NEP-FACE-020"] },
     ],
     escalation: [
-      { action: "Urgent referral if eye pain, redness or visual change (corneal damage); ENT or neurology referral if atypical, bilateral, recurrent, or no improvement after about three weeks", claims: ["NEP-FACE-020"] },
+      { action: "Urgent referral if eye pain, redness or visual change (corneal damage); ENT or neurology referral if atypical, bilateral, recurrent, or no improvement after about three weeks", claims: ["NEP-FACE-001", "NEP-FACE-020"] },
     ],
   },
   reasoning: [
@@ -312,9 +312,11 @@ export const facialWeakness: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng128, S.ng127, S.ukGuidance, S.textbook],
   claims: [
     { id: "NEP-FACE-010", text: "Corticobulbar supply and bilateral innervation of the upper face; UMN versus LMN facial weakness; course and branches of the facial nerve; features of Bell's palsy, Ramsay Hunt syndrome, ear and parotid causes, trauma, cerebellopontine angle tumour and bilateral causes; corneal exposure and synkinesis; hypotheses on the cause of Bell's palsy. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "NEP-FACE-001", text: "NICE NG127: do not routinely refer adults with an uncomplicated episode of Bell's palsy (unilateral lower motor neurone weakness of the whole face including eye closure) without evidence of another cause such as middle ear disease; advise on eye care and explain that recovery rates vary and maximum recovery can take several months; consider referral if aberrant reinnervation develops (for example gustatory sweating or jaw-winking).", source: "nice-ng127", locator: "Recommendations for adults aged over 16, 1.7.11 to 1.7.13", review: "unreviewed" },
+    { id: "NEP-FACE-002", text: "Over 16s: exclude hypoglycaemia; non-enhanced CT immediately (within 1 hour) if thrombolysis or thrombectomy indicated, anticoagulated, bleeding tendency, GCS below 13, progressive or fluctuating symptoms, papilloedema, neck stiffness, fever or severe headache, otherwise within 24 hours; CT angiography if thrombectomy possible, plus perfusion beyond 6 hours. Thrombolysis (alteplase or tenecteplase, per technology appraisals) within 4.5 hours with haemorrhage excluded; consider BP 185/110 or lower before thrombolysis. Thrombectomy within 6 hours for proximal anterior occlusion (with thrombolysis if eligible), 6 to 24 hours if salvageable tissue; select NIHSS above 5 and mRS below 3. Aspirin 300 mg within 24 hours once haemorrhage excluded, daily for 2 weeks; no routine anticoagulation. Oxygen only if saturation below 95%; glucose 4 to 11 mmol/L. ICH: reverse warfarin with PCC and IV vitamin K; consider rapid BP lowering if within 6 hours and systolic 150 to 220 (target 140 or lower, fall no more than 60 mmHg in 1 hour), not if GCS below 6, structural cause, early surgery or massive haematoma. Swallow screen before oral intake. Urgent endarterectomy for 50 to 99% NASCET (70 to 99% ECST) symptomatic stenosis. Consider decompressive hemicraniectomy within 48 hours for malignant MCA infarction meeting criteria.", source: "nice-ng128", locator: "Recommendations 1.1.2, 1.2.4, 1.3.2, 1.3.3, 1.4.1, 1.4.5 to 1.4.9, 1.4.12, 1.4.16, 1.5.1, 1.5.2, 1.5.4 to 1.5.7, 1.5.10, 1.6.1, 1.9.5", review: "unreviewed" },
     { id: "NEP-FACE-020", text: "Assessment and management of facial weakness: examination of forehead, ear, palate, parotid, cranial nerves and limbs; blood pressure and glucose; imaging for UMN, atypical or non-recovering palsy; stroke pathway for UMN weakness; eye protection; oral prednisolone within 72 hours for Bell's palsy; antiviral with steroid for Ramsay Hunt syndrome; treatment of secondary causes; referral for eye symptoms, atypical features or no improvement after about three weeks. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

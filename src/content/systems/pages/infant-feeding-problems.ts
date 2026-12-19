@@ -176,7 +176,7 @@ export const infantFeedingProblems: TopicPage = {
           student: "Breast or bottle, frequency, volume, latch and transfer, vomiting pattern and colour, stools, growth, hydration, mouth and palate, abdomen, fontanelle.",
         },
         node: "poorgain",
-        claims: ["PDP-IFP-020"],
+        claims: ["PDP-IFP-001", "PDP-IFP-020"],
       },
       { test: "Capillary blood gas and electrolytes in persistent or projectile vomiting", shows: "Hypochloraemic hypokalaemic metabolic alkalosis in pyloric stenosis; dehydration.", node: "alkalosis", claims: ["PDP-IFP-020"] },
     ],
@@ -194,16 +194,16 @@ export const infantFeedingProblems: TopicPage = {
       { action: "Pyloric stenosis: correct dehydration and electrolytes with intravenous fluids before surgery", claims: ["PDP-IFP-020"] },
     ],
     firstLine: [
-      { action: "Breastfeeding difficulties: skilled support with positioning and attachment from a midwife, health visitor or infant feeding specialist", claims: ["PDP-IFP-020"] },
-      { action: "Uncomplicated reflux in a thriving baby: reassure, check feed volumes and avoid overfeeding; consider smaller, more frequent feeds or a feed thickener for formula-fed babies", claims: ["PDP-IFP-020"] },
+      { action: "Breastfeeding difficulties: skilled support with positioning and attachment from a midwife, health visitor or infant feeding specialist", claims: ["PDP-IFP-001", "PDP-IFP-020"] },
+      { action: "Uncomplicated reflux in a thriving baby: reassure, check feed volumes and avoid overfeeding; formula-fed: a 1 to 2 week trial of smaller feeds, then thickened formula; then a 1 to 2 week trial of an alginate; omeprazole (4-week trial) only if still troublesome", claims: ["PDP-IFP-001"] },
     ],
     definitive: [
       { action: "Pyloric stenosis: surgical pyloromyotomy once fluids and electrolytes are corrected", claims: ["PDP-IFP-020"] },
-      { action: "Suspected cow's milk protein allergy: cow's milk protein exclusion (extensively hydrolysed formula, or maternal exclusion with dietitian support if breastfeeding) and later supervised reintroduction to confirm", claims: ["PDP-IFP-020"] },
+      { action: "Suspected cow's milk protein allergy: cow's milk protein exclusion (extensively hydrolysed formula, or maternal exclusion with dietitian support if breastfeeding) and later supervised reintroduction to confirm", claims: ["PDP-IFP-002", "PDP-IFP-020"] },
       { action: "Assessment and division of tongue-tie only if it is causing feeding problems; cleft palate managed by the specialist cleft team", claims: ["PDP-IFP-020"] },
     ],
     escalation: [
-      { action: "Faltering growth, haematemesis, persistent distress or feed refusal, or suspected aspiration: paediatric referral", claims: ["PDP-IFP-020"] },
+      { action: "Faltering growth, haematemesis, persistent distress or feed refusal, or suspected aspiration: paediatric referral", claims: ["PDP-IFP-001", "PDP-IFP-020"] },
     ],
   },
   reasoning: [
@@ -313,9 +313,11 @@ export const infantFeedingProblems: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cg116, S.cksGordChildren, S.ukGuidance, S.textbook],
   claims: [
     { id: "PDP-IFP-010", text: "Normal infant feeding and suck-swallow-breathe coordination; causes of poor milk transfer; physiology of infant reflux; IgE and non-IgE cow's milk protein allergy; pyloric stenosis, its typical age and the mechanism of hypochloraemic hypokalaemic metabolic alkalosis; malrotation with volvulus and bilious vomiting; and uncertainty about the cause of pyloric hypertrophy. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "PDP-IFP-001", text: "Gastro-oesophageal reflux (GOR) after feeds is normal in healthy infants; GORD is reflux causing troublesome symptoms or complications. Risks: prematurity, parental history, obesity, hiatus hernia, neurodevelopmental or genetic conditions, asthma, cystic fibrosis. Usually starts before 8 weeks and resolves by 1 year in 90%. Suspect GORD with visible regurgitation plus distress (crying, back arching), hoarseness or chronic cough, a pneumonia, feeding difficulty, faltering growth or, over 1 year, heartburn. Assess feeding pattern, red flags, growth and neurodevelopment, and observe a feed. Admit with red flags for a serious cause; refer to paediatrics for diagnostic uncertainty, faltering growth, unexplained distress, feed aversion, unexplained iron deficiency, onset after 6 months or persistence beyond 1 year, or need for ongoing treatment. Advise on breastfeeding technique; for formula feeds a 1 to 2 week trial of smaller volumes, then thickened formula; then a 1 to 2 week alginate trial; consider a trial for cow's milk allergy; consider a 4-week trial of omeprazole if appropriate.", source: "nice-cks-gord-in-children", locator: "CKS GORD in children: Summary", review: "unreviewed" },
+    { id: "PDP-IFP-002", text: "NICE CG116: take an allergy-focused clinical history (atopy, family history, feeding history, timing and reproducibility of reactions, maternal diet if breastfed) and examine for growth and malnutrition before any testing. If IgE-mediated allergy is suspected, offer a skin prick test and/or specific IgE blood test, done only by competent staff and skin prick only where anaphylaxis can be managed; do not use atopy patch tests or oral food challenges in primary care. If non-IgE-mediated allergy is suspected, trial elimination of the allergen, normally for 2 to 6 weeks, then reintroduce, with dietitian advice. For suspected cows' milk allergy, offer food avoidance advice to breastfeeding mothers and advice on the most appropriate hypoallergenic formula for formula-fed babies. Refer to secondary or specialist care for faltering growth with gastrointestinal symptoms, no response to single-allergen elimination, acute systemic or severe delayed reactions, confirmed IgE-mediated allergy with asthma, significant eczema with suspected multiple allergies, persisting parental suspicion, or strong suspicion despite negative tests. Do not use vega testing, applied kinesiology, hair analysis or serum-specific IgG.", source: "nice-cg116", locator: "Recommendations 1.1.1 to 1.1.19", review: "unreviewed" },
     { id: "PDP-IFP-020", text: "Assessment of infant feeding problems by feeding history, observed feed, growth, nappies and hydration; blood gas and electrolytes and ultrasound in suspected pyloric stenosis; urine culture in an unwell vomiting infant; urgent contrast study for bilious vomiting; immediate management of bilious vomiting with nasogastric tube, fluids and surgical referral; fluid and electrolyte correction before pyloromyotomy; breastfeeding support; reassurance and feed advice for uncomplicated reflux; cow's milk protein exclusion with dietitian support; tongue-tie division only when causing feeding problems; and paediatric referral for red flags. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

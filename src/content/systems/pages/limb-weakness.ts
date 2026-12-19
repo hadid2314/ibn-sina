@@ -179,18 +179,18 @@ export const limbWeakness: TopicPage = {
       { test: "Electrolytes including potassium, calcium and magnesium; creatine kinase; thyroid function", shows: "Metabolic and muscle causes.", node: "bloods", claims: ["NEP-LWK-020"] },
     ],
     confirmatory: [
-      { test: "Urgent CT head (with CT angiography if thrombectomy is considered) for suspected stroke", shows: "Excludes haemorrhage before thrombolysis; shows large-vessel occlusion.", node: "brain", claims: ["NEP-LWK-020"] },
-      { test: "Urgent MRI whole spine for suspected cord compression", shows: "Level and cause of compression.", node: "cord", claims: ["NEP-LWK-020"] },
+      { test: "Urgent CT head (with CT angiography if thrombectomy is considered) for suspected stroke", shows: "Excludes haemorrhage before thrombolysis; shows large-vessel occlusion.", node: "brain", claims: ["NEP-LWK-001", "NEP-LWK-020"] },
+      { test: "Urgent MRI whole spine for suspected cord compression", shows: "Level and cause of compression.", node: "cord", claims: ["NEP-LWK-002", "NEP-LWK-020"] },
       { test: "Serial forced vital capacity", shows: "Respiratory muscle weakness in Guillain-Barré syndrome or myasthenia.", node: "resp", claims: ["NEP-LWK-020"] },
     ],
     definitive: [
-      { test: "Nerve conduction studies and electromyography; lumbar puncture; acetylcholine receptor antibodies", shows: "Demyelinating neuropathy with raised CSF protein in Guillain-Barré; neuromuscular junction disorders; myopathy.", node: "nerve", claims: ["NEP-LWK-020"] },
+      { test: "Nerve conduction studies and electromyography; lumbar puncture; acetylcholine receptor antibodies", shows: "Demyelinating neuropathy with raised CSF protein in Guillain-Barré; neuromuscular junction disorders; myopathy.", node: "nerve", claims: ["NEP-LWK-003", "NEP-LWK-020"] },
     ],
   },
   management: {
     immediate: [
-      { action: "Suspected stroke: treat hypoglycaemia if present, urgent CT and stroke team; thrombolysis within 4.5 hours of onset and thrombectomy for eligible patients", claims: ["NEP-LWK-020"] },
-      { action: "Suspected metastatic cord compression: lie flat if pain or instability, high-dose dexamethasone, urgent MRI and oncology or spinal surgical referral", claims: ["NEP-LWK-020"] },
+      { action: "Suspected stroke: treat hypoglycaemia if present, urgent CT and stroke team; thrombolysis within 4.5 hours of onset and thrombectomy for eligible patients", claims: ["NEP-LWK-001", "NEP-LWK-020"] },
+      { action: "Suspected metastatic cord compression: lie flat if pain or instability, high-dose dexamethasone, urgent MRI and oncology or spinal surgical referral", claims: ["NEP-LWK-002", "NEP-LWK-020"] },
     ],
     firstLine: [
       { action: "Guillain-Barré syndrome: admit, monitor vital capacity, swallow and autonomic function; intravenous immunoglobulin or plasma exchange; thromboprophylaxis", claims: ["NEP-LWK-020"] },
@@ -310,9 +310,12 @@ export const limbWeakness: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng127, S.ng234, S.ng128, S.ukGuidance, S.textbook],
   claims: [
     { id: "NEP-LWK-010", text: "Motor pathway anatomy and decussation; upper versus lower motor neurone signs and patterns of weakness; causes of hemiparesis, paraparesis, Guillain-Barré syndrome, myasthenia gravis and myopathy; neuromuscular respiratory failure; early flaccidity in acute UMN lesions; functional weakness and Hoover sign. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "NEP-LWK-001", text: "Over 16s: exclude hypoglycaemia; non-enhanced CT immediately (within 1 hour) if thrombolysis or thrombectomy indicated, anticoagulated, bleeding tendency, GCS below 13, progressive or fluctuating symptoms, papilloedema, neck stiffness, fever or severe headache, otherwise within 24 hours; CT angiography if thrombectomy possible, plus perfusion beyond 6 hours. Thrombolysis (alteplase or tenecteplase, per technology appraisals) within 4.5 hours with haemorrhage excluded; consider BP 185/110 or lower before thrombolysis. Thrombectomy within 6 hours for proximal anterior occlusion (with thrombolysis if eligible), 6 to 24 hours if salvageable tissue; select NIHSS above 5 and mRS below 3. Aspirin 300 mg within 24 hours once haemorrhage excluded, daily for 2 weeks; no routine anticoagulation. Oxygen only if saturation below 95%; glucose 4 to 11 mmol/L. ICH: reverse warfarin with PCC and IV vitamin K; consider rapid BP lowering if within 6 hours and systolic 150 to 220 (target 140 or lower, fall no more than 60 mmHg in 1 hour), not if GCS below 6, structural cause, early surgery or massive haematoma. Swallow screen before oral intake. Urgent endarterectomy for 50 to 99% NASCET (70 to 99% ECST) symptomatic stenosis. Consider decompressive hemicraniectomy within 48 hours for malignant MCA infarction meeting criteria.", source: "nice-ng128", locator: "Recommendations 1.1.2, 1.2.4, 1.3.2, 1.3.3, 1.4.1, 1.4.5 to 1.4.9, 1.4.12, 1.4.16, 1.5.1, 1.5.2, 1.5.4 to 1.5.7, 1.5.10, 1.6.1, 1.9.5", review: "unreviewed" },
+    { id: "NEP-LWK-002", text: "NICE NG234: with known cancer and neurological symptoms or signs of compression, contact the MSCC coordinator immediately and treat as an oncological emergency; seek advice within 24 hours for pain suggesting spinal metastases; without known cancer, arrange urgent oncology assessment. Immobilise without delay if pain or neurology suggests instability. MRI of the whole spine as soon as possible and always within 24 hours for suspected compression, within 1 week for suspected metastases without compression; CT if MRI is contraindicated; no MRI solely to detect early compression. Dexamethasone 16 mg orally as soon as possible, then 16 mg daily awaiting definitive treatment, stopped if compression is ruled out and tapered after treatment; seek haematology advice before steroids if lymphoma or myeloma is suspected and there is no neurology; no routine steroids without neurological symptoms. Urgent radiotherapy within 24 hours for people unsuitable for surgery (single 8 Gy fraction), unless complete paraplegia for 2 weeks or more with pain controlled or a poor prognosis.", source: "nice-ng234", locator: "Recommendations 1.3.2, 1.3.3, 1.3.5, 1.4.1, 1.4.3, 1.5.2, 1.5.3, 1.5.5 to 1.5.7, 1.8.1, 1.8.2, 1.8.4, 1.8.6, 1.8.7, 1.10.4, 1.10.5", review: "unreviewed" },
+    { id: "NEP-LWK-003", text: "NICE NG127: refer immediately adults with rapidly progressive (within 4 weeks) symmetrical limb weakness for neurological assessment and assessment of bulbar and respiratory function, and adults with rapidly progressive (hours to days) symmetrical numbness and weakness or imbalance.", source: "nice-ng127", locator: "Recommendations for adults aged over 16, 1.7.2 and 1.10.2", review: "unreviewed" },
     { id: "NEP-LWK-020", text: "Capillary glucose, urgent CT head and stroke team for suspected stroke with thrombolysis within 4.5 hours of onset and thrombectomy if eligible; dexamethasone and urgent MRI whole spine for suspected metastatic cord compression; serial forced vital capacity, immunoglobulin or plasma exchange and critical care for Guillain-Barré syndrome; electrolytes, creatine kinase, thyroid function and antibodies; nerve conduction studies; rehabilitation. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

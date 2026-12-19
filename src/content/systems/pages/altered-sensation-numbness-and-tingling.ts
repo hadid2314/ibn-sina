@@ -177,9 +177,9 @@ export const alteredSensationNumbnessAndTingling: TopicPage = {
           student: "The distribution localises the lesion; upper or lower motor neurone signs and a sensory level separate cord from peripheral causes.",
         },
         node: "path",
-        claims: ["PNP-NUM-020"],
+        claims: ["PNP-NUM-001", "PNP-NUM-020"],
       },
-      { test: "Blood tests: HbA1c or glucose, B12 and folate, full blood count, thyroid, renal and liver function, calcium, serum protein electrophoresis", shows: "Treatable causes of neuropathy and paraesthesia.", node: "screen", claims: ["PNP-NUM-020"] },
+      { test: "Blood tests: HbA1c or glucose, B12 and folate, full blood count, thyroid, renal and liver function, calcium, serum protein electrophoresis", shows: "Treatable causes of neuropathy and paraesthesia.", node: "screen", claims: ["PNP-NUM-001", "PNP-NUM-020"] },
     ],
     confirmatory: [
       { test: "Nerve conduction studies and electromyography", shows: "Confirm neuropathy or entrapment and distinguish axonal from demyelinating disease.", node: "entrap", claims: ["PNP-NUM-020"] },
@@ -195,15 +195,15 @@ export const alteredSensationNumbnessAndTingling: TopicPage = {
     ],
     firstLine: [
       { action: "Treat the cause: optimise diabetes, replace B12 (intramuscular if malabsorption), reduce alcohol, treat thyroid disease, review neurotoxic drugs", claims: ["PNP-NUM-020"] },
-      { action: "Neuropathic pain: amitriptyline, duloxetine, gabapentin or pregabalin, chosen by comorbidity and reviewed for benefit and side effects", claims: ["PNP-NUM-020"] },
+      { action: "Neuropathic pain: amitriptyline, duloxetine, gabapentin or pregabalin, chosen by comorbidity and reviewed for benefit and side effects", claims: ["PNP-NUM-003"] },
       { action: "Diabetic or insensate feet: daily inspection, footwear advice and podiatry or foot protection service", claims: ["PNP-NUM-020"] },
     ],
     definitive: [
       { action: "Carpal tunnel syndrome: night splints, corticosteroid injection, surgical decompression for persistent or severe disease", claims: ["PNP-NUM-020"] },
-      { action: "Cord compression or cauda equina: urgent neurosurgical or spinal decompression; metastatic compression: corticosteroids and oncology input", claims: ["PNP-NUM-020"] },
+      { action: "Cord compression or cauda equina: urgent neurosurgical or spinal decompression; metastatic compression: corticosteroids and oncology input", claims: ["PNP-NUM-002", "PNP-NUM-020"] },
     ],
     escalation: [
-      { action: "Refer to neurology for rapidly progressive, asymmetrical, motor-predominant or unexplained neuropathy; spinal surgery for compressive lesions; critical care if Guillain-Barré syndrome affects breathing or swallowing", claims: ["PNP-NUM-020"] },
+      { action: "Refer to neurology for rapidly progressive, asymmetrical, motor-predominant or unexplained neuropathy; spinal surgery for compressive lesions; critical care if Guillain-Barré syndrome affects breathing or swallowing", claims: ["PNP-NUM-001", "PNP-NUM-020"] },
     ],
   },
   reasoning: [
@@ -313,9 +313,12 @@ export const alteredSensationNumbnessAndTingling: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cg173, S.ng234, S.ng127, S.ukGuidance, S.textbook],
   claims: [
     { id: "PNP-NUM-010", text: "Sensory pathways (dorsal columns and spinothalamic tracts) and their crossing points; length-dependent polyneuropathy and its causes; entrapment mononeuropathies and their territories; radiculopathy and dermatomes; cord, cauda equina and brain lesions; subacute combined degeneration; hyperventilation and hypocalcaemia; foot ulceration; mechanisms of painful neuropathy and their uncertainty. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "PNP-NUM-001", text: "NICE NG127: with persistent distal (stocking or glove-and-stocking) altered sensation and depressed reflexes, be alert to peripheral neuropathy and consider checking vitamin B12, thyroid function, coeliac serology, renal function, glucose and ESR, and alcohol use (AUDIT); refer for neurological assessment if no cause is found. Refer immediately rapidly progressive symmetrical numbness and weakness or imbalance; distal sensory change with brisk reflexes suggests brain or spine disease.", source: "nice-ng127", locator: "Recommendations for adults aged over 16, 1.10.2 to 1.10.6", review: "unreviewed" },
+    { id: "PNP-NUM-002", text: "NICE NG234: with known cancer and neurological symptoms or signs of compression, contact the MSCC coordinator immediately and treat as an oncological emergency; seek advice within 24 hours for pain suggesting spinal metastases; without known cancer, arrange urgent oncology assessment. Immobilise without delay if pain or neurology suggests instability. MRI of the whole spine as soon as possible and always within 24 hours for suspected compression, within 1 week for suspected metastases without compression; CT if MRI is contraindicated; no MRI solely to detect early compression. Dexamethasone 16 mg orally as soon as possible, then 16 mg daily awaiting definitive treatment, stopped if compression is ruled out and tapered after treatment; seek haematology advice before steroids if lymphoma or myeloma is suspected and there is no neurology; no routine steroids without neurological symptoms. Urgent radiotherapy within 24 hours for people unsuitable for surgery (single 8 Gy fraction), unless complete paraplegia for 2 weeks or more with pain controlled or a poor prognosis.", source: "nice-ng234", locator: "Recommendations 1.3.2, 1.3.3, 1.3.5, 1.4.1, 1.4.3, 1.5.2, 1.5.3, 1.5.5 to 1.5.7, 1.8.1, 1.8.2, 1.8.4, 1.8.6, 1.8.7, 1.10.4, 1.10.5", review: "unreviewed" },
+    { id: "PNP-NUM-003", text: "NICE CG173 (adults, non-specialist settings): offer a choice of amitriptyline, duloxetine, gabapentin or pregabalin for neuropathic pain other than trigeminal neuralgia, switching to another of the four if ineffective or not tolerated; tramadol only as acute rescue; capsaicin cream for localised pain in people avoiding oral treatment; do not start cannabis extract, capsaicin patch, lacosamide, lamotrigine, levetiracetam and similar without specialist advice; offer carbamazepine first for trigeminal neuralgia (following MHRA pregnancy advice) and seek specialist advice or refer early if it fails, is not tolerated or is contraindicated; consider a pain or condition-specific service for severe or limiting pain; review early after starting and regularly.", source: "nice-cg173", locator: "Recommendations 1.1.1-1.1.14", review: "unreviewed" },
     { id: "PNP-NUM-020", text: "Neurological examination and localisation; HbA1c, B12 and folate, full blood count, thyroid, renal and liver function, calcium and serum protein electrophoresis; nerve conduction studies; emergency MRI for red flags; brain imaging and lumbar puncture where indicated; treatment of the cause including B12 replacement; neuropathic pain drugs (amitriptyline, duloxetine, gabapentin, pregabalin); foot protection; splints, injection and decompression for carpal tunnel syndrome; urgent decompression and corticosteroids for cord compression; vital capacity monitoring and immunotherapy for Guillain-Barré syndrome; referral routes. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

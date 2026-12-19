@@ -2503,6 +2503,16 @@ export const S = {
     status: "read",
     note: "Summary read.",
   },
+  cksGordChildren: {
+    id: "nice-cks-gord-in-children",
+    title: "GORD in children (Clinical Knowledge Summary)",
+    issuer: "National Institute for Health and Care Excellence (NICE) Clinical Knowledge Summaries",
+    url: "https://cks.nice.org.uk/topics/gord-in-children/",
+    version: "Last revised July 2024",
+    checked: "2026-12-19",
+    status: "read",
+    note: "Summary read.",
+  },
   textbook: {
     id: "physiology-text",
     title: "Physiology and pathology textbook (edition to be chosen by the editor)",

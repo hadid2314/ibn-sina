@@ -177,12 +177,12 @@ export const tremor: TopicPage = {
           student: "Classifies the tremor as rest, postural or intention, and looks for bradykinesia, rigidity and cerebellar signs.",
         },
         node: "control",
-        claims: ["NEP-TRM-020"],
+        claims: ["NEP-TRM-001", "NEP-TRM-020"],
       },
-      { test: "Thyroid function, glucose, renal and liver function; drug levels where relevant", shows: "Reversible causes of enhanced physiological tremor and drug toxicity.", node: "bloods", claims: ["NEP-TRM-020"] },
+      { test: "Thyroid function, glucose, renal and liver function; drug levels where relevant", shows: "Reversible causes of enhanced physiological tremor and drug toxicity.", node: "bloods", claims: ["NEP-TRM-001", "NEP-TRM-020"] },
     ],
     confirmatory: [
-      { test: "Specialist clinical assessment for suspected Parkinson's disease", shows: "Parkinson's disease is a clinical diagnosis; specialist review before treatment.", node: "rest", claims: ["NEP-TRM-020"] },
+      { test: "Specialist clinical assessment for suspected Parkinson's disease", shows: "Parkinson's disease is a clinical diagnosis; specialist review before treatment.", node: "rest", claims: ["NEP-TRM-002", "NEP-TRM-020"] },
     ],
     definitive: [
       { test: "MRI brain with cerebellar signs; dopamine transporter imaging when tremor type is uncertain", shows: "Structural cerebellar disease; DaT imaging separates degenerative parkinsonism from essential tremor.", node: "intention", claims: ["NEP-TRM-020"] },
@@ -194,8 +194,8 @@ export const tremor: TopicPage = {
       { action: "Suspected lithium toxicity or new focal signs: same-day assessment", claims: ["NEP-TRM-020"] },
     ],
     firstLine: [
-      { action: "Suspected Parkinson's disease: refer quickly and untreated to a specialist for diagnosis", claims: ["NEP-TRM-020"] },
-      { action: "Essential tremor causing disability: propranolol first line, primidone as an alternative", claims: ["NEP-TRM-020"] },
+      { action: "Suspected Parkinson's disease: refer quickly and untreated to a specialist for diagnosis", claims: ["NEP-TRM-002"] },
+      { action: "Essential tremor causing disability: propranolol first line, primidone as an alternative", claims: ["NEP-TRM-001", "NEP-TRM-020"] },
     ],
     definitive: [
       { action: "Parkinson's disease: specialist-led dopaminergic treatment with physiotherapy, occupational and speech therapy", claims: ["NEP-TRM-020"] },
@@ -310,9 +310,11 @@ export const tremor: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng71, S.ng127, S.ukGuidance, S.textbook],
   claims: [
     { id: "NEP-TRM-010", text: "Motor control by basal ganglia and cerebellar loops; physiological and enhanced physiological tremor and their causes; essential tremor features and network theory; nigral dopamine loss and drug-induced parkinsonism; cerebellar intention tremor; classification by rest, postural and intention tremor; debate on essential tremor as a syndrome. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "NEP-TRM-001", text: "NICE NG127: suspect essential tremor in an adult with a symmetrical postural tremor and no features of parkinsonism; review regular medicines, check thyroid function and assess alcohol use with a tool such as AUDIT. Refer for neurological assessment only if symptoms are disabling and first-line treatment (as in the BNF) is ineffective or not tolerated; consider a movement disorder clinic for troublesome head tremor. Refer parkinsonian, asymmetric tremor, or tremor with stiffness, slowness, balance or gait problems for neurological assessment before treatment.", source: "nice-ng127", locator: "Recommendations for adults aged over 16, 1.15.1 to 1.15.4", review: "unreviewed" },
+    { id: "NEP-TRM-002", text: "Inform the DVLA at diagnosis; refer quickly and untreated; clinical diagnosis by UK Brain Bank criteria, reviewed every 6 to 12 months; SPECT only to separate essential tremor; no structural MRI to diagnose PD; never stop medicines abruptly, no drug holidays, timed medicines in hospital; levodopa when motor symptoms affect quality of life, otherwise a choice with dopamine agonists or MAO-B inhibitors; no ergot agonist first line; warnings on impulse control, sleep and psychosis; adjuncts for fluctuations, amantadine for dyskinesia, no anticholinergics; orthostatic hypotension, hallucination and Parkinson dementia management; physiotherapy and occupational therapy.", source: "nice-ng71", locator: "Recommendations 1.1.7, 1.2.2 to 1.2.13, 1.3.2 to 1.3.14, 1.4.8, 1.5.1, 1.5.8 to 1.5.24, 1.7.1 to 1.7.6", review: "unreviewed" },
     { id: "NEP-TRM-020", text: "Clinical classification of tremor on examination; thyroid function, glucose, renal and liver function and drug levels; urgent assessment for lithium toxicity; refer suspected Parkinson's disease untreated to a specialist; propranolol first line and primidone as alternative for disabling essential tremor; imaging when cerebellar signs or uncertain parkinsonism; deep brain stimulation for refractory tremor. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
