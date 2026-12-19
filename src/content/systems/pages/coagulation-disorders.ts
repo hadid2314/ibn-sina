@@ -166,9 +166,9 @@ export const coagulationDisorders: TopicPage = {
           student: "Mucosal, immediate bleeding suggests a platelet or VWF problem; deep, delayed bleeding suggests a factor deficiency. Ask about anticoagulants, antiplatelets and NSAIDs.",
         },
         node: "cause",
-        claims: ["HAEM-COAG-020"],
+        claims: ["HAEM-COAG-001", "HAEM-COAG-020"],
       },
-      { test: "Full blood count, PT, APTT and fibrinogen; liver function", shows: "The pattern of abnormal tests points to the group of causes. Normal screening tests do not exclude a mild disorder.", node: "aptt", claims: ["HAEM-COAG-020"] },
+      { test: "Full blood count, PT, APTT and fibrinogen; liver function", shows: "The pattern of abnormal tests points to the group of causes. Normal screening tests do not exclude a mild disorder.", node: "aptt", claims: ["HAEM-COAG-001", "HAEM-COAG-020"] },
     ],
     confirmatory: [
       { test: "Factor VIII and IX assays; VWF antigen and activity", shows: "The specific deficiency and its severity.", node: "factor", claims: ["HAEM-COAG-020"] },
@@ -183,7 +183,7 @@ export const coagulationDisorders: TopicPage = {
     immediate: [
       { action: "Major bleeding on warfarin: stop warfarin, give intravenous vitamin K (phytomenadione) and prothrombin complex concentrate", claims: ["HAEM-COAG-020"] },
       { action: "Bleeding in known haemophilia: give factor replacement without waiting for imaging, and contact the haemophilia centre; treat any head injury as a bleed", claims: ["HAEM-COAG-020"] },
-      { action: "Bleeding on heparin: stop it and consider protamine; on a DOAC: stop it, note the time of the last dose and use a specific reversal agent where one is available", claims: ["HAEM-COAG-020"] },
+      { action: "Bleeding on heparin: stop it and consider protamine; on a DOAC: stop it, note the time of the last dose and use a specific reversal agent where one is available", claims: ["HAEM-COAG-002", "HAEM-COAG-020"] },
     ],
     firstLine: [
       { action: "Von Willebrand disease: tranexamic acid for minor bleeding and heavy periods; desmopressin before procedures in those shown to respond", claims: ["HAEM-COAG-020"] },
@@ -304,9 +304,11 @@ export const coagulationDisorders: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksAnticoag, S.cksBruising, S.ukGuidance, S.textbook],
   claims: [
     { id: "HAEM-COAG-010", text: "Primary and secondary haemostasis, the roles of von Willebrand factor and factors VIII and IX, vitamin K dependent factors, inheritance and clinical patterns of von Willebrand disease and haemophilia, what the PT and APTT measure, mixing studies, inherited and acquired thrombophilias, haemophilic arthropathy and inhibitors, and the outline of gene therapy. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "HAEM-COAG-001", text: "Causes of easy bruising: trauma (accidental or non-accidental), vascular fragility, platelet disorders (ITP, aplastic anaemia, haematological malignancy), coagulation disorders (haemophilia, von Willebrand disease, vitamin K deficiency) and drugs (corticosteroids, antiplatelets, anticoagulants, NSAIDs); a bleeding disorder does not exclude non-accidental injury. Ask about trauma, mucocutaneous or prolonged bleeding, medicines, alcohol and family history; judge the pattern against age, mobility and explanation. Adults: FBC and film, coagulation screen, liver, renal and thyroid function; children: FBC, film and coagulation screen. Normal results do not exclude mild disorders. Emergency department for significant or progressive bleeding; immediate referral to social care or police for suspected abuse; immediate assessment for leukaemia in children with unexplained petechiae, hepatosplenomegaly or a suggestive FBC, and in adults with a suggestive FBC; periorbital bruising with an abdominal mass or organomegaly in a child: assessment within 48 hours for neuroblastoma. Refer to haematology for thrombocytopenia, an abnormal coagulation screen, or a suspected disorder despite normal results.", source: "nice-cks-bruising", locator: "Summary", review: "unreviewed" },
+    { id: "HAEM-COAG-002", text: "UK oral anticoagulants: warfarin (a vitamin K antagonist inhibiting factors II, VII, IX and X and proteins C and S) and the DOACs apixaban, edoxaban and rivaroxaban (direct reversible factor Xa inhibitors) and dabigatran (direct thrombin inhibitor). DOACs are licensed for stroke prevention in non-valvular AF with at least one risk factor and for treatment and secondary prevention of DVT and PE. Bleeding is the commonest adverse effect. Warfarin, apixaban, dabigatran and rivaroxaban have antidotes; edoxaban currently has none. DOACs need no INR monitoring but do need regular review of treatment, bleeding, thromboembolic events and information.", source: "nice-cks-anticoagulation-oral", locator: "Summary", review: "unreviewed" },
     { id: "HAEM-COAG-020", text: "Bleeding history and screening tests, factor and VWF assays, selective thrombophilia testing, reversal of warfarin with vitamin K and prothrombin complex concentrate, protamine for heparin and specific reversal agents for DOACs, immediate factor replacement in haemophilia, tranexamic acid and desmopressin in von Willebrand disease, avoidance of intramuscular injections and NSAIDs, prophylaxis including emicizumab through haemophilia centres, and anticoagulation for thrombosis in thrombophilia. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

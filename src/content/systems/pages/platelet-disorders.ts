@@ -174,9 +174,9 @@ export const plateletDisorders: TopicPage = {
           student: "Clumps indicate artefact (repeat in a citrate tube). Isolated thrombocytopenia with a normal film suggests ITP; pancytopenia or blasts suggest marrow disease; fragments suggest TTP, haemolytic uraemic syndrome or DIC.",
         },
         node: "film",
-        claims: ["HAEM-PLT-020"],
+        claims: ["HAEM-PLT-001", "HAEM-PLT-020"],
       },
-      { test: "Clotting screen with fibrinogen, renal and liver function, lactate dehydrogenase, medicine and alcohol history", shows: "DIC, liver disease with hypersplenism, haemolysis and drug causes.", node: "cause", claims: ["HAEM-PLT-020"] },
+      { test: "Clotting screen with fibrinogen, renal and liver function, lactate dehydrogenase, medicine and alcohol history", shows: "DIC, liver disease with hypersplenism, haemolysis and drug causes.", node: "cause", claims: ["HAEM-PLT-001", "HAEM-PLT-020"] },
     ],
     confirmatory: [
       { test: "HIV and hepatitis C serology; B12 and folate; pregnancy test where relevant; autoimmune screen and Helicobacter pylori testing as directed by haematology", shows: "Secondary causes of immune and non-immune thrombocytopenia.", node: "cause", claims: ["HAEM-PLT-020"] },
@@ -310,9 +310,10 @@ export const plateletDisorders: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksBruising, S.ukGuidance, S.textbook],
   claims: [
     { id: "HAEM-PLT-010", text: "Platelet production under thrombopoietin, lifespan and splenic pooling; primary and secondary haemostasis; normal platelet count of about 150 to 400 x 10^9/L; classification of thrombocytopenia by production, destruction or consumption, sequestration, dilution and artefact; immune mechanism and clinical course of ITP in children and adults; pattern of platelet-type bleeding compared with coagulation factor deficiency; film and laboratory features of ITP, TTP and DIC; thrombotic thrombocytopenias; causes of reactive thrombocytosis; essential thrombocythaemia with JAK2, CALR and MPL mutations, thrombosis and bleeding at extreme counts; determinants of bleeding risk in ITP. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "HAEM-PLT-001", text: "Causes of easy bruising: trauma (accidental or non-accidental), vascular fragility, platelet disorders (ITP, aplastic anaemia, haematological malignancy), coagulation disorders (haemophilia, von Willebrand disease, vitamin K deficiency) and drugs (corticosteroids, antiplatelets, anticoagulants, NSAIDs); a bleeding disorder does not exclude non-accidental injury. Ask about trauma, mucocutaneous or prolonged bleeding, medicines, alcohol and family history; judge the pattern against age, mobility and explanation. Adults: FBC and film, coagulation screen, liver, renal and thyroid function; children: FBC, film and coagulation screen. Normal results do not exclude mild disorders. Emergency department for significant or progressive bleeding; immediate referral to social care or police for suspected abuse; immediate assessment for leukaemia in children with unexplained petechiae, hepatosplenomegaly or a suggestive FBC, and in adults with a suggestive FBC; periorbital bruising with an abdominal mass or organomegaly in a child: assessment within 48 hours for neuroblastoma. Refer to haematology for thrombocytopenia, an abnormal coagulation screen, or a suspected disorder despite normal results.", source: "nice-cks-bruising", locator: "Summary", review: "unreviewed" },
     { id: "HAEM-PLT-020", text: "FBC with blood film and repeat count; clotting screen, biochemistry, virology and haematinics; investigation of thrombocytosis for reactive causes then mutation testing; bone marrow examination for atypical cases; ADAMTS13 for suspected TTP; management of major bleeding; emergency plasma exchange and avoidance of platelet transfusion in TTP; removal of causative medicines and management of heparin-induced thrombocytopenia; observation of children with ITP and skin signs only; corticosteroids first line and IVIg for adults needing treatment; thrombopoietin receptor agonists, rituximab and splenectomy for persistent ITP; aspirin and hydroxycarbamide in essential thrombocythaemia; haematology referral criteria. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

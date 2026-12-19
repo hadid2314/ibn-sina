@@ -181,11 +181,11 @@ export const minorTrauma: TopicPage = {
         claims: ["MSP-MNT-020"],
       },
       { test: "Apply a validated decision rule (for example Ottawa ankle or knee rules) to decide on radiographs", shows: "Who can safely avoid an X-ray.", node: "tender", claims: ["MSP-MNT-020"] },
-      { test: "Plain radiographs in two planes when indicated", shows: "Fracture, dislocation or radio-opaque foreign body.", node: "xray", claims: ["MSP-MNT-020"] },
+      { test: "Plain radiographs in two planes when indicated", shows: "Fracture, dislocation or radio-opaque foreign body.", node: "xray", claims: ["MSP-MNT-001", "MSP-MNT-020"] },
     ],
     confirmatory: [
       { test: "MRI, CT or repeat radiographs for suspected occult fracture (for example scaphoid)", shows: "Fracture not visible on the first films.", node: "fracture", claims: ["MSP-MNT-020"] },
-      { test: "Wound exploration under good light and anaesthesia; ultrasound for non-opaque foreign bodies", shows: "Tendon, nerve or joint involvement; retained material.", node: "wound", claims: ["MSP-MNT-020"] },
+      { test: "Wound exploration under good light and anaesthesia; ultrasound for non-opaque foreign bodies", shows: "Tendon, nerve or joint involvement; retained material.", node: "wound", claims: ["MSP-MNT-002", "MSP-MNT-020"] },
     ],
     definitive: [
       { test: "Compartment pressure measurement when the diagnosis is uncertain; skeletal survey and safeguarding assessment for suspected abuse; bone density assessment after a fragility fracture", shows: "Compartment syndrome; occult injuries; osteoporosis.", node: "comp", claims: ["MSP-MNT-020"] },
@@ -197,8 +197,8 @@ export const minorTrauma: TopicPage = {
       { action: "Suspected compartment syndrome: remove tight casts and dressings, keep the limb at heart level, urgent orthopaedic review for fasciotomy", claims: ["MSP-MNT-020"] },
     ],
     firstLine: [
-      { action: "Sprains: protection, rest, ice, compression and elevation early, then graded mobilisation", claims: ["MSP-MNT-020"] },
-      { action: "Wounds: irrigate, explore, remove foreign material and close appropriately (sutures, adhesive strips or glue); check tetanus status; antibiotics for bites and contaminated wounds", claims: ["MSP-MNT-020"] },
+      { action: "Sprains: protection, rest, ice, compression and elevation early, then graded mobilisation", claims: ["MSP-MNT-001", "MSP-MNT-020"] },
+      { action: "Wounds: irrigate, explore, remove foreign material and close appropriately (sutures, adhesive strips or glue); check tetanus status; antibiotics for bites and contaminated wounds", claims: ["MSP-MNT-002", "MSP-MNT-020"] },
       { action: "Suspected scaphoid fracture with normal films: immobilise and arrange further imaging or fracture clinic review", claims: ["MSP-MNT-020"] },
     ],
     definitive: [
@@ -315,9 +315,11 @@ export const minorTrauma: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksLacerations, S.cksSprains, S.ukGuidance, S.textbook],
   claims: [
     { id: "MSP-MNT-010", text: "Tissue tolerance and failure patterns in low-energy injury; common fractures, sprains, dislocations and wounds; scaphoid blood supply and avascular necrosis; fragility fractures and non-accidental injury patterns; neurovascular and tendon injury; compartment syndrome and wound infection; derivation of clinical decision rules. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "MSP-MNT-001", text: "NICE CKS Sprains and strains (revised June 2025): a sprain stretches or tears a ligament (commonly ankle, knee, wrist, thumb); a strain affects muscle fibres or tendons (commonly foot, thigh, back). Complications are commoner after severe injuries: chronic instability, pain and swelling, re-injury and post-traumatic osteoarthritis after sprains; atrophy, fibrosis and compartment syndrome after strains. Assess mechanism and timing, previous injury, deformity suggesting fracture or dislocation, instability, weight-bearing, gait and neurovascular status; consider X-ray for associated injury or suspected fracture. Refer to the emergency department for suspected fracture, dislocation, neurovascular compromise, penetrating wound or serious complication. Advise analgesia, initial protection, rest, ice, compression and elevation, and safe return to activity; review after 5 to 7 days; physiotherapy if not improving as expected; orthopaedics if recovery is slow, symptoms worsen or are out of proportion to the injury.", source: "nice-cks-sprains-strains", locator: "CKS Sprains and strains: Summary", review: "unreviewed" },
+    { id: "MSP-MNT-002", text: "NICE CKS Lacerations (revised December 2022): infection is the commonest complication; risk is high with soil, faecal, body fluid or pus contamination, diabetes, older age, jagged margins or length over 5 cm. Assess the time and cause, history, allergies and tetanus vaccine history, the wound, deeper structures and infection. Clean, close and dress low-risk wounds; clean and dress infected or high-risk wounds and close after 2 to 5 days if not infected. Consider antibiotics (swab first if infected) and tetanus prophylaxis for susceptible wounds. Admit for severe infection or tetanus. Refer to A&E for possible vascular, nerve, tendon or bone damage, facial wounds crossing lip, nose or ear margins, infected palm wounds, cellulitis over a joint, significant contamination, possible retained foreign body (including all glass injuries), complex or gaping wounds, tissue loss, unsuitability for local anaesthetic, or high-risk tetanus-prone wounds.", source: "nice-cks-lacerations", locator: "CKS Lacerations: Summary", review: "unreviewed" },
     { id: "MSP-MNT-020", text: "Systematic examination with neurovascular documentation; Ottawa-type decision rules for radiographs; two-view radiographs; further imaging for occult fracture; wound exploration and imaging for foreign bodies; compartment pressure measurement, skeletal survey and bone density assessment; analgesia, splinting and reduction; compartment syndrome first aid and fasciotomy; sprain care; wound irrigation, closure, tetanus status and antibiotics for bites; scaphoid immobilisation; fracture clinic; falls and osteoporosis assessment; specialist and safeguarding referral. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

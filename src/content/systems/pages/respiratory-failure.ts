@@ -175,12 +175,12 @@ export const respiratoryFailure: TopicPage = {
           student: "Read in order: PaO2 for failure, PaCO2 for type, pH for acuteness, bicarbonate for chronic compensation. Oximetry cannot detect hypercapnia.",
         },
         node: "hypox",
-        claims: ["RESP-RF-020"],
+        claims: ["RESP-RF-001", "RESP-RF-020"],
       },
       { test: "Chest radiograph, ECG, FBC, urea and electrolytes, CRP", shows: "The cause (consolidation, oedema, pneumothorax, hyperinflation), right heart strain, infection and polycythaemia.", node: "cause", claims: ["RESP-RF-020"] },
     ],
     confirmatory: [
-      { test: "Repeat arterial blood gas 30 to 60 minutes after starting or changing oxygen, and after any deterioration", shows: "Whether oxygen is adequate and whether carbon dioxide is rising.", node: "hypercap", claims: ["RESP-RF-020"] },
+      { test: "Repeat arterial blood gas 30 to 60 minutes after starting or changing oxygen, and after any deterioration", shows: "Whether oxygen is adequate and whether carbon dioxide is rising.", node: "hypercap", claims: ["RESP-RF-001", "RESP-RF-020"] },
       { test: "Alveolar-arterial oxygen gradient", shows: "Normal in pure hypoventilation; widened when the lungs themselves are diseased.", node: "vq", claims: ["RESP-RF-010"] },
     ],
     definitive: [
@@ -197,7 +197,7 @@ export const respiratoryFailure: TopicPage = {
       { action: "Sit upright, clear secretions with physiotherapy, write a target saturation on the drug chart", claims: ["RESP-RF-020"] },
     ],
     definitive: [
-      { action: "Acute hypercapnic failure in COPD with pH below 7.35 and PaCO2 above 6.5 kPa persisting after an hour of optimal treatment and controlled oxygen: non-invasive ventilation", claims: ["RESP-RF-020"] },
+      { action: "Acute hypercapnic failure in COPD with pH below 7.35 and PaCO2 above 6.5 kPa persisting after an hour of optimal treatment and controlled oxygen: non-invasive ventilation", claims: ["RESP-RF-001", "RESP-RF-020"] },
       { action: "Type 1 failure not correcting with a mask: continuous positive airway pressure (for example in cardiogenic pulmonary oedema) or high-flow nasal oxygen, under senior supervision", claims: ["RESP-RF-020"] },
     ],
     escalation: [
@@ -312,9 +312,10 @@ export const respiratoryFailure: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng115, S.ukGuidance, S.textbook],
   claims: [
     { id: "RESP-RF-010", text: "Definitions of type 1 and type 2 respiratory failure, mechanisms of hypoxaemia, the differing effect of ventilation-perfusion mismatch on oxygen and carbon dioxide, alveolar hypoventilation, clinical features of hypoxia and hypercapnia, renal compensation, the alveolar-arterial gradient, consequences of chronic hypoxia, and mechanisms of oxygen-induced hypercapnia. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "RESP-RF-001", text: "Exacerbations: hospital investigations (chest X-ray, arterial gases with inspired oxygen, ECG, FBC, U&E, theophylline level, sputum culture if purulent, blood cultures if febrile); nebuliser or hand-held inhaler, driven by air if hypercapnic or acidotic; oral corticosteroid for all admitted and for community exacerbations limiting daily activity, as prednisolone 30 mg daily for 5 days; oxygen to an individualised target; NIV as treatment of choice for persistent hypercapnic failure despite optimal therapy; doxapram only when NIV unavailable or inappropriate; spirometry before discharge.", source: "nice-ng115", locator: "Recommendations 1.3.3, 1.3.8, 1.3.11, 1.3.13, 1.3.14, 1.3.16, 1.3.25, 1.3.27, 1.3.29 to 1.3.32, 1.3.41", review: "unreviewed" },
     { id: "RESP-RF-020", text: "Arterial blood gas interpretation and repeat sampling after changes in oxygen; target saturations of 94 to 98% and 88 to 92%; controlled oxygen by Venturi mask; treating the cause; criteria for non-invasive ventilation in COPD; continuous positive airway pressure and high-flow oxygen for type 1 failure; escalation to invasive ventilation with a ceiling of care; criteria and duration for long-term oxygen therapy. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

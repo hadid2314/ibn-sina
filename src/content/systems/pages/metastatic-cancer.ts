@@ -164,7 +164,7 @@ export const metastaticCancer: TopicPage = {
     ],
     confirmatory: [
       { test: "Staging CT of chest, abdomen and pelvis; MRI of brain or bone scan where indicated", shows: "Extent and pattern of spread, which guide treatment.", node: "tests", claims: ["GM-MET-020"] },
-      { test: "Urgent whole-spine MRI if cord compression is suspected", shows: "Level and cause of compression; should not wait for symptoms to progress.", node: "emergency", claims: ["GM-MET-020"] },
+      { test: "Urgent whole-spine MRI if cord compression is suspected", shows: "Level and cause of compression; should not wait for symptoms to progress.", node: "emergency", claims: ["GM-MET-001", "GM-MET-020"] },
       { test: "Tumour markers (for example PSA, CA 125, AFP, hCG) in context", shows: "Support a likely primary and track response; not diagnostic alone.", node: "tests", claims: ["GM-MET-020"] },
     ],
     definitive: [
@@ -173,7 +173,7 @@ export const metastaticCancer: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Suspected cord compression: high-dose dexamethasone, analgesia, urgent whole-spine MRI and same-day oncology input for radiotherapy or surgery", claims: ["GM-MET-020"] },
+      { action: "Suspected cord compression: high-dose dexamethasone, analgesia, urgent whole-spine MRI and same-day oncology input for radiotherapy or surgery", claims: ["GM-MET-001", "GM-MET-020"] },
       { action: "Hypercalcaemia: intravenous fluids, then an intravenous bisphosphonate; SVCO: steroids and urgent stenting or radiotherapy; neutropenic sepsis: broad-spectrum antibiotics within 1 hour", claims: ["GM-MET-020"] },
     ],
     firstLine: [
@@ -181,7 +181,7 @@ export const metastaticCancer: TopicPage = {
       { action: "Systemic therapy matched to tumour biology: chemotherapy, hormonal therapy, targeted therapy or immunotherapy", claims: ["GM-MET-020"] },
     ],
     definitive: [
-      { action: "Local treatment for selected deposits: palliative radiotherapy for painful bone metastases, fixation of impending fractures, resection or ablation of limited liver or lung metastases", claims: ["GM-MET-020"] },
+      { action: "Local treatment for selected deposits: palliative radiotherapy for painful bone metastases, fixation of impending fractures, resection or ablation of limited liver or lung metastases", claims: ["GM-MET-002", "GM-MET-020"] },
       { action: "Bone-protecting agents (bisphosphonate or denosumab) to reduce skeletal events", claims: ["GM-MET-020"] },
     ],
     escalation: [
@@ -294,9 +294,11 @@ export const metastaticCancer: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng122, S.ng234, S.ukGuidance, S.textbook],
   claims: [
     { id: "GM-MET-010", text: "Biology of metastasis: loss of adhesion and invasion, lymphatic, haematogenous and transcoelomic spread, venous drainage and the seed and soil concept, dormancy and angiogenesis, typical primary sites for bone, liver, lung and brain metastases, lytic versus sclerotic deposits, hypercalcaemia mechanisms, cachexia and thrombosis, myeloma as a differential, and research on pre-metastatic niches. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "GM-MET-001", text: "NICE NG234: with known cancer and neurological symptoms or signs of compression, contact the MSCC coordinator immediately and treat as an oncological emergency; seek advice within 24 hours for pain suggesting spinal metastases; without known cancer, arrange urgent oncology assessment. Immobilise without delay if pain or neurology suggests instability. MRI of the whole spine as soon as possible and always within 24 hours for suspected compression, within 1 week for suspected metastases without compression; CT if MRI is contraindicated; no MRI solely to detect early compression. Dexamethasone 16 mg orally as soon as possible, then 16 mg daily awaiting definitive treatment, stopped if compression is ruled out and tapered after treatment; seek haematology advice before steroids if lymphoma or myeloma is suspected and there is no neurology; no routine steroids without neurological symptoms. Urgent radiotherapy within 24 hours for people unsuitable for surgery (single 8 Gy fraction), unless complete paraplegia for 2 weeks or more with pain controlled or a poor prognosis.", source: "nice-ng234", locator: "Recommendations 1.3.2, 1.3.3, 1.3.5, 1.4.1, 1.4.3, 1.5.2, 1.5.3, 1.5.5 to 1.5.7, 1.8.1, 1.8.2, 1.8.4, 1.8.6, 1.8.7, 1.10.4, 1.10.5", review: "unreviewed" },
+    { id: "GM-MET-002", text: "NICE NG122: contrast-enhanced CT of the chest, liver, adrenals and lower neck before any biopsy; PET-CT for everyone who could have treatment with curative intent; EBUS-TBNA for paratracheal and peribronchial lesions, sampling enlarged nodes (10 mm or more short axis) in preference to the primary when nodal stage affects treatment; samples adequate for subtyping and molecular markers; spirometry and transfer factor before curative treatment; all cases discussed at the lung cancer MDT, with a lung cancer nurse specialist. Advise stopping smoking as soon as cancer is suspected, without delaying surgery. Lobectomy (open or thoracoscopic) with hilar and mediastinal node sampling for fit people with NSCLC; SABR or sublobar resection for stage 1 to 2a when lobectomy is declined or contraindicated; consider chemoradiotherapy for stage 2 or 3 not suitable for surgery. Limited-stage SCLC: 4 to 6 cycles of cisplatin-based chemotherapy with concurrent twice-daily thoracic radiotherapy if fit, and prophylactic cranial irradiation; extensive-stage: platinum-based chemotherapy up to 6 cycles. Palliation: radiotherapy, pleural drainage and talc pleurodesis, opioids for cough, chemotherapy and radiotherapy or stenting for superior vena cava obstruction, dexamethasone for symptomatic brain metastases, single-fraction radiotherapy for painful bone metastases.", source: "nice-ng122", locator: "Recommendations 1.2.2, 1.2.4, 1.2.8, 1.2.11, 1.2.14, 1.2.17, 1.2.31, 1.2.32, 1.2.34, 1.3.2, 1.3.3, 1.4.9, 1.5.1, 1.5.3, 1.5.5, 1.6.16, 1.10.1, 1.10.2, 1.10.5, 1.11.1, 1.11.2, 1.13.1, 1.15.1, 1.15.2, 1.15.5, 1.15.7, 1.15.8, 1.16.1, 1.17.1", review: "unreviewed" },
     { id: "GM-MET-020", text: "Initial bloods including calcium and liver function, chest X-ray, staging CT with targeted MRI or bone scan, urgent whole-spine MRI and high-dose dexamethasone for suspected spinal cord compression, tumour markers as supportive only, biopsy of the most accessible lesion with molecular testing; hypercalcaemia treated with intravenous fluids then bisphosphonate; SVCO steroids and stenting or radiotherapy; antibiotics within 1 hour in neutropenic sepsis; MDT planning, systemic and local therapies, bone-protecting agents and early palliative care. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

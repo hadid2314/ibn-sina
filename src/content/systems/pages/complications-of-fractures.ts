@@ -162,7 +162,7 @@ export const complicationsOfFractures: TopicPage = {
           student: "Pain out of proportion, pain on passive stretch and a tense compartment justify fasciotomy without measurement.",
         },
         node: "pain",
-        claims: ["MSK-FXC-020"],
+        claims: ["MSK-FXC-001", "MSK-FXC-020"],
       },
       { test: "Creatine kinase, renal function, urine for myoglobin", shows: "Muscle breakdown and acute kidney injury.", node: "compartment", claims: ["MSK-FXC-020"] },
     ],
@@ -190,7 +190,7 @@ export const complicationsOfFractures: TopicPage = {
       { action: "Avascular necrosis: fixation with graft before collapse, or joint replacement or fusion after collapse; displaced intracapsular hip fractures are often replaced rather than fixed for this reason", claims: ["MSK-FXC-020"] },
     ],
     escalation: [
-      { action: "Infected non-union or deep infection: multidisciplinary bone infection team, staged debridement and prolonged targeted antibiotics", claims: ["MSK-FXC-020"] },
+      { action: "Infected non-union or deep infection: multidisciplinary bone infection team, staged debridement and prolonged targeted antibiotics", claims: ["MSK-FXC-001", "MSK-FXC-020"] },
       { action: "Complex regional pain syndrome: early recognition, analgesia, physiotherapy and specialist pain input", claims: ["MSK-FXC-020"] },
     ],
   },
@@ -301,9 +301,10 @@ export const complicationsOfFractures: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng37, S.ukGuidance, S.textbook],
   claims: [
     { id: "MSK-FXC-010", text: "Classification of fracture complications by time; compartment physiology and why pulses persist; clinical features of compartment syndrome; Volkmann contracture and rhabdomyolysis; requirements for union; hypertrophic and atrophic non-union; malunion; retrograde blood supply and avascular necrosis of the scaphoid, femoral head and talus; fat embolism syndrome; venous thromboembolism; complex regional pain syndrome; debate on compartment pressure monitoring. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "MSK-FXC-001", text: "NICE NG37 (complex fractures): pelvic binder if bleeding from a pelvic fracture is suspected after high-energy trauma, removed within 24 hours; open fractures: no irrigation of long-bone, hindfoot or midfoot wounds before excision, a saline-soaked dressing under an occlusive layer, intravenous antibiotics as soon as possible (preferably within 1 hour of injury), photographs, and wound excision immediately if highly contaminated, within 12 hours for high-energy injuries and within 24 hours otherwise, with fixation and cover by a combined orthoplastic team; diagnose vascular injury on hard signs (no pulse, ongoing bleeding, expanding haematoma) and do not rely on capillary return or Doppler; explore immediately if hard signs persist after realignment; watch for compartment syndrome for 48 hours after tibial fracture or fixation; document neurovascular status in both limbs.", source: "nice-ng37", locator: "Recommendations 1.1.7-1.1.12, 1.2.1-1.2.33, 1.3.3-1.3.7", review: "unreviewed" },
     { id: "MSK-FXC-020", text: "Compartment syndrome is a clinical diagnosis; release casts and dressings to skin, keep the limb at heart level, urgent fasciotomy; pressure measurement when the patient cannot be assessed; creatine kinase and renal function; prevention with careful casting, observations and venous thromboembolism prophylaxis; supportive care for fat embolism and early long-bone stabilisation; revision fixation for hypertrophic and grafting for atrophic non-union; osteotomy for malunion; MRI for early avascular necrosis; fixation or arthroplasty; specialist management of infected non-union and complex regional pain syndrome. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

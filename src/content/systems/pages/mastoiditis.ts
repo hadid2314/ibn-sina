@@ -187,7 +187,7 @@ export const mastoiditis: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Emergency same-day admission under ENT (with paediatrics for a child); assess for sepsis and intracranial complications", claims: ["ENT-MAS-020"] },
+      { action: "Emergency same-day admission under ENT (with paediatrics for a child); assess for sepsis and intracranial complications", claims: ["ENT-MAS-001", "ENT-MAS-020"] },
       { action: "Intravenous broad-spectrum antibiotics according to local policy, started promptly; analgesia, antipyretic and fluids", claims: ["ENT-MAS-020"] },
     ],
     firstLine: [
@@ -310,9 +310,10 @@ export const mastoiditis: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng91, S.ukGuidance, S.textbook],
   claims: [
     { id: "ENT-MAS-010", text: "Anatomy of the mastoid air cells and their relations; spread from acute otitis media, aditus obstruction, coalescent osteitis and routes of extracranial and intracranial spread; typical organisms; clinical features and differential diagnosis including otitis externa; association with cholesteatoma; masked mastoiditis; observational evidence on antibiotic prescribing for otitis media and mastoiditis risk. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "ENT-MAS-001", text: "NG91: acute otitis media is self-limiting (about 3 days, up to 1 week); regular paracetamol or ibuprofen; consider phenazone with lidocaine eardrops if no immediate antibiotic and no perforation or discharge. Most children: no antibiotic or back-up prescription (use if no improvement in 3 days). Otorrhoea, or under 2 with bilateral infection: consider no, back-up or immediate antibiotic. Systemically very unwell or high risk: immediate antibiotic; refer to hospital for severe systemic infection or complications such as mastoiditis. Amoxicillin 5 to 7 days first choice; clarithromycin if allergic (erythromycin in pregnancy). Decongestants and antihistamines do not help.", source: "nice-ng91", locator: "Recommendations 1.1.3 to 1.1.14, 1.2.1 (table 1)", review: "unreviewed" },
     { id: "ENT-MAS-020", text: "Clinical diagnosis; blood tests and cultures; contrast CT for suspected complications or no improvement after about 24 to 48 hours; MRI for intracranial or venous complications; emergency admission under ENT with intravenous broad-spectrum antibiotics; myringotomy with or without grommet; abscess drainage and cortical mastoidectomy; neurosurgical involvement for intracranial spread; follow-up hearing assessment. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

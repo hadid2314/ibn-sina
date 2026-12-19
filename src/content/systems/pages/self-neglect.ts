@@ -190,7 +190,7 @@ export const selfNeglect: TopicPage = {
     ],
     firstLine: [
       { action: "Assess capacity for each decision; if capacity is lacking, act in the person's best interests in the least restrictive way, consulting family", claims: ["PSP-SNG-020"] },
-      { action: "Raise an adult safeguarding concern with the local authority when the person is at risk and cannot protect themselves", claims: ["PSP-SNG-020"] },
+      { action: "Raise an adult safeguarding concern with the local authority when the person is at risk and cannot protect themselves", claims: ["PSP-SNG-001", "PSP-SNG-020"] },
     ],
     definitive: [
       { action: "Treat the cause: depression, psychosis, dementia, physical illness, alcohol or drug misuse", claims: ["PSP-SNG-020"] },
@@ -306,9 +306,10 @@ export const selfNeglect: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksSafeAdultsCH, S.ukGuidance, S.textbook],
   claims: [
     { id: "PSP-SNG-010", text: "Components of self-care and how depression, psychosis, dementia, delirium, frontal impairment, physical illness, substance misuse, bereavement, isolation and hoarding lead to self-neglect; its signs and complications; loss of insight in frontal dementia and psychosis. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "PSP-SNG-001", text: "The local authority is the lead agency for adult safeguarding and should be notified whenever abuse or neglect is suspected. Abuse may be physical, sexual, psychological, financial or material, discriminatory, domestic, neglect or omission, or organisational. If the person is in immediate danger, call 999, give medical care and stay with them; if a crime is suspected and the person cannot or will not report it (for example through coercion or lack of capacity), report it to the police yourself. Suspected individual abuse: once safe, gather information and report to a senior colleague and the safeguarding lead as soon as practical. Suspected organisational abuse: make a safeguarding referral to the local authority.", source: "nice-cks-safeguarding-adults-in-care-homes", locator: "Summary (care home setting)", review: "unreviewed" },
     { id: "PSP-SNG-020", text: "History with collateral, mental state examination, cognitive screen, physical examination; bloods and urinalysis for reversible causes; decision-specific mental capacity assessment and best-interests decisions; adult safeguarding referral, with self-neglect recognised as a safeguarding category in England; treating physical danger and admission when unsafe; suicide risk assessment; treating the underlying cause; care packages, occupational therapy and fire safety referral; community mental health and Mental Health Act assessment routes. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

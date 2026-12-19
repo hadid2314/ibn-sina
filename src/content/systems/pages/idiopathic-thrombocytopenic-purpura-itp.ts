@@ -151,9 +151,9 @@ export const idiopathicThrombocytopenicPurpuraItp: TopicPage = {
           student: "Confirms true, isolated thrombocytopenia and excludes clumping, blasts and red cell fragments. This is the key test.",
         },
         node: "count",
-        claims: ["HAEM-ITP-020"],
+        claims: ["HAEM-ITP-001", "HAEM-ITP-020"],
       },
-      { test: "History and examination for other causes: medicines, alcohol, infection, pregnancy, autoimmune features, lymph nodes, liver and spleen", shows: "ITP is diagnosed by excluding other explanations.", node: "trigger", claims: ["HAEM-ITP-020"] },
+      { test: "History and examination for other causes: medicines, alcohol, infection, pregnancy, autoimmune features, lymph nodes, liver and spleen", shows: "ITP is diagnosed by excluding other explanations.", node: "trigger", claims: ["HAEM-ITP-001", "HAEM-ITP-020"] },
     ],
     confirmatory: [
       { test: "In adults: HIV and hepatitis C serology; clotting screen, liver function and other tests as the history suggests", shows: "Treatable secondary causes.", node: "trigger", claims: ["HAEM-ITP-020"] },
@@ -286,9 +286,10 @@ export const idiopathicThrombocytopenicPurpuraItp: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksBruising, S.ukGuidance, S.textbook],
   claims: [
     { id: "HAEM-ITP-010", text: "Platelet production and lifespan, autoantibodies to platelet glycoproteins, splenic clearance, impaired megakaryocyte production, the isolated thrombocytopenia with a normal film, the pattern of skin and mucosal bleeding, differences between childhood and adult disease, secondary causes, differential diagnosis including leukaemia and IgA vasculitis, and why the count predicts bleeding poorly. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "HAEM-ITP-001", text: "Causes of easy bruising: trauma (accidental or non-accidental), vascular fragility, platelet disorders (ITP, aplastic anaemia, haematological malignancy), coagulation disorders (haemophilia, von Willebrand disease, vitamin K deficiency) and drugs (corticosteroids, antiplatelets, anticoagulants, NSAIDs); a bleeding disorder does not exclude non-accidental injury. Ask about trauma, mucocutaneous or prolonged bleeding, medicines, alcohol and family history; judge the pattern against age, mobility and explanation. Adults: FBC and film, coagulation screen, liver, renal and thyroid function; children: FBC, film and coagulation screen. Normal results do not exclude mild disorders. Emergency department for significant or progressive bleeding; immediate referral to social care or police for suspected abuse; immediate assessment for leukaemia in children with unexplained petechiae, hepatosplenomegaly or a suggestive FBC, and in adults with a suggestive FBC; periorbital bruising with an abdominal mass or organomegaly in a child: assessment within 48 hours for neuroblastoma. Refer to haematology for thrombocytopenia, an abnormal coagulation screen, or a suspected disorder despite normal results.", source: "nice-cks-bruising", locator: "Summary", review: "unreviewed" },
     { id: "HAEM-ITP-020", text: "Blood count and film as the key test, exclusion of other causes, HIV and hepatitis C testing in adults, marrow examination only for atypical features, watchful waiting in children with skin bleeding only, treatment of adults with bleeding or a count commonly taken as below 30 x 10^9/L, corticosteroid first line, intravenous immunoglobulin for a rapid rise, thrombopoietin receptor agonists, rituximab and splenectomy later, platelet transfusion only for life-threatening bleeding, and avoidance of NSAIDs and intramuscular injections. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

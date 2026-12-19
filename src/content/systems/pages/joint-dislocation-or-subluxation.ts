@@ -146,7 +146,7 @@ export const jointDislocationOrSubluxation: TopicPage = {
           student: "Test axillary nerve sensation at the shoulder, sciatic and peroneal function at the hip and knee, and distal pulses.",
         },
         node: "nv",
-        claims: ["MSK-DISL-020"],
+        claims: ["MSK-DISL-001", "MSK-DISL-020"],
       },
       { test: "X-ray in two planes before reduction", shows: "Direction of dislocation and associated fracture; reduce first only if the limb is threatened and X-ray would delay it.", node: "xray", claims: ["MSK-DISL-020"] },
     ],
@@ -171,7 +171,7 @@ export const jointDislocationOrSubluxation: TopicPage = {
       { action: "Recurrent shoulder instability, or first dislocation in a young contact athlete: consider surgical stabilisation", claims: ["MSK-DISL-020"] },
     ],
     escalation: [
-      { action: "Knee dislocation or any pulse deficit: vascular surgery input; ligament reconstruction later", claims: ["MSK-DISL-020"] },
+      { action: "Knee dislocation or any pulse deficit: vascular surgery input; ligament reconstruction later", claims: ["MSK-DISL-001", "MSK-DISL-020"] },
       { action: "Dislocated hip replacement: orthopaedic review for cause (component position, soft tissue) and possible revision", claims: ["MSK-DISL-020"] },
     ],
   },
@@ -281,9 +281,10 @@ export const jointDislocationOrSubluxation: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng37, S.ukGuidance, S.textbook],
   claims: [
     { id: "MSK-DISL-010", text: "Joint stability from bone, capsule, ligament and muscle; definitions of dislocation and subluxation; mechanisms and directions at the shoulder, elbow, patella, hip and knee; Bankart and Hill-Sachs lesions; associated nerve and artery injuries; avascular necrosis after hip dislocation; posterior shoulder dislocation after seizures and electric shock; recurrence in young patients and the debate on early stabilisation. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "MSK-DISL-001", text: "NICE NG37 (complex fractures): pelvic binder if bleeding from a pelvic fracture is suspected after high-energy trauma, removed within 24 hours; open fractures: no irrigation of long-bone, hindfoot or midfoot wounds before excision, a saline-soaked dressing under an occlusive layer, intravenous antibiotics as soon as possible (preferably within 1 hour of injury), photographs, and wound excision immediately if highly contaminated, within 12 hours for high-energy injuries and within 24 hours otherwise, with fixation and cover by a combined orthoplastic team; diagnose vascular injury on hard signs (no pulse, ongoing bleeding, expanding haematoma) and do not rely on capillary return or Doppler; explore immediately if hard signs persist after realignment; watch for compartment syndrome for 48 hours after tibial fracture or fixation; document neurovascular status in both limbs.", source: "nice-ng37", locator: "Recommendations 1.1.7-1.1.12, 1.2.1-1.2.33, 1.3.3-1.3.7", review: "unreviewed" },
     { id: "MSK-DISL-020", text: "Neurovascular examination before and after reduction; two-view X-ray before reduction unless the limb is threatened, and after; prompt reduction under analgesia and sedation or anaesthesia; urgent reduction of native hip dislocation; immobilisation and physiotherapy; open reduction when irreducible or open; ABPI and CT angiography after knee dislocation with vascular input; MRI and surgical stabilisation for recurrent instability; review of dislocated hip replacement. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

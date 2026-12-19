@@ -153,7 +153,7 @@ export const pancytopenia: TopicPage = {
           student: "The film is the most important first test: blasts, dysplasia, megaloblastic change or a leucoerythroblastic picture direct everything that follows.",
         },
         node: "counts",
-        claims: ["HAEM-PAN-020"],
+        claims: ["HAEM-PAN-001", "HAEM-PAN-020"],
       },
       { test: "B12, folate, ferritin, liver and renal function, lactate dehydrogenase, coagulation screen", shows: "Reversible deficiency, liver disease, cell turnover and coagulopathy.", node: "cause", claims: ["HAEM-PAN-020"] },
       { test: "HIV, hepatitis B and C serology; other virology and autoimmune screen as indicated; medication review", shows: "Infective, autoimmune and drug causes.", node: "cause", claims: ["HAEM-PAN-020"] },
@@ -175,8 +175,8 @@ export const pancytopenia: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Fever or signs of sepsis with neutropenia: cultures and empirical intravenous broad-spectrum antibiotics within one hour", claims: ["HAEM-PAN-020"] },
-      { action: "Blasts on the film, severe cytopenias or bleeding: same-day haematology referral", claims: ["HAEM-PAN-020"] },
+      { action: "Fever or signs of sepsis with neutropenia: cultures and empirical intravenous broad-spectrum antibiotics within one hour", claims: ["HAEM-PAN-002", "HAEM-PAN-020"] },
+      { action: "Blasts on the film, severe cytopenias or bleeding: same-day haematology referral", claims: ["HAEM-PAN-001", "HAEM-PAN-020"] },
       { action: "Active bleeding with thrombocytopenia: platelet transfusion and correction of coagulopathy", claims: ["HAEM-PAN-020"] },
     ],
     firstLine: [
@@ -296,9 +296,11 @@ export const pancytopenia: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cg151, S.ng12, S.ukGuidance, S.textbook],
   claims: [
     { id: "HAEM-PAN-010", text: "Haematopoiesis and blood cell lifespans; causes of pancytopenia by mechanism (aplasia, infiltration, ineffective haematopoiesis, peripheral destruction and hypersplenism); film and marrow findings in each; clinical consequences of anaemia, neutropenia and thrombocytopenia; the autoimmune model of acquired aplastic anaemia and its overlap with PNH. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "HAEM-PAN-001", text: "NICE NG12 (updated April 2026): in adults with pallor, persistent fatigue, unexplained fever, unexplained persistent or recurrent infection, generalised lymphadenopathy, unexplained bruising, bleeding or petechiae, or hepatosplenomegaly, consider a very urgent (within 48 hours) full blood count. Refer children and young people for immediate specialist assessment if they have unexplained petechiae or hepatosplenomegaly, and offer a very urgent full blood count for pallor, persistent fatigue, unexplained fever, persistent infection, generalised lymphadenopathy, persistent or unexplained bone pain, or unexplained bruising or bleeding.", source: "nice-ng12", locator: "Recommendations 1.10.1 to 1.10.3", review: "unreviewed" },
+    { id: "HAEM-PAN-002", text: "NICE CG151: suspect neutropenic sepsis in anyone having anticancer treatment who becomes unwell and refer immediately. Treat it as an acute medical emergency and offer empirical antibiotics immediately: piperacillin with tazobactam monotherapy, with no aminoglycoside and no empirical glycopeptide (even with a central line) unless there are specific indications, and do not remove the central line as part of initial management. Initial assessment: history, examination, full blood count, kidney and liver function with albumin, CRP, lactate and blood culture (plus a peripheral culture if there is a central line, and urinalysis in children under 5); no chest X-ray unless clinically indicated. Confirm the diagnosis when neutrophils are 0.5 x 10^9/L or lower with a temperature above 38 °C or other signs of sepsis. Assess risk within 24 hours with a validated score and consider outpatient antibiotics for low-risk patients. Offer adults expected to become significantly neutropenic on chemotherapy fluoroquinolone prophylaxis (ciprofloxacin is the licensed option; see MHRA fluoroquinolone warnings); do not routinely offer G-CSF for prevention. Give everyone on anticancer treatment written and oral information and 24-hour contact details.", source: "nice-cg151", locator: "Recommendations 1.1 to 1.5", review: "unreviewed" },
     { id: "HAEM-PAN-020", text: "Urgent blood film and reticulocyte count; haematinics, liver function, virology and autoimmune screen; bone marrow aspirate and trephine; PNH flow cytometry and abdominal ultrasound; same-day haematology referral for blasts, severe cytopenias or bleeding; empirical intravenous antibiotics within one hour for neutropenic fever; transfusion support; B12 and folate replacement; allogeneic transplant or antithymocyte globulin with ciclosporin for severe aplastic anaemia. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

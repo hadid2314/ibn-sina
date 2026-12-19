@@ -177,7 +177,7 @@ export const necrotisingFasciitis: TopicPage = {
   management: {
     immediate: [
       { action: "Treat as sepsis: oxygen if needed, intravenous access and fluids, cultures, lactate, urine output monitoring, and senior help early", claims: ["SK-NF-020"] },
-      { action: "Call the surgical team (general, plastic, orthopaedic or urology by site) at once on clinical suspicion; do not wait for imaging or results", claims: ["SK-NF-020"] },
+      { action: "Call the surgical team (general, plastic, orthopaedic or urology by site) at once on clinical suspicion; do not wait for imaging or results", claims: ["SK-NF-001", "SK-NF-020"] },
       { action: "Broad-spectrum intravenous antibiotics immediately according to local policy, covering streptococci, staphylococci, Gram-negatives and anaerobes, with clindamycin added to suppress toxin production", claims: ["SK-NF-020"] },
     ],
     firstLine: [
@@ -300,9 +300,10 @@ export const necrotisingFasciitis: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng141, S.ukGuidance, S.textbook],
   claims: [
     { id: "SK-NF-010", text: "Microbiological types and risk factors; spread along the fascial plane, toxin-mediated microvascular thrombosis and necrosis; early features (pain out of proportion, tenderness beyond erythema) and late features (dusky skin, haemorrhagic bullae, crepitus, anaesthesia); laboratory findings and the limits of laboratory risk scores; toxic shock; operative findings; Fournier gangrene. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "SK-NF-001", text: "NG141: exclude mimics (immunisation or bite reactions, venous insufficiency); consider a swab only if skin is broken with penetrating injury, water exposure or infection acquired abroad; consider marking the edge. Offer an antibiotic, orally unless unable or severely unwell; review IV by 48 hours. Adults: flucloxacillin 5 to 7 days; clarithromycin, doxycycline or (in pregnancy) erythromycin if allergic; near the eyes or nose co-amoxiclav 7 days. Manage predisposing conditions (diabetes, venous insufficiency, eczema, oedema). Reassess if worse, not improving in 2 to 3 days, systemically very unwell, disproportionate pain or spreading. Refer to hospital for orbital cellulitis, osteomyelitis, septic arthritis, necrotising fasciitis or sepsis. No routine prophylaxis; specialists may consider it after 2 or more treated episodes in 12 months.", source: "nice-ng141", locator: "Recommendations 1.1.1 to 1.1.14, 1.2.1 (table 1), 1.3.1, 1.3.2", review: "unreviewed" },
     { id: "SK-NF-020", text: "Clinical diagnosis with immediate surgical referral not delayed by imaging; sepsis resuscitation; broad-spectrum intravenous antibiotics by local policy with clindamycin; urgent and repeated surgical debridement; intensive care; intravenous immunoglobulin considered on specialist advice in streptococcal toxic shock; notification of invasive group A streptococcal infection; reconstruction and rehabilitation. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

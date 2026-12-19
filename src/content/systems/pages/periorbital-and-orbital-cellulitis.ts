@@ -191,7 +191,7 @@ export const periorbitalAndOrbitalCellulitis: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Suspected orbital cellulitis: emergency hospital admission, intravenous broad-spectrum antibiotics by local guideline without waiting for imaging, and urgent ophthalmology and ENT review", claims: ["EYE-POC-020"] },
+      { action: "Suspected orbital cellulitis: emergency hospital admission, intravenous broad-spectrum antibiotics by local guideline without waiting for imaging, and urgent ophthalmology and ENT review", claims: ["EYE-POC-001", "EYE-POC-020"] },
       { action: "Regular checks of acuity, colour vision and pupils while in hospital", claims: ["EYE-POC-020"] },
     ],
     firstLine: [
@@ -313,9 +313,10 @@ export const periorbitalAndOrbitalCellulitis: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng141, S.ukGuidance, S.textbook],
   claims: [
     { id: "EYE-POC-010", text: "Anatomy of the orbital septum, lamina papyracea and orbital venous drainage; sources and usual organisms of preseptal and orbital cellulitis; the orbit as a closed compartment; clinical features that separate orbital from preseptal disease; signs of optic nerve compromise; complications including subperiosteal and orbital abscess, cavernous sinus thrombosis and intracranial infection; differential diagnosis; factors associated with response of subperiosteal abscess to medical treatment. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "EYE-POC-001", text: "NG141: exclude mimics (immunisation or bite reactions, venous insufficiency); consider a swab only if skin is broken with penetrating injury, water exposure or infection acquired abroad; consider marking the edge. Offer an antibiotic, orally unless unable or severely unwell; review IV by 48 hours. Adults: flucloxacillin 5 to 7 days; clarithromycin, doxycycline or (in pregnancy) erythromycin if allergic; near the eyes or nose co-amoxiclav 7 days. Manage predisposing conditions (diabetes, venous insufficiency, eczema, oedema). Reassess if worse, not improving in 2 to 3 days, systemically very unwell, disproportionate pain or spreading. Refer to hospital for orbital cellulitis, osteomyelitis, septic arthritis, necrotising fasciitis or sepsis. No routine prophylaxis; specialists may consider it after 2 or more treated episodes in 12 months.", source: "nice-ng141", locator: "Recommendations 1.1.1 to 1.1.14, 1.2.1 (table 1), 1.3.1, 1.3.2", review: "unreviewed" },
     { id: "EYE-POC-020", text: "Examination of visual function and eye movements in every case; blood tests and cultures; contrast CT of orbits and sinuses for suspected orbital disease, an unexaminable eye or failure to improve; emergency admission, intravenous antibiotics and joint ophthalmology and ENT care for orbital cellulitis; oral antibiotics with early review for mild preseptal cellulitis in well adults and older children; hospital referral for young or unwell children; surgical drainage for abscess, optic nerve compromise or failure to improve. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

@@ -185,7 +185,7 @@ export const quinsyPeritonsillarAbscess: TopicPage = {
   management: {
     immediate: [
       { action: "Assess the airway first. Stridor or respiratory distress: sit upright, give oxygen, call senior anaesthetic and ENT help", claims: ["ENT-QPA-020"] },
-      { action: "Refer to ENT the same day; intravenous fluids and analgesia", claims: ["ENT-QPA-020"] },
+      { action: "Refer to ENT the same day; intravenous fluids and analgesia", claims: ["ENT-QPA-001", "ENT-QPA-020"] },
     ],
     firstLine: [
       { action: "Drain the pus: needle aspiration, or incision and drainage, under local anaesthetic", claims: ["ENT-QPA-020"] },
@@ -308,9 +308,10 @@ export const quinsyPeritonsillarAbscess: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng84, S.ukGuidance, S.textbook],
   claims: [
     { id: "ENT-QPA-010", text: "Anatomy of the tonsillar fossa, peritonsillar and parapharyngeal spaces; progression from tonsillitis through cellulitis to abscess and the Weber's gland hypothesis; polymicrobial flora; mechanism of trismus, uvular deviation, muffled voice and referred otalgia; complications including airway obstruction, deep neck space infection and Lemierre's syndrome; distinguishing features of epiglottitis and retropharyngeal abscess. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "ENT-QPA-001", text: "NG84: acute sore throat is self-limiting (about 1 week); use FeverPAIN or Centor. FeverPAIN 0 to 1 or Centor 0 to 2: no antibiotic. FeverPAIN 2 to 3: no antibiotic or back-up prescription (use if no improvement in 3 to 5 days). FeverPAIN 4 to 5 or Centor 3 to 4: immediate or back-up antibiotic. Systemically very unwell or high risk: immediate antibiotic. Refer to hospital for severe systemic infection or suppurative complications (quinsy, parapharyngeal or retropharyngeal abscess, Lemierre syndrome). Rapid strep A tests are not for routine use. Adults: phenoxymethylpenicillin 5 to 10 days; clarithromycin 5 days if allergic (erythromycin in pregnancy). Paracetamol or ibuprofen, fluids, medicated lozenges for some adults.", source: "nice-ng84", locator: "Recommendations 1.1.3 to 1.1.13, 1.2.1 to 1.2.3, 1.3.1 (table 1)", review: "unreviewed" },
     { id: "ENT-QPA-020", text: "Quinsy is a clinical diagnosis needing same-day ENT referral; blood tests and a glandular fever test are supportive; needle aspiration is diagnostic and therapeutic; drainage plus intravenous antibiotics covering streptococci and anaerobes, fluids, analgesia and sometimes a single corticosteroid dose; CT of the neck for suspected deep extension or failure to improve; airway precautions; tonsillectomy considered for recurrence; tumour considered in older adults or atypical cases. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

@@ -176,10 +176,10 @@ export const superiorVenaCavaObstruction: TopicPage = {
     ],
     firstLine: [
       { action: "Dexamethasone is commonly given, with gastric protection, although the evidence for benefit is limited; discuss timing with oncology if lymphoma is possible and no biopsy has been taken", claims: ["CV-SVC-020"] },
-      { action: "Endovascular stenting of the SVC for rapid symptom relief in malignant obstruction", claims: ["CV-SVC-020"] },
+      { action: "Endovascular stenting of the SVC for rapid symptom relief in malignant obstruction", claims: ["CV-SVC-001", "CV-SVC-020"] },
     ],
     definitive: [
-      { action: "Treat the cancer according to histology: chemotherapy for small cell lung cancer, lymphoma and germ cell tumours; radiotherapy, often with systemic treatment, for non-small cell lung cancer", claims: ["CV-SVC-020"] },
+      { action: "Treat the cancer according to histology: chemotherapy for small cell lung cancer, lymphoma and germ cell tumours; radiotherapy, often with systemic treatment, for non-small cell lung cancer", claims: ["CV-SVC-001", "CV-SVC-020"] },
       { action: "Thrombosis related to a line or device: anticoagulation, removal of the line where possible, and consideration of thrombolysis or stenting", claims: ["CV-SVC-020"] },
     ],
     escalation: [
@@ -292,9 +292,10 @@ export const superiorVenaCavaObstruction: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng122, S.ukGuidance, S.textbook],
   claims: [
     { id: "CV-SVC-010", text: "Anatomy of the superior vena cava and its collateral routes, malignant and benign causes, the effect of raised venous pressure on the head, neck and arms, posture dependence, fixed distended neck veins and Pemberton's sign, laryngeal and cerebral oedema, and the usual subacute time course. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "CV-SVC-001", text: "NICE NG122: contrast-enhanced CT of the chest, liver, adrenals and lower neck before any biopsy; PET-CT for everyone who could have treatment with curative intent; EBUS-TBNA for paratracheal and peribronchial lesions, sampling enlarged nodes (10 mm or more short axis) in preference to the primary when nodal stage affects treatment; samples adequate for subtyping and molecular markers; spirometry and transfer factor before curative treatment; all cases discussed at the lung cancer MDT, with a lung cancer nurse specialist. Advise stopping smoking as soon as cancer is suspected, without delaying surgery. Lobectomy (open or thoracoscopic) with hilar and mediastinal node sampling for fit people with NSCLC; SABR or sublobar resection for stage 1 to 2a when lobectomy is declined or contraindicated; consider chemoradiotherapy for stage 2 or 3 not suitable for surgery. Limited-stage SCLC: 4 to 6 cycles of cisplatin-based chemotherapy with concurrent twice-daily thoracic radiotherapy if fit, and prophylactic cranial irradiation; extensive-stage: platinum-based chemotherapy up to 6 cycles. Palliation: radiotherapy, pleural drainage and talc pleurodesis, opioids for cough, chemotherapy and radiotherapy or stenting for superior vena cava obstruction, dexamethasone for symptomatic brain metastases, single-fraction radiotherapy for painful bone metastases.", source: "nice-ng122", locator: "Recommendations 1.2.2, 1.2.4, 1.2.8, 1.2.11, 1.2.14, 1.2.17, 1.2.31, 1.2.32, 1.2.34, 1.3.2, 1.3.3, 1.4.9, 1.5.1, 1.5.3, 1.5.5, 1.6.16, 1.10.1, 1.10.2, 1.10.5, 1.11.1, 1.11.2, 1.13.1, 1.15.1, 1.15.2, 1.15.5, 1.15.7, 1.15.8, 1.16.1, 1.17.1", review: "unreviewed" },
     { id: "CV-SVC-020", text: "Assessment of airway and conscious level; chest X-ray and contrast-enhanced CT; tissue diagnosis before tumour-directed treatment in stable patients; upright posture and oxygen; dexamethasone in common use with limited evidence; endovascular stenting; chemotherapy or radiotherapy according to histology; anticoagulation and line removal for thrombosis; emergency treatment for stridor or reduced consciousness. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
