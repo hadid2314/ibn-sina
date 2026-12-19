@@ -187,7 +187,7 @@ export const thyroidNodules: TopicPage = {
   management: {
     immediate: [
       { action: "Stridor with a thyroid mass: emergency ENT and anaesthetic assessment", claims: ["ENT-TN-020"] },
-      { action: "Unexplained thyroid lump with red flags (rapid growth, hoarseness, hard fixed mass, cervical nodes): urgent suspected cancer referral", claims: ["ENT-TN-020"] },
+      { action: "Unexplained thyroid lump: consider a suspected cancer pathway referral (more pressing with rapid growth, hoarseness, a hard fixed mass or neck nodes)", claims: ["ENT-TN-002"] },
     ],
     firstLine: [
       { action: "No red flags: check TSH and arrange neck ultrasound; refer according to the result", claims: ["ENT-TN-020"] },
@@ -310,10 +310,11 @@ export const thyroidNodules: TopicPage = {
       },
     ],
   },
-  sources: [S.ng230, S.ukGuidance, S.textbook],
+  sources: [S.ng12, S.ng230, S.ukGuidance, S.textbook],
   claims: [
     { id: "ENT-TN-010", text: "Thyroid follicular physiology and TSH as a growth factor; heterogeneity of follicular cell growth and formation of hyperplastic nodules, cysts and adenomas; activating TSH receptor pathway mutations in autonomous nodules; high prevalence of nodules with a small malignant minority (about 5%); risk factors for malignancy; compression, retrosternal extension and haemorrhage; thyroglossal cyst as a differential. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
     { id: "ENT-TN-001", text: "NICE NG230: calcitonin only if medullary cancer is suspected; greyscale ultrasound with a grading system as the first test; ultrasound-guided FNAC when the grade meets the threshold, reported with the RCPath/BTA Thy system; no radioisotope scans for initial diagnosis; CT or MRI staging for T3 or T4, nodal or metastatic disease. Surgery by stage as above; completion thyroidectomy if histology indicates; no preventive neck dissection. Radioactive iodine after total or completion thyroidectomy when total thyroidectomy criteria are met (1.1 GBq, or 3.7 GBq for high-risk features), with thyrotropin alfa stimulation. TSH suppression below 0.1 mIU/L until 9 to 12 month dynamic risk review, then 0.3 to 2.0 mIU/L unless persistent disease; review long-term suppression after 10 years. Thyroglobulin with thyroglobulin antibodies for follow-up.", source: "nice-ng230", locator: "Recommendations 1.2.1, 1.2.4 to 1.2.9, 1.2.11, 1.2.12, 1.2.14, 1.3.1 to 1.3.8, 1.3.12, 1.3.14, 1.3.17, 1.3.18, 1.4.1 to 1.4.6, 1.5.1, 1.5.2", review: "unreviewed" },
+    { id: "ENT-TN-002", text: "NG12: consider a suspected cancer pathway referral for thyroid cancer in people with an unexplained thyroid lump.", source: "nice-ng12", locator: "Recommendation 1.8.5", review: "unreviewed" },
     { id: "ENT-TN-020", text: "Assessment sequence of TSH, ultrasound graded U1 to U5 and fine-needle aspiration graded Thy1 to Thy5 for U3 to U5 nodules; radionuclide scan rather than aspiration when TSH is suppressed; diagnostic hemithyroidectomy for Thy3; reassurance for benign nodules; aspiration of cysts; radioactive iodine or surgery for toxic nodules after symptom control; surgery for compression; emergency assessment for stridor and urgent suspected cancer referral for red flags. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

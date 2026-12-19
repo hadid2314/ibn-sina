@@ -182,7 +182,7 @@ export const squint: TopicPage = {
           student: "Asymmetric reflex and a refixation movement confirm a manifest squint; incomitance suggests a palsy; an abnormal red reflex or reduced acuity changes urgency.",
         },
         node: "cover",
-        claims: ["EYP-SQU-020"],
+        claims: ["EYP-SQU-001", "EYP-SQU-020"],
       },
       { test: "Neurological examination and fundoscopy for papilloedema when the squint is sudden or incomitant", shows: "Raised intracranial pressure or other neurological cause.", node: "paral", claims: ["EYP-SQU-020"] },
     ],
@@ -195,16 +195,16 @@ export const squint: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Sudden squint with headache, vomiting, papilloedema or other neurological signs: same-day paediatric assessment and urgent brain imaging", claims: ["EYP-SQU-020"] },
-      { action: "Squint with an abnormal red reflex: urgent paediatric ophthalmology referral", claims: ["EYP-SQU-020"] },
+      { action: "Sudden squint with headache, vomiting, papilloedema or other neurological signs: same-day paediatric assessment and urgent brain imaging", claims: ["EYP-SQU-001", "EYP-SQU-020"] },
+      { action: "Squint with an abnormal red reflex: urgent paediatric ophthalmology referral", claims: ["EYP-SQU-001", "EYP-SQU-020"] },
     ],
     firstLine: [
-      { action: "Constant squint, or any squint persisting beyond the first few months of life: refer to orthoptics and paediatric ophthalmology", claims: ["EYP-SQU-020"] },
-      { action: "Correct refractive error with glasses, worn full time; this alone may straighten an accommodative squint", claims: ["EYP-SQU-020"] },
+      { action: "Constant squint, or any squint persisting beyond the first few months of life: refer to orthoptics and paediatric ophthalmology", claims: ["EYP-SQU-001", "EYP-SQU-020"] },
+      { action: "Correct refractive error with glasses, worn full time; this alone may straighten an accommodative squint", claims: ["EYP-SQU-001"] },
     ],
     definitive: [
-      { action: "Amblyopia: occlusion of the better eye with a patch or atropine penalisation, monitored by orthoptists, most effective in early childhood", claims: ["EYP-SQU-020"] },
-      { action: "Strabismus surgery for a squint that persists after optical correction, for function or appearance; botulinum toxin in selected cases", claims: ["EYP-SQU-020"] },
+      { action: "Amblyopia: occlusion of the better eye with a patch or atropine penalisation, monitored by orthoptists, most effective in early childhood", claims: ["EYP-SQU-001", "EYP-SQU-020"] },
+      { action: "Strabismus surgery for a squint that persists after optical correction, for function or appearance; botulinum toxin in selected cases", claims: ["EYP-SQU-001"] },
     ],
     escalation: [
       { action: "Adult new squint with diplopia: assess as for diplopia (cranial nerve, myasthenia, thyroid and orbital causes); refer to ophthalmology or neurology accordingly", claims: ["EYP-SQU-020"] },
@@ -316,9 +316,10 @@ export const squint: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksSquint, S.ukGuidance, S.textbook],
   claims: [
     { id: "EYP-SQU-010", text: "Development of binocular single vision and the accommodation-convergence link; accommodative esotropia from hypermetropia; infantile esotropia and intermittent exotropia and risk factors; sensory squint from poor vision (cataract, retinoblastoma, optic nerve disease); paralytic and restrictive squint; corneal light reflex and cover test; suppression and amblyopia; serious underlying causes; pseudosquint; plasticity and amblyopia treatment in older children. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "EYP-SQU-001", text: "Squint (strabismus) is misalignment of the visual axes (esotropia, exotropia, hypertropia, hypotropia), persistent or intermittent; pseudo squint from epicanthic folds; affects about 2 to 3% of children. Most are idiopathic; risk factors include prematurity, low birth weight, maternal smoking, hypermetropia, family history. Causes include refractive error (especially hypermetropia), poor vision (cataract, retinoblastoma, optic neuropathy, amblyopia), neurodevelopmental conditions, and rarely cranial nerve palsies, brain lesions or muscle disease. Untreated squint causes amblyopia, loss of binocular vision and stereopsis, abnormal head posture and psychosocial problems, and usually becomes permanent. Assess with history, inspection, corneal light reflex and cover tests and a general assessment for serious causes. Refer suspected or confirmed squint to the paediatric eye service, urgently if a serious cause is suspected. Treatment: glasses, occlusion or penalisation for amblyopia, surgery or sometimes botulinum toxin.", source: "nice-cks-squint-in-children", locator: "CKS Squint in children: Summary", review: "unreviewed" },
     { id: "EYP-SQU-020", text: "Corneal light reflex, cover test, eye movements, age-appropriate acuity and red reflex; neurological examination and fundoscopy; orthoptic assessment and cycloplegic refraction; dilated fundoscopy and urgent MRI for sudden paralytic squint; same-day assessment for squint with neurological features; urgent referral with abnormal red reflex; referral of constant or persisting squints; full-time glasses; occlusion or atropine penalisation for amblyopia; strabismus surgery and botulinum toxin; adult new squint assessed as diplopia. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

@@ -182,7 +182,7 @@ export const swallowingProblems: TopicPage = {
       { test: "FBC, U&E, LFTs, albumin", shows: "Anaemia, dehydration and nutritional state.", node: "progressive", claims: ["GIP-SWAL-020"] },
     ],
     confirmatory: [
-      { test: "Urgent direct-access OGD with biopsies", shows: "Tumour, stricture, oesophagitis or eosinophilic infiltrate (biopsies needed even if the mucosa looks normal).", node: "narrow", claims: ["GIP-SWAL-020"] },
+      { test: "Suspected cancer pathway referral for anyone with dysphagia (or aged 55 and over with weight loss plus upper abdominal pain, reflux or dyspepsia): urgent OGD with biopsies", shows: "Tumour, stricture, oesophagitis or eosinophilic infiltrate (biopsies needed even if the mucosa looks normal).", node: "narrow", claims: ["GIP-SWAL-001"] },
     ],
     definitive: [
       { test: "Videofluoroscopy for oropharyngeal dysphagia; barium swallow and high-resolution manometry for motility disorders", shows: "Aspiration and swallow mechanics; achalasia and spasm.", node: "manometry", claims: ["GIP-SWAL-020"] },
@@ -316,9 +316,10 @@ export const swallowingProblems: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng12, S.ukGuidance, S.textbook],
   claims: [
     { id: "GIP-SWAL-010", text: "Phases of swallowing and their innervation, oropharyngeal versus oesophageal dysphagia, mechanical versus motility patterns, achalasia pathophysiology and pseudoachalasia, eosinophilic oesophagitis, aspiration and food bolus obstruction, and trends in eosinophilic oesophagitis diagnosis. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "GIP-SWAL-001", text: "NG12: refer using a suspected cancer pathway referral for oesophageal cancer anyone with dysphagia, or aged 55 and over with weight loss and upper abdominal pain, reflux or dyspepsia.", source: "nice-ng12", locator: "Recommendation 1.2.1 (2015, amended 2025)", review: "unreviewed" },
     { id: "GIP-SWAL-020", text: "History, weight and examination; bedside swallow screen and SALT; bloods; urgent direct-access OGD with biopsies for dysphagia at any age; videofluoroscopy, barium swallow and manometry; cancer staging; emergency endoscopy for food bolus; nil by mouth for unsafe swallow; texture modification; PPI, topical steroid and diet for eosinophilic oesophagitis; dilatation; achalasia treatments; MDT cancer care; nasogastric and gastrostomy feeding; neurology referral. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

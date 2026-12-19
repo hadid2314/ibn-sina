@@ -182,7 +182,7 @@ export const immobility: TopicPage = {
         claims: ["GMP-IMM-020"],
       },
       { test: "Full blood count, urea and electrolytes, calcium, glucose, CRP, creatine kinase, thyroid function, urinalysis, ECG", shows: "Infection, anaemia, dehydration, hyponatraemia, hypercalcaemia, rhabdomyolysis and arrhythmia.", node: "ck", claims: ["GMP-IMM-020"] },
-      { test: "Pressure ulcer risk assessment and VTE risk assessment", shows: "Who needs pressure-relieving equipment and thromboprophylaxis.", node: "complic", claims: ["GMP-IMM-020"] },
+      { test: "Pressure ulcer risk assessment and VTE risk assessment", shows: "Who needs pressure-relieving equipment and thromboprophylaxis.", node: "complic", claims: ["GMP-IMM-001", "GMP-IMM-020"] },
     ],
     confirmatory: [
       { test: "Radiographs of hip and pelvis after a fall; CT or MRI if pain persists with normal films", shows: "Hip, pelvic or other fracture, including occult fractures.", node: "msk", claims: ["GMP-IMM-020"] },
@@ -199,9 +199,9 @@ export const immobility: TopicPage = {
       { action: "After a long lie: intravenous fluids, monitor renal function and potassium, check for hypothermia and pressure damage", claims: ["GMP-IMM-020"] },
     ],
     firstLine: [
-      { action: "Early mobilisation with physiotherapy as soon as safe; sit out of bed, regular walking with aids", claims: ["GMP-IMM-020"] },
-      { action: "Pressure ulcer prevention: regular repositioning, pressure-relieving mattress and cushions, skin inspection, nutrition and continence care", claims: ["GMP-IMM-020"] },
-      { action: "VTE prophylaxis after risk assessment (low molecular weight heparin or mechanical methods where appropriate)", claims: ["GMP-IMM-020"] },
+      { action: "Early mobilisation with physiotherapy as soon as safe; sit out of bed, regular walking with aids", claims: ["GMP-IMM-001", "GMP-IMM-020"] },
+      { action: "Pressure ulcer prevention: regular repositioning, pressure-relieving mattress and cushions, skin inspection, nutrition and continence care", claims: ["GMP-IMM-002"] },
+      { action: "VTE and bleeding risk assessment on admission; for acutely ill medical patients whose VTE risk outweighs bleeding risk, LMWH for at least 7 days (fondaparinux if contraindicated), started within 14 hours; no anti-embolism stockings in acute stroke (consider intermittent pneumatic compression) or with arterial disease or neuropathy", claims: ["GMP-IMM-001"] },
     ],
     definitive: [
       { action: "Prevent other complications: breathing exercises, bowel care, bladder monitoring, joint range exercises, medicine review", claims: ["GMP-IMM-020"] },
@@ -318,9 +318,11 @@ export const immobility: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cg179, S.ng89, S.ukGuidance, S.textbook],
   claims: [
     { id: "GMP-IMM-010", text: "Components of normal mobility; neurological, musculoskeletal, acute illness, deconditioning, cognitive and psychological causes of immobility; examination patterns pointing to cause; complications of immobility (pressure ulcers, VTE, pneumonia, constipation, retention, contractures, bone loss, rhabdomyolysis after a long lie); evidence on timing of mobilisation. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "GMP-IMM-001", text: "NG89: assess all admitted medical, surgical and trauma patients for VTE and bleeding risk as soon as possible (by first consultant review) with a published tool, and reassess at consultant review or when the condition changes. Acutely ill medical patients whose VTE risk outweighs bleeding risk: pharmacological prophylaxis for at least 7 days, LMWH first line or fondaparinux if contraindicated, started within 14 hours of the decision to admit. Do not offer anti-embolism stockings with peripheral arterial disease or bypass, peripheral neuropathy or sensory loss, fragile skin, severe leg oedema or ill-fitting legs, or after acute stroke (consider intermittent pneumatic compression within 3 days for immobile stroke patients, for 30 days or until mobile or discharged). Encourage early mobilisation and avoid dehydration.", source: "nice-ng89", locator: "NG89 1.1.1 to 1.1.8, 1.3.1 to 1.3.15, 1.4.2 to 1.4.6", review: "unreviewed" },
+    { id: "GMP-IMM-002", text: "NICE CG179: document pressure ulcer risk on admission or with risk factors, supported by a validated scale (Braden, Waterlow or Norton), reassessed when clinical status changes; skin assessment for those at high risk, checking whether erythema blanches. Reposition at least every 6 hours if at risk and every 4 hours if at high risk; no skin massage; heel offloading; high-specification foam mattress on admission to hospital and for high risk; barrier preparations for moisture damage. For an ulcer: document surface area and category with a validated tool; dietitian assessment, with supplements only for nutritional deficiency; high-specification foam mattress, dynamic surface if not enough; debridement when assessed as needed; moist-healing dressings for category 2 to 4, no gauze; systemic antibiotics only for clinical infection, never on a positive culture alone; no routine topical antiseptics; negative pressure therapy only to reduce dressing changes.", source: "nice-cg179", locator: "Recommendations 1.1.2 to 1.1.13, 1.1.15, 1.1.18, 1.4.1, 1.4.3 to 1.4.5, 1.4.7, 1.4.9, 1.4.13, 1.4.15, 1.4.16, 1.4.18, 1.4.20 to 1.4.22, 1.4.24, 1.4.25", review: "unreviewed" },
     { id: "GMP-IMM-020", text: "ABCDE and full examination with baseline mobility; bloods including creatine kinase, urinalysis and ECG; pressure ulcer and VTE risk assessment; hip and pelvic imaging with CT or MRI for occult fracture; urgent CT head for stroke and whole-spine MRI for cord compression; compression ultrasound for DVT; physiotherapy and occupational therapy assessment; analgesia; fluids and monitoring after a long lie; early mobilisation; repositioning and pressure-relieving equipment; thromboprophylaxis after risk assessment; bowel, bladder and chest care; rehabilitation; referral pathways. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

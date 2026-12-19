@@ -164,7 +164,7 @@ export const hairLoss: TopicPage = {
           student: "Scarring versus non-scarring and diffuse versus patchy narrows the differential; nail pitting supports alopecia areata.",
         },
         node: "pattern",
-        claims: ["SKP-HAL-020"],
+        claims: ["SKP-HAL-001", "SKP-HAL-020"],
       },
       { test: "FBC, ferritin and thyroid function in diffuse hair loss", shows: "Iron deficiency and thyroid disease as treatable contributors.", node: "tests", claims: ["SKP-HAL-020"] },
       { test: "Scalp scrapings, brushings and plucked hairs for mycology if scaling", shows: "Confirms tinea capitis and the organism before oral treatment.", node: "tests", claims: ["SKP-HAL-020"] },
@@ -185,15 +185,15 @@ export const hairLoss: TopicPage = {
     firstLine: [
       { action: "Telogen effluvium: explain and reassure; correct iron deficiency or thyroid disease; regrowth usually over months", claims: ["SKP-HAL-020"] },
       { action: "Androgenetic alopecia: topical minoxidil (men and women); oral finasteride is an option for men; neither is usually available on the NHS for this indication; camouflage and wigs", claims: ["SKP-HAL-020"] },
-      { action: "Alopecia areata: many limited patches regrow without treatment; potent topical corticosteroid or intralesional steroid in selected patches", claims: ["SKP-HAL-020"] },
+      { action: "Alopecia areata: up to half regrow within a year without treatment; no treatment is an option; adults may try a 3-month course of a potent or very potent topical corticosteroid; camouflage, wigs and psychological support", claims: ["SKP-HAL-001"] },
       { action: "Tinea capitis: oral antifungal (for example terbinafine or griseofulvin) plus an antifungal shampoo; check and treat household contacts", claims: ["SKP-HAL-020"] },
     ],
     definitive: [
-      { action: "Specialist dermatology treatment for extensive alopecia areata and for scarring alopecias", claims: ["SKP-HAL-020"] },
+      { action: "Specialist dermatology treatment for extensive alopecia areata and for scarring alopecias", claims: ["SKP-HAL-001", "SKP-HAL-020"] },
       { action: "Stop or change a culprit medicine where possible", claims: ["SKP-HAL-020"] },
     ],
     escalation: [
-      { action: "Refer: scarring alopecia, diagnostic uncertainty, extensive or rapidly progressive alopecia areata, signs of virilisation, or failure of first-line treatment. Assess and support psychological impact, and offer referral to wig services and support groups", claims: ["SKP-HAL-020"] },
+      { action: "Refer: scarring alopecia, diagnostic uncertainty, extensive or rapidly progressive alopecia areata, signs of virilisation, or failure of first-line treatment. Assess and support psychological impact, and offer referral to wig services and support groups", claims: ["SKP-HAL-001", "SKP-HAL-020"] },
     ],
   },
   reasoning: [
@@ -301,9 +301,10 @@ export const hairLoss: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksAlopeciaAreata, S.ukGuidance, S.textbook],
   claims: [
     { id: "SKP-HAL-010", text: "Hair cycle (anagen, catagen, telogen) and bulge stem cells; androgen-driven miniaturisation; telogen effluvium and its timing; alopecia areata as T-cell attack after loss of immune privilege; tinea capitis; scarring alopecias destroying bulge stem cells; clinical signs (pull test, exclamation mark hairs, loss of follicular openings); complications including kerion and psychological distress; immune privilege at bulb and bulge. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "SKP-HAL-001", text: "Alopecia areata: chronic inflammatory, probably autoimmune, non-scarring hair loss, usually circular or oval patches with exclamation mark hairs at the margin during active disease; scalp or beard most often; nail changes in 10 to 15%; lifetime incidence about 2%. Spontaneous remission within a year in up to half, but relapse is common; extensive loss at onset predicts a worse outcome. Assess extent, nails and other sites, psychological impact, past episodes and treatments, family or personal history of atopy or autoimmune disease, and look for scarring or inflammation suggesting another diagnosis. Options: no treatment, a 3-month trial of potent or very potent topical corticosteroid in adults, camouflage, wigs, support (for example Alopecia UK) and psychological support. Refer to dermatology (paediatric dermatology for children) if the diagnosis is uncertain, the person is a child or pregnant or breastfeeding, wants specialist treatment, or does not respond in primary care.", source: "nice-cks-alopecia-areata", locator: "CKS Alopecia areata: Summary", review: "unreviewed" },
     { id: "SKP-HAL-020", text: "History and scalp examination with pull test; FBC, ferritin and thyroid function for diffuse loss; scalp mycology for scaling; androgen screen with hyperandrogenism; syphilis serology when indicated; scalp biopsy; urgent dermatology referral for scarring alopecia; oral antifungal for kerion and tinea capitis with antifungal shampoo and contact screening; reassurance and correction of contributors in telogen effluvium; topical minoxidil and finasteride in men for androgenetic alopecia, not usually NHS-funded; observation, topical or intralesional corticosteroid for alopecia areata; referral criteria and psychological support. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

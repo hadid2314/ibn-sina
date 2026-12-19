@@ -193,22 +193,22 @@ export const bitesAndStings: TopicPage = {
   management: {
     immediate: [
       { action: "Anaphylaxis: call for help, lie flat with legs raised (or sit if breathing is difficult), intramuscular adrenaline 0.5 mg in an adult into the anterolateral thigh, repeat after 5 minutes if no improvement, high-flow oxygen and IV fluid", claims: ["SKP-BIT-020"] },
-      { action: "Wounds: stop bleeding, irrigate thoroughly, remove foreign material and debride devitalised tissue; elevate", claims: ["SKP-BIT-020"] },
+      { action: "Wounds: encourage a fresh wound to bleed unless already bleeding freely, irrigate thoroughly with warm running water or saline, remove foreign material and debride devitalised tissue; elevate", claims: ["SKP-BIT-001"] },
       { action: "Adder bite: keep still, immobilise the limb, no tourniquet or incision; observe and seek toxicology advice", claims: ["SKP-BIT-020"] },
     ],
     firstLine: [
-      { action: "Antibiotic prophylaxis for high-risk bites (cat, human, hand, foot, face, joint, deep puncture, immunocompromised host); treat established infection, usually with co-amoxiclav first line in non-allergic adults", claims: ["SKP-BIT-020"] },
+      { action: "3-day antibiotic prophylaxis for high-risk bites that broke the skin (cat, human, hand, foot, face, joint, deep puncture, immunocompromised host); treat an infected bite for 5 days, co-amoxiclav first line", claims: ["SKP-BIT-001", "SKP-BIT-020"] },
       { action: "Leave high-risk and puncture wounds open or loosely closed; facial wounds may be closed after cleaning", claims: ["SKP-BIT-020"] },
-      { action: "Tetanus: give vaccine and immunoglobulin according to immunisation status and wound risk", claims: ["SKP-BIT-020"] },
+      { action: "Tetanus: give vaccine and immunoglobulin according to immunisation status and wound risk", claims: ["SKP-BIT-001", "SKP-BIT-020"] },
       { action: "Tick: remove with fine-tipped tweezers close to the skin; treat erythema migrans clinically with antibiotics without waiting for serology", claims: ["SKP-BIT-020"] },
     ],
     definitive: [
-      { action: "Hand surgery washout for tenosynovitis, septic arthritis or closed-fist injury", claims: ["SKP-BIT-020"] },
+      { action: "Hand surgery washout for tenosynovitis, septic arthritis or closed-fist injury", claims: ["SKP-BIT-001", "SKP-BIT-020"] },
       { action: "Antivenom for systemic adder envenoming or progressive limb swelling, on specialist advice", claims: ["SKP-BIT-020"] },
       { action: "After systemic sting reaction: adrenaline auto-injectors with training, and referral to allergy services", claims: ["SKP-BIT-020"] },
     ],
     escalation: [
-      { action: "Possible rabies exposure: urgent risk assessment with UK public health services for vaccine and immunoglobulin. Human bites: assess hepatitis B, hepatitis C and HIV risk. Children: consider supervision and safeguarding", claims: ["SKP-BIT-020"] },
+      { action: "Possible rabies exposure: urgent risk assessment with UK public health services for vaccine and immunoglobulin. Human bites: assess hepatitis B, hepatitis C and HIV risk. Children: consider supervision and safeguarding", claims: ["SKP-BIT-001", "SKP-BIT-020"] },
     ],
   },
   reasoning: [
@@ -318,9 +318,10 @@ export const bitesAndStings: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksBites, S.ukGuidance, S.textbook],
   claims: [
     { id: "SKP-BIT-010", text: "Barrier function of skin; microbiology of dog, cat and human bites (Pasteurella, Eikenella, staphylococci, streptococci, anaerobes, Capnocytophaga); anatomy of closed-fist injury; local venom effects and large local reactions; IgE-mediated anaphylaxis; adder envenoming; tick-borne Lyme disease; rabies; complications; determinants of venom anaphylaxis risk. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "SKP-BIT-001", text: "Human, cat and dog bites: infection risk when skin is broken (cellulitis, abscess, tenosynovitis, septic arthritis, osteomyelitis, sepsis); tetanus possible (very rare after human bites); rabies very rare in the UK (bats a risk), a concern after dog bites abroad. Document circumstances, examine the wound, and assess tetanus, blood-borne virus (human bites) and rabies (animal bites) risk. Remove foreign bodies, encourage a fresh wound to bleed, irrigate with warm running water or saline, consider debridement, analgesia; refer to emergency care if debridement or closure is needed. Prophylactic antibiotics for 3 days: human bite that has broken skin and drawn blood, involves high-risk areas or a person at risk of infection; cat bite that has broken skin and drawn blood or may be deep; dog or other pet bite that has drawn blood and penetrated deep tissue, caused significant damage, is contaminated, involves high-risk areas or a person at risk. Infected bite: 5 days, co-amoxiclav first line. Immediate infectious diseases advice if at risk of HIV or hepatitis B; consider tetanus and rabies prophylaxis.", source: "nice-cks-bites-human-animal", locator: "CKS Bites - human and animal: Summary", review: "unreviewed" },
     { id: "SKP-BIT-020", text: "ABCDE assessment; wound exploration, irrigation and debridement; radiograph of hand bites; FBC, CRP, blood cultures and swabs when infected; mast cell tryptase; clotting after adder bite; intramuscular adrenaline 0.5 mg in adults for anaphylaxis with repeat after 5 minutes; antibiotic prophylaxis for high-risk bites with co-amoxiclav first line; leaving high-risk wounds open; tetanus prophylaxis by status; tick removal and clinical treatment of erythema migrans; hand surgery washout; antivenom on specialist advice; adrenaline auto-injectors and allergy referral; rabies risk assessment with public health services; blood-borne virus assessment after human bites; safeguarding. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

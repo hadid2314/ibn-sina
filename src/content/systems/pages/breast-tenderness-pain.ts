@@ -177,11 +177,11 @@ export const breastTendernessPain: TopicPage = {
         node: "cycsym",
         claims: ["BRP-BTP-020"],
       },
-      { test: "Pain diary over two or more menstrual cycles", shows: "Confirms a cyclical pattern and tracks response to simple measures.", node: "cycsym", claims: ["BRP-BTP-020"] },
+      { test: "Pain diary over two or more menstrual cycles", shows: "Confirms a cyclical pattern and tracks response to simple measures.", node: "cycsym", claims: ["BRP-BTP-001"] },
     ],
     confirmatory: [
       { test: "Ultrasound for suspected abscess or a focal abnormality on examination", shows: "Collection suitable for aspiration, a cyst, or a solid lesion.", node: "us", claims: ["BRP-BTP-020"] },
-      { test: "Milk or pus culture if mastitis is severe, recurrent or not responding", shows: "Organism and sensitivities, including resistant strains.", node: "infect", claims: ["BRP-BTP-020"] },
+      { test: "Milk or pus culture if mastitis is severe, recurrent or not responding", shows: "Organism and sensitivities, including resistant strains.", node: "infect", claims: ["BRP-BTP-002", "BRP-BTP-020"] },
     ],
     definitive: [
       { test: "Breast clinic triple assessment (examination, imaging, biopsy) if a lump, skin change or unresolving inflammation", shows: "Excludes or diagnoses carcinoma, including inflammatory cancer.", node: "abscess", claims: ["BRP-BTP-020"] },
@@ -192,14 +192,14 @@ export const breastTendernessPain: TopicPage = {
       { action: "Exclude red flags; if systemically unwell with mastitis or a suspected abscess, assess same day for sepsis, antibiotics and drainage", claims: ["BRP-BTP-020"] },
     ],
     firstLine: [
-      { action: "Cyclical or non-cyclical mastalgia with a normal examination: explanation and reassurance, a well-fitting supportive bra, paracetamol or a topical NSAID, and review of contributing medicines", claims: ["BRP-BTP-020"] },
-      { action: "Lactational mastitis: continue breastfeeding or expressing from the affected side, analgesia and warm or cold compresses; an antibiotic active against Staphylococcus aureus (flucloxacillin in standard UK teaching) if symptoms persist or infection is likely", claims: ["BRP-BTP-020"] },
+      { action: "Cyclical or non-cyclical mastalgia with a normal examination: explanation and reassurance, a well-fitting supportive bra, topical NSAID or oral paracetamol or ibuprofen as needed; evening primrose oil, diet changes and stopping contraceptives are not routinely recommended", claims: ["BRP-BTP-001", "BRP-BTP-020"] },
+      { action: "Lactational mastitis: continue breastfeeding or expressing from the affected side, analgesia and warm or cold compresses; an antibiotic active against Staphylococcus aureus (flucloxacillin in standard UK teaching) if symptoms persist or infection is likely", claims: ["BRP-BTP-002", "BRP-BTP-020"] },
     ],
     definitive: [
-      { action: "Breast abscess: needle aspiration (often ultrasound guided) or incision and drainage, with antibiotics; chest wall pain: analgesia and explanation", claims: ["BRP-BTP-020"] },
+      { action: "Breast abscess: needle aspiration (often ultrasound guided) or incision and drainage, with antibiotics; chest wall pain: analgesia and explanation", claims: ["BRP-BTP-002", "BRP-BTP-020"] },
     ],
     escalation: [
-      { action: "Refer to a breast clinic for a lump, skin or nipple changes, or inflammation not settling on antibiotics; refer severe persistent mastalgia to specialists, who may consider hormonal treatments with significant side effects", claims: ["BRP-BTP-020"] },
+      { action: "Refer to a breast clinic for a lump, skin or nipple changes, or inflammation not settling on antibiotics; consider specialist referral for pain affecting quality of life and sleep despite 3 months of first-line treatment, who may consider hormonal treatments with significant side effects", claims: ["BRP-BTP-001", "BRP-BTP-020"] },
     ],
   },
   reasoning: [
@@ -308,9 +308,11 @@ export const breastTendernessPain: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksMastitis, S.cksBreastPain, S.ukGuidance, S.textbook],
   claims: [
     { id: "BRP-BTP-010", text: "Hormonal effects on breast tissue across the menstrual cycle and intercostal innervation; mechanisms of cyclical and non-cyclical mastalgia, medicine-induced breast pain, lactational and periductal mastitis and abscess, extramammary causes; inflammatory breast cancer mimicking infection; proposed explanations for cyclical mastalgia. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "BRP-BTP-001", text: "Cyclical breast pain is common (breast pain affects up to 80% of women; cyclical is two-thirds of presentations): starts in the luteal phase, eases after menses, dull or heavy, usually bilateral and diffuse, often upper outer quadrant extending to the axilla. History and examination exclude malignancy, infection and pregnancy; without a lump, skin change or nipple discharge cancer is very unlikely. A pain diary over at least two cycles helps. Reassure; well-fitted bra by day, supportive in exercise, soft at night; topical NSAID or oral paracetamol and/or ibuprofen first line. Consider specialist referral if pain affecting quality of life and sleep persists after 3 months of first-line treatment. Evening primrose oil, flaxseed, low-fat or low-caffeine diets, vitamins B6 and E and stopping or changing contraceptives are not routinely recommended.", source: "nice-cks-breast-pain-cyclical", locator: "CKS Breast pain - cyclical: Summary", review: "unreviewed" },
+    { id: "BRP-BTP-002", text: "Lactational mastitis is usually caused by milk stasis, with or without infection (most often Staphylococcus aureus); non-lactational mastitis is usually infective (S aureus, enterococci, anaerobes), central from periductal mastitis or peripheral. Suspect mastitis with a painful, tender, red, hard, often wedge-shaped area with fever or malaise. Infection is more likely with an infected nipple fissure, no improvement after 24 hours of self-care, or positive milk culture. Suspect an abscess with recent mastitis and a painful swollen lump with overlying redness and fever: refer urgently to a general surgeon. Use a suspected cancer referral for an underlying mass. First line: reassurance, simple analgesia and a cold compress, continue breastfeeding including from the affected side, manage predisposing factors (attachment, nipple damage, smoking), oral antibiotics if indicated, and advice to prevent recurrence.", source: "nice-cks-mastitis-breast-abscess", locator: "CKS Mastitis and breast abscess: Summary", review: "unreviewed" },
     { id: "BRP-BTP-020", text: "Examination of breasts, axillae and chest wall; pregnancy test; pain diary; no imaging for cyclical pain with a normal examination; ultrasound for abscess or focal abnormality; milk culture; triple assessment for red flags or unresolving inflammation; reassurance, supportive bra, paracetamol or topical NSAID, medicine review; continued breastfeeding and anti-staphylococcal antibiotic (flucloxacillin) for mastitis; aspiration or drainage of abscess; specialist referral for severe persistent mastalgia. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

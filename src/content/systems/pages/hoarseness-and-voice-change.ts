@@ -185,7 +185,7 @@ export const hoarsenessAndVoiceChange: TopicPage = {
       { test: "Chest radiograph in smokers or with features of chest disease; thyroid function if hypothyroidism is suspected", shows: "Lung cancer or mediastinal disease affecting the recurrent laryngeal nerve; hypothyroidism.", node: "nerve", claims: ["ENP-HOA-020"] },
     ],
     confirmatory: [
-      { test: "Flexible nasendoscopy (ENT), urgently on a suspected cancer pathway when red flags are present", shows: "Fold lesions, mobility and airway calibre.", node: "scope", claims: ["ENP-HOA-020"] },
+      { test: "Flexible nasendoscopy (ENT), urgently on a suspected cancer pathway when red flags are present", shows: "Fold lesions, mobility and airway calibre.", node: "scope", claims: ["ENP-HOA-001", "ENP-HOA-020"] },
     ],
     definitive: [
       { test: "Biopsy under general anaesthetic; CT or MRI of neck and chest", shows: "Histology and stage of cancer; the cause along the course of a paralysed nerve.", node: "scope", claims: ["ENP-HOA-020"] },
@@ -194,7 +194,7 @@ export const hoarsenessAndVoiceChange: TopicPage = {
   management: {
     immediate: [
       { action: "Stridor or breathing difficulty: airway emergency; senior anaesthetic and ENT help, keep the patient upright and calm", claims: ["ENP-HOA-020"] },
-      { action: "Persistent unexplained hoarseness or red flags: urgent ENT referral on a suspected cancer pathway", claims: ["ENP-HOA-020"] },
+      { action: "Age 45 or over with persistent unexplained hoarseness or an unexplained neck lump: consider a suspected cancer pathway referral to ENT", claims: ["ENP-HOA-001"] },
     ],
     firstLine: [
       { action: "Acute laryngitis: voice rest (but not whispering), hydration, steam, stop smoking; reassess if not settling within a few weeks", claims: ["ENP-HOA-020"] },
@@ -315,9 +315,10 @@ export const hoarsenessAndVoiceChange: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng12, S.ukGuidance, S.textbook],
   claims: [
     { id: "ENP-HOA-010", text: "Physiology of phonation and the mucosal wave; laryngeal innervation and the course of the recurrent laryngeal nerves; mechanisms and features of laryngitis, laryngopharyngeal reflux, nodules, polyps, Reinke's oedema, papillomatosis, laryngeal squamous cell carcinoma (glottic versus supraglottic), recurrent laryngeal nerve palsy and its causes, neurological, endocrine and functional dysphonia; complications including stridor and aspiration; debate on reflux. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "ENP-HOA-001", text: "NG12: consider a suspected cancer pathway referral for laryngeal cancer in people aged 45 and over with persistent unexplained hoarseness or an unexplained neck lump.", source: "nice-ng12", locator: "Recommendation 1.8.1", review: "unreviewed" },
     { id: "ENP-HOA-020", text: "History and neck, airway and neurological examination; chest radiograph and thyroid function; urgent flexible nasendoscopy on a suspected cancer pathway for persistent unexplained hoarseness or red flags; biopsy and CT or MRI staging; airway emergency management for stridor; supportive care and voice rest for laryngitis; speech and language therapy for nodules and functional dysphonia; inhaler technique; multidisciplinary cancer treatment; voice therapy and medialisation for fold palsy; swallowing assessment; neurology referral; smoking cessation. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
