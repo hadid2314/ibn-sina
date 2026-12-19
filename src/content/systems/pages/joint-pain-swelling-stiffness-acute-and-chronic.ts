@@ -184,11 +184,11 @@ export const jointPainSwellingStiffnessAcuteAndChronic: TopicPage = {
         node: "fluid",
         claims: ["MSP-JNT-020"],
       },
-      { test: "Blood cultures, full blood count, CRP, ESR, renal function, urate", shows: "Bacteraemia and inflammation; urate may be normal in an acute gout attack.", node: "sepsis", claims: ["MSP-JNT-020"] },
+      { test: "Blood cultures, full blood count, CRP, ESR, renal function, urate", shows: "Bacteraemia and inflammation; urate may be normal in an acute gout attack.", node: "sepsis", claims: ["MSP-JNT-001", "MSP-JNT-020"] },
       { test: "Plain radiograph of the joint", shows: "Fracture, chondrocalcinosis, erosions, joint space narrowing and osteophytes.", node: "oa", claims: ["MSP-JNT-020"] },
     ],
     confirmatory: [
-      { test: "Rheumatoid factor and anti-CCP antibodies; antinuclear antibodies if SLE is suspected", shows: "Supports rheumatoid arthritis or connective tissue disease.", node: "autoimm", claims: ["MSP-JNT-020"] },
+      { test: "Rheumatoid factor and anti-CCP antibodies; antinuclear antibodies if SLE is suspected", shows: "Supports rheumatoid arthritis or connective tissue disease.", node: "autoimm", claims: ["MSP-JNT-003", "MSP-JNT-020"] },
       { test: "Sexual health screen and stool culture when gonococcal or reactive arthritis is possible", shows: "Gonococcus, chlamydia or enteric trigger.", node: "autoimm", claims: ["MSP-JNT-020"] },
     ],
     definitive: [
@@ -201,13 +201,13 @@ export const jointPainSwellingStiffnessAcuteAndChronic: TopicPage = {
       { action: "Analgesia, rest the joint, assess for sepsis", claims: ["MSP-JNT-020"] },
     ],
     firstLine: [
-      { action: "Acute gout or pseudogout once infection excluded: NSAID with gastroprotection, colchicine, or corticosteroid; continue any established urate-lowering therapy", claims: ["MSP-JNT-020"] },
-      { action: "Osteoarthritis: exercise, weight loss if overweight, education, topical NSAIDs for knees and hands, then oral analgesia", claims: ["MSP-JNT-020"] },
+      { action: "Acute gout or pseudogout once infection excluded: NSAID with gastroprotection, colchicine, or corticosteroid; continue any established urate-lowering therapy", claims: ["MSP-JNT-001", "MSP-JNT-020"] },
+      { action: "Osteoarthritis: exercise, weight loss if overweight, education, topical NSAIDs for knees and hands, then oral analgesia", claims: ["MSP-JNT-002", "MSP-JNT-020"] },
     ],
     definitive: [
-      { action: "Recurrent gout: long-term urate-lowering therapy (for example allopurinol) titrated to a urate target", claims: ["MSP-JNT-020"] },
-      { action: "Inflammatory arthritis: early rheumatology referral, disease-modifying drugs (for example methotrexate), short-term corticosteroid bridging, biologics if needed", claims: ["MSP-JNT-020"] },
-      { action: "Severe OA despite non-surgical care: referral for joint replacement", claims: ["MSP-JNT-020"] },
+      { action: "Recurrent gout: long-term urate-lowering therapy (for example allopurinol) titrated to a urate target", claims: ["MSP-JNT-001", "MSP-JNT-020"] },
+      { action: "Inflammatory arthritis: early rheumatology referral, disease-modifying drugs (for example methotrexate), short-term corticosteroid bridging, biologics if needed", claims: ["MSP-JNT-003", "MSP-JNT-020"] },
+      { action: "Severe OA despite non-surgical care: referral for joint replacement", claims: ["MSP-JNT-002", "MSP-JNT-020"] },
     ],
     escalation: [
       { action: "Orthopaedics for septic or prosthetic joint infection; critical care for septic shock; urgent rheumatology for suspected inflammatory arthritis or systemic vasculitis", claims: ["MSP-JNT-020"] },
@@ -319,9 +319,12 @@ export const jointPainSwellingStiffnessAcuteAndChronic: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng100, S.ng226, S.ng219, S.ukGuidance, S.textbook],
   claims: [
     { id: "MSP-JNT-010", text: "Synovial joint structure and pain sources; septic arthritis organisms and risk factors; urate and calcium pyrophosphate crystal inflammation; rheumatoid synovitis and other inflammatory arthritides; osteoarthritis and haemarthrosis; inflammatory versus mechanical patterns; joint destruction and sepsis; triggers of gout attacks. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "MSP-JNT-001", text: "Gout: suspect with a sudden red swollen first MTP joint or tophi; consider septic arthritis and CPPD; serum urate of 360 micromol/L or more confirms, repeated 2 weeks after a flare if lower; aspiration and imaging if uncertain; NSAID, colchicine or oral corticosteroid first line for flares, injected steroid if these fail; urate-lowering therapy indications, timing, treat-to-target levels and lifelong use; allopurinol or febuxostat first line, allopurinol in major cardiovascular disease; colchicine prophylaxis; annual urate once at target; referral criteria.", source: "nice-ng219", locator: "Recommendations 1.1.1 to 1.1.9, 1.3.1 to 1.3.6, 1.4.1, 1.4.2, 1.5.1 to 1.5.15, 1.6.1", review: "unreviewed" },
+    { id: "MSP-JNT-002", text: "Clinical diagnosis without imaging at 45 or over with activity-related pain and no or up to 30 minutes of morning stiffness; imaging only if atypical; therapeutic exercise and weight management as core treatments; no acupuncture or electrotherapy; topical NSAID offered for knee and considered for other joints; oral NSAID with gastroprotection; no routine paracetamol or weak opioids; no glucosamine, strong opioids or hyaluronan; intra-articular steroid for 2 to 10 weeks of relief; referral for joint replacement on clinical grounds without exclusion by age, sex, smoking, comorbidity or BMI.", source: "nice-ng226", locator: "Recommendations 1.1.1, 1.1.2, 1.2.2, 1.3.1 to 1.3.11, 1.4.1 to 1.4.10, 1.5.1, 1.5.4, 1.6.1 to 1.6.3", review: "unreviewed" },
+    { id: "MSP-JNT-003", text: "Referral and urgent referral criteria for persistent synovitis; rheumatoid factor then anti-CCP; X-ray of hands and feet; HAQ baseline; treat to target with monthly CRP and DAS28; first-line methotrexate, leflunomide or sulfasalazine within 3 months, hydroxychloroquine for mild or palindromic disease; glucocorticoid bridging and flares; step-up combinations; biologic and targeted synthetic DMARD thresholds by DAS28; NSAID with PPI; multidisciplinary, physiotherapy, occupational therapy and podiatry access.", source: "nice-ng100", locator: "Recommendations 1.1.1 to 1.1.6, 1.2.1 to 1.2.3, 1.4.1 to 1.4.3, 1.5.2 to 1.5.4, 1.5.9, 1.5.10, 1.6.1, 1.6.2, 1.7.1, 1.8.1, 1.8.2, 1.8.5", review: "unreviewed" },
     { id: "MSP-JNT-020", text: "Joint aspiration before antibiotics with Gram stain, culture and polarised microscopy; crystal appearances; blood cultures, CRP, ESR, urate; radiographs; rheumatoid factor, anti-CCP and antinuclear antibodies; sexual health screen; ultrasound and MRI; empirical IV antibiotics and orthopaedic washout; NSAID, colchicine or corticosteroid for acute crystal arthritis; urate-lowering therapy; OA exercise and topical NSAIDs; early rheumatology referral and disease-modifying drugs; joint replacement; escalation. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

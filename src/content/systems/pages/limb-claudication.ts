@@ -160,12 +160,12 @@ export const limbClaudication: TopicPage = {
           student: "ABPI below 0.9 supports PAD; check both legs; use toe pressures if vessels are incompressible.",
         },
         node: "abpi",
-        claims: ["CVP-CLD-020"],
+        claims: ["CVP-CLD-001"],
       },
       { test: "Lipids, HbA1c, renal function, full blood count, blood pressure, ECG", shows: "Cardiovascular risk factors and coexisting disease to treat.", node: "systemic", claims: ["CVP-CLD-020"] },
     ],
     confirmatory: [
-      { test: "Duplex ultrasound", shows: "Site, length and severity of stenosis or occlusion; first-line imaging when revascularisation is considered.", node: "abpi", claims: ["CVP-CLD-020"] },
+      { test: "Duplex ultrasound", shows: "Site, length and severity of stenosis or occlusion; first-line imaging when revascularisation is considered.", node: "abpi", claims: ["CVP-CLD-001", "CVP-CLD-020"] },
       { test: "MRI of the lumbar spine if the story suggests neurogenic claudication", shows: "Canal stenosis compressing the cauda equina.", node: "neuro", claims: ["CVP-CLD-020"] },
     ],
     definitive: [
@@ -178,12 +178,12 @@ export const limbClaudication: TopicPage = {
       { action: "Rest pain, ulceration or gangrene: urgent vascular referral, analgesia, foot care and treatment of infection", claims: ["CVP-CLD-020"] },
     ],
     firstLine: [
-      { action: "Supervised exercise programme for intermittent claudication", claims: ["CVP-CLD-020"] },
-      { action: "Secondary prevention: stop smoking, statin, antiplatelet (clopidogrel), blood pressure and diabetes control, diet and weight", claims: ["CVP-CLD-020"] },
+      { action: "Supervised exercise programme for intermittent claudication", claims: ["CVP-CLD-001", "CVP-CLD-020"] },
+      { action: "Secondary prevention: stop smoking, statin, antiplatelet (clopidogrel), blood pressure and diabetes control, diet and weight", claims: ["CVP-CLD-001", "CVP-CLD-020"] },
     ],
     definitive: [
-      { action: "Symptoms still limiting despite exercise and risk-factor control: vascular referral for imaging and angioplasty with or without stenting, or bypass surgery", claims: ["CVP-CLD-020"] },
-      { action: "Naftidrofuryl may be considered when exercise has not helped and revascularisation is not wanted or not possible", claims: ["CVP-CLD-020"] },
+      { action: "Symptoms still limiting despite exercise and risk-factor control: vascular referral for imaging and angioplasty with or without stenting, or bypass surgery", claims: ["CVP-CLD-001", "CVP-CLD-020"] },
+      { action: "Naftidrofuryl may be considered when exercise has not helped and revascularisation is not wanted or not possible", claims: ["CVP-CLD-001", "CVP-CLD-020"] },
     ],
     escalation: [
       { action: "Chronic limb-threatening ischaemia not suitable for revascularisation: specialist pain control and, when necessary, amputation as a multidisciplinary decision", claims: ["CVP-CLD-020"] },
@@ -294,9 +294,10 @@ export const limbClaudication: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cg147, S.ukGuidance, S.textbook],
   claims: [
     { id: "CVP-CLD-010", text: "Metabolic vasodilatation in exercising muscle; atherosclerotic peripheral arterial disease and its risk factors; supply-demand mechanism of claudication and level of pain by lesion site; neurogenic and venous claudication; chronic limb-threatening and acute limb ischaemia; PAD as a marker of systemic atherosclerosis; and proposed mechanisms of benefit from exercise training. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "CVP-CLD-001", text: "CG147: assess for PAD with symptoms, diabetes, non-healing leg or foot wounds, unexplained leg pain or before compression hosiery; examine pulses and measure ABPI with a hand-held Doppler (highest ankle over highest arm pressure); in diabetes a normal or raised ABPI does not exclude PAD. Secondary prevention per NICE guidance; clopidogrel is an option, rivaroxaban plus aspirin for symptomatic PAD at high risk. Duplex ultrasound first when revascularisation is considered, then contrast MR angiography, or CT angiography if MRA is unsuitable. Offer supervised exercise to all with claudication (consider 2 hours a week for 3 months, to maximal pain). Angioplasty only after risk factor advice and failed supervised exercise; no primary stent except complete aorto-iliac occlusion; bypass if angioplasty fails or is unsuitable. Consider naftidrofuryl if exercise fails and revascularisation is declined; review at 3 to 6 months. Critical limb ischaemia: vascular MDT assessment, angioplasty or bypass, paracetamol and opioids for pain, no major amputation until revascularisation options are considered.", source: "nice-cg147", locator: "Recommendations 1.2.1 to 1.2.4, 1.3.1 to 1.3.5, 1.4.1 to 1.4.3, 1.5.1 to 1.5.10, 1.6.1 to 1.6.11", review: "unreviewed" },
     { id: "CVP-CLD-020", text: "ABPI with below 0.9 as abnormal and falsely high readings in calcified arteries; risk factor blood tests; duplex ultrasound; lumbar MRI for suspected neurogenic claudication; CT or MR angiography before intervention; emergency referral for acute limb ischaemia and urgent referral for rest pain or tissue loss; supervised exercise first line; secondary prevention with smoking cessation, statin, clopidogrel, blood pressure and diabetes control; angioplasty, stenting or bypass when symptoms remain limiting; naftidrofuryl as an option; amputation as a multidisciplinary decision. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

@@ -174,7 +174,7 @@ export const loinPain: TopicPage = {
       { test: "Bedside ultrasound of the aorta in older patients", shows: "Excludes an aneurysm before attributing pain to a stone.", node: "aaa", claims: ["KIP-LP-020"] },
     ],
     confirmatory: [
-      { test: "Non-contrast CT KUB, ideally within 24 hours of presentation", shows: "Stone size and position, hydronephrosis, and alternative diagnoses. Ultrasound first in pregnancy and children.", node: "ctkub", claims: ["KIP-LP-020"] },
+      { test: "Urgent low-dose non-contrast CT KUB within 24 hours of presentation", shows: "Stone size and position, hydronephrosis, and alternative diagnoses. Ultrasound first in pregnancy and children.", node: "ctkub", claims: ["KIP-LP-001"] },
     ],
     definitive: [
       { test: "Stone analysis and metabolic screen after a stone has passed or been removed", shows: "Guides prevention of further stones.", node: "stone", claims: ["KIP-LP-020"] },
@@ -182,16 +182,16 @@ export const loinPain: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Analgesia: NSAID first line if not contraindicated (intravenous paracetamol if NSAIDs are unsuitable, opioid if both are insufficient); antiemetic", claims: ["KIP-LP-020"] },
+      { action: "Analgesia: NSAID first line if not contraindicated (intravenous paracetamol if NSAIDs are unsuitable, opioid if both are insufficient); antiemetic", claims: ["KIP-LP-001", "KIP-LP-020"] },
       { action: "Sepsis with suspected obstruction: antibiotics, fluids and emergency urology for decompression (nephrostomy or ureteric stent)", claims: ["KIP-LP-020"] },
       { action: "Suspected leaking aneurysm: resuscitate cautiously and call vascular surgery immediately", claims: ["KIP-LP-020"] },
     ],
     firstLine: [
-      { action: "Small ureteric stones (under about 5 mm) usually pass: analgesia, fluids, consider an alpha-blocker for distal stones, and follow-up imaging", claims: ["KIP-LP-020"] },
+      { action: "Small ureteric stones (under about 5 mm) usually pass: analgesia, fluids, consider an alpha-blocker for distal stones under 10 mm, and follow-up imaging", claims: ["KIP-LP-001", "KIP-LP-020"] },
       { action: "Pyelonephritis without obstruction: antibiotics per local guidance, adjusted after culture", claims: ["KIP-LP-020"] },
     ],
     definitive: [
-      { action: "Stones unlikely to pass, uncontrolled pain or failing kidney function: ureteroscopy, shock wave lithotripsy or percutaneous nephrolithotomy (urology)", claims: ["KIP-LP-020"] },
+      { action: "Stones unlikely to pass, uncontrolled pain or failing kidney function: ureteroscopy, shock wave lithotripsy or percutaneous nephrolithotomy (urology)", claims: ["KIP-LP-001", "KIP-LP-020"] },
       { action: "Prevent recurrence: fluid intake, dietary advice and treatment of metabolic causes", claims: ["KIP-LP-020"] },
     ],
     escalation: [
@@ -304,9 +304,10 @@ export const loinPain: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng118, S.ukGuidance, S.textbook],
   claims: [
     { id: "KIP-LP-010", text: "Visceral innervation of kidney and ureter and referred pain; ureteric hyperperistalsis and narrow points; features distinguishing colic from peritonitis and pyelonephritis; haematuria not universal in stones; prostaglandin effects of obstruction and NSAIDs; leaking aortic aneurysm as a mimic; differential of loin pain; proposed reasons for rising stone incidence. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "KIP-LP-001", text: "NG118: suspected renal colic, urgent (within 24 hours) low-dose non-contrast CT in adults; ultrasound in pregnancy and first in children. Analgesia: NSAID by any route first, IV paracetamol if not suitable or insufficient, then consider opioids; no antispasmodics. Consider alpha-blockers for distal ureteric stones under 10 mm. Ureteric stone with colic: surgical treatment within 48 hours if pain not tolerated or stone unlikely to pass. Tables: renal under 10 mm offer SWL; 10 to 20 mm consider URS or SWL; over 20 mm offer PCNL. Ureteric under 10 mm offer SWL; 10 to 20 mm offer URS. Watchful waiting for asymptomatic renal stones under 5 mm. Measure serum calcium; consider stone analysis. Prevention: 2.5 to 3 L water, lemon juice, avoid carbonated drinks, salt 6 g or less, normal calcium; potassium citrate or thiazide for recurrent calcium oxalate stones.", source: "nice-ng118", locator: "Recommendations 1.1.1 to 1.1.3, 1.2.1 to 1.2.4, 1.3.1, 1.5.1 to 1.5.5 (tables 1 and 2), 1.7.1, 1.7.2, 1.8.1 to 1.8.5", review: "unreviewed" },
     { id: "KIP-LP-020", text: "Urinalysis, pregnancy test, bloods and cultures in loin pain; non-contrast CT KUB within 24 hours as first imaging in adults, ultrasound in pregnancy and children; bedside aortic ultrasound in older patients; NSAID first-line analgesia with paracetamol and opioid alternatives; conservative management of small stones (under about 5 mm) and alpha-blocker for distal stones; emergency decompression of infected obstructed kidney; indications for intervention and same-day urology; stone analysis and prevention; vascular referral for suspected aneurysm. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
