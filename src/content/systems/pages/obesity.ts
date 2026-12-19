@@ -143,7 +143,7 @@ export const obesity: TopicPage = {
       { text: "Low mood or binge eating", node: "psych", presents: ["altered-mood", "abnormal-eating-or-exercising-behaviour"] },
     ],
     signs: [
-      { text: "BMI 30 kg/m2 or more; central adiposity", node: "fat", claims: ["GM-OB-020"] },
+      { text: "BMI 30 kg/m2 or more; central adiposity", node: "fat", claims: ["GM-OB-001"] },
       { text: "Raised blood pressure", node: "cardiometabolic", presents: ["high-blood-pressure"] },
       { text: "Acanthosis nigricans (insulin resistance)", node: "insulinres" },
       { text: "Clues to secondary causes: purple striae, proximal weakness, goitre, slow relaxing reflexes", node: "drivers" },
@@ -161,9 +161,9 @@ export const obesity: TopicPage = {
           student: "Classifies severity with ethnicity-adjusted thresholds; waist-to-height ratio identifies central adiposity even at a lower BMI.",
         },
         node: "fat",
-        claims: ["GM-OB-020"],
+        claims: ["GM-OB-001"],
       },
-      { test: "Blood pressure, HbA1c, lipid profile, LFTs, U&E", shows: "Cardiometabolic complications and baseline before treatment.", node: "insulinres", claims: ["GM-OB-020"] },
+      { test: "Blood pressure, HbA1c, lipid profile, LFTs, U&E", shows: "Cardiometabolic complications and baseline before treatment.", node: "insulinres", claims: ["GM-OB-001", "GM-OB-020"] },
     ],
     confirmatory: [
       { test: "TSH; tests for Cushing syndrome only if clinical clues", shows: "Excludes secondary causes when suspected. Most obesity has no single endocrine cause.", node: "drivers", claims: ["GM-OB-020"] },
@@ -174,17 +174,17 @@ export const obesity: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Raise weight sensitively with permission; agree realistic goals (an initial loss of around 5 to 10% brings health benefits); treat complications such as hypertension, hyperglycaemia and OSA", claims: ["GM-OB-020"] },
+      { action: "Raise weight sensitively with permission; agree realistic goals (an initial loss of around 5 to 10% brings health benefits); treat complications such as hypertension, hyperglycaemia and OSA", claims: ["GM-OB-001", "GM-OB-020"] },
     ],
     firstLine: [
-      { action: "Multicomponent lifestyle intervention: reduced-energy diet, increased physical activity and less sitting, behaviour change support (self-monitoring, goal setting); refer to a behavioural weight management programme", claims: ["GM-OB-020"] },
+      { action: "Multicomponent lifestyle intervention: reduced-energy diet, increased physical activity and less sitting, behaviour change support (self-monitoring, goal setting); refer to a behavioural weight management programme", claims: ["GM-OB-001", "GM-OB-020"] },
       { action: "Review medicines that promote weight gain and switch where possible", claims: ["GM-OB-020"] },
     ],
     definitive: [
-      { action: "Drug treatment as an adjunct to lifestyle change: orlistat, or GLP-1 receptor agonist-based medicines within specialist weight management services when criteria are met; stop if weight loss is inadequate at review", claims: ["GM-OB-020"] },
+      { action: "Drug treatment as an adjunct to lifestyle change: tirzepatide (primary care or specialist service), semaglutide or liraglutide (specialist service) or orlistat, each with its own BMI and comorbidity criteria; review whether to continue if less than 5% of starting weight is lost (after 6 months for tirzepatide and semaglutide, 12 weeks for liraglutide and orlistat)", claims: ["GM-OB-001"] },
     ],
     escalation: [
-      { action: "Bariatric surgery for severe obesity (BMI 40 or more, or 35 to 40 with significant comorbidity such as type 2 diabetes) after specialist assessment, when other measures have not achieved enough weight loss; lifelong nutritional follow-up and supplements afterwards", claims: ["GM-OB-020"] },
+      { action: "Referral for bariatric surgery assessment at BMI 40 or more, or 35 to 39.9 with a significant weight-related condition, if the person agrees to lifelong follow-up (thresholds 2.5 lower for higher-risk ethnic groups); expedited assessment at BMI 35 or more with type 2 diabetes diagnosed in the past 10 years (consider at 30 to 34.9); lifelong nutritional monitoring and supplements afterwards", claims: ["GM-OB-001"] },
     ],
   },
   reasoning: [
@@ -293,9 +293,10 @@ export const obesity: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng246, S.ukGuidance, S.textbook],
   claims: [
     { id: "GM-OB-010", text: "Hypothalamic regulation of energy balance (leptin, ghrelin, GLP-1, peptide YY), genetic and environmental drivers, drug causes of weight gain, visceral and ectopic fat and insulin resistance, adaptive responses that drive weight regain, mechanical, metabolic, psychological and cancer complications of obesity, and weight stigma. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "GM-OB-020", text: "BMI categories (25 to 29.9 overweight, 30 or more obese) with thresholds lowered by 2.5 kg/m2 for higher-risk ethnic groups; waist-to-height ratio of 0.5 or more for central adiposity; baseline blood pressure, HbA1c, lipids and LFTs; testing for secondary causes when suspected; multicomponent lifestyle intervention first; orlistat or GLP-1 receptor agonist-based drugs within specialist services; bariatric surgery at BMI 40 or more, or 35 to 40 with significant comorbidity, after other measures; sleep study and driving advice for suspected OSA. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "GM-OB-001", text: "NICE NG246: BMI classes 18.5 to 24.9 healthy, 25 to 29.9 overweight, 30 to 34.9 obesity class 1, 35 to 39.9 class 2, 40 or more class 3; for South Asian, Chinese, other Asian, Middle Eastern, Black African or African-Caribbean backgrounds overweight 23 to 27.4 and obesity 27.5 or more; waist-to-height ratio with BMI below 35 (0.5 to 0.59 increased, 0.6 or more high central adiposity). Manage comorbidities as soon as found without waiting for weight loss; offer higher-level intervention for weight-related comorbidities. Medicines only alongside a reduced-calorie diet and more activity, after lifestyle approaches have started: tirzepatide (BMI 35 or more with a comorbidity), semaglutide (specialist service), liraglutide (specialist service, with non-diabetic hyperglycaemia and high cardiovascular risk), orlistat (BMI 30, or 28 with risk factors), with the stopping rules above. Bariatric surgery referral and expedited assessment criteria as above.", source: "nice-ng246", locator: "Recommendations 1.9.7, 1.9.8, 1.9.10, 1.9.11, 1.9.14, 1.9.16, 1.9.17, 1.11.12, 1.17.1, 1.17.2, 1.18.1 to 1.18.4, 1.18.10; table 1", review: "unreviewed" },
+    { id: "GM-OB-020", text: "Baseline blood pressure, HbA1c, lipids and liver tests in adults; testing for thyroid and Cushing causes; review of weight-gaining medicines; size of weight loss that brings benefit; sleep study and driving advice for suspected OSA. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

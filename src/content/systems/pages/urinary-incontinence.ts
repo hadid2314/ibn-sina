@@ -163,36 +163,36 @@ export const urinaryIncontinence: TopicPage = {
           student: "Separates stress, urgency and mixed symptoms, quantifies frequency, nocturia and voided volumes, and reveals excessive fluid or caffeine intake. Covers working and leisure days.",
         },
         node: "tests",
-        claims: ["KID-UI-020"],
+        claims: ["KID-UI-001"],
       },
-      { test: "Urine dipstick, with culture if positive or symptomatic", shows: "Infection, haematuria or glycosuria that would change the plan.", node: "detrusor", claims: ["KID-UI-020"] },
-      { test: "Abdominal and pelvic examination, including pelvic floor contraction, prolapse and a cough test; rectal examination in men", shows: "Palpable bladder, prolapse, atrophy, pelvic mass, prostate size and ability to contract the pelvic floor.", node: "support", claims: ["KID-UI-020"] },
+      { test: "Urine dipstick, with culture if positive or symptomatic", shows: "Infection, haematuria or glycosuria that would change the plan.", node: "detrusor", claims: ["KID-UI-001", "KID-UI-020"] },
+      { test: "Abdominal and pelvic examination, including pelvic floor contraction, prolapse and a cough test; rectal examination in men", shows: "Palpable bladder, prolapse, atrophy, pelvic mass, prostate size and ability to contract the pelvic floor.", node: "support", claims: ["KID-UI-001", "KID-UI-020"] },
     ],
     confirmatory: [
-      { test: "Post-void residual volume by bladder scan", shows: "Incomplete emptying when there are voiding symptoms, recurrent infection or a palpable bladder.", node: "overflow", claims: ["KID-UI-020"] },
+      { test: "Post-void residual volume by bladder scan", shows: "Incomplete emptying when there are voiding symptoms, recurrent infection or a palpable bladder.", node: "overflow", claims: ["KID-UI-001", "KID-UI-020"] },
     ],
     definitive: [
-      { test: "Urodynamic studies (filling and voiding cystometry)", shows: "Used when the diagnosis is unclear or before surgery in selected women: demonstrates urodynamic stress incontinence, detrusor overactivity or voiding dysfunction. Not needed before starting conservative treatment.", node: "tests", claims: ["KID-UI-020"] },
+      { test: "Urodynamic studies (filling and voiding cystometry)", shows: "Used when the diagnosis is unclear or before surgery in selected women: demonstrates urodynamic stress incontinence, detrusor overactivity or voiding dysfunction. Not needed before starting conservative treatment.", node: "tests", claims: ["KID-UI-001", "KID-UI-020"] },
     ],
   },
   management: {
     immediate: [
       { action: "Look for and treat reversible contributors: infection, constipation, medicines, high caffeine intake, delirium and difficulty reaching the toilet", claims: ["KID-UI-020"] },
-      { action: "Refer urgently when there is visible haematuria, a pelvic mass, a palpable bladder after voiding, suspected fistula or new neurological signs", claims: ["KID-UI-020"] },
+      { action: "Refer urgently when there is visible haematuria, a pelvic mass, a palpable bladder after voiding, suspected fistula or new neurological signs", claims: ["KID-UI-001", "KID-UI-020"] },
     ],
     firstLine: [
-      { action: "Lifestyle changes for all types: reduce caffeine, adjust fluid intake that is too high or too low, lose weight if body mass index is 30 kg/m² or more, stop smoking", claims: ["KID-UI-020"] },
-      { action: "Stress or mixed incontinence: supervised pelvic floor muscle training for at least three months", claims: ["KID-UI-020"] },
-      { action: "Urgency or mixed incontinence: bladder training for at least six weeks", claims: ["KID-UI-020"] },
+      { action: "Lifestyle changes for all types: reduce caffeine, adjust fluid intake that is too high or too low, lose weight if body mass index is 30 kg/m² or more, stop smoking", claims: ["KID-UI-001", "KID-UI-020"] },
+      { action: "Stress or mixed incontinence: supervised pelvic floor muscle training for at least three months", claims: ["KID-UI-001", "KID-UI-020"] },
+      { action: "Urgency or mixed incontinence: bladder training for at least six weeks", claims: ["KID-UI-001"] },
     ],
     definitive: [
-      { action: "Overactive bladder not controlled by bladder training: an antimuscarinic (for example solifenacin or tolterodine; immediate-release oxybutynin is avoided in frail older people), or mirabegron if antimuscarinics are unsuitable; review after about four weeks", claims: ["KID-UI-020"] },
-      { action: "Vaginal oestrogen for postmenopausal women with overactive bladder symptoms and vaginal atrophy", claims: ["KID-UI-020"] },
-      { action: "Overflow incontinence: treat the cause of retention; intermittent or indwelling catheterisation if it cannot be relieved", claims: ["KID-UI-020"] },
+      { action: "Overactive bladder not controlled by bladder training: an antimuscarinic (for example solifenacin or tolterodine; immediate-release oxybutynin is avoided in frail older people), or mirabegron if antimuscarinics are unsuitable; review after about four weeks", claims: ["KID-UI-001", "KID-UI-020"] },
+      { action: "Vaginal oestrogen for postmenopausal women with overactive bladder symptoms and vaginal atrophy", claims: ["KID-UI-001"] },
+      { action: "Overflow incontinence: treat the cause of retention; intermittent or indwelling catheterisation if it cannot be relieved", claims: ["KID-UI-001"] },
     ],
     escalation: [
-      { action: "Stress incontinence after failed conservative treatment: specialist discussion of surgery (colposuspension, autologous rectus fascial sling, urethral bulking injection) after full counselling; duloxetine only if surgery is declined or unsuitable", claims: ["KID-UI-020"] },
-      { action: "Refractory overactive bladder: bladder wall injection of botulinum toxin A, percutaneous sacral nerve stimulation, and rarely augmentation or diversion", claims: ["KID-UI-020"] },
+      { action: "Stress incontinence after failed conservative treatment: shared decision on colposuspension or an autologous rectus fascial sling (a retropubic mid-urethral mesh sling is also an option, as a permanent implant); bulking injections if these are unsuitable; duloxetine never first line and only second line if surgery is not wanted", claims: ["KID-UI-001"] },
+      { action: "Refractory overactive bladder: bladder wall injection of botulinum toxin A, percutaneous sacral nerve stimulation, and rarely augmentation or diversion", claims: ["KID-UI-001"] },
     ],
   },
   reasoning: [
@@ -300,9 +300,10 @@ export const urinaryIncontinence: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng123, S.ukGuidance, S.textbook],
   claims: [
     { id: "KID-UI-010", text: "Neural control of storage and voiding; urethral support and closure pressure; mechanisms and causes of stress, urgency, overflow and functional incontinence; clinical features that distinguish the types; consequences including skin damage, falls and psychosocial harm; fistula as a cause of continuous leakage; central effects of antimuscarinics in older people; myogenic and afferent theories of overactive bladder. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "KID-UI-020", text: "Classification by history; bladder diary for at least three days; urine dipstick; examination; post-void residual; limited role of urodynamics; referral red flags; lifestyle measures; supervised pelvic floor muscle training for at least three months; bladder training for at least six weeks; antimuscarinic or mirabegron with review at about four weeks and avoidance of immediate-release oxybutynin in frail older people; vaginal oestrogen; surgical and specialist options; duloxetine as second line. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "KID-UI-001", text: "NICE NG123 (women): bladder diary for at least 3 days; urine dipstick in all, with culture only if symptomatic or dipstick positive for leucocytes or nitrites; digital check of pelvic floor contraction; post-void residual by bladder scan if voiding dysfunction or recurrent UTI; no routine imaging. Lifestyle: caffeine reduction for overactive bladder, adjust high or low fluid intake, weight loss if BMI over 30. Supervised pelvic floor muscle training for at least 3 months first line for stress or mixed incontinence; bladder training for at least 6 weeks first line for urgency or mixed. Anticholinergic with the lowest acquisition cost, considering cognitive load; no immediate-release oxybutynin for frail older women; mirabegron or vibegron if anticholinergics are unsuitable; vaginal oestrogen with menopausal genitourinary symptoms; catheterisation (intermittent preferred) for persistent retention that cannot be corrected. Refractory overactive bladder: urodynamics, then botulinum toxin A 100 units after MDT review (with willingness to self-catheterise), percutaneous sacral nerve stimulation, then augmentation or diversion. Stress incontinence surgery as above; duloxetine not first line.", source: "nice-ng123", locator: "Recommendations 1.3.4, 1.3.5, 1.3.9, 1.3.10, 1.3.13, 1.3.19 to 1.3.21, 1.4.1 to 1.4.4, 1.4.11, 1.4.19, 1.4.20, 1.4.26, 1.4.29 to 1.4.32, 1.4.35, 1.4.37, 1.4.43, 1.4.44, 1.4.48, 1.4.52, 1.4.55, 1.4.56, 1.5.2, 1.5.3", review: "unreviewed" },
+    { id: "KID-UI-020", text: "Assessment and treatment in men (rectal and prostate examination); reversible contributors such as constipation, medicines and delirium; referral red flags beyond those in NICE 1.3.20; timing of medicine review; precise role of urodynamics before surgery. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
