@@ -189,7 +189,7 @@ export const cervicalEctropion: TopicPage = {
       { action: "Ablation of the area in a gynaecology or colposcopy clinic (silver nitrate cautery, cold coagulation or diathermy) once infection is excluded and screening is normal", detail: "Discharge is expected for a few weeks while the area heals with squamous epithelium.", claims: ["GYN-ECT-020"] },
     ],
     escalation: [
-      { action: "Cervix that looks suspicious: urgent suspected cancer referral. Persistent postcoital bleeding despite normal tests: refer to gynaecology", claims: ["GYN-ECT-020"] },
+      { action: "Cervix that looks suspicious: urgent suspected cancer referral. Persistent postcoital bleeding despite normal tests: refer to gynaecology", claims: ["GYN-ECT-001", "GYN-ECT-020"] },
       { action: "In pregnancy: do not ablate; it resolves after delivery. Assess bleeding in pregnancy on its own merits", claims: ["GYN-ECT-020"] },
     ],
   },
@@ -299,9 +299,10 @@ export const cervicalEctropion: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng12, S.ukGuidance, S.textbook],
   claims: [
     { id: "GYN-ECT-010", text: "Cervical epithelia and the squamocolumnar junction; oestrogen-driven eversion in puberty, pregnancy and combined hormonal contraception; appearance, contact bleeding and mucoid discharge; squamous metaplasia, the transformation zone and Nabothian follicles; benign nature; mimics including cervicitis, polyp and cancer; the proposed link with chlamydia and HPV susceptibility. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "GYN-ECT-001", text: "NICE NG12 (updated April 2026): consider a suspected cancer pathway referral if, on examination, the appearance of the cervix is consistent with cervical cancer.", source: "nice-ng12", locator: "Recommendation 1.5.16", review: "unreviewed" },
     { id: "GYN-ECT-020", text: "Speculum examination; testing for chlamydia and gonorrhoea; checking screening status without bringing screening forward; reassurance and no treatment when asymptomatic; changing oestrogen-containing contraception; ablation (silver nitrate, cold coagulation, diathermy) for symptoms after infection and neoplasia are excluded; no ablation in pregnancy; colposcopy or urgent referral for persistent bleeding or a suspicious cervix. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

@@ -163,12 +163,12 @@ export const hydronephrosis: TopicPage = {
           student: "Confirms dilatation, whether it is unilateral or bilateral, cortical thickness and the bladder residual volume. First-line in pregnancy and children.",
         },
         node: "dilate",
-        claims: ["KID-HYD-020"],
+        claims: ["KID-HYD-001", "KID-HYD-020"],
       },
       { test: "Urea and electrolytes, inflammatory markers, urinalysis and culture; blood cultures if febrile", shows: "Kidney function, potassium and evidence of infection.", node: "creatinine", claims: ["KID-HYD-020"] },
     ],
     confirmatory: [
-      { test: "Non-contrast CT of kidneys, ureters and bladder", shows: "The level of obstruction and almost all stones; the usual test for suspected renal colic in adults.", node: "block", claims: ["KID-HYD-020"] },
+      { test: "Non-contrast CT of kidneys, ureters and bladder", shows: "The level of obstruction and almost all stones; the usual test for suspected renal colic in adults.", node: "block", claims: ["KID-HYD-002", "KID-HYD-020"] },
       { test: "CT urogram or other contrast imaging when kidney function allows", shows: "Tumours, strictures and external compression.", node: "block", claims: ["KID-HYD-020"] },
     ],
     definitive: [
@@ -177,13 +177,13 @@ export const hydronephrosis: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Infected obstructed kidney: resuscitate, give intravenous antibiotics and arrange urgent decompression by nephrostomy or ureteric stent", claims: ["KID-HYD-020"] },
+      { action: "Infected obstructed kidney: resuscitate, give intravenous antibiotics and arrange urgent decompression by nephrostomy or ureteric stent", claims: ["KID-HYD-001", "KID-HYD-020"] },
       { action: "Bladder outflow obstruction: urethral catheter, recording the volume drained; treat hyperkalaemia", claims: ["KID-HYD-020"] },
     ],
     firstLine: [
-      { action: "Upper tract obstruction with renal impairment, a single kidney or uncontrolled pain: drain with a percutaneous nephrostomy or retrograde ureteric stent", claims: ["KID-HYD-020"] },
+      { action: "Upper tract obstruction with renal impairment, a single kidney or uncontrolled pain: drain with a percutaneous nephrostomy or retrograde ureteric stent", claims: ["KID-HYD-001", "KID-HYD-020"] },
       { action: "After relief, monitor urine output, weight, fluid balance and electrolytes for post-obstructive diuresis, replacing fluid as needed", claims: ["KID-HYD-020"] },
-      { action: "Analgesia for renal colic", claims: ["KID-HYD-020"] },
+      { action: "Analgesia for renal colic", claims: ["KID-HYD-002", "KID-HYD-020"] },
     ],
     definitive: [
       { action: "Treat the cause: stone removal, prostate surgery or medical treatment of prostatic enlargement, pyeloplasty for PUJ obstruction, dilatation or repair of strictures, oncological treatment or long-term stents for malignant obstruction", claims: ["KID-HYD-020"] },
@@ -299,9 +299,11 @@ export const hydronephrosis: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng118, S.ng148, S.ukGuidance, S.textbook],
   claims: [
     { id: "KID-HYD-010", text: "Normal urine drainage, causes of unilateral and bilateral obstruction by level, pressure effects on glomerular filtration and renal blood flow, acute versus chronic presentation, chronic high-pressure retention, dilatation without obstruction, complications (infection and pyonephrosis, parenchymal atrophy, post-obstructive diuresis) and the uncertainty about recovery after relief. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "KID-HYD-001", text: "Detect AKI by a creatinine rise of 26 micromol/L or more within 48 hours, a 50% or more rise known or presumed within 7 days, or urine output below 0.5 mL/kg/hour for more than 6 hours in adults (8 hours in children; children also a 25% fall in eGFR in 7 days); monitor creatinine, typically daily in hospital. Urine dipstick for blood, protein, leucocytes, nitrites and glucose as soon as AKI is suspected; think of nephritis if haematuria and proteinuria without infection or catheter trauma. Ultrasound not routinely when the cause is identified; within 6 hours if pyonephrosis suspected; within 24 hours if no cause found or at risk of obstruction. Refer upper tract obstruction to urology (immediately for pyonephrosis, obstructed solitary kidney, bilateral obstruction or complications); nephrostomy or stenting within 12 hours. Do not routinely offer loop diuretics (consider for fluid overload awaiting RRT or during recovery); do not offer low-dose dopamine. Refer immediately for RRT if hyperkalaemia, metabolic acidosis, uraemic complications, fluid overload or pulmonary oedema do not respond to medical management; discuss with nephrology within 24 hours for possible vasculitis, glomerulonephritis, interstitial nephritis or myeloma, no clear cause, inadequate response, complications, stage 3 AKI, a transplant, or CKD stage 4 or 5.", source: "nice-ng148", locator: "Recommendations 1.3.1, 1.3.2, 1.4.2 to 1.4.6, 1.5.1 to 1.5.5, 1.5.8, 1.5.11, 1.5.15", review: "unreviewed" },
+    { id: "KID-HYD-002", text: "NG118: suspected renal colic, urgent (within 24 hours) low-dose non-contrast CT in adults; ultrasound in pregnancy and first in children. Analgesia: NSAID by any route first, IV paracetamol if not suitable or insufficient, then consider opioids; no antispasmodics. Consider alpha-blockers for distal ureteric stones under 10 mm. Ureteric stone with colic: surgical treatment within 48 hours if pain not tolerated or stone unlikely to pass. Tables: renal under 10 mm offer SWL; 10 to 20 mm consider URS or SWL; over 20 mm offer PCNL. Ureteric under 10 mm offer SWL; 10 to 20 mm offer URS. Watchful waiting for asymptomatic renal stones under 5 mm. Measure serum calcium; consider stone analysis. Prevention: 2.5 to 3 L water, lemon juice, avoid carbonated drinks, salt 6 g or less, normal calcium; potassium citrate or thiazide for recurrent calcium oxalate stones.", source: "nice-ng118", locator: "Recommendations 1.1.1 to 1.1.3, 1.2.1 to 1.2.4, 1.3.1, 1.5.1 to 1.5.5 (tables 1 and 2), 1.7.1, 1.7.2, 1.8.1 to 1.8.5", review: "unreviewed" },
     { id: "KID-HYD-020", text: "Ultrasound and bladder scan as first tests, renal function, urinalysis and cultures, non-contrast CT for suspected stones, contrast imaging for other causes, diuretic renography; catheterisation for bladder outflow obstruction; nephrostomy or ureteric stent for upper tract obstruction; urgent decompression with antibiotics for an infected obstructed kidney; monitoring for post-obstructive diuresis; treatment of the underlying cause. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

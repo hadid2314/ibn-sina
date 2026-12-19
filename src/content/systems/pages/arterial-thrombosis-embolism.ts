@@ -173,7 +173,7 @@ export const arterialThrombosisEmbolism: TopicPage = {
           student: "Grades the limb as viable, threatened or irreversible. Sensory and motor loss with absent arterial signals mean immediate intervention.",
         },
         node: "neuro",
-        claims: ["CV-ATE-020"],
+        claims: ["CV-ATE-001", "CV-ATE-020"],
       },
       { test: "ECG, full blood count, renal function, potassium, creatine kinase, lactate, clotting and group and save", shows: "The likely source, baseline before heparin and surgery, and evidence of muscle injury.", node: "tests", claims: ["CV-ATE-020"] },
     ],
@@ -195,7 +195,7 @@ export const arterialThrombosisEmbolism: TopicPage = {
       { action: "Thrombosis on diseased artery: angiography with catheter-directed thrombolysis, angioplasty or bypass, according to the urgency and anatomy", claims: ["CV-ATE-020"] },
     ],
     definitive: [
-      { action: "Treat the source: long-term anticoagulation for AF or cardiac thrombus; antiplatelet, statin and risk factor control for atherothrombosis; repair of an aneurysm", claims: ["CV-ATE-020"] },
+      { action: "Treat the source: long-term anticoagulation for AF or cardiac thrombus; antiplatelet, statin and risk factor control for atherothrombosis; repair of an aneurysm", claims: ["CV-ATE-001", "CV-ATE-020"] },
       { action: "After revascularisation monitor potassium, renal function and urine output, and examine the calf repeatedly for compartment syndrome", claims: ["CV-ATE-020"] },
     ],
     escalation: [
@@ -310,9 +310,10 @@ export const arterialThrombosisEmbolism: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cg147, S.ukGuidance, S.textbook],
   claims: [
     { id: "CV-ATE-010", text: "Sources of arterial emboli and causes of thrombosis in situ, the role of collaterals, the order in which nerve, muscle and skin fail, the six Ps and their grading of urgency, the approximate 6-hour limit, distinguishing embolism from thrombosis, and the mechanisms of reperfusion injury and compartment syndrome. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "CV-ATE-001", text: "CG147: assess for PAD with symptoms, diabetes, non-healing leg or foot wounds, unexplained leg pain or before compression hosiery; examine pulses and measure ABPI with a hand-held Doppler (highest ankle over highest arm pressure); in diabetes a normal or raised ABPI does not exclude PAD. Secondary prevention per NICE guidance; clopidogrel is an option, rivaroxaban plus aspirin for symptomatic PAD at high risk. Duplex ultrasound first when revascularisation is considered, then contrast MR angiography, or CT angiography if MRA is unsuitable. Offer supervised exercise to all with claudication (consider 2 hours a week for 3 months, to maximal pain). Angioplasty only after risk factor advice and failed supervised exercise; no primary stent except complete aorto-iliac occlusion; bypass if angioplasty fails or is unsuitable. Consider naftidrofuryl if exercise fails and revascularisation is declined; review at 3 to 6 months. Critical limb ischaemia: vascular MDT assessment, angioplasty or bypass, paracetamol and opioids for pain, no major amputation until revascularisation options are considered.", source: "nice-cg147", locator: "Recommendations 1.2.1 to 1.2.4, 1.3.1 to 1.3.5, 1.4.1 to 1.4.3, 1.5.1 to 1.5.10, 1.6.1 to 1.6.11", review: "unreviewed" },
     { id: "CV-ATE-020", text: "Bedside grading with Doppler; baseline bloods and ECG; CT angiography when it does not delay treatment; analgesia, intravenous unfractionated heparin and immediate vascular referral; embolectomy for embolus; thrombolysis, angioplasty or bypass for thrombosis; search for and treatment of the source; monitoring after reperfusion; fasciotomy for compartment syndrome; amputation or palliation for irreversible ischaemia. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

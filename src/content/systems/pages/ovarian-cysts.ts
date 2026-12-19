@@ -169,12 +169,12 @@ export const ovarianCysts: TopicPage = {
           student: "The single most useful test: size, locularity, solid areas, bilaterality, ascites. A simple cyst before the menopause needs no tumour marker.",
         },
         node: "scan",
-        claims: ["GYN-OVCY-020"],
+        claims: ["GYN-OVCY-001", "GYN-OVCY-020"],
       },
     ],
     confirmatory: [
-      { test: "CA125 and risk of malignancy index in postmenopausal women (and when the scan is not clearly benign)", shows: "Estimates the chance of cancer and decides who needs the specialist team.", node: "malignant", claims: ["GYN-OVCY-020"] },
-      { test: "Alpha-fetoprotein, hCG and LDH in women under 40 with a complex mass", shows: "Germ cell tumour markers.", node: "malignant", claims: ["GYN-OVCY-020"] },
+      { test: "CA125 and risk of malignancy index in postmenopausal women (and when the scan is not clearly benign)", shows: "Estimates the chance of cancer and decides who needs the specialist team.", node: "malignant", claims: ["GYN-OVCY-001", "GYN-OVCY-020"] },
+      { test: "Alpha-fetoprotein, hCG and LDH in women under 40 with a complex mass", shows: "Germ cell tumour markers.", node: "malignant", claims: ["GYN-OVCY-002", "GYN-OVCY-020"] },
     ],
     definitive: [
       { test: "MRI pelvis for indeterminate or large cysts", shows: "Characterises fat, blood and solid tissue when ultrasound cannot.", node: "neoplasm", claims: ["GYN-OVCY-020"] },
@@ -196,7 +196,7 @@ export const ovarianCysts: TopicPage = {
       { action: "Postmenopausal simple cyst under 5 cm with normal CA125: conservative management with repeat scan; otherwise surgery, usually bilateral salpingo-oophorectomy", claims: ["GYN-OVCY-020"] },
     ],
     escalation: [
-      { action: "Suspicious features or a high risk of malignancy index: refer to the specialist gynaecological cancer multidisciplinary team; avoid spilling cyst contents at surgery", claims: ["GYN-OVCY-020"] },
+      { action: "Suspicious features or a high risk of malignancy index: refer to the specialist gynaecological cancer multidisciplinary team; avoid spilling cyst contents at surgery", claims: ["GYN-OVCY-002", "GYN-OVCY-020"] },
     ],
   },
   reasoning: [
@@ -305,9 +305,11 @@ export const ovarianCysts: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cg122, S.ng12, S.ukGuidance, S.textbook],
   claims: [
     { id: "GYN-OVCY-010", text: "Follicle and corpus luteum physiology, formation of functional cysts, types of benign ovarian neoplasm and endometrioma, ultrasound appearances, mechanisms of torsion, rupture and haemorrhage, the relation of malignancy risk to age and complexity, and the reasoning about CA125 predictive value. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "GYN-OVCY-001", text: "NICE NG12 (updated April 2026): refer on the suspected cancer pathway if examination finds ascites or a pelvic or abdominal mass that is not obviously fibroids. For persistent or frequent (especially more than 12 times a month) bloating, early satiety or loss of appetite, pelvic or abdominal pain, or urinary urgency or frequency, and for new irritable bowel symptoms at 50 or over: at 40 or over measure CA125 and arrange urgent ultrasound if it reaches the age-specific threshold (35 IU/mL at 40 to 49, 31 at 50 to 59, 24 at 60 to 69, 25 at 70 to 79, 31 at 80 and over); at 39 or under do not use CA125 alone and consider urgent ultrasound. Refer if ultrasound suggests cancer; otherwise look for other causes and safety-net.", source: "nice-ng12", locator: "Recommendations 1.5.1 to 1.5.11 and table 1", review: "unreviewed" },
+    { id: "GYN-OVCY-002", text: "NICE CG122: CA125 in secondary care if not already done, with AFP and beta-hCG under 40; ultrasound of abdomen and pelvis first; risk of malignancy index I with referral to the specialist team at 250 or more; CT abdomen and pelvis (thorax if indicated) if ovarian cancer is suggested; no routine MRI; tissue diagnosis (image-guided biopsy histology preferred) before chemotherapy except in exceptional cases. Apparent stage 1: retroperitoneal node assessment but not systematic lymphadenectomy; no adjuvant chemotherapy for optimally staged low-risk stage 1, 6 cycles of carboplatin for high-risk stage 1. Surgery aims for complete resection of macroscopic disease; first-line paclitaxel with platinum or platinum alone; PARP inhibitor maintenance (niraparib, olaparib, rucaparib) after response in advanced high-grade disease per technology appraisals.", source: "nice-cg122", locator: "Recommendations 1.2.1.1, 1.2.1.2, 1.2.2.1, 1.2.3.1 to 1.2.3.3, 1.2.4.1 to 1.2.4.3, 1.4.1.1, 1.4.1.2, 1.4.2.1, 1.4.2.2, 1.5.1.1, 1.5.3.1, 1.5.4.1 to 1.5.4.4", review: "unreviewed" },
     { id: "GYN-OVCY-020", text: "Pregnancy test and transvaginal ultrasound as first tests; no CA125 for simple premenopausal cysts; germ cell markers under 40 with a complex mass; premenopausal size bands (under 5 cm no follow-up, 5 to 7 cm yearly ultrasound, over 7 cm MRI or surgery); CA125 and risk of malignancy index after the menopause with conservative management of simple cysts under 5 cm and normal CA125; laparoscopic cystectomy; emergency management of rupture; referral to the cancer team. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

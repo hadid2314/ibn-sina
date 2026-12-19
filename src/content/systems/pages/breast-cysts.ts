@@ -174,7 +174,7 @@ export const breastCysts: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Refer a new discrete breast lump for assessment in a breast clinic; an unexplained lump in a woman aged 30 or over goes on the urgent suspected cancer pathway", claims: ["BR-CYS-020"] },
+      { action: "Refer a new discrete breast lump for assessment in a breast clinic; an unexplained lump in a woman aged 30 or over goes on the urgent suspected cancer pathway", claims: ["BR-CYS-001"] },
     ],
     firstLine: [
       { action: "Simple cyst without symptoms: explain the diagnosis and reassure; no treatment or routine follow-up is needed", claims: ["BR-CYS-020"] },
@@ -295,9 +295,10 @@ export const breastCysts: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng12, S.ukGuidance, S.textbook],
   claims: [
     { id: "BR-CYS-010", text: "Structure and involution of the terminal duct lobular unit; formation of cysts by duct obstruction with continued secretion and apocrine change; age distribution and relation to HRT; clinical features; ultrasound and mammographic appearances and their physical basis; appearance of cyst fluid; simple, complicated and complex cysts; intracystic tumours; relation of cysts and proliferative change to cancer risk. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "BR-CYS-001", text: "NICE NG12 (read 2026-12-19): refer on a suspected cancer pathway for breast cancer at 30 and over with an unexplained breast lump with or without pain, or at 50 and over with discharge, retraction or other concerning change in one nipple only; consider suspected cancer referral for skin changes suggesting breast cancer or an unexplained axillary lump at 30 and over; consider non-urgent referral under 30 with an unexplained breast lump.", source: "nice-ng12", locator: "Recommendations 1.4.1 to 1.4.3", review: "unreviewed" },
     { id: "BR-CYS-020", text: "Referral of a new discrete breast lump, including the urgent suspected cancer pathway from age 30; triple assessment; ultrasound with mammography by age; reassurance and no follow-up for asymptomatic simple cysts; aspiration of symptomatic cysts with fluid discarded unless bloodstained; cytology and core biopsy for bloodstained fluid, residual mass, solid component or complex cyst; reassessment of repeatedly refilling cysts; treatment of infected cysts. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

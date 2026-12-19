@@ -197,7 +197,7 @@ export const musclePainMyalgia: TopicPage = {
     ],
     firstLine: [
       { action: "Self-limiting myalgia: rest, simple analgesia, graded return to activity", claims: ["MSP-MYA-020"] },
-      { action: "Statin-associated muscle symptoms: check CK, stop or change the statin according to severity, and reconsider cardiovascular risk management", claims: ["MSP-MYA-020"] },
+      { action: "Statin-associated muscle symptoms: check CK, stop or change the statin according to severity, and reconsider cardiovascular risk management", claims: ["MSP-MYA-001", "MSP-MYA-020"] },
       { action: "PMR: exclude mimics, then low-dose oral corticosteroid with a slow taper; the rapid response supports the diagnosis", claims: ["MSP-MYA-020"] },
     ],
     definitive: [
@@ -315,9 +315,10 @@ export const musclePainMyalgia: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng238, S.ukGuidance, S.textbook],
   claims: [
     { id: "MSP-MYA-010", text: "Muscle nociception and release of CK and myoglobin; delayed-onset soreness and viral myalgia; causes and consequences of rhabdomyolysis; polymyositis, dermatomyositis and polymyalgia rheumatica with giant cell arteritis overlap; hypothyroid, osteomalacic and electrolyte myalgia; fibromyalgia; necrotising fasciitis; evidence on statin-associated muscle symptoms. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "MSP-MYA-001", text: "NG238: QRISK3 for people 25 to 84 without CVD (and type 2 diabetes); no risk tool for type 1 diabetes, CKD (eGFR under 60 or albuminuria) or familial hypercholesterolaemia. Primary prevention: offer atorvastatin 20 mg at QRISK3 10% or more, aim for over 40% fall in non-HDL; consider at 85 and over. Secondary prevention: atorvastatin 80 mg whatever the cholesterol (lower if interactions, adverse-effect risk or preference), target LDL 2.0 or non-HDL 2.6 mmol/L or less; consider ezetimibe even if target met; PCSK9 inhibitors or inclisiran per appraisals. CKD: atorvastatin 20 mg, increase if eGFR 30 or more and target missed. Specialist assessment if total cholesterol over 9.0 or non-HDL over 7.5 mmol/L. Transaminases under 3 times normal do not exclude a statin. Check lipids and transaminases at 2 to 3 months, transaminases at 12 months; creatine kinase only with symptoms. Ezetimibe if statins are not tolerated. No plant stanols or sterols.", source: "nice-ng238", locator: "Recommendations 1.1.7 to 1.1.9, 1.3.11, 1.4.5, 1.4.8, 1.5.6, 1.5.7, 1.6.1, 1.6.7 to 1.6.13, 1.7.1 to 1.7.10, 1.8.1, 1.8.2, 1.10.1 to 1.10.4, 1.11.1 to 1.11.10", review: "unreviewed" },
     { id: "MSP-MYA-020", text: "CK, electrolytes, renal function, ESR and CRP; urine dipstick and microscopy; ECG; thyroid, bone and vitamin D tests; myositis antibodies, EMG, MRI and biopsy; cancer screening in dermatomyositis; urgent assessment for giant cell arteritis; IV fluids and hyperkalaemia treatment in rhabdomyolysis; surgical debridement for necrotising fasciitis; statin review; low-dose corticosteroid for PMR; immunosuppression for myositis; treating endocrine and metabolic causes; fibromyalgia support; specialist escalation. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

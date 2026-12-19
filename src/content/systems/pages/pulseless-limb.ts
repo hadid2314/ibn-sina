@@ -176,7 +176,7 @@ export const pulselessLimb: TopicPage = {
           student: "Level of occlusion, arterial and venous signals, sensory and motor function to grade viability; compare with the other limb.",
         },
         node: "doppler",
-        claims: ["CVP-PUL-020"],
+        claims: ["CVP-PUL-001", "CVP-PUL-020"],
       },
       { test: "ECG", shows: "AF or recent infarction as an embolic source.", node: "embolus", claims: ["CVP-PUL-020"] },
       { test: "FBC, U&E, CK, lactate, clotting, group and save", shows: "Baseline before heparin and surgery; potassium, muscle damage and kidney function.", node: "reperf", claims: ["CVP-PUL-020"] },
@@ -199,7 +199,7 @@ export const pulselessLimb: TopicPage = {
       { action: "Thrombosis on diseased artery: catheter-directed thrombolysis, angioplasty or bypass, chosen by the vascular team", claims: ["CVP-PUL-020"] },
     ],
     definitive: [
-      { action: "Long-term anticoagulation for an embolic source such as AF; secondary prevention (antiplatelet, statin, smoking cessation) for atherosclerosis", claims: ["CVP-PUL-020"] },
+      { action: "Long-term anticoagulation for an embolic source such as AF; secondary prevention (antiplatelet, statin, smoking cessation) for atherosclerosis", claims: ["CVP-PUL-001", "CVP-PUL-020"] },
       { action: "Non-viable limb: primary amputation or palliative care, discussed with the patient and family", claims: ["CVP-PUL-020"] },
     ],
     escalation: [
@@ -313,9 +313,10 @@ export const pulselessLimb: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cg147, S.ukGuidance, S.textbook],
   claims: [
     { id: "CVP-PUL-010", text: "Arterial supply and pulses of the limbs; collateral formation; embolic versus thrombotic acute limb ischaemia and their clinical features; traumatic and dissection causes; chronic occlusion with collaterals; the six Ps and markers of threatened and irreversible ischaemia; Doppler signal grading; muscle and nerve ischaemic tolerance; ischaemia-reperfusion injury, compartment syndrome and hyperkalaemia. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "CVP-PUL-001", text: "CG147: assess for PAD with symptoms, diabetes, non-healing leg or foot wounds, unexplained leg pain or before compression hosiery; examine pulses and measure ABPI with a hand-held Doppler (highest ankle over highest arm pressure); in diabetes a normal or raised ABPI does not exclude PAD. Secondary prevention per NICE guidance; clopidogrel is an option, rivaroxaban plus aspirin for symptomatic PAD at high risk. Duplex ultrasound first when revascularisation is considered, then contrast MR angiography, or CT angiography if MRA is unsuitable. Offer supervised exercise to all with claudication (consider 2 hours a week for 3 months, to maximal pain). Angioplasty only after risk factor advice and failed supervised exercise; no primary stent except complete aorto-iliac occlusion; bypass if angioplasty fails or is unsuitable. Consider naftidrofuryl if exercise fails and revascularisation is declined; review at 3 to 6 months. Critical limb ischaemia: vascular MDT assessment, angioplasty or bypass, paracetamol and opioids for pain, no major amputation until revascularisation options are considered.", source: "nice-cg147", locator: "Recommendations 1.2.1 to 1.2.4, 1.3.1 to 1.3.5, 1.4.1 to 1.4.3, 1.5.1 to 1.5.10, 1.6.1 to 1.6.11", review: "unreviewed" },
     { id: "CVP-PUL-020", text: "Clinical assessment with handheld Doppler; ECG; FBC, U&E, CK, lactate, clotting, group and save; CT angiography when it does not delay treatment; echocardiography for the source; analgesia, IV fluids and IV unfractionated heparin unless contraindicated; immediate vascular referral; embolectomy for embolus; thrombolysis, angioplasty or bypass for thrombosis; anticoagulation and secondary prevention; amputation or palliation for a non-viable limb; post-reperfusion monitoring and fasciotomy. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

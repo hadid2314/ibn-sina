@@ -174,7 +174,7 @@ export const fibroadenoma: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Refer for breast clinic assessment: urgent suspected cancer pathway for an unexplained lump at age 30 or over; non-urgent referral is considered for women under 30", claims: ["BR-FA-020"] },
+      { action: "Refer for breast clinic assessment: urgent suspected cancer pathway for an unexplained lump at age 30 or over; non-urgent referral is considered for women under 30", claims: ["BR-FA-001", "BR-FA-020"] },
     ],
     firstLine: [
       { action: "Confirmed fibroadenoma: explain that it is benign, does not become cancer and can safely be left; no routine follow-up is needed for a small, typical lesion", claims: ["BR-FA-020"] },
@@ -294,9 +294,10 @@ export const fibroadenoma: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng12, S.ukGuidance, S.textbook],
   claims: [
     { id: "BR-FA-010", text: "Structure of the terminal duct lobular unit and its stroma; fibroadenoma as a benign fibroepithelial tumour with hormone responsiveness; expansile growth and pseudocapsule; clinical features, age distribution and multiplicity; ultrasound, mammographic and histological appearances; natural history; simple, complex, juvenile and giant variants; phyllodes tumour and its behaviour; reported stromal mutations. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "BR-FA-001", text: "NICE NG12 (read 2026-12-19): refer on a suspected cancer pathway for breast cancer at 30 and over with an unexplained breast lump with or without pain, or at 50 and over with discharge, retraction or other concerning change in one nipple only; consider suspected cancer referral for skin changes suggesting breast cancer or an unexplained axillary lump at 30 and over; consider non-urgent referral under 30 with an unexplained breast lump.", source: "nice-ng12", locator: "Recommendations 1.4.1 to 1.4.3", review: "unreviewed" },
     { id: "BR-FA-020", text: "Referral of breast lumps by age (urgent suspected cancer pathway from age 30; non-urgent referral considered under 30); triple assessment with ultrasound as first imaging in young women and mammography in older women; core biopsy, with omission in very young women by local policy; reassurance and no routine follow-up for small confirmed lesions; excision for large (commonly over 3 cm), growing or symptomatic lumps, uncertain biopsy or patient preference; vacuum-assisted excision; excision with a margin for suspected phyllodes tumour; action on discordant assessment. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

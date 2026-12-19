@@ -189,7 +189,7 @@ export const cardiomyopathy: TopicPage = {
         node: "tests",
         claims: ["CV-CM-020"],
       },
-      { test: "Bloods: natriuretic peptide, renal and liver function, thyroid function, ferritin, full blood count", shows: "Supports heart failure and looks for treatable causes such as thyroid disease and iron overload.", node: "cause", claims: ["CV-CM-020"] },
+      { test: "Bloods: natriuretic peptide, renal and liver function, thyroid function, ferritin, full blood count", shows: "Supports heart failure and looks for treatable causes such as thyroid disease and iron overload.", node: "cause", claims: ["CV-CM-001", "CV-CM-020"] },
     ],
     confirmatory: [
       { test: "Transthoracic echocardiography", shows: "Wall thickness, cavity size, ejection fraction, diastolic function, outflow gradient at rest and with provocation, and valve function.", node: "tests", claims: ["CV-CM-020"] },
@@ -206,7 +206,7 @@ export const cardiomyopathy: TopicPage = {
     ],
     firstLine: [
       { action: "HCM with symptoms: a beta-blocker, or verapamil if not tolerated; avoid dehydration and use vasodilators and diuretics with care when there is obstruction", claims: ["CV-CM-020"] },
-      { action: "DCM: standard treatment for heart failure with reduced ejection fraction (ACE inhibitor, beta-blocker, mineralocorticoid receptor antagonist, SGLT2 inhibitor) and removal of the cause, such as alcohol", claims: ["CV-CM-020"] },
+      { action: "DCM: standard treatment for heart failure with reduced ejection fraction (ACE inhibitor, beta-blocker, mineralocorticoid receptor antagonist, SGLT2 inhibitor) and removal of the cause, such as alcohol", claims: ["CV-CM-002", "CV-CM-020"] },
       { action: "Anticoagulation for atrial fibrillation or intracardiac thrombus", claims: ["CV-CM-020"] },
     ],
     definitive: [
@@ -326,9 +326,11 @@ export const cardiomyopathy: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng106, S.ukGuidance, S.textbook],
   claims: [
     { id: "CV-CM-010", text: "Definition and classification of cardiomyopathies; genetics and pathology of hypertrophic, dilated, restrictive and arrhythmogenic forms; dynamic outflow obstruction and the effect of posture and medicines; clinical signs; causes of dilated and restrictive disease; mechanisms of arrhythmia and sudden death; distinction from athlete's heart; incomplete penetrance. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "CV-CM-001", text: "Measure NT-proBNP in suspected heart failure; above 2,000 ng/L refer urgently for specialist assessment and echo within 2 weeks; 400 to 2,000 within 6 weeks; under 400 in an untreated person makes heart failure less likely; obesity, African or African-Caribbean background and heart failure medicines can reduce levels; other conditions can raise them.", source: "nice-ng106", locator: "Recommendations 1.2.2 to 1.2.7", review: "unreviewed" },
+    { id: "CV-CM-002", text: "HFrEF: offer ACE inhibitor, beta-blocker, MRA and SGLT2 inhibitor; consider switching ACE inhibitor to ARNI if symptomatic on maximum tolerated doses; ivabradine per TA267; hydralazine with nitrate if ACE inhibitors, ARNIs and ARBs not tolerated; digoxin if worsening despite optimised treatment; avoid verapamil, diltiazem and short-acting dihydropyridines. HFpEF: consider MRA and SGLT2 inhibitor.", source: "nice-ng106", locator: "Recommendations 1.4.1, 1.4.2, 1.4.8 to 1.4.12, 1.5.5", review: "unreviewed" },
     { id: "CV-CM-020", text: "ECG, blood tests, echocardiography, cardiac MRI, ambulatory monitoring and exercise testing; genetic testing and screening of first-degree relatives; beta-blocker or verapamil and caution with vasodilators and diuretics in obstructive hypertrophic cardiomyopathy; standard heart failure treatment in dilated cardiomyopathy; anticoagulation for atrial fibrillation; implantable defibrillators for high-risk patients; septal reduction; resynchronisation, mechanical support and transplantation; specialist care of restrictive disease. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

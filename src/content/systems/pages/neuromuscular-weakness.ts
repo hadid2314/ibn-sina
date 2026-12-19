@@ -177,7 +177,7 @@ export const neuromuscularWeakness: TopicPage = {
           student: "A falling FVC, weak cough or bulbar weakness signals the need for critical care review; saturations and gases change late. GBS needs cardiac monitoring for autonomic instability.",
         },
         node: "resp",
-        claims: ["PNP-NMW-020"],
+        claims: ["PNP-NMW-001", "PNP-NMW-020"],
       },
       { test: "Creatine kinase, urea and electrolytes, potassium, calcium, magnesium, phosphate, thyroid function, glucose, full blood count, inflammatory markers", shows: "Myopathy, rhabdomyolysis, electrolyte and endocrine causes.", node: "ck", claims: ["PNP-NMW-020"] },
     ],
@@ -191,7 +191,7 @@ export const neuromuscularWeakness: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "ABCDE; serial FVC and swallow assessment; nil by mouth if bulbar weakness; early critical care review for falling FVC, weak cough or bulbar failure; VTE prophylaxis if immobile", claims: ["PNP-NMW-020"] },
+      { action: "ABCDE; serial FVC and swallow assessment; nil by mouth if bulbar weakness; early critical care review for falling FVC, weak cough or bulbar failure; VTE prophylaxis if immobile", claims: ["PNP-NMW-001", "PNP-NMW-020"] },
     ],
     firstLine: [
       { action: "Guillain-Barré syndrome: intravenous immunoglobulin or plasma exchange; cardiac monitoring; analgesia for neuropathic and back pain", claims: ["PNP-NMW-020"] },
@@ -313,9 +313,10 @@ export const neuromuscularWeakness: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng127, S.ukGuidance, S.textbook],
   claims: [
     { id: "PNP-NMW-010", text: "Organisation of the lower motor pathway and lower versus upper motor neurone signs; motor neurone disease; Guillain-Barré syndrome with molecular mimicry, ascending weakness, areflexia and autonomic involvement; myasthenia gravis with receptor antibodies, safety margin and fatigability; Lambert-Eaton syndrome and botulism; inflammatory, endocrine, drug, electrolyte and inherited myopathies; respiratory and bulbar failure with late fall in oxygen saturation; role of the thymus and thymectomy in myasthenia. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "PNP-NMW-001", text: "NICE NG127: refer immediately adults with rapidly progressive (within 4 weeks) symmetrical limb weakness for neurological assessment and assessment of bulbar and respiratory function, and adults with rapidly progressive (hours to days) symmetrical numbness and weakness or imbalance.", source: "nice-ng127", locator: "Recommendations for adults aged over 16, 1.7.2 and 1.10.2", review: "unreviewed" },
     { id: "PNP-NMW-020", text: "Serial FVC, swallow assessment and cardiac monitoring; creatine kinase, electrolytes, thyroid function and other bloods; nerve conduction studies, repetitive stimulation and EMG; acetylcholine receptor, MuSK and myositis antibodies; lumbar puncture; CT thorax, muscle biopsy or MRI and MRI spine; critical care review for falling FVC or bulbar failure; VTE prophylaxis; intravenous immunoglobulin or plasma exchange for GBS and myasthenic crisis; pyridostigmine and immunosuppression for myasthenia and avoidance of aminoglycosides and magnesium; electrolyte correction, stopping implicated drugs and fluids for rhabdomyolysis; thymectomy; immunosuppression and cancer screening in myositis; intensive care and urgent neurology escalation. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

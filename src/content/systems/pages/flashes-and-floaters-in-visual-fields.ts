@@ -181,10 +181,10 @@ export const flashesAndFloatersInVisualFields: TopicPage = {
         node: "curtain",
         claims: ["EYP-FLF-020"],
       },
-      { test: "History of one eye or both, duration, pattern of floaters, myopia, surgery, trauma and diabetes", shows: "Separates monocular retinal causes from binocular cortical aura and identifies risk.", node: "floaters", claims: ["EYP-FLF-020"] },
+      { test: "History of one eye or both, duration, pattern of floaters, myopia, surgery, trauma and diabetes", shows: "Separates monocular retinal causes from binocular cortical aura and identifies risk.", node: "floaters", claims: ["EYP-FLF-001", "EYP-FLF-020"] },
     ],
     confirmatory: [
-      { test: "Urgent dilated fundoscopy by an eye specialist (slit lamp, indirect ophthalmoscopy)", shows: "PVD, retinal tear, detachment and whether the macula is on or off.", node: "fundus", claims: ["EYP-FLF-020"] },
+      { test: "Urgent dilated fundoscopy by an eye specialist (slit lamp, indirect ophthalmoscopy)", shows: "PVD, retinal tear, detachment and whether the macula is on or off.", node: "fundus", claims: ["EYP-FLF-001", "EYP-FLF-020"] },
     ],
     definitive: [
       { test: "B-scan ultrasound when vitreous haemorrhage hides the retina; optical coherence tomography of the macula", shows: "Hidden detachment; macular status.", node: "fundus", claims: ["EYP-FLF-020"] },
@@ -192,15 +192,15 @@ export const flashesAndFloatersInVisualFields: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "New flashes or floaters with a curtain, reduced vision or a shower of floaters: same-day referral to eye services", claims: ["EYP-FLF-020"] },
-      { action: "New flashes or floaters without red flags: prompt assessment by an eye specialist or optometrist within the local urgent pathway, with clear safety-netting", claims: ["EYP-FLF-020"] },
+      { action: "New flashes or floaters with a curtain, reduced vision or a shower of floaters: same-day referral to eye services", claims: ["EYP-FLF-001"] },
+      { action: "New flashes or floaters without red flags: prompt assessment by an eye specialist or optometrist within the local urgent pathway, with clear safety-netting", claims: ["EYP-FLF-001", "EYP-FLF-020"] },
     ],
     firstLine: [
       { action: "Uncomplicated PVD: explain, reassure that floaters usually become less noticeable, and safety-net to return the same day with a shower of floaters, curtain or blurred vision", claims: ["EYP-FLF-020"] },
       { action: "Retinal tear without detachment: laser retinopexy or cryotherapy to seal the tear", claims: ["EYP-FLF-020"] },
     ],
     definitive: [
-      { action: "Retinal detachment: surgical repair (vitrectomy, scleral buckle or pneumatic retinopexy), most urgent while the macula is still attached", claims: ["EYP-FLF-020"] },
+      { action: "Retinal detachment: surgical repair (vitrectomy, scleral buckle or pneumatic retinopexy), most urgent while the macula is still attached", claims: ["EYP-FLF-001", "EYP-FLF-020"] },
       { action: "Vitreous haemorrhage: treat the cause (for example retinal laser for proliferative diabetic retinopathy); vitrectomy if it does not clear", claims: ["EYP-FLF-020"] },
     ],
     escalation: [
@@ -314,9 +314,10 @@ export const flashesAndFloatersInVisualFields: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksRD, S.ukGuidance, S.textbook],
   claims: [
     { id: "EYP-FLF-010", text: "Vitreous structure and attachments; syneresis and posterior vitreous detachment; traction-induced photopsia; retinal tear and rhegmatogenous detachment with field loss opposite the detachment; vitreous haemorrhage from new vessels; migraine aura from cortical spreading depolarisation; risk factors; macular detachment and central vision loss; anomalous posterior vitreous detachment. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "EYP-FLF-001", text: "Retinal detachment separates the neurosensory retina from the pigment epithelium: rhegmatogenous (most common, from a tear as the vitreous separates), exudative and tractional (proliferative diabetic retinopathy). Incidence about 10 to 15 per 100,000 a year. Risk factors: myopia, family history, trauma, cataract surgery, proliferative diabetic retinopathy. Untreated symptomatic detachment leads to permanent visual loss; repair before the macula detaches reduces the risk. Suspect with new floaters or flashes, sudden painless progressive field loss or reduced, blurred or distorted vision. With signs of sight-threatening disease (field loss, reduced acuity, fundal signs of detachment or vitreous haemorrhage): same-day referral to an ophthalmologist with retinal expertise. Without them: urgent review within 24 hours by someone competent in slit-lamp and indirect ophthalmoscopy. Advise on driving, warning signs and eye protection in at-risk sports.", source: "nice-cks-retinal-detachment", locator: "CKS Retinal detachment: Summary", review: "unreviewed" },
     { id: "EYP-FLF-020", text: "Acuity, confrontation fields, pupils and red reflex; history of monocular versus binocular symptoms and risk factors; urgent dilated fundoscopy by an eye specialist; B-scan ultrasound and optical coherence tomography; same-day referral with red flags and prompt assessment otherwise; reassurance and safety-netting for uncomplicated PVD; laser retinopexy or cryotherapy for tears; surgical repair of detachment with urgency set by macular status; treatment of the cause of vitreous haemorrhage; neurological assessment for atypical aura; combined hormonal contraception caution in migraine with aura. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

@@ -190,7 +190,7 @@ export const painfulSexualIntercourse: TopicPage = {
     ],
     confirmatory: [
       { test: "Vaginal swabs and NAAT for chlamydia and gonorrhoea; herpes swab of ulcers", shows: "Infective causes to treat.", node: "swab", claims: ["GYP-DPR-020"] },
-      { test: "Transvaginal ultrasound for deep dyspareunia", shows: "Endometrioma, ovarian cysts, fibroids, hydrosalpinx.", node: "swab", claims: ["GYP-DPR-020"] },
+      { test: "Transvaginal ultrasound for deep dyspareunia", shows: "Endometrioma, ovarian cysts, fibroids, hydrosalpinx.", node: "swab", claims: ["GYP-DPR-002", "GYP-DPR-020"] },
     ],
     definitive: [
       { test: "Vulval biopsy for atypical or suspicious lesions; laparoscopy for suspected endometriosis or adhesions", shows: "Dermatosis or neoplasia; deep pelvic disease.", node: "harm", claims: ["GYP-DPR-020"] },
@@ -202,12 +202,12 @@ export const painfulSexualIntercourse: TopicPage = {
       { action: "Fever with pelvic tenderness: treat as PID with antibiotics and assess for abscess; persistent vulval ulcer or lump or postcoital bleeding: urgent suspected cancer referral", claims: ["GYP-DPR-020"] },
     ],
     firstLine: [
-      { action: "Atrophy: vaginal lubricants and moisturisers; vaginal oestrogen for genitourinary syndrome of menopause", claims: ["GYP-DPR-020"] },
+      { action: "Atrophy: vaginal lubricants and moisturisers; vaginal oestrogen for genitourinary syndrome of menopause", claims: ["GYP-DPR-001", "GYP-DPR-020"] },
       { action: "Treat infection (antifungal, antibiotics with partner notification, antivirals); lichen sclerosus: potent topical corticosteroid and emollients with follow-up", claims: ["GYP-DPR-020"] },
     ],
     definitive: [
       { action: "Vaginismus and vestibulodynia: explanation, pelvic floor physiotherapy, graded dilators, psychosexual therapy; topical anaesthetic before sex in some cases", claims: ["GYP-DPR-020"] },
-      { action: "Deep dyspareunia: treat the cause (endometriosis by hormonal treatment or surgery; PID by antibiotics); refer to gynaecology if persistent", claims: ["GYP-DPR-020"] },
+      { action: "Deep dyspareunia: treat the cause (endometriosis by hormonal treatment or surgery; PID by antibiotics); refer to gynaecology if persistent", claims: ["GYP-DPR-002", "GYP-DPR-020"] },
     ],
     escalation: [
       { action: "Specialist vulval clinic for dermatoses and persistent vulval pain; psychosexual services; FGM specialist service where relevant; gynaecology for deep pelvic disease", claims: ["GYP-DPR-020"] },
@@ -319,9 +319,11 @@ export const painfulSexualIntercourse: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng73, S.ng23, S.ukGuidance, S.textbook],
   claims: [
     { id: "GYP-DPR-010", text: "Physiology of sexual arousal, lubrication, oestrogen effects on the vaginal epithelium and pelvic floor relaxation; superficial causes (menopausal and lactational atrophy, poor arousal, candidiasis, herpes, trichomoniasis, lichen sclerosus and planus, perineal scarring, FGM, vaginismus, vestibulodynia) and deep causes (endometriosis, PID, ovarian masses, adhesions, fibroids, bowel and bladder disease); the pain, fear and guarding cycle; complications including vulval cancer in lichen sclerosus; mechanisms of vestibulodynia. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "GYP-DPR-001", text: "Offer vaginal oestrogen for genitourinary symptoms associated with menopause, including in people using systemic HRT, choosing cream, gel, tablet, pessary or ring together, with regular review; serious adverse effects are very rare and absorption is minimal; symptoms often return on stopping. It can be used alone or with non-hormonal moisturisers or lubricants, which are considered alone if oestrogen is contraindicated or not wanted. Consider vaginal prasterone if these fail or are not tolerated, and oral ospemifene if local treatment is impractical. With a history of breast cancer, offer non-hormonal moisturisers or lubricants first, consider vaginal oestrogen if symptoms continue, and work with a breast cancer specialist for people on adjuvant aromatase inhibitors.", source: "nice-ng23", locator: "Recommendations 1.5.5 to 1.5.19", review: "unreviewed" },
+    { id: "GYP-DPR-002", text: "Suspect with chronic pelvic pain, dysmenorrhoea affecting life, deep dyspareunia, cyclical bowel or urinary symptoms, or infertility with these; abdominal and pelvic examination; transvaginal ultrasound for all, a normal scan not excluding disease; no CA125; specialist ultrasound or MRI for deep disease; laparoscopy even with normal imaging; trial of paracetamol or NSAID; hormonal treatment; referral routes; laparoscopic surgery choices; GnRH agonist before deep surgery; no hormones when trying to conceive; fertility-sparing surgery.", source: "nice-ng73", locator: "Recommendations 1.3.1 to 1.3.6, 1.4.2 to 1.4.7, 1.5.1 to 1.5.15, 1.9.3 to 1.9.10, 1.10.1 to 1.10.4", review: "unreviewed" },
     { id: "GYP-DPR-020", text: "Sensitive history including site, timing, consent and safety; chaperoned examination; vaginal swabs, chlamydia and gonorrhoea NAAT, herpes swabs; transvaginal ultrasound; vulval biopsy; laparoscopy; safeguarding and sexual assault referral; antibiotics for PID; urgent referral for suspicious vulval lesions or postcoital bleeding; lubricants, moisturisers and vaginal oestrogen; treatment of infections; topical corticosteroid for lichen sclerosus; pelvic floor physiotherapy, dilators and psychosexual therapy; treatment of deep causes; specialist vulval, psychosexual, FGM and gynaecology services. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

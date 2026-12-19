@@ -178,19 +178,19 @@ export const fasciculation: TopicPage = {
       { test: "MRI of the cervical spine (and brain if indicated)", shows: "Excludes cervical myeloradiculopathy and other structural mimics.", node: "root", claims: ["PNP-FAS-020"] },
     ],
     definitive: [
-      { test: "Respiratory function (forced vital capacity, sitting and lying) and swallowing assessment in suspected MND", shows: "Diaphragm weakness and aspiration risk, guiding ventilation and feeding decisions.", node: "resp", claims: ["PNP-FAS-020"] },
+      { test: "Respiratory function (forced vital capacity, sitting and lying) and swallowing assessment in suspected MND", shows: "Diaphragm weakness and aspiration risk, guiding ventilation and feeding decisions.", node: "resp", claims: ["PNP-FAS-001", "PNP-FAS-020"] },
     ],
   },
   management: {
     immediate: [
-      { action: "Breathlessness, orthopnoea, poor cough or choking: urgent assessment of respiratory and bulbar function; organophosphate exposure: treat as poisoning", claims: ["PNP-FAS-020"] },
+      { action: "Breathlessness, orthopnoea, poor cough or choking: urgent assessment of respiratory and bulbar function; organophosphate exposure: treat as poisoning", claims: ["PNP-FAS-001", "PNP-FAS-020"] },
     ],
     firstLine: [
       { action: "Benign fasciculation: explain the normal examination, reassure, reduce caffeine and stimulants, address sleep and anxiety; safety-net for weakness, wasting, speech or swallowing change", claims: ["PNP-FAS-020"] },
       { action: "Correct electrolytes, treat thyroid disease and review drugs", claims: ["PNP-FAS-020"] },
     ],
     definitive: [
-      { action: "Suspected MND: urgent neurology referral; specialist multidisciplinary care including riluzole (specialist initiation), nutrition and gastrostomy, speech and communication aids, non-invasive ventilation, and early advance care planning", claims: ["PNP-FAS-020"] },
+      { action: "Suspected MND: urgent neurology referral; specialist multidisciplinary care including riluzole (specialist initiation), nutrition and gastrostomy, speech and communication aids, non-invasive ventilation, and early advance care planning", claims: ["PNP-FAS-001", "PNP-FAS-020"] },
       { action: "Cervical myeloradiculopathy: spinal surgical opinion", claims: ["PNP-FAS-020"] },
     ],
     escalation: [
@@ -303,9 +303,10 @@ export const fasciculation: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng42, S.ukGuidance, S.textbook],
   claims: [
     { id: "PNP-FAS-010", text: "Motor unit physiology and the origin of fasciculation; benign fasciculation and its triggers; motor neurone disease with mixed upper and lower motor neurone signs and sparing of sensation; cervical myeloradiculopathy and radiculopathy as mimics; metabolic and drug causes including hypocalcaemia, hypomagnesaemia, thyrotoxicosis, salbutamol, cholinesterase inhibitors and organophosphates; denervation and reinnervation; bulbar and respiratory failure; uncertainty about where fasciculations arise. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "PNP-FAS-001", text: "NICE NG42: refer without delay when MND is suspected, naming the possible diagnosis; the diagnosis is given by a consultant neurologist; follow-up with the MDT within 4 weeks; coordinated care from a specialist MND multidisciplinary team (neurologist, specialist nurse, dietitian, physiotherapist, occupational therapist and others); consider quinine first line for cramps, then baclofen; consider an antimuscarinic or glycopyrronium for drooling; discuss gastrostomy early and regularly, explaining the risks of late placement; assess and monitor respiratory function, treat reversible causes, offer non-invasive ventilation for respiratory impairment and consider urgent NIV if it worsens; opioids and benzodiazepines for breathlessness; cough augmentation; discuss end of life wishes, ADRT and DNACPR at trigger points, with anticipatory medicines at home. Riluzole is recommended for the ALS form by NICE TA20.", source: "nice-ng42", locator: "Recommendations 1.1.1-1.1.4, 1.2.1-1.2.8, 1.5.1-1.5.11, 1.7.1-1.7.7, 1.8.2, 1.8.12-1.8.13, 1.11.6-1.11.7, 1.13.1-1.13.5, 1.14.1-1.14.4, 1.15.1", review: "unreviewed" },
     { id: "PNP-FAS-020", text: "Neurological examination; urea and electrolytes, calcium, magnesium, thyroid function, creatine kinase, HbA1c and B12; EMG and nerve conduction studies; MRI cervical spine; forced vital capacity sitting and lying and swallowing assessment; reassurance and trigger reduction for benign fasciculation; correction of metabolic causes; urgent neurology referral and multidisciplinary MND care including riluzole, gastrostomy, communication aids, non-invasive ventilation and advance care planning; spinal surgical opinion for myeloradiculopathy; escalation for respiratory failure. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

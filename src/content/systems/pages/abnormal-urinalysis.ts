@@ -194,14 +194,14 @@ export const abnormalUrinalysis: TopicPage = {
     ],
     firstLine: [
       { action: "Symptomatic UTI with a positive dipstick: treat with antibiotics per local guidance; send culture in men, pregnancy, children and recurrent or failed treatment", claims: ["KIP-UA-020"] },
-      { action: "Persistent proteinuria: confirm with ACR, control blood pressure and refer according to the degree of proteinuria and kidney function", claims: ["KIP-UA-020"] },
+      { action: "Persistent proteinuria: confirm with ACR, control blood pressure and refer according to the degree of proteinuria and kidney function", claims: ["KIP-UA-001", "KIP-UA-020"] },
     ],
     definitive: [
       { action: "Treat the cause: diabetes, glomerular disease, stone or tumour, each by its own pathway", claims: ["KIP-UA-020"] },
     ],
     escalation: [
-      { action: "Unexplained visible haematuria, or non-visible haematuria in older adults: suspected cancer referral to urology", claims: ["KIP-UA-020"] },
-      { action: "Haematuria with proteinuria, falling eGFR or hypertension in a younger person: refer to nephrology", claims: ["KIP-UA-020"] },
+      { action: "Unexplained visible haematuria, or non-visible haematuria in older adults: suspected cancer referral to urology", claims: ["KIP-UA-002", "KIP-UA-020"] },
+      { action: "Haematuria with proteinuria, falling eGFR or hypertension in a younger person: refer to nephrology", claims: ["KIP-UA-001", "KIP-UA-020"] },
     ],
   },
   reasoning: [
@@ -310,9 +310,11 @@ export const abnormalUrinalysis: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng12, S.ng203, S.ukGuidance, S.textbook],
   claims: [
     { id: "KIP-UA-010", text: "Glomerular barrier and tubular glucose reabsorption; dipstick chemistry (haem peroxidase, albumin sensitivity, nitrite reduction); patterns separating glomerular from lower tract sources (red cell casts, dysmorphic red cells, proteinuria); myoglobinuria; overflow glycosuria and ketonuria; nephrotic consequences of heavy proteinuria; possible causes of isolated haematuria. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "KIP-UA-001", text: "Renal ultrasound indications; BP targets by ACR (below 140/90 if ACR under 70, below 130/80 if 70 or more); ACE inhibitor or ARB thresholds (diabetes ACR 3 or more; no diabetes ACR 70 or more; hypertension with ACR above 30); potassium and eGFR checks before and 1 to 2 weeks after; potassium above 5.0 do not routinely start, 6.0 stop; accept eGFR fall under 25% or creatinine rise under 30%; no dual RAS blockade; SGLT2 inhibitor criteria; finerenone; antiplatelets for secondary prevention; referral criteria including the Kidney Failure Risk Equation above 5% at 5 years.", source: "nice-ng203", locator: "Recommendations 1.2.5, 1.5.5, 1.6.1 to 1.6.23", review: "unreviewed" },
+    { id: "KIP-UA-002", text: "NICE NG12 (updated April 2026): refer on the suspected cancer pathway at 45 and over with unexplained visible haematuria without urinary tract infection, or visible haematuria that persists or recurs after successful treatment of a urinary tract infection.", source: "nice-ng12", locator: "Recommendation 1.6.6", review: "unreviewed" },
     { id: "KIP-UA-020", text: "Repeating dipsticks to confirm persistence; microscopy, culture and ACR; glomerular screen; creatine kinase for haem-positive dipstick without red cells; not using dipsticks to diagnose UTI in older adults or catheterised patients; antibiotic and culture principles for UTI; urology referral for unexplained haematuria and nephrology referral for haematuria with proteinuria, falling eGFR or hypertension; urgent action for suspected diabetic ketoacidosis or rhabdomyolysis. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

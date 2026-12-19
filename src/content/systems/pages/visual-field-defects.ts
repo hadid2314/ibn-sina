@@ -201,7 +201,7 @@ export const visualFieldDefects: TopicPage = {
     ],
     firstLine: [
       { action: "Refer according to the site: ophthalmology for monocular defects, urgent imaging and endocrine or neurosurgical referral for bitemporal defects, stroke or neurology services for homonymous defects", claims: ["EYE-VFD-020"] },
-      { action: "Advise the person not to drive until assessed, and that a field defect has to be reported to the Driver and Vehicle Licensing Agency (DVLA)", claims: ["EYE-VFD-020"] },
+      { action: "Advise the person not to drive until assessed, and that a field defect has to be reported to the Driver and Vehicle Licensing Agency (DVLA)", claims: ["EYE-VFD-001", "EYE-VFD-020"] },
     ],
     definitive: [
       { action: "Treat the cause: stroke secondary prevention, surgery or medical treatment for a pituitary tumour (a dopamine agonist for a prolactinoma), pressure lowering for glaucoma, corticosteroids for giant cell arteritis", claims: ["EYE-VFD-020"] },
@@ -319,9 +319,10 @@ export const visualFieldDefects: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.dvlaFtd, S.ukGuidance, S.textbook],
   claims: [
     { id: "EYE-VFD-010", text: "Anatomy of the visual pathway including decussation of nasal fibres at the chiasm, Meyer's loop and the parietal radiation, and cortical representation of the macula; field defects produced by lesions at each site, including congruity, direction of chiasmal compression by pituitary adenoma and craniopharyngioma, and macular sparing; causes of monocular, chiasmal and post-chiasmal defects; sparing of acuity and pupils by post-geniculate lesions; unawareness of field loss; proposed explanations of macular sparing. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "EYE-VFD-001", text: "Group 1 (car and motorcycle): first unprovoked seizure, stop driving and notify DVLA, for 6 months (12 months if an underlying cause raises the risk); epilepsy, 12 months from the last seizure; stroke, no driving for 1 month and notify only if a deficit (visual field, cognitive or limb) persists at 1 month; TIA, 1 month off driving after each episode without notifying. Group 2 rules are stricter (for example 5 years after a first unprovoked seizure, 1 year after stroke or TIA). Reflex syncope with a reliable prodrome not while driving: may drive without notifying. Eyesight: read a number plate at 20 metres in good daylight with Snellen 6/12 using both eyes, plus a minimum field. The licence holder has the legal duty to notify; doctors explain this, document advice, inform DVLA promptly if the patient cannot understand (for example dementia), and if a patient keeps driving when unfit after every reasonable effort to persuade them, disclose to the DVLA medical adviser.", source: "dvla-assessing-fitness-to-drive", locator: "Neurological disorders; visual disorders; appendix D; general information", review: "unreviewed" },
     { id: "EYE-VFD-020", text: "Bedside assessment of acuity, colour vision, pupils, confrontation fields and fundi; formal perimetry; emergency stroke pathway and brain imaging for sudden homonymous loss; MRI of the pituitary region and pituitary hormone tests for bitemporal loss; intraocular pressure and disc assessment for glaucoma; inflammatory markers and immediate corticosteroids for suspected giant cell arteritis; referral by site; advice not to drive and to notify the DVLA; treatment of the underlying cause; visual rehabilitation; emergency referral for pituitary apoplexy. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

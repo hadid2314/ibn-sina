@@ -177,11 +177,11 @@ export const gangrene: TopicPage = {
         claims: ["CV-GAN-020"],
       },
       { test: "FBC, U&E, CRP, glucose, lactate, creatine kinase, clotting, blood cultures and a deep tissue sample", shows: "Inflammation, renal function, muscle damage and the organism. Deep tissue is more useful than a surface swab.", node: "tests", claims: ["CV-GAN-020"] },
-      { test: "Ankle-brachial pressure index and Doppler assessment", shows: "Confirms arterial disease. Calcified vessels in diabetes can give falsely high readings.", node: "ischaemia", claims: ["CV-GAN-020"] },
+      { test: "Ankle-brachial pressure index and Doppler assessment", shows: "Confirms arterial disease. Calcified vessels in diabetes can give falsely high readings.", node: "ischaemia", claims: ["CV-GAN-001", "CV-GAN-020"] },
     ],
     confirmatory: [
       { test: "Plain X-ray of the affected part", shows: "Soft tissue gas, foreign bodies and bone destruction from osteomyelitis.", node: "tests", claims: ["CV-GAN-020"] },
-      { test: "Arterial duplex ultrasound or CT or MR angiography", shows: "The site and length of arterial disease, to plan revascularisation.", node: "ischaemia", claims: ["CV-GAN-020"] },
+      { test: "Arterial duplex ultrasound or CT or MR angiography", shows: "The site and length of arterial disease, to plan revascularisation.", node: "ischaemia", claims: ["CV-GAN-001", "CV-GAN-020"] },
     ],
     definitive: [
       { test: "Surgical exploration when necrotising infection is suspected", shows: "Necrotising fasciitis and gas gangrene are clinical and operative diagnoses. Imaging must not delay theatre.", node: "infection", claims: ["CV-GAN-020"] },
@@ -197,9 +197,9 @@ export const gangrene: TopicPage = {
       { action: "Dry gangrene without infection: keep it dry and protected, relieve pain, and refer urgently to the vascular team", claims: ["CV-GAN-020"] },
     ],
     definitive: [
-      { action: "Restore blood flow where possible by angioplasty or bypass, then amputate at the lowest level that will heal", claims: ["CV-GAN-020"] },
+      { action: "Restore blood flow where possible by angioplasty or bypass, then amputate at the lowest level that will heal", claims: ["CV-GAN-001", "CV-GAN-020"] },
       { action: "Diabetic foot: multidisciplinary foot service, offloading, glucose control and treatment of osteomyelitis", claims: ["CV-GAN-020"] },
-      { action: "Cardiovascular risk reduction: stopping smoking, an antiplatelet and a statin", claims: ["CV-GAN-020"] },
+      { action: "Cardiovascular risk reduction: stopping smoking, an antiplatelet and a statin", claims: ["CV-GAN-001", "CV-GAN-020"] },
     ],
     escalation: [
       { action: "Gas gangrene or necrotising fasciitis: immediate radical debridement or amputation, antibiotics chosen with microbiology, and critical care", claims: ["CV-GAN-020"] },
@@ -325,9 +325,10 @@ export const gangrene: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cg147, S.ukGuidance, S.textbook],
   claims: [
     { id: "CV-GAN-010", text: "Definition and types of gangrene; causes of critical ischaemia; coagulative necrosis, desiccation and demarcation; conversion from dry to wet gangrene; why necrotic tissue is undefended and impenetrable to antibiotics; clinical features of dry, wet and gas gangrene and necrotising fasciitis; clostridial myonecrosis; blunted signs in the diabetic foot; rationale for hyperbaric oxygen. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "CV-GAN-001", text: "CG147: assess for PAD with symptoms, diabetes, non-healing leg or foot wounds, unexplained leg pain or before compression hosiery; examine pulses and measure ABPI with a hand-held Doppler (highest ankle over highest arm pressure); in diabetes a normal or raised ABPI does not exclude PAD. Secondary prevention per NICE guidance; clopidogrel is an option, rivaroxaban plus aspirin for symptomatic PAD at high risk. Duplex ultrasound first when revascularisation is considered, then contrast MR angiography, or CT angiography if MRA is unsuitable. Offer supervised exercise to all with claudication (consider 2 hours a week for 3 months, to maximal pain). Angioplasty only after risk factor advice and failed supervised exercise; no primary stent except complete aorto-iliac occlusion; bypass if angioplasty fails or is unsuitable. Consider naftidrofuryl if exercise fails and revascularisation is declined; review at 3 to 6 months. Critical limb ischaemia: vascular MDT assessment, angioplasty or bypass, paracetamol and opioids for pain, no major amputation until revascularisation options are considered.", source: "nice-cg147", locator: "Recommendations 1.2.1 to 1.2.4, 1.3.1 to 1.3.5, 1.4.1 to 1.4.3, 1.5.1 to 1.5.10, 1.6.1 to 1.6.11", review: "unreviewed" },
     { id: "CV-GAN-020", text: "Bedside assessment and marking of the edge; bloods, cultures and deep tissue samples; ankle-brachial pressure index and its limits in diabetes; plain X-ray; arterial imaging before planned amputation; surgical exploration as the diagnostic step in necrotising infection; sepsis treatment with intravenous antibiotics to local policy; urgent debridement; conservative care and urgent vascular referral for dry gangrene; revascularisation before amputation; diabetic foot service; cardiovascular risk reduction; critical care and palliative care. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

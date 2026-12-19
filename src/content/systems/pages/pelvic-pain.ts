@@ -185,7 +185,7 @@ export const pelvicPain: TopicPage = {
         claims: ["GYP-RPP-020"],
       },
       { test: "Observations, FBC, CRP, group and save; urinalysis", shows: "Shock, anaemia, inflammation; blood ready for transfusion; urinary infection or blood in renal colic.", node: "tests", claims: ["GYP-RPP-020"] },
-      { test: "Speculum and bimanual examination with endocervical and vaginal swabs (NAAT)", shows: "Discharge, cervical motion tenderness, adnexal mass; chlamydia and gonorrhoea.", node: "infect", claims: ["GYP-RPP-020"] },
+      { test: "Speculum and bimanual examination with endocervical and vaginal swabs (NAAT)", shows: "Discharge, cervical motion tenderness, adnexal mass; chlamydia and gonorrhoea.", node: "infect", claims: ["GYP-RPP-002", "GYP-RPP-020"] },
     ],
     confirmatory: [
       { test: "Transvaginal ultrasound", shows: "Intrauterine or ectopic pregnancy, free fluid, ovarian cyst, enlarged oedematous ovary, tubo-ovarian abscess, fibroids.", node: "tests", claims: ["GYP-RPP-020"] },
@@ -202,11 +202,11 @@ export const pelvicPain: TopicPage = {
     ],
     firstLine: [
       { action: "Ectopic pregnancy: surgical (usually laparoscopic salpingectomy) if ruptured or unstable; medical treatment with methotrexate or expectant management in selected stable cases", claims: ["GYP-RPP-020"] },
-      { action: "PID: empirical antibiotics covering chlamydia, gonorrhoea and anaerobes started without waiting for results; partner notification and sexual health follow-up", claims: ["GYP-RPP-020"] },
+      { action: "PID: empirical antibiotics covering chlamydia, gonorrhoea and anaerobes started without waiting for results; partner notification and sexual health follow-up", claims: ["GYP-RPP-002", "GYP-RPP-020"] },
       { action: "Suspected torsion: urgent laparoscopy to detort and conserve the ovary", claims: ["GYP-RPP-020"] },
     ],
     definitive: [
-      { action: "Endometriosis: analgesia and hormonal treatment (combined pill, progestogens), with laparoscopic excision or ablation and specialist referral if symptoms persist or fertility is affected", claims: ["GYP-RPP-020"] },
+      { action: "Endometriosis: analgesia and hormonal treatment (combined pill, progestogens), with laparoscopic excision or ablation and specialist referral if symptoms persist or fertility is affected", claims: ["GYP-RPP-001", "GYP-RPP-020"] },
       { action: "Chronic pelvic pain without a clear lesion: multidisciplinary approach including pain management, pelvic floor physiotherapy and psychological support", claims: ["GYP-RPP-020"] },
     ],
     escalation: [
@@ -320,9 +320,11 @@ export const pelvicPain: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksPID, S.ng73, S.ukGuidance, S.textbook],
   claims: [
     { id: "GYP-RPP-010", text: "Visceral and parietal innervation of pelvic organs and referred pain including shoulder tip pain; mechanisms of ectopic pregnancy, miscarriage, ovarian torsion, cyst rupture and haemorrhage, pelvic inflammatory disease, endometriosis and adenomyosis; non-gynaecological mimics; haemorrhage, ovarian infarction, abscess, tubal damage, subfertility and chronic pain; central sensitisation in chronic pelvic pain. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "GYP-RPP-001", text: "Suspect with chronic pelvic pain, dysmenorrhoea affecting life, deep dyspareunia, cyclical bowel or urinary symptoms, or infertility with these; abdominal and pelvic examination; transvaginal ultrasound for all, a normal scan not excluding disease; no CA125; specialist ultrasound or MRI for deep disease; laparoscopy even with normal imaging; trial of paracetamol or NSAID; hormonal treatment; referral routes; laparoscopic surgery choices; GnRH agonist before deep surgery; no hormones when trying to conceive; fertility-sparing surgery.", source: "nice-ng73", locator: "Recommendations 1.3.1 to 1.3.6, 1.4.2 to 1.4.7, 1.5.1 to 1.5.15, 1.9.3 to 1.9.10, 1.10.1 to 1.10.4", review: "unreviewed" },
+    { id: "GYP-RPP-002", text: "PID is upper genital tract infection, commonly but not only from chlamydia, gonorrhoea or Mycoplasma genitalium, often mixed. Risk factors include age under 25, no barrier contraception, previous PID or STI, new or multiple partners and uterine instrumentation. Complications include ectopic pregnancy, tubal infertility and chronic pelvic pain. Diagnosis is clinical (lower abdominal, adnexal, cervical motion or uterine tenderness); investigations by judgement include a pregnancy test, STI swabs, inflammatory markers and HIV and syphilis serology. Admit urgently if pregnant, ectopic suspected, severe complication, systemically unwell or primary care management not possible. Start empirical antibiotics as soon as a working diagnosis is made, before results. Abstain until she and partners have finished treatment, are symptom-free and have had any test of cure. Review within 72 hours; screen and treat partners.", source: "nice-cks-pelvic-inflammatory-disease", locator: "CKS Pelvic inflammatory disease: Summary", review: "unreviewed" },
     { id: "GYP-RPP-020", text: "Pregnancy test in every woman of reproductive age; observations, FBC, CRP, group and save, urinalysis; speculum and bimanual examination with NAAT swabs; transvaginal ultrasound; serial serum hCG for pregnancy of unknown location; diagnostic laparoscopy; resuscitation and theatre for instability; same-day early pregnancy referral; surgical, medical (methotrexate) or expectant management of ectopic pregnancy; empirical antibiotics for PID with partner notification; laparoscopy for suspected torsion; analgesia, hormonal and surgical treatment of endometriosis; multidisciplinary management of chronic pelvic pain; escalation pathways. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
