@@ -154,18 +154,18 @@ export const dementias: TopicPage = {
         test: "History from the person and someone who knows them, with a brief validated cognitive test",
         shows: {
           beginner: "The story from a relative and a short memory test show what has changed and how daily life is affected.",
-          student: "Onset, pace, first symptom, function, mood, medicines, alcohol and risk (driving, safeguarding). A brief test documents impairment; a normal score does not exclude dementia in a highly educated person.",
+          student: "Onset, pace, first symptom, function, mood, medicines, alcohol and risk (driving, safeguarding). A brief test documents impairment; a normal score never rules dementia out on its own.",
         },
         node: "memory",
-        claims: ["NEU-DEM-020"],
+        claims: ["NEU-DEM-001", "NEU-DEM-020"],
       },
-      { test: "Blood tests: full blood count, urea and electrolytes, calcium, liver function, glucose or HbA1c, thyroid function, vitamin B12 and folate; screen for delirium and depression; medicines review", shows: "Reversible or contributing causes. Medicines with antimuscarinic effects and sedatives impair cognition.", node: "atrophy", claims: ["NEU-DEM-020"] },
+      { test: "Blood tests: full blood count, urea and electrolytes, calcium, liver function, glucose or HbA1c, thyroid function, vitamin B12 and folate; screen for delirium and depression; medicines review", shows: "Reversible or contributing causes (blood and urine tests), including delirium, depression, sight or hearing loss and medicines with anticholinergic burden, must be investigated before referral.", node: "atrophy", claims: ["NEU-DEM-001", "NEU-DEM-020"] },
     ],
     confirmatory: [
-      { test: "Referral to a memory service for specialist assessment and structural imaging (MRI, or CT if unsuitable)", shows: "Confirms the diagnosis and subtype and excludes tumour, subdural haematoma and hydrocephalus.", node: "atrophy", claims: ["NEU-DEM-020"] },
+      { test: "Referral to a memory service for specialist assessment and structural imaging, unless dementia is well established and the subtype clear; rapidly progressive dementia goes to neurology for CJD testing", shows: "Confirms the diagnosis and subtype and excludes tumour, subdural haematoma and hydrocephalus.", node: "atrophy", claims: ["NEU-DEM-001", "NEU-DEM-020"] },
     ],
     definitive: [
-      { test: "Where the subtype is uncertain: dopamine transporter imaging (for suspected DLB), FDG-PET or perfusion SPECT, or cerebrospinal fluid amyloid and tau", shows: "Reduced striatal dopamine transporter uptake supports DLB; patterns of hypometabolism separate Alzheimer's from FTD; cerebrospinal fluid markers support Alzheimer pathology.", node: "protein", claims: ["NEU-DEM-020"] },
+      { test: "Only where the subtype is uncertain and knowing it would change management: 123I-FP-CIT SPECT for suspected DLB, FDG-PET or perfusion SPECT (or CSF tau and amyloid for Alzheimer's), MRI for vascular dementia; no APOE genotyping or EEG", shows: "Reduced striatal dopamine transporter uptake supports DLB; patterns of hypometabolism separate Alzheimer's from FTD; cerebrospinal fluid markers support Alzheimer pathology.", node: "protein", claims: ["NEU-DEM-001"] },
     ],
   },
   management: {
@@ -173,16 +173,16 @@ export const dementias: TopicPage = {
       { action: "Treat reversible contributors, review and reduce medicines that impair cognition, and address immediate risks: driving, safeguarding, wandering, medicines safety", claims: ["NEU-DEM-020"] },
     ],
     firstLine: [
-      { action: "Share the diagnosis sensitively; a named care co-ordinator, information, carer assessment and support, and activities such as group cognitive stimulation therapy", claims: ["NEU-DEM-020"] },
-      { action: "Alzheimer's disease, mild to moderate: an acetylcholinesterase inhibitor (donepezil, rivastigmine or galantamine). Memantine for moderate disease when these are not tolerated or contraindicated, and for severe disease", detail: "Cholinergic adverse effects include nausea, diarrhoea, bradycardia and syncope; check the pulse and ECG history before starting.", claims: ["NEU-DEM-020"] },
-      { action: "DLB: donepezil or rivastigmine. Vascular dementia: control vascular risk factors; cholinesterase inhibitors only if there is mixed disease. FTD: neither cholinesterase inhibitors nor memantine", claims: ["NEU-DEM-020"] },
+      { action: "Share the diagnosis sensitively; a named care co-ordinator, information, carer assessment and support, and group cognitive stimulation therapy for mild to moderate dementia (no acupuncture, ginseng, vitamin E or herbal remedies)", claims: ["NEU-DEM-001", "NEU-DEM-020"] },
+      { action: "Alzheimer's disease, mild to moderate: an acetylcholinesterase inhibitor (donepezil, rivastigmine or galantamine), started on specialist advice, usually the cheapest. Memantine alone for moderate disease when these are not tolerated, and for severe disease; added to an acetylcholinesterase inhibitor (consider in moderate, offer in severe). Do not stop because of severity alone", detail: "Cholinergic adverse effects include nausea, diarrhoea, bradycardia and syncope; check the pulse and ECG history before starting.", claims: ["NEU-DEM-001", "NEU-DEM-020"] },
+      { action: "DLB: donepezil or rivastigmine (memantine if these are not tolerated). Vascular dementia: control vascular risk factors; cholinesterase inhibitors or memantine only with suspected comorbid Alzheimer's, Parkinson's dementia or DLB. FTD: neither", claims: ["NEU-DEM-001", "NEU-DEM-020"] },
     ],
     definitive: [
       { action: "Plan ahead while the person has capacity: lasting power of attorney, advance care planning, wishes about future care; the person must inform the DVLA", claims: ["NEU-DEM-020"] },
-      { action: "Distress and behaviour change: look for a cause (pain, infection, constipation, unmet need, environment) and use non-drug approaches first", claims: ["NEU-DEM-020"] },
+      { action: "Distress and behaviour change: look for a cause (pain, infection, constipation, unmet need, environment) and use non-drug approaches first", claims: ["NEU-DEM-001"] },
     ],
     escalation: [
-      { action: "An antipsychotic only for severe distress or risk of harm, at the lowest dose for the shortest time with regular review, after discussing the increased risk of stroke and death; avoid in DLB where possible", claims: ["NEU-DEM-020"] },
+      { action: "An antipsychotic only for risk of harm or severe distress from agitation, hallucinations or delusions, after discussing benefits and harms; lowest dose, shortest time, reassessed at least every 6 weeks and stopped without clear benefit. In DLB and Parkinson's dementia they can cause severe sensitivity reactions", claims: ["NEU-DEM-001", "NEU-DEM-020"] },
       { action: "Advanced dementia: palliative approach, careful hand-feeding in preference to tube feeding, and anticipatory planning for infections and hospital admission", claims: ["NEU-DEM-020"] },
     ],
   },
@@ -291,9 +291,10 @@ export const dementias: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng97, S.ukGuidance, S.textbook],
   claims: [
     { id: "NEU-DEM-010", text: "Definition of dementia; risk factors; pathology and regional pattern of Alzheimer's disease, vascular dementia, dementia with Lewy bodies and frontotemporal dementia; the cholinergic deficit; clinical features that separate the subtypes; imaging correlates; behavioural and psychological symptoms and late complications; reversible mimics; the amyloid hypothesis and its limits. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "NEU-DEM-020", text: "Initial assessment with informant history, brief cognitive test, blood tests for reversible causes and medicines review; referral to a memory service and structural imaging; further tests for subtype; acetylcholinesterase inhibitors for mild to moderate Alzheimer's disease and memantine for moderate to severe disease; donepezil or rivastigmine in dementia with Lewy bodies; no cholinesterase inhibitors or memantine in frontotemporal dementia; non-drug support, cognitive stimulation and carer support; advance planning and DVLA notification; non-drug management of distress first and cautious, time-limited antipsychotic use; palliative approach in advanced disease. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "NEU-DEM-001", text: "History from the person and an informant; examination, blood and urine tests and a validated brief cognitive instrument, a normal score not ruling dementia out; exclude reversible causes before memory service referral; neurology for rapidly progressive dementia; structural imaging; further subtype tests only when they would change management; group cognitive stimulation therapy; no acupuncture or supplements; acetylcholinesterase inhibitors and memantine for Alzheimer's disease; DLB, vascular and FTD medicine rules; structured assessment and psychosocial approaches for distress; antipsychotics only for harm or severe distress with 6-weekly review.", source: "nice-ng97", locator: "Recommendations 1.2.1 to 1.2.27, 1.4.2, 1.4.5, 1.4.6, 1.5.2 to 1.5.6, 1.5.10 to 1.5.15, 1.6.1, 1.7.1 to 1.7.7", review: "unreviewed" },
+    { id: "NEU-DEM-020", text: "Specific blood tests listed; driving, safeguarding and medicines safety; named coordinator and carer support; cholinergic adverse effects; lasting power of attorney and advance care planning; DVLA rules; feeding and palliative care in advanced dementia. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

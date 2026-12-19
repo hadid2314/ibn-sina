@@ -168,36 +168,36 @@ export const parkinsonism: TopicPage = {
           student: "Establishes bradykinesia with tremor or rigidity and looks for red flags for other causes: symmetry, early falls, vertical gaze palsy, early dementia, cerebellar signs or marked autonomic failure.",
         },
         node: "brady",
-        claims: ["NEU-PD-020"],
+        claims: ["NEU-PD-001", "NEU-PD-020"],
       },
       { test: "Medication review", shows: "Identifies dopamine antagonists; drug-induced parkinsonism is usually symmetrical and may take months to resolve after stopping.", node: "cause", claims: ["NEU-PD-020"] },
     ],
     confirmatory: [
-      { test: "Specialist review, with the response to levodopa over time", shows: "The diagnosis is clinical and should be made and reviewed by a specialist in movement disorders. A sustained response to levodopa supports idiopathic PD.", node: "gate", claims: ["NEU-PD-020"] },
+      { test: "Specialist review, with the response to levodopa over time", shows: "The diagnosis is clinical (UK Brain Bank criteria), made by a specialist and reviewed every 6 to 12 months. A sustained response to levodopa supports idiopathic PD; acute levodopa or apomorphine challenge tests are not used.", node: "gate", claims: ["NEU-PD-001", "NEU-PD-020"] },
     ],
     definitive: [
-      { test: "Dopamine transporter SPECT when essential tremor or drug-induced parkinsonism cannot be distinguished clinically", shows: "Normal in essential tremor; reduced uptake in degenerative parkinsonism.", node: "dat", claims: ["NEU-PD-020"] },
-      { test: "MRI brain when vascular or atypical parkinsonism is suspected; copper studies in a young patient", shows: "Small vessel disease, patterns of atrophy suggesting a Parkinson-plus syndrome, or Wilson disease.", node: "cause", claims: ["NEU-PD-020"] },
+      { test: "Dopamine transporter (123I-FP-CIT) SPECT when essential tremor cannot be distinguished clinically from parkinsonism", shows: "Normal in essential tremor; reduced uptake in degenerative parkinsonism.", node: "dat", claims: ["NEU-PD-001", "NEU-PD-020"] },
+      { test: "MRI brain is not used to diagnose PD, but may help when vascular or atypical parkinsonism is suspected; copper studies in a young patient", shows: "Small vessel disease, patterns of atrophy suggesting a Parkinson-plus syndrome, or Wilson disease.", node: "cause", claims: ["NEU-PD-001", "NEU-PD-020"] },
     ],
   },
   management: {
     immediate: [
-      { action: "Suspected Parkinson disease: refer promptly and untreated to a specialist", claims: ["NEU-PD-020"] },
-      { action: "In hospital: give Parkinson medicines on time, every time; never stop them abruptly, because of the risk of acute akinesia and a neuroleptic malignant-like syndrome", claims: ["NEU-PD-020"] },
-      { action: "If the patient cannot swallow: seek specialist advice early for a nasogastric route or conversion to a rotigotine patch", claims: ["NEU-PD-020"] },
+      { action: "Suspected Parkinson disease: refer promptly and untreated to a specialist", claims: ["NEU-PD-001"] },
+      { action: "In hospital or a care home: give Parkinson medicines at the right times, adjusted only with a Parkinson specialist; never stop them abruptly or allow them to fail through poor absorption, and no drug holidays, because of the risk of acute akinesia and a neuroleptic malignant-like syndrome", claims: ["NEU-PD-001"] },
+      { action: "If the patient cannot swallow: seek specialist advice early for a nasogastric route or conversion to a rotigotine patch", claims: ["NEU-PD-001", "NEU-PD-020"] },
     ],
     firstLine: [
-      { action: "Motor symptoms affecting quality of life: levodopa with a decarboxylase inhibitor (co-careldopa or co-beneldopa)", detail: "The decarboxylase inhibitor stops levodopa being converted to dopamine outside the brain, reducing nausea and allowing a lower dose.", claims: ["NEU-PD-020"] },
-      { action: "Motor symptoms not affecting quality of life: a choice of levodopa, a non-ergot dopamine agonist (ropinirole, pramipexole, rotigotine) or an MAO-B inhibitor (rasagiline, selegiline)", claims: ["NEU-PD-020"] },
-      { action: "Warn about impulse control disorders (gambling, hypersexuality, compulsive spending), especially with dopamine agonists, and about sudden onset of sleep; advise the patient to inform the DVLA", claims: ["NEU-PD-020"] },
+      { action: "Early disease with motor symptoms affecting quality of life: offer levodopa with a decarboxylase inhibitor (co-careldopa or co-beneldopa)", detail: "The decarboxylase inhibitor stops levodopa being converted to dopamine outside the brain, reducing nausea and allowing a lower dose.", claims: ["NEU-PD-001", "NEU-PD-020"] },
+      { action: "Motor symptoms not affecting quality of life: consider a choice of levodopa, a dopamine agonist (non-ergot, such as ropinirole, pramipexole, rotigotine) or an MAO-B inhibitor (rasagiline, selegiline); no ergot-derived agonist first line", claims: ["NEU-PD-001"] },
+      { action: "When starting treatment, warn and record the discussion about impulse control disorders (gambling, hypersexuality, binge eating, shopping), highest with dopamine agonists, sudden onset of sleep and hallucinations; tell the DVLA and insurer at diagnosis, and stop driving with sudden sleep. For an impulse control disorder, reduce the dopamine agonist gradually first", claims: ["NEU-PD-001"] },
     ],
     definitive: [
-      { action: "Motor fluctuations or dyskinesia despite optimal levodopa: add a dopamine agonist, MAO-B inhibitor or catechol-O-methyltransferase (COMT) inhibitor such as entacapone; amantadine for dyskinesia", claims: ["NEU-PD-020"] },
-      { action: "Multidisciplinary care: Parkinson's specialist nurse, physiotherapy, occupational therapy, speech and language therapy; treat constipation, depression and postural hypotension", claims: ["NEU-PD-020"] },
+      { action: "Motor fluctuations or dyskinesia despite optimal levodopa (with specialist advice): offer a choice of dopamine agonist, MAO-B inhibitor or catechol-O-methyltransferase (COMT) inhibitor such as entacapone; consider amantadine for dyskinesia; no anticholinergics", claims: ["NEU-PD-001"] },
+      { action: "Multidisciplinary care: Parkinson's specialist nurse, physiotherapy, occupational therapy, speech and language therapy; treat constipation and depression; for postural hypotension review medicines, then consider midodrine, then fludrocortisone", claims: ["NEU-PD-001", "NEU-PD-020"] },
     ],
     escalation: [
       { action: "Advanced disease: apomorphine injections or infusion, deep brain stimulation or intestinal levodopa gel in selected patients", claims: ["NEU-PD-020"] },
-      { action: "Hallucinations or confusion: look for infection and review medicines first; if an antipsychotic is needed use quetiapine or clozapine, never haloperidol. For nausea use domperidone rather than metoclopramide", claims: ["NEU-PD-020"] },
+      { action: "Hallucinations or confusion: look for a medical trigger, leave well-tolerated hallucinations untreated, and reduce the likely culprit medicine with specialist advice; consider quetiapine (if no cognitive impairment), then clozapine with monitoring; no olanzapine, and avoid haloperidol and phenothiazines, which worsen motor features. For nausea use domperidone rather than metoclopramide", claims: ["NEU-PD-001", "NEU-PD-020"] },
     ],
   },
   reasoning: [
@@ -307,9 +307,10 @@ export const parkinsonism: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng71, S.ukGuidance, S.textbook],
   claims: [
     { id: "NEU-PD-010", text: "Basal ganglia direct and indirect pathways, nigrostriatal degeneration and Lewy body pathology, the clinical definition of parkinsonism, non-motor features, features distinguishing drug-induced, vascular and Parkinson-plus syndromes and essential tremor, dopamine transporter imaging, the basis of motor fluctuations, and hypotheses on where pathology begins. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "NEU-PD-020", text: "Untreated specialist referral and clinical diagnosis; medication review; selective use of dopamine transporter imaging and MRI; levodopa first line when quality of life is affected, with dopamine agonists or MAO-B inhibitors as alternatives; warnings on impulse control disorders, sleep and driving; adjuncts for fluctuations; advanced therapies; not stopping medicines abruptly and alternatives when nil by mouth; avoidance of dopamine antagonists, with domperidone, quetiapine or clozapine when needed. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "NEU-PD-001", text: "Inform the DVLA at diagnosis; refer quickly and untreated; clinical diagnosis by UK Brain Bank criteria, reviewed every 6 to 12 months; SPECT only to separate essential tremor; no structural MRI to diagnose PD; never stop medicines abruptly, no drug holidays, timed medicines in hospital; levodopa when motor symptoms affect quality of life, otherwise a choice with dopamine agonists or MAO-B inhibitors; no ergot agonist first line; warnings on impulse control, sleep and psychosis; adjuncts for fluctuations, amantadine for dyskinesia, no anticholinergics; orthostatic hypotension, hallucination and Parkinson dementia management; physiotherapy and occupational therapy.", source: "nice-ng71", locator: "Recommendations 1.1.7, 1.2.2 to 1.2.13, 1.3.2 to 1.3.14, 1.4.8, 1.5.1, 1.5.8 to 1.5.24, 1.7.1 to 1.7.6", review: "unreviewed" },
+    { id: "NEU-PD-020", text: "Medication review for drug-induced parkinsonism; MRI and copper studies for other causes; nasogastric or rotigotine patch when nil by mouth; apomorphine, deep brain stimulation and intestinal levodopa; domperidone rather than metoclopramide for nausea; speech and language therapy and constipation. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
