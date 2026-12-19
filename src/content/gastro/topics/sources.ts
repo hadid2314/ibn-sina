@@ -853,6 +853,16 @@ export const S = {
     status: "read",
     note: "Read all recommendations (1.1 to 1.8) including tables 1 and 2 on surgical treatment.",
   },
+  ng126: {
+    id: "nice-ng126",
+    title: "Ectopic pregnancy and miscarriage: diagnosis and initial management (NG126)",
+    issuer: "National Institute for Health and Care Excellence (NICE)",
+    url: "https://www.nice.org.uk/guidance/ng126",
+    version: "Published 17 April 2019, last updated 17 June 2026",
+    checked: "2026-12-19",
+    status: "read",
+    note: "Read chapters on initial assessment (1.4), diagnosis (1.5 to 1.8), management of miscarriage (1.9 to 1.12), tubal ectopic pregnancy (1.13 to 1.17), anti-D prophylaxis (1.18, new in June 2026) and the update information. The /chapter/Recommendations address now redirects; chapters are read by name.",
+  },
   textbook: {
     id: "physiology-text",
     title: "Physiology and pathology textbook (edition to be chosen by the editor)",

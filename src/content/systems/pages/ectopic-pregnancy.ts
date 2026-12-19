@@ -134,7 +134,7 @@ export const ectopicPregnancy: TopicPage = {
     { label: "Risk factors", items: ["Previous ectopic", "Pelvic inflammatory disease", "Tubal surgery", "Endometriosis", "Assisted conception", "Smoking", "Intrauterine device in place", "Progestogen-only contraception"] },
     { label: "Symptoms", items: ["Pelvic or abdominal pain", "Missed period", "Dark vaginal bleeding", "Shoulder-tip pain", "Dizziness or fainting", "Diarrhoea or rectal pressure"] },
     { label: "Tests", items: ["Urine pregnancy test", "Transvaginal ultrasound", "Serum hCG at 0 and 48 hours", "Full blood count", "Group and save"] },
-    { label: "Treatment", items: ["Expectant", "Methotrexate", "Laparoscopic salpingectomy", "Salpingotomy", "Laparotomy if unstable", "Anti-D if RhD negative and surgery"] },
+    { label: "Treatment", items: ["Expectant", "Methotrexate", "Laparoscopic salpingectomy", "Salpingotomy", "Laparotomy if unstable", "Anti-D at 12 weeks or more if RhD negative"] },
     { label: "Differentials", items: ["Miscarriage", "Ovarian cyst accident or torsion", "Appendicitis", "Pelvic inflammatory disease", "Urinary tract infection", "Corpus luteum cyst"] },
   ],
   presentation: {
@@ -164,13 +164,13 @@ export const ectopicPregnancy: TopicPage = {
           student: "A negative modern urine test makes ectopic pregnancy very unlikely. A positive test with pain or bleeding needs assessment in an early pregnancy unit, the same day if there is pain with tenderness.",
         },
         node: "hcg",
-        claims: ["OB-ECT-020"],
+        claims: ["OB-ECT-001"],
       },
       { test: "Observations, full blood count, group and save (cross-match if unstable)", shows: "Blood loss, and RhD status for anti-D decisions. Haemoglobin may be normal early in acute bleeding.", node: "shock", claims: ["OB-ECT-020"] },
     ],
     confirmatory: [
-      { test: "Transvaginal ultrasound", shows: "Site of the pregnancy: intrauterine, adnexal mass with or without a heartbeat, its size, and free fluid.", node: "hcg", claims: ["OB-ECT-020"] },
-      { test: "Serum hCG at 0 and 48 hours when the scan shows a pregnancy of unknown location", shows: "A rise of more than about 63 per cent suggests a developing intrauterine pregnancy (rescan in one to two weeks); a fall of more than half suggests a failing pregnancy; anything between needs review for possible ectopic.", node: "hcg", claims: ["OB-ECT-020"] },
+      { test: "Transvaginal ultrasound", shows: "Site of the pregnancy: intrauterine, adnexal mass with or without a heartbeat, its size, and free fluid.", node: "hcg", claims: ["OB-ECT-001"] },
+      { test: "Serum hCG at 0 and 48 hours when the scan shows a pregnancy of unknown location", shows: "A rise of more than about 63 per cent suggests a developing intrauterine pregnancy (rescan in 7 to 14 days); a fall of more than half suggests a failing pregnancy; anything between needs review in the early pregnancy service within 24 hours. hCG does not locate the pregnancy and progesterone is not used.", node: "hcg", claims: ["OB-ECT-001"] },
     ],
     definitive: [
       { test: "Laparoscopy", shows: "Direct view of the tube; diagnostic and therapeutic. Used when the woman is unstable or the diagnosis remains uncertain with significant symptoms.", node: "rupture", claims: ["OB-ECT-020"] },
@@ -181,12 +181,12 @@ export const ectopicPregnancy: TopicPage = {
       { action: "Suspected rupture or instability: call senior gynaecology and anaesthetic help, two large-bore cannulae, cross-match and fluids or blood, and proceed straight to theatre; do not wait for imaging or serum hCG", claims: ["OB-ECT-020"] },
     ],
     firstLine: [
-      { action: "Expectant management for a well woman with no or minimal pain, a small unruptured tubal ectopic (under 35 mm) with no heartbeat, a low hCG (around 1,000 IU/L or less) and reliable follow-up with serial hCG", claims: ["OB-ECT-020"] },
-      { action: "Methotrexate (single intramuscular dose, repeated if hCG does not fall adequately) for a woman with no significant pain, an unruptured ectopic under 35 mm with no heartbeat, hCG below 1,500 IU/L, no intrauterine pregnancy and able to attend follow-up; avoid conceiving for three months afterwards", claims: ["OB-ECT-020"] },
+      { action: "Expectant management for a well woman with no or minimal pain, a small unruptured tubal ectopic (under 35 mm) with no heartbeat, hCG 1,000 IU/L or less (consider up to 1,500 IU/L) and reliable follow-up with serial hCG", claims: ["OB-ECT-001"] },
+      { action: "Methotrexate (single intramuscular dose, repeated if hCG does not fall adequately) for a woman with no significant pain, an unruptured ectopic under 35 mm with no heartbeat, hCG below 1,500 IU/L, no intrauterine pregnancy and able to attend follow-up; avoid conceiving for three months afterwards", claims: ["OB-ECT-001","OB-ECT-020"] },
     ],
     definitive: [
-      { action: "Surgery when there is significant pain, a mass of 35 mm or more, a visible fetal heartbeat or hCG above 5,000 IU/L (with hCG between 1,500 and 5,000 IU/L either methotrexate or surgery is reasonable): laparoscopic salpingectomy, or salpingotomy if the other tube is damaged or absent", claims: ["OB-ECT-020"] },
-      { action: "Anti-D immunoglobulin for RhD negative women who have surgical management; hCG follow-up after salpingotomy or methotrexate until negative", claims: ["OB-ECT-020"] },
+      { action: "Surgery when there is significant pain, a mass of 35 mm or more, a visible fetal heartbeat or hCG above 5,000 IU/L (with hCG between 1,500 and 5,000 IU/L either methotrexate or surgery is reasonable): laparoscopic salpingectomy, or salpingotomy if the other tube is damaged or absent", claims: ["OB-ECT-001"] },
+      { action: "Anti-D (NICE 2026): not given up to 11+6 weeks; at 12+0 to 12+6 weeks offer at least 250 IU to RhD-negative women having medical or surgical management; hCG follow-up after salpingotomy or methotrexate until negative", claims: ["OB-ECT-001"] },
     ],
     escalation: [
       { action: "Haemodynamic instability not responding to resuscitation: laparotomy if it is the quickest way to control bleeding. Afterwards: written safety advice, emotional support, and an early scan in any future pregnancy", claims: ["OB-ECT-020"] },
@@ -299,9 +299,10 @@ export const ectopicPregnancy: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng126, S.ukGuidance, S.textbook],
   claims: [
     { id: "OB-ECT-010", text: "Normal tubal transport and implantation; risk factors and sites of ectopic pregnancy; trophoblast invasion of the tubal wall; decidual bleeding; rupture, haemoperitoneum, referred shoulder-tip pain and shock; recurrence risk; absolute versus conditional risk with intrauterine contraception. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "OB-ECT-020", text: "Pregnancy testing in women of reproductive age with pain, bleeding or collapse; transvaginal ultrasound as the diagnostic test; serial hCG at 48 hours for pregnancy of unknown location with the 63 per cent rise and 50 per cent fall rules; criteria for expectant, methotrexate and surgical management (35 mm size, fetal heartbeat, hCG thresholds of 1,000, 1,500 and 5,000 IU/L); salpingectomy versus salpingotomy; anti-D after surgical management; immediate surgery without delay for investigations in unstable women; contraception for three months after methotrexate. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "OB-ECT-001", text: "NG126: refer directly to A&E if haemodynamically unstable; refer immediately to an early pregnancy assessment service with a positive test and abdominal, pelvic or cervical motion tenderness. Transvaginal ultrasound to locate the pregnancy; adnexal mass moving separately from the ovary with a gestational sac indicates tubal ectopic. Do not use serum hCG to locate the pregnancy; for pregnancy of unknown location take 2 hCG levels 48 hours apart: rise over 63% likely intrauterine (rescan 7 to 14 days), fall over 50% likely failing, anything between reviewed within 24 hours; no serum progesterone. Expectant management offered if stable, pain free, tubal ectopic under 35 mm without heartbeat and hCG 1,000 IU/L or less (consider up to 1,500). Methotrexate if no significant pain, unruptured, under 35 mm, no heartbeat, hCG under 1,500, no intrauterine pregnancy, able to return; choice of methotrexate or surgery at 1,500 to 4,999; surgery first line with significant pain, mass 35 mm or more, visible heartbeat or hCG 5,000 or more. Laparoscopic salpingectomy, or salpingotomy with other infertility risk factors. Anti-D (June 2026): not up to 11+6 weeks; offer at least 250 IU to RhD-negative people at 12+0 to 12+6 weeks having medical or surgical management.", source: "nice-ng126", locator: "Recommendations 1.4.1, 1.4.7, 1.5.1, 1.7.1 to 1.7.5, 1.8.2 to 1.8.10, 1.14.1 to 1.14.3, 1.15.1 to 1.15.4, 1.16.1, 1.17.1, 1.17.2, 1.18.1 to 1.18.5", review: "unreviewed" },
+    { id: "OB-ECT-020", text: "Resuscitation steps for rupture; laparoscopy for diagnosis; methotrexate repeat dosing and 3-month conception advice; laparotomy for uncontrolled bleeding. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

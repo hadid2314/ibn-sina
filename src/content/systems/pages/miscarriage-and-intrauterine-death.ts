@@ -181,8 +181,8 @@ export const miscarriageAndIntrauterineDeath: TopicPage = {
       { test: "Full blood count, blood group and rhesus D status; cross-match if bleeding heavily", shows: "Anaemia and the need for anti-D or transfusion.", node: "physical", claims: ["OB-MIU-020"] },
     ],
     confirmatory: [
-      { test: "Transvaginal ultrasound in an early pregnancy unit", shows: "Location and viability. Miscarriage is diagnosed only at or above the size thresholds and is confirmed by a second scan or observer; otherwise the scan is repeated after at least a week.", node: "scan", claims: ["OB-MIU-020"] },
-      { test: "Serial serum hCG 48 hours apart for a pregnancy of unknown location", shows: "A falling level suggests a failing pregnancy; a suboptimal rise raises concern for ectopic pregnancy.", node: "withdrawal", claims: ["OB-MIU-020"] },
+      { test: "Transvaginal ultrasound in an early pregnancy unit", shows: "Location and viability. Miscarriage is diagnosed only at or above the size thresholds and is confirmed by a second scan or observer; otherwise the scan is repeated after at least a week.", node: "scan", claims: ["OB-MIU-001"] },
+      { test: "Serial serum hCG 48 hours apart for a pregnancy of unknown location", shows: "A falling level suggests a failing pregnancy; a suboptimal rise raises concern for ectopic pregnancy.", node: "withdrawal", claims: ["OB-MIU-001"] },
       { test: "Real-time ultrasound of the fetal heart for suspected IUFD", shows: "Absent cardiac activity, ideally confirmed by a second trained person.", node: "scan", claims: ["OB-MIU-020"] },
     ],
     definitive: [
@@ -197,14 +197,14 @@ export const miscarriageAndIntrauterineDeath: TopicPage = {
       { action: "IUFD with sepsis, abruption, pre-eclampsia or ruptured membranes: stabilise the mother and expedite birth", claims: ["OB-MIU-020"] },
     ],
     firstLine: [
-      { action: "Confirmed miscarriage: offer a choice. Expectant management for 7 to 14 days is a reasonable first option unless there is heavy bleeding, infection, a late first-trimester loss or the woman prefers otherwise", claims: ["OB-MIU-020"] },
-      { action: "Medical management: misoprostol (preceded by mifepristone for a missed miscarriage), with analgesia, antiemetics and advice on when to seek help; pregnancy test after 3 weeks", claims: ["OB-MIU-020"] },
-      { action: "Threatened miscarriage: reassure and advise return if bleeding worsens or persists; vaginal progesterone is offered to women who are bleeding and have had a previous miscarriage", claims: ["OB-MIU-020"] },
+      { action: "Confirmed miscarriage: offer a choice. Expectant management for 7 to 14 days is first line, with other options if there is a higher risk of haemorrhage (late first trimester), previous traumatic pregnancy experience, infection, or the woman declines it", claims: ["OB-MIU-001"] },
+      { action: "Medical management: missed miscarriage: mifepristone 200 mg then misoprostol 800 micrograms 48 hours later; incomplete miscarriage: misoprostol 600 micrograms alone, with analgesia, antiemetics and advice on when to seek help; pregnancy test after 3 weeks", claims: ["OB-MIU-001"] },
+      { action: "Threatened miscarriage: reassure and advise return if bleeding worsens or persists; vaginal micronised progesterone 400 mg twice daily is offered to women with a scan-confirmed intrauterine pregnancy who are bleeding and have had a previous miscarriage, continued to 16 weeks if there is a heartbeat", claims: ["OB-MIU-001"] },
     ],
     definitive: [
-      { action: "Surgical management: manual vacuum aspiration under local anaesthetic or surgical evacuation under general anaesthetic, for choice, failed expectant or medical management, heavy bleeding or infection", claims: ["OB-MIU-020"] },
+      { action: "Surgical management: manual vacuum aspiration under local anaesthetic or surgical evacuation under general anaesthetic, for choice, failed expectant or medical management, heavy bleeding or infection", claims: ["OB-MIU-001"] },
       { action: "IUFD: vaginal birth is recommended for most women; induce labour with mifepristone followed by a prostaglandin such as misoprostol, with full analgesia; women who are well with intact membranes may choose to wait a short time", claims: ["OB-MIU-020"] },
-      { action: "Anti-D immunoglobulin for rhesus D-negative women after surgical management and after later losses, with the dose after IUFD guided by the Kleihauer test", claims: ["OB-MIU-020"] },
+      { action: "Anti-D (NICE 2026): none up to 11+6 weeks; at 12+0 to 12+6 weeks offer at least 250 IU with medical or surgical management; after later losses as for other sensitising events, with the dose after IUFD guided by the Kleihauer test", claims: ["OB-MIU-001","OB-MIU-020"] },
     ],
     escalation: [
       { action: "Bereavement care: a private room, time with the baby, memory-making, clear written information, lactation suppression with cabergoline after later losses, and certification and registration of a stillbirth from 24 weeks", claims: ["OB-MIU-020"] },
@@ -319,9 +319,10 @@ export const miscarriageAndIntrauterineDeath: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng126, S.ukGuidance, S.textbook],
   claims: [
     { id: "OB-MIU-010", text: "Hormonal maintenance of early pregnancy; definitions of miscarriage (before 24 weeks), its clinical types, recurrent miscarriage and intrauterine fetal death; causes by gestation including aneuploidy, cervical insufficiency, antiphospholipid syndrome and placental insufficiency; sequence from fetal death to expulsion; cervical shock; septic miscarriage; coagulopathy with prolonged retention; psychological impact; rationale and uncertainty about progesterone. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "OB-MIU-020", text: "Assessment in an early pregnancy unit; transvaginal ultrasound thresholds (crown-rump length 7 mm, mean sac diameter 25 mm) with confirmation or rescan after at least 7 days; serial hCG for pregnancy of unknown location; expectant management for 7 to 14 days, medical management with misoprostol (mifepristone first for missed miscarriage) and pregnancy test at 3 weeks, surgical management; vaginal progesterone for bleeding with a previous miscarriage; anti-D indications; emergency care of haemorrhage and sepsis; diagnosis of intrauterine death by real-time ultrasound, induction with mifepristone and a prostaglandin, investigations after stillbirth and recurrent miscarriage, cabergoline, bereavement care and follow-up. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "OB-MIU-001", text: "NG126 (miscarriage): refer to an early pregnancy assessment service with pain, 6 weeks or more, or uncertain gestation; expectant management under 6 weeks with bleeding but no pain or risk factors, repeat urine test in 7 to 10 days. Transvaginal scan; no heartbeat with crown-rump length under 7.0 mm, or mean sac diameter under 25.0 mm without a fetal pole, rescan at least 7 days later; at or above these, second opinion and/or rescan after 7 days. Offer vaginal micronised progesterone 400 mg twice daily to women with a scan-confirmed intrauterine pregnancy, bleeding and a previous miscarriage, until 16 weeks if heartbeat confirmed. Confirmed miscarriage: expectant management for 7 to 14 days first line (other options if haemorrhage risk, late first trimester or previous trauma); home pregnancy test at 3 weeks. Missed miscarriage: mifepristone 200 mg then misoprostol 800 micrograms 48 hours later; incomplete: misoprostol 600 micrograms, no mifepristone. Surgical choice of manual vacuum aspiration under local or theatre under general anaesthetic. Anti-D (June 2026): not given up to 11+6 weeks; at 12+0 to 12+6 offer at least 250 IU with medical or surgical management, consider for heavy or recurrent threatened miscarriage bleeding. No Kleihauer test to quantify bleeding at this stage.", source: "nice-ng126", locator: "Recommendations 1.4.9, 1.4.10, 1.5.1, 1.6.2 to 1.6.8, 1.8.5 to 1.8.9, 1.9.2, 1.9.3, 1.10.1 to 1.10.7, 1.11.1 to 1.11.4, 1.12.1, 1.18.1 to 1.18.5", review: "unreviewed" },
+    { id: "OB-MIU-020", text: "Intrauterine fetal death after 24 weeks (RCOG guidance): diagnosis, investigations, induction, Kleihauer and anti-D after later losses, bereavement care; recurrent miscarriage investigations; resuscitation for heavy bleeding; septic miscarriage. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

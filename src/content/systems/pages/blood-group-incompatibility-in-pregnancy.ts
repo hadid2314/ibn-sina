@@ -263,7 +263,7 @@ export const bloodGroupIncompatibilityInPregnancy: TopicPage = {
         { text: "An RhD negative woman after amniocentesis", why: "A sensitising event; anti-D is indicated.", errorType: "knowledge" },
         { text: "An RhD negative woman after external cephalic version", why: "A sensitising event; anti-D is indicated.", errorType: "knowledge" },
         { text: "An RhD negative woman after delivering an RhD positive baby", why: "The most important time to give it.", errorType: "application" },
-        { text: "An RhD negative woman after surgery for ectopic pregnancy", why: "A sensitising event; anti-D is indicated.", errorType: "knowledge" },
+        { text: "An RhD negative woman after abdominal trauma at 30 weeks", why: "A sensitising event; anti-D is indicated.", errorType: "knowledge" },
       ],
       correct: 0,
       explanation: "Anti-D immunoglobulin prevents a primary response. It does nothing once the mother makes her own anti-D.",
