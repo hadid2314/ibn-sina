@@ -2813,6 +2813,16 @@ export const S = {
     status: "read",
     note: "Summary sections on hyperthermia and accidental hypothermia read. Other special circumstances not yet read.",
   },
+  ng10: {
+    id: "nice-ng10",
+    title: "Violence and aggression: short-term management in mental health, health and community settings (NG10)",
+    issuer: "National Institute for Health and Care Excellence (NICE)",
+    url: "https://www.nice.org.uk/guidance/ng10",
+    version: "Published 28 May 2015",
+    checked: "2026-12-19",
+    status: "read",
+    note: "Recommendations 1.3.10 to 1.3.20 (p.r.n. medication, de-escalation) and 1.4.37 to 1.4.52 (rapid tranquillisation, seclusion) read. Other sections not read.",
+  },
   textbook: {
     id: "physiology-text",
     title: "Physiology and pathology textbook (edition to be chosen by the editor)",

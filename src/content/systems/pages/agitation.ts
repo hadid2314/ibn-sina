@@ -181,7 +181,7 @@ export const agitation: TopicPage = {
         node: "tests",
         claims: ["PSP-AGI-020"],
       },
-      { test: "Brief attention assessment (for example the 4AT) and collateral history of baseline", shows: "Separates delirium (acute inattention) from long-standing dementia or primary psychiatric illness.", node: "inattention", claims: ["PSP-AGI-020"] },
+      { test: "Brief attention assessment (for example the 4AT) and collateral history of baseline", shows: "Separates delirium (acute inattention) from long-standing dementia or primary psychiatric illness.", node: "inattention", claims: ["PSP-AGI-001", "PSP-AGI-020"] },
       { test: "Medication and substance review", shows: "Anticholinergic, sedative and opioid drugs; recent intoxication or missed alcohol or benzodiazepines.", node: "toxic", claims: ["PSP-AGI-020"] },
     ],
     confirmatory: [
@@ -196,15 +196,15 @@ export const agitation: TopicPage = {
   management: {
     immediate: [
       { action: "Ensure safety of patient, staff and others; call for help early; ABCDE; treat hypoglycaemia and hypoxia", claims: ["PSP-AGI-020"] },
-      { action: "Verbal de-escalation: calm, clear voice, space, reduced stimulation, listen, address pain, thirst, toileting and fear; involve family", claims: ["PSP-AGI-020"] },
+      { action: "Verbal de-escalation: calm, clear voice, space, reduced stimulation, listen, address pain, thirst, toileting and fear; involve family", claims: ["PSP-AGI-002", "PSP-AGI-020"] },
     ],
     firstLine: [
-      { action: "Treat the underlying cause: infection, retention, constipation, pain, drug toxicity; stop or reduce offending medicines", claims: ["PSP-AGI-020"] },
-      { action: "Delirium care: orientation, glasses and hearing aids, sleep, hydration, mobility, consistent staff; avoid moving wards", claims: ["PSP-AGI-020"] },
+      { action: "Treat the underlying cause: infection, retention, constipation, pain, drug toxicity; stop or reduce offending medicines", claims: ["PSP-AGI-001", "PSP-AGI-020"] },
+      { action: "Delirium care: orientation, glasses and hearing aids, sleep, hydration, mobility, consistent staff; avoid moving wards", claims: ["PSP-AGI-001", "PSP-AGI-020"] },
     ],
     definitive: [
-      { action: "If distress or risk persists, offer oral medication first; rapid tranquillisation by local protocol only as a last resort, choosing benzodiazepines for alcohol withdrawal and avoiding antipsychotics in Parkinson disease or Lewy body dementia", claims: ["PSP-AGI-020"] },
-      { action: "After rapid tranquillisation or restraint, monitor observations, consciousness and airway closely; record decisions and the legal basis (mental capacity or mental health law)", claims: ["PSP-AGI-020"] },
+      { action: "If distress or risk persists, offer oral medication first; rapid tranquillisation only as a last resort (intramuscular lorazepam, or haloperidol with promethazine if the ECG is normal and there is no heart disease), choosing benzodiazepines for alcohol withdrawal and avoiding antipsychotics in Parkinson disease or Lewy body dementia", claims: ["PSP-AGI-002", "PSP-AGI-020"] },
+      { action: "After rapid tranquillisation or restraint, monitor pulse, blood pressure, breathing, temperature, hydration and consciousness at least hourly (every 15 minutes if sedated, intoxicated or physically unwell); record decisions and the legal basis (mental capacity or mental health law)", claims: ["PSP-AGI-002", "PSP-AGI-020"] },
     ],
     escalation: [
       { action: "Senior and critical care review for hyperthermia, rhabdomyolysis or failing airway; liaison psychiatry for psychiatric causes; police only when there is immediate danger that staff cannot manage", claims: ["PSP-AGI-020"] },
@@ -317,9 +317,11 @@ export const agitation: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng10, S.cg103, S.ukGuidance, S.textbook],
   claims: [
     { id: "PSP-AGI-010", text: "Regulation of arousal and threat responses; delirium as predisposing vulnerability plus precipitant with cholinergic, dopaminergic and inflammatory mechanisms; sympathomimetic, anticholinergic and withdrawal states; psychosis, mania and anxiety as causes; unmet needs in dementia and learning disability; inattention and fluctuation as features of delirium; complications of agitation, rapid tranquillisation and restraint; association of delirium with later cognitive decline. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "PSP-AGI-001", text: "CG103: assess everyone on arrival in hospital or long-term care for risk (65 or older, past or present cognitive impairment or dementia, current hip fracture, severe illness) and observe at least daily for recent changes in cognition, perception, physical function or behaviour, watching for hypoactive delirium. Assess indicators with the 4AT (CAM-ICU or ICDSC in critical care and recovery). Prevention: a tailored multicomponent package within 24 hours of admission (orientation, hydration, oxygen, infection, mobility, pain, medicines review, nutrition, sensory aids, sleep) and familiar staff without unnecessary moves. Treatment: find and manage causes; reorientate and reassure; de-escalate distress first; if ineffective, consider short-term haloperidol (usually 1 week or less) at the lowest dose, minding MHRA advice on cardiac and neurological risks, especially in Parkinson's disease and Lewy body dementia. If delirium does not resolve, re-evaluate causes and assess for dementia. If delirium and dementia cannot be separated, treat the delirium first.", source: "nice-cg103", locator: "Recommendations 1.2.1, 1.3.1, 1.3.2, 1.4.1 to 1.4.13, 1.5.1, 1.6.1 to 1.6.4, 1.7.1 to 1.7.5", review: "unreviewed" },
+    { id: "PSP-AGI-002", text: "De-escalation: one staff member leads communication, assesses safety and negotiates non-confrontationally, using a designated calm area (not a seclusion room). P.r.n. medicines are tailored, never routine on admission, with a specified maximum daily dose and interval. Rapid tranquillisation in adults: intramuscular lorazepam alone, or intramuscular haloperidol with intramuscular promethazine; use lorazepam if information is lacking, the person is antipsychotic-naive, or there is cardiovascular disease, a prolonged QT or no ECG. Prescribe a single dose and review its effect before repeating. Afterwards monitor pulse, blood pressure, respiratory rate, temperature, hydration and consciousness at least hourly, and every 15 minutes if the person seems asleep or sedated, has taken drugs or alcohol, has a physical health problem, was harmed by restraint, or the BNF maximum was exceeded.", source: "nice-ng10", locator: "Recommendations 1.3.10, 1.3.18 to 1.3.20 and 1.4.37 to 1.4.45", review: "unreviewed" },
     { id: "PSP-AGI-020", text: "Observations, oxygen saturation and capillary glucose first; 4AT and collateral history; medication review; bloods, cultures, urinalysis, bladder scan and chest radiograph; ECG and creatine kinase; CT head when indicated; mental state and risk assessment; safety and ABCDE; verbal de-escalation; treat the cause; delirium care measures; oral before intramuscular medication; rapid tranquillisation by local protocol as a last resort; benzodiazepines in withdrawal; avoid antipsychotics in Parkinson disease and Lewy body dementia; monitoring after rapid tranquillisation; legal basis under capacity or mental health law; escalation. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

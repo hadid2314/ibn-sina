@@ -185,10 +185,10 @@ export const thoughtsOrThreatsToHarmOthers: TopicPage = {
   management: {
     immediate: [
       { action: "Personal and public safety: do not assess alone, keep a clear exit, call security or police if violence is imminent", claims: ["PSP-THO-020"] },
-      { action: "Verbal de-escalation in a quiet space; treat physical causes (glucose, hypoxia, withdrawal)", claims: ["PSP-THO-020"] },
+      { action: "Verbal de-escalation in a quiet space; treat physical causes (glucose, hypoxia, withdrawal)", claims: ["PSP-THO-001", "PSP-THO-020"] },
     ],
     firstLine: [
-      { action: "Offer oral medication if de-escalation fails; restraint and rapid tranquillisation only as a last resort by trained staff, with monitoring", claims: ["PSP-THO-020"] },
+      { action: "Offer oral medication if de-escalation fails; restraint and rapid tranquillisation only as a last resort by trained staff, with monitoring", claims: ["PSP-THO-001", "PSP-THO-020"] },
       { action: "Urgent psychiatric assessment; Mental Health Act assessment if a mental disorder drives the risk and the person refuses care", claims: ["PSP-THO-020"] },
     ],
     definitive: [
@@ -305,9 +305,10 @@ export const thoughtsOrThreatsToHarmOthers: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng10, S.ukGuidance, S.textbook],
   claims: [
     { id: "PSP-THO-010", text: "Regulation of anger and aggression; reactive and instrumental aggression; contribution of psychosis (persecutory delusions, command hallucinations), mania, intoxication and withdrawal, delirium, head injury, dementia, hypoglycaemia, personality factors and situational anger; past violence and substance misuse as predictors; consequences of violence; delusional jealousy; people with mental illness more often victims than perpetrators; the debated role of substance misuse in the psychosis and violence link. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "PSP-THO-001", text: "De-escalation: one staff member leads communication, assesses safety and negotiates non-confrontationally, using a designated calm area (not a seclusion room). P.r.n. medicines are tailored, never routine on admission, with a specified maximum daily dose and interval. Rapid tranquillisation in adults: intramuscular lorazepam alone, or intramuscular haloperidol with intramuscular promethazine; use lorazepam if information is lacking, the person is antipsychotic-naive, or there is cardiovascular disease, a prolonged QT or no ECG. Prescribe a single dose and review its effect before repeating. Afterwards monitor pulse, blood pressure, respiratory rate, temperature, hydration and consciousness at least hourly, and every 15 minutes if the person seems asleep or sedated, has taken drugs or alcohol, has a physical health problem, was harmed by restraint, or the BNF maximum was exceeded.", source: "nice-ng10", locator: "Recommendations 1.3.10, 1.3.18 to 1.3.20 and 1.4.37 to 1.4.45", review: "unreviewed" },
     { id: "PSP-THO-020", text: "Personal and staff safety; history of target, intent, planning, means in general terms and past violence with collateral; glucose, observations, bloods, alcohol and drug screens; mental state and cognitive examination; neuroimaging when indicated; structured professional judgement; de-escalation, oral medication, and restraint or rapid tranquillisation as a last resort with monitoring; urgent psychiatric and Mental Health Act assessment; treating the cause; proportionate information sharing without consent to prevent serious harm, with documentation; police, safeguarding and forensic referral. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
