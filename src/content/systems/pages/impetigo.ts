@@ -167,28 +167,28 @@ export const impetigo: TopicPage = {
       },
     ],
     confirmatory: [
-      { test: "Skin swab for culture and sensitivities", shows: "The organism and its resistances, when impetigo is recurrent, widespread, not responding or part of an outbreak.", node: "swab", claims: ["SK-IMP-020"] },
+      { test: "Skin swab for culture and sensitivities", shows: "The organism and its resistances, when impetigo is recurrent, widespread, not responding or part of an outbreak.", node: "swab", claims: ["SK-IMP-001", "SK-IMP-020"] },
     ],
     definitive: [
-      { test: "Nasal swab for staphylococcal carriage in recurrent impetigo", shows: "Carriage that may be treated with decolonisation of the patient and sometimes the household.", node: "swab", claims: ["SK-IMP-020"] },
+      { test: "Nasal swab for staphylococcal carriage in recurrent impetigo", shows: "Carriage that may be treated with decolonisation of the patient and sometimes the household.", node: "swab", claims: ["SK-IMP-001"] },
       { test: "Urinalysis and blood pressure if oedema or dark urine follows an episode", shows: "Evidence of post-streptococcal glomerulonephritis.", node: "comps", claims: ["SK-IMP-020"] },
     ],
   },
   management: {
     immediate: [
-      { action: "Hygiene advice to limit spread: wash hands after touching lesions, own towel and flannel, wash bedding, avoid scratching, keep nails short", claims: ["SK-IMP-020"] },
-      { action: "Systemically unwell infant, widespread skin tenderness or peeling, or deep infection: same-day hospital assessment", claims: ["SK-IMP-020"] },
+      { action: "Hygiene advice to limit spread: wash hands after touching lesions, own towel and flannel, wash bedding, avoid scratching, keep nails short", claims: ["SK-IMP-001", "SK-IMP-020"] },
+      { action: "Systemically unwell infant, widespread skin tenderness or peeling, or deep infection: same-day hospital assessment", claims: ["SK-IMP-001", "SK-IMP-020"] },
     ],
     firstLine: [
-      { action: "Localised non-bullous impetigo in someone who is well: hydrogen peroxide 1% cream for a short course", claims: ["SK-IMP-020"] },
-      { action: "If hydrogen peroxide is unsuitable (for example around the eyes) or has not worked: a short course of topical fusidic acid", claims: ["SK-IMP-020"] },
+      { action: "Localised non-bullous impetigo in someone who is well: consider hydrogen peroxide 1% cream two or three times a day for 5 days", claims: ["SK-IMP-001"] },
+      { action: "If hydrogen peroxide is unsuitable (for example around the eyes) or has not worked: fusidic acid 2% cream three times a day for 5 days (mupirocin 2% if fusidic acid resistance is suspected or confirmed)", claims: ["SK-IMP-001"] },
     ],
     definitive: [
-      { action: "Bullous impetigo, widespread disease, systemically unwell or at high risk of complications: a short course of oral flucloxacillin (clarithromycin if penicillin allergic)", claims: ["SK-IMP-020"] },
+      { action: "Widespread non-bullous impetigo in someone who is well: a 5-day topical or oral antibiotic. Bullous impetigo, or anyone systemically unwell or at high risk of complications: oral flucloxacillin for 5 days (clarithromycin if penicillin allergic, erythromycin in pregnancy). Never combine topical and oral antibiotics", claims: ["SK-IMP-001"] },
       { action: "Treat the underlying dermatosis (eczema, scabies, head lice); stay away from school, nursery or work until lesions are crusted and healed or 48 hours after starting antibiotic treatment", claims: ["SK-IMP-020"] },
     ],
     escalation: [
-      { action: "Not improving or recurrent: check adherence, send skin and nasal swabs, treat by sensitivities, consider decolonisation, and seek microbiology advice for MRSA or suspected PVL-producing strains", claims: ["SK-IMP-020"] },
+      { action: "Not improving or recurrent: check adherence, send skin and nasal swabs, treat by sensitivities, consider decolonisation, and seek microbiology advice for MRSA or suspected PVL-producing strains", claims: ["SK-IMP-001", "SK-IMP-020"] },
     ],
   },
   reasoning: [
@@ -297,9 +297,10 @@ export const impetigo: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng153, S.ukGuidance, S.textbook],
   claims: [
     { id: "SK-IMP-010", text: "Skin barrier defences; impetigo as superficial epidermal infection with Staphylococcus aureus or Streptococcus pyogenes; non-bullous and bullous forms; exfoliative toxin cleavage of desmoglein 1 and its relation to staphylococcal scalded skin syndrome; predisposing skin disease, autoinoculation and transmission; complications including cellulitis and post-streptococcal glomerulonephritis; differential diagnosis including eczema herpeticum. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "SK-IMP-020", text: "Clinical diagnosis; swabs for recurrent, widespread, resistant or outbreak cases; hygiene measures; hydrogen peroxide 1% cream for localised non-bullous impetigo in people who are well, topical fusidic acid if unsuitable or ineffective, oral flucloxacillin (clarithromycin in penicillin allergy) for bullous, widespread or systemically unwell cases; exclusion from school until lesions are crusted and healed or 48 hours after starting antibiotic treatment; treatment of underlying dermatoses; decolonisation and microbiology advice for recurrent or resistant infection. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "SK-IMP-001", text: "NICE NG153: advise on hygiene; localised non-bullous impetigo in someone well: consider hydrogen peroxide 1% cream (2 to 3 times a day for 5 days), and if unsuitable (for example near the eyes) or ineffective a topical antibiotic (fusidic acid 2% three times a day for 5 days; mupirocin 2% if fusidic acid resistance); widespread non-bullous: topical or oral antibiotic; bullous, systemically unwell or high risk: oral antibiotic (flucloxacillin for 5 days; clarithromycin for penicillin allergy, erythromycin in pregnancy); do not combine topical and oral antibiotics; swab if not improving after topical or oral antibiotics; for frequent recurrence swab skin, consider a nasal swab and decolonisation; refer to hospital if cellulitis or other serious illness is suspected or if widespread in someone immunocompromised; consider specialist advice for bullous impetigo in babies aged 1 year and under.", source: "nice-ng153", locator: "Recommendations 1.1.1-1.1.16, 1.2.1 (tables 1 and 2)", review: "unreviewed" },
+    { id: "SK-IMP-020", text: "No tests in a typical first episode; urinalysis and blood pressure after a possible post-streptococcal complication; exclusion from school until lesions crust or 48 hours after starting antibiotics; treating the underlying skin condition. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

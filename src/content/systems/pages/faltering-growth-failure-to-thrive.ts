@@ -102,7 +102,7 @@ export const falteringGrowthFailureToThrive: TopicPage = {
         beginner: "The dots on the weight chart drift down across the printed lines.",
         student: "Sustained fall across centile spaces by the thresholds above, or weight below the 2nd centile. A thin child with loose skin folds and wasted buttocks when severe.",
       },
-      claims: ["PAED-FG-020"],
+      claims: ["PAED-FG-001"],
     },
     {
       id: "tests",
@@ -113,7 +113,7 @@ export const falteringGrowthFailureToThrive: TopicPage = {
         beginner: "Most children have normal tests. A urine test and a blood test for coeliac disease are the ones most often worth doing.",
         student: "Yield of blanket screening is low. Urine microscopy and culture and coeliac serology (if eating gluten) are reasonable; full blood count, ferritin, electrolytes, thyroid function, sweat test or stool tests follow clinical clues.",
       },
-      claims: ["PAED-FG-020"],
+      claims: ["PAED-FG-001", "PAED-FG-020"],
     },
     {
       id: "length",
@@ -153,14 +153,14 @@ export const falteringGrowthFailureToThrive: TopicPage = {
       { text: "Recurrent chest infections, breathlessness or sweating with feeds", node: "disease", presents: ["breathlessness"] },
     ],
     signs: [
-      { text: "Weight crossing centile spaces downwards with length relatively preserved", node: "weight", presents: ["weight-loss"], claims: ["PAED-FG-020"] },
+      { text: "Weight crossing centile spaces downwards with length relatively preserved", node: "weight", presents: ["weight-loss"], claims: ["PAED-FG-001", "PAED-FG-020"] },
       { text: "Thin limbs, wasted buttocks, loose skin folds; later short length", node: "length" },
       { text: "Clues to a cause: murmur, dysmorphic features, abdominal distension, cleft palate, abnormal tone", node: "disease", presents: ["heart-murmurs", "dysmorphic-child"] },
       { text: "Signs of neglect: poor hygiene, untreated nappy rash, missed appointments, unexplained injuries, a watchful or withdrawn child", node: "intake", presents: ["child-abuse-and-neglect"] },
       { text: "Delayed developmental milestones", node: "harm", presents: ["abnormal-development-developmental-delay"] },
     ],
     labs: [
-      { text: "Screening tests are normal in most children", node: "tests", claims: ["PAED-FG-020"] },
+      { text: "Screening tests are normal in most children", node: "tests", claims: ["PAED-FG-001", "PAED-FG-020"] },
       { text: "Positive urine culture, coeliac serology or iron deficiency in a minority", node: "tests" },
     ],
   },
@@ -173,32 +173,32 @@ export const falteringGrowthFailureToThrive: TopicPage = {
           student: "Confirms faltering by trajectory, separates wasting from stunting, and identifies constitutional small size. Body mass index helps in children over 2 years.",
         },
         node: "weight",
-        claims: ["PAED-FG-020"],
+        claims: ["PAED-FG-001", "PAED-FG-020"],
       },
-      { test: "Detailed feeding, dietary and psychosocial history, a food diary and direct observation of a feed or meal", shows: "The most informative step: identifies insufficient intake, feeding technique problems and interaction difficulties.", node: "refusal", claims: ["PAED-FG-020"] },
+      { test: "Detailed feeding, dietary and psychosocial history, a food diary and direct observation of a feed or meal", shows: "The most informative step: identifies insufficient intake, feeding technique problems and interaction difficulties.", node: "refusal", claims: ["PAED-FG-001", "PAED-FG-020"] },
     ],
     confirmatory: [
-      { test: "Urine microscopy and culture; coeliac serology if the diet contains gluten", shows: "The two tests usually worth considering when there is no other clue. Further tests only if history or examination suggests a cause.", node: "tests", claims: ["PAED-FG-020"] },
+      { test: "Urine microscopy and culture; coeliac serology if the diet contains gluten", shows: "The two tests usually worth considering when there is no other clue. Further tests only if history or examination suggests a cause.", node: "tests", claims: ["PAED-FG-001"] },
     ],
     definitive: [
-      { test: "Targeted tests guided by clinical features: full blood count and ferritin, electrolytes, thyroid function, sweat test, stool tests, echocardiogram, genetic tests", shows: "Confirm a suspected specific disorder. A period of supervised feeding with weight gain supports inadequate intake as the cause.", node: "disease", claims: ["PAED-FG-020"] },
+      { test: "Targeted tests guided by clinical features: full blood count and ferritin, electrolytes, thyroid function, sweat test, stool tests, echocardiogram, genetic tests", shows: "Confirm a suspected specific disorder. A period of supervised feeding with weight gain supports inadequate intake as the cause.", node: "disease", claims: ["PAED-FG-001", "PAED-FG-020"] },
     ],
   },
   management: {
     immediate: [
-      { action: "Look for the child who is acutely unwell: dehydration, signs of serious illness, severe wasting or safeguarding concern needs same-day paediatric assessment", claims: ["PAED-FG-020"] },
-      { action: "Early days of life: weight loss of more than about 10% of birthweight prompts clinical assessment, a feeding history and observed feed, and feeding support", claims: ["PAED-FG-020"] },
+      { action: "Look for the child who is acutely unwell: dehydration, signs of serious illness, severe wasting or safeguarding concern needs same-day paediatric assessment", claims: ["PAED-FG-001", "PAED-FG-020"] },
+      { action: "Early days of life: weight loss of more than about 10% of birthweight prompts clinical assessment, a feeding history and observed feed, and feeding support", claims: ["PAED-FG-001"] },
     ],
     firstLine: [
-      { action: "Feeding support in the community led by the health visitor: breastfeeding support, correct formula preparation, relaxed regular meals, energy-dense foods, limits on milk and juice that displace food", detail: { beginner: "Small practical changes to how and what the child is fed usually work.", student: "Agree a plan with specific goals with the family, avoid coercive feeding, and treat any identified cause. Supplementing a breastfed baby is done alongside support to continue breastfeeding." }, claims: ["PAED-FG-020"] },
-      { action: "Monitor weight at sensible intervals (too-frequent weighing adds anxiety) and measure length if concerned", claims: ["PAED-FG-020"] },
+      { action: "Feeding support in the community led by the health visitor: breastfeeding support, correct formula preparation, relaxed regular meals, energy-dense foods, limits on milk and juice that displace food", detail: { beginner: "Small practical changes to how and what the child is fed usually work.", student: "Agree a plan with specific goals with the family, avoid coercive feeding, and treat any identified cause. Supplementing a breastfed baby is done alongside support to continue breastfeeding." }, claims: ["PAED-FG-001", "PAED-FG-020"] },
+      { action: "Monitor weight usually no more often than daily under 1 month, weekly at 1 to 6 months, fortnightly at 6 to 12 months and monthly from 1 year (too-frequent weighing adds anxiety); length or height no more than every 3 months", claims: ["PAED-FG-001"] },
     ],
     definitive: [
-      { action: "If growth does not recover: paediatric referral and a multidisciplinary plan (paediatric dietitian, infant feeding specialist, speech and language therapist, psychologist), with treatment of any specific disorder found", claims: ["PAED-FG-020"] },
+      { action: "If growth does not recover: paediatric referral and a multidisciplinary plan (paediatric dietitian, infant feeding specialist, speech and language therapist, psychologist), with treatment of any specific disorder found", claims: ["PAED-FG-001"] },
     ],
     escalation: [
-      { action: "Enteral tube feeding only for serious concerns about weight after other measures have failed, with defined goals and a plan for stopping", claims: ["PAED-FG-020"] },
-      { action: "Suspected neglect or fabricated illness: follow local safeguarding procedures and refer to children's social care; admission is occasionally used to observe feeding and growth", claims: ["PAED-FG-020"] },
+      { action: "Enteral tube feeding only for serious concerns about weight after other measures have failed, with defined goals and a plan for stopping", claims: ["PAED-FG-001"] },
+      { action: "Suspected neglect or fabricated illness: follow local safeguarding procedures and refer to children's social care; do not admit for faltering growth unless the child is acutely unwell or there is a specific reason, such as starting tube feeding", claims: ["PAED-FG-001", "PAED-FG-020"] },
     ],
   },
   reasoning: [
@@ -307,9 +307,10 @@ export const falteringGrowthFailureToThrive: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng75, S.ukGuidance, S.textbook],
   claims: [
     { id: "PAED-FG-010", text: "Energy requirements and phases of childhood growth, normal early weight loss and centile tracking, regression to the mean, the classification of causes of faltering growth (intake, retention, malabsorption, increased requirements, failure of utilisation), the sequence of weight, length and head growth being affected, feeding behaviour, clinical clues to specific diseases, and consequences of prolonged undernutrition. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "PAED-FG-020", text: "Thresholds for faltering growth by birth centile (fall of 1, 2 or 3 centile spaces; weight below the 2nd centile) and early weight loss of more than about 10%; measurement and plotting with mid-parental height; feeding history, food diary and observed feed; limited investigation with urine culture and coeliac serology and targeted tests otherwise; community feeding support and monitoring intervals; multidisciplinary referral; tube feeding only as a last resort with defined goals; safeguarding referral. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "PAED-FG-001", text: "NICE NG75: most infants regain birth weight by 3 weeks; weight loss of more than 10% in the early days prompts clinical assessment, feeding assessment and support, with weighing no more than daily; thresholds for concern: a fall across 1 or more weight centile spaces if birthweight was below the 9th centile, 2 or more if between the 9th and 91st, 3 or more if above the 91st, or weight below the 2nd centile; measure length to 2 years and height after, plot on UK-WHO charts, use mid-parental height and BMI centile (below 0.4th suggests undernutrition); clinical, developmental and social assessment with a feeding history and observed feeds; consider tests for urinary tract infection and coeliac disease, others only if indicated; weigh no more often than daily under 1 month, weekly at 1 to 6 months, fortnightly at 6 to 12 months and monthly from 1 year; refer for underlying disorder, failure to respond, short stature, rapid weight loss, severe undernutrition or safeguarding concerns; do not admit unless acutely unwell or for a specific reason; enteral tube feeding only after specialist assessment and failed interventions, with goals and a withdrawal plan.", source: "nice-ng75", locator: "Recommendations 1.1.1-1.1.6, 1.2.1-1.2.32, 1.3.1-1.3.3, 1.4.1-1.4.4", review: "unreviewed" },
+    { id: "PAED-FG-020", text: "Head circumference, food diaries, targeted investigations beyond urine culture and coeliac serology, and safeguarding procedures for neglect or fabricated illness. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

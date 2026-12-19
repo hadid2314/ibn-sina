@@ -168,7 +168,7 @@ export const terminationOfPregnancy: TopicPage = {
     ],
     labs: [
       { text: "Positive pregnancy test before; low-sensitivity urine test negative at the agreed interval after", node: "hcg", claims: ["GYN-TOP-020"] },
-      { text: "Haemoglobin if anaemia is suspected or bleeding is heavy; rhesus D group when indicated", node: "haemorrhage", claims: ["GYN-TOP-020"] },
+      { text: "Haemoglobin if anaemia is suspected or bleeding is heavy; rhesus D group when indicated", node: "haemorrhage", claims: ["GYN-TOP-001", "GYN-TOP-020"] },
     ],
   },
   investigations: {
@@ -185,29 +185,29 @@ export const terminationOfPregnancy: TopicPage = {
       { test: "Assessment for ectopic risk, medical conditions, venous thromboembolism risk, safeguarding and whether the decision is the woman's own", shows: "Identifies who needs a scan first, a hospital setting, thromboprophylaxis or extra support. Under-16s are assessed for capacity to consent and for safeguarding.", node: "mifepristone", claims: ["GYN-TOP-020"] },
     ],
     confirmatory: [
-      { test: "Ultrasound when dates are uncertain or there is pain, bleeding or a risk factor for ectopic pregnancy", shows: "Confirms an intrauterine pregnancy and its gestation.", node: "mifepristone", claims: ["GYN-TOP-020"] },
-      { test: "Rhesus D group for women who would be offered anti-D; screening for chlamydia, gonorrhoea, HIV and syphilis; haemoglobin if indicated", shows: "Anti-D prophylaxis is given to rhesus D negative women from 10 weeks; below that it is not needed for medical abortion. Treating infection lowers the risk of post-abortion endometritis.", node: "infection", claims: ["GYN-TOP-020"] },
+      { test: "Ultrasound when dates are uncertain or there is pain, bleeding or a risk factor for ectopic pregnancy", shows: "Confirms an intrauterine pregnancy and its gestation.", node: "mifepristone", claims: ["GYN-TOP-001", "GYN-TOP-020"] },
+      { test: "Rhesus D group from 12 weeks; an HIV test offered routinely, with screening for chlamydia, gonorrhoea and syphilis; haemoglobin if indicated", shows: "Since 2025, NICE follows the WHO guideline: no anti-D prophylaxis for rhesus D negative women having an abortion up to 11+6 weeks; from 12 weeks anti-D must be available at the time of the abortion. Treating infection lowers the risk of post-abortion endometritis.", node: "infection", claims: ["GYN-TOP-001", "GYN-TOP-020"] },
     ],
     definitive: [
-      { test: "Follow-up low-sensitivity urine pregnancy test or structured self-assessment after early medical abortion; ultrasound if retained tissue or continuing pregnancy is suspected", shows: "Confirms that the pregnancy has ended.", node: "hcg", claims: ["GYN-TOP-020"] },
+      { test: "Follow-up low-sensitivity urine pregnancy test or structured self-assessment after early medical abortion; ultrasound if retained tissue or continuing pregnancy is suspected", shows: "Confirms that the pregnancy has ended.", node: "hcg", claims: ["GYN-TOP-001"] },
     ],
   },
   management: {
     immediate: [
-      { action: "Respond without judgement or delay: give balanced information on the options (continuing, adoption, abortion) and refer or allow self-referral to an abortion service promptly", claims: ["GYN-TOP-020"] },
-      { action: "A professional with a conscientious objection says so, makes sure the woman can see another practitioner without delay, and still provides emergency care", claims: ["GYN-TOP-020"] },
+      { action: "Respond without judgement or delay: give balanced information on the options (continuing, adoption, abortion) and refer or allow self-referral to an abortion service promptly", claims: ["GYN-TOP-001", "GYN-TOP-020"] },
+      { action: "A professional with a conscientious objection says so, makes sure the woman can see another practitioner without delay, and still provides emergency care", claims: ["GYN-TOP-001", "GYN-TOP-020"] },
     ],
     firstLine: [
       {
-        action: "Medical abortion: oral mifepristone, then misoprostol 24 to 48 hours later, with planned analgesia and anti-emetics",
+        action: "Medical abortion: oral mifepristone, then misoprostol usually 24 to 48 hours later up to 10+0 weeks (both at the same time is an option up to 9+0 weeks), with expulsion at home offered; planned analgesia and anti-emetics",
         detail: "In early pregnancy (up to about 10 weeks) the medicines can be taken at home after a consultation. Later, misoprostol is given in repeated doses in a clinic or hospital.",
-        claims: ["GYN-TOP-020"],
+        claims: ["GYN-TOP-001", "GYN-TOP-020"],
       },
-      { action: "Surgical abortion: vacuum aspiration up to about 14 weeks under local anaesthesia, sedation or general anaesthesia, with cervical priming and antibiotic prophylaxis", claims: ["GYN-TOP-020"] },
+      { action: "Surgical abortion: vacuum aspiration up to about 14 weeks under local anaesthesia, sedation or general anaesthesia, with cervical priming (misoprostol) and antibiotic prophylaxis; antibiotics are not routinely given for medical abortion", claims: ["GYN-TOP-001", "GYN-TOP-020"] },
     ],
     definitive: [
       { action: "Later gestations: dilatation and evacuation by a specialist operator after cervical preparation, or medical induction in hospital; feticide is considered at advanced gestations", claims: ["GYN-TOP-020"] },
-      { action: "Contraception: discuss before the procedure and start at the time; an implant or injection can begin with mifepristone and an intrauterine method can be fitted at surgery or once medical abortion is complete", claims: ["GYN-TOP-020"] },
+      { action: "Contraception: discuss before the procedure and start at the time; an implant or injection can begin with mifepristone and an intrauterine method can be fitted at surgery or once medical abortion is complete", claims: ["GYN-TOP-001"] },
       { action: "Aftercare: explain expected bleeding, how to use the follow-up test, a 24-hour contact number, and the availability of emotional support; most women do not have lasting psychological harm", claims: ["GYN-TOP-020"] },
     ],
     escalation: [
@@ -321,9 +321,10 @@ export const terminationOfPregnancy: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng140, S.ukGuidance, S.textbook],
   claims: [
     { id: "GYN-TOP-010", text: "Progesterone maintenance of early pregnancy; mifepristone as progesterone receptor antagonist; decidual breakdown, cervical ripening and prostaglandin sensitisation; misoprostol-induced contractions and expulsion; fall of hCG; complications of medical and surgical abortion and why risk rises with gestation. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "GYN-TOP-020", text: "General outline of the Abortion Act 1967 (two doctors, 24-week limit for the commonest ground, grounds without limit, separate Northern Ireland regulations) and conscientious objection with duty to refer; assessment and when ultrasound is needed; anti-D from 10 weeks; infection screening and antibiotic prophylaxis; mifepristone then misoprostol at 24 to 48 hours, at home up to about 10 weeks; vacuum aspiration up to about 14 weeks and dilatation and evacuation later; follow-up low-sensitivity pregnancy test; contraception at the time; management of retained tissue, haemorrhage and infection. The legal outline has not been verified against current legislation. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "GYN-TOP-001", text: "NICE NG140 (England): allow self-referral; personal beliefs must not delay access; assessment ideally within 1 week of the request and the abortion within 1 week of assessment, with no compulsory counselling; no anti-D prophylaxis up to 11+6 weeks (2025, following WHO) and anti-D available at the time from 12 weeks; offer an HIV test; no routine antibiotic prophylaxis for medical abortion, but offer it for surgical abortion; offer a choice of medical or surgical abortion up to 23+6 weeks; abortion can be considered before ultrasound shows a yolk sac if there are no features of ectopic pregnancy, with follow-up; home expulsion up to 10+0 weeks; mifepristone then misoprostol usually 24 to 48 hours later up to 10+0 weeks, simultaneous use an option up to 9+0 weeks; cervical priming before surgical abortion; self-assessment with a low-sensitivity or multi-level urine pregnancy test after early medical abortion; implant on the day of surgery or mifepristone, intrauterine method at surgery or soon after expulsion.", source: "nice-ng140", locator: "Recommendations 1.1.1-1.1.8, 1.3.1-1.3.2, 1.4.1-1.4.5, 1.6.1, 1.7.1-1.7.2, 1.8.1-1.8.2, 1.9.1-1.9.2, 1.12.1-1.12.8, 1.14.1-1.14.2, 1.15.1-1.15.5", review: "unreviewed" },
+    { id: "GYN-TOP-020", text: "Outline of the Abortion Act 1967 (two doctors, 24-week limit for the commonest ground, grounds without limit, separate Northern Ireland regulations) and conscientious objection with duty to refer; examination; haemoglobin; dilatation and evacuation and feticide at later gestations; aftercare advice; retained tissue and complications. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
