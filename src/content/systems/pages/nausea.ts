@@ -206,7 +206,7 @@ export const nausea: TopicPage = {
       { action: "Choose an antiemetic by mechanism: cyclizine for vestibular causes or raised intracranial pressure; metoclopramide for gastric stasis; haloperidol for chemical causes; ondansetron for chemotherapy and postoperative nausea", claims: ["GIP-NAU-020"] },
     ],
     definitive: [
-      { action: "Pregnancy: dietary advice, then antiemetics considered safe in pregnancy; assess severity for hyperemesis gravidarum", claims: ["GIP-NAU-020"] },
+      { action: "Pregnancy: dietary advice, then antiemetics considered safe in pregnancy; assess severity for hyperemesis gravidarum", claims: ["GIP-NAU-001", "GIP-NAU-020"] },
     ],
     escalation: [
       { action: "Refer urgently for red flags (obstruction, raised intracranial pressure, myocardial infarction, ketoacidosis); combine antiemetics acting on different pathways if one fails", claims: ["GIP-NAU-020"] },
@@ -319,9 +319,10 @@ export const nausea: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng201, S.ukGuidance, S.textbook],
   claims: [
     { id: "GIP-NAU-010", text: "The vomiting centre and its four inputs (chemoreceptor trigger zone in the area postrema, gut vagal afferents and 5-HT3, vestibular H1 and muscarinic pathways, cortex and raised intracranial pressure) with their receptors; causes in each group; dehydration and hypochloraemic hypokalaemic alkalosis from vomiting; serious causes presenting with nausea; antiemetic pharmacology by receptor, including extrapyramidal effects and NK1 antagonists. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "GIP-NAU-001", text: "NICE NG201: reassure that mild to moderate nausea and vomiting are common and usually settle by 16 to 20 weeks; suggest ginger for those preferring a non-drug option; offer an antiemetic chosen with the woman (NICE table 1 sets out the options); for moderate to severe symptoms consider intravenous fluids, ideally as an outpatient, and acupressure as an adjunct; consider inpatient care if vomiting is severe and not responding, including hyperemesis gravidarum, following the RCOG guideline, and assess venous thromboembolism risk after any admission.", source: "nice-ng201", locator: "Recommendations 1.4.1 to 1.4.7", review: "unreviewed" },
     { id: "GIP-NAU-020", text: "History, medicine review and examination; pregnancy test, urea and electrolytes, calcium, glucose and ketones, liver function; ECG and troponin when relevant; imaging for suspected obstruction or raised intracranial pressure; endoscopy or gastric emptying for persistent symptoms; fluid and potassium replacement; nil by mouth, nasogastric decompression and no prokinetics in obstruction; treating the cause; mechanism-based antiemetic choice; nausea in pregnancy; urgent referral for red flags; combining antiemetics. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

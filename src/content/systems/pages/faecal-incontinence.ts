@@ -183,7 +183,7 @@ export const faecalIncontinence: TopicPage = {
       { test: "Stool tests and bloods if diarrhoea; review medicines", shows: "Infective or inflammatory diarrhoea and drug causes.", node: "loose", claims: ["GIP-FIN-020"] },
     ],
     confirmatory: [
-      { test: "Emergency MRI of the lumbosacral spine if cauda equina syndrome is suspected", shows: "Compression of the cauda equina.", node: "cauda", claims: ["GIP-FIN-020"] },
+      { test: "Emergency MRI of the lumbosacral spine if cauda equina syndrome is suspected", shows: "Compression of the cauda equina.", node: "cauda", claims: ["GIP-FIN-001", "GIP-FIN-020"] },
       { test: "Flexible sigmoidoscopy or colonoscopy if bleeding, weight loss or change in habit", shows: "Proctitis, IBD or cancer.", node: "loose", claims: ["GIP-FIN-020"] },
     ],
     definitive: [
@@ -192,8 +192,8 @@ export const faecalIncontinence: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Suspected cauda equina syndrome: emergency MRI and same-day spinal surgical referral", claims: ["GIP-FIN-020"] },
-      { action: "Faecal impaction: clear with suppositories or enemas, then regular oral laxatives; stop or reduce constipating drugs", claims: ["GIP-FIN-020"] },
+      { action: "Suspected cauda equina syndrome: emergency MRI and same-day spinal surgical referral", claims: ["GIP-FIN-001", "GIP-FIN-020"] },
+      { action: "Faecal impaction: clear with suppositories or enemas, then regular oral laxatives; stop or reduce constipating drugs", claims: ["GIP-FIN-002", "GIP-FIN-020"] },
     ],
     firstLine: [
       { action: "Treat diarrhoea and its cause; antidiarrhoeal (such as loperamide) to firm stool once infection and colitis are excluded", claims: ["GIP-FIN-020"] },
@@ -312,9 +312,11 @@ export const faecalIncontinence: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksConstipation, S.ng127, S.ukGuidance, S.textbook],
   claims: [
     { id: "GIP-FIN-010", text: "Anorectal continence mechanisms (internal and external sphincters, puborectalis, rectoanal inhibitory reflex, rectal compliance and sensation, pudendal and sacral nerves); causes of faecal incontinence including obstetric injury, neurological disease, diarrhoea and overflow from impaction; urge versus passive incontinence; cauda equina syndrome features; consequences for skin and independence; late presentation of obstetric injury. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "GIP-FIN-001", text: "NICE NG127: refer immediately, in line with local pathways, adults with severe low back pain radiating into the leg and new-onset disturbance of bladder, bowel or sexual function, or new perineal numbness, for assessment for cauda equina syndrome.", source: "nice-ng127", locator: "Recommendations for adults aged over 16, 1.7.3", review: "unreviewed" },
+    { id: "GIP-FIN-002", text: "Assess red flags, pattern, impaction and incontinence, risk factors and secondary causes, previous treatments; abdominal and rectal examination; manage secondary causes and culprit drugs; lifestyle advice; treat impaction first; bulk-forming then osmotic then stimulant; consider prucalopride if criteria met; titrate to soft formed stools at least 3 times a week.", source: "cks-constipation", locator: "Summary: assessment and management", review: "unreviewed" },
     { id: "GIP-FIN-020", text: "Assessment by history, bowel diary, abdominal, rectal and neurological examination; emergency MRI and spinal referral for suspected cauda equina syndrome; endoscopy for red flags; specialist endoanal ultrasound and manometry; clearing impaction and reviewing constipating drugs; treating diarrhoea and using an antidiarrhoeal once infection and colitis are excluded; skin care and products; pelvic floor training and biofeedback; surgical options when conservative treatment fails. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

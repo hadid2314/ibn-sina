@@ -190,8 +190,8 @@ export const perianalSymptoms: TopicPage = {
       { action: "Spreading cellulitis, crepitus or sepsis around the perineum: treat as necrotising infection; urgent surgical review and resuscitation", claims: ["GIP-PERI-020"] },
     ],
     firstLine: [
-      { action: "Fissure: stool softening (fibre, fluids, laxatives), simple analgesia, warm baths, then a topical sphincter relaxant such as glyceryl trinitrate (GTN) or diltiazem", claims: ["GIP-PERI-020"] },
-      { action: "Haemorrhoids: fibre, fluids, avoid straining; topical preparations for symptom relief", claims: ["GIP-PERI-020"] },
+      { action: "Fissure: stool softening (fibre, fluids, laxatives), simple analgesia, warm baths, then a topical sphincter relaxant such as glyceryl trinitrate (GTN) or diltiazem", claims: ["GIP-PERI-001", "GIP-PERI-020"] },
+      { action: "Haemorrhoids: fibre, fluids, avoid straining; topical preparations for symptom relief", claims: ["GIP-PERI-002", "GIP-PERI-020"] },
       { action: "Pruritus ani: hygiene, keep dry, avoid irritants; treat threadworm or dermatosis if found", claims: ["GIP-PERI-020"] },
     ],
     definitive: [
@@ -311,9 +311,11 @@ export const perianalSymptoms: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksHaemorrhoids, S.cksFissure, S.ukGuidance, S.textbook],
   claims: [
     { id: "GIP-PERI-010", text: "Anal canal anatomy and dentate line innervation, fissure pathophysiology (sphincter spasm and ischaemia), haemorrhoid formation and grading, cryptoglandular abscess and fistula, pruritus ani causes, and theories of haemorrhoid development. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "GIP-PERI-001", text: "Refer if serious cause suspected; fibre, fluids, hygiene; paracetamol or ibuprofen, warm baths, short topical anaesthetic; GTN for 6 to 8 weeks if 1 week or more without improvement; review at 6 to 8 weeks; refer if unhealed; children specialist advice at 2 weeks.", source: "cks-anal-fissure", locator: "Summary: management", review: "unreviewed" },
+    { id: "GIP-PERI-002", text: "Soft stools, laxative if constipated, fibre and fluids, minimise straining, anal hygiene, simple analgesia and topical preparations; refer if unclear, serious pathology suspected, severe or refractory; excision of thrombosed external haemorrhoid within 72 hours; outpatient banding, sclerotherapy, coagulation; haemorrhoidectomy.", source: "cks-haemorrhoids", locator: "Summary: management", review: "unreviewed" },
     { id: "GIP-PERI-020", text: "Examination with inspection, DRE and proctoscopy; bloods and glucose in sepsis; endoscopy for red flags; MRI pelvis for complex fistula; incision and drainage of abscess; conservative and topical sphincter-relaxant treatment of fissure, then botulinum toxin or sphincterotomy; conservative care, banding or haemorrhoidectomy for haemorrhoids; suspected cancer referral for red flags; consider Crohn's disease for atypical lesions. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

@@ -177,8 +177,8 @@ export const stoolColourChange: TopicPage = {
       { test: "FBC, urea and electrolytes, LFTs, clotting, group and save (crossmatch if bleeding)", shows: "Anaemia, raised urea, cholestatic pattern, coagulopathy.", node: "lfts", claims: ["GIP-STCO-020"] },
     ],
     confirmatory: [
-      { test: "Upper GI bleed: risk score (Glasgow-Blatchford) and OGD within 24 hours of admission", shows: "Source of bleeding and endoscopic therapy; immediately after resuscitation if unstable.", node: "upperbleed", claims: ["GIP-STCO-020"] },
-      { test: "Pale stools: ultrasound abdomen", shows: "Dilated ducts and gallstones.", node: "lfts", claims: ["GIP-STCO-020"] },
+      { test: "Upper GI bleed: risk score (Glasgow-Blatchford) and OGD within 24 hours of admission", shows: "Source of bleeding and endoscopic therapy; immediately after resuscitation if unstable.", node: "upperbleed", claims: ["GIP-STCO-001", "GIP-STCO-020"] },
+      { test: "Pale stools: ultrasound abdomen", shows: "Dilated ducts and gallstones.", node: "lfts", claims: ["GIP-STCO-003", "GIP-STCO-020"] },
       { test: "Steatorrhoea: faecal elastase and coeliac serology (tTG IgA with total IgA)", shows: "Pancreatic insufficiency or coeliac disease.", node: "steatorrhoea", claims: ["GIP-STCO-020"] },
     ],
     definitive: [
@@ -187,8 +187,8 @@ export const stoolColourChange: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Melaena or haematemesis with instability: ABCDE, two large-bore cannulae, fluids and blood, correct clotting, urgent endoscopy", claims: ["GIP-STCO-020"] },
-      { action: "Jaundice with fever and rigors: treat as ascending cholangitis; sepsis care and urgent biliary drainage", claims: ["GIP-STCO-020"] },
+      { action: "Melaena or haematemesis with instability: ABCDE, two large-bore cannulae, fluids and blood, correct clotting, urgent endoscopy", claims: ["GIP-STCO-002", "GIP-STCO-020"] },
+      { action: "Jaundice with fever and rigors: treat as ascending cholangitis; sepsis care and urgent biliary drainage", claims: ["GIP-STCO-003", "GIP-STCO-020"] },
     ],
     firstLine: [
       { action: "Black stool explained by iron or bismuth with normal observations and haemoglobin: reassure and explain", claims: ["GIP-STCO-020"] },
@@ -196,11 +196,11 @@ export const stoolColourChange: TopicPage = {
     ],
     definitive: [
       { action: "Biliary obstruction: ERCP for duct stones or stenting; surgery or oncology for tumours via the multidisciplinary team", claims: ["GIP-STCO-020"] },
-      { action: "Pancreatic insufficiency: pancreatic enzyme replacement with meals; coeliac disease: strict gluten-free diet", claims: ["GIP-STCO-020"] },
+      { action: "Pancreatic insufficiency: pancreatic enzyme replacement with meals; coeliac disease: strict gluten-free diet", claims: ["GIP-STCO-007", "GIP-STCO-020"] },
     ],
     escalation: [
-      { action: "Jaundice in someone aged 40 or over: suspected pancreatic cancer pathway", claims: ["GIP-STCO-020"] },
-      { action: "Pale stools or prolonged jaundice in an infant: same-day paediatric referral for possible biliary atresia", claims: ["GIP-STCO-020"] },
+      { action: "Jaundice in someone aged 40 or over: suspected pancreatic cancer pathway", claims: ["GIP-STCO-005", "GIP-STCO-020"] },
+      { action: "Pale stools or prolonged jaundice in an infant: same-day paediatric referral for possible biliary atresia", claims: ["GIP-STCO-006", "GIP-STCO-020"] },
     ],
   },
   reasoning: [
@@ -309,9 +309,15 @@ export const stoolColourChange: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng104, S.cg98, S.ng12, S.cg188, S.cg141, S.ukGuidance, S.textbook],
   claims: [
     { id: "GIP-STCO-010", text: "Bilirubin metabolism and stercobilin, the mechanism of pale stool and dark urine in cholestasis, digestion of blood to haematin in melaena and raised urea, iron and bismuth as mimics, steatorrhoea from fat maldigestion, and why brisk upper bleeds can appear red. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "GIP-STCO-001", text: "Use the Blatchford score at first assessment and the full Rockall score after endoscopy.", source: "nice-cg141", locator: "Recommendation 1.1.1", review: "unreviewed" },
+    { id: "GIP-STCO-002", text: "Endoscopy immediately after resuscitation for unstable severe bleeding; within 24 hours for everyone else.", source: "nice-cg141", locator: "Recommendations 1.3.1 and 1.3.2", review: "unreviewed" },
+    { id: "GIP-STCO-003", text: "Liver function tests and ultrasound for suspected gallstone disease; MRCP if duct dilated or LFTs abnormal without stones seen; EUS if MRCP non-diagnostic.", source: "nice-cg188", locator: "Recommendations 1.1.1 to 1.1.3", review: "unreviewed" },
+    { id: "GIP-STCO-005", text: "Suspected cancer pathway referral for pancreatic cancer at 40 and over with jaundice; consider urgent direct access CT (ultrasound if CT unavailable) at 60 and over with weight loss and any of diarrhoea, back pain, abdominal pain, nausea, vomiting, constipation or new-onset diabetes.", source: "nice-ng12", locator: "Recommendations 1.2.4 and 1.2.5", review: "unreviewed" },
+    { id: "GIP-STCO-006", text: "NICE CG98: higher risk if under 38 weeks, a sibling needed phototherapy, exclusive breastfeeding intended, or jaundice in the first 24 hours; do not rely on visual inspection to estimate bilirubin. Jaundice in the first 24 hours: serum bilirubin urgently (within 2 hours), then every 6 hours until below threshold and stable or falling. Serum measurement under 24 hours old or under 35 weeks; transcutaneous meter at 35 weeks or more and over 24 hours old, with serum if the reading is above 250 micromol/L. Plot against age in hours on the threshold graphs; do not subtract conjugated bilirubin. Phototherapy at or above the threshold (not below), with eye protection, supine, temperature and hydration monitoring; repeat bilirubin 4 to 6 hours after starting then every 6 to 12 hours; stop when 50 micromol/L below threshold and check for rebound 12 to 18 hours later. Encourage frequent breastfeeding with feeding support. Significant hyperbilirubinaemia: packed cell volume, mother and baby blood groups and DAT, with FBC, film, G6PD and cultures as indicated. Prolonged jaundice (over 14 days at 37 weeks or more, over 21 days if under 37 weeks): stool and urine colour, conjugated bilirubin, FBC, blood group and DAT; expert advice if conjugated bilirubin is above 25 micromol/L. IVIG 500 mg/kg as an adjunct in rhesus or ABO haemolysis rising more than 8.5 micromol/L per hour; double-volume exchange transfusion at the exchange threshold or with encephalopathy.", source: "nice-cg98", locator: "Recommendations 1.2.1, 1.2.6, 1.2.10, 1.2.11, 1.2.13, 1.2.15, 1.2.16, 1.3.2, 1.3.6, 1.4.3 to 1.4.6, 1.4.12, 1.4.13, 1.5.1, 1.6.1, 1.6.2, 1.7.1, 1.7.2, 1.8.1, 1.9.2", review: "unreviewed" },
+    { id: "GIP-STCO-007", text: "High risk of malabsorption and malnutrition; consider dietitian; enzymes for steatorrhoea or poor nutrition, not for pain alone.", source: "nice-ng104", locator: "NG104 1.3.3 to 1.3.5; CG100 1.4.5.1 and 1.4.5.2", review: "unreviewed" },
     { id: "GIP-STCO-020", text: "History of food and medicines, observations and DRE; FBC, U&E, LFTs, clotting and group and save; Glasgow-Blatchford score and OGD within 24 hours for upper GI bleeding; ultrasound first for pale stools and jaundice, then CT, MRCP or EUS; faecal elastase and coeliac serology for steatorrhoea; resuscitation for bleeding; cholangitis care; ERCP; enzyme replacement; suspected pancreatic cancer pathway for jaundice aged 40 or over; same-day referral for pale stools in an infant. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
