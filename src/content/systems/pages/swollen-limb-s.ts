@@ -174,31 +174,31 @@ export const swollenLimbS: TopicPage = {
           student: "Divides patients into 'DVT likely' and 'DVT unlikely' to choose between ultrasound and D-dimer first.",
         },
         node: "dvtsign",
-        claims: ["CVP-SWL-020"],
+        claims: ["CVP-SWL-001", "CVP-SWL-020"],
       },
-      { test: "D-dimer (if DVT unlikely)", shows: "A negative result makes DVT very unlikely; a positive result needs ultrasound.", node: "scan", claims: ["CVP-SWL-020"] },
+      { test: "D-dimer (if DVT unlikely)", shows: "A negative result makes DVT very unlikely; a positive result needs ultrasound.", node: "scan", claims: ["CVP-SWL-001", "CVP-SWL-020"] },
       { test: "FBC, U&E, LFT, clotting, CRP", shows: "Baseline before anticoagulation; infection markers.", node: "cellsign", claims: ["CVP-SWL-020"] },
     ],
     confirmatory: [
-      { test: "Proximal leg vein (compression) ultrasound", shows: "Non-compressible vein with thrombus confirms DVT; may show a Baker cyst or haematoma instead.", node: "scan", claims: ["CVP-SWL-020"] },
+      { test: "Proximal leg vein (compression) ultrasound", shows: "Non-compressible vein with thrombus confirms DVT; may show a Baker cyst or haematoma instead.", node: "scan", claims: ["CVP-SWL-001", "CVP-SWL-020"] },
     ],
     definitive: [
-      { test: "For unprovoked DVT: history, examination and basic tests for cancer; further imaging if symptoms or signs suggest it", shows: "An underlying malignancy driving thrombosis.", node: "dvt", claims: ["CVP-SWL-020"] },
+      { test: "For unprovoked DVT: history, examination and basic tests for cancer; further imaging if symptoms or signs suggest it", shows: "An underlying malignancy driving thrombosis.", node: "dvt", claims: ["CVP-SWL-001", "CVP-SWL-020"] },
     ],
   },
   management: {
     immediate: [
       { action: "If breathless, hypoxic or hypotensive: treat as possible pulmonary embolism (ABCDE, senior review)", claims: ["CVP-SWL-020"] },
-      { action: "DVT likely but ultrasound not available promptly: start interim anticoagulation", claims: ["CVP-SWL-020"] },
+      { action: "DVT likely but ultrasound not available promptly: start interim anticoagulation", claims: ["CVP-SWL-001", "CVP-SWL-020"] },
       { action: "Tense compartment, pain out of proportion or rapidly spreading infection with systemic illness: emergency surgical review", claims: ["CVP-SWL-020"] },
     ],
     firstLine: [
-      { action: "Confirmed DVT: anticoagulation, usually a direct oral anticoagulant (apixaban or rivaroxaban); low molecular weight heparin in pregnancy and some cancers", claims: ["CVP-SWL-020"] },
-      { action: "Cellulitis: oral antibiotics (flucloxacillin is standard teaching, an alternative if penicillin-allergic), mark the edge, elevate", claims: ["CVP-SWL-020"] },
+      { action: "Confirmed DVT: anticoagulation, usually a direct oral anticoagulant (apixaban or rivaroxaban); low molecular weight heparin in pregnancy and some cancers", claims: ["CVP-SWL-001", "CVP-SWL-020"] },
+      { action: "Cellulitis: oral antibiotics (flucloxacillin is standard teaching, an alternative if penicillin-allergic), mark the edge, elevate", claims: ["CVP-SWL-002", "CVP-SWL-020"] },
       { action: "Ruptured Baker cyst or muscle tear: analgesia, rest, elevation once DVT is excluded", claims: ["CVP-SWL-020"] },
     ],
     definitive: [
-      { action: "Anticoagulate for at least 3 months; decide on longer treatment by whether the DVT was provoked and the bleeding risk", claims: ["CVP-SWL-020"] },
+      { action: "Anticoagulate for at least 3 months; decide on longer treatment by whether the DVT was provoked and the bleeding risk", claims: ["CVP-SWL-001", "CVP-SWL-020"] },
       { action: "Lymphoedema: specialist lymphoedema service", claims: ["CVP-SWL-020"] },
     ],
     escalation: [
@@ -311,9 +311,11 @@ export const swollenLimbS: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng141, S.ng158, S.ukGuidance, S.textbook],
   claims: [
     { id: "CVP-SWL-010", text: "Venous return, valves and calf muscle pump; lymphatic drainage; Virchow triad and DVT risk factors; mechanisms of cellulitis, ruptured Baker cyst, muscle tear and lymphoedema; clinical features of DVT and cellulitis; pulmonary embolism and post-thrombotic syndrome; unprovoked DVT, occult cancer and thrombophilia. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "CVP-SWL-001", text: "Two-level Wells score (DVT likely at 2 points or more); proximal leg vein ultrasound within 4 hours when likely, or D-dimer with interim anticoagulation and a scan within 24 hours; repeat scan at 6 to 8 days after a negative scan with a raised D-dimer; D-dimer first when unlikely; baseline bloods; no further cancer tests without symptoms or signs; apixaban or rivaroxaban first, else LMWH then dabigatran or edoxaban, or LMWH with a vitamin K antagonist; at least 3 months, longer considered if unprovoked; catheter-directed thrombolysis for selected iliofemoral DVT under 14 days; vena cava filter if anticoagulation is contraindicated.", source: "nice-ng158", locator: "Recommendations 1.1.1 to 1.9.5 (diagnosis, treatment, duration, thrombolysis, filters)", review: "unreviewed" },
+    { id: "CVP-SWL-002", text: "NG141: exclude mimics (immunisation or bite reactions, venous insufficiency); consider a swab only if skin is broken with penetrating injury, water exposure or infection acquired abroad; consider marking the edge. Offer an antibiotic, orally unless unable or severely unwell; review IV by 48 hours. Adults: flucloxacillin 5 to 7 days; clarithromycin, doxycycline or (in pregnancy) erythromycin if allergic; near the eyes or nose co-amoxiclav 7 days. Manage predisposing conditions (diabetes, venous insufficiency, eczema, oedema). Reassess if worse, not improving in 2 to 3 days, systemically very unwell, disproportionate pain or spreading. Refer to hospital for orbital cellulitis, osteomyelitis, septic arthritis, necrotising fasciitis or sepsis. No routine prophylaxis; specialists may consider it after 2 or more treated episodes in 12 months.", source: "nice-ng141", locator: "Recommendations 1.1.1 to 1.1.14, 1.2.1 (table 1), 1.3.1, 1.3.2", review: "unreviewed" },
     { id: "CVP-SWL-020", text: "Two-level Wells score with calf circumference difference of at least 3 cm; D-dimer when DVT unlikely and proximal leg vein ultrasound when likely or D-dimer positive; interim anticoagulation if ultrasound is delayed; baseline bloods; limited cancer assessment for unprovoked DVT; PE assessment; emergency review for compartment syndrome or necrotising infection; DOAC first line with LMWH in pregnancy and some cancers; anticoagulation for at least 3 months; cellulitis antibiotics and edge marking; management of Baker cyst; lymphoedema services; urgent referral for phlegmasia and sepsis. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

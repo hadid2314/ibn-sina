@@ -184,7 +184,7 @@ export const eyePainDiscomfort: TopicPage = {
         claims: ["EYP-EPD-020"],
       },
       { test: "Intraocular pressure (or gentle palpation through the closed lid if no tonometer)", shows: "A hard eye with high pressure in acute angle closure.", node: "angle", claims: ["EYP-EPD-020"] },
-      { test: "ESR and CRP if over about 50 with headache or jaw claudication", shows: "Raised inflammatory markers suggest giant cell arteritis.", node: "orbit", claims: ["EYP-EPD-020"] },
+      { test: "ESR and CRP if over about 50 with headache or jaw claudication", shows: "Raised inflammatory markers suggest giant cell arteritis.", node: "orbit", claims: ["EYP-EPD-003", "EYP-EPD-020"] },
     ],
     confirmatory: [
       { test: "Slit-lamp examination by an eye specialist, with gonioscopy where angle closure is suspected", shows: "Anterior chamber cells and flare, keratitic precipitates, infiltrate depth, a narrow or closed angle.", node: "deep", claims: ["EYP-EPD-020"] },
@@ -198,16 +198,16 @@ export const eyePainDiscomfort: TopicPage = {
     immediate: [
       { action: "Chemical injury: irrigate immediately and copiously before anything else, then refer", claims: ["EYP-EPD-020"] },
       { action: "Acute angle closure: lie supine, systemic acetazolamide and topical pressure-lowering drops (including pilocarpine), analgesia and antiemetic, with emergency ophthalmology", claims: ["EYP-EPD-020"] },
-      { action: "Suspected giant cell arteritis: start high-dose corticosteroid the same day and refer", claims: ["EYP-EPD-020"] },
+      { action: "Suspected giant cell arteritis: start high-dose corticosteroid the same day and refer", claims: ["EYP-EPD-003", "EYP-EPD-020"] },
     ],
     firstLine: [
-      { action: "Simple corneal abrasion: topical antibiotic ointment or drops, oral analgesia, no contact lenses until healed, and review if not improving", claims: ["EYP-EPD-020"] },
-      { action: "Superficial corneal foreign body: remove if trained and equipped, otherwise refer; rust rings and penetrating injuries go to eye services", claims: ["EYP-EPD-020"] },
-      { action: "Dry eye and blepharitis: lid hygiene and lubricants", claims: ["EYP-EPD-020"] },
+      { action: "Simple corneal abrasion: topical antibiotic ointment or drops, oral analgesia, no contact lenses until healed, and review if not improving", claims: ["EYP-EPD-001", "EYP-EPD-020"] },
+      { action: "Superficial corneal foreign body: remove if trained and equipped, otherwise refer; rust rings and penetrating injuries go to eye services", claims: ["EYP-EPD-001", "EYP-EPD-020"] },
+      { action: "Dry eye and blepharitis: lid hygiene and lubricants", claims: ["EYP-EPD-004", "EYP-EPD-020"] },
     ],
     definitive: [
       { action: "Microbial keratitis: same-day ophthalmology for scrapes and intensive topical antibiotics; herpes simplex keratitis: topical antiviral and no steroid", claims: ["EYP-EPD-020"] },
-      { action: "Anterior uveitis: topical steroid and cycloplegic under ophthalmology; scleritis: systemic treatment and search for associated disease", claims: ["EYP-EPD-020"] },
+      { action: "Anterior uveitis: topical steroid and cycloplegic under ophthalmology; scleritis: systemic treatment and search for associated disease", claims: ["EYP-EPD-002", "EYP-EPD-020"] },
       { action: "Acute angle closure once pressure is controlled: laser peripheral iridotomy to both eyes", claims: ["EYP-EPD-020"] },
     ],
     escalation: [
@@ -321,9 +321,13 @@ export const eyePainDiscomfort: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksBleph, S.cksGCA, S.cksUveitis, S.cksCornea, S.ukGuidance, S.textbook],
   claims: [
     { id: "EYP-EPD-010", text: "Trigeminal innervation of the cornea, uvea, sclera and orbit; mechanisms and features of ocular surface injury and keratitis, anterior uveitis and scleritis, acute angle closure, optic neuritis, orbital cellulitis and referred pain; fluorescein staining patterns; complications; neuropathic ocular pain. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "EYP-EPD-001", text: "Corneal abrasions are epithelial defects that mostly heal within 1 to 2 days, presenting with sudden pain, foreign body sensation and watering after a precipitating event. Exclude red flags and penetrating injury, check acuity, evert the upper lid for subtarsal foreign bodies, and stain with fluorescein (an abrasion fluoresces green under cobalt blue light). Immediate referral: suspected penetrating injury or intraocular foreign body (treat all high-velocity and sharp-object injuries as penetrating), all chemical injuries (irrigate with saline or water for at least 20 to 30 minutes first), a foreign body that cannot be removed, red flags, hyphaema, hypopyon, large or deep abrasions or corneal opacity. Discuss with ophthalmology for contact lens injury, recurrent erosion, symptoms persisting beyond 24 hours or a residual rust ring. Remove loose foreign bodies, offer analgesia and lubricants, consider chloramphenicol, advise eye protection and no contact lenses until recovered, and follow up at 24 hours.", source: "nice-cks-corneal-superficial-injury", locator: "CKS Corneal superficial injury: Summary", review: "unreviewed" },
+    { id: "EYP-EPD-002", text: "Uveitis is inflammation of the iris, ciliary body and choroid, classified as anterior (most common), intermediate, posterior or panuveitis; more than half is idiopathic, the rest linked to autoimmune disease, infection, trauma or neoplasia. Acute anterior uveitis: dull ache worse when the pupil constricts, redness, photophobia, blurred vision and watering; intermediate and posterior uveitis: blurred vision and floaters without pain. Examination: perilimbal (ciliary) injection, reduced acuity, small pupil, direct and consensual photophobia; pressure may be normal or low, rising as inflammation settles. Diagnosis needs slit-lamp examination and dilated fundoscopy, so uveitis is managed by ophthalmology: refer the same day for new or recurrent suspected uveitis; primary care may continue treatment under shared care.", source: "nice-cks-uveitis", locator: "CKS Uveitis: Summary", review: "unreviewed" },
+    { id: "EYP-EPD-003", text: "Giant cell arteritis is a granulomatous vasculitis of medium and large arteries, usually over 50; cranial disease involves extracranial carotid branches and large-vessel disease the aorta and its branches. Complications: vision loss, aortic aneurysm, dissection and stenosis, stroke. Suspect at 50 or over with new headache, temporal artery abnormalities, visual disturbance, scalp tenderness, jaw or tongue claudication, systemic features, PMR features or large-vessel signs. New vision loss or diplopia: same-day ophthalmology (the specialist may advise a one-off high-dose steroid in primary care). Without visual involvement: urgent specialist discussion and fast-track referral, and start oral prednisolone 40 to 60 mg daily if strongly suspected; FBC, ESR and CRP before or straight after starting, without delaying referral. Specialist follow-up, tapering once in remission, monitoring for relapse and steroid adverse effects; reconsider the diagnosis if no rapid response.", source: "nice-cks-giant-cell-arteritis", locator: "CKS Giant cell arteritis: Summary", review: "unreviewed" },
+    { id: "EYP-EPD-004", text: "Blepharitis is chronic, often bilateral lid-margin inflammation: anterior (staphylococcal or seborrhoeic), posterior (meibomian gland dysfunction) or mixed; associated with seborrhoeic dermatitis, rosacea and dry eye; complications include styes, chalazia, conjunctivitis and rarely keratopathy. Diagnosis is clinical (burning, itching, crusting, worse in the morning); tests are not routine. Management: lid hygiene and warm compresses, explaining it is chronic and needs ongoing care, managing associated conditions, topical antibiotics when appropriate, and referral for atypical features.", source: "nice-cks-blepharitis", locator: "CKS Blepharitis: Summary", review: "unreviewed" },
     { id: "EYP-EPD-020", text: "Visual acuity, pupils, lid eversion and fluorescein staining; intraocular pressure; ESR and CRP for suspected giant cell arteritis; slit lamp and gonioscopy; corneal scrapes; CT orbits for orbital cellulitis and MRI for optic neuritis; immediate irrigation for chemical injury; acetazolamide, topical pressure-lowering drops and emergency referral for angle closure, then laser iridotomy; same-day corticosteroid for suspected giant cell arteritis; antibiotic ointment and analgesia for abrasion; foreign body removal; lid hygiene and lubricants; intensive antibiotics for microbial keratitis, antiviral and no steroid for herpes simplex keratitis; topical steroid and cycloplegic for uveitis under ophthalmology; no topical anaesthetic for home use; referral urgency. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
