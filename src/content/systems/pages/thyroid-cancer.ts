@@ -90,7 +90,7 @@ export const thyroidCancer: TopicPage = {
         beginner: "Blood tests are usually normal. The scan shows worrying features and the needle sample shows abnormal cells.",
         student: "Suspicious ultrasound features: solid, hypoechoic, irregular margin, microcalcification, taller than wide, abnormal nodes. Cytology is graded Thy1 to Thy5. Cytology cannot separate follicular adenoma from carcinoma because the difference is invasion.",
       },
-      claims: ["ENT-TC-020"],
+      claims: ["ENT-TC-001"],
     },
     {
       id: "invasion",
@@ -172,15 +172,15 @@ export const thyroidCancer: TopicPage = {
         node: "tests",
         claims: ["ENT-TC-020"],
       },
-      { test: "Neck ultrasound of the thyroid and lymph nodes", shows: "Grades the nodule U1 (normal) to U5 (malignant) and identifies abnormal nodes; guides which nodules need sampling.", node: "tests", claims: ["ENT-TC-020"] },
+      { test: "Neck ultrasound of the thyroid and lymph nodes", shows: "Grades the nodule U1 (normal) to U5 (malignant) and identifies abnormal nodes; guides which nodules need sampling.", node: "tests", claims: ["ENT-TC-001"] },
     ],
     confirmatory: [
-      { test: "Ultrasound-guided fine-needle aspiration cytology", shows: "Thy1 non-diagnostic, Thy2 benign, Thy3 follicular lesion or atypia, Thy4 suspicious, Thy5 malignant.", node: "tests", claims: ["ENT-TC-020"] },
-      { test: "Calcitonin when medullary cancer is suspected; calcium, plasma metanephrines and RET testing once it is diagnosed", shows: "Confirms a C-cell tumour and looks for MEN 2.", node: "calcitonin", claims: ["ENT-TC-020"] },
+      { test: "Ultrasound-guided fine-needle aspiration cytology", shows: "Thy1 non-diagnostic, Thy2 benign, Thy3 follicular lesion or atypia, Thy4 suspicious, Thy5 malignant.", node: "tests", claims: ["ENT-TC-001"] },
+      { test: "Calcitonin when medullary cancer is suspected; calcium, plasma metanephrines and RET testing once it is diagnosed", shows: "Confirms a C-cell tumour and looks for MEN 2.", node: "calcitonin", claims: ["ENT-TC-001", "ENT-TC-020"] },
     ],
     definitive: [
-      { test: "Diagnostic hemithyroidectomy with histology for indeterminate (Thy3) lesions", shows: "Capsular or vascular invasion distinguishes follicular carcinoma from adenoma.", node: "nodule", claims: ["ENT-TC-020"] },
-      { test: "Laryngoscopy and cross-sectional imaging for staging when invasion or nodal disease is suspected", shows: "Vocal cord movement, extent in the neck and chest. Iodinated contrast can delay radioiodine treatment, so its use is planned by the team.", node: "invasion", claims: ["ENT-TC-020"] },
+      { test: "Diagnostic hemithyroidectomy with histology for indeterminate (Thy3) lesions", shows: "Capsular or vascular invasion distinguishes follicular carcinoma from adenoma.", node: "nodule", claims: ["ENT-TC-001", "ENT-TC-020"] },
+      { test: "Laryngoscopy and cross-sectional imaging for staging when invasion or nodal disease is suspected", shows: "Vocal cord movement, extent in the neck and chest. Iodinated contrast can delay radioiodine treatment, so its use is planned by the team.", node: "invasion", claims: ["ENT-TC-001"] },
     ],
   },
   management: {
@@ -190,11 +190,11 @@ export const thyroidCancer: TopicPage = {
     ],
     firstLine: [
       { action: "Discussion at a thyroid cancer multidisciplinary team meeting", claims: ["ENT-TC-020"] },
-      { action: "Differentiated (papillary, follicular) cancer: hemithyroidectomy for small low-risk tumours; total thyroidectomy for larger or higher-risk tumours, with neck dissection for involved nodes", claims: ["ENT-TC-020"] },
+      { action: "Differentiated (papillary, follicular) cancer: hemithyroidectomy or active surveillance for a solitary microcarcinoma without nodes; hemithyroidectomy or total thyroidectomy for tumours over 1 cm or multifocal T1 to T2 N0 disease; total thyroidectomy for T3 or T4, nodal involvement, adverse histology or metastases; neck dissection only for structural nodal disease", claims: ["ENT-TC-001"] },
     ],
     definitive: [
-      { action: "Radioactive iodine after total thyroidectomy for selected higher-risk differentiated cancer, to ablate remnant tissue and treat residual disease", claims: ["ENT-TC-020"] },
-      { action: "Lifelong levothyroxine, at a dose that suppresses TSH in higher-risk disease; follow-up with thyroglobulin and neck ultrasound", claims: ["ENT-TC-020"] },
+      { action: "Radioactive iodine after total thyroidectomy for selected higher-risk differentiated cancer, to ablate remnant tissue and treat residual disease", claims: ["ENT-TC-001"] },
+      { action: "Lifelong levothyroxine, suppressing TSH below 0.1 mIU/L after total thyroidectomy and radioactive iodine, then reassessed at 9 to 12 months (usually relaxed to 0.3 to 2.0 mIU/L unless disease persists); follow-up with thyroglobulin and neck ultrasound", claims: ["ENT-TC-001"] },
       { action: "Medullary cancer: exclude phaeochromocytoma first, then total thyroidectomy with central neck dissection; follow-up with calcitonin and carcinoembryonic antigen; offer genetic testing to relatives", claims: ["ENT-TC-020"] },
     ],
     escalation: [
@@ -310,9 +310,10 @@ export const thyroidCancer: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng230, S.ukGuidance, S.textbook],
   claims: [
     { id: "ENT-TC-010", text: "Thyroid follicular and C-cell physiology; risk factors and driver mutations; histological types and their patterns of spread; reasons for euthyroid presentation; retained iodine uptake and thyroglobulin synthesis in differentiated cancer; calcitonin and MEN 2 in medullary cancer; features of anaplastic cancer and lymphoma; anatomy underlying surgical complications; epidemiological pattern suggesting overdiagnosis. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "ENT-TC-020", text: "Assessment by TSH, ultrasound graded U1 to U5 and fine-needle aspiration graded Thy1 to Thy5; urgent suspected cancer referral for an unexplained thyroid lump and emergency assessment for stridor; diagnostic hemithyroidectomy for indeterminate cytology; multidisciplinary team management; hemithyroidectomy or total thyroidectomy by risk, with neck dissection, radioactive iodine, TSH suppression and thyroglobulin follow-up for differentiated cancer; exclusion of phaeochromocytoma, total thyroidectomy, calcitonin follow-up and genetic testing in medullary cancer; palliative emphasis in anaplastic cancer; recognition and immediate management of post-thyroidectomy haematoma and hypocalcaemia. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "ENT-TC-001", text: "NICE NG230: calcitonin only if medullary cancer is suspected; greyscale ultrasound with a grading system as the first test; ultrasound-guided FNAC when the grade meets the threshold, reported with the RCPath/BTA Thy system; no radioisotope scans for initial diagnosis; CT or MRI staging for T3 or T4, nodal or metastatic disease. Surgery by stage as above; completion thyroidectomy if histology indicates; no preventive neck dissection. Radioactive iodine after total or completion thyroidectomy when total thyroidectomy criteria are met (1.1 GBq, or 3.7 GBq for high-risk features), with thyrotropin alfa stimulation. TSH suppression below 0.1 mIU/L until 9 to 12 month dynamic risk review, then 0.3 to 2.0 mIU/L unless persistent disease; review long-term suppression after 10 years. Thyroglobulin with thyroglobulin antibodies for follow-up.", source: "nice-ng230", locator: "Recommendations 1.2.1, 1.2.4 to 1.2.9, 1.2.11, 1.2.12, 1.2.14, 1.3.1 to 1.3.8, 1.3.12, 1.3.14, 1.3.17, 1.3.18, 1.4.1 to 1.4.6, 1.5.1, 1.5.2", review: "unreviewed" },
+    { id: "ENT-TC-020", text: "TSH testing; urgent referral for a thyroid lump (see NG12); emergency airway care; MDT discussion; medullary and anaplastic thyroid cancer management; targeted therapy for refractory disease; post-thyroidectomy haematoma and hypocalcaemia. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

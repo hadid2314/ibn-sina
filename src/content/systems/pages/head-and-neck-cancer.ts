@@ -114,7 +114,7 @@ export const headAndNeckCancer: TopicPage = {
         beginner: "A small sample under the microscope proves the diagnosis.",
         student: "Histology from the primary, or cytology or core biopsy of a node. p16 immunohistochemistry is a surrogate for HPV in oropharyngeal tumours and changes staging and prognosis.",
       },
-      claims: ["ENT-HNC-020"],
+      claims: ["ENT-HNC-001", "ENT-HNC-020"],
     },
     {
       id: "airway",
@@ -180,14 +180,14 @@ export const headAndNeckCancer: TopicPage = {
         node: "local",
         claims: ["ENT-HNC-020"],
       },
-      { test: "Ultrasound of the neck with fine-needle aspiration or core biopsy of a lump", shows: "Whether a node or salivary mass is malignant, without an open biopsy that could seed tumour.", node: "node", claims: ["ENT-HNC-020"] },
+      { test: "Ultrasound of the neck with fine-needle aspiration or core biopsy of a lump", shows: "Whether a node or salivary mass is malignant, without an open biopsy that could seed tumour.", node: "node", claims: ["ENT-HNC-001"] },
     ],
     confirmatory: [
-      { test: "Biopsy of the primary, often by examination under anaesthesia with panendoscopy", shows: "Histological diagnosis, tumour mapping and a search for a synchronous primary.", node: "biopsy", claims: ["ENT-HNC-020"] },
-      { test: "CT or MRI of the head and neck, and CT of the chest", shows: "Local invasion (cartilage, bone, deep spaces), nodal stage, and lung metastases or a second primary.", node: "second", claims: ["ENT-HNC-020"] },
+      { test: "Biopsy of the primary, often by examination under anaesthesia with panendoscopy", shows: "Histological diagnosis, tumour mapping and a search for a synchronous primary.", node: "biopsy", claims: ["ENT-HNC-001", "ENT-HNC-020"] },
+      { test: "CT or MRI of the head and neck, and CT of the chest", shows: "Local invasion (cartilage, bone, deep spaces), nodal stage, and lung metastases or a second primary.", node: "second", claims: ["ENT-HNC-001", "ENT-HNC-020"] },
     ],
     definitive: [
-      { test: "PET-CT when a malignant node has no identifiable primary, or for advanced disease", shows: "An occult primary (often tonsil or tongue base) and distant disease.", node: "node", claims: ["ENT-HNC-020"] },
+      { test: "PET-CT when a malignant node has no identifiable primary, or for advanced disease", shows: "An occult primary (often tonsil or tongue base) and distant disease.", node: "node", claims: ["ENT-HNC-001"] },
       { test: "TNM staging and treatment planning at the head and neck MDT", shows: "Stage, fitness and functional priorities, which together determine the treatment offered.", node: "scc", claims: ["ENT-HNC-020"] },
     ],
   },
@@ -197,11 +197,11 @@ export const headAndNeckCancer: TopicPage = {
       { action: "Urgent suspected cancer referral for persistent unexplained hoarseness or an unexplained neck lump (standard teaching uses age 45 and over), or unexplained oral ulceration lasting more than three weeks", claims: ["ENT-HNC-020"] },
     ],
     firstLine: [
-      { action: "Early-stage disease: single-modality treatment, either surgery (including transoral laser or robotic resection) or radiotherapy, chosen for cure with the best function", claims: ["ENT-HNC-020"] },
-      { action: "Before treatment: stop smoking and reduce alcohol, dental assessment before radiotherapy, and baseline speech, swallowing and nutritional assessment", claims: ["ENT-HNC-020"] },
+      { action: "Early-stage disease: single-modality treatment, either surgery (including transoral laser or robotic resection) or radiotherapy, chosen for cure with the best function", claims: ["ENT-HNC-001"] },
+      { action: "Before treatment: stop smoking and reduce alcohol, dental assessment before radiotherapy, and baseline speech, swallowing and nutritional assessment", claims: ["ENT-HNC-001", "ENT-HNC-020"] },
     ],
     definitive: [
-      { action: "Advanced disease: combined treatment, either surgery with neck dissection and reconstruction followed by radiotherapy with or without chemotherapy, or primary chemoradiotherapy to preserve the organ", claims: ["ENT-HNC-020"] },
+      { action: "Advanced disease: combined treatment, either surgery with neck dissection and reconstruction followed by radiotherapy with or without chemotherapy, or primary chemoradiotherapy to preserve the organ", claims: ["ENT-HNC-001"] },
       { action: "Salivary tumours: surgical excision with preservation of the facial nerve where possible (for example superficial parotidectomy); adjuvant radiotherapy for high-risk malignant tumours", claims: ["ENT-HNC-020"] },
       { action: "Rehabilitation: after laryngectomy, care of the permanent neck stoma and voice restoration with a speech valve; swallowing therapy and enteral feeding when needed", claims: ["ENT-HNC-020"] },
     ],
@@ -317,9 +317,10 @@ export const headAndNeckCancer: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng36, S.ukGuidance, S.textbook],
   claims: [
     { id: "ENT-HNC-010", text: "Epidemiology and risk factors (tobacco, alcohol, HPV-16, betel quid, EBV); field cancerisation and potentially malignant lesions; behaviour of squamous cell carcinoma by subsite and the lymphatic basis of nodal spread; referred otalgia pathways; salivary gland tumour types and features of malignancy; complications; and the biology and prognosis of HPV-related oropharyngeal cancer. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "ENT-HNC-020", text: "Urgent suspected cancer referral for persistent unexplained hoarseness or neck lump (age 45 and over) and for oral ulceration lasting more than three weeks; flexible nasendoscopy, ultrasound-guided needle biopsy, examination under anaesthesia, CT, MRI and PET-CT; p16 testing; MDT planning; single-modality treatment for early disease and combined treatment for advanced disease; salivary tumour surgery; airway emergency management; rehabilitation after laryngectomy; follow-up and palliative care. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "ENT-HNC-001", text: "NICE NG36 (people aged 16 and over): offer smoking cessation support; ultrasound-guided fine-needle aspiration or core biopsy for a neck lump; PET-CT first for a malignant node with no obvious primary, then biopsy, and diagnostic surgery if PET-CT finds none; systemic staging except for T1-T2 N0 disease, with PET-CT for T4 hypopharyngeal or nasopharyngeal cancer and N3 disease and chest CT otherwise; transoral laser microsurgery for T1a glottic cancer, and laser or radiotherapy for T1b-T2; sentinel node biopsy for early N0 oral cavity cancer; transoral resection or radiotherapy for T1-T2 N0 oropharyngeal cancer; PET-CT 3 to 6 months after chemoradiotherapy, with no neck dissection if negative; T3 larynx: chemoradiotherapy or surgery with adjuvant radiotherapy; T4a larynx: surgery with adjuvant radiotherapy; p16 testing on all oropharyngeal squamous cell carcinomas (positive if more than 70% of cells stain strongly); no treatment de-intensification for HPV-related cancer outside trials.", source: "nice-ng36", locator: "Recommendations 1.1.2-1.1.3, 1.2.1-1.2.11, 1.3.1-1.3.6, 1.4.1-1.4.4, 1.5.1-1.5.3, 1.6.1-1.6.3", review: "unreviewed" },
+    { id: "ENT-HNC-020", text: "Urgent suspected cancer referral criteria (in NG12, not checked here), flexible nasendoscopy, panendoscopy, dental and swallowing assessment before radiotherapy, MDT planning, salivary tumour surgery, airway emergency management, rehabilitation after laryngectomy, recurrent disease, follow-up and palliative care. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
