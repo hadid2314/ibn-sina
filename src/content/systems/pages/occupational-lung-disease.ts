@@ -168,7 +168,7 @@ export const occupationalLungDisease: TopicPage = {
         node: "dust",
         claims: ["RESP-OLD-020"],
       },
-      { test: "Chest radiograph", shows: "Zonal pattern of nodules or fibrosis, pleural plaques, thickening or effusion.", node: "tests", claims: ["RESP-OLD-020"] },
+      { test: "Chest radiograph", shows: "Zonal pattern of nodules or fibrosis, pleural plaques, thickening or effusion.", node: "tests", claims: ["RESP-OLD-001", "RESP-OLD-020"] },
       { test: "Spirometry with transfer factor", shows: "Restriction with impaired gas transfer in fibrosis; variable obstruction in asthma.", node: "tests", claims: ["RESP-OLD-020"] },
     ],
     confirmatory: [
@@ -177,7 +177,7 @@ export const occupationalLungDisease: TopicPage = {
     ],
     definitive: [
       { test: "Specialist tests: specific IgE or skin prick tests, specific inhalation challenge", shows: "Confirm sensitisation and the responsible agent in occupational asthma.", node: "asthma", claims: ["RESP-OLD-020"] },
-      { test: "Pleural or lung biopsy when cancer is suspected or the diagnosis is uncertain", shows: "Mesothelioma or lung cancer. Biopsy is rarely needed for a pneumoconiosis with a clear history and typical imaging.", node: "cancer", claims: ["RESP-OLD-020"] },
+      { test: "Pleural or lung biopsy when cancer is suspected or the diagnosis is uncertain", shows: "Mesothelioma or lung cancer. Biopsy is rarely needed for a pneumoconiosis with a clear history and typical imaging.", node: "cancer", claims: ["RESP-OLD-001", "RESP-OLD-020"] },
     ],
   },
   management: {
@@ -303,9 +303,10 @@ export const occupationalLungDisease: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng12, S.ukGuidance, S.textbook],
   claims: [
     { id: "RESP-OLD-010", text: "Particle deposition and clearance, macrophage injury and fibrogenesis, the patterns of coal worker's pneumoconiosis, silicosis and asbestosis, asbestos-related pleural disease and mesothelioma, mechanisms and agents of occupational asthma, lung function patterns, the link between silica and tuberculosis, and factors affecting susceptibility. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "RESP-OLD-001", text: "NICE NG12 (read 2026-12-19): refer on a suspected cancer pathway for mesothelioma if a chest X-ray suggests it. Offer an urgent direct access chest X-ray at 40 and over with 2 or more unexplained symptoms (cough, fatigue, breathlessness, chest pain, weight loss, appetite loss), or 1 or more if they have ever smoked or have been exposed to asbestos; consider one at 40 and over with finger clubbing or chest signs of pleural disease.", source: "nice-ng12", locator: "Recommendations 1.1.4 to 1.1.6", review: "unreviewed" },
     { id: "RESP-OLD-020", text: "Occupational history; chest radiograph, spirometry with transfer factor and high-resolution CT; serial peak flow at and away from work before leaving the job; specialist confirmation of occupational asthma; removal from exposure; smoking cessation, vaccination and rehabilitation; compensation advice including Industrial Injuries Disablement Benefit; employer reporting; referral of deaths to the coroner; management of mesothelioma. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

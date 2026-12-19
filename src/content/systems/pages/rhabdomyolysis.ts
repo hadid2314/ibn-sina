@@ -172,7 +172,7 @@ export const rhabdomyolysis: TopicPage = {
         claims: ["KID-RHAB-020"],
       },
       { test: "Creatine kinase", shows: "Confirms muscle breakdown; a level many times the upper limit of normal supports the diagnosis and serial values show whether injury is continuing.", node: "ck", claims: ["KID-RHAB-020"] },
-      { test: "Urine dipstick and microscopy", shows: "Positive for blood on dipstick with no red cells seen points to myoglobin.", node: "urine", claims: ["KID-RHAB-020"] },
+      { test: "Urine dipstick and microscopy", shows: "Positive for blood on dipstick with no red cells seen points to myoglobin.", node: "urine", claims: ["KID-RHAB-001", "KID-RHAB-020"] },
     ],
     confirmatory: [
       { test: "Calcium, phosphate, urate, liver enzymes, full blood count and clotting", shows: "Early hypocalcaemia, hyperphosphataemia and hyperuricaemia; raised transaminases of muscle origin; clotting abnormalities if disseminated intravascular coagulation develops.", node: "potassium", claims: ["KID-RHAB-020"] },
@@ -189,7 +189,7 @@ export const rhabdomyolysis: TopicPage = {
     ],
     firstLine: [
       { action: "Remove the cause: stop the statin or other culprit medicine, cool hyperthermia, control seizures, relieve pressure", claims: ["KID-RHAB-020"] },
-      { action: "Monitor potassium, creatinine, CK and fluid balance frequently; avoid nephrotoxic medicines such as NSAIDs", claims: ["KID-RHAB-020"] },
+      { action: "Monitor potassium, creatinine, CK and fluid balance frequently; avoid nephrotoxic medicines such as NSAIDs", claims: ["KID-RHAB-001", "KID-RHAB-020"] },
       { action: "Do not replace calcium for asymptomatic hypocalcaemia; treat only if symptomatic or to protect the heart in hyperkalaemia", claims: ["KID-RHAB-020"] },
     ],
     definitive: [
@@ -197,7 +197,7 @@ export const rhabdomyolysis: TopicPage = {
       { action: "Urgent orthopaedic or surgical review for suspected compartment syndrome; fasciotomy if confirmed", claims: ["KID-RHAB-020"] },
     ],
     escalation: [
-      { action: "Refer to critical care and nephrology for renal replacement therapy when hyperkalaemia or acidosis does not respond to treatment, or there is fluid overload or anuria", claims: ["KID-RHAB-020"] },
+      { action: "Refer to critical care and nephrology for renal replacement therapy when hyperkalaemia or acidosis does not respond to treatment, or there is fluid overload or anuria", claims: ["KID-RHAB-001", "KID-RHAB-020"] },
     ],
   },
   reasoning: [
@@ -307,9 +307,10 @@ export const rhabdomyolysis: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng148, S.ukGuidance, S.textbook],
   claims: [
     { id: "KID-RHAB-010", text: "Causes of rhabdomyolysis; energy failure, calcium entry and muscle necrosis; release of potassium, phosphate, myoglobin and creatine kinase; fluid sequestration; three mechanisms of myoglobin kidney injury; biphasic calcium changes; clinical features; distinction of myoglobinuria from haemoglobinuria and haematuria; statin interactions; uncertainty over alkalinisation and mannitol. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "KID-RHAB-001", text: "Detect AKI by a creatinine rise of 26 micromol/L or more within 48 hours, a 50% or more rise known or presumed within 7 days, or urine output below 0.5 mL/kg/hour for more than 6 hours in adults (8 hours in children; children also a 25% fall in eGFR in 7 days); monitor creatinine, typically daily in hospital. Urine dipstick for blood, protein, leucocytes, nitrites and glucose as soon as AKI is suspected; think of nephritis if haematuria and proteinuria without infection or catheter trauma. Ultrasound not routinely when the cause is identified; within 6 hours if pyonephrosis suspected; within 24 hours if no cause found or at risk of obstruction. Refer upper tract obstruction to urology (immediately for pyonephrosis, obstructed solitary kidney, bilateral obstruction or complications); nephrostomy or stenting within 12 hours. Do not routinely offer loop diuretics (consider for fluid overload awaiting RRT or during recovery); do not offer low-dose dopamine. Refer immediately for RRT if hyperkalaemia, metabolic acidosis, uraemic complications, fluid overload or pulmonary oedema do not respond to medical management; discuss with nephrology within 24 hours for possible vasculitis, glomerulonephritis, interstitial nephritis or myeloma, no clear cause, inadequate response, complications, stage 3 AKI, a transplant, or CKD stage 4 or 5.", source: "nice-ng148", locator: "Recommendations 1.3.1, 1.3.2, 1.4.2 to 1.4.6, 1.5.1 to 1.5.5, 1.5.8, 1.5.11, 1.5.15", review: "unreviewed" },
     { id: "KID-RHAB-020", text: "Urgent potassium, blood gas and ECG; creatine kinase and urine dipstick with microscopy for diagnosis; further bloods and a search for the cause; emergency treatment of hyperkalaemia with intravenous calcium, insulin with glucose and salbutamol; early generous intravenous crystalloid titrated to urine output; avoiding calcium replacement for asymptomatic hypocalcaemia; monitoring; surgical review for compartment syndrome; indications for renal replacement therapy. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

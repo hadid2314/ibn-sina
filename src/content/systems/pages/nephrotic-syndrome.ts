@@ -182,7 +182,7 @@ export const nephroticSyndrome: TopicPage = {
     firstLine: [
       { action: "Children with a typical presentation: oral prednisolone under paediatric care, with response judged by remission of proteinuria", claims: ["KID-NEPH-020"] },
       { action: "Salt restriction, and a loop diuretic for troublesome oedema with monitoring of weight and renal function", claims: ["KID-NEPH-020"] },
-      { action: "Adults: ACE inhibitor or ARB to reduce proteinuria and control blood pressure", claims: ["KID-NEPH-020"] },
+      { action: "Adults: ACE inhibitor or ARB to reduce proteinuria and control blood pressure", claims: ["KID-NEPH-001", "KID-NEPH-020"] },
     ],
     definitive: [
       { action: "Treat the cause shown by biopsy or the secondary screen (for example immunosuppression for primary glomerular disease, glycaemic control in diabetes)", claims: ["KID-NEPH-020"] },
@@ -299,9 +299,10 @@ export const nephroticSyndrome: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng203, S.ukGuidance, S.textbook],
   claims: [
     { id: "KID-NEPH-010", text: "Structure of the glomerular filtration barrier; podocyte injury and causes of nephrotic syndrome by age; the triad and hyperlipidaemia; underfill and overfill accounts of oedema; mechanisms of thrombosis and infection; clinical features in children and adults. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "KID-NEPH-001", text: "Renal ultrasound indications; BP targets by ACR (below 140/90 if ACR under 70, below 130/80 if 70 or more); ACE inhibitor or ARB thresholds (diabetes ACR 3 or more; no diabetes ACR 70 or more; hypertension with ACR above 30); potassium and eGFR checks before and 1 to 2 weeks after; potassium above 5.0 do not routinely start, 6.0 stop; accept eGFR fall under 25% or creatinine rise under 30%; no dual RAS blockade; SGLT2 inhibitor criteria; finerenone; antiplatelets for secondary prevention; referral criteria including the Kidney Failure Risk Equation above 5% at 5 years.", source: "nice-ng203", locator: "Recommendations 1.2.5, 1.5.5, 1.6.1 to 1.6.23", review: "unreviewed" },
     { id: "KID-NEPH-020", text: "Urine protein:creatinine ratio, albumin and renal function as first tests; the secondary-cause screen; indications for renal biopsy in adults and in atypical or steroid-resistant children; a trial of prednisolone for typical childhood disease; salt restriction, diuretics, ACE inhibitor or ARB, statin, thromboprophylaxis and vaccination; assessing for hypovolaemia before diuretics; specialist referral for steroid-resistant or relapsing disease. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

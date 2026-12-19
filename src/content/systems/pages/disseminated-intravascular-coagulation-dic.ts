@@ -178,7 +178,7 @@ export const disseminatedIntravascularCoagulationDic: TopicPage = {
   management: {
     immediate: [
       { action: "Resuscitate using an airway, breathing, circulation approach, call for senior and haematology help, and activate the major haemorrhage protocol if bleeding is heavy", claims: ["HAEM-DIC-020"] },
-      { action: "Treat the cause at once: antibiotics and source control in sepsis, delivery of the fetus and placenta in obstetric causes", claims: ["HAEM-DIC-020"] },
+      { action: "Treat the cause at once: antibiotics and source control in sepsis, delivery of the fetus and placenta in obstetric causes", claims: ["HAEM-DIC-001", "HAEM-DIC-020"] },
     ],
     firstLine: [
       { action: "If bleeding, or before an invasive procedure: platelet transfusion for a low platelet count, fresh frozen plasma for prolonged clotting times, cryoprecipitate or fibrinogen concentrate for low fibrinogen", claims: ["HAEM-DIC-020"] },
@@ -299,9 +299,10 @@ export const disseminatedIntravascularCoagulationDic: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng253, S.ukGuidance, S.textbook],
   claims: [
     { id: "HAEM-DIC-010", text: "Localisation of normal coagulation, tissue factor driven thrombin generation, microvascular thrombosis and organ injury, consumption of platelets and factors, secondary fibrinolysis, the causes of DIC, the laboratory pattern and its distinction from thrombotic thrombocytopenic purpura and liver disease, acute versus chronic DIC, the coagulopathy of acute promyelocytic leukaemia, and the state of evidence on anticoagulant treatment. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "HAEM-DIC-001", text: "Adults 16 and over (not pregnant or recently pregnant), hospital settings: grade risk with history, examination and NEWS2 using clinical judgement (7 or more high, 5 to 6 medium, 1 to 4 low, 0 very low); a single parameter scoring 3 needs high-priority review by FY2 or above; mottled or ashen skin, non-blanching rash or cyanosis, or deterioration, raise risk above the score. Recalculate every 30 minutes (high), hourly (medium), 4 to 6 hours (low). Take microbiological and blood samples before antimicrobials. High risk: urgent FY2+ assessment; venous gas with glucose and lactate, blood culture, FBC, CRP, U&E, creatinine, LFTs, clotting, consider procalcitonin; broad-spectrum IV antibiotics within 1 hour of the NEWS2 score; IV fluid bolus within 1 hour unless contraindicated, isotonic crystalloid (balanced such as Hartmann's, or 0.9% saline), 250 mL ideally over 10 to 15 minutes, repeat to 1,000 mL total with reassessment, then senior advice. Vasopressors after discussion with critical care, possibly peripherally. No response within 1 hour: senior decision maker attends, critical care involved. Medium risk with lactate over 2 mmol/L or AKI: treat as high risk; otherwise review within 1 hour and consider deferring antibiotics up to 3 hours (low risk up to 6 hours).", source: "nice-ng253", locator: "Recommendations 1.6.1 to 1.6.5, 1.8.1 to 1.8.9, 1.8.11, 1.8.15 to 1.8.23", review: "unreviewed" },
     { id: "HAEM-DIC-020", text: "Clotting screen with fibrinogen and D-dimer repeated serially, treatment of the underlying cause as the priority, major haemorrhage protocol, platelets, fresh frozen plasma and cryoprecipitate for bleeding or procedures and not for results alone, immediate all-trans retinoic acid in suspected acute promyelocytic leukaemia, heparin where thrombosis dominates on specialist advice, and avoidance of tranexamic acid. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

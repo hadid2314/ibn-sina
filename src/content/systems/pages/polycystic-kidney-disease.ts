@@ -163,9 +163,9 @@ export const polycysticKidneyDisease: TopicPage = {
           student: "First-line test. In someone with a family history, the number of cysts needed for diagnosis rises with age, and a normal scan in a young adult does not fully exclude the disease. Liver cysts support the diagnosis.",
         },
         node: "cysts",
-        claims: ["KID-PKD-020"],
+        claims: ["KID-PKD-001", "KID-PKD-020"],
       },
-      { test: "Blood pressure, urea and electrolytes with eGFR, urine dipstick and albumin:creatinine ratio", shows: "Baseline for hypertension, renal function and proteinuria; repeated at regular review.", node: "ckd", claims: ["KID-PKD-020"] },
+      { test: "Blood pressure, urea and electrolytes with eGFR, urine dipstick and albumin:creatinine ratio", shows: "Baseline for hypertension, renal function and proteinuria; repeated at regular review.", node: "ckd", claims: ["KID-PKD-001", "KID-PKD-020"] },
     ],
     confirmatory: [
       { test: "CT or MRI of the kidneys", shows: "Used when ultrasound is equivocal, to measure total kidney volume as a guide to prognosis, and to look for cyst haemorrhage, infection or stones.", node: "cysts", claims: ["KID-PKD-020"] },
@@ -181,7 +181,7 @@ export const polycysticKidneyDisease: TopicPage = {
       { action: "Fever with loin pain: blood and urine cultures and antibiotics that penetrate cysts, chosen with microbiology advice", claims: ["KID-PKD-020"] },
     ],
     firstLine: [
-      { action: "Control blood pressure, with an ACE inhibitor or angiotensin receptor blocker as the usual first choice", claims: ["KID-PKD-020"] },
+      { action: "Control blood pressure, with an ACE inhibitor or angiotensin receptor blocker as the usual first choice", claims: ["KID-PKD-001", "KID-PKD-020"] },
       { action: "General CKD care: cardiovascular risk reduction, good fluid intake, avoidance of nephrotoxic medicines such as NSAIDs", claims: ["KID-PKD-020"] },
       { action: "Analgesia for cyst pain; visible haematuria from cyst bleeding usually settles with rest and fluids", claims: ["KID-PKD-020"] },
     ],
@@ -299,9 +299,10 @@ export const polycysticKidneyDisease: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng203, S.ukGuidance, S.textbook],
   claims: [
     { id: "KID-PKD-010", text: "Genetics of autosomal dominant and recessive polycystic kidney disease; polycystin and ciliary signalling; cyst formation and growth; mechanism of hypertension; renal and extrarenal clinical features; hyperfiltration and late fall in eGFR; relative preservation of haemoglobin; two-hit and dosage models. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "KID-PKD-001", text: "Renal ultrasound indications; BP targets by ACR (below 140/90 if ACR under 70, below 130/80 if 70 or more); ACE inhibitor or ARB thresholds (diabetes ACR 3 or more; no diabetes ACR 70 or more; hypertension with ACR above 30); potassium and eGFR checks before and 1 to 2 weeks after; potassium above 5.0 do not routinely start, 6.0 stop; accept eGFR fall under 25% or creatinine rise under 30%; no dual RAS blockade; SGLT2 inhibitor criteria; finerenone; antiplatelets for secondary prevention; referral criteria including the Kidney Failure Risk Equation above 5% at 5 years.", source: "nice-ng203", locator: "Recommendations 1.2.5, 1.5.5, 1.6.1 to 1.6.23", review: "unreviewed" },
     { id: "KID-PKD-020", text: "Ultrasound with age-related criteria as the first-line and screening test; CT or MRI and total kidney volume; selective MR angiography for intracranial aneurysm; indications for genetic testing; blood pressure control with ACE inhibitor or ARB; tolvaptan for selected rapidly progressing disease with monitoring; treatment of cyst infection and pain; counselling and screening of relatives; planning renal replacement therapy. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

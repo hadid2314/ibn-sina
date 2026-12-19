@@ -196,7 +196,7 @@ export const anosmia: TopicPage = {
     ],
     firstLine: [
       { action: "Post-viral loss: explanation, reassurance that slow recovery is common, and olfactory training (sniffing a set of strong odours twice daily for several months)", claims: ["ENP-ANS-020"] },
-      { action: "Chronic rhinosinusitis or allergic rhinitis: saline irrigation and intranasal corticosteroid used correctly; treat allergy", claims: ["ENP-ANS-020"] },
+      { action: "Chronic rhinosinusitis or allergic rhinitis: saline irrigation and intranasal corticosteroid used correctly; treat allergy", claims: ["ENP-ANS-001", "ENP-ANS-020"] },
     ],
     definitive: [
       { action: "Nasal polyps not controlled medically: ENT review for a short oral corticosteroid course or endoscopic sinus surgery", claims: ["ENP-ANS-020"] },
@@ -312,9 +312,10 @@ export const anosmia: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksAllergicRhinitis, S.ukGuidance, S.textbook],
   claims: [
     { id: "ENP-ANS-010", text: "Olfactory anatomy and physiology; retronasal smell and flavour; conductive and sensorineural causes of smell loss (chronic rhinosinusitis, nasal polyps, allergic rhinitis, post-viral damage including SARS-CoV-2, head injury, neurodegenerative disease, olfactory groove meningioma, sinonasal malignancy, Kallmann syndrome); parosmia; hazards and quality of life effects; mechanisms of recovery. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "ENP-ANS-001", text: "Allergic rhinitis (CKS): give advice on saline irrigation and avoiding an identified allergen; use an as-needed intranasal or non-sedating oral antihistamine for mild or intermittent symptoms, and a regular intranasal corticosteroid during allergen exposure for moderate to severe persistent symptoms or if first treatment fails; review after 2 to 4 weeks. If refractory, offer a combined intranasal antihistamine and corticosteroid spray, possible add-ons (intranasal decongestant, intranasal anticholinergic, leukotriene receptor antagonist) and, in adults with severe uncontrolled symptoms, a short oral corticosteroid course. Refer to allergy or ENT for red flags, persistent symptoms, uncertain diagnosis, when allergen avoidance is planned (allergy testing may be needed) or to consider immunotherapy. Complications include asthma, sinusitis and nasal polyps.", source: "nice-cks-allergic-rhinitis", locator: "Summary", review: "unreviewed" },
     { id: "ENP-ANS-020", text: "History, anterior rhinoscopy and cranial nerve examination; smell testing; nasendoscopy; CT sinuses; MRI head for unexplained loss or neurological signs; urgent suspected cancer referral for unilateral symptoms with bleeding or a mass; safety advice; olfactory training for post-viral loss; saline irrigation and intranasal corticosteroid for rhinosinusitis; oral corticosteroid or endoscopic sinus surgery for polyps; ENT referral for persistent unexplained loss; neurosurgical advice for CSF leak. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

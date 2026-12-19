@@ -169,7 +169,7 @@ export const glomerulonephritis: TopicPage = {
           student: "Haematuria with proteinuria; dysmorphic red cells and red cell casts on microscopy; quantified proteinuria for diagnosis and follow-up.",
         },
         node: "urine",
-        claims: ["KID-GN-020"],
+        claims: ["KID-GN-001", "KID-GN-020"],
       },
       { test: "Urea and electrolytes, full blood count, albumin, CRP; blood pressure", shows: "Kidney function and its trend, fluid retention and systemic inflammation.", node: "gfr", claims: ["KID-GN-020"] },
     ],
@@ -183,11 +183,11 @@ export const glomerulonephritis: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Falling kidney function with haematuria and proteinuria, or any lung haemorrhage: same-day nephrology referral; do not wait for antibody results to refer", claims: ["KID-GN-020"] },
+      { action: "Falling kidney function with haematuria and proteinuria, or any lung haemorrhage: same-day nephrology referral; do not wait for antibody results to refer", claims: ["KID-GN-001", "KID-GN-020"] },
       { action: "Treat hyperkalaemia, fluid overload and severe hypertension", claims: ["KID-GN-020"] },
     ],
     firstLine: [
-      { action: "Supportive care for all: blood pressure control, an ACE inhibitor or angiotensin receptor blocker for proteinuria, salt restriction, diuretics for oedema, avoidance of nephrotoxic medicines", claims: ["KID-GN-020"] },
+      { action: "Supportive care for all: blood pressure control, an ACE inhibitor or angiotensin receptor blocker for proteinuria, salt restriction, diuretics for oedema, avoidance of nephrotoxic medicines", claims: ["KID-GN-002", "KID-GN-020"] },
       { action: "Post-streptococcal GN: supportive treatment and antibiotics if infection persists; most children recover fully", claims: ["KID-GN-020"] },
     ],
     definitive: [
@@ -195,7 +195,7 @@ export const glomerulonephritis: TopicPage = {
       { action: "Anti-GBM disease: plasma exchange with corticosteroids and cyclophosphamide", claims: ["KID-GN-020"] },
     ],
     escalation: [
-      { action: "Renal replacement therapy for kidney failure; long-term follow-up of blood pressure, proteinuria and kidney function, since relapse and chronic kidney disease are common", claims: ["KID-GN-020"] },
+      { action: "Renal replacement therapy for kidney failure; long-term follow-up of blood pressure, proteinuria and kidney function, since relapse and chronic kidney disease are common", claims: ["KID-GN-001", "KID-GN-020"] },
     ],
   },
   reasoning: [
@@ -305,9 +305,11 @@ export const glomerulonephritis: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng203, S.ng148, S.ukGuidance, S.textbook],
   claims: [
     { id: "KID-GN-010", text: "Structure of the filtration barrier, immune mechanisms of glomerular injury, the nephritic to nephrotic spectrum and how site of injury relates to presentation, features and timing of IgA nephropathy and post-streptococcal GN, complement patterns, pulmonary-renal syndromes, crescent formation in rapidly progressive GN, progression to chronic kidney disease, and the multi-hit model of IgA nephropathy. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "KID-GN-001", text: "Detect AKI by a creatinine rise of 26 micromol/L or more within 48 hours, a 50% or more rise known or presumed within 7 days, or urine output below 0.5 mL/kg/hour for more than 6 hours in adults (8 hours in children; children also a 25% fall in eGFR in 7 days); monitor creatinine, typically daily in hospital. Urine dipstick for blood, protein, leucocytes, nitrites and glucose as soon as AKI is suspected; think of nephritis if haematuria and proteinuria without infection or catheter trauma. Ultrasound not routinely when the cause is identified; within 6 hours if pyonephrosis suspected; within 24 hours if no cause found or at risk of obstruction. Refer upper tract obstruction to urology (immediately for pyonephrosis, obstructed solitary kidney, bilateral obstruction or complications); nephrostomy or stenting within 12 hours. Do not routinely offer loop diuretics (consider for fluid overload awaiting RRT or during recovery); do not offer low-dose dopamine. Refer immediately for RRT if hyperkalaemia, metabolic acidosis, uraemic complications, fluid overload or pulmonary oedema do not respond to medical management; discuss with nephrology within 24 hours for possible vasculitis, glomerulonephritis, interstitial nephritis or myeloma, no clear cause, inadequate response, complications, stage 3 AKI, a transplant, or CKD stage 4 or 5.", source: "nice-ng148", locator: "Recommendations 1.3.1, 1.3.2, 1.4.2 to 1.4.6, 1.5.1 to 1.5.5, 1.5.8, 1.5.11, 1.5.15", review: "unreviewed" },
+    { id: "KID-GN-002", text: "Renal ultrasound indications; BP targets by ACR (below 140/90 if ACR under 70, below 130/80 if 70 or more); ACE inhibitor or ARB thresholds (diabetes ACR 3 or more; no diabetes ACR 70 or more; hypertension with ACR above 30); potassium and eGFR checks before and 1 to 2 weeks after; potassium above 5.0 do not routinely start, 6.0 stop; accept eGFR fall under 25% or creatinine rise under 30%; no dual RAS blockade; SGLT2 inhibitor criteria; finerenone; antiplatelets for secondary prevention; referral criteria including the Kidney Failure Risk Equation above 5% at 5 years.", source: "nice-ng203", locator: "Recommendations 1.2.5, 1.5.5, 1.6.1 to 1.6.23", review: "unreviewed" },
     { id: "KID-GN-020", text: "Urinalysis with quantified proteinuria, renal function, immunology screen, ultrasound and renal biopsy; same-day nephrology referral for suspected rapidly progressive GN or pulmonary haemorrhage; supportive treatment with blood pressure control, renin-angiotensin blockade, salt restriction and diuretics; supportive care for post-streptococcal GN; immunosuppression by biopsy diagnosis, including corticosteroids with cyclophosphamide or rituximab for ANCA vasculitis and plasma exchange for anti-GBM disease; renal replacement therapy and long-term follow-up. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

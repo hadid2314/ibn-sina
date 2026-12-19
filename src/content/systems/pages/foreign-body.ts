@@ -191,7 +191,7 @@ export const foreignBody: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Choking with ineffective cough: call for help, back blows then abdominal thrusts (chest thrusts in infants), and start CPR if unresponsive; do not do blind finger sweeps", claims: ["ENP-FOB-020"] },
+      { action: "Choking with ineffective cough: call for help, back blows then abdominal thrusts (chest thrusts in infants), and start CPR if unresponsive; do not do blind finger sweeps", claims: ["ENP-FOB-001", "ENP-FOB-002", "ENP-FOB-020"] },
       { action: "Button battery in the oesophagus: emergency endoscopic removal without delay; nil by mouth; in the nose or ear: urgent ENT removal", claims: ["ENP-FOB-020"] },
     ],
     firstLine: [
@@ -313,9 +313,11 @@ export const foreignBody: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.rcukPls2025, S.rcukFirstAid2025, S.ukGuidance, S.textbook],
   claims: [
     { id: "ENP-FOB-010", text: "Protective airway and swallowing reflexes; sites where foreign bodies lodge in the ear, nose, larynx, bronchi, pharynx and oesophagus; right main bronchus anatomy; button battery injury by hydroxide generation; magnet injury; features of nasal, aural, inhaled and ingested foreign bodies; complications including airway obstruction, perforation, fistula, aortic erosion and bronchiectasis; reasons for delayed diagnosis. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "ENP-FOB-001", text: "Adult choking: suspect it when a person suddenly cannot speak or cough, especially while eating; ask if they are choking and encourage coughing. If the cough is absent or becomes ineffective, give up to five back blows, then up to five abdominal thrusts; if still obstructed, call 999 and keep alternating five back blows and five abdominal thrusts until relieved or the person becomes unresponsive, then start CPR. No blind finger sweeps. Anyone treated with abdominal thrusts or chest compressions should be assessed by a healthcare practitioner afterwards.", source: "rcuk-first-aid-2025", locator: "Choking in an adult", review: "unreviewed" },
+    { id: "ENP-FOB-002", text: "Child choking: suspect it if a child cannot speak or cry aloud, especially while eating, feeding or playing; call the ambulance service early and encourage an older child to cough. If coughing is impossible or ineffective, give up to 5 back blows (infant face down along the forearm, head low), then up to 5 thrusts: chest thrusts in infants, abdominal thrusts in children and adolescents; keep alternating while conscious and stop as soon as the obstruction is relieved. No blind finger sweeps; one sweep only for a clearly visible object. If the child becomes unconscious, start CPR with five rescue breaths.", source: "rcuk-pls-2025", locator: "Foreign body airway obstruction", review: "unreviewed" },
     { id: "ENP-FOB-020", text: "Airway assessment, otoscopy, rhinoscopy and oral examination; radiographs from neck to abdomen for swallowed objects; nasendoscopy for fish bones; expiratory films or CT; rigid bronchoscopy and endoscopy; choking first aid with back blows and thrusts and CPR; emergency removal of oesophageal button batteries and urgent removal from nose or ear; positive pressure and instrument removal of nasal objects; instrument removal of ear objects, oil for insects, no syringing of organic material; conservative care for passed blunt objects; removal under general anaesthetic; urgent endoscopy for impaction; urgent review for magnets, sharp objects or perforation; safeguarding consideration. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

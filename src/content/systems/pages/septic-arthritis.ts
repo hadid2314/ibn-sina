@@ -164,7 +164,7 @@ export const septicArthritis: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Treat as an emergency: assess for sepsis, aspirate the joint and take blood cultures, then start empirical IV antibiotics without waiting for results", claims: ["MSK-SA-020"] },
+      { action: "Treat as an emergency: assess for sepsis, aspirate the joint and take blood cultures, then start empirical IV antibiotics without waiting for results", claims: ["MSK-SA-003", "MSK-SA-020"] },
       { action: "Empirical choice follows local guidance: an anti-staphylococcal agent such as flucloxacillin in most adults, broadened for MRSA risk, gonococcal risk or immunosuppression", claims: ["MSK-SA-020"] },
     ],
     firstLine: [
@@ -177,7 +177,7 @@ export const septicArthritis: TopicPage = {
     ],
     escalation: [
       { action: "Prosthetic joint infection: orthopaedic-led debridement or revision with prolonged antibiotics", claims: ["MSK-SA-020"] },
-      { action: "Children: same-day paediatric and orthopaedic assessment for any acutely painful joint or refusal to weight-bear with fever", claims: ["MSK-SA-020"] },
+      { action: "Children: same-day paediatric and orthopaedic assessment for any acutely painful joint or refusal to weight-bear with fever", claims: ["MSK-SA-002", "MSK-SA-020"] },
     ],
   },
   reasoning: [
@@ -286,10 +286,12 @@ export const septicArthritis: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng253, S.cksLimp, S.ukGuidance, S.textbook],
   claims: [
     { id: "MSK-SA-001", text: "Septic arthritis presents as an acute hot swollen joint, usually monoarticular and often the knee, with pain on movement and often fever; synovial fluid is turbid with a high neutrophil count; Gram stain may be negative and crystals may coexist.", source: "physiology-text", review: "unreviewed" },
     { id: "MSK-SA-010", text: "Routes of infection and risk factors, synovial vascularity, causative organisms by group (S. aureus, streptococci, gonococcus, Gram-negatives, coagulase-negative staphylococci, Kingella), neutrophil-mediated cartilage destruction, osteomyelitis and sepsis, biofilm in prosthetic infection, and the debate on washout method. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "MSK-SA-002", text: "Red flags in a limping child: night pain, a red swollen or stiff joint, weight loss, fever, night sweats or fatigue, unexplained rash or bruising, morning stiffness, inability to bear weight, severe pain after trauma, a palpable mass. Urgent specialist assessment for fever or red flags, possible maltreatment, age under 3 years (transient synovitis is rare, septic arthritis commoner) or age over 9 with painful or restricted hip movement (possible SUFE). Transient synovitis is managed in primary care with rest, analgesia and safety-netting; if improving within 48 hours, review at 1 week; worsening or not resolving needs urgent hospital assessment. X-ray for trauma or focal bony tenderness; persistent limp with a normal X-ray goes to paediatric orthopaedics or rheumatology.", source: "nice-cks-acute-childhood-limp", locator: "Summary", review: "unreviewed" },
+    { id: "MSK-SA-003", text: "Adults 16 and over (not pregnant or recently pregnant), hospital settings: grade risk with history, examination and NEWS2 using clinical judgement (7 or more high, 5 to 6 medium, 1 to 4 low, 0 very low); a single parameter scoring 3 needs high-priority review by FY2 or above; mottled or ashen skin, non-blanching rash or cyanosis, or deterioration, raise risk above the score. Recalculate every 30 minutes (high), hourly (medium), 4 to 6 hours (low). Take microbiological and blood samples before antimicrobials. High risk: urgent FY2+ assessment; venous gas with glucose and lactate, blood culture, FBC, CRP, U&E, creatinine, LFTs, clotting, consider procalcitonin; broad-spectrum IV antibiotics within 1 hour of the NEWS2 score; IV fluid bolus within 1 hour unless contraindicated, isotonic crystalloid (balanced such as Hartmann's, or 0.9% saline), 250 mL ideally over 10 to 15 minutes, repeat to 1,000 mL total with reassessment, then senior advice. Vasopressors after discussion with critical care, possibly peripherally. No response within 1 hour: senior decision maker attends, critical care involved. Medium risk with lactate over 2 mmol/L or AKI: treat as high risk; otherwise review within 1 hour and consider deferring antibiotics up to 3 hours (low risk up to 6 hours).", source: "nice-ng253", locator: "Recommendations 1.6.1 to 1.6.5, 1.8.1 to 1.8.9, 1.8.11, 1.8.15 to 1.8.23", review: "unreviewed" },
     { id: "MSK-SA-020", text: "Treat an acute hot joint as septic until proven otherwise; aspirate for Gram stain, culture, crystals and cell count before antibiotics without significant delay; blood cultures and inflammatory markers; NAAT for gonorrhoea when suspected; imaging as baseline or for hip effusion; empirical IV antibiotics per local guidance, typically anti-staphylococcal, broadened for MRSA, gonococcal risk or immunosuppression; orthopaedic washout; IV then oral antibiotics for several weeks; prosthetic joint infection managed by orthopaedics; urgent assessment of children. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

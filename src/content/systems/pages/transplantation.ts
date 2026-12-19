@@ -174,7 +174,7 @@ export const transplantation: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Unwell transplant recipient: assess for sepsis and treat promptly; contact the transplant team early; do not stop or change immunosuppression without specialist advice", claims: ["GM-TX-020"] },
+      { action: "Unwell transplant recipient: assess for sepsis and treat promptly; contact the transplant team early; do not stop or change immunosuppression without specialist advice", claims: ["GM-TX-001", "GM-TX-020"] },
       { action: "Check every new prescription for interactions with the immunosuppressants", claims: ["GM-TX-020"] },
     ],
     firstLine: [
@@ -186,7 +186,7 @@ export const transplantation: TopicPage = {
       { action: "Antibody-mediated rejection: specialist treatment such as plasma exchange and intravenous immunoglobulin", claims: ["GM-TX-020"] },
     ],
     escalation: [
-      { action: "Steroid-resistant rejection: T cell-depleting antibody therapy; irreversible graft failure: return to dialysis or consider retransplantation", claims: ["GM-TX-020"] },
+      { action: "Steroid-resistant rejection: T cell-depleting antibody therapy; irreversible graft failure: return to dialysis or consider retransplantation", claims: ["GM-TX-002", "GM-TX-020"] },
     ],
   },
   reasoning: [
@@ -295,9 +295,11 @@ export const transplantation: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng107, S.ng253, S.ukGuidance, S.textbook],
   claims: [
     { id: "GM-TX-010", text: "HLA and allorecognition, interleukin-2 driven T cell activation, mechanisms of calcineurin inhibitors, antiproliferatives and steroids, hyperacute, acute cellular, antibody-mediated and chronic rejection, opportunistic infections, post-transplant malignancy, tacrolimus toxicity and CYP3A4 interactions, graft-versus-host disease, and research on operational tolerance and mixed chimerism. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "GM-TX-001", text: "Adults 16 and over (not pregnant or recently pregnant), hospital settings: grade risk with history, examination and NEWS2 using clinical judgement (7 or more high, 5 to 6 medium, 1 to 4 low, 0 very low); a single parameter scoring 3 needs high-priority review by FY2 or above; mottled or ashen skin, non-blanching rash or cyanosis, or deterioration, raise risk above the score. Recalculate every 30 minutes (high), hourly (medium), 4 to 6 hours (low). Take microbiological and blood samples before antimicrobials. High risk: urgent FY2+ assessment; venous gas with glucose and lactate, blood culture, FBC, CRP, U&E, creatinine, LFTs, clotting, consider procalcitonin; broad-spectrum IV antibiotics within 1 hour of the NEWS2 score; IV fluid bolus within 1 hour unless contraindicated, isotonic crystalloid (balanced such as Hartmann's, or 0.9% saline), 250 mL ideally over 10 to 15 minutes, repeat to 1,000 mL total with reassessment, then senior advice. Vasopressors after discussion with critical care, possibly peripherally. No response within 1 hour: senior decision maker attends, critical care involved. Medium risk with lactate over 2 mmol/L or AKI: treat as high risk; otherwise review within 1 hour and consider deferring antibiotics up to 3 hours (low risk up to 6 hours).", source: "nice-ng253", locator: "Recommendations 1.6.1 to 1.6.5, 1.8.1 to 1.8.9, 1.8.11, 1.8.15 to 1.8.23", review: "unreviewed" },
+    { id: "GM-TX-002", text: "NICE NG107: consider starting dialysis for symptoms of uraemia affecting daily life, biochemical measures or uncontrollable fluid overload, or at an eGFR of around 5 to 7 mL/min/1.73 m2 without symptoms; start assessment for renal replacement therapy or conservative management at least 1 year ahead, with shared decision-making; offer a choice of RRT or conservative management; include living donor transplantation, and offer pre-emptive living donor transplant or pre-emptive listing to eligible people; do not exclude from transplant on BMI alone; offer dialysis at home or in centre (consider haemodiafiltration in centre; peritoneal dialysis first choice for children 2 years and under); create an arteriovenous fistula around 6 months before dialysis, with ultrasound vessel mapping, and a surgically placed peritoneal catheter around 2 weeks before; specialist renal dietitian assessment.", source: "nice-ng107", locator: "Recommendations 1.1.2, 1.2.1-1.2.3, 1.3.1-1.3.11, 1.4.1-1.4.4, 1.5.4, 1.6.1-1.6.2, 1.7.1-1.7.2, 1.8.1-1.8.11", review: "unreviewed" },
     { id: "GM-TX-020", text: "ABO matching and crossmatch; graft function bloods and trough levels; infection screen including CMV and BK PCR; Doppler ultrasound; donor-specific antibodies; graft biopsy to confirm rejection; prompt sepsis treatment and early transplant team contact without unsupervised changes to immunosuppression; interaction checks; triple maintenance therapy; Pneumocystis and CMV prophylaxis; avoid live vaccines; skin surveillance; pulsed methylprednisolone for cellular rejection; plasma exchange and immunoglobulin for antibody-mediated rejection; T cell-depleting therapy for steroid-resistant rejection; dialysis or retransplantation for graft failure. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

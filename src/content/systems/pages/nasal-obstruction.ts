@@ -182,9 +182,9 @@ export const nasalObstruction: TopicPage = {
           student: "Mucosal versus structural pattern; septal deviation or haematoma; polyps; a unilateral mass; neck and cranial nerve check if red flags.",
         },
         node: "structure",
-        claims: ["ENP-NOB-020"],
+        claims: ["ENP-NOB-001", "ENP-NOB-020"],
       },
-      { test: "Skin prick tests or specific IgE when allergen avoidance is planned or the history is unclear", shows: "Sensitisation to pollen, house dust mite or animal dander.", node: "allergic", claims: ["ENP-NOB-020"] },
+      { test: "Skin prick tests or specific IgE when allergen avoidance is planned or the history is unclear", shows: "Sensitisation to pollen, house dust mite or animal dander.", node: "allergic", claims: ["ENP-NOB-001", "ENP-NOB-020"] },
     ],
     confirmatory: [
       { test: "Flexible nasendoscopy (ENT)", shows: "Polyps, adenoids, posterior septal deviation or a mass.", node: "scope", claims: ["ENP-NOB-020"] },
@@ -199,7 +199,7 @@ export const nasalObstruction: TopicPage = {
       { action: "Neonate with cyanosis relieved by crying: oral airway and urgent neonatal and ENT review for choanal atresia", claims: ["ENP-NOB-020"] },
     ],
     firstLine: [
-      { action: "Allergic rhinitis: allergen avoidance, saline irrigation, regular intranasal corticosteroid with correct technique, and a non-sedating oral or intranasal antihistamine", claims: ["ENP-NOB-020"] },
+      { action: "Allergic rhinitis: allergen avoidance, saline irrigation, regular intranasal corticosteroid with correct technique, and a non-sedating oral or intranasal antihistamine", claims: ["ENP-NOB-001", "ENP-NOB-020"] },
       { action: "Rhinitis medicamentosa: stop the topical decongestant and start an intranasal corticosteroid; limit decongestants to a few days", claims: ["ENP-NOB-020"] },
       { action: "Nasal polyps: intranasal corticosteroid (drops reach polyps better than sprays) and saline; a short oral corticosteroid course via ENT for severe obstruction", claims: ["ENP-NOB-020"] },
     ],
@@ -317,9 +317,10 @@ export const nasalObstruction: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksAllergicRhinitis, S.ukGuidance, S.textbook],
   claims: [
     { id: "ENP-NOB-010", text: "Nasal airflow, the internal nasal valve and the nasal cycle; mechanisms and features of viral, allergic, non-allergic and drug-induced rhinitis including rhinitis medicamentosa; septal deviation, valve collapse, turbinate and adenoid hypertrophy, choanal atresia and septal haematoma; chronic rhinosinusitis with nasal polyps and aspirin sensitivity; sinonasal and nasopharyngeal tumours and angiofibroma; complications including sleep-disordered breathing, septal abscess and saddle nose; perception of airflow by trigeminal cold receptors. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "ENP-NOB-001", text: "Allergic rhinitis (CKS): give advice on saline irrigation and avoiding an identified allergen; use an as-needed intranasal or non-sedating oral antihistamine for mild or intermittent symptoms, and a regular intranasal corticosteroid during allergen exposure for moderate to severe persistent symptoms or if first treatment fails; review after 2 to 4 weeks. If refractory, offer a combined intranasal antihistamine and corticosteroid spray, possible add-ons (intranasal decongestant, intranasal anticholinergic, leukotriene receptor antagonist) and, in adults with severe uncontrolled symptoms, a short oral corticosteroid course. Refer to allergy or ENT for red flags, persistent symptoms, uncertain diagnosis, when allergen avoidance is planned (allergy testing may be needed) or to consider immunotherapy. Complications include asthma, sinusitis and nasal polyps.", source: "nice-cks-allergic-rhinitis", locator: "Summary", review: "unreviewed" },
     { id: "ENP-NOB-020", text: "History and anterior rhinoscopy; skin prick tests or specific IgE; nasendoscopy; CT sinuses before surgery; MRI and biopsy for a mass; same-day drainage of septal haematoma; airway and urgent review for neonatal choanal atresia; allergen avoidance, saline, intranasal corticosteroid and antihistamine for allergic rhinitis; stopping decongestants for rhinitis medicamentosa; intranasal and short oral corticosteroid for polyps; septoplasty, turbinate reduction and endoscopic sinus surgery; adenoidectomy for children with sleep-disordered breathing; urgent suspected cancer referral for unilateral red flags; cystic fibrosis testing for polyps in children; allergy clinic and immunotherapy. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

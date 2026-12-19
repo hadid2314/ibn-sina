@@ -171,13 +171,13 @@ export const downSyndrome: TopicPage = {
       { action: "Early cardiac assessment with echocardiography; urgent surgical review if there is bilious vomiting or delayed passage of meconium", claims: ["GEN-DS-020"] },
     ],
     firstLine: [
-      { action: "Community paediatric and multidisciplinary follow-up: physiotherapy, speech and language therapy, feeding support, educational support", claims: ["GEN-DS-020"] },
+      { action: "Community paediatric and multidisciplinary follow-up: physiotherapy, speech and language therapy, feeding support, educational support", claims: ["GEN-DS-001", "GEN-DS-020"] },
       { action: "Scheduled surveillance: thyroid function, hearing, vision, growth on Down syndrome-specific charts; low threshold to test for coeliac disease and sleep apnoea", claims: ["GEN-DS-020"] },
       { action: "Full routine immunisations and prompt treatment of infections", claims: ["GEN-DS-020"] },
     ],
     definitive: [
       { action: "Surgical repair of significant heart defects in infancy, before pulmonary vascular disease becomes irreversible; surgery for duodenal atresia or Hirschsprung disease", claims: ["GEN-DS-020"] },
-      { action: "Adult care: annual health check for people with a learning disability, with reasonable adjustments and support for decision-making", claims: ["GEN-DS-020"] },
+      { action: "Adult care: annual health check for people with a learning disability, with reasonable adjustments and support for decision-making", claims: ["GEN-DS-001", "GEN-DS-020"] },
     ],
     escalation: [
       { action: "New neck pain, change in gait, limb weakness or loss of bladder or bowel control: urgent assessment for atlantoaxial instability with cord compression", claims: ["GEN-DS-020"] },
@@ -290,9 +290,10 @@ export const downSyndrome: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksLearningDis, S.ukGuidance, S.textbook],
   claims: [
     { id: "GEN-DS-010", text: "Meiotic non-disjunction, Robertsonian translocation and mosaicism as causes of trisomy 21 with approximate proportions, the maternal age effect and oocyte arrest, gene dosage as the mechanism, newborn features, learning disability, congenital heart disease with atrioventricular septal defect as the classic lesion, duodenal atresia and Hirschsprung disease, thyroid, coeliac, sensory, sleep, haematological and atlantoaxial associations, the amyloid precursor protein gene and early Alzheimer disease, and recurrence risk with parental translocation. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "GEN-DS-001", text: "A learning disability has three core criteria: lower intellectual ability (usually IQ under 70), significant impairment of social or adaptive functioning, and onset in childhood. Suspected cases are referred to the local learning disability team, with clinical genetics referral if a chromosomal or genetic cause is suspected and safeguarding referral for concerns about exploitation, abuse or neglect. Adults and young people over 14 are offered an annual health check in primary care; drug treatment is reviewed and monitored.", source: "nice-cks-learning-disabilities", locator: "Summary; Management, suspected and confirmed learning disability", review: "unreviewed" },
     { id: "GEN-DS-020", text: "Antenatal screening by the combined test or quadruple test, non-invasive prenatal testing as further screening for higher-chance results, diagnosis by chorionic villus sampling or amniocentesis with approximate timings, postnatal chromosome analysis, how the diagnosis is shared with parents, echocardiography for every affected newborn, scheduled surveillance of thyroid function, hearing, vision and growth, multidisciplinary developmental support, timing of cardiac surgery, annual health checks in adults, and urgent assessment for cord compression, leukaemia and loss of skills. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
