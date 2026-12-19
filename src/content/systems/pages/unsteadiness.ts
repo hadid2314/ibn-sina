@@ -179,13 +179,13 @@ export const unsteadiness: TopicPage = {
           student: "Distinguishes cerebellar, sensory and vestibular ataxia and finds orthostatic hypotension, parkinsonism or weakness.",
         },
         node: "inputs",
-        claims: ["NEP-UNS-020"],
+        claims: ["NEP-UNS-002", "NEP-UNS-020"],
       },
-      { test: "Bloods: B12, folate, full blood count, glucose or HbA1c, thyroid, renal and liver function; review medicines and alcohol", shows: "Reversible metabolic, nutritional and drug causes.", node: "b12", claims: ["NEP-UNS-020"] },
+      { test: "Bloods: B12, folate, full blood count, glucose or HbA1c, thyroid, renal and liver function; review medicines and alcohol", shows: "Reversible metabolic, nutritional and drug causes.", node: "b12", claims: ["NEP-UNS-003", "NEP-UNS-020"] },
     ],
     confirmatory: [
-      { test: "Urgent MRI brain (CT may miss posterior fossa infarcts) for sudden ataxia or central features", shows: "Cerebellar or brainstem stroke, haemorrhage, tumour, demyelination.", node: "cerebellar", claims: ["NEP-UNS-020"] },
-      { test: "Head impulse test, nystagmus and skew assessment by a trained clinician; Dix-Hallpike for positional vertigo", shows: "Peripheral versus central vestibular cause; BPPV.", node: "vertigo", claims: ["NEP-UNS-020"] },
+      { test: "Urgent MRI brain (CT may miss posterior fossa infarcts) for sudden ataxia or central features", shows: "Cerebellar or brainstem stroke, haemorrhage, tumour, demyelination.", node: "cerebellar", claims: ["NEP-UNS-004", "NEP-UNS-020"] },
+      { test: "Head impulse test, nystagmus and skew assessment by a trained clinician; Dix-Hallpike for positional vertigo", shows: "Peripheral versus central vestibular cause; BPPV.", node: "vertigo", claims: ["NEP-UNS-001", "NEP-UNS-020"] },
     ],
     definitive: [
       { test: "Nerve conduction studies, spinal MRI, audiology and vestibular testing as directed", shows: "Neuropathy, cord disease, Ménière disease or vestibular hypofunction.", node: "proprio", claims: ["NEP-UNS-020"] },
@@ -193,15 +193,15 @@ export const unsteadiness: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Sudden unsteadiness with headache, new neurological signs or central eye signs: treat as possible posterior circulation stroke; urgent imaging and stroke team", claims: ["NEP-UNS-020"] },
+      { action: "Sudden unsteadiness with headache, new neurological signs or central eye signs: treat as possible posterior circulation stroke; urgent imaging and stroke team", claims: ["NEP-UNS-004", "NEP-UNS-020"] },
       { action: "Suspected Wernicke encephalopathy in a heavy drinker with ataxia and confusion: give parenteral thiamine without delay", claims: ["NEP-UNS-020"] },
     ],
     firstLine: [
-      { action: "Correct reversible causes: B12 replacement, review sedatives, antihypertensives and alcohol, treat hypothyroidism", claims: ["NEP-UNS-020"] },
-      { action: "BPPV: repositioning manoeuvre (Epley); vestibular neuritis: short-term symptom relief and early mobilisation", claims: ["NEP-UNS-020"] },
+      { action: "Correct reversible causes: B12 replacement, review sedatives, antihypertensives and alcohol, treat hypothyroidism", claims: ["NEP-UNS-003", "NEP-UNS-020"] },
+      { action: "BPPV: repositioning manoeuvre (Epley); vestibular neuritis: short-term symptom relief and early mobilisation", claims: ["NEP-UNS-001", "NEP-UNS-020"] },
     ],
     definitive: [
-      { action: "Falls assessment and physiotherapy, including vestibular rehabilitation and walking aids; home hazard review", claims: ["NEP-UNS-020"] },
+      { action: "Falls assessment and physiotherapy, including vestibular rehabilitation and walking aids; home hazard review", claims: ["NEP-UNS-002", "NEP-UNS-020"] },
       { action: "Treat the underlying neurological disease with specialist input", claims: ["NEP-UNS-020"] },
     ],
     escalation: [
@@ -314,9 +314,13 @@ export const unsteadiness: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng128, S.ng239, S.cksFalls, S.ng127, S.ukGuidance, S.textbook],
   claims: [
     { id: "NEP-UNS-010", text: "Integration of visual, vestibular and proprioceptive input by the cerebellum; cerebellar, sensory and vestibular ataxia and their signs; Romberg test; vermis versus hemisphere lesions; causes including alcohol, stroke, MS, neuropathy and B12 deficiency; peripheral versus central vestibular features; falls and complications of cerebellar stroke; multifactorial unsteadiness in older people. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "NEP-UNS-001", text: "NICE NG127: for transient rotational vertigo on head movement, offer the Hallpike manoeuvre if a trained professional is available (otherwise refer locally); if BPPV is diagnosed, offer a canalith repositioning manoeuvre such as the Epley manoeuvre unless there is unstable cervical spine disease. BPPV is common after head injury or labyrinthitis. Refer immediately, via local stroke pathways, a sudden acute vestibular syndrome not explained by BPPV or postural hypotension if no one trained in the HINTS test is available. Dizziness without imbalance or focal deficit is unlikely to be serious.", source: "nice-ng127", locator: "Recommendations for adults aged over 16, 1.2.4 to 1.2.6", review: "unreviewed" },
+    { id: "NEP-UNS-002", text: "A simple fall results from chronic impairment of cognition, vision, balance or mobility, unlike a collapse from an acute medical problem. Falls are common from 65 and rise with age. A previous fall is one of the strongest risk factors, so ask older people in regular contact with health care about falls in the past year. Other risks: arthritis, diabetes, incontinence, stroke, syncope, Parkinson disease, weakness, poor balance, visual or cognitive impairment, depression, alcohol, polypharmacy and fall-risk drugs, and home hazards. 40 to 60% of falls cause major lacerations, brain injury or fractures. Assess gait and balance in those presenting after a fall, with recurrent falls or other risk factors; offer a comprehensive falls assessment and management programme to those with falls in the past year who meet criteria: strength and balance training, home hazard assessment, vision assessment and medication review or withdrawal. Gait or balance problems without referral criteria: falls prevention exercise and consider home hazard assessment; others: reassess at least yearly.", source: "nice-cks-falls-assessment", locator: "Summary", review: "unreviewed" },
+    { id: "NEP-UNS-003", text: "NICE NG239 (over 16s): absence of anaemia or macrocytosis does not rule out B12 deficiency; test when there is a common symptom or sign and a risk factor; total B12 below 180 ng/L (133 pmol/L) or active B12 below 25 pmol/L confirms deficiency, 180 to 350 ng/L or 25 to 70 pmol/L is indeterminate (consider methylmalonic acid), above 350 ng/L or 70 pmol/L makes it unlikely; use active B12 in pregnancy and methylmalonic acid or homocysteine after nitrous oxide use; take samples before treatment but do not delay treatment with megaloblastic anaemia and neurological symptoms; consider anti-intrinsic factor antibodies if autoimmune gastritis is suspected, knowing a negative result does not exclude it, and coeliac serology if the cause is unknown; lifelong intramuscular B12 for autoimmune gastritis, total gastrectomy or complete terminal ileal resection; other malabsorption: consider intramuscular, or oral at least 1 mg a day; diet-related: oral replacement and dietary advice; follow up at 3 months (1 month in pregnancy).", source: "nice-ng239", locator: "Recommendations 1.2.1-1.2.6, 1.3.1-1.3.16 (table 1), 1.4.1-1.4.6, 1.5.1-1.5.17, 1.6.1-1.6.5", review: "unreviewed" },
+    { id: "NEP-UNS-004", text: "Over 16s: exclude hypoglycaemia; non-enhanced CT immediately (within 1 hour) if thrombolysis or thrombectomy indicated, anticoagulated, bleeding tendency, GCS below 13, progressive or fluctuating symptoms, papilloedema, neck stiffness, fever or severe headache, otherwise within 24 hours; CT angiography if thrombectomy possible, plus perfusion beyond 6 hours. Thrombolysis (alteplase or tenecteplase, per technology appraisals) within 4.5 hours with haemorrhage excluded; consider BP 185/110 or lower before thrombolysis. Thrombectomy within 6 hours for proximal anterior occlusion (with thrombolysis if eligible), 6 to 24 hours if salvageable tissue; select NIHSS above 5 and mRS below 3. Aspirin 300 mg within 24 hours once haemorrhage excluded, daily for 2 weeks; no routine anticoagulation. Oxygen only if saturation below 95%; glucose 4 to 11 mmol/L. ICH: reverse warfarin with PCC and IV vitamin K; consider rapid BP lowering if within 6 hours and systolic 150 to 220 (target 140 or lower, fall no more than 60 mmHg in 1 hour), not if GCS below 6, structural cause, early surgery or massive haematoma. Swallow screen before oral intake. Urgent endarterectomy for 50 to 99% NASCET (70 to 99% ECST) symptomatic stenosis. Consider decompressive hemicraniectomy within 48 hours for malignant MCA infarction meeting criteria.", source: "nice-ng128", locator: "Recommendations 1.1.2, 1.2.4, 1.3.2, 1.3.3, 1.4.1, 1.4.5 to 1.4.9, 1.4.12, 1.4.16, 1.5.1, 1.5.2, 1.5.4 to 1.5.7, 1.5.10, 1.6.1, 1.9.5", review: "unreviewed" },
     { id: "NEP-UNS-020", text: "Examination of gait, Romberg, cerebellar, sensory and eye movement signs with lying and standing blood pressure; B12, folate, full blood count, glucose, thyroid, renal and liver bloods; urgent MRI for suspected posterior circulation stroke as CT may miss posterior fossa infarcts; head impulse and Dix-Hallpike testing; parenteral thiamine for suspected Wernicke encephalopathy; Epley manoeuvre for BPPV; falls assessment, physiotherapy and vestibular rehabilitation; neurology and neurosurgical referral. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
