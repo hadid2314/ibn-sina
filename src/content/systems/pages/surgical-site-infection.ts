@@ -189,18 +189,18 @@ export const surgicalSiteInfection: TopicPage = {
       { action: "Tell the operating team; urgent surgical review if necrotising infection or full-thickness dehiscence is suspected", claims: ["INF-SSI-020"] },
     ],
     firstLine: [
-      { action: "Drain pus: remove enough sutures or clips to open the infected part of the wound, irrigate, and send pus for culture", claims: ["INF-SSI-020"] },
-      { action: "Antibiotics when there is cellulitis, systemic illness or a deep infection, chosen by the operation site and local policy and then narrowed by culture results", claims: ["INF-SSI-020"] },
+      { action: "Drain pus: remove enough sutures or clips to open the infected part of the wound; send pus for culture", claims: ["INF-SSI-001", "INF-SSI-020"] },
+      { action: "Antibiotics when there is cellulitis, systemic illness or a deep infection, chosen by the operation site and local policy and then narrowed by culture results", claims: ["INF-SSI-001", "INF-SSI-020"] },
       { action: "Analgesia, optimise glucose control and nutrition, support stopping smoking", claims: ["INF-SSI-020"] },
     ],
     definitive: [
-      { action: "Leave an opened wound to heal by secondary intention with appropriate dressings; consider negative pressure dressing or delayed closure for larger defects", claims: ["INF-SSI-020"] },
+      { action: "Leave an opened wound to heal by secondary intention with an interactive dressing and tissue viability advice (not Eusol and gauze or moist cotton gauze); consider negative pressure dressing or delayed closure for larger defects", claims: ["INF-SSI-001", "INF-SSI-020"] },
       { action: "Deep or organ-space collection: radiological or surgical drainage", claims: ["INF-SSI-020"] },
     ],
     escalation: [
       { action: "Return to theatre for debridement, washout or management of an anastomotic leak; critical care if septic shock", claims: ["INF-SSI-020"] },
       { action: "Infected prosthesis (joint, mesh, graft): specialist team and microbiology; washout, prolonged antibiotics or removal of the implant", claims: ["INF-SSI-020"] },
-      { action: "Prevention for future patients: prophylactic antibiotic at induction when indicated, antiseptic skin preparation, clippers if hair must be removed, perioperative warming and glucose control, and reporting to surveillance", claims: ["INF-SSI-020"] },
+      { action: "Prevention for future patients: a single intravenous antibiotic dose at induction for prosthetic, clean-contaminated or contaminated surgery (not routinely for clean surgery), alcohol-based chlorhexidine skin preparation, electric clippers on the day if hair must be removed (never razors), oxygen saturation above 95%, warming, and reporting to surveillance", claims: ["INF-SSI-001", "INF-SSI-020"] },
     ],
   },
   reasoning: [
@@ -308,9 +308,10 @@ export const surgicalSiteInfection: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng125, S.ukGuidance, S.textbook],
   claims: [
     { id: "INF-SSI-010", text: "Wound healing by primary intention; definition (within 30 days, longer with an implant) and depth classification of surgical site infection; wound contamination classes; patient and operative risk factors; usual organisms; the role of inoculum, foreign material, haematoma, perfusion, temperature and glucose; typical timing and clinical features; dehiscence, deep collection, implant infection, necrotising infection and sepsis as complications; timing of causes of post-operative fever. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "INF-SSI-020", text: "Clinical diagnosis with wound swab or pus culture, bloods and cultures when unwell, and ultrasound or CT for suspected deep infection; sepsis assessment; drainage of pus by opening the wound; antibiotics for cellulitis, systemic illness or deep infection guided by local policy and culture; healing by secondary intention and negative pressure dressings; drainage or re-operation for deep collections; specialist management of infected implants; prevention by prophylactic antibiotic at induction when indicated, antiseptic skin preparation, clippers not razors, perioperative warming and glucose control. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "INF-SSI-001", text: "NICE NG125: shower with soap before surgery; consider nasal mupirocin with chlorhexidine wash where Staphylococcus aureus is a likely cause; clippers not razors; antibiotic prophylaxis for prosthetic or implant, clean-contaminated and contaminated surgery but not routinely for clean surgery, as a single intravenous dose on starting anaesthesia, repeated if the operation outlasts the half-life; alcohol-based chlorhexidine as first-choice skin preparation; keep saturation above 95%; no wound irrigation or intracavity lavage to prevent infection; cover with an interactive dressing; sterile saline for cleansing for 48 hours; tap water after 48 hours if a wound is opened to drain pus; interactive dressings and tissue viability advice for healing by secondary intention, not Eusol and gauze; when infection is suspected because of cellulitis, give an antibiotic that covers the likely organisms, guided by local resistance and microbiology.", source: "nice-ng125", locator: "Recommendations 1.1.2, 1.2.1-1.2.18, 1.3.8-1.3.22, 1.4.1-1.4.11", review: "unreviewed" },
+    { id: "INF-SSI-020", text: "Examination and early warning scores, bloods and blood cultures, imaging, sepsis management, informing the operating team, drainage of deep collections, return to theatre, infected prostheses and negative pressure therapy. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

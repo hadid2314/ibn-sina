@@ -181,8 +181,8 @@ export const prematurity: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Before birth when preterm delivery is expected: antenatal corticosteroids, magnesium sulfate for neuroprotection in the earlier gestations, and transfer of the mother to a hospital with an appropriate neonatal unit", claims: ["PAED-PREM-020"] },
-      { action: "At birth: delayed cord clamping where possible, keep warm (plastic bag or wrap under a radiant heater for the smallest babies), gentle lung inflation and early continuous positive airway pressure, with oxygen titrated to saturations", claims: ["PAED-PREM-020"] },
+      { action: "Before birth when preterm delivery is expected: antenatal corticosteroids (offered at 24+0 to 33+6 weeks, considered at 34+0 to 35+6; no more than 2 courses), intravenous magnesium sulfate for neuroprotection (offered at 24+0 to 29+6 weeks, considered at 30+0 to 33+6), tocolysis with nifedipine where appropriate, and transfer of the mother to a hospital with an appropriate neonatal unit", claims: ["PAED-PREM-001", "PAED-PREM-020"] },
+      { action: "At birth: wait at least 60 seconds before clamping the cord unless earlier clamping is needed, keep warm (plastic bag or wrap under a radiant heater for the smallest babies), gentle lung inflation and early continuous positive airway pressure, with oxygen titrated to saturations", claims: ["PAED-PREM-001", "PAED-PREM-020"] },
     ],
     firstLine: [
       { action: "Respiratory distress syndrome: continuous positive airway pressure, surfactant into the trachea if oxygen need is significant or rising, and ventilation only if needed", claims: ["PAED-PREM-020"] },
@@ -304,9 +304,10 @@ export const prematurity: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng25, S.ukGuidance, S.textbook],
   claims: [
     { id: "PAED-PREM-010", text: "Definitions of preterm birth by gestation, fetal organ maturation, surfactant physiology and respiratory distress syndrome, thermoregulation, glucose and apnoea, intraventricular haemorrhage and periventricular leukomalacia, necrotising enterocolitis, bronchopulmonary dysplasia, retinopathy of prematurity, and the action of antenatal corticosteroids. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "PAED-PREM-001", text: "NICE NG25: offer vaginal progesterone or cerclage to women with a previous spontaneous preterm birth or mid-trimester loss and a cervical length of 25 mm or less at 16+0 to 24+0 weeks; erythromycin for up to 10 days after preterm prelabour rupture of membranes; nifedipine for tocolysis (offered at 26+0 to 33+6 weeks, considered at 24+0 to 25+6), oxytocin receptor antagonists if contraindicated, no betamimetics; maternal corticosteroids offered at 24+0 to 33+6 weeks and considered at 34+0 to 35+6, no more than 2 courses; intravenous magnesium sulfate for neuroprotection offered at 24+0 to 29+6 weeks and considered at 30+0 to 33+6 (4 g bolus over 15 minutes then 1 g per hour for up to 24 hours, monitoring for toxicity); no fetal blood sampling before 34+0 weeks; wait at least 60 seconds before clamping the cord of a preterm baby.", source: "nice-ng25", locator: "Recommendations 1.2.1-1.2.5, 1.4.1-1.4.4, 1.7.3-1.7.6, 1.8.1-1.8.5, 1.9.2-1.9.7, 1.10.1-1.10.6, 1.12.2-1.12.10, 1.14.1", review: "unreviewed" },
     { id: "PAED-PREM-020", text: "Antenatal corticosteroids, magnesium sulfate and in-utero transfer; delayed cord clamping and thermal care at birth; continuous positive airway pressure and surfactant for respiratory distress syndrome; caffeine, antibiotics, breast milk and parenteral nutrition; cranial ultrasound, retinopathy and hearing screening; management of necrotising enterocolitis; use of corrected age (usually to about 2 years) and immunisation at chronological age. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

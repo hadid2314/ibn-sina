@@ -67,7 +67,7 @@ export const multiplePregnancy: TopicPage = {
         beginner: "An early scan shows how many babies, placentas and sacs there are. This is easiest to see at about 12 weeks.",
         student: "Lambda (twin peak) sign: placental tissue extends into a thick membrane, indicating dichorionic. T sign: a thin membrane meets one placenta at a right angle, indicating monochorionic. No membrane: monoamniotic. The scan also dates the pregnancy and labels the twins.",
       },
-      claims: ["OB-MP-020"],
+      claims: ["OB-MP-001"],
     },
     {
       id: "load",
@@ -176,32 +176,32 @@ export const multiplePregnancy: TopicPage = {
           student: "Number of fetuses, gestational age, chorionicity and amnionicity (membrane thickness, lambda or T sign, number of placental masses), nuchal translucency for screening, and labelling of each twin. If chorionicity is uncertain, seek a specialist opinion and manage as monochorionic until clarified.",
         },
         node: "scan",
-        claims: ["OB-MP-020"],
+        claims: ["OB-MP-001"],
       },
-      { test: "Full blood count at booking and again in the second and third trimesters", shows: "Anaemia, which is commoner and appears earlier than in a singleton pregnancy.", node: "maternal", claims: ["OB-MP-020"] },
+      { test: "Full blood count at booking and again in the second and third trimesters", shows: "Anaemia, which is commoner and appears earlier than in a singleton pregnancy.", node: "maternal", claims: ["OB-MP-001", "OB-MP-020"] },
     ],
     confirmatory: [
       { test: "Fetal anomaly scan in the second trimester", shows: "Structural anomalies, which are more common, particularly in monozygotic twins.", node: "fetal", claims: ["OB-MP-020"] },
-      { test: "Serial growth scans: dichorionic about every 4 weeks from 20 weeks", shows: "Growth restriction and discordance between twins, with liquor volume and Doppler studies.", node: "fetal", claims: ["OB-MP-020"] },
+      { test: "Serial growth scans: dichorionic about every 4 weeks from 20 weeks", shows: "Growth restriction and discordance between twins, with liquor volume and Doppler studies.", node: "fetal", claims: ["OB-MP-001", "OB-MP-020"] },
       { test: "Blood pressure and urine at every visit; glucose tolerance testing if risk factors", shows: "Pre-eclampsia and gestational diabetes.", node: "maternal", claims: ["OB-MP-020"] },
     ],
     definitive: [
-      { test: "Monochorionic twins: ultrasound every 2 weeks from 16 weeks", shows: "Early TTTS (discordant liquor volumes and bladders), selective growth restriction and, with middle cerebral artery Doppler, twin anaemia polycythaemia sequence. Suspected cases go to a fetal medicine centre.", node: "ttts", claims: ["OB-MP-020"] },
+      { test: "Monochorionic twins: ultrasound every 2 weeks from 16 weeks", shows: "Early TTTS (discordant liquor volumes and bladders), selective growth restriction and, with middle cerebral artery Doppler, twin anaemia polycythaemia sequence. Suspected cases go to a fetal medicine centre.", node: "ttts", claims: ["OB-MP-001", "OB-MP-020"] },
     ],
   },
   management: {
     immediate: [
-      { action: "Suspected TTTS: urgent referral to a tertiary fetal medicine centre; fetoscopic laser ablation of placental anastomoses is the main treatment in the second trimester", claims: ["OB-MP-020"] },
-      { action: "Threatened preterm labour: assess promptly, give antenatal corticosteroids, consider magnesium sulfate for neuroprotection at early gestations, and involve the neonatal team", claims: ["OB-MP-020"] },
+      { action: "Suspected TTTS: urgent referral to a tertiary fetal medicine centre; fetoscopic laser ablation of placental anastomoses is the main treatment in the second trimester", claims: ["OB-MP-001", "OB-MP-020"] },
+      { action: "Threatened preterm labour: assess promptly, give antenatal corticosteroids, consider magnesium sulfate for neuroprotection at early gestations, and involve the neonatal team", claims: ["OB-MP-001", "OB-MP-020"] },
     ],
     firstLine: [
-      { action: "Care from a specialist multidisciplinary team (obstetrician, midwife, sonographer) with more frequent visits, information on the risks and signs of preterm labour, and emotional and practical support", claims: ["OB-MP-020"] },
-      { action: "Iron and folic acid supplementation when needed; low-dose aspirin from 12 weeks if she has additional risk factors for pre-eclampsia (multiple pregnancy counts as one moderate risk factor)", claims: ["OB-MP-020"] },
+      { action: "Care from a specialist multidisciplinary team (obstetrician, midwife, sonographer) with more frequent visits, information on the risks and signs of preterm labour, and emotional and practical support", claims: ["OB-MP-001", "OB-MP-020"] },
+      { action: "Iron and folic acid supplementation when needed; a full blood count at 20 to 24 weeks and again at 28 weeks; low-dose aspirin from 12 weeks until birth if she has 2 or more moderate risk factors for pre-eclampsia (as defined in the hypertension in pregnancy guideline)", claims: ["OB-MP-001", "OB-MP-020"] },
     ],
     definitive: [
-      { action: "Planned birth for uncomplicated pregnancies: DCDA twins at 37 weeks, MCDA twins at 36 weeks after a course of corticosteroids, MCMA twins and triplets earlier", claims: ["OB-MP-020"] },
-      { action: "Mode of birth: vaginal birth is suitable for diamniotic twins when the first twin is cephalic and there are no other complications; caesarean section if the first twin is not cephalic, for MCMA twins and for most triplets", claims: ["OB-MP-020"] },
-      { action: "In labour: continuous electronic monitoring of both twins, intravenous access, an experienced obstetrician present; after the first twin, stabilise the lie of the second and expect birth soon after; active management of the third stage with a uterotonic infusion ready", claims: ["OB-MP-020"] },
+      { action: "Planned birth for uncomplicated pregnancies: DCDA twins from 37+0 weeks, MCDA twins from 36+0 weeks, MCMA twins between 32+0 and 33+6 weeks, and triplets earlier; continuing beyond 37+6 (DCDA) or 36+6 (MCDA) raises the risk of fetal death", claims: ["OB-MP-001"] },
+      { action: "Mode of birth: planned vaginal and planned caesarean birth are both safe choices for uncomplicated twins beyond 32 weeks when the first twin is cephalic and there is no significant size discordance; offer caesarean section if the first twin is not cephalic; MCMA twins and triplets usually by caesarean section", claims: ["OB-MP-001", "OB-MP-020"] },
+      { action: "In labour: continuous electronic monitoring of both twins, intravenous access, an experienced obstetrician present; after the first twin, stabilise the lie of the second and expect birth soon after; active management of the third stage with a uterotonic infusion ready", claims: ["OB-MP-001", "OB-MP-020"] },
     ],
     escalation: [
       { action: "Selective growth restriction, death of one twin or other complex problems: fetal medicine review; in monochorionic twins the survivor needs assessment for anaemia and brain injury", claims: ["OB-MP-020"] },
@@ -314,9 +314,10 @@ export const multiplePregnancy: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng137, S.ukGuidance, S.textbook],
   claims: [
     { id: "OB-MP-010", text: "Zygosity, chorionicity and amnionicity and their relation to the timing of embryo splitting; risk factors for dizygotic twinning; maternal adaptation and complications (hyperemesis, anaemia, pre-eclampsia, gestational diabetes, haemorrhage, thromboembolism); fetal complications (preterm birth, growth restriction, anomalies, cord entanglement, stillbirth); pathophysiology of twin-to-twin transfusion syndrome and the role of placental anastomoses; consequences of single twin death in monochorionic pregnancy. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "OB-MP-020", text: "Determination of chorionicity at the 11 to 14 week scan using the lambda and T signs; specialist multidisciplinary care; additional blood counts and supplementation; aspirin when further pre-eclampsia risk factors are present; scans every 2 weeks from 16 weeks for monochorionic twins and about every 4 weeks from 20 weeks for dichorionic twins; referral and laser ablation for TTTS; corticosteroids and magnesium for preterm birth; planned birth at 37 weeks (DCDA), 36 weeks (MCDA) and earlier for MCMA twins and triplets; mode of birth by presentation of the first twin; intrapartum monitoring and active third stage. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "OB-MP-001", text: "NICE NG137: first-trimester scan (crown-rump length 45 to 84 mm, about 11+2 to 14+1 weeks) to date the pregnancy from the largest baby and determine chorionicity and amnionicity using placental masses, membranes and the lambda or T sign; manage as monochorionic if unclear; care by a nominated specialist multidisciplinary team (at least 8 appointments for DCDA, 11 for MCDA twins); full blood count at 20 to 24 and 28 weeks; monitor monochorionic pregnancies at every scan for feto-fetal transfusion syndrome, growth restriction and TAPS, and refer to a tertiary fetal medicine centre if TTTS is diagnosed; do not use routine pessary, bed rest, cerclage, oral tocolytics or untargeted corticosteroids; aspirin from 12 weeks if 2 or more pre-eclampsia risk factors; planned birth from 37+0 (DCDA), 36+0 (MCDA) and 32+0 to 33+6 (MCMA); vaginal and caesarean birth both safe for uncomplicated twins beyond 32 weeks with a cephalic first twin; offer caesarean if the first twin is not cephalic; offer an epidural for vaginal birth.", source: "nice-ng137", locator: "Recommendations 1.1.1-1.1.13, 1.2.4, 1.3.1-1.3.10, 1.4.24-1.4.34, 1.5.6-1.5.8, 1.6.2, 1.7.1, 1.8.2, 1.9.4-1.9.6, 1.10.1-1.10.4, 1.11.18-1.11.20, 1.12.1-1.12.2", review: "unreviewed" },
+    { id: "OB-MP-020", text: "Scan intervals (DC every 4 weeks from 20 weeks; MC every 2 weeks from 16 weeks), anomaly scan, blood pressure and glucose testing, fetoscopic laser treatment, magnesium sulfate, management of the second twin, triplet timing, single fetal death, and postnatal care. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

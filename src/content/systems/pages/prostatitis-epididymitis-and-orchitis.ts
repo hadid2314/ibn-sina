@@ -179,7 +179,7 @@ export const prostatitisEpididymitisAndOrchitis: TopicPage = {
         node: "scrotal",
         claims: ["MH-PEO-020"],
       },
-      { test: "Urine dipstick and mid-stream urine for culture", shows: "Evidence of urinary infection and the organism and sensitivities to guide treatment.", node: "urine", claims: ["MH-PEO-020"] },
+      { test: "Urine dipstick and mid-stream urine for culture", shows: "Evidence of urinary infection and the organism and sensitivities to guide treatment.", node: "urine", claims: ["MH-PEO-001", "MH-PEO-020"] },
       { test: "First-void urine NAAT for chlamydia and gonorrhoea; urethral smear and gonococcal culture where available", shows: "Sexually acquired infection. Culture gives gonococcal antibiotic sensitivities.", node: "urine", claims: ["MH-PEO-020"] },
     ],
     confirmatory: [
@@ -194,12 +194,12 @@ export const prostatitisEpididymitisAndOrchitis: TopicPage = {
   management: {
     immediate: [
       { action: "If torsion cannot be excluded: urgent urology or surgical referral for scrotal exploration", claims: ["MH-PEO-020"] },
-      { action: "Sepsis, inability to take oral antibiotics, acute retention or suspected abscess: admit for intravenous antibiotics and fluids; relieve retention (suprapubic catheterisation is traditionally preferred in acute prostatitis)", claims: ["MH-PEO-020"] },
+      { action: "Sepsis, inability to take oral antibiotics, acute retention or suspected abscess: admit for intravenous antibiotics and fluids; relieve retention (suprapubic catheterisation is traditionally preferred in acute prostatitis)", claims: ["MH-PEO-001", "MH-PEO-020"] },
     ],
     firstLine: [
       { action: "Epididymo-orchitis, probably sexually acquired: empirical treatment covering gonorrhoea and chlamydia (standard UK teaching is intramuscular ceftriaxone with a course of oral doxycycline), ideally through a sexual health clinic", claims: ["MH-PEO-020"] },
       { action: "Epididymo-orchitis, probably enteric: an oral quinolone such as ofloxacin, after discussing its safety warnings, adjusted to the urine culture", claims: ["MH-PEO-020"] },
-      { action: "Acute bacterial prostatitis: an antibiotic that penetrates the prostate (a quinolone, or trimethoprim if a quinolone is unsuitable) for a prolonged course of at least two weeks, with review", claims: ["MH-PEO-020"] },
+      { action: "Acute bacterial prostatitis: midstream urine for culture first, then oral ciprofloxacin or ofloxacin (trimethoprim with specialist advice if a fluoroquinolone is unsuitable) for 14 days, then review and stop or continue for a further 14 days; paracetamol with or without a weak opioid, or ibuprofen, for pain", claims: ["MH-PEO-001"] },
       { action: "Analgesia, scrotal support and rest; mumps orchitis is managed supportively", claims: ["MH-PEO-020"] },
     ],
     definitive: [
@@ -319,9 +319,10 @@ export const prostatitisEpididymitisAndOrchitis: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng110, S.ukGuidance, S.textbook],
   claims: [
     { id: "MH-PEO-010", text: "Anatomy of the epididymis, vas, ejaculatory and prostatic ducts; retrograde spread of urethral and urinary organisms; the usual organisms by sexual and urological history; mumps orchitis; clinical features of epididymo-orchitis, acute bacterial prostatitis and chronic pelvic pain syndrome; features distinguishing torsion; complications including abscess, sepsis, retention, atrophy and subfertility; and current ideas on the cause of chronic prostatitis. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "MH-PEO-020", text: "Urgent exploration when torsion cannot be excluded; urine dipstick, culture and NAATs for chlamydia and gonorrhoea; ultrasound for atypical or non-resolving cases; empirical antibiotics by likely organism (ceftriaxone with doxycycline for sexually acquired infection, a quinolone for enteric infection); a prolonged course of at least two weeks of a prostate-penetrating antibiotic for acute prostatitis; admission criteria and relief of retention; partner notification; review, drainage of abscesses and urological follow-up; multimodal management of chronic pelvic pain syndrome. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "MH-PEO-001", text: "NICE NG110 (acute prostatitis, adults): offer an antibiotic after sending a midstream urine for culture; first choice oral ciprofloxacin 500 mg or ofloxacin 200 mg twice a day for 14 days then review (MHRA fluoroquinolone restrictions apply), trimethoprim 200 mg twice a day with specialist advice if a fluoroquinolone is not appropriate; review after 14 days and stop or continue for a further 14 days; oral first line, review intravenous antibiotics by 48 hours; analgesia and fluids; refer to hospital with sepsis, acute urinary retention or suspected prostatic abscess.", source: "nice-ng110", locator: "Recommendations 1.1.1-1.1.7, 1.2.1-1.2.2, 1.3.1-1.3.4, table 1", review: "unreviewed" },
+    { id: "MH-PEO-020", text: "Epididymo-orchitis (exclusion of torsion, NAAT testing, empirical regimens for sexually acquired and enteric infection, ultrasound, partner notification), prostate imaging and follow-up urology assessment. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
