@@ -175,7 +175,7 @@ export const pallorOfTheSkinAndConjunctiva: TopicPage = {
         node: "clammy",
         claims: ["HAP-PAL-020"],
       },
-      { test: "Full blood count with MCV and blood film", shows: "Anaemia and its type; other cytopenias or blasts.", node: "tests", claims: ["HAP-PAL-020"] },
+      { test: "Full blood count with MCV and blood film", shows: "Anaemia and its type; other cytopenias or blasts.", node: "tests", claims: ["HAP-PAL-001", "HAP-PAL-020"] },
     ],
     confirmatory: [
       { test: "Ferritin, B12, folate, reticulocytes, haemolysis screen as guided by the FBC", shows: "Cause of anaemia.", node: "anaemia", claims: ["HAP-PAL-020"] },
@@ -188,7 +188,7 @@ export const pallorOfTheSkinAndConjunctiva: TopicPage = {
   management: {
     immediate: [
       { action: "Sudden pallor with sweating or collapse: ABCDE assessment, capillary glucose, look for bleeding and sepsis; treat hypoglycaemia at once", claims: ["HAP-PAL-020"] },
-      { action: "Pale child with bruising, petechiae, bone pain, nodes or hepatosplenomegaly: same-day FBC and urgent paediatric referral", claims: ["HAP-PAL-020"] },
+      { action: "Pale child with bruising, petechiae, bone pain, nodes or hepatosplenomegaly: same-day FBC and urgent paediatric referral", claims: ["HAP-PAL-001", "HAP-PAL-020"] },
     ],
     firstLine: [
       { action: "Gradual pallor: confirm anaemia with an FBC and investigate its cause before treating", claims: ["HAP-PAL-020"] },
@@ -198,7 +198,7 @@ export const pallorOfTheSkinAndConjunctiva: TopicPage = {
       { action: "Treat the cause: replace haematinics, control bleeding, thyroid hormone replacement, specialist care for CKD or pituitary disease", claims: ["HAP-PAL-020"] },
     ],
     escalation: [
-      { action: "Shock: resuscitate and escalate; abnormal film or pancytopenia: same-day haematology; unexplained iron deficiency in adults: gastrointestinal referral", claims: ["HAP-PAL-020"] },
+      { action: "Shock: resuscitate and escalate; abnormal film or pancytopenia: same-day haematology; unexplained iron deficiency in adults: gastrointestinal referral", claims: ["HAP-PAL-001", "HAP-PAL-020"] },
     ],
   },
   reasoning: [
@@ -308,9 +308,10 @@ export const pallorOfTheSkinAndConjunctiva: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng12, S.ukGuidance, S.textbook],
   claims: [
     { id: "HAP-PAL-010", text: "Determinants of skin and mucosal colour, anaemia and sympathetic vasoconstriction as causes of pallor, hypoglycaemia and vasovagal physiology, pallor in hypothyroidism, hypopituitarism and CKD, conjunctival and palmar signs and their limited accuracy, cow's milk and iron deficiency in toddlers, and pallor with cytopenias in childhood leukaemia. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "HAP-PAL-001", text: "NICE NG12 (read 2026-12-19): pallor is one of the features prompting a very urgent full blood count for leukaemia (consider in adults; offer in children and young people, alongside persistent fatigue, unexplained fever or infection, generalised lymphadenopathy, persistent bone pain, bruising or bleeding); children with unexplained petechiae or hepatosplenomegaly need immediate specialist assessment. FIT guides colorectal referral in adults with iron-deficiency anaemia, and at 60 and over with anaemia even without iron deficiency.", source: "nice-ng12", locator: "Recommendations 1.10.1 to 1.10.3, 1.3.1", review: "unreviewed" },
     { id: "HAP-PAL-020", text: "ABCDE assessment and capillary glucose in sudden pallor, FBC with film to confirm anaemia and haematinic and haemolysis tests to find its cause, thyroid and renal function, same-day FBC and urgent paediatric referral for a pale child with bruising, petechiae, bone pain, nodes or hepatosplenomegaly, oral iron with reduced cow's milk in toddlers, treatment of the cause, and escalation for shock, abnormal film or unexplained adult iron deficiency. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

@@ -203,7 +203,7 @@ export const nightSweats: TopicPage = {
       { action: "Suspected infectious pulmonary TB: isolate in hospital, use appropriate respiratory precautions and notify public health", claims: ["INP-NSW-020"] },
     ],
     firstLine: [
-      { action: "Red flags such as unexplained lymphadenopathy, splenomegaly or abnormal blood film: urgent suspected cancer referral according to local pathways", claims: ["INP-NSW-020"] },
+      { action: "Red flags such as unexplained lymphadenopathy, splenomegaly or abnormal blood film: urgent suspected cancer referral according to local pathways", claims: ["INP-NSW-001", "INP-NSW-020"] },
       { action: "Benign cause identified: adjust bedroom temperature and bedding, review drugs, reduce alcohol, treat reflux or sleep apnoea", claims: ["INP-NSW-020"] },
     ],
     definitive: [
@@ -320,9 +320,10 @@ export const nightSweats: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng12, S.ukGuidance, S.textbook],
   claims: [
     { id: "INP-NSW-010", text: "Hypothalamic control of sweating via sympathetic cholinergic fibres; cytokine-driven fever and defervescence sweating; TB, HIV and endocarditis; lymphoma B symptoms and other cancers; menopausal narrowing of the thermoneutral zone and KNDy neurones; hyperthyroidism, nocturnal hypoglycaemia and rare endocrine causes; drugs, alcohol, anxiety, reflux and sleep apnoea; examination findings; consequences of delayed diagnosis; predictive value of isolated night sweats. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "INP-NSW-001", text: "NICE NG12 (read 2026-12-19): consider a suspected cancer pathway referral for non-Hodgkin or Hodgkin lymphoma in adults with unexplained lymphadenopathy (or splenomegaly), taking account of associated fever, night sweats, breathlessness, pruritus or weight loss; very urgent referral within 48 hours in children and young people; consider a very urgent FBC for leukaemia with unexplained fever, fatigue, infection, bruising, bleeding or hepatosplenomegaly.", source: "nice-ng12", locator: "Recommendations 1.10.1, 1.10.6 to 1.10.8", review: "unreviewed" },
     { id: "INP-NSW-020", text: "Focused history and examination; FBC and film, ESR or CRP, renal and liver function, LDH, thyroid function and glucose; HIV test and chest radiograph; sputum for acid-fast bacilli, culture and molecular testing; interferon-gamma release assay; blood cultures and echocardiography for endocarditis; node excision or core biopsy with CT staging; hospital assessment for sepsis; isolation and notification for infectious TB; urgent suspected cancer referral; simple measures and drug review for benign causes; cause-specific treatment; HRT and non-hormonal options for vasomotor symptoms; specialist referral. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

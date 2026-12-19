@@ -183,7 +183,7 @@ export const abdominalDistension: TopicPage = {
     confirmatory: [
       { test: "Abdominal ultrasound", shows: "Free fluid, liver texture and portal flow, organ size, pelvic masses. Guides a tap.", node: "ascites", claims: ["GIP-AD-020"] },
       { test: "Diagnostic ascitic tap", shows: "SAAG, neutrophil count, culture, protein and cytology.", node: "tap", claims: ["GIP-AD-020"] },
-      { test: "CA125 and pelvic ultrasound in women with persistent bloating", shows: "Screens for ovarian cancer.", node: "mass", claims: ["GIP-AD-020"] },
+      { test: "CA125 and pelvic ultrasound in women with persistent bloating", shows: "Screens for ovarian cancer.", node: "mass", claims: ["GIP-AD-001", "GIP-AD-020"] },
     ],
     definitive: [
       { test: "CT abdomen and pelvis", shows: "Level and cause of obstruction, peritoneal deposits, masses.", node: "obstruction", claims: ["GIP-AD-020"] },
@@ -203,7 +203,7 @@ export const abdominalDistension: TopicPage = {
       { action: "Treat the cause: surgery for strangulation or an obstructing tumour; oncology or gynaecology referral for malignancy", claims: ["GIP-AD-020"] },
     ],
     escalation: [
-      { action: "Refractory ascites or decompensated cirrhosis: hepatology referral (TIPS or transplant assessment); suspected cancer: urgent suspected-cancer pathway", claims: ["GIP-AD-020"] },
+      { action: "Refractory ascites or decompensated cirrhosis: hepatology referral (TIPS or transplant assessment); suspected cancer: urgent suspected-cancer pathway", claims: ["GIP-AD-001", "GIP-AD-020"] },
     ],
   },
   reasoning: [
@@ -313,9 +313,10 @@ export const abdominalDistension: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng12, S.ukGuidance, S.textbook],
   claims: [
     { id: "GIP-AD-010", text: "Causes of abdominal distension (fat, fluid, flatus, faeces, fetus, mass), the pathophysiology of ascites in portal hypertension, SAAG interpretation, bowel obstruction and strangulation, spontaneous bacterial peritonitis, examination for shifting dullness, and functional bloating with abdominophrenic dyssynergia. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "GIP-AD-001", text: "NICE NG12 (read 2026-12-19): ascites or a pelvic or abdominal mass not obviously fibroids needs a suspected cancer pathway referral to gynaecological oncology; in women (and trans men or non-binary people with female reproductive organs), especially at 50 and over, persistent or frequent abdominal distension (bloating), early satiety or appetite loss, pelvic or abdominal pain, or urinary urgency or frequency, particularly more than 12 times a month, should prompt primary care tests (CA125, then ultrasound if raised).", source: "nice-ng12", locator: "Recommendations 1.5.1 to 1.5.3, 1.5.6 to 1.5.9", review: "unreviewed" },
     { id: "GIP-AD-020", text: "Pregnancy test first; bloods including liver tests, albumin and lactate; ultrasound; diagnostic paracentesis with SAAG, neutrophil count, culture and cytology; CA125 and pelvic ultrasound for persistent bloating in women; CT for obstruction or malignancy; resuscitation and decompression of obstruction; prompt antibiotics for SBP; salt restriction and spironolactone-based diuretics; large-volume paracentesis with albumin; hepatology and urgent suspected-cancer referral. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

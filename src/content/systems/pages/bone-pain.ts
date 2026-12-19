@@ -180,12 +180,12 @@ export const bonePain: TopicPage = {
           student: "The calcium, phosphate and ALP pattern separates myeloma, metastases, Paget's disease and osteomalacia; CRP and white cells point to infection.",
         },
         node: "bloods",
-        claims: ["MSP-BNP-020"],
+        claims: ["MSP-BNP-001", "MSP-BNP-020"],
       },
       { test: "Plain radiograph of the painful bone (two views)", shows: "Fracture, lytic or sclerotic lesion, periosteal reaction, Paget's changes.", node: "xray", claims: ["MSP-BNP-020"] },
     ],
     confirmatory: [
-      { test: "Myeloma screen: serum protein electrophoresis, serum free light chains and urine Bence Jones protein", shows: "Monoclonal protein or light chains.", node: "tumour", claims: ["MSP-BNP-020"] },
+      { test: "Myeloma screen: serum protein electrophoresis, serum free light chains and urine Bence Jones protein", shows: "Monoclonal protein or light chains.", node: "tumour", claims: ["MSP-BNP-001", "MSP-BNP-020"] },
       { test: "Vitamin D and PTH; PSA and other tests for a primary cancer as indicated", shows: "Osteomalacia or hyperparathyroidism; source of metastases.", node: "metab", claims: ["MSP-BNP-020"] },
       { test: "MRI of the affected area; blood cultures in suspected osteomyelitis", shows: "Marrow oedema, abscess, tumour extent or cord compression; organism.", node: "infect", claims: ["MSP-BNP-020"] },
     ],
@@ -208,7 +208,7 @@ export const bonePain: TopicPage = {
       { action: "Myeloma: haematology-led treatment; primary bone tumours: sarcoma centre treatment", claims: ["MSP-BNP-020"] },
     ],
     escalation: [
-      { action: "Urgent referral for suspected myeloma, primary bone sarcoma or metastatic disease; orthopaedics for fractures; critical care for severe hypercalcaemia or sepsis", claims: ["MSP-BNP-020"] },
+      { action: "Urgent referral for suspected myeloma, primary bone sarcoma or metastatic disease; orthopaedics for fractures; critical care for severe hypercalcaemia or sepsis", claims: ["MSP-BNP-001", "MSP-BNP-020"] },
     ],
   },
   reasoning: [
@@ -318,9 +318,10 @@ export const bonePain: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng12, S.ukGuidance, S.textbook],
   claims: [
     { id: "MSP-BNP-010", text: "Innervation of bone and mechanisms of bone pain; types of fracture; lytic and sclerotic metastases, myeloma and primary bone tumours; osteomalacia and Paget's disease; osteomyelitis and bone infarction; pathological fracture, hypercalcaemia and cord compression; mechanisms of cancer bone pain. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "MSP-BNP-001", text: "NICE NG12 (read 2026-12-19): at 60 and over with persistent bone pain, especially back pain, or an unexplained fracture, offer FBC, calcium, plasma viscosity or ESR, serum protein electrophoresis and serum free light chains (urine Bence Jones if free light chains unavailable), and refer on a suspected cancer pathway if results suggest myeloma. Consider suspected cancer referral in adults (very urgent within 48 hours in children and young people) if an X-ray suggests bone sarcoma; consider a very urgent X-ray in children and young people with unexplained bone pain or swelling. Persistent or unexplained bone pain in children prompts a very urgent FBC for leukaemia.", source: "nice-ng12", locator: "Recommendations 1.10.3 to 1.10.5, 1.11.1 to 1.11.3", review: "unreviewed" },
     { id: "MSP-BNP-020", text: "Calcium, phosphate and ALP patterns; full blood count, CRP, ESR and renal function; radiograph findings; myeloma screen; vitamin D, PTH and PSA; MRI and blood cultures; biopsy at a specialist centre and staging; analgesia and immobilisation; IV fluids then bisphosphonate for hypercalcaemia; metastatic cord compression pathway; antibiotics and debridement for osteomyelitis; vitamin D replacement; bisphosphonates for Paget's; radiotherapy, bone-targeted agents and fixation for metastases; specialist referral. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

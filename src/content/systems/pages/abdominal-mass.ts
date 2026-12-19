@@ -178,7 +178,7 @@ export const abdominalMass: TopicPage = {
         node: "neoplasm",
         claims: ["GIP-AM-020"],
       },
-      { test: "Abdominal and pelvic ultrasound", shows: "Organ of origin, solid or cystic, aortic diameter, hydronephrosis.", node: "imaging", claims: ["GIP-AM-020"] },
+      { test: "Abdominal and pelvic ultrasound", shows: "Organ of origin, solid or cystic, aortic diameter, hydronephrosis.", node: "imaging", claims: ["GIP-AM-001", "GIP-AM-020"] },
     ],
     confirmatory: [
       { test: "CT abdomen and pelvis (CT chest for staging)", shows: "Defines the mass, retroperitoneum and spread.", node: "imaging", claims: ["GIP-AM-020"] },
@@ -193,7 +193,7 @@ export const abdominalMass: TopicPage = {
       { action: "Pulsatile mass with pain or shock: call the vascular team at once, large-bore access, crossmatch, cautious fluid resuscitation; do not delay theatre for imaging if unstable", claims: ["GIP-AM-020"] },
     ],
     firstLine: [
-      { action: "Suspected cancer: refer on the urgent suspected-cancer pathway for the relevant organ", claims: ["GIP-AM-020"] },
+      { action: "Suspected cancer: refer on the urgent suspected-cancer pathway for the relevant organ", claims: ["GIP-AM-001", "GIP-AM-020"] },
       { action: "Inflammatory mass or abscess: antibiotics, analgesia, and drainage if a collection is confirmed", claims: ["GIP-AM-020"] },
     ],
     definitive: [
@@ -309,9 +309,10 @@ export const abdominalMass: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng12, S.ukGuidance, S.textbook],
   claims: [
     { id: "GIP-AM-010", text: "Regional anatomy of abdominal masses; distinguishing liver, spleen, kidney, pelvic masses and aortic aneurysm on examination; neoplastic, inflammatory, organomegaly and vascular causes; complications of tumours and aneurysm rupture; accuracy of examination. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "GIP-AM-001", text: "NICE NG12 (read 2026-12-19): refer to a gynaecological cancer service on a suspected cancer pathway if examination finds ascites or a pelvic or abdominal mass not obviously fibroids; consider suspected cancer referral for an upper abdominal mass consistent with stomach cancer; offer FIT to guide colorectal referral in adults with an abdominal mass (refer if at least 10 micrograms haemoglobin per gram); consider an urgent ultrasound for an unexplained enlarging lump (soft tissue sarcoma).", source: "nice-ng12", locator: "Recommendations 1.5.1, 1.2.6, 1.3.1, 1.3.2, 1.11.4", review: "unreviewed" },
     { id: "GIP-AM-020", text: "Blood tests including FBC, ferritin and pregnancy test; ultrasound first, CT for staging, tissue by endoscopy or biopsy; tumour markers supportive only; ruptured aneurysm managed with immediate vascular referral, crossmatch, cautious resuscitation and theatre without delay; urgent suspected-cancer referral; drainage and antibiotics for abscess; aneurysm surveillance or repair by size. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
