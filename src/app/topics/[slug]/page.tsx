@@ -4,6 +4,10 @@ import { notFound, redirect } from "next/navigation";
 import { allEntries, conditionsIn, contentMapEdition, entrySystems, getMlaEntry, getSystem, hrefFor, mlaName, presentationsIn } from "@/content/mla";
 import SiteHeader, { SiteFoot } from "@/components/explorer/SiteHeader";
 import Icon from "@/components/explorer/Icon";
+import TopicView from "@/components/explorer/TopicView";
+import { causesOf, topicPages, validateTopic } from "@/content/gastro/topics";
+import CausesList from "@/components/explorer/CausesList";
+import { shortNames } from "@/content/systems/names";
 
 export const instant = false;
 
@@ -33,6 +37,30 @@ export default async function Page({ params }: PageProps<"/topics/[slug]">) {
   const prev = i > 0 ? siblings[i - 1] : undefined;
   const next = i < siblings.length - 1 ? siblings[i + 1] : undefined;
   const isCondition = entry.kind === "condition";
+  const topic = topicPages[entry.slug];
+
+  if (topic && validateTopic(topic).length === 0) {
+    const asEntry = { slug: entry.slug, title: entry.title, short: shortNames[entry.slug], kind: entry.kind, region: "whole-gut" as const, icon: home.icon, hook: "" };
+    return (
+      <div className="ex">
+        <a href="#main" className="skip">
+          Skip to the content
+        </a>
+        <SiteHeader current="systems" />
+        <TopicView topic={topic} entry={asEntry} place={{ systemLabel: home.short, systemHref: `/systems/${home.slug}`, tag: home.short }} />
+        {!isCondition && (
+          <CausesList
+            causes={causesOf(entry.slug)
+              .map((c) => ({ c, e: getMlaEntry(c.slug) }))
+              .filter((x) => x.e)
+              .map(({ c, e }) => ({ slug: c.slug, name: mlaName(e!), href: hrefFor(e!), via: c.via, study: !!topicPages[c.slug] }))
+              .sort((a, b) => a.name.localeCompare(b.name))}
+          />
+        )}
+        <SiteFoot />
+      </div>
+    );
+  }
 
   return (
     <div className="ex">

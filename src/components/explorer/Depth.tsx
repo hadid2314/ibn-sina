@@ -49,7 +49,7 @@ export function DepthField() {
 }
 
 /** A cluster of glass bubbles around one icon. Decorative. */
-export function BubbleStage({ icon, size = "lg" }: { icon: IconName; size?: "lg" | "md" }) {
+export function BubbleStage({ icon, size = "lg" }: { icon: IconName; size?: "lg" | "md" | "sm" }) {
   return (
     <div className={`bubble-stage ${size}`} aria-hidden="true">
       <span className="orb o1" />
@@ -57,7 +57,7 @@ export function BubbleStage({ icon, size = "lg" }: { icon: IconName; size?: "lg"
       <span className="orb o3" />
       <span className="orb o4" />
       <span className="orb core">
-        <Icon name={icon} size={size === "lg" ? 96 : 64} />
+        <Icon name={icon} size={size === "lg" ? 96 : size === "md" ? 64 : 40} />
       </span>
     </div>
   );

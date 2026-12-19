@@ -12,7 +12,7 @@ test.describe("landing page", () => {
     page.on("pageerror", (e) => errors.push(e.message));
     await page.goto("/");
     await expect(page).toHaveTitle(/The Foundations of Pathophysiology/);
-    await expect(page.getByRole("heading", { level: 1, name: /Know the why\.\s*Master the what\./ })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: /Know the what\.\s*Master the why\./ })).toBeVisible();
     await expect(page.getByText("Reading is free, with no account.")).toBeVisible();
     await expect(page.getByText("When the screens go dark")).toHaveCount(0);
     await expect(page.getByText(/Illustrative, not to scale/)).toHaveCount(0);

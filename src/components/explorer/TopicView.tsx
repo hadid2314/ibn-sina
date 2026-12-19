@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { useState, useSyncExternalStore } from "react";
 import type { CatalogueEntry, Finding, Level, MechanismNode, TopicPage } from "@/content/gastro/types";
-import { displayName, getEntry, regionLabel } from "@/content/gastro/catalogue";
+import { displayName, regionLabel } from "@/content/gastro/catalogue";
+import { getMlaEntry, hrefFor, mlaName } from "@/content/mla";
 import { useLevel, useProgress } from "@/lib/useLocal";
 import { ragLabel } from "@/lib/progress";
 import Icon from "./Icon";
@@ -116,7 +117,10 @@ function WhyInline({ nodes, id, onMap }: { nodes: MechanismNode[]; id: string; o
 
 const shownCount: Record<Level, number> = { beginner: 4, student: 8, advanced: 8 };
 
-export default function TopicView({ topic, entry }: { topic: TopicPage; entry: CatalogueEntry }) {
+/** Where the page sits: its system for the breadcrumb and the tag beside "Condition". Gastro pages default to their region. */
+export type TopicPlace = { systemLabel: string; systemHref: string; tag: string };
+
+export default function TopicView({ topic, entry, place }: { topic: TopicPage; entry: CatalogueEntry; place?: TopicPlace }) {
   const [level, setLevel] = useLevel();
   const [tab, setTab] = useTab();
   const [focus, setFocus] = useState<{ id?: string; nonce: number }>({ nonce: 0 });
@@ -200,10 +204,10 @@ export default function TopicView({ topic, entry }: { topic: TopicPage; entry: C
                 {f.presents && f.presents.length > 0 && (
                   <span className="pres-also">
                     {f.presents.map((s) => {
-                      const e = getEntry(s);
+                      const e = getMlaEntry(s);
                       return e ? (
-                        <Link key={s} href={`/gastro/${s}`} className="pres-pill" aria-label={`Presentation page: ${displayName(e)}`}>
-                          {displayName(e)}
+                        <Link key={s} href={hrefFor(e)} className="pres-pill" aria-label={`Presentation page: ${mlaName(e)}`}>
+                          {mlaName(e)}
                         </Link>
                       ) : null;
                     })}
@@ -229,7 +233,7 @@ export default function TopicView({ topic, entry }: { topic: TopicPage; entry: C
         <nav className="crumbs" aria-label="Breadcrumb">
           <Link href="/systems">All systems</Link>
           <span aria-hidden="true">/</span>
-          <Link href="/systems/gi">Gastroenterology</Link>
+          <Link href={place?.systemHref ?? "/systems/gi"}>{place?.systemLabel ?? "Gastroenterology"}</Link>
           <span aria-hidden="true">/</span>
           <span>{entry.kind === "condition" ? "Conditions" : "Presentations"}</span>
         </nav>
@@ -240,7 +244,7 @@ export default function TopicView({ topic, entry }: { topic: TopicPage; entry: C
           <div className="head-text">
             <div className="kind">
               <span className={`tag${entry.kind === "presentation" ? " pres" : ""}`}>{entry.kind === "condition" ? "Condition" : "Presentation"}</span>
-              <span className="tag outline">{regionLabel(entry.region)}</span>
+              <span className="tag outline">{place?.tag ?? regionLabel(entry.region)}</span>
               {record ? (
                 <span className={`rag ${record.rag}`} title="Your last rating">
                   {ragLabel[record.rag]}

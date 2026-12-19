@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRef, useState } from "react";
 import type { ErrorType, OpenQuestion, SbaQuestion, TopicPage } from "@/content/gastro/types";
 import { getEntry, displayName } from "@/content/gastro/catalogue";
-import { studySlugs } from "@/content/gastro/topics";
+import { studySlugs } from "@/content/gastro/topics/slugs";
 import {
   loadProgress,
   nextTopic,
