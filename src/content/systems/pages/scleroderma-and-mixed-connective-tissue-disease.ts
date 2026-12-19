@@ -166,11 +166,11 @@ export const sclerodermaAndMixedConnectiveTissueDisease: TopicPage = {
         node: "antibody",
         claims: ["MSK-SSC-020"],
       },
-      { test: "Nailfold capillaroscopy", shows: "Dilated, distorted capillaries and dropout distinguish secondary from primary Raynaud.", node: "vessel", claims: ["MSK-SSC-020"] },
+      { test: "Nailfold capillaroscopy", shows: "Dilated, distorted capillaries and dropout distinguish secondary from primary Raynaud.", node: "vessel", claims: ["MSK-SSC-002"] },
     ],
     confirmatory: [
-      { test: "Pulmonary function tests with gas transfer and high-resolution CT chest", shows: "Restrictive pattern and reduced gas transfer in ILD; HRCT shows fibrosis. An isolated fall in gas transfer suggests pulmonary hypertension.", node: "lung", claims: ["MSK-SSC-020"] },
-      { test: "Echocardiography and NT-proBNP", shows: "Screens for pulmonary hypertension; right heart catheterisation confirms it.", node: "lung", claims: ["MSK-SSC-020"] },
+      { test: "Pulmonary function tests with gas transfer and high-resolution CT chest", shows: "Restrictive pattern and reduced gas transfer in ILD; HRCT shows fibrosis. An isolated fall in gas transfer suggests pulmonary hypertension.", node: "lung", claims: ["MSK-SSC-002", "MSK-SSC-020"] },
+      { test: "Echocardiography and NT-proBNP", shows: "Screens for pulmonary hypertension; right heart catheterisation confirms it.", node: "lung", claims: ["MSK-SSC-002"] },
     ],
     definitive: [
       { test: "Upper gastrointestinal endoscopy or oesophageal studies when indicated", shows: "Reflux oesophagitis, strictures, Barrett oesophagus or dysmotility.", node: "gut", claims: ["MSK-SSC-020"] },
@@ -178,19 +178,19 @@ export const sclerodermaAndMixedConnectiveTissueDisease: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Scleroderma renal crisis: admit, start an ACE inhibitor and titrate up even if creatinine rises; dialysis if needed", claims: ["MSK-SSC-020"] },
-      { action: "Critical digital ischaemia: urgent specialist review for intravenous prostanoid therapy", claims: ["MSK-SSC-020"] },
+      { action: "Scleroderma renal crisis: admit, start an ACE inhibitor and titrate up even if creatinine rises; dialysis if needed", claims: ["MSK-SSC-002", "MSK-SSC-020"] },
+      { action: "Critical digital ischaemia: urgent specialist review for intravenous prostanoid therapy", claims: ["MSK-SSC-002", "MSK-SSC-020"] },
     ],
     firstLine: [
-      { action: "Raynaud: keep warm, stop smoking, a dihydropyridine calcium-channel blocker such as nifedipine", claims: ["MSK-SSC-001", "MSK-SSC-020"] },
-      { action: "Reflux: proton pump inhibitor and lifestyle measures; prokinetics for dysmotility", claims: ["MSK-SSC-020"] },
+      { action: "Raynaud: keep warm, stop smoking, a dihydropyridine calcium-channel blocker such as nifedipine", claims: ["MSK-SSC-001", "MSK-SSC-002"] },
+      { action: "Reflux: proton pump inhibitor and lifestyle measures; prokinetics for dysmotility", claims: ["MSK-SSC-002"] },
     ],
     definitive: [
-      { action: "Skin and lung disease: immunosuppression such as mycophenolate (or cyclophosphamide); antifibrotic therapy for progressive lung fibrosis under specialist care", claims: ["MSK-SSC-020"] },
-      { action: "Avoid high-dose corticosteroids where possible because they can precipitate renal crisis; regular screening with lung function, echocardiography, blood pressure and urine", claims: ["MSK-SSC-020"] },
+      { action: "Skin and lung disease: immunosuppression such as mycophenolate (or cyclophosphamide); antifibrotic therapy for progressive lung fibrosis under specialist care", claims: ["MSK-SSC-002", "MSK-SSC-020"] },
+      { action: "Avoid high-dose corticosteroids where possible because they can precipitate renal crisis; regular screening with lung function, echocardiography, blood pressure and urine", claims: ["MSK-SSC-002", "MSK-SSC-020"] },
     ],
     escalation: [
-      { action: "Pulmonary arterial hypertension: specialist centre treatment with endothelin receptor antagonists, phosphodiesterase-5 inhibitors or prostanoids; autologous stem cell transplantation for selected rapidly progressive diffuse disease; lung transplant in end-stage disease", claims: ["MSK-SSC-020"] },
+      { action: "Pulmonary arterial hypertension: specialist centre treatment with endothelin receptor antagonists, phosphodiesterase-5 inhibitors or prostanoids; autologous stem cell transplantation for selected rapidly progressive diffuse disease; lung transplant in end-stage disease", claims: ["MSK-SSC-002", "MSK-SSC-020"] },
     ],
   },
   reasoning: [
@@ -299,10 +299,11 @@ export const sclerodermaAndMixedConnectiveTissueDisease: TopicPage = {
       },
     ],
   },
-  sources: [S.cksRaynaud, S.ukGuidance, S.textbook],
+  sources: [S.bsrSsc2024, S.cksRaynaud, S.ukGuidance, S.textbook],
   claims: [
     { id: "MSK-SSC-010", text: "Pathogenesis of systemic sclerosis (vasculopathy, autoimmunity, fibroblast activation, TGF-beta); limited and diffuse subsets and CREST features; antibody associations (anti-centromere with limited disease and pulmonary arterial hypertension, anti-Scl-70 with diffuse disease and ILD, anti-RNA polymerase III with renal crisis, anti-U1 RNP with MCTD); oesophageal and small bowel dysmotility; renal crisis mechanism and steroid precipitation; morphoea; natural history of skin thickening. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
     { id: "MSK-SSC-001", text: "Raynaud phenomenon is cold- or stress-induced episodic vasospasm of the digits with clearly demarcated blanching (needed for the diagnosis), then cyanosis and/or erythema. Primary in 80 to 90%; secondary (10 to 20%) to connective tissue disease (particularly systemic sclerosis), obstructive vascular disease, drugs or vibration, more likely with onset over 30 or painful, asymmetrical episodes, and can cause ulceration, necrosis and gangrene. Examine digits, skin, nails (including nailfold capillaries), pulses and blood pressure in both arms; bloods: full blood count, inflammatory markers, thyroid function and ANA. Admit or refer urgently for critical ischaemia, severe ulceration or infection, or suspected occlusive vascular disease; refer to rheumatology for suspected secondary disease or frequent severe episodes; paediatric referral at 12 years or under. Lifestyle: avoid cold and triggers, keep warm, stop smoking, manage stress; oral nifedipine first line if bothersome symptoms persist.", source: "nice-cks-raynauds-phenomenon", locator: "CKS Raynaud's phenomenon: Summary", review: "unreviewed" },
+    { id: "MSK-SSC-002", text: "BSR 2024 systemic sclerosis (executive summary): use classification criteria, skin and autoantibody subsets to stratify risk, and nailfold capillaroscopy at first assessment. Consider mycophenolate (or methotrexate) for early diffuse skin disease, with specialist-centre assessment. Screen everyone for ILD with baseline HRCT and lung function (repeat lung function every 3 to 6 months in the first years); mycophenolate first line for SSc-ILD, nintedanib for progressive fibrosis. Screen annually for pulmonary arterial hypertension (lung function, echocardiography, NT-proBNP, DETECT tool) and for primary heart involvement (ECG, echo, troponin, NT-proBNP); PAH is confirmed by right heart catheterisation and treated through a designated pulmonary hypertension centre (PDE5 inhibitors, endothelin receptor antagonists, prostanoids, selexipag, riociguat; never riociguat with a PDE5 inhibitor; no warfarin). New digital necrosis or critical ischaemia is an emergency (assess within 48 hours); sildenafil or tadalafil first line for digital ulcers, IV prostanoids considered. For Raynaud consider calcium channel blockers, then PDE5 inhibitors or IV prostanoids. Reflux: PPI or H2 blocker, prokinetics. Renal crisis: start or continue an ACE inhibitor and titrate to maximum, add other antihypertensives as needed; minimise glucocorticoids in adults because of renal crisis risk.", source: "bsr-ssc-2024", locator: "Executive summary, sections I to III", review: "unreviewed" },
     { id: "MSK-SSC-020", text: "ANA and specific antibodies, renal function, urine and blood pressure; nailfold capillaroscopy; lung function with gas transfer, HRCT and echocardiography for screening; right heart catheterisation to confirm pulmonary hypertension; ACE inhibitor for renal crisis; calcium-channel blocker for Raynaud and prostanoids for critical ischaemia; proton pump inhibitor for reflux; mycophenolate or cyclophosphamide for skin and lung, antifibrotics for progressive fibrosis; avoid high-dose steroids; specialist pulmonary hypertension therapy; stem cell transplantation in selected cases. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

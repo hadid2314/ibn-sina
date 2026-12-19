@@ -165,7 +165,7 @@ export const pulmonaryHypertension: TopicPage = {
       { test: "Autoantibodies, HIV test, liver function, thyroid function", shows: "Conditions associated with PAH.", node: "cause", claims: ["CV-PH-020"] },
     ],
     definitive: [
-      { test: "Right heart catheterisation in a specialist centre", shows: "Confirms the pressure, measures wedge pressure and resistance to separate pre-capillary from post-capillary PH, and allows vasoreactivity testing in selected PAH.", node: "pressure", claims: ["CV-PH-020"] },
+      { test: "Right heart catheterisation in a specialist centre", shows: "Confirms the pressure, measures wedge pressure and resistance to separate pre-capillary from post-capillary PH, and allows vasoreactivity testing in selected PAH.", node: "pressure", claims: ["CV-PH-001", "CV-PH-020"] },
     ],
   },
   management: {
@@ -175,10 +175,10 @@ export const pulmonaryHypertension: TopicPage = {
     firstLine: [
       { action: "Treat the underlying cause: optimise left heart failure or valve disease, treat lung disease, CPAP for sleep apnoea, long-term oxygen therapy for chronic hypoxaemia", claims: ["CV-PH-020"] },
       { action: "Supportive care: diuretics for fluid overload, vaccination, supervised exercise, contraception advice because pregnancy carries a high risk", claims: ["CV-PH-020"] },
-      { action: "Refer suspected PAH or CTEPH to a designated specialist pulmonary hypertension centre", claims: ["CV-PH-020"] },
+      { action: "Refer suspected PAH or CTEPH to a designated specialist pulmonary hypertension centre", claims: ["CV-PH-001", "CV-PH-020"] },
     ],
     definitive: [
-      { action: "PAH, specialist-initiated: endothelin receptor antagonists (for example ambrisentan), phosphodiesterase-5 inhibitors (for example sildenafil), prostacyclin analogues, often in combination; calcium-channel blockers only for the few who respond to vasoreactivity testing", claims: ["CV-PH-020"] },
+      { action: "PAH, specialist-initiated: endothelin receptor antagonists (for example ambrisentan), phosphodiesterase-5 inhibitors (for example sildenafil), prostacyclin analogues, often in combination; calcium-channel blockers only for the few who respond to vasoreactivity testing", claims: ["CV-PH-001", "CV-PH-020"] },
       { action: "CTEPH: lifelong anticoagulation and assessment for pulmonary endarterectomy; balloon angioplasty or riociguat when surgery is not possible", claims: ["CV-PH-020"] },
     ],
     escalation: [
@@ -290,9 +290,10 @@ export const pulmonaryHypertension: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.bsrSsc2024, S.ukGuidance, S.textbook],
   claims: [
     { id: "CV-PH-010", text: "The low-pressure pulmonary circulation, the five clinical groups, vascular remodelling and mediator imbalance in PAH, hypoxic pulmonary vasoconstriction, pre-capillary versus post-capillary haemodynamics, right ventricular hypertrophy and failure, clinical signs, and the mechanism of exertional syncope. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "CV-PH-001", text: "BSR 2024 systemic sclerosis (executive summary): use classification criteria, skin and autoantibody subsets to stratify risk, and nailfold capillaroscopy at first assessment. Consider mycophenolate (or methotrexate) for early diffuse skin disease, with specialist-centre assessment. Screen everyone for ILD with baseline HRCT and lung function (repeat lung function every 3 to 6 months in the first years); mycophenolate first line for SSc-ILD, nintedanib for progressive fibrosis. Screen annually for pulmonary arterial hypertension (lung function, echocardiography, NT-proBNP, DETECT tool) and for primary heart involvement (ECG, echo, troponin, NT-proBNP); PAH is confirmed by right heart catheterisation and treated through a designated pulmonary hypertension centre (PDE5 inhibitors, endothelin receptor antagonists, prostanoids, selexipag, riociguat; never riociguat with a PDE5 inhibitor; no warfarin). New digital necrosis or critical ischaemia is an emergency (assess within 48 hours); sildenafil or tadalafil first line for digital ulcers, IV prostanoids considered. For Raynaud consider calcium channel blockers, then PDE5 inhibitors or IV prostanoids. Reflux: PPI or H2 blocker, prokinetics. Renal crisis: start or continue an ACE inhibitor and titrate to maximum, add other antihypertensives as needed; minimise glucocorticoids in adults because of renal crisis risk.", source: "bsr-ssc-2024", locator: "Executive summary, sections I to III", review: "unreviewed" },
     { id: "CV-PH-020", text: "Haemodynamic definition by right heart catheterisation; echocardiography as the screening test; tests to find the cause including V/Q scanning for chronic thromboembolic disease; treating the underlying cause, oxygen and diuretics; referral of PAH and CTEPH to specialist centres; targeted PAH therapies and vasoreactivity testing; anticoagulation and pulmonary endarterectomy for CTEPH; transplantation. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

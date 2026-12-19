@@ -170,12 +170,12 @@ export const systemicLupusErythematosus: TopicPage = {
           student: "Cytopenias, raised ESR with normal CRP, and silent renal disease. Every patient with suspected or known lupus has urine tested.",
         },
         node: "bloods",
-        claims: ["MSK-SLE-020"],
+        claims: ["MSK-SLE-001"],
       },
-      { test: "ANA", shows: "Positive in nearly all; a negative ANA makes SLE unlikely, but a positive ANA alone is common in healthy people.", node: "autoab", claims: ["MSK-SLE-020"] },
+      { test: "ANA", shows: "Positive in nearly all; a negative ANA makes SLE unlikely, but a positive ANA alone is common in healthy people.", node: "autoab", claims: ["MSK-SLE-001", "MSK-SLE-020"] },
     ],
     confirmatory: [
-      { test: "Anti-dsDNA, anti-Smith, extractable nuclear antigens (Ro, La, RNP), complement C3 and C4, antiphospholipid antibodies", shows: "Anti-dsDNA and anti-Smith are specific; low complement and rising anti-dsDNA suggest activity; antiphospholipid antibodies define thrombotic risk.", node: "autoab", claims: ["MSK-SLE-020"] },
+      { test: "Anti-dsDNA, anti-Smith, extractable nuclear antigens (Ro, La, RNP), complement C3 and C4, antiphospholipid antibodies", shows: "Anti-dsDNA and anti-Smith are specific; low complement and rising anti-dsDNA suggest activity; antiphospholipid antibodies define thrombotic risk.", node: "autoab", claims: ["MSK-SLE-001", "MSK-SLE-020"] },
       { test: "Direct antiglobulin (Coombs) test", shows: "Positive in autoimmune haemolytic anaemia.", node: "bloods", claims: ["MSK-SLE-020"] },
     ],
     definitive: [
@@ -187,15 +187,15 @@ export const systemicLupusErythematosus: TopicPage = {
       { action: "Severe organ-threatening flare (nephritis with falling function, neuropsychiatric lupus, severe cytopenia): admit, exclude infection, high-dose corticosteroids and specialist immunosuppression", claims: ["MSK-SLE-020"] },
     ],
     firstLine: [
-      { action: "Hydroxychloroquine for nearly all patients, with baseline and regular retinal screening for long-term use", claims: ["MSK-SLE-020"] },
-      { action: "Sun protection, smoking cessation, cardiovascular risk management, vaccination, and short courses of corticosteroid for flares at the lowest effective dose", claims: ["MSK-SLE-020"] },
+      { action: "Hydroxychloroquine for nearly all patients, with baseline and regular retinal screening for long-term use", claims: ["MSK-SLE-001", "MSK-SLE-020"] },
+      { action: "Sun protection, smoking cessation, cardiovascular risk management, vaccination, and short courses of corticosteroid for flares at the lowest effective dose", claims: ["MSK-SLE-001"] },
     ],
     definitive: [
-      { action: "Steroid-sparing immunosuppression (azathioprine, methotrexate or mycophenolate) chosen by organ involvement; lupus nephritis treated with mycophenolate or cyclophosphamide induction then maintenance", claims: ["MSK-SLE-020"] },
+      { action: "Steroid-sparing immunosuppression (azathioprine, methotrexate or mycophenolate) chosen by organ involvement; lupus nephritis treated with mycophenolate or cyclophosphamide induction then maintenance", claims: ["MSK-SLE-001", "MSK-SLE-020"] },
       { action: "Antiphospholipid syndrome: anticoagulation after thrombosis; plan pregnancy with specialist care, choosing medicines that are safe in pregnancy", claims: ["MSK-SLE-020"] },
     ],
     escalation: [
-      { action: "Refractory disease: biologics such as rituximab or belimumab under specialist care; renal replacement therapy if end-stage kidney disease develops", claims: ["MSK-SLE-020"] },
+      { action: "Refractory disease: biologics such as rituximab or belimumab under specialist care; renal replacement therapy if end-stage kidney disease develops", claims: ["MSK-SLE-001", "MSK-SLE-020"] },
     ],
   },
   reasoning: [
@@ -304,9 +304,10 @@ export const systemicLupusErythematosus: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.bsrSle2026, S.ukGuidance, S.textbook],
   claims: [
     { id: "MSK-SLE-010", text: "Pathogenesis of SLE (genetic risk including complement deficiency, defective apoptotic clearance, type I interferon, autoantibodies, immune complex deposition and complement consumption); drug-induced lupus and its causes; clinical features including malar and discoid rash, non-erosive arthritis, serositis, cytopenias, nephritis and neuropsychiatric lupus; antibody associations (anti-dsDNA, anti-Smith, anti-histone, anti-Ro and congenital heart block, antiphospholipid); high ESR with normal CRP; premature atherosclerosis; sex differences in risk. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "MSK-SLE-001", text: "BSR 2026 SLE: refer suspected SLE to secondary care, prioritising a strong suspicion of new SLE within 3 weeks; diagnosis is clinical, with classification criteria as a guide only. Test ANA only with reasonable suspicion (positive in 95 to 99%, so a negative test makes SLE unlikely), adding anti-dsDNA, ENA and C3/C4; test antiphospholipid antibodies and lupus anticoagulant at diagnosis (confirm a positive at least 12 weeks apart). Check urinalysis and blood pressure at every visit; review active disease every 1 to 3 months. Advise high-SPF broad-spectrum sunscreen, stopping smoking, exercise, year-round vitamin D, and assess cardiovascular risk, vaccination and bone health at least annually. Hydroxychloroquine for everyone unless contraindicated, target 5 mg/kg/day of actual body weight (usually up to 400 mg/day), with eye monitoring from 5 years then annually (earlier if higher risk). Glucocorticoids bridge flares; long-term oral dose should be 5 mg/day prednisolone or less. Moderate disease: add methotrexate, mycophenolate, azathioprine or a calcineurin inhibitor early; belimumab for high activity despite standard treatment; refractory disease goes to a specialist centre.", source: "bsr-sle-2026", locator: "Recommendations 1 to 49", review: "unreviewed" },
     { id: "MSK-SLE-020", text: "ANA screening then anti-dsDNA, anti-Smith, ENA, complement and antiphospholipid antibodies; FBC, renal function and urinalysis with protein quantification for all; renal biopsy for suspected nephritis; hydroxychloroquine for most with retinal screening; corticosteroids for flares at the lowest effective dose; azathioprine, methotrexate or mycophenolate as steroid-sparing agents; mycophenolate or cyclophosphamide for lupus nephritis; rituximab or belimumab for refractory disease; anticoagulation in antiphospholipid syndrome; preconception planning; exclude infection before escalating. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
