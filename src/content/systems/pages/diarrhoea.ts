@@ -179,12 +179,12 @@ export const diarrhoea: TopicPage = {
           student: "Severity of dehydration, hypokalaemia, acute kidney injury and inflammation; sets the urgency of everything else.",
         },
         node: "dehydration",
-        claims: ["GIP-DIA-020"],
+        claims: ["GIP-DIA-001", "GIP-DIA-020"],
       },
-      { test: "Stool microscopy and culture; C. difficile testing if recent antibiotics or hospital stay", shows: "Bacterial, parasitic or C. difficile infection. Not every short self-limiting episode needs a stool sample.", node: "tests", claims: ["GIP-DIA-020"] },
+      { test: "Stool microscopy and culture; C. difficile testing if recent antibiotics or hospital stay", shows: "Bacterial, parasitic or C. difficile infection. Not every short self-limiting episode needs a stool sample.", node: "tests", claims: ["GIP-DIA-001"] },
     ],
     confirmatory: [
-      { test: "Chronic: coeliac serology, thyroid function, ferritin, faecal calprotectin", shows: "Coeliac disease, hyperthyroidism, iron deficiency and inflammatory versus functional disease.", node: "tests", claims: ["GIP-DIA-020"] },
+      { test: "Chronic: coeliac serology, thyroid function, ferritin, faecal calprotectin", shows: "Coeliac disease, hyperthyroidism, iron deficiency and inflammatory versus functional disease.", node: "tests", claims: ["GIP-DIA-001", "GIP-DIA-020"] },
       { test: "Abdominal X-ray if severe colitis and distension", shows: "Colonic dilatation suggesting toxic megacolon.", node: "megacolon", claims: ["GIP-DIA-020"] },
     ],
     definitive: [
@@ -205,7 +205,7 @@ export const diarrhoea: TopicPage = {
       { action: "Notify suspected food poisoning and other notifiable infections to public health", claims: ["GIP-DIA-020"] },
     ],
     escalation: [
-      { action: "Urgent suspected cancer referral for chronic diarrhoea with red flags; same-day gastroenterology or surgical review for severe colitis, toxic megacolon or haemolytic uraemic syndrome", claims: ["GIP-DIA-020"] },
+      { action: "Urgent suspected cancer referral for chronic diarrhoea with red flags; same-day gastroenterology or surgical review for severe colitis, toxic megacolon or haemolytic uraemic syndrome", claims: ["GIP-DIA-001", "GIP-DIA-020"] },
     ],
   },
   reasoning: [
@@ -315,9 +315,10 @@ export const diarrhoea: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksDiarrhoeaAdult, S.ukGuidance, S.textbook],
   claims: [
     { id: "GIP-DIA-010", text: "Intestinal fluid handling and sodium-coupled absorption; secretory, osmotic, inflammatory and motility mechanisms of diarrhoea and their stool features; causes of acute and chronic diarrhoea; dehydration, hypokalaemia and acidosis from stool losses; toxic megacolon and haemolytic uraemic syndrome; the physiology of oral rehydration. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "GIP-DIA-020", text: "Assess hydration first; urea and electrolytes, full blood count and C-reactive protein; stool culture and C. difficile testing when indicated; coeliac serology, thyroid function, ferritin and faecal calprotectin for chronic diarrhoea; colonoscopy for red flags; oral or intravenous rehydration; isolation and soap-and-water hand hygiene; stopping causative drugs; avoiding antimotility drugs with blood or fever; notification of food poisoning; urgent referral for red flags or severe colitis. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "GIP-DIA-001", text: "Diarrhoea is three or more loose or liquid stools a day (or more than usual): acute under 14 days, persistent over 14 days, chronic over 4 weeks. Acute is usually infective; chronic causes include IBS, diet, IBD, coeliac disease and bowel cancer. Assess onset, severity, red flags, cause and dehydration. Send stool for microbiology if systemically unwell, needing admission or antibiotics, blood or pus, immunocompromised, after recent antibiotics, PPI or hospital stay (add C. difficile testing), after foreign travel (add ova, cysts and parasites), suspected amoebae, Giardia or Cryptosporidium, or to exclude infection. All chronic diarrhoea: FBC, U&E, LFTs, calcium, B12 and red cell folate, ferritin, thyroid function, ESR and CRP, and coeliac serology. Admission, suspected cancer referral or routine referral depend on presentation.", source: "nice-cks-diarrhoea-adults-assessment", locator: "Summary", review: "unreviewed" },
+    { id: "GIP-DIA-020", text: "Faecal calprotectin; abdominal X-ray in severe colitis; colonoscopy; rehydration and isolation; holding metformin, diuretics and ACE inhibitors; antimotility drug cautions; notification; treatment by cause. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

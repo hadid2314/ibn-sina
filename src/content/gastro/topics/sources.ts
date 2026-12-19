@@ -2343,6 +2343,16 @@ export const S = {
     status: "read",
     note: "Summary page read.",
   },
+  cksDiarrhoeaAdult: {
+    id: "nice-cks-diarrhoea-adults-assessment",
+    title: "Diarrhoea - adult's assessment (Clinical Knowledge Summary)",
+    issuer: "National Institute for Health and Care Excellence (NICE) Clinical Knowledge Summaries",
+    url: "https://cks.nice.org.uk/topics/diarrhoea-adults-assessment/",
+    version: "Last revised November 2023",
+    checked: "2026-12-19",
+    status: "read",
+    note: "Summary page read.",
+  },
   textbook: {
     id: "physiology-text",
     title: "Physiology and pathology textbook (edition to be chosen by the editor)",

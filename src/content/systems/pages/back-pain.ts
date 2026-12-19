@@ -147,7 +147,7 @@ export const backPain: TopicPage = {
     symptoms: [
       { text: "Back pain varying with movement and posture, no red flags", node: "mech" },
       { text: "Shooting leg pain below the knee, with numbness or pins and needles", node: "sciatica", presents: ["altered-sensation-numbness-and-tingling"] },
-      { text: "Saddle numbness, difficulty passing urine, incontinence or sexual dysfunction", node: "ces", presents: ["urinary-symptoms", "faecal-incontinence"], claims: ["MSP-BKP-020"] },
+      { text: "Saddle numbness, difficulty passing urine, incontinence or sexual dysfunction", node: "ces", presents: ["urinary-symptoms", "faecal-incontinence"], claims: ["MSP-BKP-002"] },
       { text: "Constant night pain, weight loss, past cancer or fever", node: "serious", presents: ["weight-loss", "fever", "bone-pain"] },
       { text: "Gradual pain in a young adult, morning stiffness, better with exercise", node: "stiff", presents: ["joint-pain-swelling-stiffness-acute-and-chronic"] },
       { text: "Sudden severe back or loin pain with collapse", node: "serious", presents: ["loin-pain", "shock-presentation"] },
@@ -174,13 +174,13 @@ export const backPain: TopicPage = {
           student: "Saddle anaesthesia, sphincter change, bilateral or progressive deficit, past cancer, fever and trauma direct the pathway; document lower limb power, reflexes and sensation.",
         },
         node: "ces",
-        claims: ["MSP-BKP-020"],
+        claims: ["MSP-BKP-001", "MSP-BKP-020"],
       },
-      { test: "No imaging for non-specific low back pain without red flags", shows: "Scans find common incidental changes and do not change management.", node: "mech", claims: ["MSP-BKP-020"] },
+      { test: "No imaging for non-specific low back pain without red flags", shows: "Scans find common incidental changes and do not change management.", node: "mech", claims: ["MSP-BKP-001", "MSP-BKP-020"] },
       { test: "Bladder scan and urinalysis when cauda equina syndrome or renal pain is possible", shows: "Painless retention supports cauda equina syndrome; haematuria suggests renal colic.", node: "ces", claims: ["MSP-BKP-020"] },
     ],
     confirmatory: [
-      { test: "Emergency MRI of the lumbar spine for suspected cauda equina syndrome; urgent whole-spine MRI for suspected metastatic cord compression", shows: "Level and cause of compression.", node: "mri", claims: ["MSP-BKP-020"] },
+      { test: "Emergency MRI of the lumbar spine for suspected cauda equina syndrome; urgent whole-spine MRI for suspected metastatic cord compression", shows: "Level and cause of compression.", node: "mri", claims: ["MSP-BKP-002", "MSP-BKP-003", "MSP-BKP-020"] },
       { test: "CRP, ESR, full blood count, calcium, ALP, PSA, myeloma screen and blood cultures as indicated", shows: "Infection, inflammation or malignancy.", node: "mri", claims: ["MSP-BKP-020"] },
       { test: "Bedside ultrasound or CT if a ruptured AAA is suspected", shows: "Aneurysm and retroperitoneal blood.", node: "serious", claims: ["MSP-BKP-020"] },
     ],
@@ -190,16 +190,16 @@ export const backPain: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Suspected cauda equina syndrome: emergency MRI and same-day referral to the spinal surgical team", claims: ["MSP-BKP-020"] },
-      { action: "Suspected metastatic cord compression: same-day contact with the acute oncology or spinal service, corticosteroids as directed, flat-lying spinal precautions if instability is suspected", claims: ["MSP-BKP-020"] },
+      { action: "Suspected cauda equina syndrome: emergency MRI and same-day referral to the spinal surgical team", claims: ["MSP-BKP-002", "MSP-BKP-020"] },
+      { action: "Suspected metastatic cord compression: same-day contact with the acute oncology or spinal service, corticosteroids as directed, flat-lying spinal precautions if instability is suspected", claims: ["MSP-BKP-003", "MSP-BKP-020"] },
       { action: "Sudden back pain with shock in an older smoker: treat as a ruptured AAA and call the vascular team", claims: ["MSP-BKP-020"] },
     ],
     firstLine: [
-      { action: "Non-specific back pain: reassurance, stay active and continue work if possible, an NSAID if suitable with gastroprotection considered; avoid long-term opioids", claims: ["MSP-BKP-020"] },
-      { action: "Exercise programmes and psychological support for those at risk of persistent pain, guided by a risk stratification tool", claims: ["MSP-BKP-020"] },
+      { action: "Non-specific back pain: reassurance, stay active and continue work if possible, an NSAID if suitable with gastroprotection considered; avoid long-term opioids", claims: ["MSP-BKP-001", "MSP-BKP-020"] },
+      { action: "Exercise programmes and psychological support for those at risk of persistent pain, guided by a risk stratification tool", claims: ["MSP-BKP-001", "MSP-BKP-020"] },
     ],
     definitive: [
-      { action: "Sciatica: analgesia and physiotherapy; spinal referral if severe or persistent pain or progressive deficit; surgery or epidural injection for selected patients", claims: ["MSP-BKP-020"] },
+      { action: "Sciatica: analgesia and physiotherapy; spinal referral if severe or persistent pain or progressive deficit; surgery or epidural injection for selected patients", claims: ["MSP-BKP-001", "MSP-BKP-020"] },
       { action: "Infection: prolonged IV antibiotics guided by culture, drainage of an abscess. Metastases: radiotherapy or surgical stabilisation. Axial spondyloarthritis: NSAIDs, exercise and biologics via rheumatology", claims: ["MSP-BKP-020"] },
     ],
     escalation: [
@@ -313,9 +313,12 @@ export const backPain: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng234, S.ng127, S.ng59, S.ukGuidance, S.textbook],
   claims: [
     { id: "MSP-BKP-010", text: "Pain-generating structures of the spine; non-specific back pain; disc prolapse, radicular pain and spinal stenosis; metastases, infection and fracture of vertebrae; axial spondyloarthritis and inflammatory back pain; cauda equina syndrome and cord compression; psychosocial predictors of persistence. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "MSP-BKP-001", text: "NG59 (over 16s): exclude specific causes and think again about alternative diagnoses; consider risk stratification such as STarT Back; no routine imaging outside specialist care, and imaging in specialist care only if it would change management. Self-management advice and keep active; consider group exercise; manual therapy only with exercise; no belts, orthotics, traction, acupuncture, ultrasound, TENS or interferential. Consider oral NSAID at lowest dose for shortest time; weak opioid only for acute pain if NSAID unsuitable; no paracetamol alone; no opioids for chronic low back pain; no SSRIs, SNRIs, tricyclics, gabapentinoids or antiepileptics. Sciatica: no gabapentinoids, other antiepileptics, oral corticosteroids or benzodiazepines; no opioids for chronic sciatica. No spinal injections for low back pain; consider epidural local anaesthetic and steroid for acute severe sciatica; consider decompression if non-surgical care fails with concordant imaging; radiofrequency denervation after a positive medial branch block; no fusion outside trials, no disc replacement.", source: "nice-ng59", locator: "Recommendations 1.1.1 to 1.1.6, 1.2.1 to 1.2.12, 1.2.16 to 1.2.30, 1.3.1 to 1.3.10", review: "unreviewed" },
+    { id: "MSP-BKP-002", text: "NICE NG127: refer immediately, in line with local pathways, adults with severe low back pain radiating into the leg and new-onset disturbance of bladder, bowel or sexual function, or new perineal numbness, for assessment for cauda equina syndrome.", source: "nice-ng127", locator: "Recommendations for adults aged over 16, 1.7.3", review: "unreviewed" },
+    { id: "MSP-BKP-003", text: "NICE NG234: with known cancer and neurological symptoms or signs of compression, contact the MSCC coordinator immediately and treat as an oncological emergency; seek advice within 24 hours for pain suggesting spinal metastases; without known cancer, arrange urgent oncology assessment. Immobilise without delay if pain or neurology suggests instability. MRI of the whole spine as soon as possible and always within 24 hours for suspected compression, within 1 week for suspected metastases without compression; CT if MRI is contraindicated; no MRI solely to detect early compression. Dexamethasone 16 mg orally as soon as possible, then 16 mg daily awaiting definitive treatment, stopped if compression is ruled out and tapered after treatment; seek haematology advice before steroids if lymphoma or myeloma is suspected and there is no neurology; no routine steroids without neurological symptoms. Urgent radiotherapy within 24 hours for people unsuitable for surgery (single 8 Gy fraction), unless complete paraplegia for 2 weeks or more with pain controlled or a poor prognosis.", source: "nice-ng234", locator: "Recommendations 1.3.2, 1.3.3, 1.3.5, 1.4.1, 1.4.3, 1.5.2, 1.5.3, 1.5.5 to 1.5.7, 1.8.1, 1.8.2, 1.8.4, 1.8.6, 1.8.7, 1.10.4, 1.10.5", review: "unreviewed" },
     { id: "MSP-BKP-020", text: "Red flag screening and neurological examination; no imaging for non-specific back pain; bladder scan; emergency MRI for cauda equina syndrome and urgent whole-spine MRI for metastatic cord compression; inflammatory, infection and myeloma bloods; imaging for suspected AAA; sacroiliac MRI and HLA-B27; staying active, NSAIDs, exercise and risk stratification; avoiding long-term opioids; sciatica referral; antibiotics, radiotherapy, stabilisation and biologics; specialist escalation. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

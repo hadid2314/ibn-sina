@@ -175,9 +175,9 @@ export const constipationPresentation: TopicPage = {
           student: "Defines the problem, identifies drugs, detects impaction, fissure, rectal mass and poor sphincter relaxation on straining.",
         },
         node: "hard",
-        claims: ["GIP-CON-020"],
+        claims: ["GIP-CON-001"],
       },
-      { test: "FBC, U&E, calcium, TFT, glucose when the cause is unclear or symptoms are new", shows: "Metabolic and endocrine causes, anaemia.", node: "tests", claims: ["GIP-CON-020"] },
+      { test: "FBC, U&E, calcium, TFT, glucose when the cause is unclear or symptoms are new", shows: "Metabolic and endocrine causes, anaemia.", node: "tests", claims: ["GIP-CON-001", "GIP-CON-020"] },
     ],
     confirmatory: [
       { test: "Abdominal X-ray or CT if obstruction is suspected", shows: "Dilated bowel, volvulus, level of obstruction; not routinely needed for simple constipation.", node: "obstruction", claims: ["GIP-CON-020"] },
@@ -189,18 +189,18 @@ export const constipationPresentation: TopicPage = {
   management: {
     immediate: [
       { action: "Suspected obstruction: nil by mouth, IV fluids, nasogastric tube if vomiting, urgent surgical review; do not give stimulant laxatives", claims: ["GIP-CON-020"] },
-      { action: "Faecal impaction: rectal measures (suppository or enema) for hard stool in the rectum, or oral macrogol for soft impaction; catheterise if in retention", claims: ["GIP-CON-020"] },
+      { action: "Faecal impaction: rectal measures (suppository or enema) for hard stool in the rectum, or oral macrogol for soft impaction; catheterise if in retention", claims: ["GIP-CON-001", "GIP-CON-020"] },
     ],
     firstLine: [
-      { action: "Lifestyle: fluids, fibre, activity, regular toilet routine after meals", claims: ["GIP-CON-020"] },
-      { action: "Laxatives in sequence: bulk-forming (ispaghula) first, then osmotic (macrogol), then add a stimulant (senna or bisacodyl)", claims: ["GIP-CON-020"] },
+      { action: "Lifestyle: fluids, fibre, activity, regular toilet routine after meals", claims: ["GIP-CON-001"] },
+      { action: "Laxatives in sequence: bulk-forming (ispaghula) first, then osmotic (macrogol), then add a stimulant (senna or bisacodyl)", claims: ["GIP-CON-001"] },
       { action: "Opioid-induced: prescribe an osmotic and a stimulant laxative with the opioid; avoid bulk-forming laxatives", claims: ["GIP-CON-020"] },
     ],
     definitive: [
-      { action: "Treat the cause: stop or change constipating medicines, correct calcium, potassium or thyroid function, treat fissure", claims: ["GIP-CON-020"] },
+      { action: "Treat the cause: stop or change constipating medicines, correct calcium, potassium or thyroid function, treat fissure", claims: ["GIP-CON-001"] },
     ],
     escalation: [
-      { action: "Red flags: urgent suspected-cancer referral; refractory chronic constipation: specialist referral for physiology testing, biofeedback or prucalopride; saddle anaesthesia: emergency spinal imaging", claims: ["GIP-CON-020"] },
+      { action: "Red flags: urgent suspected-cancer referral; refractory chronic constipation: specialist referral for physiology testing, biofeedback or prucalopride; saddle anaesthesia: emergency spinal imaging", claims: ["GIP-CON-001", "GIP-CON-020"] },
     ],
   },
   reasoning: [
@@ -309,9 +309,10 @@ export const constipationPresentation: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksConstipation, S.ukGuidance, S.textbook],
   claims: [
     { id: "GIP-CON-010", text: "Colonic motility and the defecation reflex; slow-transit, outlet, mechanical and neurological mechanisms of constipation; opioid action on enteric mu-receptors; metabolic causes; faecal impaction with overflow, urinary retention and delirium; large bowel obstruction and volvulus; fibre response by mechanism; Hirschsprung disease. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "GIP-CON-020", text: "History, medicine review, abdominal and digital rectal examination; FBC, U&E, calcium, TFT and glucose; imaging only for suspected obstruction; colonoscopy for red flags; lifestyle measures; laxative sequence bulk-forming, osmotic then stimulant; osmotic plus stimulant for opioid-induced constipation, avoiding bulk-forming; rectal measures or oral macrogol for impaction; surgical management of obstruction and volvulus; urgent suspected-cancer referral; specialist referral for refractory constipation; emergency imaging for saddle anaesthesia. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "GIP-CON-001", text: "Constipation is unsatisfactory defecation from infrequent stools, difficulty passing stools or incomplete emptying; Rome IV includes fewer than three spontaneous bowel movements a week; chronic means at least 3 months. It may be functional or secondary to drugs or disease, and is commoner in women, older people and pregnancy. Assess red flags (such as for colorectal cancer), usual pattern, impaction or incontinence, associated symptoms, impact, secondary causes and treatments tried, with abdominal and rectal examination. Manage secondary causes and stop contributing drugs; advise on fibre, fluids and activity; treat faecal loading or impaction first; then stepped laxatives: bulk-forming first, then add or switch to an osmotic laxative, then add a stimulant; consider prucalopride if criteria are met; titrate to soft formed stools at least three times a week. If refractory, blood tests and assessment for a defecatory disorder. Refer to gastroenterology or colorectal surgery for suspected cancer, unmanageable secondary causes or persistent symptoms.", source: "cks-constipation", locator: "Summary", review: "unreviewed" },
+    { id: "GIP-CON-020", text: "Imaging for obstruction and its emergency management; colonoscopy; anorectal physiology; rectal measures for impaction; opioid-induced constipation regimen. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
