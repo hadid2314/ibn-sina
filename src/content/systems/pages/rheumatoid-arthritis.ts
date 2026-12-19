@@ -159,33 +159,33 @@ export const rheumatoidArthritis: TopicPage = {
           student: "Persistent synovitis on examination drives referral; normal inflammatory markers do not exclude RA.",
         },
         node: "synovitis",
-        claims: ["MSK-RA-020"],
+        claims: ["MSK-RA-001", "MSK-RA-020"],
       },
-      { test: "Rheumatoid factor, then anti-CCP", shows: "Anti-CCP is more specific and predicts erosive disease; both may be negative.", node: "bloods", claims: ["MSK-RA-020"] },
+      { test: "Rheumatoid factor, then anti-CCP if it is negative", shows: "Anti-CCP is more specific; anti-CCP or erosions mean a higher risk of radiological progression. Both may be negative, and tests must not delay referral.", node: "bloods", claims: ["MSK-RA-001", "MSK-RA-020"] },
     ],
     confirmatory: [
-      { test: "X-ray of hands and feet; ultrasound of joints", shows: "Baseline erosions and joint space; ultrasound detects synovitis and early erosions not yet visible on X-ray.", node: "pannus", claims: ["MSK-RA-020"] },
+      { test: "X-ray of hands and feet in suspected RA with persistent synovitis; ultrasound of joints", shows: "Baseline erosions and joint space; ultrasound detects synovitis and early erosions not yet visible on X-ray.", node: "pannus", claims: ["MSK-RA-001", "MSK-RA-020"] },
     ],
     definitive: [
-      { test: "Rheumatology assessment and disease activity score (DAS28)", shows: "Diagnosis made clinically; DAS28 combines joint counts, ESR or CRP and patient global score to guide treat-to-target.", node: "synovitis", claims: ["MSK-RA-020"] },
+      { test: "Rheumatology assessment and disease activity score (DAS28)", shows: "Diagnosis made clinically; DAS28 combines joint counts, ESR or CRP and patient global score; CRP and DAS28 are measured monthly until the target is reached, and a functional baseline (such as the HAQ) is recorded.", node: "synovitis", claims: ["MSK-RA-001", "MSK-RA-020"] },
     ],
   },
   management: {
     immediate: [
-      { action: "Urgent rheumatology referral for suspected persistent synovitis, especially of small joints, even with normal blood tests", claims: ["MSK-RA-020"] },
-      { action: "NSAID with gastric protection or analgesia for symptoms while awaiting assessment", claims: ["MSK-RA-020"] },
+      { action: "Refer any suspected persistent synovitis; refer urgently, even with normal inflammatory markers and negative antibodies, if small joints of the hands or feet or more than one joint are affected, or symptoms have lasted 3 months or more before seeking help", claims: ["MSK-RA-001"] },
+      { action: "For pain or stiffness, consider an oral NSAID at the lowest dose for the shortest time, with a PPI", claims: ["MSK-RA-001", "MSK-RA-020"] },
     ],
     firstLine: [
-      { action: "Conventional DMARD monotherapy, usually methotrexate (alternatives leflunomide or sulfasalazine; hydroxychloroquine in mild disease), started as soon as possible", claims: ["MSK-RA-020"] },
-      { action: "Short-term glucocorticoid (oral, intramuscular or intra-articular) to bridge until the DMARD works", claims: ["MSK-RA-020"] },
+      { action: "Conventional DMARD monotherapy with oral methotrexate, leflunomide or sulfasalazine, ideally within 3 months of persistent symptoms, escalating the dose as tolerated; hydroxychloroquine is an alternative for mild or palindromic disease", claims: ["MSK-RA-001"] },
+      { action: "Consider a short-term glucocorticoid (oral, intramuscular or intra-articular) to bridge a new DMARD, and offer short courses for flares; long-term steroids only after all other options, including biologics, have been offered", claims: ["MSK-RA-001"] },
       { action: "Methotrexate safety: weekly dosing, folic acid on another day, baseline and regular FBC, liver and renal tests, avoid in pregnancy and advise contraception", claims: ["MSK-RA-020"] },
     ],
     definitive: [
-      { action: "Treat to target (remission or low disease activity) with regular review; escalate by dose or combination of conventional DMARDs", claims: ["MSK-RA-020"] },
-      { action: "Physiotherapy, occupational therapy, cardiovascular risk assessment and vaccination advice", claims: ["MSK-RA-020"] },
+      { action: "Treat to target: remission, or low disease activity if remission is not possible (consider remission as the target with anti-CCP or erosions); step up to combination conventional DMARDs if the target is missed despite dose escalation", claims: ["MSK-RA-001"] },
+      { action: "Physiotherapy, occupational therapy, cardiovascular risk assessment and vaccination advice", claims: ["MSK-RA-001", "MSK-RA-020"] },
     ],
     escalation: [
-      { action: "Persistent active disease despite conventional DMARDs: biologic (anti-TNF, rituximab, tocilizumab, abatacept) or JAK inhibitor, after screening for tuberculosis and hepatitis", claims: ["MSK-RA-020"] },
+      { action: "Moderate (DAS28 3.2 to 5.1) or severe (above 5.1) disease despite combination conventional DMARDs: a biologic or JAK inhibitor under NICE technology appraisals, usually with methotrexate; rituximab with methotrexate after at least one TNF inhibitor; screen for tuberculosis and hepatitis first", claims: ["MSK-RA-001", "MSK-RA-020"] },
       { action: "Surgery for damaged joints or tendon rupture; urgent imaging and referral for neck pain with neurological signs", claims: ["MSK-RA-020"] },
     ],
   },
@@ -295,10 +295,11 @@ export const rheumatoidArthritis: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng100, S.ukGuidance, S.textbook],
   claims: [
     { id: "MSK-RA-001", text: "RA typically presents as symmetrical polyarthritis of the MCP, PIP, wrist and MTP joints with morning stiffness over 30 minutes; CRP and ESR are often raised; rheumatoid factor and anti-CCP are positive in most, anti-CCP being more specific.", source: "physiology-text", review: "unreviewed" },
     { id: "MSK-RA-010", text: "Genetic (HLA-DRB1) and smoking risk, citrullination and anti-CCP formation, cytokine-driven synovitis, pannus and osteoclast-mediated erosion, joint deformities, atlantoaxial subluxation, extra-articular features and cardiovascular risk, the preclinical antibody phase. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "MSK-RA-020", text: "Urgent rheumatology referral for persistent synovitis even with normal tests; CRP, ESR, RF then anti-CCP; X-ray of hands and feet and ultrasound; DAS28 and treat to target; first-line conventional DMARD monotherapy usually methotrexate with short-term glucocorticoid bridging; methotrexate weekly with folic acid, blood monitoring and contraception; biologics or JAK inhibitors after screening if disease stays active; allied health, cardiovascular and vaccination care. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "MSK-RA-001", text: "Referral and urgent referral criteria for persistent synovitis; rheumatoid factor then anti-CCP; X-ray of hands and feet; HAQ baseline; treat to target with monthly CRP and DAS28; first-line methotrexate, leflunomide or sulfasalazine within 3 months, hydroxychloroquine for mild or palindromic disease; glucocorticoid bridging and flares; step-up combinations; biologic and targeted synthetic DMARD thresholds by DAS28; NSAID with PPI; multidisciplinary, physiotherapy, occupational therapy and podiatry access.", source: "nice-ng100", locator: "Recommendations 1.1.1 to 1.1.6, 1.2.1 to 1.2.3, 1.4.1 to 1.4.3, 1.5.2 to 1.5.4, 1.5.9, 1.5.10, 1.6.1, 1.6.2, 1.7.1, 1.8.1, 1.8.2, 1.8.5", review: "unreviewed" },
+    { id: "MSK-RA-020", text: "CRP and ESR at presentation; joint ultrasound; methotrexate safety (weekly dosing, folic acid, blood monitoring, pregnancy); cardiovascular risk and vaccination; tuberculosis and hepatitis screening before biologics; surgery and cervical spine red flags. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
