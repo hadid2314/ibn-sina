@@ -186,11 +186,11 @@ export const labour: TopicPage = {
       { action: "Offer pain relief stepwise according to the woman's wishes: support, mobilisation and water, nitrous oxide and oxygen, opioids, epidural", claims: ["OBP-LAB-020"] },
     ],
     firstLine: [
-      { action: "Latent phase: support, reassurance, mobility, simple analgesia, and advice on when to return", claims: ["OBP-LAB-020"] },
-      { action: "Suspected first-stage delay: amniotomy if membranes are intact, reassess after a set interval, then consider oxytocin with continuous CTG", claims: ["OBP-LAB-020"] },
+      { action: "Latent phase: support, reassurance, mobility, simple analgesia, and advice on when to return", claims: ["OBP-LAB-001", "OBP-LAB-020"] },
+      { action: "Suspected first-stage delay (under 2 cm in 4 hours): re-examine after 2 hours and diagnose delay if progress is under 1 cm; consider amniotomy if membranes are intact and re-examine 2 hours later; no progress means obstetric-led care, where oxytocin is considered with continuous CTG", claims: ["OBP-LAB-001"] },
     ],
     definitive: [
-      { action: "Second stage: support pushing in the woman's preferred position; instrumental birth or caesarean section for delay or fetal compromise", claims: ["OBP-LAB-020"] },
+      { action: "Second stage: support pushing in the woman's preferred position; instrumental birth or caesarean section for delay or fetal compromise", claims: ["OBP-LAB-002", "OBP-LAB-020"] },
       { action: "Third stage: offer active management (uterotonic, deferred cord clamping, controlled cord traction); check placenta and membranes are complete and repair perineal trauma", claims: ["OBP-LAB-020"] },
     ],
     escalation: [
@@ -264,7 +264,7 @@ export const labour: TopicPage = {
       stem: "A 26-year-old woman in her first labour has progressed from 4 cm to 5 cm in 4 hours. Membranes are intact, contractions are every 5 minutes and the fetal heart rate is normal. She has no other risk factors.",
       lead: "What is the most appropriate next step?",
       options: [
-        { text: "Offer amniotomy and reassess progress after a set interval", why: "Correct. Suspected first-stage delay with intact membranes: amniotomy first, then reassess." },
+        { text: "Re-examine in 2 hours and, if progress is under 1 cm, offer amniotomy", why: "Correct. Under 2 cm in 4 hours is suspected delay; delay is diagnosed if the next 2 hours bring under 1 cm, and amniotomy is then considered." },
         { text: "Immediate caesarean section", why: "No fetal compromise and delay is not yet confirmed or treated.", errorType: "sequencing" },
         { text: "Start oxytocin straight away without amniotomy", why: "Amniotomy is usually tried first; oxytocin follows if progress remains slow.", errorType: "sequencing" },
         { text: "Send home until contractions are more frequent", why: "She is in established labour with slow progress, which needs review.", errorType: "application" },
@@ -303,9 +303,11 @@ export const labour: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng235, S.ukGuidance, S.textbook],
   claims: [
     { id: "OBP-LAB-010", text: "Physiology of the onset of labour, cervical ripening and contractions; the three stages and phases of labour; cardinal movements of the fetus; placental separation and haemostasis by myometrial contraction; pain pathways in labour; causes of delay (powers, passenger, passage); complications including fetal hypoxia, obstructed labour and postpartum haemorrhage; hypotheses about what triggers labour. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "OBP-LAB-001", text: "Latent first stage: contractions with some cervical change up to 4 cm; established first stage: regular contractions with progressive dilatation from 4 cm. First labours last on average 8 hours (unlikely over 18), later labours 5 hours (unlikely over 12). Suspect delay with under 2 cm dilatation in 4 hours (or slowing in a later labour); re-examine 2 hours later and diagnose delay if progress is under 1 cm; consider amniotomy if membranes are intact, re-examine 2 hours after it, and transfer to obstetric-led care if there is no progress, where an obstetrician assesses and discusses oxytocin. Oxytocin needs continuous CTG, an epidural offered first, increments no more often than every 30 minutes to 3 to 4 contractions in 10 minutes, reduction if over 4 in 10, and immediate stopping if the CTG is pathological.", source: "nice-ng235", locator: "Recommendations 1.8.1, 1.8.36 and 1.8.41 to 1.8.56", review: "unreviewed" },
+    { id: "OBP-LAB-002", text: "Active second stage starts when the baby is visible or there is pushing with full dilatation; with an epidural, a passive stage of up to 2 hours (first labour) or 1 hour (later labours) may come first. Birth is expected within 3 hours of the active second stage in a first labour and 2 hours in later labours. Reassess after 1 hour of pushing (first labour) or 30 minutes (later labours); without progress offer vaginal examination and consider amniotomy, then diagnose delay and escalate; refer for senior review on place and mode of birth if birth is not imminent after 2 hours (first labour) or 1 hour (later labours) of pushing.", source: "nice-ng235", locator: "Recommendations 1.9.1 and 1.9.25 to 1.9.28", review: "unreviewed" },
     { id: "OBP-LAB-020", text: "Definition of established labour from 4 cm; partogram; intermittent auscultation for low-risk labour and CTG for risk factors; vaginal examination to assess progress; fetal blood sampling for a pathological trace; one-to-one support and stepwise pain relief; amniotomy then oxytocin for first-stage delay; instrumental birth or caesarean section for delay or fetal compromise; active management of the third stage; transfer to obstetric-led care for risk factors; emergency response to cord prolapse. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

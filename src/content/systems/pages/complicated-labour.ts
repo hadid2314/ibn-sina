@@ -180,7 +180,7 @@ export const complicatedLabour: TopicPage = {
           student: "Rate of dilatation and descent, contraction frequency, position, moulding and caput; separates weak powers from obstruction.",
         },
         node: "delay",
-        claims: ["OBP-CLB-020"],
+        claims: ["OBP-CLB-001", "OBP-CLB-020"],
       },
       { test: "Continuous CTG when risk factors or concerns are present", shows: "Baseline rate, variability, accelerations and decelerations, interpreted with the clinical picture.", node: "ctg", claims: ["OBP-CLB-020"] },
       { test: "Maternal observations on an obstetric early warning chart; bloods, lactate and cultures if febrile", shows: "Sepsis, haemorrhage or hypertensive disease developing during labour.", node: "harm", claims: ["OBP-CLB-020"] },
@@ -195,16 +195,16 @@ export const complicatedLabour: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Abnormal CTG: intrauterine resuscitation (left lateral position, stop or reduce oxytocin, IV fluids, treat hypotension), senior review, and expedite birth if abnormalities persist", claims: ["OBP-CLB-020"] },
+      { action: "Abnormal CTG: intrauterine resuscitation (left lateral position, stop or reduce oxytocin, IV fluids, treat hypotension), senior review, and expedite birth if abnormalities persist", claims: ["OBP-CLB-001", "OBP-CLB-020"] },
       { action: "Cord prolapse: call for help, lift the presenting part off the cord (manually, knee-chest or exaggerated left lateral position, or bladder filling), avoid handling the cord, and arrange immediate birth", claims: ["OBP-CLB-020"] },
       { action: "Shoulder dystocia: call for help, stop pushing, McRoberts position and suprapubic pressure, then internal manoeuvres; no fundal pressure", claims: ["OBP-CLB-020"] },
     ],
     firstLine: [
-      { action: "Delay with weak contractions: amniotomy if membranes intact, then oxytocin augmentation with continuous CTG; hydration, analgesia and support", claims: ["OBP-CLB-020"] },
+      { action: "Delay with weak contractions: consider amniotomy if membranes are intact and re-examine after 2 hours; if still no progress, obstetric review and oxytocin with continuous CTG, increased no more often than every 30 minutes to 3 to 4 contractions in 10 minutes; hydration, analgesia and support", claims: ["OBP-CLB-001", "OBP-CLB-020"] },
       { action: "Intrapartum fever: broad-spectrum IV antibiotics under the sepsis pathway, with neonatal team awareness", claims: ["OBP-CLB-020"] },
     ],
     definitive: [
-      { action: "Second stage delay or fetal compromise with a fully dilated cervix and an engaged head: instrumental birth by an experienced operator if safe", claims: ["OBP-CLB-020"] },
+      { action: "Second stage delay or fetal compromise with a fully dilated cervix and an engaged head: instrumental birth by an experienced operator if safe", claims: ["OBP-CLB-002", "OBP-CLB-020"] },
       { action: "Obstruction, failed augmentation or fetal compromise in the first stage: caesarean birth, with urgency matched to the threat to mother or baby", claims: ["OBP-CLB-020"] },
     ],
     escalation: [
@@ -318,9 +318,11 @@ export const complicatedLabour: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng235, S.ukGuidance, S.textbook],
   claims: [
     { id: "OBP-CLB-010", text: "Powers, passenger and passage in labour; causes of delay, malposition and malpresentation; fetal oxygenation during contractions and causes of intrapartum hypoxia; mechanisms and risk factors of cord prolapse, shoulder dystocia and uterine rupture; complications including brain injury, brachial plexus injury, haemorrhage and fistula; CTG specificity and cerebral palsy. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "OBP-CLB-001", text: "Latent first stage: contractions with some cervical change up to 4 cm; established first stage: regular contractions with progressive dilatation from 4 cm. First labours last on average 8 hours (unlikely over 18), later labours 5 hours (unlikely over 12). Suspect delay with under 2 cm dilatation in 4 hours (or slowing in a later labour); re-examine 2 hours later and diagnose delay if progress is under 1 cm; consider amniotomy if membranes are intact, re-examine 2 hours after it, and transfer to obstetric-led care if there is no progress, where an obstetrician assesses and discusses oxytocin. Oxytocin needs continuous CTG, an epidural offered first, increments no more often than every 30 minutes to 3 to 4 contractions in 10 minutes, reduction if over 4 in 10, and immediate stopping if the CTG is pathological.", source: "nice-ng235", locator: "Recommendations 1.8.1, 1.8.36 and 1.8.41 to 1.8.56", review: "unreviewed" },
+    { id: "OBP-CLB-002", text: "Active second stage starts when the baby is visible or there is pushing with full dilatation; with an epidural, a passive stage of up to 2 hours (first labour) or 1 hour (later labours) may come first. Birth is expected within 3 hours of the active second stage in a first labour and 2 hours in later labours. Reassess after 1 hour of pushing (first labour) or 30 minutes (later labours); without progress offer vaginal examination and consider amniotomy, then diagnose delay and escalate; refer for senior review on place and mode of birth if birth is not imminent after 2 hours (first labour) or 1 hour (later labours) of pushing.", source: "nice-ng235", locator: "Recommendations 1.9.1 and 1.9.25 to 1.9.28", review: "unreviewed" },
     { id: "OBP-CLB-020", text: "Partogram with first-stage delay usually defined as under 2 cm in 4 hours; abdominal and vaginal assessment; continuous CTG interpretation; fetal blood sampling and cord gases; maternal early warning observations and sepsis bloods; intrauterine resuscitation; amniotomy and oxytocin augmentation; no oxytocin for obstruction; cord prolapse and shoulder dystocia first actions; IV antibiotics for intrapartum fever; instrumental or caesarean birth by urgency; emergency laparotomy for rupture; debrief after traumatic birth. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

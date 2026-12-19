@@ -1441,7 +1441,7 @@ export const S = {
     version: "Published 29 September 2023, last updated 9 June 2026",
     checked: "2026-12-19",
     status: "read",
-    note: "Section 1.10 (third stage of labour and postpartum haemorrhage, including table 12 uterotonic choice) read; other sections searched for postpartum haemorrhage only.",
+    note: "Section 1.10 (third stage of labour and postpartum haemorrhage, including table 12 uterotonic choice) read; 1.8.1, 1.8.36 to 1.8.57 (first stage duration and delay, oxytocin) and 1.9.1, 1.9.25 to 1.9.28 (second stage definitions and delay) read.",
   },
   cg115: {
     id: "nice-cg115",

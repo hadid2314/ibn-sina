@@ -189,8 +189,8 @@ export const prematurityPresentation: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Before birth when there is time: antenatal corticosteroids, magnesium sulphate for neuroprotection at early gestations, antibiotics if in preterm labour with suspected infection, and transfer to a unit with the right level of neonatal care", claims: ["PDP-PRM-020"] },
-      { action: "At birth: delayed cord clamping if the baby is stable, thermal care (for the most preterm, a plastic bag or wrap under a radiant heater), and newborn life support with gentle lung inflation", claims: ["PDP-PRM-020"] },
+      { action: "Before birth when there is time: antenatal corticosteroids, magnesium sulphate for neuroprotection at early gestations, antibiotics if in preterm labour with suspected infection, and transfer to a unit with the right level of neonatal care", claims: ["PDP-PRM-001", "PDP-PRM-020"] },
+      { action: "At birth: delayed cord clamping (at least 60 seconds) if the baby is stable, thermal care (for the most preterm, a plastic bag or wrap under a radiant heater), and newborn life support with gentle lung inflation", claims: ["PDP-PRM-001", "PDP-PRM-020"] },
     ],
     firstLine: [
       { action: "Respiratory distress syndrome: CPAP, or intubation and ventilation if needed, with surfactant given into the trachea; target oxygen saturations to avoid both hypoxia and hyperoxia", claims: ["PDP-PRM-020"] },
@@ -311,9 +311,10 @@ export const prematurityPresentation: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng25, S.ukGuidance, S.textbook],
   claims: [
     { id: "PDP-PRM-010", text: "Definitions and categories of preterm birth; late-gestation maturation of surfactant, brown fat, glycogen, germinal matrix, retina, gut and immunity; mechanisms of respiratory distress syndrome, apnoea, hypothermia, hypoglycaemia, jaundice, intraventricular haemorrhage, necrotising enterocolitis, sepsis, retinopathy of prematurity and bronchopulmonary dysplasia; their imaging appearances; long-term outcomes; transient tachypnoea of the newborn; and proposed causes of spontaneous preterm labour. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "PDP-PRM-001", text: "NICE NG25: offer vaginal progesterone or cerclage to women with a previous spontaneous preterm birth or mid-trimester loss and a cervical length of 25 mm or less at 16+0 to 24+0 weeks; erythromycin for up to 10 days after preterm prelabour rupture of membranes; nifedipine for tocolysis (offered at 26+0 to 33+6 weeks, considered at 24+0 to 25+6), oxytocin receptor antagonists if contraindicated, no betamimetics; maternal corticosteroids offered at 24+0 to 33+6 weeks and considered at 34+0 to 35+6, no more than 2 courses; intravenous magnesium sulfate for neuroprotection offered at 24+0 to 29+6 weeks and considered at 30+0 to 33+6 (4 g bolus over 15 minutes then 1 g per hour for up to 24 hours, monitoring for toxicity); no fetal blood sampling before 34+0 weeks; wait at least 60 seconds before clamping the cord of a preterm baby.", source: "nice-ng25", locator: "Recommendations 1.2.1-1.2.5, 1.4.1-1.4.4, 1.7.3-1.7.6, 1.8.1-1.8.5, 1.9.2-1.9.7, 1.10.1-1.10.6, 1.12.2-1.12.10, 1.14.1", review: "unreviewed" },
     { id: "PDP-PRM-020", text: "Antenatal corticosteroids, magnesium sulphate for neuroprotection and in-utero transfer; delayed cord clamping, thermal care and newborn life support; CPAP, ventilation and surfactant; oxygen saturation targeting; glucose, fluids, breast milk and antibiotics after cultures; blood gas, glucose, cultures, chest and abdominal X-ray and cranial ultrasound; caffeine for apnoea; gestation-specific phototherapy; NEC management; ROP, hearing and developmental follow-up by corrected age with immunisations by chronological age; family-centred care; neonatal network transfer. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
