@@ -168,7 +168,7 @@ export const diabeticNeuropathy: TopicPage = {
           student: "Stratifies the foot as low, moderate or high risk or as having an active problem, which determines how often the foot protection service reviews the patient.",
         },
         node: "test",
-        claims: ["EN-DNP-020"],
+        claims: ["EN-DNP-002"],
       },
       { test: "Vitamin B12, thyroid function, renal function, full blood count, HbA1c; alcohol and drug history", shows: "Other treatable causes of neuropathy; B12 deficiency is associated with long-term metformin.", node: "test", claims: ["EN-DNP-020"] },
     ],
@@ -183,21 +183,21 @@ export const diabeticNeuropathy: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Active foot problem (ulcer, spreading infection, suspected Charcot foot, gangrene): refer urgently to the multidisciplinary foot care service; admit immediately if limb- or life-threatening", claims: ["EN-DNP-020"] },
-      { action: "Suspected acute Charcot foot: non-weight-bearing until assessed by the specialist team", claims: ["EN-DNP-020"] },
+      { action: "Active foot problem (ulcer, spreading infection, suspected Charcot foot, gangrene): refer within 1 working day to the multidisciplinary foot care or foot protection service; refer immediately to acute services if limb- or life-threatening", claims: ["EN-DNP-002"] },
+      { action: "Suspected acute Charcot foot: non-weight-bearing until assessed by the specialist team", claims: ["EN-DNP-002", "EN-DNP-020"] },
     ],
     firstLine: [
-      { action: "Foot care education: daily inspection, well-fitting footwear, never walking barefoot, checking bath water temperature, prompt reporting of any break in the skin", claims: ["EN-DNP-020"] },
-      { action: "Neuropathic pain: offer amitriptyline, duloxetine, gabapentin or pregabalin; if one fails or is not tolerated, switch to another", detail: "Explain that these are used for nerve pain and take time to work. Review for adverse effects, particularly sedation, dizziness and falls in older people.", claims: ["EN-DNP-020"] },
+      { action: "Foot care education: daily inspection, well-fitting footwear, never walking barefoot, checking bath water temperature, prompt reporting of any break in the skin", claims: ["EN-DNP-002", "EN-DNP-020"] },
+      { action: "Neuropathic pain: offer amitriptyline, duloxetine, gabapentin or pregabalin; if one fails or is not tolerated, switch to another", detail: "Explain that these are used for nerve pain and take time to work. Review for adverse effects, particularly sedation, dizziness and falls in older people.", claims: ["EN-DNP-001"] },
       { action: "Address glucose, blood pressure, lipids, smoking and alcohol; replace vitamin B12 if deficient", claims: ["EN-DNP-020"] },
     ],
     definitive: [
-      { action: "Foot protection service for moderate- and high-risk feet: podiatry, callus debridement, pressure-relieving insoles and footwear", claims: ["EN-DNP-020"] },
-      { action: "Foot ulcer: offloading, debridement, wound care, antibiotics for infection, and vascular assessment with revascularisation where needed", claims: ["EN-DNP-020"] },
+      { action: "Foot protection service for moderate- and high-risk feet (seen within 6 to 8 weeks if moderate, 2 to 4 weeks if high risk): podiatry, callus debridement, pressure-relieving insoles and footwear", claims: ["EN-DNP-002", "EN-DNP-020"] },
+      { action: "Foot ulcer: offloading, debridement, wound care, antibiotics for infection, and vascular assessment with revascularisation where needed", claims: ["EN-DNP-002", "EN-DNP-020"] },
       { action: "Autonomic symptoms: review medicines and give postural advice for hypotension; small, frequent, low-fat meals and a short-term prokinetic for gastroparesis; phosphodiesterase-5 inhibitor for erectile dysfunction if not contraindicated", claims: ["EN-DNP-020"] },
     ],
     escalation: [
-      { action: "Pain not controlled or severe: refer to the pain service or diabetes team; topical capsaicin for localised pain; tramadol only as short-term rescue", claims: ["EN-DNP-020"] },
+      { action: "Pain not controlled or severe: refer to the pain service or diabetes team; topical capsaicin for localised pain; tramadol only as short-term rescue", claims: ["EN-DNP-001", "EN-DNP-020"] },
       { action: "Refer to neurology if the pattern is atypical for diabetic neuropathy", claims: ["EN-DNP-020"] },
     ],
   },
@@ -307,9 +307,11 @@ export const diabeticNeuropathy: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng19, S.cg173, S.ukGuidance, S.textbook],
   claims: [
     { id: "EN-DNP-010", text: "Nerve fibre types and their functions; proposed metabolic and microvascular mechanisms of diabetic nerve injury; length-dependent axonal loss; positive and negative sensory symptoms; autonomic neuropathy; focal neuropathies including pupil-sparing third nerve palsy; pathogenesis of neuropathic ulcer and Charcot arthropathy; differential diagnosis including vitamin B12 deficiency with metformin; uncertainty about why neuropathy is painful in some. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "EN-DNP-020", text: "Annual foot examination with 10 g monofilament and pulses and risk stratification; blood tests to exclude other causes; postural blood pressure; vascular assessment; indications for nerve conduction studies and imaging; urgent multidisciplinary foot service referral for active foot problems and non-weight-bearing for suspected Charcot foot; foot care education and foot protection service; amitriptyline, duloxetine, gabapentin or pregabalin for neuropathic pain, capsaicin and rescue tramadol; management of autonomic symptoms; risk factor control. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "EN-DNP-001", text: "NICE CG173 (adults, non-specialist settings): offer a choice of amitriptyline, duloxetine, gabapentin or pregabalin for neuropathic pain other than trigeminal neuralgia, switching to another of the four if ineffective or not tolerated; tramadol only as acute rescue; capsaicin cream for localised pain in people avoiding oral treatment; do not start cannabis extract, capsaicin patch, lacosamide, lamotrigine, levetiracetam and similar without specialist advice; offer carbamazepine first for trigeminal neuralgia (following MHRA pregnancy advice) and seek specialist advice or refer early if it fails, is not tolerated or is contraindicated; consider a pain or condition-specific service for severe or limiting pain; review early after starting and regularly.", source: "nice-cg173", locator: "Recommendations 1.1.1-1.1.14", review: "unreviewed" },
+    { id: "EN-DNP-002", text: "NICE NG19: assess foot risk at diagnosis and at least annually, removing shoes and socks and checking for neuropathy with a 10 g monofilament, ischaemia, ulceration, callus, infection, deformity, gangrene and Charcot arthropathy; stratify as low, moderate or high risk (or active problem); refer moderate and high risk to the foot protection service (seen within 6 to 8 and 2 to 4 weeks); refer limb- or life-threatening problems immediately to acute services and all other active foot problems within 1 working day to the multidisciplinary foot care service; treat ulcers with offloading (non-removable casting for suitable plantar ulcers), infection and ischaemia control, debridement and dressings; do not use the Wagner classification.", source: "nice-ng19", locator: "Recommendations 1.2.1-1.2.2, 1.3.2-1.3.13, 1.4.1-1.4.4, 1.5.1-1.5.12", review: "unreviewed" },
+    { id: "EN-DNP-020", text: "Blood tests to exclude other causes of neuropathy, postural blood pressure and ECG, vascular indices, nerve conduction studies, imaging for Charcot foot or osteomyelitis, glucose and risk factor control, autonomic neuropathy (postural hypotension, gastroparesis) and referral for atypical features. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

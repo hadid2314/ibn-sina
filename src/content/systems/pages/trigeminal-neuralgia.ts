@@ -179,11 +179,11 @@ export const trigeminalNeuralgia: TopicPage = {
       { action: "Assess mood, nutrition and risk of suicide in severe uncontrolled pain; seek same-day specialist advice if pain prevents eating or drinking", claims: ["PNS-TN-020"] },
     ],
     firstLine: [
-      { action: "Carbamazepine, started low and titrated to pain control, then reduced in remission; warn about dizziness, rash and interactions; check sodium, blood count and liver function", claims: ["PNS-TN-020"] },
-      { action: "Before starting carbamazepine in people of Han Chinese or Thai family origin, test for HLA-B*1502; discuss contraception and pregnancy plans", claims: ["PNS-TN-020"] },
+      { action: "Carbamazepine, started low and titrated to pain control, then reduced in remission; warn about dizziness, rash and interactions; check sodium, blood count and liver function", claims: ["PNS-TN-001", "PNS-TN-020"] },
+      { action: "Before starting carbamazepine in people of Han Chinese or Thai family origin, test for HLA-B*1502; discuss contraception and pregnancy plans", claims: ["PNS-TN-001", "PNS-TN-020"] },
     ],
     definitive: [
-      { action: "Refer to neurology or a facial pain service if carbamazepine is ineffective, not tolerated or contraindicated, or if there are red flags; specialists use oxcarbazepine, lamotrigine, baclofen or gabapentin", claims: ["PNS-TN-020"] },
+      { action: "Refer to neurology or a facial pain service if carbamazepine is ineffective, not tolerated or contraindicated, or if there are red flags; specialists use oxcarbazepine, lamotrigine, baclofen or gabapentin", claims: ["PNS-TN-001", "PNS-TN-020"] },
       { action: "Microvascular decompression for classical trigeminal neuralgia in people fit for posterior fossa surgery", claims: ["PNS-TN-020"] },
     ],
     escalation: [
@@ -297,9 +297,10 @@ export const trigeminalNeuralgia: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cg173, S.ukGuidance, S.textbook],
   claims: [
     { id: "PNS-TN-010", text: "Trigeminal anatomy and divisions; neurovascular compression, focal demyelination and the ignition and ephaptic transmission hypothesis; clinical features, triggers and refractory period; classical, secondary and idiopathic types; red flags for multiple sclerosis or tumour; differential diagnosis including giant cell arteritis; adverse effects of carbamazepine including the HLA-B*1502 association; psychological burden; imaging findings in asymptomatic people. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "PNS-TN-020", text: "Clinical diagnosis with dental assessment; MRI for red flags, atypical features, treatment failure or before surgery; carbamazepine first line with monitoring and HLA-B*1502 testing in at-risk groups; referral when ineffective, not tolerated or red flags; specialist second-line medicines; microvascular decompression and ablative procedures; assessment of mood and risk. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "PNS-TN-001", text: "NICE CG173 (adults, non-specialist settings): offer a choice of amitriptyline, duloxetine, gabapentin or pregabalin for neuropathic pain other than trigeminal neuralgia, switching to another of the four if ineffective or not tolerated; tramadol only as acute rescue; capsaicin cream for localised pain in people avoiding oral treatment; do not start cannabis extract, capsaicin patch, lacosamide, lamotrigine, levetiracetam and similar without specialist advice; offer carbamazepine first for trigeminal neuralgia (following MHRA pregnancy advice) and seek specialist advice or refer early if it fails, is not tolerated or is contraindicated; consider a pain or condition-specific service for severe or limiting pain; review early after starting and regularly.", source: "nice-cg173", locator: "Recommendations 1.1.1-1.1.14", review: "unreviewed" },
+    { id: "PNS-TN-020", text: "Dental assessment, MRI indications, ESR or CRP for giant cell arteritis, HLA-B*1502 testing and monitoring on carbamazepine, oxcarbazepine and other specialist medicines, microvascular decompression and ablative procedures. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

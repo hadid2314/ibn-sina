@@ -181,21 +181,21 @@ export const postpartumHaemorrhage: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Call for help (senior midwife, obstetrician, anaesthetist; alert haematology, blood bank and porters for major loss). ABCDE, lie flat, high-flow oxygen, two large-bore cannulae, bloods, warmed fluids, keep her warm, transfuse early", claims: ["OB-PPH-020"] },
-      { action: "Rub up a contraction by massaging the fundus; empty the bladder with a catheter", claims: ["OB-PPH-020"] },
+      { action: "Call for help (senior midwife, obstetrician, anaesthetist; alert haematology, blood bank and porters for major loss). ABCDE, lie flat, high-flow oxygen, two large-bore cannulae, bloods, warmed fluids, keep her warm, transfuse early", claims: ["OB-PPH-001", "OB-PPH-020"] },
+      { action: "Rub up a contraction by massaging the fundus; empty the bladder with a catheter", claims: ["OB-PPH-001"] },
     ],
     firstLine: [
-      { action: "Uterotonics stepwise: oxytocin, then ergometrine (not in hypertension), an oxytocin infusion, carboprost (caution in asthma) and misoprostol", claims: ["OB-PPH-020"] },
-      { action: "Tranexamic acid early", claims: ["OB-PPH-020"] },
-      { action: "Check the other Ts: is the placenta complete, is there a tear, is the blood clotting? Repair tears; remove retained tissue", claims: ["OB-PPH-020"] },
+      { action: "Uterotonics by what was given in the third stage (NICE table 12): oxytocin with ergometrine, ergometrine alone (not in severe hypertension or pre-eclampsia), carboprost (caution in asthma) or an oxytocin infusion first; then carboprost repeated at least 15 minutes apart (maximum 8 doses) or misoprostol 800 micrograms", claims: ["OB-PPH-001"] },
+      { action: "Tranexamic acid 1 g intravenously over 10 minutes alongside uterotonics, repeated after at least 30 minutes if bleeding continues", claims: ["OB-PPH-001"] },
+      { action: "Check the other Ts: is the placenta complete, is there a tear, is the blood clotting? Repair tears; remove retained tissue", claims: ["OB-PPH-001", "OB-PPH-020"] },
     ],
     definitive: [
-      { action: "Bimanual uterine compression while preparing theatre; then intrauterine balloon tamponade for atony", claims: ["OB-PPH-020"] },
-      { action: "Replace blood and clotting factors guided by repeated tests, with fibrinogen replacement when low", claims: ["OB-PPH-020"] },
+      { action: "Bimanual uterine compression while preparing theatre; then intrauterine balloon tamponade for atony", claims: ["OB-PPH-001", "OB-PPH-020"] },
+      { action: "Replace blood and clotting factors guided by repeated tests, with fibrinogen replacement when low", claims: ["OB-PPH-001", "OB-PPH-020"] },
       { action: "Secondary PPH: antibiotics for endometritis; surgical evacuation of retained products by a senior operator if needed", claims: ["OB-PPH-020"] },
     ],
     escalation: [
-      { action: "Continuing bleeding: uterine compression suture (such as B-Lynch), uterine or internal iliac artery ligation, or interventional radiology embolisation", claims: ["OB-PPH-020"] },
+      { action: "Continuing bleeding: uterine compression suture (such as B-Lynch), uterine or internal iliac artery ligation, or interventional radiology embolisation", claims: ["OB-PPH-001", "OB-PPH-020"] },
       { action: "Hysterectomy, decided early rather than late when other measures are failing; then high-dependency care, thromboprophylaxis once bleeding has stopped, iron, debrief and a plan for the next birth", claims: ["OB-PPH-020"] },
     ],
   },
@@ -305,9 +305,10 @@ export const postpartumHaemorrhage: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng235, S.ukGuidance, S.textbook],
   claims: [
     { id: "OB-PPH-010", text: "Uterine blood flow at term and haemostasis by myometrial contraction and retraction; the four Ts and their risk factors; clinical signs of atony; compensated shock in the pregnant circulation; early fall in fibrinogen and lag in haemoglobin; complications including Sheehan syndrome; uterine inversion; observational evidence on fibrinogen as a predictor. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "OB-PPH-020", text: "Definitions (primary PPH 500 mL or more within 24 hours, minor 500 to 1000 mL, major over 1000 mL; secondary from 24 hours to 12 weeks); measured blood loss and early warning charts; initial bloods with fibrinogen and crossmatch; simultaneous communication, resuscitation and arrest of bleeding; uterine massage and bladder emptying; stepwise uterotonics (oxytocin, ergometrine avoided in hypertension, oxytocin infusion, carboprost with caution in asthma, misoprostol) and early tranexamic acid; examination under anaesthesia; balloon tamponade, compression sutures, vessel ligation, embolisation and hysterectomy; antibiotics and evacuation for secondary PPH; prophylactic uterotonic in the third stage. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "OB-PPH-001", text: "NICE NG235: active management of the third stage lowers PPH risk (10 units intramuscular oxytocin, or oxytocin with ergometrine if risk factors and no contraindication such as severe hypertension or pre-eclampsia; carbetocin at caesarean birth); risk factors include previous PPH over 1,000 mL, placenta accreta spectrum, pre-eclampsia, haemoglobin below 85 g/L and BMI over 35; in PPH call for help, empty the bladder, massage the uterus, give uterotonics and intravenous fluids, assess blood loss and source, consider oxygen at 15 L/minute; choose first- and second-line uterotonics by what was given as prophylaxis (oxytocin with ergometrine, ergometrine, carboprost or oxytocin infusion, then carboprost up to 8 doses or misoprostol 800 micrograms); give tranexamic acid 1 g intravenously over 10 minutes, repeated after 30 minutes if needed; if bleeding continues consider near-patient coagulation testing, blood products, examination under anaesthesia, emptying the uterus and repairing trauma, and balloon tamponade before surgery; no surgical procedure is preferred over another.", source: "nice-ng235", locator: "Recommendations 1.10.6-1.10.19, 1.10.28-1.10.39 (table 12)", review: "unreviewed" },
+    { id: "OB-PPH-020", text: "Definitions of primary and secondary PPH and their severity, bloods and crossmatch, examination of placenta and genital tract, secondary PPH investigation and treatment, uterine compression sutures, artery ligation, embolisation, hysterectomy and aftercare. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
