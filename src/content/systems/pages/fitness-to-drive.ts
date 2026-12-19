@@ -21,7 +21,7 @@ export const fitnessToDrive: TopicPage = {
     beginner:
       "Some illnesses and medicines can make driving dangerous, for example if they cause sudden blackouts or fits, poor eyesight, confusion or slow reactions. In the UK, drivers are legally responsible for telling the licensing agency (the DVLA) about conditions that affect driving. Doctors must explain this clearly and write it down. Most people can drive again once the condition is controlled. If someone keeps driving when they should not, a doctor may tell the DVLA to protect the public.",
     student:
-      "The licence holder has the legal duty to notify the DVLA of a relevant condition; the clinician's role is to recognise it, advise the person clearly (including that they must not drive meanwhile where applicable), and document the advice. Standards differ for Group 1 (cars, motorcycles) and Group 2 (lorries, buses), which are stricter. Commonly examined Group 1 rules (to be checked against current DVLA standards): a first unprovoked seizure usually means 6 months off driving if investigations show no high risk; epilepsy requires 12 months free of seizures; stroke or transient ischaemic attack means no driving for 1 month, with notification only if a deficit persists; uncomplicated reflex syncope with a clear trigger and prodrome needs no restriction; vision must allow reading a number plate at 20 metres with an adequate visual field; people on insulin must notify, monitor glucose around driving and report recurrent severe hypoglycaemia. If a patient continues driving against advice, make every reasonable effort to persuade them to stop; if they do not, the doctor may disclose to the DVLA medical adviser, informing the patient.",
+      "The licence holder has the legal duty to notify the DVLA of a relevant condition; the clinician's role is to recognise it, advise the person clearly (including that they must not drive meanwhile where applicable), and document the advice. Standards differ for Group 1 (cars, motorcycles) and Group 2 (lorries, buses), which are stricter. Commonly examined Group 1 rules: a first unprovoked seizure means 6 months off driving, or 12 months if an underlying cause raises the risk; epilepsy requires 12 months free of seizures; stroke means no driving for 1 month, with notification only if a deficit persists; transient ischaemic attack means 1 month off driving after each episode; reflex syncope with a reliable prodrome that did not happen while driving needs no restriction; vision must allow reading a number plate at 20 metres, with Snellen 6/12 using both eyes and an adequate visual field; people on insulin must notify, monitor glucose around driving and report recurrent severe hypoglycaemia. If a patient continues driving against advice, make every reasonable effort to persuade them to stop; if they do not, the doctor may disclose to the DVLA medical adviser, informing the patient.",
     advanced:
       "Driving rules balance individual liberty and livelihood against public safety, using recurrence risk thresholds that are stricter for Group 2 because of vehicle size and time at the wheel. Rules change and are condition-specific, so clinicians check the current DVLA standards rather than relying on memory. Disclosure without consent is justified in the public interest when a patient continues to drive unsafely, but should follow persuasion and be proportionate.",
   },
@@ -154,7 +154,7 @@ export const fitnessToDrive: TopicPage = {
   ],
   presentation: {
     symptoms: [
-      { text: "A first seizure or known epilepsy", node: "sudden", presents: ["fits-seizures"], claims: ["OTP-FTD-020"] },
+      { text: "A first seizure or known epilepsy", node: "sudden", presents: ["fits-seizures"], claims: ["OTP-FTD-001", "OTP-FTD-020"] },
       { text: "Blackout, especially without warning or on exertion", node: "sudden", presents: ["blackouts-and-faints"] },
       { text: "Hypoglycaemia episodes in someone on insulin", node: "sudden" },
       { text: "Memory problems, near-misses or getting lost while driving", node: "episode", presents: ["memory-loss", "confusion-acute-and-chronic"] },
@@ -166,7 +166,7 @@ export const fitnessToDrive: TopicPage = {
       { text: "Signs of alcohol or drug misuse", node: "cognition", presents: ["substance-misuse"] },
     ],
     labs: [
-      { text: "Cannot read a number plate at 20 metres", node: "acuity", claims: ["OTP-FTD-020"] },
+      { text: "Cannot read a number plate at 20 metres", node: "acuity", claims: ["OTP-FTD-001", "OTP-FTD-020"] },
       { text: "Abnormal ECG, EEG or brain imaging raising recurrence risk", node: "acuity", claims: ["OTP-FTD-020"] },
     ],
   },
@@ -181,7 +181,7 @@ export const fitnessToDrive: TopicPage = {
         node: "episode",
         claims: ["OTP-FTD-020"],
       },
-      { test: "Visual acuity and number plate test; visual fields where indicated", shows: "Whether vision meets the driving standard.", node: "acuity", claims: ["OTP-FTD-020"] },
+      { test: "Visual acuity and number plate test; visual fields where indicated", shows: "Whether vision meets the driving standard.", node: "acuity", claims: ["OTP-FTD-001", "OTP-FTD-020"] },
     ],
     confirmatory: [
       { test: "Condition-specific tests: ECG, brain imaging, EEG, glucose records, cognitive assessment", shows: "Cause and recurrence risk, which set the period off driving.", node: "acuity", claims: ["OTP-FTD-020"] },
@@ -192,18 +192,18 @@ export const fitnessToDrive: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Advise clearly whether the person must stop driving now, and document the advice and their understanding", claims: ["OTP-FTD-020"] },
+      { action: "Advise clearly whether the person must stop driving now, and document the advice and their understanding", claims: ["OTP-FTD-001"] },
     ],
     firstLine: [
-      { action: "Explain the driver's legal duty to notify the DVLA and to tell their insurer, and that standards differ for Group 1 and Group 2", claims: ["OTP-FTD-020"] },
+      { action: "Explain the driver's legal duty to notify the DVLA and to tell their insurer, and that standards differ for Group 1 and Group 2", claims: ["OTP-FTD-001"] },
       { action: "Treat the underlying condition: seizure control, glucose monitoring around driving, cataract surgery, medicine review", claims: ["OTP-FTD-020"] },
     ],
     definitive: [
-      { action: "Commonly examined Group 1 periods (check before advising): first unprovoked seizure 6 months, epilepsy 12 months seizure-free, stroke or TIA 1 month; simple faint with clear trigger and prodrome no restriction", claims: ["OTP-FTD-020"] },
+      { action: "Commonly examined Group 1 periods: first unprovoked seizure 6 months (12 if an underlying cause raises risk), epilepsy 12 months seizure-free, stroke 1 month (notify only if a deficit persists), TIA 1 month without notifying; reflex faint with a reliable prodrome, not while driving, no restriction", claims: ["OTP-FTD-001"] },
       { action: "Address livelihood: occupational health and employer support for those whose jobs involve driving", claims: ["OTP-FTD-020"] },
     ],
     escalation: [
-      { action: "Patient continues to drive against advice: make every reasonable effort to persuade; if unsuccessful, inform the DVLA medical adviser promptly, telling the patient before and afterwards in writing", claims: ["OTP-FTD-020"] },
+      { action: "Patient continues to drive against advice: make every reasonable effort to persuade; if unsuccessful, inform the DVLA medical adviser promptly, telling the patient before and afterwards in writing", claims: ["OTP-FTD-001"] },
       { action: "Unsure whether a condition affects driving: check current DVLA standards and seek senior or DVLA medical adviser advice", claims: ["OTP-FTD-020"] },
     ],
   },
@@ -314,9 +314,10 @@ export const fitnessToDrive: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.dvlaFtd, S.ukGuidance, S.textbook],
   claims: [
     { id: "OTP-FTD-010", text: "Functional requirements for safe driving; conditions causing sudden incapacity, visual impairment, cognitive or motor impairment; the presentation of driving-relevant events; crash risk from medical conditions; and uncertainty linking recurrence risk to crash risk. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "OTP-FTD-001", text: "Group 1 (car and motorcycle): first unprovoked seizure, stop driving and notify DVLA, for 6 months (12 months if an underlying cause raises the risk); epilepsy, 12 months from the last seizure; stroke, no driving for 1 month and notify only if a deficit (visual field, cognitive or limb) persists at 1 month; TIA, 1 month off driving after each episode without notifying. Group 2 rules are stricter (for example 5 years after a first unprovoked seizure, 1 year after stroke or TIA). Reflex syncope with a reliable prodrome not while driving: may drive without notifying. Eyesight: read a number plate at 20 metres in good daylight with Snellen 6/12 using both eyes, plus a minimum field. The licence holder has the legal duty to notify; doctors explain this, document advice, inform DVLA promptly if the patient cannot understand (for example dementia), and if a patient keeps driving when unfit after every reasonable effort to persuade them, disclose to the DVLA medical adviser.", source: "dvla-assessing-fitness-to-drive", locator: "Neurological disorders; visual disorders; appendix D; general information", review: "unreviewed" },
     { id: "OTP-FTD-020", text: "The driver's legal duty to notify the DVLA and insurer; clinicians advising and documenting; Group 1 and stricter Group 2 standards; the number plate test at 20 metres and visual field standards; commonly taught Group 1 periods of 6 months after a first unprovoked seizure, 12 months seizure-free for epilepsy and 1 month after stroke or TIA; no restriction for uncomplicated reflex syncope; notification by insulin users and reporting of recurrent severe hypoglycaemia; condition-specific investigations; specialist driving assessment; and, when a patient continues to drive against advice, persuasion followed by disclosure to the DVLA medical adviser with the patient informed before and after. Not yet checked against current DVLA standards or GMC guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

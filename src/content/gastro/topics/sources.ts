@@ -2853,6 +2853,16 @@ export const S = {
     status: "read",
     note: "Sections 6 (clinical management, IVIG dosing) and 7.2 to 7.3 (tetanus-prone wound classification and table 4) read.",
   },
+  dvlaFtd: {
+    id: "dvla-assessing-fitness-to-drive",
+    title: "Assessing fitness to drive: a guide for medical professionals",
+    issuer: "Driver and Vehicle Licensing Agency (GOV.UK)",
+    url: "https://www.gov.uk/guidance/assessing-fitness-to-drive-a-guide-for-medical-professionals",
+    version: "Last updated 7 November 2025",
+    checked: "2026-12-19",
+    status: "read",
+    note: "Read: neurological chapter rows for epilepsy, first unprovoked seizure, provoked seizures, stroke and TIA; visual chapter minimum eyesight standards; appendix D reflex syncope with reliable prodrome; general information (GMC guidance on notifying DVLA). Other chapters not read.",
+  },
   textbook: {
     id: "physiology-text",
     title: "Physiology and pathology textbook (edition to be chosen by the editor)",
