@@ -186,7 +186,7 @@ export const nausea: TopicPage = {
         node: "nausea",
         claims: ["GIP-NAU-020"],
       },
-      { test: "Pregnancy test, urea and electrolytes, calcium, glucose and ketones, liver function", shows: "Pregnancy, kidney injury, electrolyte and metabolic causes.", node: "tests", claims: ["GIP-NAU-020"] },
+      { test: "Pregnancy test, urea and electrolytes, calcium, glucose and ketones, liver function", shows: "Pregnancy, kidney injury, electrolyte and metabolic causes.", node: "tests", claims: ["GIP-NAU-002", "GIP-NAU-020"] },
     ],
     confirmatory: [
       { test: "ECG and troponin if chest or epigastric discomfort in an at-risk patient", shows: "Myocardial infarction presenting with nausea.", node: "missed", claims: ["GIP-NAU-020"] },
@@ -319,10 +319,11 @@ export const nausea: TopicPage = {
       },
     ],
   },
-  sources: [S.ng201, S.ukGuidance, S.textbook],
+  sources: [S.jbdsDka, S.ng201, S.ukGuidance, S.textbook],
   claims: [
     { id: "GIP-NAU-010", text: "The vomiting centre and its four inputs (chemoreceptor trigger zone in the area postrema, gut vagal afferents and 5-HT3, vestibular H1 and muscarinic pathways, cortex and raised intracranial pressure) with their receptors; causes in each group; dehydration and hypochloraemic hypokalaemic alkalosis from vomiting; serious causes presenting with nausea; antiemetic pharmacology by receptor, including extrapyramidal effects and NK1 antagonists. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
     { id: "GIP-NAU-001", text: "NICE NG201: reassure that mild to moderate nausea and vomiting are common and usually settle by 16 to 20 weeks; suggest ginger for those preferring a non-drug option; offer an antiemetic chosen with the woman (NICE table 1 sets out the options); for moderate to severe symptoms consider intravenous fluids, ideally as an outpatient, and acupressure as an adjunct; consider inpatient care if vomiting is severe and not responding, including hyperemesis gravidarum, following the RCOG guideline, and assess venous thromboembolism risk after any admission.", source: "nice-ng201", locator: "Recommendations 1.4.1 to 1.4.7", review: "unreviewed" },
+    { id: "GIP-NAU-002", text: "Diagnosis: capillary glucose above 11 mmol/L, ketones above 3 mmol/L (or urine ketones ++), venous pH below 7.3 and/or bicarbonate below 15 mmol/L; 0.9% sodium chloride (500 mL over 10 to 15 minutes if SBP below 90, else 1 L over 60 minutes, then 1 L over 2 h, 2 h, 4 h, 4 h, 6 h); FRIII 0.1 units/kg/hour; continue long-acting insulin; potassium by level (over 5.5 nil, 3.5 to 5.5 40 mmol/L, below 3.5 senior review); 10% glucose 125 mL/hour below 14 mmol/L with optional reduction to 0.05 units/kg/hour; targets ketones falling 0.5 mmol/L/hour, bicarbonate rising and glucose falling 3 mmol/L/hour; precipitant investigations; LMWH thromboprophylaxis; resolution ketones below 0.6 mmol/L and pH above 7.3; stop FRIII 30 minutes after subcutaneous insulin; specialist team review; paediatric (BSPED) protocol for those under paediatric care. NICE NG17 agrees: isotonic saline, IV insulin infusion, glucose-containing fluids at 10 to 15 mmol/L, early potassium, no routine bicarbonate or phosphate.", source: "jbds-dka-2023", locator: "JBDS 02 single page treatment pathway (March 2023, updated), boxes 1 to 6; NICE NG17 recommendations 1.10.2 to 1.10.12", review: "unreviewed" },
     { id: "GIP-NAU-020", text: "History, medicine review and examination; pregnancy test, urea and electrolytes, calcium, glucose and ketones, liver function; ECG and troponin when relevant; imaging for suspected obstruction or raised intracranial pressure; endoscopy or gastric emptying for persistent symptoms; fluid and potassium replacement; nil by mouth, nasogastric decompression and no prokinetics in obstruction; treating the cause; mechanism-based antiemetic choice; nausea in pregnancy; urgent referral for red flags; combining antiemetics. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

@@ -176,7 +176,7 @@ export const vomiting: TopicPage = {
           student: "Identifies shock, sepsis, DKA and pregnancy at the bedside.",
         },
         node: "chemlab",
-        claims: ["GIP-VOMT-020"],
+        claims: ["GIP-VOMT-001", "GIP-VOMT-020"],
       },
       { test: "Venous blood gas, FBC, U&E, CRP, LFTs, amylase or lipase, calcium, magnesium", shows: "Dehydration, electrolyte disturbance, AKI, pancreatitis, hypercalcaemia.", node: "alkalosis", claims: ["GIP-VOMT-020"] },
       { test: "ECG", shows: "Myocardial infarction can present with vomiting; hypokalaemia changes; digoxin effect.", node: "ctz", claims: ["GIP-VOMT-020"] },
@@ -192,11 +192,11 @@ export const vomiting: TopicPage = {
   management: {
     immediate: [
       { action: "Resuscitate: IV fluids, replacing potassium as guided by blood results; monitor fluid balance and urine output", claims: ["GIP-VOMT-020"] },
-      { action: "Bowel obstruction: nil by mouth, nasogastric tube on free drainage, IV fluids, analgesia, surgical review", claims: ["GIP-VOMT-020"] },
+      { action: "Bowel obstruction: nil by mouth, nasogastric tube on free drainage, IV fluids, analgesia, surgical review", claims: ["GIP-VOMT-002", "GIP-VOMT-020"] },
       { action: "Reduced consciousness: recovery position and airway protection to prevent aspiration", claims: ["GIP-VOMT-020"] },
     ],
     firstLine: [
-      { action: "Treat the cause (for example DKA protocol, stop the offending drug, treat hypercalcaemia)", claims: ["GIP-VOMT-020"] },
+      { action: "Treat the cause (for example DKA protocol, stop the offending drug, treat hypercalcaemia)", claims: ["GIP-VOMT-001", "GIP-VOMT-020"] },
       { action: "Choose an antiemetic by mechanism: cyclizine for vestibular causes, ondansetron after surgery or chemotherapy, haloperidol for chemical causes, metoclopramide for gastric stasis", claims: ["GIP-VOMT-020"] },
     ],
     definitive: [
@@ -316,9 +316,11 @@ export const vomiting: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng151, S.jbdsDka, S.ukGuidance, S.textbook],
   claims: [
     { id: "GIP-VOMT-010", text: "Vomiting centre and its four inputs, chemoreceptor trigger zone outside the blood-brain barrier, bilious versus non-bilious vomiting and the ampulla, causes by mechanism, pathophysiology of hypokalaemic hypochloraemic metabolic alkalosis and paradoxical aciduria, Mallory-Weiss and Boerhaave, antiemetic receptor pharmacology, and proposed mechanisms of cannabinoid hyperemesis. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "GIP-VOMT-001", text: "Diagnosis: capillary glucose above 11 mmol/L, ketones above 3 mmol/L (or urine ketones ++), venous pH below 7.3 and/or bicarbonate below 15 mmol/L; 0.9% sodium chloride (500 mL over 10 to 15 minutes if SBP below 90, else 1 L over 60 minutes, then 1 L over 2 h, 2 h, 4 h, 4 h, 6 h); FRIII 0.1 units/kg/hour; continue long-acting insulin; potassium by level (over 5.5 nil, 3.5 to 5.5 40 mmol/L, below 3.5 senior review); 10% glucose 125 mL/hour below 14 mmol/L with optional reduction to 0.05 units/kg/hour; targets ketones falling 0.5 mmol/L/hour, bicarbonate rising and glucose falling 3 mmol/L/hour; precipitant investigations; LMWH thromboprophylaxis; resolution ketones below 0.6 mmol/L and pH above 7.3; stop FRIII 30 minutes after subcutaneous insulin; specialist team review; paediatric (BSPED) protocol for those under paediatric care. NICE NG17 agrees: isotonic saline, IV insulin infusion, glucose-containing fluids at 10 to 15 mmol/L, early potassium, no routine bicarbonate or phosphate.", source: "jbds-dka-2023", locator: "JBDS 02 single page treatment pathway (March 2023, updated), boxes 1 to 6; NICE NG17 recommendations 1.10.2 to 1.10.12", review: "unreviewed" },
+    { id: "GIP-VOMT-002", text: "Acute left-sided large bowel obstruction: consider stenting if palliative; offer stenting or emergency surgery if potentially curative treatment is suitable.", source: "nice-ng151", locator: "Recommendations 1.3.1 and 1.3.2", review: "unreviewed" },
     { id: "GIP-VOMT-020", text: "ABCDE, capillary glucose and ketones, pregnancy test, venous gas and bloods, ECG; CT abdomen for obstruction and CT head for neurological features; OGD and gastric emptying for persistent symptoms; IV fluids with potassium; nil by mouth and nasogastric decompression for obstruction with surgical review; antiemetic choice by mechanism; avoid metoclopramide in complete obstruction and dopamine antagonists in Parkinson's disease; conservative then surgical management of adhesional obstruction. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
