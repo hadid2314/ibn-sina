@@ -177,26 +177,26 @@ export const motorNeuroneDisease: TopicPage = {
     ],
     definitive: [
       { test: "MRI of brain and spinal cord", shows: "Normal or non-specific in MND; done to exclude structural mimics such as cervical cord and root compression.", node: "umn", claims: ["NEU-MND-020"] },
-      { test: "Respiratory function: symptoms, vital capacity, sniff nasal pressure, overnight oximetry or blood gases", shows: "Baseline at diagnosis, then repeated regularly to detect respiratory muscle weakness early.", node: "resp", claims: ["NEU-MND-020"] },
+      { test: "Respiratory function: symptoms, vital capacity, sniff nasal pressure, overnight oximetry or blood gases", shows: "Baseline at diagnosis, then repeated regularly to detect respiratory muscle weakness early.", node: "resp", claims: ["NEU-MND-001", "NEU-MND-020"] },
     ],
   },
   management: {
     immediate: [
-      { action: "Refer without delay to neurology when MND is suspected; the diagnosis is given by a specialist, with time, privacy and written information", claims: ["NEU-MND-020"] },
-      { action: "Acute breathlessness: assess for respiratory failure and aspiration; give oxygen cautiously because of the risk of carbon dioxide retention", claims: ["NEU-MND-020"] },
+      { action: "Refer without delay to neurology when MND is suspected; the diagnosis is given by a specialist, with time, privacy and written information", claims: ["NEU-MND-001"] },
+      { action: "Acute breathlessness: assess for respiratory failure and aspiration; give oxygen cautiously because of the risk of carbon dioxide retention", claims: ["NEU-MND-001", "NEU-MND-020"] },
     ],
     firstLine: [
-      { action: "Coordinated care from a specialist MND multidisciplinary team: neurology, specialist nurse, physiotherapy, occupational therapy, speech and language therapy, dietetics, respiratory and palliative care", claims: ["NEU-MND-020"] },
-      { action: "Riluzole, which gives a modest prolongation of survival; monitor liver function", claims: ["NEU-MND-020"] },
-      { action: "Symptom control: treatment for cramps, an antispasmodic such as baclofen for spasticity, an antimuscarinic for drooling, and equipment and communication aids", claims: ["NEU-MND-020"] },
+      { action: "Coordinated care from a specialist MND multidisciplinary team: neurology, specialist nurse, physiotherapy, occupational therapy, speech and language therapy, dietetics, respiratory and palliative care", claims: ["NEU-MND-001"] },
+      { action: "Riluzole, which gives a modest prolongation of survival; monitor liver function", claims: ["NEU-MND-001", "NEU-MND-020"] },
+      { action: "Symptom control: quinine first line for cramps (then baclofen), an antispasmodic such as baclofen for spasticity, an antimuscarinic such as glycopyrronium for drooling, and equipment and communication aids", claims: ["NEU-MND-001", "NEU-MND-020"] },
     ],
     definitive: [
-      { action: "Non-invasive ventilation for symptoms or signs of respiratory muscle weakness: improves survival and quality of life", claims: ["NEU-MND-020"] },
-      { action: "Discuss gastrostomy early, before respiratory function makes the procedure hazardous", claims: ["NEU-MND-020"] },
+      { action: "Non-invasive ventilation for symptoms or signs of respiratory muscle weakness: improves survival and quality of life", claims: ["NEU-MND-001", "NEU-MND-020"] },
+      { action: "Discuss gastrostomy early, before respiratory function makes the procedure hazardous", claims: ["NEU-MND-001"] },
     ],
     escalation: [
-      { action: "Advance care planning from an early stage: wishes about ventilation, feeding and place of care, including advance decisions to refuse treatment", claims: ["NEU-MND-020"] },
-      { action: "Palliative care for breathlessness, anxiety and secretions at the end of life, with anticipatory medicines at home", claims: ["NEU-MND-020"] },
+      { action: "Advance care planning from an early stage: wishes about ventilation, feeding and place of care, including advance decisions to refuse treatment", claims: ["NEU-MND-001"] },
+      { action: "Palliative care for breathlessness, anxiety and secretions at the end of life, with anticipatory medicines at home", claims: ["NEU-MND-001"] },
     ],
   },
   reasoning: [
@@ -305,9 +305,10 @@ export const motorNeuroneDisease: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng42, S.ukGuidance, S.textbook],
   claims: [
     { id: "NEU-MND-010", text: "Upper and lower motor neurone anatomy and signs, clinical patterns of MND, sparing of sensory, oculomotor and sphincter function, TDP-43 pathology and genetic associations, the overlap with frontotemporal dementia, EMG findings and the mechanism of respiratory failure. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "NEU-MND-020", text: "Prompt neurology referral; clinical diagnosis supported by EMG, nerve conduction studies and MRI to exclude mimics; regular respiratory function monitoring; multidisciplinary care; riluzole; symptom treatments; non-invasive ventilation; timing of gastrostomy; advance care planning and palliative care. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "NEU-MND-001", text: "NICE NG42: refer without delay when MND is suspected, naming the possible diagnosis; the diagnosis is given by a consultant neurologist; follow-up with the MDT within 4 weeks; coordinated care from a specialist MND multidisciplinary team (neurologist, specialist nurse, dietitian, physiotherapist, occupational therapist and others); consider quinine first line for cramps, then baclofen; consider an antimuscarinic or glycopyrronium for drooling; discuss gastrostomy early and regularly, explaining the risks of late placement; assess and monitor respiratory function, treat reversible causes, offer non-invasive ventilation for respiratory impairment and consider urgent NIV if it worsens; opioids and benzodiazepines for breathlessness; cough augmentation; discuss end of life wishes, ADRT and DNACPR at trigger points, with anticipatory medicines at home. Riluzole is recommended for the ALS form by NICE TA20.", source: "nice-ng42", locator: "Recommendations 1.1.1-1.1.4, 1.2.1-1.2.8, 1.5.1-1.5.11, 1.7.1-1.7.7, 1.8.2, 1.8.12-1.8.13, 1.11.6-1.11.7, 1.13.1-1.13.5, 1.14.1-1.14.4, 1.15.1", review: "unreviewed" },
+    { id: "NEU-MND-020", text: "Examination, blood tests, nerve conduction studies, EMG and MRI to exclude mimics; specific respiratory tests (vital capacity, sniff nasal pressure, oximetry); cautious oxygen; liver monitoring on riluzole; spasticity treatment; the survival benefit of NIV. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

@@ -119,7 +119,7 @@ export const autismSpectrumDisorderAsd: TopicPage = {
         beginner: "A specialist team watches the child, talks with the family and school, and uses set tasks to build the picture.",
         student: "Multidisciplinary assessment with a structured developmental interview and standardised observation. Hearing is tested; genetic tests are considered when there are dysmorphic features or learning disability. No blood test or scan diagnoses autism.",
       },
-      claims: ["PSY-ASD-010", "PSY-ASD-020"],
+      claims: ["PSY-ASD-010", "PSY-ASD-001", "PSY-ASD-020"],
     },
     {
       id: "outcomes",
@@ -166,34 +166,34 @@ export const autismSpectrumDisorderAsd: TopicPage = {
           student: "Identifies features in both domains from early development. Ask about regression, family history, pregnancy and birth, school reports and safeguarding concerns.",
         },
         node: "signs",
-        claims: ["PSY-ASD-020"],
+        claims: ["PSY-ASD-001"],
       },
-      { test: "Hearing assessment and general physical examination", shows: "Excludes hearing loss as a cause of delayed speech; looks for dysmorphic features, skin signs of neurocutaneous conditions and growth problems.", node: "assessment", claims: ["PSY-ASD-020"] },
+      { test: "Hearing assessment and general physical examination", shows: "Excludes hearing loss as a cause of delayed speech; looks for dysmorphic features, skin signs of neurocutaneous conditions and growth problems.", node: "assessment", claims: ["PSY-ASD-001", "PSY-ASD-020"] },
     ],
     confirmatory: [
-      { test: "Multidisciplinary autism assessment with standardised observation and a structured parent interview, with information from nursery or school", shows: "A clinical diagnosis made by a team; tools support but do not replace judgement.", node: "assessment", claims: ["PSY-ASD-020"] },
+      { test: "Multidisciplinary autism assessment with standardised observation and a structured parent interview, with information from nursery or school", shows: "A clinical diagnosis made by a team; tools support but do not replace judgement.", node: "assessment", claims: ["PSY-ASD-001"] },
     ],
     definitive: [
-      { test: "Assessment for coexisting conditions; genetic testing or EEG only when clinically indicated", shows: "Learning disability, ADHD, epilepsy, anxiety and a genetic syndrome each change the plan.", node: "outcomes", claims: ["PSY-ASD-020"] },
+      { test: "Assessment for coexisting conditions; genetic testing or EEG only when clinically indicated", shows: "Learning disability, ADHD, epilepsy, anxiety and a genetic syndrome each change the plan.", node: "outcomes", claims: ["PSY-ASD-001"] },
     ],
   },
   management: {
     immediate: [
-      { action: "Loss of language or social skills, or any loss of motor skills: refer promptly for paediatric assessment", claims: ["PSY-ASD-020"] },
+      { action: "Regression: a child under 3 years who loses language or social skills goes to the autism team for diagnostic assessment; loss of language after 3 years, or loss of motor skills at any age, goes first to a paediatrician or paediatric neurologist", claims: ["PSY-ASD-001"] },
       { action: "Ask about safety: self-harm, running off, restricted eating with weight loss, bullying and safeguarding", claims: ["PSY-ASD-020"] },
     ],
     firstLine: [
-      { action: "Explain the diagnosis; give information and support to the person and family; agree a personalised plan with a named contact", claims: ["PSY-ASD-020"] },
-      { action: "Adapt the environment and communication: predictable routines, visual supports, preparation for change, reduced sensory load", claims: ["PSY-ASD-020"] },
-      { action: "Speech and language therapy, occupational therapy and educational support, including a formal plan for special educational needs where required", claims: ["PSY-ASD-020"] },
+      { action: "Explain the diagnosis; give information and support to the person and family; agree a personalised plan with a named contact", claims: ["PSY-ASD-002", "PSY-ASD-020"] },
+      { action: "Adapt the environment and communication: predictable routines, visual supports, preparation for change, reduced sensory load", claims: ["PSY-ASD-002", "PSY-ASD-020"] },
+      { action: "Speech and language therapy, occupational therapy and educational support, including a formal plan for special educational needs where required", claims: ["PSY-ASD-002", "PSY-ASD-020"] },
     ],
     definitive: [
-      { action: "Treat coexisting conditions (ADHD, anxiety, depression, epilepsy, sleep problems) with adapted standard approaches", claims: ["PSY-ASD-020"] },
-      { action: "Do not use medicines to treat the core features of autism", claims: ["PSY-ASD-020"] },
+      { action: "Treat coexisting conditions (ADHD, anxiety, depression, epilepsy, sleep problems) with adapted standard approaches", claims: ["PSY-ASD-002"] },
+      { action: "Do not use antipsychotics, antidepressants, anticonvulsants or exclusion diets (such as gluten- or casein-free diets) for the core features of autism", claims: ["PSY-ASD-002"] },
     ],
     escalation: [
-      { action: "Behaviour that challenges: look for pain, illness, sensory or environmental triggers first; psychosocial approaches next; an antipsychotic only under specialist review, short term, when these fail and risk is high", claims: ["PSY-ASD-020"] },
-      { action: "Plan transition to adult services; reasonable adjustments in healthcare, education and work", claims: ["PSY-ASD-020"] },
+      { action: "Behaviour that challenges: look for pain, illness, sensory or environmental triggers first; psychosocial approaches next; consider an antipsychotic only when these are not enough or cannot be delivered because of severity, started and monitored by a paediatrician or psychiatrist at a low dose with regular review", claims: ["PSY-ASD-002"] },
+      { action: "Plan transition to adult services; reasonable adjustments in healthcare, education and work", claims: ["PSY-ASD-002", "PSY-ASD-020"] },
     ],
   },
   reasoning: [
@@ -302,9 +302,11 @@ export const autismSpectrumDisorderAsd: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cg170, S.cg128, S.ukGuidance, S.textbook],
   claims: [
     { id: "PSY-ASD-010", text: "Genetic and prenatal risk factors for autism including valproate, absence of a link with vaccination, models of early brain development, joint attention and language, the two diagnostic domains, coexisting conditions, differential diagnosis including Rett syndrome, mental health outcomes and sex differences in diagnosis. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "PSY-ASD-020", text: "Hearing assessment in speech delay; multidisciplinary diagnostic assessment with structured tools; selective genetic testing and EEG; prompt referral for regression; information, environmental adaptation, speech and language, occupational therapy and educational support; treatment of coexisting conditions; no medicines for core features; antipsychotics only under specialist review for severe behaviour that challenges. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "PSY-ASD-001", text: "NICE CG128 (under 19s): refer to a multidisciplinary autism team (paediatrician or child psychiatrist, speech and language therapist, psychologist) taking account of severity, settings, impact and concern; a child under 3 years with regression in language or social skills needs an autism diagnostic assessment, while regression in language after 3 years or in motor skills at any age goes first to a paediatrician or paediatric neurologist; start the assessment within 3 months of referral; include developmental history, observation of social and communication skills (autism-specific tools may be used) and information from pre-school or school and from hearing and vision assessments; consider coexisting conditions; do not routinely investigate, but consider genetic tests for dysmorphic features, congenital anomalies or learning disability, and EEG if epilepsy is suspected.", source: "nice-cg128", locator: "Recommendations 1.3.1-1.3.6, 1.4.2-1.4.7, 1.5.1-1.5.15, 1.7.1", review: "unreviewed" },
+    { id: "PSY-ASD-002", text: "NICE CG170 (under 19s): a key worker for every autistic child; consider a play-based social-communication intervention with parents, carers and teachers for the core features; do not use antipsychotics, antidepressants, anticonvulsants or exclusion diets for the core features, and never secretin, chelation or hyperbaric oxygen; for behaviour that challenges, assess and treat triggers (communication, pain and physical illness, mental health, physical and social environment), then offer a psychosocial intervention based on functional assessment, and consider an antipsychotic only if that is insufficient, started and monitored by a paediatrician or psychiatrist at a low dose with regular review; treat coexisting conditions in line with their own NICE guidelines.", source: "nice-cg170", locator: "Recommendations 1.1.4, 1.3.1-1.3.2, 1.4.1-1.4.12, 1.6.1-1.6.4, 1.7.1-1.7.5", review: "unreviewed" },
+    { id: "PSY-ASD-020", text: "Hearing assessment in speech delay; safety and safeguarding questions; adult autism services and transition to adult care (CG142 not read). Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

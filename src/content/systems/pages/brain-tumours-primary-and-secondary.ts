@@ -162,7 +162,7 @@ export const brainTumoursPrimaryAndSecondary: TopicPage = {
           student: "Site, number, enhancement pattern, oedema, hydrocephalus and midline shift. Progressive neurological deficit or new seizure with suspected tumour warrants urgent imaging or referral on a suspected cancer pathway.",
         },
         node: "mri",
-        claims: ["NEU-BT-020"],
+        claims: ["NEU-BT-001", "NEU-BT-020"],
       },
       { test: "Full neurological examination including fundoscopy and visual fields", shows: "Localises the lesion and identifies papilloedema.", node: "focal", claims: ["NEU-BT-020"] },
     ],
@@ -170,7 +170,7 @@ export const brainTumoursPrimaryAndSecondary: TopicPage = {
       { test: "CT chest, abdomen and pelvis, with examination of breasts and skin, when metastasis is suspected", shows: "Identifies a primary cancer and other sites that may be easier to biopsy.", node: "origin", claims: ["NEU-BT-020"] },
     ],
     definitive: [
-      { test: "Tissue diagnosis by biopsy or resection, with histology and molecular markers", shows: "Tumour type and grade, which determine treatment and prognosis. Not always needed where there is a known cancer and typical metastases.", node: "growth", claims: ["NEU-BT-020"] },
+      { test: "Tissue diagnosis by biopsy or resection, with histology and molecular markers", shows: "Tumour type and grade, which determine treatment and prognosis. Not always needed where there is a known cancer and typical metastases.", node: "growth", claims: ["NEU-BT-001", "NEU-BT-020"] },
     ],
   },
   management: {
@@ -179,12 +179,12 @@ export const brainTumoursPrimaryAndSecondary: TopicPage = {
       { action: "Treat seizures and start an anti-seizure medicine after a seizure; routine prophylaxis is not given to those who have never had one", claims: ["NEU-BT-020"] },
     ],
     firstLine: [
-      { action: "Referral to the neuro-oncology multidisciplinary team; a named key worker and clear information for the patient and family", claims: ["NEU-BT-020"] },
-      { action: "High-grade glioma in a fit patient: maximal safe resection followed by radiotherapy with temozolomide", claims: ["NEU-BT-020"] },
-      { action: "Metastases: surgery or stereotactic radiosurgery for limited disease, with systemic treatment of the primary; whole-brain radiotherapy or supportive care for extensive disease", claims: ["NEU-BT-020"] },
+      { action: "Referral to the neuro-oncology multidisciplinary team; a named key worker and clear information for the patient and family", claims: ["NEU-BT-001"] },
+      { action: "Glioblastoma in a fit patient (Karnofsky 70 or more): maximal safe resection, or biopsy if resection is not possible, then radiotherapy with concomitant and adjuvant temozolomide (60 Gy in 30 fractions up to about age 70; 40 Gy in 15 fractions over about 70, offered if MGMT is methylated)", claims: ["NEU-BT-001"] },
+      { action: "Metastases: surgery or stereotactic radiosurgery or radiotherapy for a single metastasis (no adjuvant whole-brain radiotherapy); stereotactic treatment for multiple metastases if extracranial disease is controlled and Karnofsky is 70 or more; systemic therapy for sensitive tumours; no whole-brain radiotherapy in non-small-cell lung cancer unsuitable for local treatment with Karnofsky under 70", claims: ["NEU-BT-001", "NEU-BT-020"] },
     ],
     definitive: [
-      { action: "Meningioma: observation with interval imaging if small and asymptomatic; surgery if symptomatic or growing, with radiotherapy for residual or higher-grade disease", claims: ["NEU-BT-020"] },
+      { action: "Meningioma: observation with interval imaging if small and asymptomatic; surgery if symptomatic or growing, with radiotherapy for residual or higher-grade disease", claims: ["NEU-BT-001", "NEU-BT-020"] },
       { action: "Driving: the patient must stop driving and tell the DVLA; rehabilitation, psychological support and early palliative care involvement", claims: ["NEU-BT-020"] },
     ],
     escalation: [
@@ -297,9 +297,10 @@ export const brainTumoursPrimaryAndSecondary: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng99, S.ukGuidance, S.textbook],
   claims: [
     { id: "NEU-BT-010", text: "Relative frequency of metastases and primary tumour types in adults and children, usual primary sites, the Monro-Kellie doctrine, vasogenic oedema from abnormal tumour vessels, localising features by lobe, seizure and pressure symptoms, typical imaging appearances, herniation syndromes, molecular markers in glioma and the infiltrative growth of diffuse gliomas. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "NEU-BT-020", text: "Urgent contrast MRI and suspected cancer referral, staging CT when metastasis is suspected, tissue diagnosis, dexamethasone for symptomatic oedema with caution in suspected lymphoma, anti-seizure medicine only after a seizure, multidisciplinary team management, resection then radiotherapy with temozolomide for high-grade glioma, surgery or stereotactic radiosurgery for limited metastases, observation of small meningiomas, DVLA notification and palliative care. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "NEU-BT-001", text: "NICE NG99 (over 16s): standard structural MRI (T2, FLAIR, DWI, T1 before and after contrast) as the first test for suspected glioma, meningioma or brain metastases; biopsy for histological and molecular diagnosis when resection is not appropriate; for glioblastoma with Karnofsky 70 or more, maximal safe resection or biopsy then radiotherapy with concomitant and adjuvant temozolomide (60 Gy in 30 fractions up to about 70; 40 Gy in 15 fractions over about 70 if MGMT methylated, considered if not); meningioma managed by grade and extent of excision; single metastasis: surgery or stereotactic treatment without adjuvant whole-brain radiotherapy; multiple metastases: stereotactic treatment if extracranial disease controlled and Karnofsky 70 or more; no whole-brain radiotherapy for NSCLC metastases unsuitable for local treatment with Karnofsky under 70; a named key worker for each person.", source: "nice-ng99", locator: "Recommendations 1.1.1-1.1.3, 1.2.3-1.2.23, 1.4.1-1.4.6, 1.6.1-1.6.3, 1.7.1-1.7.8, 1.9.5", review: "unreviewed" },
+    { id: "NEU-BT-020", text: "CT when MRI is unavailable, neurological examination, staging CT for a primary, dexamethasone for oedema, anti-seizure medicine, DVLA rules, palliative care and emergency management of raised pressure. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

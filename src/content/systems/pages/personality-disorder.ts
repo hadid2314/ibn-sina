@@ -178,19 +178,19 @@ export const personalityDisorder: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "In a crisis: treat physical harm, listen and validate distress, assess risk and agree a safety plan (warning signs, coping steps, contacts, making the surroundings safer)", claims: ["PSY-PD-020"] },
-      { action: "Use the person's existing crisis plan and involve their usual team; avoid admission where possible, keeping any admission brief and goal-directed", claims: ["PSY-PD-020"] },
+      { action: "In a crisis: treat physical harm, listen and validate distress, assess risk and agree a safety plan (warning signs, coping steps, contacts, making the surroundings safer)", claims: ["PSY-PD-001", "PSY-PD-020"] },
+      { action: "Use the person's existing crisis plan and involve their usual team; avoid admission where possible, keeping any admission brief and goal-directed", claims: ["PSY-PD-001", "PSY-PD-020"] },
     ],
     firstLine: [
-      { action: "Refer to community mental health or personality disorder services for a structured psychological therapy such as DBT or MBT", claims: ["PSY-PD-020"] },
-      { action: "Consistent, reliable, boundaried care from a small number of clinicians, with clear communication and planned endings and transitions", claims: ["PSY-PD-020"] },
+      { action: "Refer to community mental health services (CAMHS if under 18) for a structured psychological treatment programme, not brief interventions of under 3 months; consider a comprehensive dialectical behaviour therapy (DBT) programme for women when reducing recurrent self-harm is the priority", claims: ["PSY-PD-001"] },
+      { action: "Consistent, reliable, boundaried care from a small number of clinicians, with clear communication and planned endings and transitions", claims: ["PSY-PD-001", "PSY-PD-020"] },
     ],
     definitive: [
-      { action: "Treat comorbid depression, anxiety, post-traumatic stress disorder and substance misuse in their own right", claims: ["PSY-PD-020"] },
-      { action: "Do not use medicines to treat the disorder itself; a sedative may be used with caution for a few days in a crisis; review and reduce accumulated medicines", claims: ["PSY-PD-020"] },
+      { action: "Treat comorbid depression, anxiety, post-traumatic stress disorder and substance misuse in their own right", claims: ["PSY-PD-001"] },
+      { action: "Do not use medicines for the disorder itself or its individual symptoms, and no antipsychotics for medium- or long-term treatment; a sedative may be considered cautiously in a crisis for no longer than 1 week; review and stop unnecessary medicines", claims: ["PSY-PD-001"] },
     ],
     escalation: [
-      { action: "High or rising risk, or risk to others: urgent assessment by the crisis team; consider the Mental Health Act if criteria are met. Antisocial personality disorder with serious offending is managed with forensic services and group-based cognitive and behavioural programmes", claims: ["PSY-PD-020"] },
+      { action: "High or rising risk, or risk to others: urgent assessment by the crisis team; consider the Mental Health Act if criteria are met. Antisocial personality disorder with serious offending is managed with forensic services and group-based cognitive and behavioural programmes", claims: ["PSY-PD-001", "PSY-PD-020"] },
     ],
   },
   reasoning: [
@@ -300,9 +300,10 @@ export const personalityDisorder: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cg78, S.ukGuidance, S.textbook],
   claims: [
     { id: "PSY-PD-010", text: "General definition of personality disorder, the three clusters and the ICD-11 dimensional model, features of the borderline and antisocial patterns, heritability and childhood adversity, attachment, mentalising and the biosocial model, proposed neurobiology, comorbidity, self-harm and suicide risk, differential diagnosis and long-term course. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "PSY-PD-020", text: "Psychosocial assessment after every episode of self-harm; safety and crisis planning; brief goal-directed admission only when needed; referral for DBT or MBT within consistent, boundaried care; treatment of comorbidity; no medicines for the disorder itself and only short cautious sedative use in a crisis; caution about diagnosis before 18; forensic and group-based programmes for antisocial personality disorder. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "PSY-PD-001", text: "NICE CG78 (borderline personality disorder): do not exclude people from services because of the diagnosis or self-harm; under 18s are treated within CAMHS; community mental health services lead assessment and treatment; do not use brief psychological interventions (under 3 months) for the disorder; consider comprehensive DBT for women for whom reducing recurrent self-harm is a priority; do not use drug treatment for the disorder or its individual symptoms, nor antipsychotics for medium- and long-term treatment; a sedative may be considered cautiously in a crisis for no longer than 1 week; review and reduce unnecessary drugs; treat comorbid depression, PTSD or anxiety within the programme and refer major psychosis, dependence or severe eating disorders on; in a crisis use the crisis plan, stay calm and validating; refer to crisis resolution and home treatment before considering admission, which should be brief with its length and purpose agreed in advance; plan endings and transitions carefully.", source: "nice-cg78", locator: "Recommendations 1.1.1.1-1.1.1.2, 1.2.1.1-1.2.3.1, 1.3.1.1-1.3.7.2, 1.4.1.1-1.4.1.4, 1.6.1", review: "unreviewed" },
+    { id: "PSY-PD-020", text: "Psychosocial assessment after self-harm (see NG225), longitudinal history with collateral, specialist diagnostic assessment, Mental Health Act use, and antisocial personality disorder (CG77, not read). Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

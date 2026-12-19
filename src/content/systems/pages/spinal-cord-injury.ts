@@ -120,7 +120,7 @@ export const spinalCordInjury: TopicPage = {
       label: "CT shows the bony injury, MRI the cord",
       from: [{ id: "primary", verb: "is shown by", type: "reveals" }],
       why: "CT defines fractures and alignment. MRI shows cord oedema, haemorrhage, disc and ligament injury, and explains a deficit when CT is normal.",
-      claims: ["NEU-SCI-010", "NEU-SCI-020"],
+      claims: ["NEU-SCI-010", "NEU-SCI-001", "NEU-SCI-020"],
     },
     {
       id: "late",
@@ -174,25 +174,25 @@ export const spinalCordInjury: TopicPage = {
       { test: "Observations, blood gas and bedside vital capacity", shows: "Neurogenic shock and failing ventilation; a falling vital capacity warns of the need for ventilatory support.", node: "breathing", claims: ["NEU-SCI-020"] },
     ],
     confirmatory: [
-      { test: "CT of the spine (with the trauma CT in adults)", shows: "Fractures, alignment and stability. A second spinal injury at another level is common, so the whole spine is imaged when one is found.", node: "imaging", claims: ["NEU-SCI-020"] },
+      { test: "CT of the spine (with the trauma CT in adults)", shows: "Fractures, alignment and stability. A second spinal injury at another level is common, so the whole spine is imaged when one is found.", node: "imaging", claims: ["NEU-SCI-001"] },
     ],
     definitive: [
-      { test: "MRI of the spine", shows: "The cord itself, discs, ligaments and haematoma. Needed when there are neurological signs, and it guides surgery.", node: "imaging", claims: ["NEU-SCI-020"] },
+      { test: "MRI of the spine", shows: "The cord itself, discs, ligaments and haematoma. Needed when there are neurological signs, and it guides surgery.", node: "imaging", claims: ["NEU-SCI-001"] },
     ],
   },
   management: {
     immediate: [
-      { action: "Protect the spine: manual in-line stabilisation, then full spinal motion restriction; move by log roll", claims: ["NEU-SCI-020"] },
-      { action: "ABCDE with airway control that keeps the neck still; give oxygen and support ventilation early in cervical injury", claims: ["NEU-SCI-020"] },
+      { action: "Protect the spine: manual in-line stabilisation, then full spinal motion restriction; move by log roll", claims: ["NEU-SCI-001", "NEU-SCI-020"] },
+      { action: "ABCDE with airway control that keeps the neck still; give oxygen and support ventilation early in cervical injury", claims: ["NEU-SCI-001", "NEU-SCI-020"] },
       { action: "Treat hypotension: look for and stop bleeding first; in neurogenic shock give cautious fluids, then vasopressors, and atropine for significant bradycardia", claims: ["NEU-SCI-020"] },
     ],
     firstLine: [
       { action: "Urinary catheter, keep warm, pressure-area care from the first hours, and gastric protection", claims: ["NEU-SCI-020"] },
-      { action: "Early discussion with spinal surgeons and the linked spinal cord injury centre", claims: ["NEU-SCI-020"] },
-      { action: "High-dose corticosteroids are not part of routine UK practice for acute traumatic injury", claims: ["NEU-SCI-020"] },
+      { action: "The trauma team leader contacts the on-call spinal or neurosurgeon immediately; the surgeon contacts the linked spinal cord injury centre consultant within 4 hours of diagnosis", claims: ["NEU-SCI-001"] },
+      { action: "Do not give methylprednisolone, nimodipine or naloxone for neuroprotection in the acute stage of traumatic spinal cord injury", claims: ["NEU-SCI-001"] },
     ],
     definitive: [
-      { action: "Surgical decompression and stabilisation, or bracing, according to the fracture pattern and neurology", claims: ["NEU-SCI-020"] },
+      { action: "Surgical decompression and stabilisation, or bracing, according to the fracture pattern and neurology", claims: ["NEU-SCI-001", "NEU-SCI-020"] },
       { action: "Specialist rehabilitation: bladder and bowel programmes, venous thromboembolism prophylaxis, skin care, spasticity management, psychological support and equipment", claims: ["NEU-SCI-020"] },
     ],
     escalation: [
@@ -308,9 +308,10 @@ export const spinalCordInjury: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng41, S.ukGuidance, S.textbook],
   claims: [
     { id: "NEU-SCI-010", text: "Spinal tract anatomy and crossing, primary and secondary cord injury, spinal shock and neurogenic shock, segmental supply of the diaphragm and sympathetic outflow, incomplete cord syndromes, autonomic dysreflexia and the long-term complications of cord injury. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "NEU-SCI-020", text: "Spinal motion restriction and ABCDE assessment in suspected injury; neurological charting including sacral sparing; CT of the spine in adults and MRI for neurological signs; excluding haemorrhage before attributing hypotension to neurogenic shock; cautious fluids and vasopressors; no routine high-dose corticosteroids; early liaison with spinal surgery and a spinal cord injury centre; rehabilitation and prevention of complications; first steps in autonomic dysreflexia. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "NEU-SCI-001", text: "NICE NG41: assess in a catastrophic haemorrhage, airway with in-line spinal immobilisation, breathing, circulation, disability sequence; protect the cervical spine with manual in-line immobilisation, especially during airway interventions; use the Canadian C-spine rule to decide on full in-line immobilisation (semi-rigid collar unless contraindicated, scoop stretcher) and imaging; do not transport on a longboard; take suspected spinal cord injury to a major trauma centre, not directly to a spinal cord injury centre; image urgently: CT in adults (16 or over), MRI in children with strong suspicion, and MRI after CT whenever there is a neurological abnormality that could be due to cord injury; the trauma team leader contacts the spinal surgeon immediately and the surgeon contacts the spinal cord injury centre within 4 hours; do not use methylprednisolone, nimodipine or naloxone for neuroprotection.", source: "nice-ng41", locator: "Recommendations 1.1.1-1.1.19, 1.3.1-1.3.7, 1.4.1-1.4.9, 1.5.1-1.5.9, 1.6.1-1.6.4, 1.7.1-1.7.3", review: "unreviewed" },
+    { id: "NEU-SCI-020", text: "Neurological examination including sacral sparing, blood gas and vital capacity, management of neurogenic shock (fluids, vasopressors, atropine), catheter, pressure care, rehabilitation, ventilation for respiratory failure, and autonomic dysreflexia. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

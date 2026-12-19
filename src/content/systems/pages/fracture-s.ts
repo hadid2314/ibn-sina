@@ -106,7 +106,7 @@ export const fractureS: TopicPage = {
       label: "Open fracture: infection risk",
       from: [{ id: "break", verb: "if the skin is breached causes", type: "risk" }],
       why: "Bacteria reach the fracture site; deep infection and osteomyelitis threaten healing.",
-      claims: ["MSK-FRAC-020"],
+      claims: ["MSK-FRAC-001", "MSK-FRAC-020"],
     },
     {
       id: "neurovasc",
@@ -150,7 +150,7 @@ export const fractureS: TopicPage = {
           student: "Document neurovascular status before and after any manipulation; any wound near a fracture makes it open until proven otherwise.",
         },
         node: "neurovasc",
-        claims: ["MSK-FRAC-020"],
+        claims: ["MSK-FRAC-001", "MSK-FRAC-020"],
       },
       { test: "Plain X-ray, two orthogonal views including the joint above and below", shows: "Pattern, displacement and joint involvement.", node: "xray", claims: ["MSK-FRAC-020"] },
     ],
@@ -165,7 +165,7 @@ export const fractureS: TopicPage = {
   management: {
     immediate: [
       { action: "Analgesia, splint the limb, check and record neurovascular status; reduce a grossly deformed limb with compromised circulation urgently", claims: ["MSK-FRAC-020"] },
-      { action: "Open fracture: prompt intravenous antibiotics, tetanus cover, photograph, remove gross contamination, saline-soaked dressing, splint, urgent surgical debridement", claims: ["MSK-FRAC-020"] },
+      { action: "Open fracture: intravenous antibiotics as soon as possible (ideally within 1 hour of injury), tetanus cover, photograph the wound, no irrigation of long-bone or hindfoot wounds before excision, saline-soaked dressing under an occlusive layer, splint; wound excision immediately if highly contaminated, within 12 hours for high-energy injuries and within 24 hours otherwise, by orthopaedic and plastic surgeons together", claims: ["MSK-FRAC-001", "MSK-FRAC-020"] },
     ],
     firstLine: [
       { action: "Undisplaced or stable fractures: immobilise in a cast or splint, elevate, and follow up with repeat X-ray", claims: ["MSK-FRAC-020"] },
@@ -176,7 +176,7 @@ export const fractureS: TopicPage = {
       { action: "Pathological fracture: treat the cause (oncology, bone protection) and choose fixation that allows for continued disease", claims: ["MSK-FRAC-020"] },
     ],
     escalation: [
-      { action: "Vascular injury, compartment syndrome or haemodynamic instability: senior orthopaedic and vascular help immediately", claims: ["MSK-FRAC-020"] },
+      { action: "Vascular injury, compartment syndrome or haemodynamic instability: senior orthopaedic and vascular help immediately", claims: ["MSK-FRAC-001", "MSK-FRAC-020"] },
       { action: "Rehabilitation with physiotherapy; fracture after low-energy injury in an adult: assess for osteoporosis", claims: ["MSK-FRAC-020"] },
     ],
   },
@@ -286,9 +286,10 @@ export const fractureS: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng37, S.ukGuidance, S.textbook],
   claims: [
     { id: "MSK-FRAC-010", text: "Bone structure and biomechanics, fracture patterns and description, displacement by muscle pull, fracture haematoma and the stages of healing, primary and secondary bone healing and strain theory, clinical features, neurovascular and compartment injury, causes of pathological fracture including myeloma, metastases and metabolic bone disease. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "MSK-FRAC-001", text: "NICE NG37 (complex fractures): pelvic binder if bleeding from a pelvic fracture is suspected after high-energy trauma, removed within 24 hours; open fractures: no irrigation of long-bone, hindfoot or midfoot wounds before excision, a saline-soaked dressing under an occlusive layer, intravenous antibiotics as soon as possible (preferably within 1 hour of injury), photographs, and wound excision immediately if highly contaminated, within 12 hours for high-energy injuries and within 24 hours otherwise, with fixation and cover by a combined orthoplastic team; diagnose vascular injury on hard signs (no pulse, ongoing bleeding, expanding haematoma) and do not rely on capillary return or Doppler; explore immediately if hard signs persist after realignment; watch for compartment syndrome for 48 hours after tibial fracture or fixation; document neurovascular status in both limbs.", source: "nice-ng37", locator: "Recommendations 1.1.7-1.1.12, 1.2.1-1.2.33, 1.3.3-1.3.7", review: "unreviewed" },
     { id: "MSK-FRAC-020", text: "Primary survey in major trauma; neurovascular and skin examination before and after manipulation; X-ray in two orthogonal views including the joints above and below; CT for complex and intra-articular fractures and MRI for occult fractures; analgesia, reduce, hold, rehabilitate; open fractures managed with prompt intravenous antibiotics, tetanus cover, photograph, dressing, splintage and urgent debridement; operative fixation options; investigation of pathological fractures with bloods, myeloma screen, staging and biopsy before fixation when uncertain; osteoporosis assessment after low-energy fracture. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
