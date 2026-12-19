@@ -2903,6 +2903,16 @@ export const S = {
     status: "read",
     note: "Public information page: eligibility, invitation interval and contents of the check. Read in full. England only.",
   },
+  btsPleural2023: {
+    id: "bts-pleural-2023",
+    title: "British Thoracic Society Guideline for pleural disease",
+    issuer: "British Thoracic Society (BTS)",
+    url: "https://thorax.bmj.com/content/78/Suppl_3/s1",
+    version: "Thorax 2023, volume 78, supplement 3, s1 (doi 10.1136/thorax-2022-219784)",
+    checked: "2026-12-19",
+    status: "read",
+    note: "Summary of recommendations and good practice points read (spontaneous pneumothorax, undiagnosed unilateral effusion, pleural infection, pleural malignancy). Full evidence sections not read. Adults.",
+  },
   textbook: {
     id: "physiology-text",
     title: "Physiology and pathology textbook (edition to be chosen by the editor)",

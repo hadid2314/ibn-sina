@@ -19,7 +19,7 @@ export const pleuralEffusionPresentation: TopicPage = {
     beginner:
       "A pleural effusion is fluid around the lung, found on examination or on an X-ray. It is a clue, not a diagnosis: the job is to find out why it is there. Heart, liver and kidney problems push watery fluid out of healthy vessels, usually on both sides. Infection, cancer, clots and inflammation make the lining leak protein-rich fluid, often on one side. Taking a small sample of the fluid usually shows which kind it is.",
     student:
-      "Approach any effusion by asking: one side or both, does the clinical picture explain it, and is it a transudate or exudate? Bilateral effusions with clear heart failure, cirrhosis or nephrotic syndrome can be treated first and sampled only if they persist or look atypical. Unilateral or unexplained effusions need ultrasound-guided aspiration for appearance, protein, lactate dehydrogenase (LDH), pH, glucose, cytology, microscopy and culture. Light's criteria identify an exudate (fluid-to-serum protein above 0.5, fluid-to-serum LDH above 0.6, or fluid LDH above two-thirds of the upper limit of normal for serum). Common exudates: parapneumonic, malignant (lung, breast, lymphoma, mesothelioma), tuberculosis (TB), pulmonary embolism (PE). A pH below 7.2 in suspected infection needs a chest drain. Persistent undiagnosed exudates need CT and pleural biopsy.",
+      "Approach any effusion by asking: one side or both, does the clinical picture explain it, and is it a transudate or exudate? Bilateral effusions with clear heart failure, cirrhosis or nephrotic syndrome can be treated first and sampled only if they persist or look atypical. Unilateral or unexplained effusions need ultrasound-guided aspiration for appearance, protein, lactate dehydrogenase (LDH), pH, glucose, cytology, microscopy and culture. Light's criteria identify an exudate (fluid-to-serum protein above 0.5, fluid-to-serum LDH above 0.6, or fluid LDH above two-thirds of the upper limit of normal for serum). Common exudates: parapneumonic, malignant (lung, breast, lymphoma, mesothelioma), tuberculosis (TB), pulmonary embolism (PE). A pH of 7.2 or below in suspected infection needs a chest drain. Persistent undiagnosed exudates need CT and pleural biopsy.",
     advanced:
       "Diagnostic yield rises with each step: fluid cytology identifies many but not all malignant effusions, and repeat cytology adds only a little, which is why image-guided or thoracoscopic biopsy follows quickly when malignancy is suspected. Pleural fluid adenosine deaminase helps in TB, where culture is slow and often negative, but its value depends on local TB prevalence. A tiny effusion is often a bystander, for example after abdominal surgery, and not every one needs a needle.",
   },
@@ -33,7 +33,7 @@ export const pleuralEffusionPresentation: TopicPage = {
     "An effusion is a sign: always find the cause.",
     "Bilateral with obvious heart failure: treat and watch. Unilateral or atypical: sample under ultrasound.",
     "Light's criteria separate exudate from transudate.",
-    "pH below 7.2 in pleural infection: chest drain.",
+    "pH of 7.2 or below in pleural infection: chest drain.",
     "Negative cytology does not exclude cancer, especially mesothelioma.",
   ],
   mechanism: [
@@ -130,7 +130,7 @@ export const pleuralEffusionPresentation: TopicPage = {
       predict: "Fluid pH is 7.05 and glucose is very low in a patient with pneumonia. What does that tell you to do?",
       why: {
         beginner: "Testing the fluid shows which kind it is, and can find germs or cancer cells.",
-        student: "Light's criteria for exudate. Pus or organisms: empyema. pH below 7.2: complicated parapneumonic effusion needing drainage. Low glucose: infection, rheumatoid disease, malignancy. Lymphocytes: TB or malignancy. Malignant cells on cytology. Blood-stained: malignancy, PE, trauma. Milky: chylothorax.",
+        student: "Light's criteria for exudate. Pus or organisms: empyema. pH of 7.2 or below: complicated parapneumonic effusion needing drainage. Low glucose: infection, rheumatoid disease, malignancy. Lymphocytes: TB or malignancy. Malignant cells on cytology. Blood-stained: malignancy, PE, trauma. Milky: chylothorax.",
       },
       claims: ["RSP-PEP-010"],
     },
@@ -172,7 +172,7 @@ export const pleuralEffusionPresentation: TopicPage = {
     labs: [
       { text: "Chest radiograph: blunted costophrenic angle with a meniscus", node: "signs" },
       { text: "Exudate by Light's criteria", node: "fluid" },
-      { text: "Pleural fluid pH below 7.2", node: "empyema" },
+      { text: "Pleural fluid pH of 7.2 or below", node: "empyema" },
     ],
   },
   investigations: {
@@ -189,31 +189,31 @@ export const pleuralEffusionPresentation: TopicPage = {
           student: "Appearance, protein, LDH, pH (in a blood gas syringe), glucose, cytology, Gram stain and culture, and TB tests if suspected. Not needed first for bilateral effusions with a clear transudative cause.",
         },
         node: "fluid",
-        claims: ["RSP-PEP-020"],
+        claims: ["RSP-PEP-001"],
       },
     ],
     definitive: [
       { test: "Contrast-enhanced CT of the chest (with the effusion still present)", shows: "Pleural nodularity or thickening, a primary tumour, nodes, loculation or PE.", node: "malignant", claims: ["RSP-PEP-020"] },
-      { test: "Pleural biopsy: image-guided or at thoracoscopy", shows: "Histology for mesothelioma and other cancers; histology and culture for TB.", node: "malignant", claims: ["RSP-PEP-020"] },
+      { test: "Pleural biopsy: image-guided or at thoracoscopy", shows: "Histology for mesothelioma and other cancers; histology and culture for TB.", node: "malignant", claims: ["RSP-PEP-001"] },
     ],
   },
   management: {
     immediate: [
       { action: "ABCDE; oxygen if hypoxic; therapeutic aspiration for a large effusion causing respiratory distress", claims: ["RSP-PEP-020"] },
-      { action: "Suspected pleural infection: sample promptly, start antibiotics, and insert a chest drain for pus, organisms or pH below 7.2", claims: ["RSP-PEP-020"] },
+      { action: "Suspected pleural infection: sample promptly, start antibiotics, and insert a chest drain for pus, organisms or pH of 7.2 or below", claims: ["RSP-PEP-002", "RSP-PEP-020"] },
     ],
     firstLine: [
       { action: "Bilateral effusions with clear heart failure: treat the failure with diuretics and reassess; sample if they persist or are atypical", claims: ["RSP-PEP-020"] },
-      { action: "Unilateral or unexplained effusion: diagnostic aspiration under ultrasound before any drainage", claims: ["RSP-PEP-020"] },
+      { action: "Unilateral or unexplained effusion: diagnostic aspiration under ultrasound before any drainage", claims: ["RSP-PEP-001", "RSP-PEP-020"] },
       { action: "Drain large volumes in a controlled way to reduce the risk of re-expansion pulmonary oedema", claims: ["RSP-PEP-020"] },
     ],
     definitive: [
       { action: "Treat the cause: antibiotics, anti-tuberculous therapy, anticoagulation, cancer treatment", claims: ["RSP-PEP-020"] },
-      { action: "Recurrent malignant effusion: talc pleurodesis or an indwelling pleural catheter, chosen with the patient", claims: ["RSP-PEP-020"] },
+      { action: "Recurrent malignant effusion: talc pleurodesis or an indwelling pleural catheter, chosen with the patient", claims: ["RSP-PEP-001"] },
     ],
     escalation: [
-      { action: "Suspected malignancy or undiagnosed exudate: refer to the respiratory or pleural service for CT and biopsy", claims: ["RSP-PEP-020"] },
-      { action: "Pleural infection not settling with drainage and antibiotics: early thoracic surgical discussion", claims: ["RSP-PEP-020"] },
+      { action: "Suspected malignancy or undiagnosed exudate: refer to the respiratory or pleural service for CT and biopsy", claims: ["RSP-PEP-001", "RSP-PEP-020"] },
+      { action: "Pleural infection not settling with drainage and antibiotics: early thoracic surgical discussion", claims: ["RSP-PEP-002", "RSP-PEP-020"] },
     ],
   },
   reasoning: [
@@ -246,7 +246,7 @@ export const pleuralEffusionPresentation: TopicPage = {
       keyPoints: ["Complicated parapneumonic effusion or empyema", "Low pH reflects bacterial and neutrophil metabolism", "Antibiotics alone will not clear it", "Chest drain and continued antibiotics"],
       model: "A complicated parapneumonic effusion or early empyema. The low pH shows active infection in the pleural space; it needs a chest drain alongside antibiotics, with surgical discussion if it does not resolve.",
       answerLabel: "Complicated parapneumonic effusion",
-      rule: "Pleural pH below 7.2: drain.",
+      rule: "Pleural pH of 7.2 or below: drain.",
     },
     q3: {
       kind: "discrimination",
@@ -322,9 +322,11 @@ export const pleuralEffusionPresentation: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.btsPleural2023, S.ukGuidance, S.textbook],
   claims: [
     { id: "RSP-PEP-010", text: "Pleural fluid formation and lymphatic drainage; hydrostatic, oncotic, inflammatory and malignant mechanisms; hepatic hydrothorax; symptoms and signs of effusion and its causes; Light's criteria and pleural fluid characteristics; complicated parapneumonic effusion, empyema and trapped lung; limited sensitivity of cytology; asbestos, latency and mesothelioma biology. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "RSP-PEP-020", text: "Chest radiograph, thoracic ultrasound and bloods; ultrasound-guided diagnostic aspiration of unilateral or unexplained effusions with full fluid analysis; contrast CT before full drainage; image-guided or thoracoscopic pleural biopsy; therapeutic aspiration for distress; antibiotics and chest drain for pus, organisms or pH below 7.2; diuretics first for bilateral effusions with clear heart failure; controlled drainage of large volumes; treating the cause; pleurodesis or indwelling pleural catheter for recurrent malignant effusion; referral to respiratory or pleural services and thoracic surgery. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "RSP-PEP-001", text: "BTS 2023 (undiagnosed unilateral effusion): always use image guidance for thoracentesis; send 25 to 50 mL for cytology when malignancy is suspected, and fluid in plain and blood culture bottles when infection is possible; cytology is the first test for suspected secondary pleural malignancy, and a negative result should prompt further investigation; pleural fluid biomarkers should not be used to diagnose secondary malignancy; serum NT-proBNP can support heart failure as the cause; tissue culture is preferred for suspected tuberculous effusion; pleural biopsy is image-guided or thoracoscopic, never blind; a negative CT does not exclude malignancy. Malignant effusion: definitive intervention should not wait for systemic anticancer therapy; offer a choice of indwelling pleural catheter or talc pleurodesis first line if the lung is expandable, rather than repeated aspiration.", source: "bts-pleural-2023", locator: "Summary of recommendations and good practice points: investigation of the undiagnosed unilateral pleural effusion; pleural malignancy", review: "unreviewed" },
+    { id: "RSP-PEP-002", text: "BTS 2023 (pleural infection): if diagnostic aspiration is not frank pus, measure pH immediately; pH 7.2 or below means high risk of complicated parapneumonic effusion or infection and an intercostal drain should be inserted if safe; pH above 7.2 and below 7.4 is intermediate, so measure LDH and consider a drain if above 900 IU/L with supporting features; pH 7.4 or above needs no immediate drain; if pH is unavailable, glucose below 3.3 mmol/L suggests infection. Do not contaminate the pH sample with local anaesthetic or heparin. Use a small-bore drain (14 F or smaller). Consider intrapleural tissue plasminogen activator with DNase (10 mg and 5 mg twice daily for 3 days) for a residual collection after drainage; not either agent alone and not streptokinase. VATS is preferred over thoracotomy when surgery is needed; RAPID score can stratify risk.", source: "bts-pleural-2023", locator: "Summary of recommendations and good practice points: pleural infection", review: "unreviewed" },
+    { id: "RSP-PEP-020", text: "Blood tests and natriuretic peptide use; bilateral effusions in heart failure; drainage volume limits; treating the cause. Not yet checked against NICE or other UK guidance. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

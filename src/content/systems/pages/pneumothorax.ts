@@ -173,16 +173,16 @@ export const pneumothorax: TopicPage = {
       { action: "Tension pneumothorax: high-flow oxygen and immediate decompression with a large-bore cannula (second intercostal space in the mid-clavicular line, or the fourth or fifth space just in front of the mid-axillary line), followed by a chest drain", claims: ["RESP-PTX-020"] },
     ],
     firstLine: [
-      { action: "Primary spontaneous pneumothorax with minimal symptoms: conservative management with safety-net advice and early outpatient review", claims: ["RESP-PTX-020"] },
-      { action: "Symptomatic primary spontaneous pneumothorax: needle aspiration, an ambulatory valve device or a chest drain, chosen by the patient's priorities and local expertise", claims: ["RESP-PTX-020"] },
-      { action: "Secondary spontaneous pneumothorax or high-risk features (hypoxia, haemodynamic compromise, bilateral disease, underlying lung disease, older smokers): admit, give oxygen and usually insert a chest drain", claims: ["RESP-PTX-020"] },
+      { action: "Primary spontaneous pneumothorax with minimal symptoms: conservative management with safety-net advice and early outpatient review", claims: ["RESP-PTX-001"] },
+      { action: "Symptomatic primary spontaneous pneumothorax: needle aspiration, an ambulatory valve device or a chest drain, chosen by the patient's priorities and local expertise", claims: ["RESP-PTX-001"] },
+      { action: "Secondary spontaneous pneumothorax or high-risk features (hypoxia, haemodynamic compromise, bilateral disease, underlying lung disease, older smokers): admit, give oxygen and usually insert a chest drain", claims: ["RESP-PTX-001", "RESP-PTX-020"] },
     ],
     definitive: [
       { action: "Chest drain inserted in the safe triangle with an underwater seal; never clamp a bubbling drain", claims: ["RESP-PTX-020"] },
-      { action: "Advice on discharge: stop smoking; do not fly until resolution is confirmed; avoid scuba diving for life unless a definitive surgical procedure has been done; return immediately if breathless", claims: ["RESP-PTX-020"] },
+      { action: "Advice on discharge: stop smoking; do not fly until resolution is confirmed; avoid scuba diving for life unless a definitive surgical procedure has been done; return immediately if breathless", claims: ["RESP-PTX-001", "RESP-PTX-020"] },
     ],
     escalation: [
-      { action: "Persistent air leak or failure of the lung to re-expand after a few days, a recurrence on the same side, a first episode on the other side, bilateral pneumothorax or a high-risk occupation such as pilot or diver: refer to thoracic surgery for video-assisted surgery with pleurodesis", claims: ["RESP-PTX-020"] },
+      { action: "Persistent air leak or failure of the lung to re-expand after a few days, a recurrence on the same side, a first episode on the other side, bilateral pneumothorax or a high-risk occupation such as pilot or diver: refer to thoracic surgery for video-assisted surgery with pleurodesis", claims: ["RESP-PTX-001", "RESP-PTX-020"] },
     ],
   },
   reasoning: [
@@ -291,9 +291,10 @@ export const pneumothorax: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.btsPleural2023, S.ukGuidance, S.textbook],
   claims: [
     { id: "RESP-PTX-010", text: "Pleural pressure and lung recoil, causes and classification of pneumothorax, physical signs and radiographic appearance, the physiology of tension pneumothorax and obstructive shock, gas expansion with falling ambient pressure, and the general direction of evidence on conservative management. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "RESP-PTX-020", text: "Clinical diagnosis and immediate decompression of tension pneumothorax with the sites described; erect chest radiograph, ultrasound and CT; conservative management, aspiration, ambulatory devices or chest drain according to symptoms and risk; admission and drainage for secondary pneumothorax; the safe triangle; advice on smoking, flying and diving; indications for thoracic surgical referral. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "RESP-PTX-001", text: "BTS 2023: conservative management can be considered for minimally symptomatic or asymptomatic primary spontaneous pneumothorax in adults, whatever its size; ambulatory management for primary spontaneous pneumothorax where support, expertise and follow-up exist; otherwise needle aspiration or tube drainage. Chemical pleurodesis can be considered to prevent recurrence of secondary spontaneous pneumothorax. Surgery can be considered at first presentation when preventing recurrence matters (tension pneumothorax, high-risk occupations such as divers and pilots), and should be considered after a second ipsilateral or first contralateral pneumothorax; surgical pleurodesis and/or bullectomy, usually by VATS. Autologous blood pleurodesis or endobronchial therapy for persistent air leak if unfit for surgery. Discuss options with the patient, favouring the least invasive; give discharge and activity advice to everyone.", source: "bts-pleural-2023", locator: "Summary of recommendations and good practice points: spontaneous pneumothorax", review: "unreviewed" },
+    { id: "RESP-PTX-020", text: "Clinical assessment for tension, chest radiograph, ultrasound and CT use; tension decompression sites; drain insertion and the safe triangle; admission criteria for secondary pneumothorax; flying and diving advice. Not yet checked against NICE or other UK guidance. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

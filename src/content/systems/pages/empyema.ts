@@ -12,13 +12,13 @@ export const empyema: TopicPage = {
       "A 56-year-old man who drinks heavily was started on oral antibiotics for a right lower lobe pneumonia eight days ago. He is no better. He still has fevers every evening, sharp pain on the right when he breathes in, and he has lost his appetite. His temperature is 38.6 °C. The right lung base is stony dull to percussion with absent breath sounds. C-reactive protein, which had started to fall, has risen again. A chest X-ray shows a large right-sided effusion with a rounded edge that does not shift when he lies on his side.",
     question: "Why has he not improved on antibiotics, and what does the fluid need?",
     reveal:
-      "Empyema: infection has spread from the pneumonia into the pleural space, and the fluid has become pus walled off by fibrin. Antibiotics penetrate this poorly and cannot clear it alone. Ultrasound-guided pleural aspiration confirms it: frank pus, or fluid with a pH below 7.2. He needs intravenous antibiotics that cover anaerobes and prompt chest tube drainage, with early surgical referral if drainage fails.",
+      "Empyema: infection has spread from the pneumonia into the pleural space, and the fluid has become pus walled off by fibrin. Antibiotics penetrate this poorly and cannot clear it alone. Ultrasound-guided pleural aspiration confirms it: frank pus, or fluid with a pH of 7.2 or below. He needs intravenous antibiotics that cover anaerobes and prompt chest tube drainage, with early surgical referral if drainage fails.",
   },
   summary: {
     beginner:
       "An empyema is a collection of pus between the lung and the chest wall. It usually follows pneumonia: infected fluid gathers around the lung, thickens and becomes trapped in pockets. The person stays feverish and unwell despite antibiotics. The pus has to be drained through a tube in the chest as well as treated with antibiotics; a few people need an operation.",
     student:
-      "Empyema is pus in the pleural space, most often the end of a spectrum that begins with a simple parapneumonic effusion and passes through a complicated (infected, fibrinopurulent) effusion. Suspect it when pneumonia fails to improve, with persistent fever, pleuritic pain and a rising or persistently raised C-reactive protein (CRP). Other causes are thoracic surgery, chest trauma, oesophageal rupture and spread from a subphrenic abscess. Ultrasound confirms fluid and septations and guides diagnostic aspiration. Drain if the fluid is pus, if organisms are seen on Gram stain or culture, or if pleural fluid pH is below 7.2; loculation also favours drainage. Management: intravenous antibiotics with anaerobic cover, image-guided chest drain, nutrition and thromboprophylaxis, intrapleural fibrinolytic with DNase if drainage is incomplete, and thoracic surgery (video-assisted thoracoscopic surgery, VATS, or decortication) if sepsis persists.",
+      "Empyema is pus in the pleural space, most often the end of a spectrum that begins with a simple parapneumonic effusion and passes through a complicated (infected, fibrinopurulent) effusion. Suspect it when pneumonia fails to improve, with persistent fever, pleuritic pain and a rising or persistently raised C-reactive protein (CRP). Other causes are thoracic surgery, chest trauma, oesophageal rupture and spread from a subphrenic abscess. Ultrasound confirms fluid and septations and guides diagnostic aspiration. Drain if the fluid is pus, if organisms are seen on Gram stain or culture, or if pleural fluid pH is 7.2 or below; loculation also favours drainage. Management: intravenous antibiotics with anaerobic cover, image-guided chest drain, nutrition and thromboprophylaxis, intrapleural fibrinolytic with DNase if drainage is incomplete, and thoracic surgery (video-assisted thoracoscopic surgery, VATS, or decortication) if sepsis persists.",
     advanced:
       "The three stages overlap and progress at unpredictable speed, so repeated clinical review matters more than any single test. The organisms differ from those of pneumonia: the Streptococcus anginosus group and anaerobes are prominent in community-acquired pleural infection, cultures are negative in a substantial proportion, and hospital-acquired infection brings Staphylococcus aureus including resistant strains and Gram-negative organisms. Pleural pH can vary between locules, so a reassuring pH from one pocket does not exclude infection in another.",
   },
@@ -31,7 +31,7 @@ export const empyema: TopicPage = {
   keyPoints: [
     "Pneumonia that is not improving: look for an effusion.",
     "Sample every significant parapneumonic effusion under ultrasound guidance.",
-    "Pus, organisms, or pleural fluid pH below 7.2: chest drain.",
+    "Pus, organisms, or pleural fluid pH of 7.2 or below: chest drain.",
     "Antibiotics should cover anaerobes; courses are long.",
     "Do not use aminoglycosides for pleural infection: poor activity in acidic pleural fluid.",
     "Failure to improve after drainage and antibiotics: early thoracic surgical opinion.",
@@ -106,11 +106,11 @@ export const empyema: TopicPage = {
     {
       id: "fluid",
       kind: "lab",
-      label: "Pleural fluid: pus or pH below 7.2",
+      label: "Pleural fluid: pus or pH of 7.2 or below",
       from: [{ id: "invasion", verb: "is shown on aspiration as", type: "reveals" }],
       why: {
         beginner: "A sample taken with a needle shows cloudy, acidic fluid or pus, sometimes with germs seen under the microscope.",
-        student: "Turbid fluid or pus; exudate with pH below 7.2, low glucose and high LDH; organisms on Gram stain or culture in some. Blood shows neutrophilia and raised CRP.",
+        student: "Turbid fluid or pus; exudate with pH of 7.2 or below, low glucose and high LDH; organisms on Gram stain or culture in some. Blood shows neutrophilia and raised CRP.",
       },
       claims: ["RESP-EMP-010"],
     },
@@ -141,7 +141,7 @@ export const empyema: TopicPage = {
     { label: "Causes", items: ["Pneumonia", "Thoracic surgery", "Chest trauma", "Oesophageal rupture", "Subphrenic abscess"] },
     { label: "Risk factors", items: ["Diabetes", "Alcohol excess", "Aspiration and poor dentition", "Immunosuppression", "Intravenous drug use"] },
     { label: "Stages", items: ["Simple exudative", "Fibrinopurulent", "Organising"] },
-    { label: "Drain if", items: ["Frank pus", "Organisms on Gram stain or culture", "pH below 7.2", "Loculated effusion"] },
+    { label: "Drain if", items: ["Frank pus", "Organisms on Gram stain or culture", "pH of 7.2 or below", "Loculated effusion"] },
     { label: "Treatment", items: ["Intravenous antibiotics", "Image-guided chest drain", "Intrapleural fibrinolytic with DNase", "VATS or decortication", "Nutrition and thromboprophylaxis"] },
   ],
   presentation: {
@@ -160,7 +160,7 @@ export const empyema: TopicPage = {
     labs: [
       { text: "Neutrophilia and a CRP that fails to fall or rises again", node: "fluid" },
       { text: "Chest X-ray: effusion, sometimes with a rounded pleural-based edge that does not move with posture", node: "invasion" },
-      { text: "Pleural fluid: pus, or exudate with pH below 7.2, low glucose and high LDH", node: "fluid" },
+      { text: "Pleural fluid: pus, or exudate with pH of 7.2 or below, low glucose and high LDH", node: "fluid" },
     ],
   },
   investigations: {
@@ -180,9 +180,9 @@ export const empyema: TopicPage = {
     confirmatory: [
       {
         test: "Ultrasound-guided diagnostic pleural aspiration: appearance, pH, protein, LDH, glucose, Gram stain and culture, cytology",
-        shows: "Frank pus needs no further biochemistry. Otherwise pH below 7.2 indicates a complicated effusion needing drainage. Measure pH in a blood gas analyser, but do not put pus through the analyser.",
+        shows: "Frank pus needs no further biochemistry. Otherwise pH of 7.2 or below indicates a complicated effusion needing drainage. Measure pH in a blood gas analyser, but do not put pus through the analyser.",
         node: "fluid",
-        claims: ["RESP-EMP-020"],
+        claims: ["RESP-EMP-001", "RESP-EMP-020"],
       },
     ],
     definitive: [
@@ -195,15 +195,15 @@ export const empyema: TopicPage = {
       { action: "Empirical intravenous antibiotics by local policy, covering community-acquired organisms and anaerobes (broader cover for hospital-acquired infection), then guided by culture", claims: ["RESP-EMP-020"] },
     ],
     firstLine: [
-      { action: "Image-guided chest drain for pus, organisms on Gram stain or culture, pH below 7.2 or a loculated effusion; manage the drain with regular flushes and daily review", claims: ["RESP-EMP-020"] },
+      { action: "Image-guided chest drain for pus, organisms on Gram stain or culture, pH of 7.2 or below or a loculated effusion; manage the drain with regular flushes and daily review", claims: ["RESP-EMP-001", "RESP-EMP-020"] },
       { action: "Supportive care: analgesia, nutritional support, mobilisation and venous thromboembolism prophylaxis", claims: ["RESP-EMP-020"] },
     ],
     definitive: [
-      { action: "Incomplete drainage or persistent sepsis: repeat imaging, check drain position, and consider intrapleural tissue plasminogen activator with DNase", claims: ["RESP-EMP-020"] },
+      { action: "Incomplete drainage or persistent sepsis: repeat imaging, check drain position, and consider intrapleural tissue plasminogen activator with DNase", claims: ["RESP-EMP-001"] },
       { action: "Prolonged antibiotics, intravenous then oral, for several weeks in total, guided by clinical and CRP response", claims: ["RESP-EMP-020"] },
     ],
     escalation: [
-      { action: "Persisting sepsis and collection despite drainage and antibiotics: early referral to thoracic surgery for VATS drainage or decortication", claims: ["RESP-EMP-020"] },
+      { action: "Persisting sepsis and collection despite drainage and antibiotics: early referral to thoracic surgery for VATS drainage or decortication", claims: ["RESP-EMP-001", "RESP-EMP-020"] },
       { action: "Follow up with a chest X-ray until resolved, and look for an underlying cause such as an obstructing tumour or aspiration", claims: ["RESP-EMP-020"] },
     ],
   },
@@ -227,7 +227,7 @@ export const empyema: TopicPage = {
       stem: "Explain why pleural fluid pH falls in an infected parapneumonic effusion, and why that finding leads to drainage.",
       prompt: "What is happening metabolically inside the closed pleural space?",
       keyPoints: ["Bacteria and neutrophils metabolise glucose", "Lactic acid and carbon dioxide accumulate", "Fibrin loculation prevents clearance", "Low pH marks an infected space unlikely to resolve with antibiotics alone"],
-      model: "Bacteria and activated neutrophils consume glucose and produce lactic acid and carbon dioxide. Fibrin and thickened pleura stop these products diffusing away, so pH and glucose fall and LDH rises. A pH below 7.2 therefore identifies an infected, walled-off collection that antibiotics penetrate poorly and that needs drainage.",
+      model: "Bacteria and activated neutrophils consume glucose and produce lactic acid and carbon dioxide. Fibrin and thickened pleura stop these products diffusing away, so pH and glucose fall and LDH rises. A pH of 7.2 or below therefore identifies an infected, walled-off collection that antibiotics penetrate poorly and that needs drainage.",
       rule: "Acid fluid is infected fluid.",
     },
     q2: {
@@ -244,15 +244,15 @@ export const empyema: TopicPage = {
       stem: "A 60-year-old with pneumonia has a moderate effusion. Ultrasound-guided aspiration yields slightly cloudy fluid with a pH of 7.08. He has been started on intravenous antibiotics.",
       lead: "What is the most appropriate next step?",
       options: [
-        { text: "Insert a chest drain under image guidance", why: "Correct. A pH below 7.2 indicates a complicated parapneumonic effusion." },
+        { text: "Insert a chest drain under image guidance", why: "Correct. A pH of 7.2 or below indicates a complicated parapneumonic effusion." },
         { text: "Continue antibiotics alone and repeat the X-ray in a week", why: "An infected, acidic effusion will not reliably resolve without drainage.", errorType: "threshold" },
         { text: "Repeated therapeutic aspiration only when breathless", why: "Does not achieve source control.", errorType: "application" },
         { text: "Oral furosemide", why: "This is an exudate from infection, not fluid overload.", errorType: "mechanism" },
         { text: "Immediate open thoracotomy", why: "Surgery follows failed drainage; it is not the first step.", errorType: "sequencing" },
       ],
       correct: 0,
-      explanation: "Pus, positive microbiology or pH below 7.2 are indications for chest tube drainage alongside antibiotics.",
-      rule: "pH below 7.2: drain.",
+      explanation: "Pus, positive microbiology or pH of 7.2 or below are indications for chest tube drainage alongside antibiotics.",
+      rule: "pH of 7.2 or below: drain.",
       safetyCritical: true,
     },
     q4: {
@@ -293,7 +293,7 @@ export const empyema: TopicPage = {
     "Frank pus in the pleural space": { beginner: "The trapped fluid turns to pus" },
     "Persistent fever, pleuritic pain and malaise": { beginner: "Fever that will not settle, and pain on breathing in" },
     "Stony dullness and absent breath sounds": { beginner: "The chest sounds dull and quiet on that side" },
-    "Pleural fluid: pus or pH below 7.2": { beginner: "A needle sample shows pus or acid fluid" },
+    "Pleural fluid: pus or pH of 7.2 or below": { beginner: "A needle sample shows pus or acid fluid" },
     "Pleural thickening and trapped lung": { beginner: "A thick rind can trap the lung" },
     "Sepsis, fistula or chest wall extension": { beginner: "The infection can spread or burst through" },
   },
@@ -314,9 +314,10 @@ export const empyema: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.btsPleural2023, S.ukGuidance, S.textbook],
   claims: [
     { id: "RESP-EMP-010", text: "Normal pleural fluid turnover, causes and risk factors for pleural infection, the exudative, fibrinopurulent and organising stages, the fall in pleural fluid pH and glucose, clinical features and signs of effusion, complications, typical organisms and how they differ from those of pneumonia. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "RESP-EMP-020", text: "Assessment with chest X-ray, bloods, blood cultures, thoracic ultrasound and ultrasound-guided pleural aspiration; indications for chest tube drainage (pus, positive Gram stain or culture, pH below 7.2, loculation); empirical intravenous antibiotics with anaerobic cover and avoidance of aminoglycosides; prolonged antibiotic course; nutrition and thromboprophylaxis; intrapleural tissue plasminogen activator with DNase; contrast CT; early thoracic surgical referral when sepsis persists; follow-up imaging. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "RESP-EMP-001", text: "BTS 2023 (pleural infection): if diagnostic aspiration is not frank pus, measure pH immediately; pH 7.2 or below means high risk of complicated parapneumonic effusion or infection and an intercostal drain should be inserted if safe; pH above 7.2 and below 7.4 is intermediate, so measure LDH and consider a drain if above 900 IU/L with supporting features; pH 7.4 or above needs no immediate drain; if pH is unavailable, glucose below 3.3 mmol/L suggests infection. Do not contaminate the pH sample with local anaesthetic or heparin. Use a small-bore drain (14 F or smaller). Consider intrapleural tissue plasminogen activator with DNase (10 mg and 5 mg twice daily for 3 days) for a residual collection after drainage; not either agent alone and not streptokinase. VATS is preferred over thoracotomy when surgery is needed; RAPID score can stratify risk.", source: "bts-pleural-2023", locator: "Summary of recommendations and good practice points: pleural infection", review: "unreviewed" },
+    { id: "RESP-EMP-020", text: "Sepsis care and empirical antibiotic choice and duration; supportive care; follow-up imaging and looking for an underlying cause. Not yet checked against NICE or other UK guidance. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
