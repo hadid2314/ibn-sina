@@ -147,12 +147,12 @@ export const softTissueInjury: TopicPage = {
           student: "Ankle X-ray if malleolar-zone pain with bony tenderness at the posterior edge or tip of either malleolus, or inability to bear weight both immediately and in the department; similar rules for the midfoot and knee.",
         },
         node: "rules",
-        claims: ["MSK-STI-020"],
+        claims: ["MSK-STI-001", "MSK-STI-020"],
       },
-      { test: "Neurovascular examination and compartment assessment", shows: "Nerve injury and early compartment syndrome.", node: "compartment", claims: ["MSK-STI-020"] },
+      { test: "Neurovascular examination and compartment assessment", shows: "Nerve injury and early compartment syndrome.", node: "compartment", claims: ["MSK-STI-001", "MSK-STI-020"] },
     ],
     confirmatory: [
-      { test: "Plain X-ray when indicated", shows: "Excludes fracture and avulsion fracture.", node: "rules", claims: ["MSK-STI-020"] },
+      { test: "Plain X-ray when indicated", shows: "Excludes fracture and avulsion fracture.", node: "rules", claims: ["MSK-STI-001", "MSK-STI-020"] },
       { test: "Ultrasound", shows: "Tendon rupture (Achilles, biceps) and muscle tears or haematoma.", node: "rupture", claims: ["MSK-STI-020"] },
     ],
     definitive: [
@@ -161,8 +161,8 @@ export const softTissueInjury: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "PRICE: protection, rest, ice, compression and elevation; avoid heat, alcohol, running and massage in the first few days", claims: ["MSK-STI-020"] },
-      { action: "Simple analgesia: paracetamol, topical or oral NSAID if no contraindication", claims: ["MSK-STI-020"] },
+      { action: "PRICE: protection, rest, ice, compression and elevation; avoid heat, alcohol, running and massage in the first few days", claims: ["MSK-STI-001", "MSK-STI-020"] },
+      { action: "Simple analgesia: paracetamol, topical or oral NSAID if no contraindication", claims: ["MSK-STI-001", "MSK-STI-020"] },
     ],
     firstLine: [
       { action: "Early weight-bearing and movement as pain allows, with a progressive exercise programme (range, strength, balance)", claims: ["MSK-STI-020"] },
@@ -173,7 +173,7 @@ export const softTissueInjury: TopicPage = {
       { action: "Quadriceps or patellar tendon rupture: surgical repair", claims: ["MSK-STI-020"] },
     ],
     escalation: [
-      { action: "Persistent instability or symptoms beyond several weeks: physiotherapy and orthopaedic or sports medicine referral; ligament reconstruction if needed", claims: ["MSK-STI-020"] },
+      { action: "Persistent instability or symptoms beyond several weeks: physiotherapy and orthopaedic or sports medicine referral; ligament reconstruction if needed", claims: ["MSK-STI-001", "MSK-STI-020"] },
       { action: "Suspected compartment syndrome: urgent surgical review for fasciotomy", claims: ["MSK-STI-020"] },
     ],
   },
@@ -282,9 +282,10 @@ export const softTissueInjury: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksSprains, S.ukGuidance, S.textbook],
   claims: [
     { id: "MSK-STI-010", text: "Structure and healing of ligament, tendon and muscle; definitions and grading of sprains, strains and contusions; mechanisms of lateral ankle sprain; tendon rupture signs including the Simmonds test; myositis ossificans; compartment syndrome after contusion; recurrent instability from laxity and lost proprioception; the debate on NSAIDs and ice and healing. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "MSK-STI-001", text: "NICE CKS Sprains and strains (revised June 2025): a sprain stretches or tears a ligament (commonly ankle, knee, wrist, thumb); a strain affects muscle fibres or tendons (commonly foot, thigh, back). Complications are commoner after severe injuries: chronic instability, pain and swelling, re-injury and post-traumatic osteoarthritis after sprains; atrophy, fibrosis and compartment syndrome after strains. Assess mechanism and timing, previous injury, deformity suggesting fracture or dislocation, instability, weight-bearing, gait and neurovascular status; consider X-ray for associated injury or suspected fracture. Refer to the emergency department for suspected fracture, dislocation, neurovascular compromise, penetrating wound or serious complication. Advise analgesia, initial protection, rest, ice, compression and elevation, and safe return to activity; review after 5 to 7 days; physiotherapy if not improving as expected; orthopaedics if recovery is slow, symptoms worsen or are out of proportion to the injury.", source: "nice-cks-sprains-strains", locator: "CKS Sprains and strains: Summary", review: "unreviewed" },
     { id: "MSK-STI-020", text: "Ottawa ankle and knee rules for X-ray; neurovascular and compartment assessment; ultrasound and MRI for tendon and ligament injury; PRICE and avoiding heat, alcohol, running and massage early; paracetamol and topical or oral NSAIDs; early weight-bearing and progressive rehabilitation; brace for severe sprains; functional bracing or surgery for Achilles rupture with venous thromboembolism assessment; surgical repair of quadriceps and patellar tendon rupture; referral for persistent instability; urgent review for compartment syndrome. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

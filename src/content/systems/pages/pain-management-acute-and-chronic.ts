@@ -167,17 +167,17 @@ export const painManagementAcuteAndChronic: TopicPage = {
           student: "Guides choice and response to treatment; use validated tools in people with cognitive impairment or who cannot self-report.",
         },
         node: "score",
-        claims: ["PHP-PMG-020"],
+        claims: ["PHP-PMG-001", "PHP-PMG-020"],
       },
       { test: "Sedation score, respiratory rate and oxygen saturation on opioids", shows: "Early warning of opioid toxicity; sedation tends to come before respiratory depression.", node: "rr", claims: ["PHP-PMG-020"] },
       { test: "Renal and liver function", shows: "Determines safe choice and dose of opioids, NSAIDs, gabapentinoids and paracetamol.", node: "opioid", claims: ["PHP-PMG-020"] },
     ],
     confirmatory: [
-      { test: "Investigations for the cause where indicated (imaging, inflammatory markers)", shows: "A treatable cause or red flag condition; avoid routine imaging in non-specific chronic pain.", node: "inflam", claims: ["PHP-PMG-020"] },
-      { test: "Screening tools for neuropathic features; mood and sleep assessment", shows: "Neuropathic components; depression and anxiety that amplify pain.", node: "central", claims: ["PHP-PMG-020"] },
+      { test: "Investigations for the cause where indicated (imaging, inflammatory markers)", shows: "A treatable cause or red flag condition; avoid routine imaging in non-specific chronic pain.", node: "inflam", claims: ["PHP-PMG-001", "PHP-PMG-020"] },
+      { test: "Screening tools for neuropathic features; mood and sleep assessment", shows: "Neuropathic components; depression and anxiety that amplify pain.", node: "central", claims: ["PHP-PMG-001", "PHP-PMG-020"] },
     ],
     definitive: [
-      { test: "Multidisciplinary pain assessment for persistent pain", shows: "A biopsychosocial formulation and shared management plan.", node: "central", claims: ["PHP-PMG-020"] },
+      { test: "Multidisciplinary pain assessment for persistent pain", shows: "A biopsychosocial formulation and shared management plan.", node: "central", claims: ["PHP-PMG-001", "PHP-PMG-020"] },
     ],
   },
   management: {
@@ -188,15 +188,15 @@ export const painManagementAcuteAndChronic: TopicPage = {
     firstLine: [
       { action: "Acute pain: multimodal analgesia with regular paracetamol, an NSAID if no contraindication, and an opioid for severe pain at the lowest effective dose with a laxative and antiemetic; plan a step-down", claims: ["PHP-PMG-020"] },
       { action: "Renal impairment: avoid or reduce morphine and codeine; choose an opioid less dependent on renal clearance with specialist advice; avoid NSAIDs", claims: ["PHP-PMG-020"] },
-      { action: "Neuropathic pain: amitriptyline, duloxetine, gabapentin or pregabalin, switching if ineffective; topical capsaicin for localised pain", claims: ["PHP-PMG-020"] },
+      { action: "Neuropathic pain: amitriptyline, duloxetine, gabapentin or pregabalin, switching if ineffective; topical capsaicin for localised pain", claims: ["PHP-PMG-002", "PHP-PMG-020"] },
     ],
     definitive: [
-      { action: "Chronic primary pain: exercise, psychological therapies, pain management programmes and possibly an antidepressant; avoid starting opioids, gabapentinoids or NSAIDs for it", claims: ["PHP-PMG-020"] },
+      { action: "Chronic primary pain: exercise, psychological therapies, pain management programmes and possibly an antidepressant; avoid starting opioids, gabapentinoids or NSAIDs for it", claims: ["PHP-PMG-001", "PHP-PMG-020"] },
       { action: "Long-term opioids: review benefit and harm regularly, agree goals, and taper gradually with support where harms outweigh benefits", claims: ["PHP-PMG-020"] },
       { action: "Cancer and palliative pain: regular opioids titrated to effect, breakthrough doses, adjuvants and specialist palliative care input", claims: ["PHP-PMG-020"] },
     ],
     escalation: [
-      { action: "Uncontrolled acute pain or opioid toxicity: acute pain team or critical care outreach. Persistent complex pain: specialist pain service. Red flag pain: urgent investigation of the cause", claims: ["PHP-PMG-020"] },
+      { action: "Uncontrolled acute pain or opioid toxicity: acute pain team or critical care outreach. Persistent complex pain: specialist pain service. Red flag pain: urgent investigation of the cause", claims: ["PHP-PMG-001", "PHP-PMG-020"] },
     ],
   },
   reasoning: [
@@ -305,9 +305,11 @@ export const painManagementAcuteAndChronic: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksChronicPain, S.cg173, S.ukGuidance, S.textbook],
   claims: [
     { id: "PHP-PMG-010", text: "Nociception and descending modulation; peripheral sensitisation in inflammation; mechanisms of neuropathic and nociplastic pain and central sensitisation; mu-opioid effects and renal accumulation of morphine and codeine metabolites; features of each pain type; opioid toxicity with sedation preceding respiratory depression; harms of analgesics; factors in the transition from acute to chronic pain. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "PHP-PMG-002", text: "NICE CG173 (adults, non-specialist settings): offer a choice of amitriptyline, duloxetine, gabapentin or pregabalin for neuropathic pain other than trigeminal neuralgia, switching to another of the four if ineffective or not tolerated; tramadol only as acute rescue; capsaicin cream for localised pain in people avoiding oral treatment; do not start cannabis extract, capsaicin patch, lacosamide, lamotrigine, levetiracetam and similar without specialist advice; offer carbamazepine first for trigeminal neuralgia (following MHRA pregnancy advice) and seek specialist advice or refer early if it fails, is not tolerated or is contraindicated; consider a pain or condition-specific service for severe or limiting pain; review early after starting and regularly.", source: "nice-cg173", locator: "Recommendations 1.1.1-1.1.14", review: "unreviewed" },
+    { id: "PHP-PMG-001", text: "NICE CKS Chronic pain (revised January 2025): chronic pain persists or recurs for more than 3 months; chronic primary pain carries significant emotional distress or functional disability. Carry out a biopsychosocial assessment and agree a care and support plan; manage pain with a known cause by the relevant guideline. For chronic primary pain, offer a supervised group exercise programme and self-management advice and encourage activity; consider acceptance and commitment therapy or cognitive behavioural therapy, a course of acupuncture or dry needling, or an antidepressant. Do not offer antiepileptics including gabapentinoids, antipsychotics, benzodiazepines, trigger point injections, ketamine, NSAIDs, opioids or paracetamol. Refer to specialists for red flags, failing or poorly controlled management, significant distress, or suspected complex regional pain syndrome.", source: "nice-cks-chronic-pain", locator: "CKS Chronic pain: Summary", review: "unreviewed" },
     { id: "PHP-PMG-020", text: "Pain and function assessment; sedation score and respiratory rate monitoring on opioids; renal and liver function to guide drug choice; targeted investigation of red flags; neuropathic screening and mood assessment; multidisciplinary pain assessment; naloxone titrated to breathing for opioid toxicity; multimodal acute analgesia with laxative and antiemetic; opioid choice in renal impairment; amitriptyline, duloxetine, gabapentin or pregabalin and topical capsaicin for neuropathic pain; exercise, psychological therapy and avoiding opioids, gabapentinoids and NSAIDs for chronic primary pain; long-term opioid review and tapering; palliative pain principles; escalation to acute pain, outreach and specialist pain services. Doses deliberately omitted. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

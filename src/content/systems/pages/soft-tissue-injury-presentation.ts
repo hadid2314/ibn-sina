@@ -181,9 +181,9 @@ export const softTissueInjuryPresentation: TopicPage = {
           student: "Calf squeeze for Achilles rupture, straight-leg raise for the extensor mechanism, Lachman for ACL; check pulses and sensation.",
         },
         node: "test",
-        claims: ["MSP-STI-020"],
+        claims: ["MSP-STI-001", "MSP-STI-020"],
       },
-      { test: "Apply a fracture decision rule; plain radiographs when indicated", shows: "Fracture or avulsion fragment.", node: "img", claims: ["MSP-STI-020"] },
+      { test: "Apply a fracture decision rule; plain radiographs when indicated", shows: "Fracture or avulsion fragment.", node: "img", claims: ["MSP-STI-001", "MSP-STI-020"] },
     ],
     confirmatory: [
       { test: "Ultrasound for suspected tendon rupture when the diagnosis is uncertain", shows: "Gap and its size.", node: "img", claims: ["MSP-STI-020"] },
@@ -195,11 +195,11 @@ export const softTissueInjuryPresentation: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Analgesia; protect the injured part; elevation, ice and compression early; check neurovascular status", claims: ["MSP-STI-020"] },
+      { action: "Analgesia; protect the injured part; elevation, ice and compression early; check neurovascular status", claims: ["MSP-STI-001", "MSP-STI-020"] },
       { action: "Suspected compartment syndrome: remove constricting dressings and seek immediate orthopaedic review for fasciotomy", claims: ["MSP-STI-020"] },
     ],
     firstLine: [
-      { action: "Sprains and strains: early graded mobilisation and loading, with physiotherapy if recovery is slow; advise on expected recovery and return to sport", claims: ["MSP-STI-020"] },
+      { action: "Sprains and strains: early graded mobilisation and loading, with physiotherapy if recovery is slow; advise on expected recovery and return to sport", claims: ["MSP-STI-001", "MSP-STI-020"] },
       { action: "Achilles rupture: equinus cast or boot, venous thromboembolism risk assessment and prompt fracture clinic or orthopaedic referral", claims: ["MSP-STI-020"] },
     ],
     definitive: [
@@ -208,7 +208,7 @@ export const softTissueInjuryPresentation: TopicPage = {
       { action: "Overuse tendinopathy: activity modification and progressive loading exercise", claims: ["MSP-STI-020"] },
     ],
     escalation: [
-      { action: "Orthopaedics urgently for compartment syndrome, locked knee, extensor mechanism rupture and neurovascular injury; sports medicine or physiotherapy for persistent instability", claims: ["MSP-STI-020"] },
+      { action: "Orthopaedics urgently for compartment syndrome, locked knee, extensor mechanism rupture and neurovascular injury; sports medicine or physiotherapy for persistent instability", claims: ["MSP-STI-001", "MSP-STI-020"] },
     ],
   },
   reasoning: [
@@ -317,9 +317,10 @@ export const softTissueInjuryPresentation: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksSprains, S.ukGuidance, S.textbook],
   claims: [
     { id: "MSP-STI-010", text: "Structure and healing of muscle, tendon and ligament; sprains, strains and contusions; tendon rupture and its risk factors; ACL and meniscal injury; overuse tendinopathy; timing of swelling; calf squeeze and Lachman tests; compartment syndrome, instability, re-rupture and venous thrombosis; evidence on ice and anti-inflammatory drugs. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "MSP-STI-001", text: "NICE CKS Sprains and strains (revised June 2025): a sprain stretches or tears a ligament (commonly ankle, knee, wrist, thumb); a strain affects muscle fibres or tendons (commonly foot, thigh, back). Complications are commoner after severe injuries: chronic instability, pain and swelling, re-injury and post-traumatic osteoarthritis after sprains; atrophy, fibrosis and compartment syndrome after strains. Assess mechanism and timing, previous injury, deformity suggesting fracture or dislocation, instability, weight-bearing, gait and neurovascular status; consider X-ray for associated injury or suspected fracture. Refer to the emergency department for suspected fracture, dislocation, neurovascular compromise, penetrating wound or serious complication. Advise analgesia, initial protection, rest, ice, compression and elevation, and safe return to activity; review after 5 to 7 days; physiotherapy if not improving as expected; orthopaedics if recovery is slow, symptoms worsen or are out of proportion to the injury.", source: "nice-cks-sprains-strains", locator: "CKS Sprains and strains: Summary", review: "unreviewed" },
     { id: "MSP-STI-020", text: "Focused examination with neurovascular check; fracture decision rules and radiographs; ultrasound for tendon rupture; MRI for knee injury; compartment pressure and Doppler ultrasound; analgesia, protection, elevation, ice and compression; fasciotomy for compartment syndrome; graded mobilisation; equinus immobilisation, VTE assessment and referral for Achilles rupture; bracing or repair of tendons; ACL and meniscal surgery for instability or locking; loading for tendinopathy; specialist escalation. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

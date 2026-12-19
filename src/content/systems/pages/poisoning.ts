@@ -186,7 +186,7 @@ export const poisoning: TopicPage = {
           student: "Airway risk, hypoglycaemia, bradycardia or arrhythmia, and myocardial ischaemia from carbon monoxide.",
         },
         node: "tox",
-        claims: ["PHP-POI-020"],
+        claims: ["PHP-POI-001", "PHP-POI-020"],
       },
       { test: "Venous or arterial blood gas with co-oximetry, lactate, anion gap and laboratory osmolality", shows: "Carboxyhaemoglobin, acidosis, and the osmolar gap for toxic alcohols.", node: "gas", claims: ["PHP-POI-020"] },
       { test: "U&E, LFTs, creatine kinase, and paracetamol and salicylate levels if the history is uncertain", shows: "Organ function and hidden co-ingestion.", node: "gas", claims: ["PHP-POI-020"] },
@@ -202,7 +202,7 @@ export const poisoning: TopicPage = {
   management: {
     immediate: [
       { action: "Remove from the source, protect staff with appropriate protective equipment, remove contaminated clothing and irrigate skin and eyes", claims: ["PHP-POI-020"] },
-      { action: "ABCDE; high-flow oxygen through a non-rebreathe mask for suspected carbon monoxide or smoke inhalation; treat seizures and hypoglycaemia", claims: ["PHP-POI-020"] },
+      { action: "ABCDE; high-flow oxygen through a non-rebreathe mask for suspected carbon monoxide or smoke inhalation; treat seizures and hypoglycaemia", claims: ["PHP-POI-002", "PHP-POI-020"] },
     ],
     firstLine: [
       { action: "Antidotes in general terms, on poisons advice (check doses in the current UK reference): an alcohol dehydrogenase blocker for toxic alcohols; atropine with an oxime for organophosphates; desferrioxamine for significant iron poisoning; a cyanide antidote for smoke inhalation with severe lactic acidosis", claims: ["PHP-POI-020"] },
@@ -210,11 +210,11 @@ export const poisoning: TopicPage = {
     ],
     definitive: [
       { action: "Haemodialysis for severe toxic alcohol poisoning (acidosis, visual or renal involvement) on poisons and renal advice; discuss hyperbaric oxygen for severe carbon monoxide poisoning with the poisons service", claims: ["PHP-POI-020"] },
-      { action: "Carbon monoxide: the source must be made safe before return (gas emergency service), and others in the household assessed", claims: ["PHP-POI-020"] },
-      { action: "Child ingestion: home safety advice and consider safeguarding. Deliberate poisoning: psychosocial assessment, safety plan and follow-up before discharge; assess capacity if treatment is refused", claims: ["PHP-POI-020"] },
+      { action: "Carbon monoxide: the source must be made safe before return (gas emergency service), and others in the household assessed", claims: ["PHP-POI-002", "PHP-POI-020"] },
+      { action: "Child ingestion: home safety advice and consider safeguarding. Deliberate poisoning: psychosocial assessment, safety plan and follow-up before discharge; assess capacity if treatment is refused", claims: ["PHP-POI-001", "PHP-POI-003", "PHP-POI-020"] },
     ],
     escalation: [
-      { action: "Reduced GCS, airway burns, respiratory failure, arrhythmia or severe acidosis: critical care and anaesthesia. Chemical incidents and shared exposures: involve public health (UK Health Security Agency) as advised", claims: ["PHP-POI-020"] },
+      { action: "Reduced GCS, airway burns, respiratory failure, arrhythmia or severe acidosis: critical care and anaesthesia. Chemical incidents and shared exposures: involve public health (UK Health Security Agency) as advised", claims: ["PHP-POI-001", "PHP-POI-020"] },
     ],
   },
   reasoning: [
@@ -324,9 +324,12 @@ export const poisoning: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng225, S.cksCO, S.cksPoisoning, S.ukGuidance, S.textbook],
   claims: [
     { id: "PHP-POI-010", text: "Routes of exposure; carbon monoxide binding to haemoglobin, left shift of the dissociation curve and mitochondrial inhibition; metabolism of methanol and ethylene glycol by alcohol dehydrogenase to toxic acids; organophosphate inhibition of acetylcholinesterase and the cholinergic toxidrome; corrosive injury; complications; household, occupational, safeguarding and intent considerations; proposed mechanisms of delayed carbon monoxide brain injury. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "PHP-POI-001", text: "NICE CKS Poisoning or overdose (revised March 2024): paracetamol is the commonest medicine in deliberate overdose in the UK. Initial assessment: airway, conscious level, respiratory rate, pulse, blood pressure, temperature, then general and neurological examination for signs of the substance; after deliberate self-poisoning, assess mental state, risk of further self-harm or suicide and safeguarding. Arrange emergency transfer after a seizure or with reduced consciousness, low respiratory rate or oxygen saturation, hypotension, abnormal pulse, hypo- or hyperthermia or deterioration. Refer urgently to hospital everyone who has deliberately self-poisoned, is symptomatic, has taken a delayed-action poison or an unknown poison. If the person refuses, explain the consequences and assess capacity; consider the Mental Health Act where appropriate.", source: "nice-cks-poisoning-or-overdose", locator: "CKS Poisoning or overdose: Summary", review: "unreviewed" },
+    { id: "PHP-POI-002", text: "Carbon monoxide binds haemoglobin with about 240 times the affinity of oxygen, forming carboxyhaemoglobin and causing tissue hypoxia; it is underdiagnosed (about 40 deaths and over 440 admissions a year in England and Wales). Sources include faulty fuel-burning appliances, engine exhaust in enclosed spaces, fire smoke, barbecues or camping stoves indoors and shisha. Suspect when symptoms correlate with exposure to a source. Highest risk: older people, children, pregnancy, cardiorespiratory disease, anaemia. Low exposure: headache, dizziness, nausea; high exposure: confusion, hypotension, myocardial infarction, loss of consciousness; chronic exposure: cognitive and neuropsychological problems. Management: exhaled CO breath test, heparinised venous sample, CO-pulse oximetry if available, 100% oxygen by tight-fitting mask until asymptomatic and COHb 2% or lower in non-smokers (10% or lower in smokers), neurological examination, emergency referral if needed or at increased risk, advice to avoid re-exposure and follow-up for delayed symptoms.", source: "nice-cks-carbon-monoxide-poisoning", locator: "CKS Carbon monoxide poisoning: Summary", review: "unreviewed" },
+    { id: "PHP-POI-003", text: "NG225: a mental health professional should do a psychosocial assessment at the earliest opportunity after self-harm, alongside physical treatment and not delayed by it or by breath or blood alcohol levels; assess safety before someone leaves early. Do not use risk assessment tools, scales or low, medium or high stratification to predict suicide or repetition or to decide treatment or discharge; do a risk formulation instead. In the emergency department establish severity of injury, distress and immediate safety, and offer referral to liaison psychiatry (crisis services for under-18s). Consider general hospital admission for safety concerns; 16 and 17 year olds on a ward suited to young people. Initial aftercare within 48 hours if safety concerns persist. Offer a CBT-informed psychological intervention for adults (typically 4 to 10 sessions); consider DBT-A for young people with frequent self-harm and emotional dysregulation. Consider a safety plan held by the person. Do not offer drug treatment specifically to reduce self-harm. In primary care consider referral and give regular GP review and a medicines review.", source: "nice-ng225", locator: "Recommendations 1.5.1 to 1.5.15, 1.6.1 to 1.6.6, 1.7.1 to 1.7.18, 1.9.1 to 1.9.6, 1.10.2, 1.11.3 to 1.11.10", review: "unreviewed" },
     { id: "PHP-POI-020", text: "Scene safety and decontamination; ABCDE, glucose and ECG; blood gas with co-oximetry, lactate, anion and osmolar gaps; paracetamol and salicylate levels if uncertain; TOXBASE and National Poisons Information Service advice; high-flow oxygen for carbon monoxide; antidotes in general terms (alcohol dehydrogenase blocker, atropine and an oxime, desferrioxamine, cyanide antidote); no induced vomiting or neutralisation for corrosives; endoscopy and imaging; haemodialysis for severe toxic alcohol poisoning; hyperbaric oxygen discussed with poisons service; making the carbon monoxide source safe; safeguarding, psychosocial assessment and capacity; critical care and public health escalation. Doses deliberately omitted. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
