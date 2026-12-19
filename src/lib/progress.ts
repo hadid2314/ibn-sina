@@ -2,8 +2,10 @@
  * Local revision records: stored only in this browser (localStorage), never sent anywhere.
  *
  * Scoring follows the editor's own method:
- * - Five questions. Q1 and Q2 are self-marked 1, 0.5 or 0 for understanding.
- *   Q3 to Q5 are single best answers marked 1 or 0.
+ * - Five questions, each a single tap marked automatically 1 or 0 (since 2026-12-19).
+ *   Q1 picks the missing link in the mechanism, Q2 the answer to the case, Q3 to Q5
+ *   are single best answers. Older records may hold self-marked 0.5 scores for Q1 and Q2.
+ * - Every answer carries a confidence: C sure, U unsure, G guessing.
  * - Total out of 5. Green 4 to 5, Amber 3 to 3.5, Red 0 to 2.5.
  * - SBA accuracy is recorded separately with strict binary marking.
  * - An immediate Green is provisional until a delayed retrieval confirms it.
@@ -54,6 +56,8 @@ export function ragFor(score: number): Rag {
   if (score >= 3) return "amber";
   return "red";
 }
+
+export const confidenceLabels: Record<Confidence, string> = { C: "Sure", U: "Unsure", G: "Guessing" };
 
 export const ragLabel: Record<Rag, string> = { red: "Red", amber: "Amber", green: "Green" };
 
@@ -150,4 +154,51 @@ export function nextTopic(store: ProgressStore, studySlugs: string[], on = today
   if (amber) return { slug: amber.slug, reason: `${ragLabel[amber.rag]}: worth another go` };
   const soonest = records.sort((a, b) => a.nextReview.localeCompare(b.nextReview))[0];
   return soonest ? { slug: soonest.slug, reason: `Next review on ${soonest.nextReview}` } : null;
+}
+
+export type Summary = {
+  topics: number;
+  attempts: number;
+  /** Questions answered and right, across every attempt. */
+  answered: number;
+  right: number;
+  /** Percentage right, across every attempt; null before the first. */
+  pct: number | null;
+  /** How often each confidence was right. */
+  byConfidence: Record<Confidence, { n: number; right: number }>;
+  due: number;
+  rag: Record<Rag, number>;
+};
+
+/** Totals for the progress page. Counts a 0.5 from an old self-marked answer as not right. */
+export function summarise(store: ProgressStore, on: string): Summary {
+  const records = Object.values(store.topics);
+  const byConfidence: Summary["byConfidence"] = { C: { n: 0, right: 0 }, U: { n: 0, right: 0 }, G: { n: 0, right: 0 } };
+  let answered = 0;
+  let right = 0;
+  let attempts = 0;
+  for (const r of records)
+    for (const a of r.attempts) {
+      attempts++;
+      for (const x of a.answers) {
+        answered++;
+        const ok = x.score === 1;
+        if (ok) right++;
+        const c = byConfidence[x.confidence] ?? byConfidence.G;
+        c.n++;
+        if (ok) c.right++;
+      }
+    }
+  const rag: Record<Rag, number> = { red: 0, amber: 0, green: 0 };
+  for (const r of records) rag[r.rag]++;
+  return {
+    topics: records.length,
+    attempts,
+    answered,
+    right,
+    pct: answered ? Math.round((right / answered) * 100) : null,
+    byConfidence,
+    due: records.filter((r) => isDue(r, on)).length,
+    rag,
+  };
 }

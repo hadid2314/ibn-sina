@@ -168,6 +168,8 @@ export type OpenQuestion = {
   rule: string;
   /** Answer hidden for teaching, if this is a recognition question. */
   answerLabel?: string;
+  /** Optional hand-written wrong options for the one-tap version; generated when absent. */
+  distractors?: string[];
 };
 
 export type SbaQuestion = {

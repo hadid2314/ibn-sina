@@ -1345,3 +1345,136 @@
   .ex .mtile:hover b, .ex .mtile:focus-visible b { color: #fff3e6; }
   .ex .mtile:hover .mtile-note, .ex .mtile:focus-visible .mtile-note { color: #ffcfa3; }
 }
+
+/* =====================================================================
+ * One-tap questions and the simpler progress page (2026-12-19).
+ * Every question: tap an answer, tap how sure you are, marked at once.
+ * ===================================================================== */
+.ex { --accent: #f0a07a; }
+@media print { .ex { --accent: #a7472d; } }
+.ex .options.tap .option { width: 100%; text-align: left; font: inherit; color: inherit; line-height: 1.45; align-items: center; transition: border-color 120ms, background 120ms, opacity 120ms; }
+.ex .options.tap .option:disabled { cursor: default; }
+.ex .options.tap .option:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.ex .options.tap .option.chosen { border-color: var(--accent); }
+.ex .options.tap .option.chosen .letter { background: var(--accent); border-color: var(--accent); color: #10140f; }
+.ex .options.tap .option.right { border-color: var(--rag-green); background: var(--ok-tint); }
+.ex .options.tap .option.right .letter { background: var(--rag-green); border-color: var(--rag-green); color: #0b1210; }
+.ex .options.tap .option.wrong { border-color: var(--rag-red); background: var(--bad-tint); }
+.ex .options.tap .option.wrong .letter { background: var(--rag-red); border-color: var(--rag-red); color: #0b1210; }
+.ex .options.tap .option.dim { opacity: 0.5; }
+.ex .options.tap .option:not(:disabled):hover { border-color: var(--accent); }
+.ex .options.tap .opt-why { display: block; margin-top: 0.3rem; }
+
+.ex .gap-chain { list-style: none; counter-reset: link; padding: 0; margin: 0; display: grid; gap: 0.35rem; }
+.ex .gap-chain li { counter-increment: link; display: grid; grid-template-columns: 1.8rem minmax(0, 1fr); gap: 0.5rem; align-items: baseline; color: var(--ink-2); }
+.ex .gap-chain li::before { content: counter(link); font: 600 0.95rem var(--body); color: var(--ink-2); text-align: right; }
+.ex .gap-chain li.gap span, .ex .gap-chain li.gap b { display: inline-block; min-width: 6rem; padding: 0.15rem 0.7rem; border: 1.5px dashed var(--accent); border-radius: 8px; color: var(--accent); font-weight: 700; }
+.ex .gap-chain li.gap b { border-style: solid; color: var(--ink); }
+
+.ex .sure-row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+.ex .sure-row .sure-q { flex: 1 1 100%; font-weight: 600; color: var(--ink-2); }
+.ex .sure { flex: 1 1 8rem; min-height: 52px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--card); color: var(--ink); font: 600 1.1rem var(--body); cursor: pointer; transition: border-color 120ms, background 120ms; }
+.ex .sure:disabled { opacity: 0.4; cursor: not-allowed; }
+.ex .sure:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.ex .sure.conf-C:not(:disabled):hover { border-color: var(--ok-ink); background: var(--ok-tint); }
+.ex .sure.conf-U:not(:disabled):hover { border-color: var(--warn-ink); background: var(--warn-tint); }
+.ex .sure.conf-G:not(:disabled):hover { border-color: var(--neutral-ink); background: var(--neutral-tint); }
+.ex .feedback .verdict { display: flex; flex-wrap: wrap; gap: 0.4rem 0.9rem; align-items: baseline; }
+.ex .verdict-conf { font: 500 0.95rem var(--body); color: var(--ink-2); }
+.ex .why-wrong { color: var(--ink); }
+.ex .why-more summary { cursor: pointer; font-weight: 600; color: var(--ink-2); min-height: 44px; display: flex; align-items: center; }
+.ex .why-more p { margin: 0.2rem 0 0; }
+.ex .key-hint { margin-top: 1rem; }
+@media (hover: none) { .ex .key-hint { display: none; } }
+
+/* Score ring */
+.ex .score-ring { position: relative; display: grid; place-items: center; flex: none; }
+.ex .score-ring svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ex .score-ring .track { fill: none; stroke: var(--line); stroke-width: 7; }
+.ex .score-ring .fill { fill: none; stroke: var(--accent); stroke-width: 7; stroke-linecap: round; transition: stroke-dasharray 600ms var(--ease); }
+.ex .score-ring.green .fill { stroke: var(--rag-green); }
+.ex .score-ring.amber .fill { stroke: var(--rag-amber); }
+.ex .score-ring.red .fill { stroke: var(--rag-red); }
+.ex .score-ring .ring-text { position: relative; display: grid; justify-items: center; line-height: 1; }
+.ex .score-ring b { font: 700 clamp(2rem, 1.6rem + 1.4vw, 2.6rem) var(--display); color: var(--ink); }
+.ex .score-ring small { margin-top: 0.3rem; font-size: 0.9rem; color: var(--ink-2); }
+@media (prefers-reduced-motion: reduce) { .ex .score-ring .fill { transition: none; } }
+
+/* Result after five questions */
+.ex .result-card { max-width: 52rem; display: grid; gap: 1.4rem; }
+.ex .result-top { display: flex; flex-wrap: wrap; gap: 1.5rem 2rem; align-items: center; }
+.ex .result-words { display: grid; gap: 0.4rem; }
+.ex .result-count { font: 700 clamp(1.8rem, 1.4rem + 1.5vw, 2.6rem)/1.1 var(--display); margin: 0; }
+.ex .result-sub { margin: 0; color: var(--ink-2); }
+.ex .answer-strip { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.5rem; }
+.ex .answer-strip li { display: grid; justify-items: center; gap: 0.2rem; padding: 0.7rem 0.3rem; border-radius: 14px; border: 1px solid var(--line); background: var(--card); }
+.ex .answer-strip .as-q { font-size: 0.9rem; color: var(--ink-2); }
+.ex .answer-strip .as-mark { font: 700 1.5rem/1 var(--display); }
+.ex .answer-strip li.ok .as-mark { color: var(--rag-green); }
+.ex .answer-strip li.no .as-mark { color: var(--rag-red); }
+.ex .answer-strip .as-conf { font-size: 0.85rem; color: var(--ink-2); }
+.ex .result-note { margin: 0; color: var(--ink-2); }
+.ex .result-note.warn { color: var(--crimson); font-weight: 600; }
+
+/* Progress page */
+.ex .prog h1 { font-size: clamp(2.6rem, 1.6rem + 4vw, 4.5rem); }
+.ex .prog-hero { display: flex; flex-wrap: wrap; gap: 1.5rem 3rem; align-items: center; margin-block: 2rem 2.5rem; }
+.ex .prog-stats { display: flex; flex-wrap: wrap; gap: 1.25rem 2.5rem; margin: 0; }
+.ex .prog-stats dt { font-size: 0.95rem; color: var(--ink-2); }
+.ex .prog-stats dd { margin: 0.2rem 0 0; font: 700 clamp(2.2rem, 1.8rem + 1.5vw, 3rem)/1 var(--display); color: var(--ink); }
+.ex .prog-stats dd small { font-size: 0.5em; color: var(--ink-2); font-weight: 600; }
+.ex .prog-conf { max-width: 46rem; margin-bottom: 2.5rem; }
+.ex .prog-conf h2, .ex .prog-h2 { font: 600 1.25rem/1.3 var(--body); margin-bottom: 1rem; }
+.ex .prog-conf ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.75rem; }
+.ex .prog-conf li { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr) 7rem 4.5rem; gap: 0.9rem; align-items: center; }
+.ex .pc-name { font-weight: 600; }
+.ex .pc-bar { height: 10px; border-radius: 999px; background: var(--line); overflow: hidden; }
+.ex .pc-bar span { display: block; height: 100%; border-radius: inherit; background: var(--ink-2); }
+.ex .prog-conf .conf-C .pc-bar span { background: var(--ok-ink); }
+.ex .prog-conf .conf-U .pc-bar span { background: var(--warn-ink); }
+.ex .prog-conf .conf-G .pc-bar span { background: var(--neutral-ink); }
+.ex .pc-val { font-weight: 600; }
+.ex .pc-n { color: var(--ink-2); font-size: 0.95rem; text-align: right; }
+@media (max-width: 560px) {
+  .ex .prog-conf li { grid-template-columns: 5.5rem minmax(0, 1fr) auto; }
+  .ex .pc-n { display: none; }
+}
+.ex .prog-next { display: grid; gap: 0.25rem; max-width: 46rem; padding: 1rem 1.25rem; border-radius: 16px; border: 1px solid var(--accent); background: var(--card); margin-bottom: 2.5rem; text-decoration: none; color: var(--ink); }
+.ex .prog-next small { color: var(--ink-2); font-size: 0.95rem; }
+.ex .prog-next b { font: 700 clamp(1.4rem, 1.2rem + 0.8vw, 1.8rem)/1.15 var(--display); }
+.ex .prog-next:hover b { color: var(--accent); }
+.ex .prog-list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+.ex .prog-list li { display: grid; grid-template-columns: minmax(0, 1fr) 5.5rem auto 10rem; gap: 0.6rem 1.25rem; align-items: center; padding: 0.9rem 0.2rem; border-bottom: 1px solid var(--line); }
+.ex .pl-name { font-weight: 600; color: var(--ink); text-decoration: none; }
+.ex .pl-name:hover { color: var(--accent); text-decoration: underline; }
+.ex .pl-score { font: 700 1.35rem var(--display); display: flex; gap: 0.4rem; align-items: baseline; }
+.ex .pl-score small { font: 500 0.9rem var(--body); color: var(--ink-2); }
+.ex .pl-score.green { color: var(--rag-green); }
+.ex .pl-score.amber { color: var(--rag-amber); }
+.ex .pl-score.red { color: var(--rag-red); }
+.ex .pl-dots { display: flex; gap: 0.3rem; }
+.ex .pl-dots .dot { width: 1.6rem; height: 1.6rem; border-radius: 999px; display: grid; place-items: center; font: 700 0.72rem var(--body); border: 1.5px solid var(--rag-red); color: var(--rag-red); }
+.ex .pl-dots .dot.ok { background: var(--rag-green); border-color: var(--rag-green); color: #0b1210; }
+.ex .pl-when { font-size: 0.95rem; color: var(--ink-2); display: grid; justify-items: end; text-align: right; }
+.ex .pl-when .due { color: var(--accent); }
+.ex .pl-flag { color: var(--crimson); font-weight: 600; font-size: 0.85rem; }
+@media (max-width: 720px) {
+  .ex .prog-list li { grid-template-columns: minmax(0, 1fr) auto; }
+  .ex .pl-dots { grid-column: 1; }
+  .ex .pl-when { grid-column: 2; }
+}
+.ex .prog-foot { margin-top: 3rem; display: grid; gap: 0.6rem; }
+.ex #practice-root { max-width: 52rem; margin-inline: auto; }
+.ex #practice-root .question { margin-inline: 0; }
+.ex .why-more summary { list-style: none; }
+.ex .why-more summary::-webkit-details-marker { display: none; }
+.ex .why-more summary::before { content: "+"; display: inline-grid; place-items: center; width: 1.4rem; margin-right: 0.4rem; font-weight: 700; color: var(--accent); }
+.ex .why-more[open] summary::before { content: "−"; }
+@media screen { .ex #practice-root .feedback .rule { background: transparent; color: var(--ink); border-left: 3px solid var(--accent); border-radius: 0; padding: 0.2rem 0 0.2rem 0.9rem; font-weight: 600; } }
+/* Keep "How sure?" in reach on a phone: it sticks to the bottom while the question is on screen. */
+@media screen and (max-width: 720px) {
+  .ex .sure-row { position: sticky; bottom: 0; z-index: 3; background: var(--paper); padding: 0.6rem 0 calc(0.6rem + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); }
+  .ex .sure-row .sure-q { font-size: 0.95rem; }
+  .ex .sure { flex: 1 1 0; min-height: 50px; }
+}
+.ex .prog-foot .mech-controls, .ex .result-card .mech-controls { justify-content: flex-start; }
