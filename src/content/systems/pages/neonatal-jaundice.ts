@@ -93,7 +93,7 @@ export const neonatalJaundice: TopicPage = {
         beginner: "A skin meter or blood test gives a number that is plotted on a chart for the baby's exact age.",
         student: "Total serum bilirubin plotted on a gestation-specific chart with phototherapy and exchange transfusion lines; the same number means different things at 20 and 90 hours.",
       },
-      claims: ["PAED-NJ-020"],
+      claims: ["PAED-NJ-001"],
     },
     {
       id: "brain",
@@ -162,21 +162,21 @@ export const neonatalJaundice: TopicPage = {
       { text: "Abnormal tone, opisthotonus or seizures", node: "kern", presents: ["fits-seizures"] },
     ],
     labs: [
-      { text: "Raised total bilirubin plotted against age in hours", node: "level", claims: ["PAED-NJ-020"] },
+      { text: "Raised total bilirubin plotted against age in hours", node: "level", claims: ["PAED-NJ-001"] },
       { text: "Positive direct antiglobulin test, falling haemoglobin, reticulocytosis", node: "extra" },
-      { text: "Conjugated bilirubin above 25 micromol/L in prolonged jaundice", node: "chole", claims: ["PAED-NJ-020"] },
+      { text: "Conjugated bilirubin above 25 micromol/L in prolonged jaundice", node: "chole", claims: ["PAED-NJ-001"] },
     ],
   },
   investigations: {
     initial: [
       {
-        test: "Bilirubin measurement: transcutaneous meter, or serum if under 24 hours old, preterm or a high meter reading",
+        test: "Bilirubin measurement: transcutaneous meter, or serum if under 24 hours old, under 35 weeks or a meter reading above 250 micromol/L",
         shows: {
           beginner: "A number to plot on the chart. Looking alone is not reliable.",
-          student: "Serum bilirubin is needed in the first 24 hours, in more preterm babies and when the transcutaneous reading is high; plot on the gestation-specific threshold chart and repeat to see the rate of rise.",
+          student: "Serum bilirubin is needed in the first 24 hours, under 35 weeks of gestation and when the transcutaneous reading is above 250 micromol/L; plot on the gestation-specific threshold chart and repeat to see the rate of rise.",
         },
         node: "level",
-        claims: ["PAED-NJ-020"],
+        claims: ["PAED-NJ-001"],
       },
       { test: "Assessment of feeding, weight, hydration and signs of infection", shows: "Poor intake and sepsis as contributors.", node: "extra", claims: ["PAED-NJ-020"] },
     ],
@@ -185,9 +185,9 @@ export const neonatalJaundice: TopicPage = {
         test: "Blood group of mother and baby, direct antiglobulin test, full blood count and film, G6PD where relevant",
         shows: "Immune or non-immune haemolysis as the cause of early or significant jaundice.",
         node: "extra",
-        claims: ["PAED-NJ-020"],
+        claims: ["PAED-NJ-001", "PAED-NJ-020"],
       },
-      { test: "Infection screen when the baby is unwell (blood, urine and other cultures as indicated)", shows: "Sepsis or urinary tract infection.", node: "extra", claims: ["PAED-NJ-020"] },
+      { test: "Infection screen when the baby is unwell (blood, urine and other cultures as indicated)", shows: "Sepsis or urinary tract infection.", node: "extra", claims: ["PAED-NJ-001"] },
     ],
     definitive: [
       {
@@ -197,25 +197,25 @@ export const neonatalJaundice: TopicPage = {
           student: "A raised conjugated fraction needs urgent referral to a paediatric liver unit; ultrasound and further tests look for biliary atresia.",
         },
         node: "chole",
-        claims: ["PAED-NJ-020"],
+        claims: ["PAED-NJ-001", "PAED-NJ-020"],
       },
     ],
   },
   management: {
     immediate: [
-      { action: "Jaundice in the first 24 hours: urgent serum bilirubin (within about 2 hours) and medical review; start phototherapy if at or above the line while looking for haemolysis and sepsis", claims: ["PAED-NJ-020"] },
-      { action: "Signs of bilirubin encephalopathy or a level at the exchange line: emergency; intensify phototherapy and prepare for exchange transfusion", claims: ["PAED-NJ-020"] },
+      { action: "Jaundice in the first 24 hours: urgent serum bilirubin (within about 2 hours) and medical review; start phototherapy if at or above the line while looking for haemolysis and sepsis", claims: ["PAED-NJ-001"] },
+      { action: "Signs of bilirubin encephalopathy or a level at the exchange line: emergency; intensify phototherapy and prepare for exchange transfusion", claims: ["PAED-NJ-001"] },
     ],
     firstLine: [
-      { action: "Below the treatment line: support feeding (breastfeeding support, not routine stopping), reassure and recheck as the chart indicates", claims: ["PAED-NJ-020"] },
-      { action: "At or above the phototherapy line: phototherapy with eye protection, monitoring of temperature and hydration, continued feeding, and repeat bilirubin to confirm it is falling; check for rebound after stopping", claims: ["PAED-NJ-020"] },
+      { action: "Below the treatment line: support feeding (breastfeeding support, not routine stopping), reassure and recheck as the chart indicates", claims: ["PAED-NJ-001"] },
+      { action: "At or above the phototherapy line: phototherapy with eye protection, monitoring of temperature and hydration, continued feeding, and repeat bilirubin to confirm it is falling; check for rebound after stopping", claims: ["PAED-NJ-001"] },
     ],
     definitive: [
-      { action: "Treat the cause: antibiotics for sepsis, management of haemolytic disease, levothyroxine for hypothyroidism", claims: ["PAED-NJ-020"] },
+      { action: "Treat the cause: antibiotics for sepsis, management of haemolytic disease, levothyroxine for hypothyroidism", claims: ["PAED-NJ-001", "PAED-NJ-020"] },
       { action: "Biliary atresia: early Kasai portoenterostomy at a specialist centre (results are better the earlier it is done); liver transplantation if it fails", claims: ["PAED-NJ-020"] },
     ],
     escalation: [
-      { action: "Exchange transfusion for a level at the exchange line, a rapid rise despite intensive phototherapy, or encephalopathy; intravenous immunoglobulin may be used alongside phototherapy in immune haemolysis with a rapidly rising level", claims: ["PAED-NJ-020"] },
+      { action: "Exchange transfusion for a level at the exchange line, a rapid rise despite intensive phototherapy, or encephalopathy; intravenous immunoglobulin may be used alongside phototherapy in immune haemolysis with a rapidly rising level", claims: ["PAED-NJ-001"] },
     ],
   },
   reasoning: [
@@ -328,9 +328,10 @@ export const neonatalJaundice: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cg98, S.ukGuidance, S.textbook],
   claims: [
     { id: "PAED-NJ-010", text: "Bilirubin metabolism in the newborn, physiological jaundice and its timing, causes of early, later and prolonged jaundice, kernicterus, cholestasis and biliary atresia, and proposed mechanisms of breast milk jaundice. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "PAED-NJ-020", text: "Urgent serum bilirubin for jaundice in the first 24 hours; transcutaneous or serum measurement plotted on gestation-specific hour-based charts; prolonged jaundice defined as beyond 14 days at term and 21 days in preterm babies, with a screen including conjugated bilirubin (above 25 micromol/L abnormal); phototherapy, exchange transfusion and intravenous immunoglobulin; feeding support; early Kasai portoenterostomy for biliary atresia. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "PAED-NJ-001", text: "NICE CG98: higher risk if under 38 weeks, a sibling needed phototherapy, exclusive breastfeeding intended, or jaundice in the first 24 hours; do not rely on visual inspection to estimate bilirubin. Jaundice in the first 24 hours: serum bilirubin urgently (within 2 hours), then every 6 hours until below threshold and stable or falling. Serum measurement under 24 hours old or under 35 weeks; transcutaneous meter at 35 weeks or more and over 24 hours old, with serum if the reading is above 250 micromol/L. Plot against age in hours on the threshold graphs; do not subtract conjugated bilirubin. Phototherapy at or above the threshold (not below), with eye protection, supine, temperature and hydration monitoring; repeat bilirubin 4 to 6 hours after starting then every 6 to 12 hours; stop when 50 micromol/L below threshold and check for rebound 12 to 18 hours later. Encourage frequent breastfeeding with feeding support. Significant hyperbilirubinaemia: packed cell volume, mother and baby blood groups and DAT, with FBC, film, G6PD and cultures as indicated. Prolonged jaundice (over 14 days at 37 weeks or more, over 21 days if under 37 weeks): stool and urine colour, conjugated bilirubin, FBC, blood group and DAT; expert advice if conjugated bilirubin is above 25 micromol/L. IVIG 500 mg/kg as an adjunct in rhesus or ABO haemolysis rising more than 8.5 micromol/L per hour; double-volume exchange transfusion at the exchange threshold or with encephalopathy.", source: "nice-cg98", locator: "Recommendations 1.2.1, 1.2.6, 1.2.10, 1.2.11, 1.2.13, 1.2.15, 1.2.16, 1.3.2, 1.3.6, 1.4.3 to 1.4.6, 1.4.12, 1.4.13, 1.5.1, 1.6.1, 1.6.2, 1.7.1, 1.7.2, 1.8.1, 1.9.2", review: "unreviewed" },
+    { id: "PAED-NJ-020", text: "Assessment of feeding, weight and hydration; urine culture and thyroid screening in prolonged jaundice; treatment of the cause (antibiotics, haemolytic disease, levothyroxine); early Kasai portoenterostomy for biliary atresia. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
