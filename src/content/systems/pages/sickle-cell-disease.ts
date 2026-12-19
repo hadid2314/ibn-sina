@@ -191,9 +191,9 @@ export const sickleCellDisease: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Acute painful episode: treat as an emergency; analgesia within 30 minutes of presentation, a strong opioid for severe pain, reassess frequently until controlled; do not use pethidine", claims: ["HAEM-SCD-020"] },
-      { action: "Oxygen if saturation is low, fluids, warmth, regular paracetamol and a non-steroidal anti-inflammatory drug unless contraindicated, laxative and antiemetic with opioids", claims: ["HAEM-SCD-020"] },
-      { action: "Look for acute chest syndrome, infection, stroke, sequestration and priapism at presentation and on each review", claims: ["HAEM-SCD-020"] },
+      { action: "Acute painful episode: treat as an emergency; analgesia within 30 minutes of presentation, a strong opioid for severe pain, reassess frequently until controlled; do not use pethidine", claims: ["HAEM-SCD-001"] },
+      { action: "Oxygen if saturation on air is 95% or below, fluids, warmth, regular paracetamol and a non-steroidal anti-inflammatory drug unless contraindicated, laxative and antiemetic with opioids", claims: ["HAEM-SCD-001", "HAEM-SCD-020"] },
+      { action: "Look for acute chest syndrome, infection, stroke, sequestration and priapism at presentation and on each review", claims: ["HAEM-SCD-001"] },
     ],
     firstLine: [
       { action: "Acute chest syndrome: oxygen, analgesia, incentive spirometry, antibiotics, early haematology and critical care input, simple or exchange transfusion", claims: ["HAEM-SCD-020"] },
@@ -315,9 +315,10 @@ export const sickleCellDisease: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cg143, S.ukGuidance, S.textbook],
   claims: [
     { id: "HAEM-SCD-010", text: "Genetics of HbS and the main genotypes; polymerisation of deoxygenated HbS and its triggers; protective effect of HbF; sickling, vaso-occlusion and chronic haemolysis with typical steady-state haemoglobin and film findings; hyposplenism and infection risk; acute complications (painful episode, acute chest syndrome, stroke, sequestration, aplastic crisis, priapism) and chronic organ damage; heterozygote protection against malaria. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "HAEM-SCD-020", text: "Treating an acute painful episode as an emergency with analgesia within 30 minutes of presentation, strong opioid for severe pain, frequent reassessment and avoidance of pethidine; supportive care and monitoring for complications; investigation and management of acute chest syndrome including transfusion; haemoglobin analysis and antenatal and newborn screening; penicillin prophylaxis, vaccination and folic acid; hydroxycarbamide; transcranial Doppler screening and transfusion for stroke prevention; exchange transfusion for stroke and severe chest syndrome; referral for transplant. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "HAEM-SCD-001", text: "NICE CG143: treat an acute painful episode as a medical emergency; age-appropriate pain score and analgesia within 30 minutes; observations including oxygen saturation on air, with oxygen if 95% or below; consider alternative diagnoses. Bolus strong opioid for severe pain (or moderate pain after prior analgesia), weak opioid an option for moderate pain without prior analgesia; regular paracetamol and NSAIDs unless contraindicated (avoid NSAIDs in pregnancy); no pethidine. Reassess pain every 30 minutes until controlled then at least 4-hourly; second bolus if still severe; patient-controlled analgesia if repeated boluses are needed within 2 hours; laxatives, antiemetics and antipruritics with opioids; sedation monitoring hourly for 6 hours. Watch for acute chest syndrome (respiratory signs, chest pain, fever, saturation 95% or below) and for stroke, aplastic crisis, infection, osteomyelitis, splenic sequestration and fat embolism; no corticosteroids for uncomplicated episodes.", source: "nice-cg143", locator: "Recommendations 1.1.1, 1.1.3 to 1.1.6, 1.1.8 to 1.1.16, 1.1.19 to 1.1.21", review: "unreviewed" },
+    { id: "HAEM-SCD-020", text: "Investigations (blood count, reticulocytes, cultures, chest radiograph); fluids and warmth; acute chest syndrome treatment and transfusion; screening programmes; annual review tests; penicillin, vaccines and folic acid; hydroxycarbamide; regular transfusion for stroke prevention; transplant. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

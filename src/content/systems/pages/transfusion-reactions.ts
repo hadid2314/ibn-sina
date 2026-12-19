@@ -208,7 +208,7 @@ export const transfusionReactions: TopicPage = {
     ],
     definitive: [
       { action: "Report serious reactions and errors to the hospital transfusion team and national haemovigilance schemes; record the reaction and any new antibody in the notes and give the patient an antibody card", claims: ["HAEM-TR-020"] },
-      { action: "Prevention: positive patient identification at sampling and at the bedside, assessment of TACO risk before each transfusion, single-unit transfusion with review in non-bleeding adults", claims: ["HAEM-TR-020"] },
+      { action: "Prevention: positive patient identification at sampling and at the bedside, assessment of TACO risk before each transfusion, single-unit transfusion with review in non-bleeding adults", claims: ["HAEM-TR-001", "HAEM-TR-020"] },
     ],
     escalation: [
       { action: "Special requirements for future transfusion: irradiated components for those at risk of graft-versus-host disease, washed components or IgA-deficient donors after severe allergic reactions, antigen-negative blood where an alloantibody is found", claims: ["HAEM-TR-020"] },
@@ -322,9 +322,10 @@ export const transfusionReactions: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng24, S.ukGuidance, S.textbook],
   claims: [
     { id: "HAEM-TR-010", text: "ABO and other red cell antigens and antibodies; pre-transfusion testing; mechanisms and features of acute haemolytic, febrile non-haemolytic, allergic and anaphylactic reactions, TACO, TRALI, bacterial contamination, delayed haemolytic reaction and transfusion-associated graft-versus-host disease; intravascular versus extravascular haemolysis; overlap between TACO and TRALI. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "HAEM-TR-001", text: "NICE NG24: monitor condition and vital signs before, during and after transfusion to detect acute reactions, in a setting with staff able to manage them; consider electronic patient identification; restrictive red cell thresholds (70 g/L, target 70 to 90 g/L; 80 g/L with acute coronary syndrome) and single-unit transfusion with clinical reassessment and haemoglobin check in adults who are not bleeding; tranexamic acid (typically 1 g IV) before surgery with any bleeding risk.", source: "nice-ng24", locator: "Recommendations 1.3.1 to 1.3.3, 1.5.1 to 1.5.3, 1.6.1, 1.6.2, 1.13.1, 1.13.2, 1.14.1", review: "unreviewed" },
     { id: "HAEM-TR-020", text: "Immediate response to a suspected reaction (stop the transfusion, assess, check identity and unit, keep venous access, call for help); laboratory investigation including repeat group and crossmatch, direct antiglobulin test, haemolysis and coagulation screens, cultures, tryptase and IgA; management of mild reactions with paracetamol or antihistamine and cautious restart; intramuscular adrenaline 500 micrograms for anaphylaxis in adults; resuscitation and antibiotics for suspected haemolysis or contamination; furosemide for TACO and supportive care for TRALI; haemovigilance reporting; identification checks, TACO risk assessment and single-unit transfusion; irradiated, washed or antigen-negative components. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

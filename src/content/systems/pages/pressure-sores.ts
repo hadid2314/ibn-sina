@@ -154,13 +154,13 @@ export const pressureSores: TopicPage = {
           student: "A validated tool (for example Waterlow or Braden) with clinical judgement, on admission and when the condition changes. Press on red areas to test blanching and check all pressure sites, including under devices.",
         },
         node: "risk",
-        claims: ["SK-PS-020"],
+        claims: ["SK-PS-001"],
       },
-      { test: "Document category, site, size and wound bed", shows: "A measured baseline, ideally with a photograph, against which healing or deterioration is judged.", node: "necrosis", claims: ["SK-PS-020"] },
+      { test: "Document category, site, size and wound bed", shows: "A measured baseline, ideally with a photograph, against which healing or deterioration is judged.", node: "necrosis", claims: ["SK-PS-001"] },
     ],
     confirmatory: [
-      { test: "FBC, CRP, albumin, glucose; nutritional screening", shows: "Infection, and reversible barriers to healing such as malnutrition, anaemia and diabetes.", node: "markers", claims: ["SK-PS-020"] },
-      { test: "Wound swab or tissue sample only when infection is clinically suspected", shows: "Swabs of an uninfected ulcer grow colonising organisms and do not guide treatment; in clinical infection culture guides the antibiotic.", node: "infection", claims: ["SK-PS-020"] },
+      { test: "FBC, CRP, albumin, glucose; nutritional screening", shows: "Infection, and reversible barriers to healing such as malnutrition, anaemia and diabetes.", node: "markers", claims: ["SK-PS-001", "SK-PS-020"] },
+      { test: "Wound swab or tissue sample only when infection is clinically suspected", shows: "Swabs of an uninfected ulcer grow colonising organisms and do not guide treatment; in clinical infection culture guides the antibiotic.", node: "infection", claims: ["SK-PS-001", "SK-PS-020"] },
     ],
     definitive: [
       { test: "MRI, with bone biopsy where needed, for suspected osteomyelitis", shows: "Bone infection beneath a deep or non-healing ulcer; blood cultures if septic.", node: "infection", claims: ["SK-PS-020"] },
@@ -168,21 +168,21 @@ export const pressureSores: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Take the pressure off: reposition regularly to an agreed schedule, keep heels off the bed, avoid dragging the skin", claims: ["SK-PS-020"] },
+      { action: "Take the pressure off: reposition at least every 6 hours if at risk and every 4 hours if at high risk, keep heels off the bed, avoid dragging the skin", claims: ["SK-PS-001"] },
       { action: "Sepsis or spreading cellulitis: cultures, intravenous antibiotics and urgent surgical review", claims: ["SK-PS-020"] },
     ],
     firstLine: [
-      { action: "Pressure-redistributing support surface (high-specification foam mattress and cushion; dynamic surface if this is not enough)", claims: ["SK-PS-020"] },
-      { action: "Skin care: keep clean and dry, manage incontinence, barrier preparations for moisture damage", claims: ["SK-PS-020"] },
-      { action: "Nutrition and hydration: dietitian assessment and supplements where intake is deficient", claims: ["SK-PS-020"] },
+      { action: "Pressure-redistributing support surface (high-specification foam mattress and cushion; dynamic surface if this is not enough)", claims: ["SK-PS-001"] },
+      { action: "Skin care: keep clean and dry, manage incontinence, barrier preparations for moisture damage", claims: ["SK-PS-001"] },
+      { action: "Nutrition and hydration: dietitian assessment and supplements where intake is deficient", claims: ["SK-PS-001"] },
       { action: "Regular pain assessment and analgesia", claims: ["SK-PS-020"] },
     ],
     definitive: [
-      { action: "Wound care: dressings that keep a moist wound environment; debridement of dead tissue (autolytic with dressings, or sharp by a trained clinician)", claims: ["SK-PS-020"] },
-      { action: "Systemic antibiotics only for clinical infection (cellulitis, osteomyelitis, sepsis), not for colonisation", claims: ["SK-PS-020"] },
+      { action: "Wound care: dressings that keep a moist wound environment; debridement of dead tissue (autolytic with dressings, or sharp by a trained clinician)", claims: ["SK-PS-001"] },
+      { action: "Systemic antibiotics only for clinical infection (cellulitis, osteomyelitis, sepsis), not for colonisation", claims: ["SK-PS-001"] },
     ],
     escalation: [
-      { action: "Tissue viability team for category 3 or 4 or deteriorating ulcers; consider negative pressure therapy or surgical debridement and flap closure in selected people", claims: ["SK-PS-020"] },
+      { action: "Tissue viability team for category 3 or 4 or deteriorating ulcers; negative pressure therapy only to reduce dressing changes, for example with heavy exudate or surgical debridement and flap closure in selected people", claims: ["SK-PS-001", "SK-PS-020"] },
       { action: "Report and review hospital-acquired or severe ulcers as a patient safety incident; consider safeguarding if neglect is possible", claims: ["SK-PS-020"] },
     ],
   },
@@ -291,9 +291,10 @@ export const pressureSores: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cg179, S.ukGuidance, S.textbook],
   claims: [
     { id: "SK-PS-010", text: "Pressure, shear, friction and moisture; capillary closing pressure and deep-first ischaemic injury; risk factors; the four depth categories with unstageable and deep tissue injury; pain; colonisation versus infection and osteomyelitis; the idea of skin failure. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "SK-PS-020", text: "Risk assessment with a validated tool and skin inspection; documenting category and size; bloods and nutritional screening; swabs only for suspected infection; MRI for suspected osteomyelitis; repositioning, pressure-redistributing surfaces, skin and continence care, nutrition, analgesia, moist wound dressings and debridement; antibiotics only for clinical infection; tissue viability referral, negative pressure therapy and surgery; incident reporting and safeguarding. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "SK-PS-001", text: "NICE CG179: document pressure ulcer risk on admission or with risk factors, supported by a validated scale (Braden, Waterlow or Norton), reassessed when clinical status changes; skin assessment for those at high risk, checking whether erythema blanches. Reposition at least every 6 hours if at risk and every 4 hours if at high risk; no skin massage; heel offloading; high-specification foam mattress on admission to hospital and for high risk; barrier preparations for moisture damage. For an ulcer: document surface area and category with a validated tool; dietitian assessment, with supplements only for nutritional deficiency; high-specification foam mattress, dynamic surface if not enough; debridement when assessed as needed; moist-healing dressings for category 2 to 4, no gauze; systemic antibiotics only for clinical infection, never on a positive culture alone; no routine topical antiseptics; negative pressure therapy only to reduce dressing changes.", source: "nice-cg179", locator: "Recommendations 1.1.2 to 1.1.13, 1.1.15, 1.1.18, 1.4.1, 1.4.3 to 1.4.5, 1.4.7, 1.4.9, 1.4.13, 1.4.15, 1.4.16, 1.4.18, 1.4.20 to 1.4.22, 1.4.24, 1.4.25", review: "unreviewed" },
+    { id: "SK-PS-020", text: "Blood tests (FBC, CRP, albumin, glucose); MRI and bone biopsy for osteomyelitis; sepsis management; pain assessment; surgical reconstruction; incident reporting and safeguarding. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
