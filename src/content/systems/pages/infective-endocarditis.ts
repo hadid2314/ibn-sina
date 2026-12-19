@@ -201,7 +201,7 @@ export const infectiveEndocarditis: TopicPage = {
     ],
     escalation: [
       { action: "Prosthetic valve endocarditis or an aortic root abscess: early surgical review, as antibiotics alone often fail", claims: ["CV-IE-020"] },
-      { action: "Afterwards: advice on dental hygiene, the symptoms of recurrence and the risks of non-medical procedures such as piercing; antibiotic prophylaxis is not given routinely for dental procedures in the UK", claims: ["CV-IE-020"] },
+      { action: "Afterwards: advice on dental hygiene, the symptoms of recurrence and the risks of non-medical procedures such as piercing; antibiotic prophylaxis is not given routinely for dental procedures in the UK", claims: ["CV-IE-001"] },
     ],
   },
   reasoning: [
@@ -323,9 +323,10 @@ export const infectiveEndocarditis: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cg64, S.ukGuidance, S.textbook],
   claims: [
     { id: "CV-IE-010", text: "Pathogenesis from endothelial injury through sterile thrombus to infected vegetation; risk factors; common organisms and their portals of entry; acute and subacute presentations; right-sided disease in people who inject drugs; embolic and immunological signs; valve destruction, abscess and conduction block; septic emboli; structure of the modified Duke criteria; why prolonged bactericidal therapy is needed. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "CV-IE-001", text: "NICE CG64: people at increased risk are those with acquired valve stenosis or regurgitation, valve replacement, structural congenital heart disease (with stated exceptions), hypertrophic cardiomyopathy or previous endocarditis; offer them information on oral health, symptoms of endocarditis, the risks of invasive and non-medical procedures such as piercing and tattooing, and why prophylaxis is not routine; antibiotic prophylaxis is not recommended routinely for dental procedures or for gastrointestinal, genitourinary or respiratory tract procedures; no chlorhexidine mouthwash; investigate and treat infections promptly.", source: "nice-cg64", locator: "Recommendations 1.1.1-1.1.6", review: "unreviewed" },
     { id: "CV-IE-020", text: "Three sets of blood cultures before antibiotics; baseline bloods, urinalysis and serial ECGs; transthoracic then transoesophageal echocardiography; imaging for emboli; empirical then targeted prolonged intravenous antibiotics chosen with microbiology; endocarditis team care and monitoring; indications for surgery (heart failure, uncontrolled infection, prevention of embolism); source removal; early surgical review for prosthetic valve infection and abscess; antibiotic prophylaxis not routine for dental procedures in the UK. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

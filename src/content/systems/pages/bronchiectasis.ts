@@ -182,7 +182,7 @@ export const bronchiectasis: TopicPage = {
           student: "Identifies colonising organisms and sensitivities; Pseudomonas and non-tuberculous mycobacteria change management.",
         },
         node: "infection",
-        claims: ["RESP-BRON-020"],
+        claims: ["RESP-BRON-001", "RESP-BRON-020"],
       },
       { test: "Spirometry", shows: "Usually airflow obstruction; gives a baseline for monitoring.", node: "ct", claims: ["RESP-BRON-020"] },
     ],
@@ -196,7 +196,7 @@ export const bronchiectasis: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Exacerbation: send sputum for culture, then start an antibiotic guided by previous cultures; courses are longer than for other chest infections, commonly 7 to 14 days", claims: ["RESP-BRON-020"] },
+      { action: "Exacerbation: send sputum for culture, then offer an antibiotic guided by previous cultures (oral amoxicillin, doxycycline or clarithromycin first line in adults) for 7 to 14 days; review intravenous antibiotics by 48 hours", claims: ["RESP-BRON-001"] },
       { action: "Major haemoptysis: resuscitate, protect the airway, lie on the bleeding side if known, and arrange CT angiography and bronchial artery embolisation", claims: ["RESP-BRON-020"] },
     ],
     firstLine: [
@@ -319,9 +319,10 @@ export const bronchiectasis: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng117, S.ukGuidance, S.textbook],
   claims: [
     { id: "RESP-BRON-010", text: "Normal mucociliary clearance, causes of bronchiectasis, the cycle of impaired clearance, chronic infection, neutrophilic inflammation and bronchial wall destruction, usual organisms, clinical features, HRCT signs, complications including bronchial artery bleeding, associations such as ABPA and primary ciliary dyskinesia, and non-antibacterial actions of macrolides. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "RESP-BRON-020", text: "Investigation with chest X-ray, sputum culture, spirometry, HRCT and tests for an underlying cause; daily airway clearance, vaccination, pulmonary rehabilitation and self-management; sputum culture then antibiotics for 7 to 14 days for exacerbations; specialist long-term macrolide or inhaled antibiotics for frequent exacerbations; Pseudomonas eradication; embolisation for major haemoptysis; surgery for localised disease; oxygen, ventilation and transplant referral in advanced disease. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "RESP-BRON-001", text: "NICE NG117 (acute exacerbation of non-cystic fibrosis bronchiectasis): send sputum for culture and susceptibility; offer an antibiotic chosen by severity, exacerbation history and previous culture results; adults: oral amoxicillin, doxycycline or clarithromycin for 7 to 14 days, co-amoxiclav if at higher risk of treatment failure, levofloxacin only with specialist advice; oral first line, review intravenous antibiotics by 48 hours; change antibiotic only if bacteria are resistant and symptoms are not improving; refer to hospital if sepsis or cardiorespiratory failure; seek specialist advice for repeated courses or resistant organisms.", source: "nice-ng117", locator: "Recommendations 1.1.1-1.1.8, 1.2.1-1.2.3, table 1", review: "unreviewed" },
+    { id: "RESP-BRON-020", text: "Investigation (chest X-ray, spirometry, HRCT, tests for an underlying cause, bronchoscopy), daily airway clearance, vaccination, pulmonary rehabilitation, self-management, long-term antibiotics and mucoactives, Pseudomonas eradication, haemoptysis, surgery and advanced disease. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

@@ -192,17 +192,17 @@ export const covid19: TopicPage = {
     ],
     firstLine: [
       { action: "Mild illness at home: rest, fluids, paracetamol or ibuprofen for symptoms, stay away from vulnerable people, and clear advice to seek help for breathlessness or worsening after the first week", claims: ["INF-COV-020"] },
-      { action: "People at highest risk of progression who do not need oxygen: an antiviral started within days of symptom onset (nirmatrelvir with ritonavir is the usual first choice; check drug interactions)", claims: ["INF-COV-020"] },
-      { action: "Needing supplemental oxygen: dexamethasone (or an equivalent corticosteroid) for up to 10 days; do not give corticosteroids for COVID-19 to patients who do not need oxygen", claims: ["INF-COV-020"] },
-      { action: "Hospital inpatients: prophylactic low molecular weight heparin unless contraindicated", claims: ["INF-COV-020"] },
+      { action: "People at highest risk of progression who do not need oxygen: an antiviral started within days of symptom onset (nirmatrelvir with ritonavir is the usual first choice; check drug interactions)", claims: ["INF-COV-001", "INF-COV-020"] },
+      { action: "Needing supplemental oxygen: dexamethasone 6 mg once a day, by mouth where possible, for up to 10 days (prednisolone 40 mg or intravenous hydrocortisone 50 mg 8-hourly if dexamethasone cannot be used); do not give corticosteroids for COVID-19 to patients who do not need oxygen", claims: ["INF-COV-001"] },
+      { action: "Inpatients needing oxygen, CPAP, non-invasive or mechanical ventilation: a standard prophylactic dose of low molecular weight heparin within 14 hours of admission unless bleeding risk is increased", claims: ["INF-COV-001"] },
     ],
     definitive: [
-      { action: "Severe or worsening disease with marked inflammation despite a corticosteroid: add an interleukin-6 inhibitor (tocilizumab) or baricitinib", claims: ["INF-COV-020"] },
+      { action: "Needing oxygen or ventilation while on a corticosteroid: tocilizumab (an interleukin-6 inhibitor) is an option in adults; consider baricitinib from age 2 if tocilizumab cannot be used, or added if deteriorating on it", claims: ["INF-COV-001"] },
       { action: "Prevention: vaccination offered by age and clinical risk group", claims: ["INF-COV-020"] },
     ],
     escalation: [
       { action: "Rising oxygen requirement: awake prone positioning, high-flow nasal oxygen or continuous positive airway pressure, and early critical care referral for those suitable for ventilation", claims: ["INF-COV-020"] },
-      { action: "Antibiotics only when there is clinical or microbiological evidence of bacterial infection", claims: ["INF-COV-020"] },
+      { action: "Antibiotics only when there is clinical or microbiological evidence of bacterial infection", claims: ["INF-COV-001"] },
       { action: "Symptoms lasting beyond 12 weeks: assess for other causes and refer for multidisciplinary rehabilitation", claims: ["INF-COV-020"] },
     ],
   },
@@ -312,9 +312,10 @@ export const covid19: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng191, S.ukGuidance, S.textbook],
   claims: [
     { id: "INF-COV-010", text: "SARS-CoV-2 transmission and ACE2-mediated entry; viral kinetics and the two-phase model of early viral replication and later host-driven inflammation; mechanisms of anosmia, hypoxaemia with preserved compliance, diffuse alveolar damage and immunothrombosis; clinical features, risk factors for severe disease and laboratory and radiographic findings; complications including ARDS, thrombosis, secondary infection and long COVID with its proposed mechanisms; differential diagnosis. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "INF-COV-020", text: "Assessment by pulse oximetry (with its limitations) and risk; PCR or antigen testing; hospital bloods, chest radiograph and blood gas; CT pulmonary angiography for suspected embolism; supportive care and safety-netting for mild illness; early antivirals (nirmatrelvir with ritonavir first choice) for those at highest risk; controlled oxygen; dexamethasone for up to 10 days only in those needing supplemental oxygen; prophylactic low molecular weight heparin for inpatients; tocilizumab or baricitinib in severe disease; prone positioning, high-flow oxygen, CPAP and critical care referral; antibiotics only for suspected bacterial infection; vaccination by risk group; the 12-week definition and rehabilitation for persistent symptoms. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "INF-COV-001", text: "NICE NG191: nirmatrelvir plus ritonavir is an option for adults who do not need oxygen and are at increased risk of progression (molnupiravir only if it is unsuitable; remdesivir in hospital for high-risk adults); offer dexamethasone (6 mg once daily for up to 10 days; prednisolone or hydrocortisone if unavailable) to people who need supplemental oxygen, and do not use corticosteroids for COVID-19 in people who do not; tocilizumab is an option for adults on corticosteroids needing oxygen or ventilation; consider baricitinib from age 2 in hospital on oxygen after or with corticosteroids; no antibiotics unless bacterial co-infection is suspected; do not use azithromycin, colchicine, doxycycline (community), ivermectin or vitamin D to treat COVID-19; standard prophylactic LMWH within 14 hours of admission for those needing oxygen or ventilatory support without increased bleeding risk; troponin, NT-proBNP and ECG if myocardial injury is suspected.", source: "nice-ng191", locator: "Recommendations 4.1.1-4.12.1, 5.1.1-5.3.2", review: "unreviewed" },
+    { id: "INF-COV-020", text: "Pulse oximetry and risk assessment, testing, hospital bloods, chest radiograph, blood gas, CT pulmonary angiography, oxygen targets, infection prevention, escalation plans, home care advice, awake prone positioning, high-flow oxygen and CPAP, vaccination and post-COVID-19 syndrome. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
