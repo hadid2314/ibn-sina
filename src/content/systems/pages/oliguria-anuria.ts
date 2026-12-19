@@ -167,13 +167,13 @@ export const oliguriaAnuria: TopicPage = {
       },
       { test: "Fluid balance chart, weight and volume assessment", shows: "Estimates losses and response to fluid.", node: "perf", claims: ["KIP-OLIG-020"] },
       { test: "U&E, potassium, venous gas, FBC, CRP; ECG if potassium is high", shows: "AKI, hyperkalaemia, acidosis, bleeding and sepsis.", node: "overload", claims: ["KIP-OLIG-020"] },
-      { test: "Urine dipstick", shows: "Blood and protein suggest an intrinsic glomerular cause.", node: "atn", claims: ["KIP-OLIG-020"] },
+      { test: "Urine dipstick", shows: "Blood and protein suggest an intrinsic glomerular cause.", node: "atn", claims: ["KIP-OLIG-001", "KIP-OLIG-020"] },
     ],
     confirmatory: [
-      { test: "Renal tract ultrasound", shows: "Hydronephrosis from upper tract or bladder outlet obstruction.", node: "obstruct", claims: ["KIP-OLIG-020"] },
+      { test: "Renal tract ultrasound", shows: "Hydronephrosis from upper tract or bladder outlet obstruction.", node: "obstruct", claims: ["KIP-OLIG-001", "KIP-OLIG-020"] },
     ],
     definitive: [
-      { test: "Investigations for intrinsic disease (glomerular screen, creatine kinase, biopsy via nephrology)", shows: "Identifies a cause that needs specific treatment.", node: "atn", claims: ["KIP-OLIG-020"] },
+      { test: "Investigations for intrinsic disease (glomerular screen, creatine kinase, biopsy via nephrology)", shows: "Identifies a cause that needs specific treatment.", node: "atn", claims: ["KIP-OLIG-001", "KIP-OLIG-020"] },
     ],
   },
   management: {
@@ -183,15 +183,15 @@ export const oliguriaAnuria: TopicPage = {
       { action: "Hypovolaemia: intravenous crystalloid bolus and reassess perfusion, not just urine output", claims: ["KIP-OLIG-020"] },
     ],
     firstLine: [
-      { action: "Treat sepsis and bleeding; stop nephrotoxic and 'sick day' medicines", claims: ["KIP-OLIG-020"] },
+      { action: "Treat sepsis and bleeding; stop nephrotoxic and 'sick day' medicines", claims: ["KIP-OLIG-002", "KIP-OLIG-020"] },
       { action: "Hourly urine output, fluid balance and daily U&E", claims: ["KIP-OLIG-020"] },
     ],
     definitive: [
-      { action: "Relieve upper tract obstruction (urology); treat intrinsic kidney disease (nephrology)", claims: ["KIP-OLIG-020"] },
+      { action: "Relieve upper tract obstruction (urology); treat intrinsic kidney disease (nephrology)", claims: ["KIP-OLIG-001", "KIP-OLIG-020"] },
       { action: "Once euvolaemic and still oliguric: match fluid intake to losses and avoid overload", claims: ["KIP-OLIG-020"] },
     ],
     escalation: [
-      { action: "Refractory hyperkalaemia, acidosis or pulmonary oedema with oliguria: critical care and nephrology for renal replacement therapy", claims: ["KIP-OLIG-020"] },
+      { action: "Refractory hyperkalaemia, acidosis or pulmonary oedema with oliguria: critical care and nephrology for renal replacement therapy", claims: ["KIP-OLIG-001", "KIP-OLIG-020"] },
     ],
   },
   reasoning: [
@@ -299,9 +299,11 @@ export const oliguriaAnuria: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng253, S.ng148, S.ukGuidance, S.textbook],
   claims: [
     { id: "KIP-OLIG-010", text: "Urine output as filtration minus reabsorption; ADH and aldosterone; appropriate oliguria in hypovolaemia; prerenal, intrinsic and postrenal causes; sudden anuria suggesting obstruction; limits of urinary indices; postoperative stress response; non-oliguric AKI; debate on oliguria as a predictor of AKI. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "KIP-OLIG-001", text: "Detect AKI by a creatinine rise of 26 micromol/L or more within 48 hours, a 50% or more rise known or presumed within 7 days, or urine output below 0.5 mL/kg/hour for more than 6 hours in adults (8 hours in children; children also a 25% fall in eGFR in 7 days); monitor creatinine, typically daily in hospital. Urine dipstick for blood, protein, leucocytes, nitrites and glucose as soon as AKI is suspected; think of nephritis if haematuria and proteinuria without infection or catheter trauma. Ultrasound not routinely when the cause is identified; within 6 hours if pyonephrosis suspected; within 24 hours if no cause found or at risk of obstruction. Refer upper tract obstruction to urology (immediately for pyonephrosis, obstructed solitary kidney, bilateral obstruction or complications); nephrostomy or stenting within 12 hours. Do not routinely offer loop diuretics (consider for fluid overload awaiting RRT or during recovery); do not offer low-dose dopamine. Refer immediately for RRT if hyperkalaemia, metabolic acidosis, uraemic complications, fluid overload or pulmonary oedema do not respond to medical management; discuss with nephrology within 24 hours for possible vasculitis, glomerulonephritis, interstitial nephritis or myeloma, no clear cause, inadequate response, complications, stage 3 AKI, a transplant, or CKD stage 4 or 5.", source: "nice-ng148", locator: "Recommendations 1.3.1, 1.3.2, 1.4.2 to 1.4.6, 1.5.1 to 1.5.5, 1.5.8, 1.5.11, 1.5.15", review: "unreviewed" },
+    { id: "KIP-OLIG-002", text: "Adults 16 and over (not pregnant or recently pregnant), hospital settings: grade risk with history, examination and NEWS2 using clinical judgement (7 or more high, 5 to 6 medium, 1 to 4 low, 0 very low); a single parameter scoring 3 needs high-priority review by FY2 or above; mottled or ashen skin, non-blanching rash or cyanosis, or deterioration, raise risk above the score. Recalculate every 30 minutes (high), hourly (medium), 4 to 6 hours (low). Take microbiological and blood samples before antimicrobials. High risk: urgent FY2+ assessment; venous gas with glucose and lactate, blood culture, FBC, CRP, U&E, creatinine, LFTs, clotting, consider procalcitonin; broad-spectrum IV antibiotics within 1 hour of the NEWS2 score; IV fluid bolus within 1 hour unless contraindicated, isotonic crystalloid (balanced such as Hartmann's, or 0.9% saline), 250 mL ideally over 10 to 15 minutes, repeat to 1,000 mL total with reassessment, then senior advice. Vasopressors after discussion with critical care, possibly peripherally. No response within 1 hour: senior decision maker attends, critical care involved. Medium risk with lactate over 2 mmol/L or AKI: treat as high risk; otherwise review within 1 hour and consider deferring antibiotics up to 3 hours (low risk up to 6 hours).", source: "nice-ng253", locator: "Recommendations 1.6.1 to 1.6.5, 1.8.1 to 1.8.9, 1.8.11, 1.8.15 to 1.8.23", review: "unreviewed" },
     { id: "KIP-OLIG-020", text: "Oliguria threshold of 0.5 mL/kg/hour (6 hours for AKI staging); catheter check and bladder scan first; volume assessment and crystalloid bolus with reassessment; U&E, potassium, gas, dipstick and ultrasound; hyperkalaemia treatment; stopping nephrotoxins; avoiding fluid overload; escalation for renal replacement therapy. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

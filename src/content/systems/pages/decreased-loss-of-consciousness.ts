@@ -176,10 +176,10 @@ export const decreasedLossOfConsciousness: TopicPage = {
       { test: "Arterial blood gas; FBC, sodium, calcium, renal and liver function, CRP; blood cultures; paracetamol and salicylate levels; ECG", shows: "Hypoxia, hypercapnia, metabolic causes, sepsis, co-ingested drugs, arrhythmia.", node: "tests", claims: ["NEP-LOC-020"] },
     ],
     confirmatory: [
-      { test: "Urgent CT head when there are focal signs, unequal pupils, trauma, anticoagulation or no clear cause", shows: "Haemorrhage, infarction, mass effect, hydrocephalus.", node: "structural", claims: ["NEP-LOC-020"] },
+      { test: "Urgent CT head when there are focal signs, unequal pupils, trauma, anticoagulation or no clear cause", shows: "Haemorrhage, infarction, mass effect, hydrocephalus.", node: "structural", claims: ["NEP-LOC-001", "NEP-LOC-020"] },
     ],
     definitive: [
-      { test: "Lumbar puncture when safe if infection is suspected; EEG if non-convulsive status is possible", shows: "Meningitis or encephalitis; ongoing seizure activity.", node: "electrical", claims: ["NEP-LOC-020"] },
+      { test: "Lumbar puncture when safe if infection is suspected; EEG if non-convulsive status is possible", shows: "Meningitis or encephalitis; ongoing seizure activity.", node: "electrical", claims: ["NEP-LOC-002", "NEP-LOC-020"] },
     ],
   },
   management: {
@@ -189,8 +189,8 @@ export const decreasedLossOfConsciousness: TopicPage = {
       { action: "Suspected opioid toxicity with respiratory depression: naloxone, titrated to breathing", claims: ["NEP-LOC-020"] },
     ],
     firstLine: [
-      { action: "Suspected meningitis or encephalitis: blood cultures and immediate empirical intravenous antibiotics and aciclovir", claims: ["NEP-LOC-020"] },
-      { action: "Treat seizures; correct hypothermia, electrolyte and acid-base disturbance", claims: ["NEP-LOC-020"] },
+      { action: "Suspected meningitis or encephalitis: blood cultures and immediate empirical intravenous antibiotics and aciclovir", claims: ["NEP-LOC-002", "NEP-LOC-020"] },
+      { action: "Treat seizures; correct hypothermia, electrolyte and acid-base disturbance", claims: ["NEP-LOC-003", "NEP-LOC-020"] },
     ],
     definitive: [
       { action: "Treat the cause: neurosurgery for haematoma or hydrocephalus, stroke pathway, specific antidotes for poisoning", claims: ["NEP-LOC-020"] },
@@ -305,9 +305,12 @@ export const decreasedLossOfConsciousness: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng217, S.ng240, S.ng232, S.ukGuidance, S.textbook],
   claims: [
     { id: "NEP-LOC-010", text: "The ascending reticular activating system and bilateral hemispheric basis of consciousness; supply, toxic-metabolic, structural and seizure-related causes of coma; GCS components; pupil signs in metabolic, opioid and herniation states; airway loss, aspiration and herniation with Cushing response; covert awareness research. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "NEP-LOC-001", text: "Adults: CT head within 1 hour for GCS 12 or less initially, below 15 at 2 hours, suspected open, depressed or basal skull fracture, post-traumatic seizure, focal deficit or more than one vomit; within 8 hours with loss of consciousness or amnesia plus age 65 or over, bleeding disorder, dangerous mechanism or over 30 minutes' retrograde amnesia; consider within 8 hours on anticoagulant or antiplatelet (not aspirin alone); separate under-16 criteria; CT not MRI first, no skull X-ray; CT cervical spine criteria; ABC first, intoxication assumed only after brain injury excluded; early airway help at GCS 8 or less; consider tranexamic acid at GCS 12 or less within 2 hours; reversal of anticoagulation; admission criteria; neurosurgical discussion criteria.", source: "nice-ng232", locator: "Recommendations 1.3.17, 1.4.1 to 1.4.16, 1.5.1 to 1.5.13, 1.6.1 to 1.6.11, 1.9.1", review: "unreviewed" },
+    { id: "NEP-LOC-002", text: "Emergency transfer; pre-hospital IV or IM ceftriaxone or benzylpenicillin for strongly suspected meningococcal disease unless it delays transfer, and for meningitis only if transfer is significantly delayed; senior assessment; antibiotics within 1 hour of arrival after bloods and, if safe and not delaying, LP; blood tests including whole-blood PCR and HIV test; throat swab; no routine imaging before LP, imaging criteria and LP contraindications; CSF tests within 4 hours; ceftriaxone (cefotaxime if contraindicated), amoxicillin for Listeria risk, no routine aciclovir; organism-specific durations; IV ceftriaxone 5 days for meningococcal disease; dexamethasone over 3 months, continued only for pneumococcus or Hib; no routine steroids in meningococcal disease.", source: "nice-ng240", locator: "Recommendations 1.2.1 to 1.8.7", review: "unreviewed" },
+    { id: "NEP-LOC-003", text: "Convulsive status epilepticus is a seizure lasting 5 minutes or more: resuscitate; follow an emergency plan if available, otherwise buccal midazolam or rectal diazepam in the community or IV lorazepam with access; second dose if not stopped 5 to 10 minutes after the first; then IV levetiracetam, phenytoin or valproate (levetiracetam may be quicker with fewer adverse effects), then an alternative second-line option, then phenobarbital or general anaesthesia under expert guidance; be aware of hypoglycaemia, eclampsia, alcohol withdrawal, non-adherence and dissociative seizures.", source: "nice-ng217", locator: "Recommendations 7.1.1 to 7.1.12", review: "unreviewed" },
     { id: "NEP-LOC-020", text: "Assessment and management of reduced consciousness: ABCDE, GCS, pupils, capillary glucose, blood gas, bloods, paracetamol and salicylate levels, ECG, CT head when indicated, lumbar puncture when safe, EEG; airway manoeuvres and oxygen, glucose, thiamine, titrated naloxone, empirical antibiotics and aciclovir, seizure treatment, specific antidotes; anaesthetic help when GCS is 8 or less; neurosurgical discussion. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

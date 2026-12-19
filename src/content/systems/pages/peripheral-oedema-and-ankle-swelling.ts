@@ -184,11 +184,11 @@ export const peripheralOedemaAndAnkleSwelling: TopicPage = {
         claims: ["CVP-POE-020"],
       },
       { test: "U&E, LFT, albumin, TFT, FBC, glucose", shows: "Kidney disease, liver disease, low albumin, hypothyroidism, anaemia.", node: "oncotic", claims: ["CVP-POE-020"] },
-      { test: "ECG and NT-proBNP", shows: "Previous infarction, AF, ventricular hypertrophy; a raised NT-proBNP makes heart failure likely and needs echocardiography.", node: "hydro", claims: ["CVP-POE-020"] },
+      { test: "ECG and NT-proBNP", shows: "Previous infarction, AF, ventricular hypertrophy; a raised NT-proBNP makes heart failure likely and needs echocardiography.", node: "hydro", claims: ["CVP-POE-001", "CVP-POE-020"] },
     ],
     confirmatory: [
-      { test: "Transthoracic echocardiogram", shows: "Ventricular function, valve disease and pulmonary pressure.", node: "hydro", claims: ["CVP-POE-020"] },
-      { test: "Leg vein duplex ultrasound if unilateral or venous disease suspected; ABPI before compression", shows: "DVT, venous reflux; arterial disease that makes compression unsafe.", node: "hydro", claims: ["CVP-POE-020"] },
+      { test: "Transthoracic echocardiogram", shows: "Ventricular function, valve disease and pulmonary pressure.", node: "hydro", claims: ["CVP-POE-002", "CVP-POE-020"] },
+      { test: "Leg vein duplex ultrasound if unilateral or venous disease suspected; ABPI before compression", shows: "DVT, venous reflux; arterial disease that makes compression unsafe.", node: "hydro", claims: ["CVP-POE-006", "CVP-POE-020"] },
     ],
     definitive: [
       { test: "Cause-specific tests: renal biopsy (nephrotic syndrome), liver ultrasound and liver screen, pelvic imaging if a mass is suspected", shows: "The underlying disease.", node: "oncotic", claims: ["CVP-POE-020"] },
@@ -197,20 +197,20 @@ export const peripheralOedemaAndAnkleSwelling: TopicPage = {
   management: {
     immediate: [
       { action: "Breathless, hypoxic or with signs of pulmonary oedema: sit up, oxygen if hypoxic, IV loop diuretic and senior review", claims: ["CVP-POE-020"] },
-      { action: "Unilateral swelling: assess for DVT (Wells score) or cellulitis on the same day", claims: ["CVP-POE-020"] },
+      { action: "Unilateral swelling: assess for DVT (Wells score) or cellulitis on the same day", claims: ["CVP-POE-004", "CVP-POE-020"] },
     ],
     firstLine: [
       { action: "Treat the cause: heart failure, nephrotic syndrome, liver disease, hypothyroidism", claims: ["CVP-POE-020"] },
       { action: "Review medicines: stop or switch a dihydropyridine calcium-channel blocker, NSAID or other culprit", claims: ["CVP-POE-020"] },
-      { action: "Fluid overload: loop diuretic with daily weights and U&E monitoring", claims: ["CVP-POE-020"] },
+      { action: "Fluid overload: loop diuretic with daily weights and U&E monitoring", claims: ["CVP-POE-003", "CVP-POE-020"] },
       { action: "Leg elevation, skin care and activity", claims: ["CVP-POE-020"] },
     ],
     definitive: [
-      { action: "Venous insufficiency: compression hosiery once arterial disease is excluded; vascular referral for venous intervention where appropriate", claims: ["CVP-POE-020"] },
+      { action: "Venous insufficiency: compression hosiery once arterial disease is excluded; vascular referral for venous intervention where appropriate", claims: ["CVP-POE-005", "CVP-POE-020"] },
       { action: "Lymphoedema: specialist lymphoedema service (compression, massage, skin care)", claims: ["CVP-POE-020"] },
     ],
     escalation: [
-      { action: "Heavy proteinuria or falling kidney function: urgent renal referral; suspected heart failure with raised NT-proBNP: echocardiography and specialist assessment within the timeframe set by the level", claims: ["CVP-POE-020"] },
+      { action: "Heavy proteinuria or falling kidney function: urgent renal referral; suspected heart failure with raised NT-proBNP: echocardiography and specialist assessment within the timeframe set by the level", claims: ["CVP-POE-001", "CVP-POE-020"] },
     ],
   },
   reasoning: [
@@ -320,9 +320,15 @@ export const peripheralOedemaAndAnkleSwelling: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cg147, S.cg168, S.ng158, S.ng106, S.ukGuidance, S.textbook],
   claims: [
     { id: "CVP-POE-010", text: "Starling forces and lymphatic return, including the revised Starling principle; causes of raised capillary pressure, low oncotic pressure, increased permeability and lymphatic failure; pre-capillary dilatation by dihydropyridine calcium-channel blockers; pitting versus non-pitting oedema and Stemmer sign; underfill and overfill in nephrotic syndrome; skin complications of chronic oedema; pulmonary oedema in left heart failure. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "CVP-POE-001", text: "Measure NT-proBNP in suspected heart failure; above 2,000 ng/L refer urgently for specialist assessment and echo within 2 weeks; 400 to 2,000 within 6 weeks; under 400 in an untreated person makes heart failure less likely; obesity, African or African-Caribbean background and heart failure medicines can reduce levels; other conditions can raise them.", source: "nice-ng106", locator: "Recommendations 1.2.2 to 1.2.7", review: "unreviewed" },
+    { id: "CVP-POE-002", text: "Transthoracic echocardiography to assess valves, systolic and diastolic function and shunts; alternative imaging if images poor; ECG and consider chest X-ray, renal, thyroid, liver, lipids, HbA1c, FBC, urinalysis, peak flow or spirometry.", source: "nice-ng106", locator: "Recommendations 1.2.8, 1.2.11 and 1.2.12", review: "unreviewed" },
+    { id: "CVP-POE-003", text: "Diuretics for congestion, titrated to lowest dose; annual influenza and one-off pneumococcal vaccination; personalised exercise-based cardiac rehabilitation; ICD and CRT per TA314; consider transplant referral for severe refractory symptoms.", source: "nice-ng106", locator: "Recommendations 1.9.1, 1.9.7, 1.9.8, 1.10.2, 1.10.3, 1.11.1", review: "unreviewed" },
+    { id: "CVP-POE-004", text: "Two-level Wells score (DVT likely at 2 points or more); proximal leg vein ultrasound within 4 hours when likely, or D-dimer with interim anticoagulation and a scan within 24 hours; repeat scan at 6 to 8 days after a negative scan with a raised D-dimer; D-dimer first when unlikely; baseline bloods; no further cancer tests without symptoms or signs; apixaban or rivaroxaban first, else LMWH then dabigatran or edoxaban, or LMWH with a vitamin K antagonist; at least 3 months, longer considered if unprovoked; catheter-directed thrombolysis for selected iliofemoral DVT under 14 days; vena cava filter if anticoagulation is contraindicated.", source: "nice-ng158", locator: "Recommendations 1.1.1 to 1.9.5 (diagnosis, treatment, duration, thrombolysis, filters)", review: "unreviewed" },
+    { id: "CVP-POE-005", text: "NICE CG168: refer bleeding varicose veins to a vascular service immediately; refer symptomatic primary or recurrent varicose veins, skin changes of chronic venous insufficiency, superficial vein thrombosis with suspected incompetence, and active (not healed within 2 weeks) or healed venous leg ulcers. Duplex ultrasound to confirm varicose veins and truncal reflux and plan treatment. Truncal reflux: endothermal ablation first, ultrasound-guided foam sclerotherapy if unsuitable, then surgery; compression after intervention for no more than 7 days; no compression hosiery to treat varicose veins unless intervention is unsuitable; no intervention in pregnancy except in exceptional circumstances.", source: "nice-cg168", locator: "Recommendations 1.1.1, 1.2.1, 1.2.2, 1.3.1 to 1.3.4, 1.4.2, 1.4.3", review: "unreviewed" },
+    { id: "CVP-POE-006", text: "CG147: assess for PAD with symptoms, diabetes, non-healing leg or foot wounds, unexplained leg pain or before compression hosiery; examine pulses and measure ABPI with a hand-held Doppler (highest ankle over highest arm pressure); in diabetes a normal or raised ABPI does not exclude PAD. Secondary prevention per NICE guidance; clopidogrel is an option, rivaroxaban plus aspirin for symptomatic PAD at high risk. Duplex ultrasound first when revascularisation is considered, then contrast MR angiography, or CT angiography if MRA is unsuitable. Offer supervised exercise to all with claudication (consider 2 hours a week for 3 months, to maximal pain). Angioplasty only after risk factor advice and failed supervised exercise; no primary stent except complete aorto-iliac occlusion; bypass if angioplasty fails or is unsuitable. Consider naftidrofuryl if exercise fails and revascularisation is declined; review at 3 to 6 months. Critical limb ischaemia: vascular MDT assessment, angioplasty or bypass, paracetamol and opioids for pain, no major amputation until revascularisation options are considered.", source: "nice-cg147", locator: "Recommendations 1.2.1 to 1.2.4, 1.3.1 to 1.3.5, 1.4.1 to 1.4.3, 1.5.1 to 1.5.10, 1.6.1 to 1.6.11", review: "unreviewed" },
     { id: "CVP-POE-020", text: "Urine dipstick and quantified proteinuria; U&E, LFT, albumin, TFT, FBC; ECG and NT-proBNP with echocardiography if raised; duplex ultrasound and ABPI before compression; cause-specific tests; immediate management of pulmonary oedema; same-day assessment of unilateral swelling; treating the cause; stopping culprit drugs; loop diuretic for overload with monitoring; elevation and skin care; compression for venous disease after arterial assessment; lymphoedema services; renal and heart failure referral. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
