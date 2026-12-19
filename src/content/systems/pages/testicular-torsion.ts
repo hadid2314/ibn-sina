@@ -162,9 +162,9 @@ export const testicularTorsion: TopicPage = {
           student: "Torsion is a clinical diagnosis. Sudden onset, vomiting, a high horizontal testis and an absent cremasteric reflex make it likely enough to explore.",
         },
         node: "lie",
-        claims: ["MH-TT-020"],
+        claims: ["MH-TT-001"],
       },
-      { test: "Urine dipstick", shows: "Usually negative in torsion; leucocytes and nitrites point towards infection but do not exclude torsion.", node: "doppler", claims: ["MH-TT-020"] },
+      { test: "Urine dipstick", shows: "Usually negative in torsion; leucocytes and nitrites point towards infection but do not exclude torsion.", node: "doppler", claims: ["MH-TT-001", "MH-TT-020"] },
     ],
     confirmatory: [
       { test: "Colour Doppler ultrasound, only when torsion is thought unlikely and only if it causes no delay", shows: "Reduced or absent testicular flow supports torsion; increased flow in the epididymis suggests epididymo-orchitis. A normal scan does not exclude partial or intermittent torsion.", node: "doppler", claims: ["MH-TT-020"] },
@@ -175,7 +175,7 @@ export const testicularTorsion: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Treat suspected torsion as a surgical emergency: immediate referral to the on-call urology or surgical team, keep nil by mouth, give analgesia and an antiemetic", claims: ["MH-TT-020"] },
+      { action: "Treat suspected torsion as a surgical emergency: immediate referral to the on-call urology or surgical team, keep nil by mouth, give analgesia and an antiemetic", claims: ["MH-TT-001", "MH-TT-020"] },
       { action: "Do not delay for imaging or for transfer if the receiving team can operate", claims: ["MH-TT-020"] },
     ],
     firstLine: [
@@ -297,9 +297,10 @@ export const testicularTorsion: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksScrotal, S.ukGuidance, S.textbook],
   claims: [
     { id: "MH-TT-010", text: "Anatomy of the spermatic cord and tunica vaginalis; bell-clapper deformity and intravaginal versus extravaginal torsion; sequence of venous then arterial occlusion and ischaemic injury; referred pain and vomiting; clinical signs including the cremasteric reflex; urinalysis and Doppler findings and their limits; differential diagnosis of the acute scrotum; infarction, atrophy and proposed effects on fertility. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "MH-TT-020", text: "Torsion as a clinical diagnosis and surgical emergency; immediate referral, analgesia and nil by mouth; no delay for imaging, with Doppler ultrasound reserved for low suspicion; emergency scrotal exploration, with best salvage within about six hours; detorsion and bilateral orchidopexy, or orchidectomy with contralateral fixation; consent for orchidectomy; manual detorsion as a temporary measure only; elective bilateral fixation for intermittent torsion. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "MH-TT-001", text: "Suspect testicular torsion in anyone with acute scrotal pain and/or swelling before other causes are considered. Assessment covers the pain history, swelling, previous episodes, systemic symptoms, sexual history, trauma and urinary symptoms, and examination of the scrotum and groins (testicular lie, size, tenderness, transillumination), with STI or UTI tests if indicated. Arrange emergency admission to urology or paediatric surgery for suspected torsion, strangulated hernia, severe epididymo-orchitis with possible sepsis or abscess, or a haematocele after acute trauma.", source: "nice-cks-scrotal-pain-swelling", locator: "CKS Scrotal pain and swelling: Summary", review: "unreviewed" },
+    { id: "MH-TT-020", text: "Doppler ultrasound only if torsion unlikely and without delay; nil by mouth and antiemetic; exploration within six hours; consent for orchidectomy; bilateral fixation; manual detorsion; elective orchidopexy for intermittent torsion. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

@@ -2123,6 +2123,16 @@ export const S = {
     status: "read",
     note: "Summary page read: septic and non-septic bursitis, features, conservative care, aspiration, corticosteroid injection, antibiotics, review, admission and referral.",
   },
+  cksScrotal: {
+    id: "nice-cks-scrotal-pain-swelling",
+    title: "Scrotal pain and swelling (Clinical Knowledge Summary)",
+    issuer: "National Institute for Health and Care Excellence (NICE) Clinical Knowledge Summaries",
+    url: "https://cks.nice.org.uk/topics/scrotal-pain-swelling/",
+    version: "Last revised April 2026",
+    checked: "2026-12-19",
+    status: "read",
+    note: "Summary page read: causes, suspecting torsion first, assessment, urgent ultrasound indications, emergency admission and referral by cause. Individual scenario pages not read.",
+  },
   textbook: {
     id: "physiology-text",
     title: "Physiology and pathology textbook (edition to be chosen by the editor)",

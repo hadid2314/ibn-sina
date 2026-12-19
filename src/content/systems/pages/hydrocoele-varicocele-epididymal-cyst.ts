@@ -171,7 +171,7 @@ export const hydrocoeleVaricoceleEpididymalCyst: TopicPage = {
       },
     ],
     confirmatory: [
-      { test: "Scrotal ultrasound", shows: "Confirms the diagnosis and examines the testis. Arrange it whenever the testis cannot be felt properly, the diagnosis is uncertain, or a hydrocoele is new in a young adult.", node: "uss", claims: ["MH-SCR-020"] },
+      { test: "Scrotal ultrasound", shows: "Confirms the diagnosis and examines the testis. Arrange it whenever the testis cannot be felt properly, the diagnosis is uncertain, or a hydrocoele is new in a young adult.", node: "uss", claims: ["MH-SCR-001", "MH-SCR-020"] },
       { test: "Semen analysis for a man with a varicocele and difficulty conceiving", shows: "Whether sperm count, motility or morphology is reduced.", node: "fertility", claims: ["MH-SCR-020"] },
     ],
     definitive: [
@@ -181,19 +181,19 @@ export const hydrocoeleVaricoceleEpididymalCyst: TopicPage = {
   management: {
     immediate: [
       { action: "A lump in the body of the testis, or a swelling where the testis cannot be assessed: urgent ultrasound and suspected cancer referral", claims: ["MH-SCR-020"] },
-      { action: "Sudden severe scrotal pain: treat as testicular torsion with same-day surgical assessment, without waiting for imaging", claims: ["MH-SCR-020"] },
+      { action: "Sudden severe scrotal pain: treat as testicular torsion with same-day surgical assessment, without waiting for imaging", claims: ["MH-SCR-001", "MH-SCR-020"] },
     ],
     firstLine: [
       { action: "Reassure and explain once the diagnosis is confirmed; no treatment is needed for a small, symptom-free hydrocoele, varicocele or epididymal cyst", claims: ["MH-SCR-020"] },
       { action: "Infant hydrocoele: observe, as most resolve in the first one to two years as the processus vaginalis closes", claims: ["MH-SCR-020"] },
     ],
     definitive: [
-      { action: "Hydrocoele that is large or troublesome: surgical repair; aspiration alone usually recurs. Infant hydrocoele that persists: ligation of the patent processus", claims: ["MH-SCR-020"] },
+      { action: "Hydrocoele that is large or troublesome: surgical repair; aspiration alone usually recurs. Infant hydrocoele that persists: ligation of the patent processus", claims: ["MH-SCR-001", "MH-SCR-020"] },
       { action: "Varicocele with pain, abnormal semen analysis in a couple with subfertility, or reduced testicular growth in an adolescent: refer for radiological embolisation or surgical ligation", claims: ["MH-SCR-020"] },
       { action: "Epididymal cyst that is large or painful: excision, with caution in men who want children because surgery can obstruct the epididymis", claims: ["MH-SCR-020"] },
     ],
     escalation: [
-      { action: "Refer to urology when the diagnosis is uncertain after ultrasound, when a secondary cause is suspected, or when symptoms persist", claims: ["MH-SCR-020"] },
+      { action: "Refer to urology when the diagnosis is uncertain after ultrasound, when a secondary cause is suspected, or when symptoms persist", claims: ["MH-SCR-001", "MH-SCR-020"] },
     ],
   },
   reasoning: [
@@ -303,9 +303,10 @@ export const hydrocoeleVaricoceleEpididymalCyst: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksScrotal, S.ukGuidance, S.textbook],
   claims: [
     { id: "MH-SCR-010", text: "Descent of the testis and the processus vaginalis, anatomy of the tunica vaginalis, epididymis and pampiniform plexus, drainage of the testicular veins and the left-sided predominance of varicocele, primary and secondary hydrocoele, clinical signs that sort scrotal swellings, association of varicocele with subfertility and proposed mechanisms, and secondary causes. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "MH-SCR-020", text: "Scrotal ultrasound to confirm the diagnosis and examine the testis; urgent ultrasound and suspected cancer referral for an intratesticular lump or a new hydrocoele in a young adult; same-day assessment for suspected torsion; imaging of the kidneys for a right-sided, sudden or non-reducing varicocele; semen analysis; observation of infant hydrocoele for the first one to two years; reassurance for symptom-free swellings; indications for hydrocoele repair, varicocele embolisation or ligation and epididymal cyst excision. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "MH-SCR-001", text: "Suspect testicular torsion first in any acute scrotal pain or swelling. Examine testicular lie, size, consistency, transillumination and the groins. Arrange urgent scrotal ultrasound for non-acute swelling when the diagnosis is uncertain, symptoms persist or are unexplained, it is unclear whether a swelling is testicular, a hydrocele occurs at age 18 to 40, or after trauma with pain. Emergency admission for suspected torsion or strangulated hernia. Refer hydrocele to paediatric surgery or urology depending on age, size and symptoms.", source: "nice-cks-scrotal-pain-swelling", locator: "CKS Scrotal pain and swelling: Summary", review: "unreviewed" },
+    { id: "MH-SCR-020", text: "Semen analysis and renal imaging for varicocele; suspected cancer referral for an intratesticular lump; reassurance for small asymptomatic lesions; infant hydrocoele observation; surgical repair and excision; varicocele embolisation. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
