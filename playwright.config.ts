@@ -9,6 +9,9 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? "github" : "list",
+  // CI runners are small and render the 3D scenes in software, so pages that share a worker's CPU can take
+  // longer than 5 s to respond. A longer wait there changes nothing about what each test asserts.
+  expect: { timeout: process.env.CI ? 15_000 : 5_000 },
   use: {
     baseURL: "http://127.0.0.1:3100",
     trace: "on-first-retry",

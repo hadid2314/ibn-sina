@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { catalogue, displayName, getEntry, regionLabel } from "@/content/gastro/catalogue";
 import { causesOf, topicPages, validateTopic } from "@/content/gastro/topics";
 import TopicView from "@/components/explorer/TopicView";
+import { graphFor } from "@/content/links";
 import SiteHeader, { SiteFoot } from "@/components/explorer/SiteHeader";
 import Icon from "@/components/explorer/Icon";
 import CausesList from "@/components/explorer/CausesList";
@@ -51,7 +52,7 @@ export default async function Page({ params }: PageProps<"/gastro/[slug]">) {
       <SiteHeader current="gastro" />
       {topic && problems.length === 0 ? (
         <>
-          <TopicView topic={topic} entry={entry} />
+          <TopicView topic={topic} entry={entry} graph={graphFor(slug)} />
           <CausesList
             causes={causes.map(({ entry: c, via }) => ({ slug: c.slug, name: displayName(c), href: `/gastro/${c.slug}`, via, note: c.hook, study: !!topicPages[c.slug] }))}
           />

@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  type ReactNode,
   useEffect,
   useMemo,
   useRef,
@@ -72,6 +73,10 @@ type Props = {
   back?: { label: string; onBack: () => void };
   /** Told which step is selected, so a figure elsewhere (the 3D patient) can follow it. */
   onStep?: (nodeId: string) => void;
+  /** Steps where other conditions can branch off (branch point trial). Marked on the map. */
+  branchIds?: string[];
+  /** Rendered under the selected step's explanation when that step is a branch point. */
+  renderBranch?: (nodeId: string) => ReactNode;
 };
 
 /**
@@ -87,6 +92,8 @@ export default function Mechanism({
   onClaim,
   back,
   onStep,
+  branchIds,
+  renderBranch,
 }: Props) {
   const focusIndex = initialFocus
     ? nodes.findIndex((n) => n.id === initialFocus)
@@ -284,12 +291,13 @@ export default function Mechanism({
 
   const nodeButton = (n: MechanismNode, extra = "") => {
     const shown = visible.has(n.id);
+    const branch = branchIds?.includes(n.id);
     return (
       <button
         key={n.id}
         type="button"
         data-wire={n.id}
-        className={`node k-${n.kind}${n.uncertain ? " uncertain" : ""}${shown ? "" : " ghost"}${lastNew === n.id ? " is-new" : ""} ${extra}`}
+        className={`node k-${n.kind}${n.uncertain ? " uncertain" : ""}${shown ? "" : " ghost"}${lastNew === n.id ? " is-new" : ""}${branch ? " has-branch" : ""} ${extra}`}
         aria-pressed={selected === n.id}
         aria-hidden={shown ? undefined : true}
         tabIndex={shown ? 0 : -1}
@@ -297,6 +305,9 @@ export default function Mechanism({
       >
         <span className="sr-only">{kindLabel[n.kind]}: </span>
         {lv(n.label)}
+        {branch && (
+          <span className="sr-only"> (other conditions can arise here)</span>
+        )}
       </button>
     );
   };
@@ -360,6 +371,7 @@ export default function Mechanism({
           <ClaimChips ids={current.claims} onOpen={onClaim} />
         </p>
       )}
+      {branchIds?.includes(current.id) && renderBranch?.(current.id)}
     </div>
   );
 

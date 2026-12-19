@@ -5,6 +5,7 @@ import { allEntries, conditionsIn, contentMapEdition, entrySystems, getMlaEntry,
 import SiteHeader, { SiteFoot } from "@/components/explorer/SiteHeader";
 import Icon from "@/components/explorer/Icon";
 import TopicView from "@/components/explorer/TopicView";
+import { graphFor } from "@/content/links";
 import { causesOf, topicPages, validateTopic } from "@/content/gastro/topics";
 import CausesList from "@/components/explorer/CausesList";
 import { shortNames } from "@/content/systems/names";
@@ -47,7 +48,7 @@ export default async function Page({ params }: PageProps<"/topics/[slug]">) {
           Skip to the content
         </a>
         <SiteHeader current="systems" />
-        <TopicView topic={topic} entry={asEntry} place={{ systemLabel: home.short, systemHref: `/systems/${home.slug}`, tag: home.short }} />
+        <TopicView topic={topic} entry={asEntry} place={{ systemLabel: home.short, systemHref: `/systems/${home.slug}`, tag: home.short }} graph={graphFor(entry.slug)} />
         {!isCondition && (
           <CausesList
             causes={causesOf(entry.slug)

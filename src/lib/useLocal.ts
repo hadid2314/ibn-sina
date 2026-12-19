@@ -195,3 +195,65 @@ export function useAllQuestions(): { slug: string; questions: MyQuestion[] }[] {
     }
   }, [raw]);
 }
+
+/**
+ * Connections a learner chose to keep from a branch point (trial on one
+ * condition). Kept only in this browser for now: the account store's key list
+ * would need a database change before it can sync.
+ */
+export type SavedConnection = { from: string; step: string; to: string; saved: string; note?: string };
+const CONNECTIONS_KEY = "ibnsina.connections.v1";
+const BRANCH_SEEN_KEY = "ibnsina.branchseen.v1";
+const connId = (c: Pick<SavedConnection, "from" | "step" | "to">) => `${c.from}|${c.step}|${c.to}`;
+
+function readJson<T>(key: string, fallback: T): T {
+  try {
+    return (JSON.parse(window.localStorage.getItem(key) ?? "") as T) ?? fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+export function useConnections(): [Record<string, SavedConnection>, (c: Omit<SavedConnection, "saved">) => void, (id: string) => void, typeof connId] {
+  const raw = useSyncExternalStore(subscribeNotes, read(CONNECTIONS_KEY), server);
+  const all = useMemo<Record<string, SavedConnection>>(() => {
+    try {
+      return raw ? JSON.parse(raw) : {};
+    } catch {
+      return {};
+    }
+  }, [raw]);
+  const save = useCallback((c: Omit<SavedConnection, "saved">) => {
+    const cur = readJson<Record<string, SavedConnection>>(CONNECTIONS_KEY, {});
+    cur[connId(c)] = { ...c, saved: new Date().toISOString().slice(0, 10) };
+    window.localStorage.setItem(CONNECTIONS_KEY, JSON.stringify(cur));
+    window.dispatchEvent(new Event("ibnsina-notes"));
+  }, []);
+  const remove = useCallback((id: string) => {
+    const cur = readJson<Record<string, SavedConnection>>(CONNECTIONS_KEY, {});
+    delete cur[id];
+    window.localStorage.setItem(CONNECTIONS_KEY, JSON.stringify(cur));
+    window.dispatchEvent(new Event("ibnsina-notes"));
+  }, []);
+  return [all, save, remove, connId];
+}
+
+/** Branch points this browser has already opened once, so later passes show a quiet marker instead. */
+export function useBranchSeen(): [Record<string, true>, (id: string) => void] {
+  const raw = useSyncExternalStore(subscribeNotes, read(BRANCH_SEEN_KEY), server);
+  const seen = useMemo<Record<string, true>>(() => {
+    try {
+      return raw ? JSON.parse(raw) : {};
+    } catch {
+      return {};
+    }
+  }, [raw]);
+  const mark = useCallback((id: string) => {
+    const cur = readJson<Record<string, true>>(BRANCH_SEEN_KEY, {});
+    if (cur[id]) return;
+    cur[id] = true;
+    window.localStorage.setItem(BRANCH_SEEN_KEY, JSON.stringify(cur));
+    window.dispatchEvent(new Event("ibnsina-notes"));
+  }, []);
+  return [seen, mark];
+}
