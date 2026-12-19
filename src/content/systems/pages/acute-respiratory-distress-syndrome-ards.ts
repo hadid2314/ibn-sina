@@ -200,16 +200,16 @@ export const acuteRespiratoryDistressSyndromeArds: TopicPage = {
       { action: "Find and treat the cause: antibiotics and source control for sepsis, and specific treatment for other precipitants", claims: ["RESP-ARDS-020"] },
     ],
     firstLine: [
-      { action: "Invasive ventilation with a lung-protective strategy: low tidal volume, about 6 ml per kg of predicted body weight, with limited plateau pressure, accepting a raised carbon dioxide if needed", claims: ["RESP-ARDS-020"] },
-      { action: "PEEP to keep alveoli open, and a conservative fluid strategy once shock has resolved", claims: ["RESP-ARDS-020"] },
+      { action: "Invasive ventilation with a lung-protective strategy: low tidal volume, about 6 ml per kg of predicted body weight, with limited plateau pressure, accepting a raised carbon dioxide if needed", claims: ["RESP-ARDS-001", "RESP-ARDS-020"] },
+      { action: "PEEP to keep alveoli open, and a conservative fluid strategy once shock has resolved", claims: ["RESP-ARDS-001", "RESP-ARDS-020"] },
       { action: "General intensive care: sedation, nutrition, thromboprophylaxis and prevention of ventilator-associated pneumonia", claims: ["RESP-ARDS-020"] },
     ],
     definitive: [
-      { action: "Prone positioning for many hours each day in moderate to severe ARDS", claims: ["RESP-ARDS-020"] },
-      { action: "Short-term neuromuscular blockade in selected patients with severe hypoxaemia or ventilator dyssynchrony", claims: ["RESP-ARDS-020"] },
+      { action: "Prone positioning for at least 12 hours a day in moderate to severe ARDS", claims: ["RESP-ARDS-001", "RESP-ARDS-020"] },
+      { action: "Short-term neuromuscular blockade in selected patients with severe hypoxaemia or ventilator dyssynchrony", claims: ["RESP-ARDS-001", "RESP-ARDS-020"] },
     ],
     escalation: [
-      { action: "Refer to a specialist severe respiratory failure centre for consideration of veno-venous ECMO when hypoxaemia or acidosis is refractory", claims: ["RESP-ARDS-020"] },
+      { action: "Refer to a specialist severe respiratory failure centre for consideration of veno-venous ECMO when hypoxaemia or acidosis is refractory", claims: ["RESP-ARDS-001", "RESP-ARDS-020"] },
       { action: "After recovery: rehabilitation and follow-up for weakness, breathlessness and psychological problems", claims: ["RESP-ARDS-020"] },
     ],
   },
@@ -288,7 +288,7 @@ export const acuteRespiratoryDistressSyndromeArds: TopicPage = {
         { text: "Non-invasive ventilation instead of intubation", why: "A step backwards in an already ventilated patient with severe disease.", errorType: "sequencing" },
       ],
       correct: 0,
-      explanation: "Prone positioning for prolonged sessions is used in moderate to severe ARDS; ECMO referral follows if hypoxaemia remains refractory.",
+      explanation: "Prone positioning for at least 12 hours a day is used in moderate to severe ARDS; ECMO referral follows if hypoxaemia remains refractory.",
       rule: "Severe hypoxaemia: turn prone, then think ECMO.",
     },
   },
@@ -320,9 +320,10 @@ export const acuteRespiratoryDistressSyndromeArds: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ficmArds, S.ukGuidance, S.textbook],
   claims: [
     { id: "RESP-ARDS-010", text: "Structure of the alveolar-capillary membrane, direct and indirect causes of ARDS, neutrophil-mediated permeability oedema, surfactant dysfunction, shunt and reduced compliance, the clinical definition (timing, bilateral opacities, origin of oedema, PaO2/FiO2 of 40 kPa or less on PEEP), distinction from cardiogenic oedema, ventilator-induced lung injury, outcomes, and the uncertain place of anti-inflammatory drug treatment. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "RESP-ARDS-001", text: "FICM/ICS ARDS guideline (adults): strongly recommends low tidal volume ventilation (under 6 mL/kg ideal body weight) with plateau pressure under 30 cmH2O, and prone positioning for at least 12 hours a day in moderate to severe ARDS (PaO2/FiO2 20 kPa or less). Suggests a conservative fluid strategy for all, high PEEP in moderate to severe ARDS (PaO2/FiO2 27 kPa or less), a 48-hour cisatracurium infusion in early moderate to severe ARDS (20 kPa or less), and ECMO with protective ventilation in selected severe ARDS. Suggests against inhaled nitric oxide and recommends against high-frequency oscillation; corticosteroids and extracorporeal CO2 removal are research recommendations.", source: "ficm-ics-ards-2018", locator: "Abstract and recommendation statements", review: "unreviewed" },
     { id: "RESP-ARDS-020", text: "Assessment with arterial blood gas, chest imaging, tests for the cause and echocardiography; early critical care referral; treatment of the precipitant; lung-protective ventilation with low tidal volume (about 6 ml per kg predicted body weight) and limited plateau pressure; PEEP; conservative fluid strategy; prone positioning in moderate to severe disease; neuromuscular blockade in selected patients; ECMO referral for refractory cases; rehabilitation and follow-up. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

@@ -184,9 +184,9 @@ export const arginineVasopressinDeficiencyResistanceDiabetesInsipidus: TopicPage
   },
   management: {
     immediate: [
-      { action: "Ensure free access to water; if unable to drink, give fluid by another route with strict fluid balance and frequent sodium checks", claims: ["EN-AVP-020"] },
-      { action: "In known AVP deficiency treat desmopressin as a critical medicine that must not be delayed or omitted; make sure the whole team knows this is not diabetes mellitus", claims: ["EN-AVP-020"] },
-      { action: "Hypernatraemia: replace the water deficit gradually with close monitoring and senior advice", claims: ["EN-AVP-020"] },
+      { action: "Ensure free access to water; if unable to drink, give fluid by another route with strict fluid balance and frequent sodium checks", claims: ["EN-AVP-001"] },
+      { action: "In known AVP deficiency treat desmopressin as a critical medicine that must not be delayed or omitted; make sure the whole team knows this is not diabetes mellitus", claims: ["EN-AVP-001"] },
+      { action: "Hypernatraemia: replace the water deficit gradually with close monitoring and senior advice", claims: ["EN-AVP-001", "EN-AVP-020"] },
     ],
     firstLine: [
       { action: "AVP deficiency: desmopressin (oral, sublingual or intranasal) at the lowest dose that controls symptoms", detail: "Advise drinking to thirst only. Check sodium after starting and after dose changes.", claims: ["EN-AVP-020"] },
@@ -197,8 +197,8 @@ export const arginineVasopressinDeficiencyResistanceDiabetesInsipidus: TopicPage
       { action: "Treat the underlying pituitary or hypothalamic disease and replace other deficient hormones", claims: ["EN-AVP-020"] },
     ],
     escalation: [
-      { action: "Endocrine referral for all confirmed cases; medical alert identification and an inpatient alert for desmopressin dependence", claims: ["EN-AVP-020"] },
-      { action: "Absent thirst with AVP deficiency: fixed daily fluid intake, daily weights and regular sodium monitoring under specialist care", claims: ["EN-AVP-020"] },
+      { action: "Endocrine referral for all confirmed cases; medical alert identification and an inpatient alert for desmopressin dependence", claims: ["EN-AVP-001", "EN-AVP-020"] },
+      { action: "Absent thirst with AVP deficiency: fixed daily fluid intake, daily weights and regular sodium monitoring under specialist care", claims: ["EN-AVP-001", "EN-AVP-020"] },
     ],
   },
   reasoning: [
@@ -308,9 +308,10 @@ export const arginineVasopressinDeficiencyResistanceDiabetesInsipidus: TopicPage
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.sfeCdi, S.ukGuidance, S.textbook],
   claims: [
     { id: "EN-AVP-010", text: "Osmoregulation, vasopressin synthesis and release, V2 receptor and aquaporin-2 action; causes of vasopressin deficiency and resistance; mechanism of polyuria, compensatory thirst and hypernatraemia; primary polydipsia and medullary washout; desmopressin response and risk of hyponatraemia; rationale for the change of name; copeptin as a surrogate marker. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "EN-AVP-001", text: "Society for Endocrinology (adult inpatients with known cranial diabetes insipidus, now AVP deficiency): identify every patient on admission, alert the endocrine team, and keep desmopressin available on every ward 24 hours a day; omission causes life-threatening dehydration. If alert and able to drink, give easy access to water and the prescribed desmopressin. If unable to manage fluids or nil by mouth, give standard maintenance fluid with the prescribed desmopressin, monitor input and output, and check sodium at least every 12 hours (every 24 hours on IV fluids if drinking); move to oral or nasogastric water as soon as safe. Hypernatraemia (mild 146 to 149, moderate 150 to 159, severe over 160 mmol/L) is a medical emergency for level 2 to 3 care: restore circulating volume with 0.9% sodium chloride first, check sodium every 4 hours during resuscitation, give IV or IM desmopressin 1 to 2 micrograms for excessive dilute urine, and correct sodium by no more than 10 mmol/L in 24 hours (0.5 mmol/L/h if few symptoms; up to 5 mmol/L in the first hour for symptomatic acute hypernatraemia). Discuss all admitted patients with the endocrine team.", source: "sfe-inpatient-cdi-2018", locator: "Organisational guidance and inpatient pathways (whole document)", review: "unreviewed" },
     { id: "EN-AVP-020", text: "Confirming polyuria; excluding hyperglycaemia, hypercalcaemia, hypokalaemia and drug causes; paired osmolalities; supervised water deprivation test with desmopressin; copeptin; pituitary MRI and hormone profile; desmopressin for deficiency as a critical medicine with sodium monitoring; treating the cause, low-salt diet, thiazide and NSAID for resistance; gradual correction of hypernatraemia; specialist referral and inpatient alerts. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
