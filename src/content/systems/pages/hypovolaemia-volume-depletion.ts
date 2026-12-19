@@ -159,12 +159,12 @@ export const hypovolaemiaVolumeDepletion: TopicPage = {
           student: "Early warning score, lying and standing blood pressure, capillary refill, urine output by catheter if shocked; look for the source of loss.",
         },
         node: "signs",
-        claims: ["GM-HYPV-020"],
+        claims: ["GM-HYPV-001"],
       },
-      { test: "Venous or arterial blood gas with lactate", shows: "Raised lactate and metabolic acidosis in hypoperfusion; haemoglobin and glucose at the bedside.", node: "bloods", claims: ["GM-HYPV-020"] },
+      { test: "Venous or arterial blood gas with lactate", shows: "Raised lactate and metabolic acidosis in hypoperfusion; haemoglobin and glucose at the bedside.", node: "bloods", claims: ["GM-HYPV-001", "GM-HYPV-020"] },
     ],
     confirmatory: [
-      { test: "U&E, FBC, coagulation, group and save or crossmatch, glucose", shows: "Pre-renal pattern, AKI, electrolyte losses (low potassium with vomiting and diarrhoea), anaemia and coagulopathy in bleeding.", node: "bloods", claims: ["GM-HYPV-020"] },
+      { test: "U&E, FBC, coagulation, group and save or crossmatch, glucose", shows: "Pre-renal pattern, AKI, electrolyte losses (low potassium with vomiting and diarrhoea), anaemia and coagulopathy in bleeding.", node: "bloods", claims: ["GM-HYPV-001", "GM-HYPV-020"] },
     ],
     definitive: [
       { test: "Investigation of the source (endoscopy, CT, ultrasound, focused assessment in trauma)", shows: "Identifies the bleeding point or cause of loss so it can be controlled.", node: "loss", claims: ["GM-HYPV-020"] },
@@ -173,7 +173,7 @@ export const hypovolaemiaVolumeDepletion: TopicPage = {
   management: {
     immediate: [
       { action: "ABCDE, oxygen if needed, two large-bore IV cannulae; stop external bleeding with pressure", claims: ["GM-HYPV-020"] },
-      { action: "Non-haemorrhagic hypovolaemia: crystalloid bolus containing sodium in the 130 to 154 mmol/L range (for example 500 mL over under 15 minutes in adults; 10 mL/kg in children), then reassess and repeat if still needed", claims: ["GM-HYPV-020"] },
+      { action: "Non-haemorrhagic hypovolaemia: crystalloid bolus containing sodium in the 130 to 154 mmol/L range (for example 500 mL over under 15 minutes in adults; 10 mL/kg in children), then reassess and repeat if still needed", claims: ["GM-HYPV-001"] },
     ],
     firstLine: [
       { action: "Haemorrhage: activate the major haemorrhage protocol when appropriate, give blood and blood products, tranexamic acid in trauma, permissive hypotension until bleeding is controlled", claims: ["GM-HYPV-020"] },
@@ -291,9 +291,10 @@ export const hypovolaemiaVolumeDepletion: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cg174, S.ukGuidance, S.textbook],
   claims: [
     { id: "GM-HYPV-010", text: "Body water compartments; RAAS, ADH, thirst and baroreflex control of volume; Frank-Starling preload dependence; causes of volume loss; compensation and decompensation; signs of hypovolaemia and their limits (beta-blockade, age, athletes, pregnancy); urea to creatinine pattern; lactate; volume depletion versus dehydration; haemorrhage physiology and the lethal triad; evidence comparing balanced crystalloids with 0.9% sodium chloride. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "GM-HYPV-001", text: "NICE CG174 (adults in hospital): assess fluid and electrolyte needs at every ward review and give IV fluids only when oral or enteral routes cannot meet them (the 5 Rs: resuscitation, routine maintenance, replacement, redistribution, reassessment). Signs that urgent fluid resuscitation may be needed: systolic BP below 100 mmHg, heart rate above 90, capillary refill over 2 seconds or cold peripheries, respiratory rate above 20, NEWS 5 or more, or a positive passive leg raise. Assess history, fluid status (pulse, BP, capillary refill, JVP, oedema, postural hypotension), NEWS, fluid balance, weight, FBC and U&E. Resuscitate with a crystalloid containing 130 to 154 mmol/L sodium, 500 mL over less than 15 minutes, reassessing with ABCDE and lactate or base excess. Routine maintenance: 25 to 30 mL/kg/day water with about 1 mmol/kg/day sodium, potassium and chloride and 50 to 100 g/day glucose (20 to 25 mL/kg/day if older, frail, with renal or cardiac failure, or at refeeding risk); do not add potassium to IV fluid bags (dangerous). Monitor at least daily U&E and fluid balance.", source: "nice-cg174", locator: "Recommendations 1.1.1 to 1.4.4", review: "unreviewed" },
     { id: "GM-HYPV-020", text: "ABCDE assessment, observations, capillary refill, postural blood pressure and fluid balance; blood gas with lactate; U&E, FBC, coagulation, crossmatch; source investigation; crystalloid bolus with sodium 130 to 154 mmol/L (500 mL over under 15 minutes in adults, 10 mL/kg in children) with reassessment; major haemorrhage protocol, blood products, tranexamic acid in trauma and permissive hypotension; pausing diuretics, ACE inhibitors, ARBs, NSAIDs and metformin; source control; replacement and maintenance fluids; critical care escalation and vasopressors only after volume restoration. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

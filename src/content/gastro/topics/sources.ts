@@ -2353,6 +2353,16 @@ export const S = {
     status: "read",
     note: "Summary page read.",
   },
+  cg174: {
+    id: "nice-cg174",
+    title: "Intravenous fluid therapy in adults in hospital (CG174)",
+    issuer: "National Institute for Health and Care Excellence (NICE)",
+    url: "https://www.nice.org.uk/guidance/cg174/chapter/Recommendations",
+    version: "Published 10 December 2013, last updated 5 May 2017",
+    checked: "2026-12-19",
+    status: "read",
+    note: "Recommendations 1.1 to 1.4 read; algorithms poster not opened.",
+  },
   textbook: {
     id: "physiology-text",
     title: "Physiology and pathology textbook (edition to be chosen by the editor)",

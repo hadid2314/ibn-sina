@@ -181,11 +181,11 @@ export const electrolyteAbnormalities: TopicPage = {
         claims: ["EDP-ELY-020"],
       },
       { test: "Repeat urea and electrolytes if haemolysis or delay is possible (while treating if the ECG is abnormal); venous blood gas; glucose; magnesium; phosphate; adjusted calcium", shows: "Confirms the result, shows acidosis and a quick potassium, and finds linked abnormalities.", node: "ecg", claims: ["EDP-ELY-020"] },
-      { test: "Clinical volume assessment and medication review", shows: "Divides hyponatraemia into hypovolaemic, euvolaemic and hypervolaemic; finds culprit drugs.", node: "water", claims: ["EDP-ELY-020"] },
+      { test: "Clinical volume assessment and medication review", shows: "Divides hyponatraemia into hypovolaemic, euvolaemic and hypervolaemic; finds culprit drugs.", node: "water", claims: ["EDP-ELY-001", "EDP-ELY-020"] },
     ],
     confirmatory: [
-      { test: "Serum osmolality, urine osmolality and urine sodium", shows: "True hypotonic hyponatraemia; whether ADH is acting (concentrated urine) and whether the kidney is losing sodium.", node: "water", claims: ["EDP-ELY-020"] },
-      { test: "Thyroid function and a cortisol test before labelling SIADH", shows: "Excludes hypothyroidism and adrenal insufficiency.", node: "water", claims: ["EDP-ELY-020"] },
+      { test: "Serum osmolality, urine osmolality and urine sodium", shows: "True hypotonic hyponatraemia; whether ADH is acting (concentrated urine) and whether the kidney is losing sodium.", node: "water", claims: ["EDP-ELY-001", "EDP-ELY-020"] },
+      { test: "Thyroid function and a cortisol test before labelling SIADH", shows: "Excludes hypothyroidism and adrenal insufficiency.", node: "water", claims: ["EDP-ELY-001", "EDP-ELY-020"] },
       { test: "PTH, vitamin D, renal function; myeloma screen and imaging if PTH is suppressed", shows: "Separates hyperparathyroidism from malignancy and other causes.", node: "calcium", claims: ["EDP-ELY-020"] },
     ],
     definitive: [
@@ -195,12 +195,12 @@ export const electrolyteAbnormalities: TopicPage = {
   management: {
     immediate: [
       { action: "Hyperkalaemia with ECG changes or severe level: IV calcium to stabilise the myocardium, IV insulin with glucose (monitor glucose), consider nebulised salbutamol; stop potassium-raising drugs", claims: ["EDP-ELY-020"] },
-      { action: "Severe symptomatic hyponatraemia (seizures, reduced consciousness): senior-led hypertonic saline with frequent sodium checks", claims: ["EDP-ELY-020"] },
+      { action: "Severe symptomatic hyponatraemia (seizures, reduced consciousness): senior-led hypertonic saline with frequent sodium checks", claims: ["EDP-ELY-001", "EDP-ELY-020"] },
     ],
     firstLine: [
       { action: "Remove potassium from the body: treat the cause, potassium binders, and dialysis if refractory or in severe AKI", claims: ["EDP-ELY-020"] },
-      { action: "Hyponatraemia by type: fluid for hypovolaemia, fluid restriction for SIADH, treat heart failure or cirrhosis; limit the rise in chronic hyponatraemia to about 10 mmol/L in 24 hours", claims: ["EDP-ELY-020"] },
-      { action: "Hypokalaemia: oral or IV potassium (IV at a controlled rate with monitoring), and replace magnesium", claims: ["EDP-ELY-020"] },
+      { action: "Hyponatraemia by type: fluid for hypovolaemia, fluid restriction for SIADH, treat heart failure or cirrhosis; limit the rise in chronic hyponatraemia to about 10 mmol/L in 24 hours", claims: ["EDP-ELY-001", "EDP-ELY-020"] },
+      { action: "Hypokalaemia: oral or IV potassium (IV at a controlled rate with monitoring), and replace magnesium", claims: ["EDP-ELY-002", "EDP-ELY-020"] },
     ],
     definitive: [
       { action: "Hypercalcaemia: IV fluid rehydration, then a bisphosphonate if needed; treat the cause (parathyroidectomy for primary hyperparathyroidism when indicated)", claims: ["EDP-ELY-020"] },
@@ -317,9 +317,11 @@ export const electrolyteAbnormalities: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksHypoK, S.cksHypoNa, S.ukGuidance, S.textbook],
   claims: [
     { id: "EDP-ELY-010", text: "Control of water, sodium, potassium and calcium by ADH, aldosterone, insulin, PTH and vitamin D; causes and classification of hypo- and hypernatraemia, hyper- and hypokalaemia, hyper- and hypocalcaemia; clinical features; cardiac membrane effects of potassium; cerebral oedema and osmotic demyelination; associations of mild chronic hyponatraemia with falls and fractures. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "EDP-ELY-001", text: "Hyponatraemia is serum sodium below 135 mmol/L: mild 130 to 135, moderate 125 to 129, severe below 125; acute if under 48 hours, chronic if 48 hours or more. It is classified by osmolality (hypertonic, isotonic pseudo-hyponatraemia, hypotonic) and hypotonic cases by volume status. Causes are often multiple: medicines (most commonly thiazides), SIADH, heart, kidney and liver disease. Complications: cerebral oedema in severe or acute cases, osmotic demyelination from over-rapid correction of chronic hyponatraemia, fractures and falls. Most people are asymptomatic; severe or rapid changes cause vomiting, headache, drowsiness, seizures and coma. Assess history, medicines and volume status; investigations include repeat sodium, U&E, serum osmolality, and urine osmolality and sodium. Admit acute, severe or symptomatic hyponatraemia or hypovolaemia; discuss asymptomatic moderate hyponatraemia with endocrinology; stop or reduce contributing medicines; monitor.", source: "nice-cks-hyponatraemia", locator: "CKS Hyponatraemia: Summary", review: "unreviewed" },
+    { id: "EDP-ELY-002", text: "Hypokalaemia is serum potassium below 3.5 mmol/L: mild 3.0 to 3.4, moderate 2.5 to 2.9, severe below 2.5; clinical severity depends on symptoms and ECG changes. Features include weakness, cramps, paralysis, respiratory failure, constipation and ileus, polyuria and arrhythmias. Causes: diuretics, beta-agonists, insulin, corticosteroids, hyperaldosteronism, Cushing, hypomagnesaemia, vomiting and diarrhoea, alcohol, alkalosis, thyrotoxicosis and poor intake. Assess with medicines review, blood pressure, volume status and ECG. Admit immediately for potassium below 2.5 mmol/L, symptoms (especially arrhythmia, paralysis, respiratory failure or severe weakness), hypovolaemia, DKA, HHS, thyrotoxic crisis, acid-base disturbance, or severe (below 0.5 mmol/L) or symptomatic hypomagnesaemia. Discuss asymptomatic moderate hypokalaemia, high-risk comorbidity or unclear cause with a specialist. Otherwise treat the cause, stop culprit medicines, consider oral potassium, correct magnesium and recheck after 2 weeks.", source: "nice-cks-hypokalaemia", locator: "CKS Hypokalaemia: Summary", review: "unreviewed" },
     { id: "EDP-ELY-020", text: "ECG and monitoring for significant potassium and calcium disorders; repeat sample and blood gas; volume assessment and drug review; serum and urine osmolality and urine sodium; thyroid and cortisol tests before SIADH; PTH, vitamin D and malignancy work-up; IV calcium, insulin with glucose, salbutamol, binders and dialysis for hyperkalaemia; hypertonic saline for severe symptomatic hyponatraemia; type-specific hyponatraemia treatment with a limited correction rate of about 10 mmol/L in 24 hours; potassium and magnesium replacement; fluids and bisphosphonate for hypercalcaemia; calcium and vitamin D for hypocalcaemia; escalation to critical care, renal and endocrinology teams. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

@@ -167,7 +167,7 @@ export const drugOverdose: TopicPage = {
     ],
     definitive: [
       { test: "TOXBASE or NPIS consultation", shows: "Agent-specific risk assessment, monitoring period and treatment.", node: "saturation", claims: ["PHARM-OD-020"] },
-      { test: "Psychosocial assessment once medically fit", shows: "Intent, risk, mental disorder, protective factors and needs.", node: "distress", claims: ["PHARM-OD-020"] },
+      { test: "Psychosocial assessment once medically fit", shows: "Intent, risk, mental disorder, protective factors and needs.", node: "distress", claims: ["PHARM-OD-001"] },
     ],
   },
   management: {
@@ -181,7 +181,7 @@ export const drugOverdose: TopicPage = {
     ],
     definitive: [
       { action: "Observe and monitor for the agent's risk period, including modified-release preparations; correct electrolytes and acidosis", claims: ["PHARM-OD-020"] },
-      { action: "After intentional overdose: psychosocial assessment, capacity assessment if treatment is refused, safeguarding, safety plan, follow-up with GP or mental health team", claims: ["PHARM-OD-020"] },
+      { action: "After intentional overdose: psychosocial assessment, capacity assessment if treatment is refused, safeguarding, safety plan, follow-up with GP or mental health team", claims: ["PHARM-OD-001", "PHARM-OD-020"] },
     ],
     escalation: [
       { action: "Critical care for airway protection, ventilation or cardiovascular support; specialist advice for enhanced elimination (for example haemodialysis in severe salicylate or lithium poisoning); liver unit referral for acute liver failure", claims: ["PHARM-OD-020"] },
@@ -294,9 +294,10 @@ export const drugOverdose: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng225, S.ukGuidance, S.textbook],
   claims: [
     { id: "PHARM-OD-010", text: "Patterns of intentional, accidental and recreational overdose; biopsychosocial context of self-harm; saturable toxicokinetics; paracetamol metabolism to NAPQI and glutathione depletion; toxidromes; ECG and acid-base effects; complications; repetition and suicide risk; limits of risk scales. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "PHARM-OD-001", text: "NG225: a mental health professional should do a psychosocial assessment at the earliest opportunity after self-harm, alongside physical treatment and not delayed by it or by breath or blood alcohol levels; assess safety before someone leaves early. Do not use risk assessment tools, scales or low, medium or high stratification to predict suicide or repetition or to decide treatment or discharge; do a risk formulation instead. In the emergency department establish severity of injury, distress and immediate safety, and offer referral to liaison psychiatry (crisis services for under-18s). Consider general hospital admission for safety concerns; 16 and 17 year olds on a ward suited to young people. Initial aftercare within 48 hours if safety concerns persist. Offer a CBT-informed psychological intervention for adults (typically 4 to 10 sessions); consider DBT-A for young people with frequent self-harm and emotional dysregulation. Consider a safety plan held by the person. Do not offer drug treatment specifically to reduce self-harm. In primary care consider referral and give regular GP review and a medicines review.", source: "nice-ng225", locator: "Recommendations 1.5.1 to 1.5.15, 1.6.1 to 1.6.6, 1.7.1 to 1.7.18, 1.9.1 to 1.9.6, 1.10.2, 1.11.3 to 1.11.10", review: "unreviewed" },
     { id: "PHARM-OD-020", text: "ABCDE resuscitation and glucose; ECG, venous gas, U&E, LFTs, INR, CK; paracetamol and salicylate levels in every overdose; specific levels when they change management; TOXBASE and NPIS; selective activated charcoal with a protected airway; naloxone titrated to breathing; acetylcysteine per timed level or immediately when timing is unknown or staggered; sodium bicarbonate for tricyclic cardiotoxicity; observation for the risk period; critical care and enhanced elimination; psychosocial assessment, capacity, safeguarding, safety planning and follow-up; risk tools not used alone. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

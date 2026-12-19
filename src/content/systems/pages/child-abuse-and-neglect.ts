@@ -185,15 +185,15 @@ export const childAbuseAndNeglect: TopicPage = {
           student: "Mechanism, timing, who was present, delay, consistency over time; developmental stage; growth; full skin and mouth examination; the child's own words recorded verbatim. Ask open questions, do not lead.",
         },
         node: "mismatch",
-        claims: ["PDP-CAN-020"],
+        claims: ["PDP-CAN-001", "PDP-CAN-020"],
       },
       { test: "Plot growth and check health records (immunisations, missed appointments, previous attendances)", shows: "Faltering growth, missed care, a pattern of repeated injuries.", node: "neglect", claims: ["PDP-CAN-020"] },
     ],
     confirmatory: [
-      { test: "Full blood count and coagulation screen when bruising or bleeding is the concern", shows: "Excludes a bleeding disorder as an explanation.", node: "workup", claims: ["PDP-CAN-020"] },
+      { test: "Full blood count and coagulation screen when bruising or bleeding is the concern", shows: "Excludes a bleeding disorder as an explanation.", node: "workup", claims: ["PDP-CAN-001", "PDP-CAN-020"] },
     ],
     definitive: [
-      { test: "Child protection medical by a paediatrician, with skeletal survey, neuroimaging and ophthalmology in young children as indicated", shows: "Occult fractures, intracranial injury, retinal haemorrhages; documentation for multi-agency decision making.", node: "workup", claims: ["PDP-CAN-020"] },
+      { test: "Child protection medical by a paediatrician, with skeletal survey, neuroimaging and ophthalmology in young children as indicated", shows: "Occult fractures, intracranial injury, retinal haemorrhages; documentation for multi-agency decision making.", node: "workup", claims: ["PDP-CAN-001", "PDP-CAN-020"] },
     ],
   },
   management: {
@@ -206,7 +206,7 @@ export const childAbuseAndNeglect: TopicPage = {
       { action: "Discuss with a senior colleague and the named or designated safeguarding lead without delay", claims: ["PDP-CAN-020"] },
     ],
     definitive: [
-      { action: "Refer to local authority children's social care the same day, by phone and then in writing; usually tell the carers about the referral unless doing so would increase the risk to the child", claims: ["PDP-CAN-020"] },
+      { action: "Refer to local authority children's social care the same day, by phone and then in writing; usually tell the carers about the referral unless doing so would increase the risk to the child", claims: ["PDP-CAN-001", "PDP-CAN-020"] },
       { action: "Contribute to multi-agency strategy discussion, assessment and child protection planning as requested", claims: ["PDP-CAN-020"] },
     ],
     escalation: [
@@ -322,9 +322,10 @@ export const childAbuseAndNeglect: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cg89, S.ukGuidance, S.textbook],
   claims: [
     { id: "PDP-CAN-010", text: "Categories of child maltreatment (physical abuse including fabricated or induced illness, emotional abuse including exposure to domestic abuse, sexual abuse and exploitation, neglect); risk factors; features suggesting abuse, including injuries that do not fit the history or development and bruising in non-mobile infants; behavioural presentations; mimics such as bleeding disorders; consequences of maltreatment; and uncertainty about sentinel injuries. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "PDP-CAN-001", text: "NICE CG89: suspect maltreatment (a serious level of concern, not proof) with bruising shaped like a hand, ligature, stick, teeth, grip or implement, and with bruising or petechiae not due to a medical condition when the explanation is unsuitable, for example in a child who is not independently mobile, multiple or clustered bruises, bruises of similar shape, bruises on non-bony parts of the body or face (eyes, ears, buttocks), or neck, ankle or wrist marks suggesting strangulation or ligatures. A child counts as independently mobile if they can crawl, bottom shuffle, pull to stand, cruise, climb or walk; age alone should not decide it. Also suspect it with a human bite unlikely to be from a young child, unexplained lacerations or scars, fractures without a bone-fragility condition or a suitable explanation (including fractures of different ages and occult fractures such as rib fractures in infants), unexplained intracranial injury especially under 3 years or with retinal haemorrhages or fractures, and unexplained retinal haemorrhages or spinal injury. An unsuitable explanation is implausible, inadequate or inconsistent with the presentation, development or other accounts; a cultural explanation does not justify hurting a child.", source: "nice-cg89", locator: "Recommendations 1.1.1 to 1.1.12 and Terms used in this guideline", review: "unreviewed" },
     { id: "PDP-CAN-020", text: "Response to suspected child maltreatment in general UK terms: treat and ensure safety, police if immediate danger, no promise of secrecy, open non-leading questions, contemporaneous documentation with body map and the child's words, discussion with the safeguarding lead, same-day referral to local authority children's social care with carers usually informed unless this increases risk, multi-agency strategy discussion, child protection medical with blood count, clotting, skeletal survey, neuroimaging and ophthalmology in young children, specialist services for suspected sexual abuse, consideration of siblings, and supervision for staff. Not yet checked against NICE, statutory guidance or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

@@ -196,7 +196,7 @@ export const overdose: TopicPage = {
     ],
     definitive: [
       { test: "Repeat liver function, INR and renal function at the end of acetylcysteine treatment", shows: "Whether treatment can stop or must continue; trends toward acute liver failure.", node: "para", claims: ["PHP-OVD-020"] },
-      { test: "Psychosocial assessment by a trained clinician or the liaison psychiatry team", shows: "Intent, mental state, risk factors, needs and a safety plan.", node: "risk", claims: ["PHP-OVD-020"] },
+      { test: "Psychosocial assessment by a trained clinician or the liaison psychiatry team", shows: "Intent, mental state, risk factors, needs and a safety plan.", node: "risk", claims: ["PHP-OVD-001"] },
     ],
   },
   management: {
@@ -211,7 +211,7 @@ export const overdose: TopicPage = {
     ],
     definitive: [
       { action: "Severe salicylate poisoning: urinary alkalinisation, and haemodialysis for severe toxicity, on poisons and renal advice", claims: ["PHP-OVD-020"] },
-      { action: "Before discharge: psychosocial assessment, a safety plan, involvement of family or carers with consent, follow-up with the GP or mental health team, and safeguarding referral if children or vulnerable adults are affected", claims: ["PHP-OVD-020"] },
+      { action: "Before discharge: psychosocial assessment, a safety plan, involvement of family or carers with consent, follow-up with the GP or mental health team, and safeguarding referral if children or vulnerable adults are affected", claims: ["PHP-OVD-001", "PHP-OVD-020"] },
       { action: "If the person refuses treatment: assess capacity; act in best interests under the Mental Capacity Act if they lack it, and seek senior and psychiatric help", claims: ["PHP-OVD-020"] },
     ],
     escalation: [
@@ -325,9 +325,10 @@ export const overdose: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng225, S.ukGuidance, S.textbook],
   claims: [
     { id: "PHP-OVD-010", text: "Pharmacokinetics in overdose; opioid and sedative brainstem depression; paracetamol metabolism to NAPQI and glutathione depletion; sodium-channel and antimuscarinic toxicity of tricyclic-type drugs; salicylate respiratory stimulation and metabolic uncoupling; toxidromes; complications including aspiration, arrhythmia and acute liver failure; biopsychosocial factors in self-harm; variation in paracetamol hepatotoxicity. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "PHP-OVD-001", text: "NG225: a mental health professional should do a psychosocial assessment at the earliest opportunity after self-harm, alongside physical treatment and not delayed by it or by breath or blood alcohol levels; assess safety before someone leaves early. Do not use risk assessment tools, scales or low, medium or high stratification to predict suicide or repetition or to decide treatment or discharge; do a risk formulation instead. In the emergency department establish severity of injury, distress and immediate safety, and offer referral to liaison psychiatry (crisis services for under-18s). Consider general hospital admission for safety concerns; 16 and 17 year olds on a ward suited to young people. Initial aftercare within 48 hours if safety concerns persist. Offer a CBT-informed psychological intervention for adults (typically 4 to 10 sessions); consider DBT-A for young people with frequent self-harm and emotional dysregulation. Consider a safety plan held by the person. Do not offer drug treatment specifically to reduce self-harm. In primary care consider referral and give regular GP review and a medicines review.", source: "nice-ng225", locator: "Recommendations 1.5.1 to 1.5.15, 1.6.1 to 1.6.6, 1.7.1 to 1.7.18, 1.9.1 to 1.9.6, 1.10.2, 1.11.3 to 1.11.10", review: "unreviewed" },
     { id: "PHP-OVD-020", text: "ABCDE, glucose and ECG; paracetamol and salicylate levels in every overdose, with the level interpretable from 4 hours after a single timed ingestion; liver function, INR, renal function and blood gas; TOXBASE and National Poisons Information Service advice; naloxone titrated to breathing; acetylcysteine by nomogram or immediately for uncertain-time, staggered or late presentation; activated charcoal only when appropriate; sodium bicarbonate for sodium-channel blocker cardiotoxicity; avoiding flumazenil in mixed overdoses; urinary alkalinisation or haemodialysis for severe salicylate poisoning; psychosocial assessment, safety planning, capacity assessment and safeguarding before discharge; critical care and liver unit escalation. Doses deliberately omitted. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
