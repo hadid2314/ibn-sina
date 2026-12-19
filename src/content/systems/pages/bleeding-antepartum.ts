@@ -186,7 +186,7 @@ export const bleedingAntepartum: TopicPage = {
       { test: "Kleihauer test in RhD-negative women", shows: "Size of fetomaternal haemorrhage, guiding the dose of anti-D immunoglobulin.", node: "fetal", claims: ["OBP-APH-020"] },
     ],
     confirmatory: [
-      { test: "Ultrasound to locate the placenta (transvaginal is safe in praevia)", shows: "Placenta praevia; check the previous report first. Ultrasound cannot exclude abruption, which is a clinical diagnosis.", node: "praevia", claims: ["OBP-APH-020"] },
+      { test: "Ultrasound to locate the placenta (transvaginal is safe in praevia)", shows: "Placenta praevia; check the previous report first. Ultrasound cannot exclude abruption, which is a clinical diagnosis.", node: "praevia", claims: ["OBP-APH-001", "OBP-APH-020"] },
       { test: "Speculum examination once praevia is excluded", shows: "Bleeding through the os, cervical dilatation, ectropion, polyp or other local cause.", node: "local", claims: ["OBP-APH-020"] },
     ],
     definitive: [
@@ -200,7 +200,7 @@ export const bleedingAntepartum: TopicPage = {
     ],
     firstLine: [
       { action: "Fluid and blood replacement guided by losses, observations and coagulation; give blood products early in abruption if fibrinogen is low", claims: ["OBP-APH-020"] },
-      { action: "Anti-D immunoglobulin for RhD-negative women; antenatal corticosteroids if preterm birth is likely; magnesium sulphate for fetal neuroprotection if very preterm", claims: ["OBP-APH-020"] },
+      { action: "Anti-D immunoglobulin for RhD-negative women; antenatal corticosteroids if preterm birth is likely; magnesium sulphate for fetal neuroprotection if very preterm", claims: ["OBP-APH-001", "OBP-APH-020"] },
     ],
     definitive: [
       { action: "Maternal or fetal compromise: deliver urgently, usually by caesarean birth; vaginal birth may be appropriate in abruption with a dead fetus once the mother is stabilised", claims: ["OBP-APH-020"] },
@@ -319,9 +319,10 @@ export const bleedingAntepartum: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng201, S.ukGuidance, S.textbook],
   claims: [
     { id: "OBP-APH-010", text: "Uteroplacental circulation and placental bed haemostasis; mechanisms, risk factors and clinical features of placenta praevia, placental abruption, vasa praevia and lower genital tract bleeding; complications including haemorrhagic shock, DIC and fetal compromise; ischaemic placental disease as a possible common origin. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "OBP-APH-001", text: "NICE NG201: offer a full blood count, blood group and rhesus D status at booking, a scan at 18+0 to 20+6 weeks that includes placental location, and at 28 weeks a repeat blood count, group and antibodies with routine anti-D prophylaxis for rhesus D-negative women not known to be sensitised (TA156). For unexplained vaginal bleeding after 13 weeks: offer anti-D to rhesus D-negative women at risk of isoimmunisation, refer to secondary care, assess whether to admit (considering the risk of abruption and preterm birth, the amount of bleeding and access to emergency care), offer ultrasound placental localisation if the site is unknown, consider corticosteroids if preterm birth within 48 hours is likely, and discuss the raised risk of preterm birth.", source: "nice-ng201", locator: "Recommendations 1.2.12 to 1.2.18 and 1.4.1 to 1.4.21", review: "unreviewed" },
     { id: "OBP-APH-020", text: "APH defined from 24 weeks; ABCDE with CTG; FBC, coagulation, fibrinogen, crossmatch; Kleihauer test and anti-D for RhD-negative women; ultrasound for placental site before vaginal examination; speculum examination after praevia is excluded; major obstetric haemorrhage protocol and blood products; antenatal corticosteroids and magnesium sulphate if preterm; urgent delivery for maternal or fetal compromise; planned caesarean for praevia; treatment of local causes; escalation to senior multidisciplinary teams. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

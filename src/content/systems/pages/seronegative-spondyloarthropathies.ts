@@ -80,7 +80,7 @@ export const seronegativeSpondyloarthropathies: TopicPage = {
         beginner: "Back and buttock pain that is worse after rest and at night and eases with movement.",
         student: "Onset under 40, insidious, more than 3 months, night pain (second half), morning stiffness, improves with exercise not rest; alternating buttock pain.",
       },
-      claims: ["MSK-SPA-001"],
+      claims: ["MSK-SPA-005"],
     },
     {
       id: "peripheral",
@@ -91,7 +91,7 @@ export const seronegativeSpondyloarthropathies: TopicPage = {
         beginner: "Painful heels, a whole swollen 'sausage' finger or toe, and a few swollen large joints on one side.",
         student: "Achilles and plantar fascia enthesitis; dactylitis typical of psoriatic arthritis; knee and ankle oligoarthritis in reactive and enteropathic arthritis; DIP disease and nail pitting or onycholysis in psoriatic arthritis.",
       },
-      claims: ["MSK-SPA-001"],
+      claims: ["MSK-SPA-005"],
     },
     {
       id: "extra",
@@ -102,7 +102,7 @@ export const seronegativeSpondyloarthropathies: TopicPage = {
         beginner: "The same process can cause a red painful eye, skin plaques, bowel symptoms or pain passing urine.",
         student: "Acute anterior uveitis (painful red eye, photophobia); reactive arthritis with urethritis and conjunctivitis and keratoderma blennorrhagicum; IBD; psoriasis.",
       },
-      claims: ["MSK-SPA-001"],
+      claims: ["MSK-SPA-005"],
     },
     {
       id: "tests",
@@ -161,35 +161,35 @@ export const seronegativeSpondyloarthropathies: TopicPage = {
           student: "Normal CRP does not exclude axial SpA; ask about psoriasis, IBD, uveitis, recent infection and family history.",
         },
         node: "backpain",
-        claims: ["MSK-SPA-001", "MSK-SPA-020"],
+        claims: ["MSK-SPA-005", "MSK-SPA-020"],
       },
-      { test: "HLA-B27 and rheumatoid factor", shows: "HLA-B27 supports the diagnosis; RF negative separates from RA.", node: "tests", claims: ["MSK-SPA-001"] },
+      { test: "HLA-B27 and rheumatoid factor", shows: "HLA-B27 supports the diagnosis; RF negative separates from RA.", node: "tests", claims: ["MSK-SPA-005"] },
     ],
     confirmatory: [
-      { test: "MRI of the sacroiliac joints and spine", shows: "Bone marrow oedema of active sacroiliitis before X-ray changes appear.", node: "sacroiliitis", claims: ["MSK-SPA-001"] },
+      { test: "MRI of the sacroiliac joints and spine", shows: "Bone marrow oedema of active sacroiliitis before X-ray changes appear.", node: "sacroiliitis", claims: ["MSK-SPA-005"] },
       { test: "Reactive arthritis: stool culture, urine NAAT for chlamydia and gonorrhoea, joint aspiration to exclude sepsis and crystals", shows: "The triggering infection; sterile synovial fluid.", node: "extra", claims: ["MSK-SPA-020"] },
     ],
     definitive: [
-      { test: "Rheumatology diagnosis; X-ray of hands and feet in psoriatic arthritis; colonoscopy if IBD suspected", shows: "Pencil-in-cup erosions with new bone in psoriatic arthritis; bowel inflammation in enteropathic disease.", node: "peripheral", claims: ["MSK-SPA-001", "MSK-SPA-020"] },
+      { test: "Rheumatology diagnosis; X-ray of hands and feet in psoriatic arthritis; colonoscopy if IBD suspected", shows: "Pencil-in-cup erosions with new bone in psoriatic arthritis; bowel inflammation in enteropathic disease.", node: "peripheral", claims: ["MSK-SPA-005", "MSK-SPA-020"] },
     ],
   },
   management: {
     immediate: [
-      { action: "Same-day ophthalmology review for a painful red eye with photophobia or reduced vision (anterior uveitis)", claims: ["MSK-SPA-001"] },
+      { action: "Same-day ophthalmology review for a painful red eye with photophobia or reduced vision (anterior uveitis)", claims: ["MSK-SPA-005"] },
       { action: "Hot swollen joint: aspirate to exclude septic arthritis before attributing it to reactive arthritis", claims: ["MSK-SPA-020"] },
     ],
     firstLine: [
-      { action: "Refer suspected axial SpA or psoriatic arthritis to rheumatology", claims: ["MSK-SPA-001"] },
-      { action: "Regular exercise and specialist physiotherapy; an NSAID at the lowest effective dose for axial pain, switching to another NSAID if the maximum tolerated dose for 2 to 4 weeks is not enough", claims: ["MSK-SPA-001"] },
+      { action: "Refer suspected axial SpA or psoriatic arthritis to rheumatology", claims: ["MSK-SPA-005"] },
+      { action: "Regular exercise and specialist physiotherapy; an NSAID at the lowest effective dose for axial pain, switching to another NSAID if the maximum tolerated dose for 2 to 4 weeks is not enough", claims: ["MSK-SPA-005"] },
       { action: "Reactive arthritis: NSAIDs and intra-articular steroid; treat chlamydia and contacts; most settle within months", claims: ["MSK-SPA-020"] },
     ],
     definitive: [
-      { action: "Peripheral arthritis: conventional DMARDs (methotrexate, sulfasalazine, leflunomide); these do not help axial disease", claims: ["MSK-SPA-001"] },
+      { action: "Peripheral arthritis: conventional DMARDs (methotrexate, sulfasalazine, leflunomide); these do not help axial disease", claims: ["MSK-SPA-005"] },
       { action: "Enteropathic arthritis: control bowel disease with the gastroenterology team; avoid prolonged NSAIDs in active IBD", claims: ["MSK-SPA-020"] },
     ],
     escalation: [
-      { action: "Persistently active disease: anti-TNF or anti-IL-17 biologic, or JAK inhibitor, after infection screening", claims: ["MSK-SPA-001"] },
-      { action: "New neck or back pain after minor trauma in fused spine: image for fracture urgently", claims: ["MSK-SPA-001", "MSK-SPA-020"] },
+      { action: "Persistently active disease: anti-TNF or anti-IL-17 biologic, or JAK inhibitor, after infection screening", claims: ["MSK-SPA-005"] },
+      { action: "New neck or back pain after minor trauma in fused spine: image for fracture urgently", claims: ["MSK-SPA-005", "MSK-SPA-020"] },
     ],
   },
   reasoning: [
@@ -302,7 +302,7 @@ export const seronegativeSpondyloarthropathies: TopicPage = {
   claims: [
     { id: "MSK-SPA-001", text: "SpA features: inflammatory back pain (onset under 40, insidious, night pain, morning stiffness, better with exercise not rest), enthesitis, dactylitis, asymmetrical lower-limb oligoarthritis, anterior uveitis, psoriasis and nail changes, IBD, and urethritis and conjunctivitis in reactive arthritis.", source: "physiology-text", review: "unreviewed" },
     { id: "MSK-SPA-010", text: "HLA-B27 association and theories, triggering organisms for reactive arthritis, IL-23/IL-17 and TNF at entheses, sacroiliitis, new bone formation and syndesmophytes, osteoporosis and fracture risk, aortic regurgitation and apical fibrosis, arthritis mutilans, pencil-in-cup erosions, differing response of axial disease to IL-23 blockade. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "MSK-SPA-001", text: "NICE NG65: axial spondyloarthritis affects women as often as men, can be HLA-B27 negative and can be present with a normal sacroiliac X-ray; do not rule it out on a negative HLA-B27 or normal CRP and ESR. Refer back pain starting before 45 and lasting over 3 months to rheumatology if 4 or more further criteria are present; urgently refer new inflammatory arthritis (unless RA, gout or pseudogout suspected), dactylitis and persistent or multiple enthesitis; same-day ophthalmology for acute anterior uveitis. X-ray of sacroiliac joints, then MRI (STIR and T1 of whole spine and sacroiliac joints) if X-ray does not show sacroiliitis. NSAID at the lowest effective dose, switching after 2 to 4 weeks at maximum tolerated dose; specialist physiotherapy exercise programme; standard DMARDs for peripheral arthritis (switch or add after 3 months); biologic or targeted DMARDs per technology appraisals when BASDAI 4 or more and spinal VAS 4 cm or more, continued only with clear response; specialist stability assessment for suspected spinal fracture.", source: "nice-ng65", locator: "Recommendations 1.1.2 to 1.1.5, 1.1.8 to 1.1.12, 1.2.2, 1.2.3, 1.2.6, 1.2.7, 1.4.2, 1.4.3, 1.4.5 to 1.4.7, 1.4.9 to 1.4.13, 1.4.18, 1.5.1, 1.6.2", review: "unreviewed" },
+    { id: "MSK-SPA-005", text: "NICE NG65: axial spondyloarthritis affects women as often as men, can be HLA-B27 negative and can be present with a normal sacroiliac X-ray; do not rule it out on a negative HLA-B27 or normal CRP and ESR. Refer back pain starting before 45 and lasting over 3 months to rheumatology if 4 or more further criteria are present; urgently refer new inflammatory arthritis (unless RA, gout or pseudogout suspected), dactylitis and persistent or multiple enthesitis; same-day ophthalmology for acute anterior uveitis. X-ray of sacroiliac joints, then MRI (STIR and T1 of whole spine and sacroiliac joints) if X-ray does not show sacroiliitis. NSAID at the lowest effective dose, switching after 2 to 4 weeks at maximum tolerated dose; specialist physiotherapy exercise programme; standard DMARDs for peripheral arthritis (switch or add after 3 months); biologic or targeted DMARDs per technology appraisals when BASDAI 4 or more and spinal VAS 4 cm or more, continued only with clear response; specialist stability assessment for suspected spinal fracture.", source: "nice-ng65", locator: "Recommendations 1.1.2 to 1.1.5, 1.1.8 to 1.1.12, 1.2.2, 1.2.3, 1.2.6, 1.2.7, 1.4.2, 1.4.3, 1.4.5 to 1.4.7, 1.4.9 to 1.4.13, 1.4.18, 1.5.1, 1.6.2", review: "unreviewed" },
     { id: "MSK-SPA-020", text: "Reactive arthritis tests and treatment (stool culture, chlamydia and gonorrhoea NAAT, joint aspiration, contact treatment); enteropathic arthritis and avoiding prolonged NSAIDs in active IBD; psoriatic arthritis X-ray features. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

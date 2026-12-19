@@ -178,7 +178,7 @@ export const bleedingPostpartum: TopicPage = {
           student: "Visual estimates underestimate; a rising heart rate and shock index warn before hypotension.",
         },
         node: "shock",
-        claims: ["OBP-BPP-020"],
+        claims: ["OBP-BPP-001", "OBP-BPP-020"],
       },
       { test: "FBC, coagulation screen, fibrinogen, renal and liver function, crossmatch; blood gas with lactate", shows: "Degree of anaemia and shock, coagulopathy, and blood available for transfusion.", node: "clotting", claims: ["OBP-BPP-020"] },
       { test: "Palpate the uterus, check the placenta and membranes are complete, and examine the genital tract", shows: "Separates tone, tissue and trauma at the bedside.", node: "boggy", claims: ["OBP-BPP-020"] },
@@ -193,11 +193,11 @@ export const bleedingPostpartum: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Call for help (senior midwife, obstetrician, anaesthetist); ABCDE; lie flat; oxygen; two large-bore cannulas; warmed fluids then blood; activate the major obstetric haemorrhage protocol if bleeding continues", claims: ["OBP-BPP-020"] },
-      { action: "Rub up a contraction with fundal massage, then bimanual uterine compression; empty the bladder with a catheter", claims: ["OBP-BPP-020"] },
+      { action: "Call for help (senior midwife, obstetrician, anaesthetist); ABCDE; lie flat; oxygen; two large-bore cannulas; warmed fluids then blood; activate the major obstetric haemorrhage protocol if bleeding continues", claims: ["OBP-BPP-001", "OBP-BPP-020"] },
+      { action: "Rub up a contraction with fundal massage, then bimanual uterine compression; empty the bladder with a catheter", claims: ["OBP-BPP-001", "OBP-BPP-020"] },
     ],
     firstLine: [
-      { action: "Uterotonics in sequence: oxytocin, ergometrine (not if hypertensive), carboprost (not if asthmatic), misoprostol; plus tranexamic acid", claims: ["OBP-BPP-020"] },
+      { action: "Uterotonics in sequence: oxytocin, ergometrine (not if hypertensive), carboprost (not if asthmatic), misoprostol; plus tranexamic acid", claims: ["OBP-BPP-001", "OBP-BPP-020"] },
       { action: "Trauma: repair tears; replace an inverted uterus immediately. Tissue: deliver the placenta or remove retained tissue in theatre", claims: ["OBP-BPP-020"] },
       { action: "Thrombin: blood products guided by bloods and losses (red cells, plasma, cryoprecipitate or fibrinogen concentrate, platelets)", claims: ["OBP-BPP-020"] },
     ],
@@ -316,9 +316,10 @@ export const bleedingPostpartum: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng235, S.ukGuidance, S.textbook],
   claims: [
     { id: "OBP-BPP-010", text: "Haemostasis at the placental bed by myometrial contraction and clotting; the four Ts (tone, trauma, tissue, thrombin) with risk factors and features; uterine inversion; secondary PPH from endometritis and retained products; complications including shock, hysterectomy and Sheehan syndrome; fibrinogen as marker or cause in PPH. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "OBP-BPP-001", text: "NICE NG235: active management of the third stage lowers PPH risk (10 units intramuscular oxytocin, or oxytocin with ergometrine if risk factors and no contraindication such as severe hypertension or pre-eclampsia; carbetocin at caesarean birth); risk factors include previous PPH over 1,000 mL, placenta accreta spectrum, pre-eclampsia, haemoglobin below 85 g/L and BMI over 35; in PPH call for help, empty the bladder, massage the uterus, give uterotonics and intravenous fluids, assess blood loss and source, consider oxygen at 15 L/minute; choose first- and second-line uterotonics by what was given as prophylaxis (oxytocin with ergometrine, ergometrine, carboprost or oxytocin infusion, then carboprost up to 8 doses or misoprostol 800 micrograms); give tranexamic acid 1 g intravenously over 10 minutes, repeated after 30 minutes if needed; if bleeding continues consider near-patient coagulation testing, blood products, examination under anaesthesia, emptying the uterus and repairing trauma, and balloon tamponade before surgery; no surgical procedure is preferred over another.", source: "nice-ng235", locator: "Recommendations 1.10.6-1.10.19, 1.10.28-1.10.39 (table 12)", review: "unreviewed" },
     { id: "OBP-BPP-020", text: "Primary PPH 500 mL or more within 24 hours, secondary 24 hours to 12 weeks; measured blood loss and early warning charts; bloods with fibrinogen and crossmatch; call for help, ABCDE and major obstetric haemorrhage protocol; fundal massage, bimanual compression and bladder catheterisation; uterotonics in sequence with ergometrine avoided in hypertension and carboprost in asthma; tranexamic acid; repair of trauma and removal of retained tissue; blood products; balloon tamponade, compression sutures, vessel ligation, embolisation and hysterectomy; antibiotics and evacuation for secondary PPH; escalation and debrief. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

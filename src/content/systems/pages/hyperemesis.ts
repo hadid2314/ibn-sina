@@ -190,19 +190,19 @@ export const hyperemesis: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "IV fluid replacement with normal saline and potassium as needed, guided by electrolytes; avoid dextrose-only fluids until thiamine is given; correct hyponatraemia slowly", claims: ["OBP-HYP-020"] },
+      { action: "IV fluid replacement with normal saline and potassium as needed, guided by electrolytes; avoid dextrose-only fluids until thiamine is given; correct hyponatraemia slowly", claims: ["OBP-HYP-001", "OBP-HYP-020"] },
       { action: "Antiemetic by a route she can tolerate (IV, intramuscular or rectal if vomiting prevents oral medicines)", claims: ["OBP-HYP-020"] },
     ],
     firstLine: [
-      { action: "Antiemetic ladder: an antihistamine or phenothiazine first (for example cyclizine or prochlorperazine), then ondansetron or metoclopramide, discussing benefits and possible risks; corticosteroids for refractory cases under specialist care", claims: ["OBP-HYP-020"] },
+      { action: "Antiemetic ladder: an antihistamine or phenothiazine first (for example cyclizine or prochlorperazine), then ondansetron or metoclopramide, discussing benefits and possible risks; corticosteroids for refractory cases under specialist care", claims: ["OBP-HYP-001", "OBP-HYP-020"] },
       { action: "Thiamine supplementation for prolonged vomiting; thromboprophylaxis with low molecular weight heparin if admitted, unless contraindicated", claims: ["OBP-HYP-020"] },
     ],
     definitive: [
-      { action: "Ambulatory day-case rehydration when possible; small frequent meals and acid suppression for reflux once vomiting settles; plan for recurrence in future pregnancies", claims: ["OBP-HYP-020"] },
+      { action: "Ambulatory day-case rehydration when possible; small frequent meals and acid suppression for reflux once vomiting settles; plan for recurrence in future pregnancies", claims: ["OBP-HYP-001", "OBP-HYP-020"] },
       { action: "Treat any underlying cause found (for example infection, molar pregnancy referral to a specialist centre)", claims: ["OBP-HYP-020"] },
     ],
     escalation: [
-      { action: "Refractory vomiting, weight loss despite treatment, Wernicke features or severe electrolyte disturbance: senior obstetric review, multidisciplinary care with dietetics and perinatal mental health, and consider enteral or parenteral nutrition", claims: ["OBP-HYP-020"] },
+      { action: "Refractory vomiting, weight loss despite treatment, Wernicke features or severe electrolyte disturbance: senior obstetric review, multidisciplinary care with dietetics and perinatal mental health, and consider enteral or parenteral nutrition", claims: ["OBP-HYP-001", "OBP-HYP-020"] },
     ],
   },
   reasoning: [
@@ -312,9 +312,10 @@ export const hyperemesis: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng201, S.ukGuidance, S.textbook],
   claims: [
     { id: "OBP-HYP-010", text: "Placental hormones (hCG, oestrogen, progesterone, GDF15) and the area postrema in nausea and vomiting of pregnancy; risk factors for hyperemesis gravidarum; molar and multiple pregnancy; other causes of vomiting in pregnancy; fluid, electrolyte, acid-base and thiamine depletion; complications including Wernicke encephalopathy, VTE, Mallory-Weiss tears and psychological distress; GDF15 sensitivity as an emerging explanation. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "OBP-HYP-001", text: "NICE NG201: reassure that mild to moderate nausea and vomiting are common and usually settle by 16 to 20 weeks; suggest ginger for those preferring a non-drug option; offer an antiemetic chosen with the woman (NICE table 1 sets out the options); for moderate to severe symptoms consider intravenous fluids, ideally as an outpatient, and acupressure as an adjunct; consider inpatient care if vomiting is severe and not responding, including hyperemesis gravidarum, following the RCOG guideline, and assess venous thromboembolism risk after any admission.", source: "nice-ng201", locator: "Recommendations 1.4.1 to 1.4.7", review: "unreviewed" },
     { id: "OBP-HYP-020", text: "Hyperemesis gravidarum defined by over 5% weight loss, dehydration and electrolyte imbalance; severity scoring such as PUQE; urine ketones and culture, electrolytes, FBC, glucose, liver and thyroid function; ultrasound for multiple or molar pregnancy; IV normal saline with potassium, avoiding dextrose before thiamine and slow sodium correction; stepwise antiemetics with discussion of risks; corticosteroids for refractory cases; thiamine; thromboprophylaxis if admitted; ambulatory care; specialist and multidisciplinary escalation and nutrition support. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

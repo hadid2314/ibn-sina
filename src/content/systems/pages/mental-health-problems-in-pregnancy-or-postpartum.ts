@@ -182,9 +182,9 @@ export const mentalHealthProblemsInPregnancyOrPostpartum: TopicPage = {
           student: "Standard depression and anxiety screening questions with a validated scale if positive; a personal or family history of bipolar disorder or postpartum psychosis identifies high risk.",
         },
         node: "lowmood",
-        claims: ["PSP-PNM-020"],
+        claims: ["PSP-PNM-001"],
       },
-      { test: "Mental state examination and risk assessment for the mother and the baby, including safeguarding and domestic abuse", shows: "Psychotic features, suicidal thoughts, thoughts of harm to the baby and the safety of the home.", node: "harm", claims: ["PSP-PNM-020"] },
+      { test: "Mental state examination and risk assessment for the mother and the baby, including safeguarding and domestic abuse", shows: "Psychotic features, suicidal thoughts, thoughts of harm to the baby and the safety of the home.", node: "harm", claims: ["PSP-PNM-001", "PSP-PNM-020"] },
       { test: "Physical examination with observations, blood pressure and urinalysis", shows: "Infection, pre-eclampsia or other physical causes.", node: "bloods", claims: ["PSP-PNM-020"] },
     ],
     confirmatory: [
@@ -192,21 +192,21 @@ export const mentalHealthProblemsInPregnancyOrPostpartum: TopicPage = {
       { test: "Neuroimaging if there are neurological signs, headache or seizures", shows: "Cerebral venous thrombosis or other structural causes.", node: "relapse", claims: ["PSP-PNM-020"] },
     ],
     definitive: [
-      { test: "Assessment by the specialist perinatal mental health service", shows: "Diagnosis, risk formulation and a care plan for pregnancy, birth and the postnatal period.", node: "psychosis", claims: ["PSP-PNM-020"] },
+      { test: "Assessment by the specialist perinatal mental health service", shows: "Diagnosis, risk formulation and a care plan for pregnancy, birth and the postnatal period.", node: "psychosis", claims: ["PSP-PNM-001", "PSP-PNM-020"] },
     ],
   },
   management: {
     immediate: [
-      { action: "Suspected postpartum psychosis or high risk: same-day referral to the perinatal mental health or crisis team; ensure mother and baby are not left alone; consider admission, ideally to a mother and baby unit", claims: ["PSP-PNM-020"] },
+      { action: "Suspected postpartum psychosis or high risk: same-day referral to the perinatal mental health or crisis team; ensure mother and baby are not left alone; consider admission, ideally to a mother and baby unit", claims: ["PSP-PNM-001", "PSP-PNM-020"] },
       { action: "Treat any physical cause (sepsis, pre-eclampsia, thyroid disease)", claims: ["PSP-PNM-020"] },
     ],
     firstLine: [
       { action: "Baby blues: reassurance, practical support and review if symptoms persist beyond two weeks", claims: ["PSP-PNM-020"] },
-      { action: "Mild to moderate depression or anxiety: guided self-help or psychological therapy (talking therapies), with priority access in the perinatal period", claims: ["PSP-PNM-020"] },
+      { action: "Mild to moderate depression or anxiety: guided self-help or psychological therapy (talking therapies), with priority access in the perinatal period", claims: ["PSP-PNM-001", "PSP-PNM-020"] },
     ],
     definitive: [
-      { action: "Moderate to severe illness: consider medication, discussing the risks of treatment and of untreated illness in pregnancy and breastfeeding, with specialist advice", claims: ["PSP-PNM-020"] },
-      { action: "Women with bipolar disorder or past postpartum psychosis: pre-conception and pregnancy planning with perinatal psychiatry, a written birth and postnatal plan, and close early postnatal monitoring; avoid valproate", claims: ["PSP-PNM-020"] },
+      { action: "Moderate to severe illness: consider medication, discussing the risks of treatment and of untreated illness in pregnancy and breastfeeding, with specialist advice", claims: ["PSP-PNM-001", "PSP-PNM-020"] },
+      { action: "Women with bipolar disorder or past postpartum psychosis: pre-conception and pregnancy planning with perinatal psychiatry, a written birth and postnatal plan, and close early postnatal monitoring; avoid valproate", claims: ["PSP-PNM-001", "PSP-PNM-020"] },
     ],
     escalation: [
       { action: "Severe illness or high risk: inpatient care (mother and baby unit), Mental Health Act assessment if needed; safeguarding referral if the baby or other children may be at risk; involve health visitor and midwife", claims: ["PSP-PNM-020"] },
@@ -319,9 +319,10 @@ export const mentalHealthProblemsInPregnancyOrPostpartum: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cg192, S.ukGuidance, S.textbook],
   claims: [
     { id: "PSP-PNM-010", text: "Hormonal, sleep, immune and psychosocial changes of pregnancy and the puerperium; baby blues and its time course; perinatal depression, anxiety and obsessive-compulsive disorder; postpartum psychosis, its timing, features and association with bipolar disorder; relapse after stopping medication; physical mimics; suicide as a leading cause of maternal death in the year after birth; effects on bonding and child development; uncertain mechanisms. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "PSP-PNM-001", text: "NICE CG192: at booking and in the early postnatal period, and at later contacts in the first year, consider asking the 2 depression identification questions and the GAD-2; if positive, at risk or of concern, consider the EPDS or PHQ-9 as part of a full assessment or refer to the GP (or to mental health services if severe illness is suspected); refer all women with suspected or past severe mental illness to secondary (preferably perinatal) mental health services; refer suspected postpartum psychosis for assessment within 4 hours; for persistent subthreshold or mild to moderate depression consider facilitated self-help; for moderate or severe depression consider a high-intensity psychological intervention such as CBT and/or a TCA, SSRI or SNRI, weighing breastfeeding and medicine risks with specialist advice; no valproate or carbamazepine for mental health problems in women planning pregnancy, pregnant or breastfeeding; inpatient care within 12 months of childbirth should normally be in a specialist mother and baby unit.", source: "nice-cg192", locator: "Recommendations 1.4.2-1.4.36, 1.5.4-1.5.12, 1.8.1-1.8.8, 1.10.1", review: "unreviewed" },
     { id: "PSP-PNM-020", text: "Mood screening at booking and postnatally with history of personal and family mental illness; risk assessment for mother and baby with safeguarding and domestic abuse enquiry; physical examination, blood pressure, urinalysis, thyroid function, blood count, inflammatory markers and imaging when indicated; same-day perinatal or crisis referral and mother and baby unit for postpartum psychosis or high risk; support for baby blues; psychological therapy for mild to moderate illness; medication after risk-benefit discussion with specialist advice; avoid valproate; pre-conception and birth planning in bipolar disorder; do not stop medication abruptly; Mental Health Act and safeguarding referral when needed. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

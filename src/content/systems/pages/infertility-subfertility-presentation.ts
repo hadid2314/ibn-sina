@@ -172,9 +172,9 @@ export const infertilitySubfertilityPresentation: TopicPage = {
           student: "Duration, frequency of intercourse, menstrual history, previous pregnancies, PID, surgery, medicines, lifestyle. Repeat abnormal semen analysis after an interval.",
         },
         node: "semen",
-        claims: ["GYP-INF-020"],
+        claims: ["GYP-INF-001"],
       },
-      { test: "Mid-luteal progesterone (regular cycles); FSH, LH, prolactin, TSH and testosterone (irregular cycles)", shows: "Confirms ovulation or finds the cause of anovulation.", node: "prog", claims: ["GYP-INF-020"] },
+      { test: "Mid-luteal progesterone (regular cycles); FSH, LH, prolactin, TSH and testosterone (irregular cycles)", shows: "Confirms ovulation or finds the cause of anovulation.", node: "prog", claims: ["GYP-INF-001"] },
       { test: "Chlamydia testing; cervical screening status", shows: "Treats infection before uterine instrumentation; up-to-date screening.", node: "tube", claims: ["GYP-INF-020"] },
     ],
     confirmatory: [
@@ -190,13 +190,13 @@ export const infertilitySubfertilityPresentation: TopicPage = {
       { action: "Positive pregnancy test with pain or bleeding after previous tubal disease, or abdominal distension and breathlessness after ovarian stimulation: same-day assessment for ectopic pregnancy or ovarian hyperstimulation", claims: ["GYP-INF-020"] },
     ],
     firstLine: [
-      { action: "Advise both partners: regular intercourse every 2 to 3 days, stop smoking, limit alcohol, aim for a healthy weight, folic acid supplementation before conception, review medicines", claims: ["GYP-INF-020"] },
-      { action: "Refer to fertility services after initial tests, or earlier if the woman is 36 or over or a cause is identified", claims: ["GYP-INF-020"] },
+      { action: "Advise both partners: regular intercourse every 2 to 3 days, stop smoking, limit alcohol, aim for a healthy weight, folic acid supplementation before conception, review medicines", claims: ["GYP-INF-001", "GYP-INF-020"] },
+      { action: "Refer to fertility services after initial tests, or earlier if the woman is 36 or over or a cause is identified", claims: ["GYP-INF-001", "GYP-INF-020"] },
     ],
     definitive: [
-      { action: "Anovulation: treat the cause (weight change, dopamine agonist for hyperprolactinaemia); ovulation induction in PCOS (for example letrozole or clomifene) with ultrasound monitoring", claims: ["GYP-INF-020"] },
-      { action: "Tubal disease: tubal surgery in selected cases or IVF; hydrosalpinx removed before IVF", claims: ["GYP-INF-020"] },
-      { action: "Male factor: treat reversible causes (stop anabolic steroids); intrauterine insemination, IVF or ICSI; surgical sperm retrieval for obstruction. Unexplained: IVF after a period of trying", claims: ["GYP-INF-020"] },
+      { action: "Anovulation: treat the cause (weight change, dopamine agonist for hyperprolactinaemia); ovulation induction in PCOS (for example letrozole or clomifene) with ultrasound monitoring", claims: ["GYP-INF-001", "GYP-INF-020"] },
+      { action: "Tubal disease: tubal surgery in selected cases or IVF; hydrosalpinx removed before IVF", claims: ["GYP-INF-001", "GYP-INF-020"] },
+      { action: "Male factor: treat reversible causes (stop anabolic steroids); intrauterine insemination, IVF or ICSI; surgical sperm retrieval for obstruction. Unexplained: IVF after a period of trying", claims: ["GYP-INF-001", "GYP-INF-020"] },
     ],
     escalation: [
       { action: "Specialist reproductive medicine for assisted conception; urology or andrology for male factor; psychological support and counselling throughout", claims: ["GYP-INF-020"] },
@@ -308,9 +308,10 @@ export const infertilitySubfertilityPresentation: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng257, S.ukGuidance, S.textbook],
   claims: [
     { id: "GYP-INF-010", text: "Physiology of ovulation, fertilisation, implantation and spermatogenesis; mechanisms of ovulatory disorders including PCOS, tubal damage from PID and endometriosis, uterine factors, and male factors including testicular failure and obstruction; ectopic pregnancy risk, ovarian hyperstimulation syndrome and psychological effects; female age and ovarian reserve; unexplained subfertility. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "GYP-INF-001", text: "NICE NG257 (2026): over 80% of couples conceive within 1 year (woman under 40); intercourse every 2 to 3 days. Offer assessment of both partners after 1 year without a known cause; refer at presentation if the woman is 36 or over or there is a known cause or predisposing history; expedite referral before treatment that may cause infertility. Mid-luteal progesterone to confirm ovulation; FSH and LH if cycles are irregular; prolactin only with an ovulatory disorder, galactorrhoea or pituitary tumour; thyroid tests only with symptoms; AMH or antral follicle count to predict response to assisted conception, not spontaneous pregnancy. Semen analysis against WHO reference values, repeated ideally after 3 months if abnormal (sooner if gross deficiency), with examination and hormone tests after 2 abnormal results. HSG (or HyCoSy) if no known comorbidity, laparoscopy and dye if comorbidity. Rubella status and chlamydia screening before uterine instrumentation. Weight advice for BMI 30 or over or under 18.5; cabergoline for hyperprolactinaemia; gonadotrophins or GnRH for hypogonadotropic hypogonadism, with ultrasound monitoring for multiple pregnancy and ovarian hyperstimulation; laparoscopic salpingectomy or tubal occlusion for hydrosalpinges before IVF; surgical sperm retrieval or correction for azoospermia; no androgens for semen abnormalities. Unexplained: 2 years, then IUI or IVF. IVF under 42; 3 full cycles under 40, 1 cycle at 40 or 41 if no previous IVF.", source: "nice-ng257", locator: "Recommendations 1.4.1, 1.5.1, 1.16.5, 1.16.8, 1.16.9, 1.17.1, 1.17.3 to 1.17.5, 1.18.4, 1.18.7, 1.18.10 to 1.18.15, 1.20.1, 1.22.1, 1.9.1, 1.10.1, 1.24.3, 1.25.1, 1.25.2, 1.30.2, 1.32.1, 1.33.1, 1.33.2, 1.34.1, 1.34.3, 1.38.1 to 1.38.3, 1.39.3, 1.39.6, 1.39.9", review: "unreviewed" },
     { id: "GYP-INF-020", text: "Assessment after 1 year of regular unprotected intercourse, earlier if the woman is 36 or over or a cause is known; assess both partners; semen analysis repeated if abnormal; mid-luteal progesterone; FSH, LH, prolactin, TSH and testosterone in irregular cycles; chlamydia testing; HSG, HyCoSy or laparoscopy and dye; pelvic ultrasound; ovarian reserve and male specialist tests; lifestyle advice and folic acid; referral; ovulation induction; tubal surgery or IVF; IUI, IVF and ICSI; same-day assessment for ectopic pregnancy or hyperstimulation; counselling. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

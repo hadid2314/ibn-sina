@@ -182,13 +182,13 @@ export const falteringGrowthFailureToThrivePresentation: TopicPage = {
           student: "Pattern of faltering (weight alone or length too), timing of onset, weight-for-length; compare with birth centile and parental heights.",
         },
         node: "chart",
-        claims: ["PDP-FTT-020"],
+        claims: ["PDP-FTT-001"],
       },
-      { test: "Feeding history and observation of a feed or meal; full examination", shows: "Amount offered and taken, feeding behaviour, parent-child interaction, signs of disease or neglect.", node: "intake", claims: ["PDP-FTT-020"] },
+      { test: "Feeding history and observation of a feed or meal; full examination", shows: "Amount offered and taken, feeding behaviour, parent-child interaction, signs of disease or neglect.", node: "intake", claims: ["PDP-FTT-001", "PDP-FTT-020"] },
       { test: "Urine dipstick and culture", shows: "Occult urinary tract infection.", node: "tests", claims: ["PDP-FTT-020"] },
     ],
     confirmatory: [
-      { test: "Coeliac serology, full blood count, ferritin, renal, liver and thyroid function when clinical features suggest an organic cause", shows: "Coeliac disease, anaemia, renal or liver disease, thyroid disease.", node: "tests", claims: ["PDP-FTT-020"] },
+      { test: "Coeliac serology, full blood count, ferritin, renal, liver and thyroid function when clinical features suggest an organic cause", shows: "Coeliac disease, anaemia, renal or liver disease, thyroid disease.", node: "tests", claims: ["PDP-FTT-001", "PDP-FTT-020"] },
     ],
     definitive: [
       { test: "Specialist tests directed by findings: endoscopy and biopsy for coeliac disease, sweat test for cystic fibrosis, echocardiogram for heart disease, genetic or metabolic tests", shows: "Confirms the specific cause.", node: "absorption", claims: ["PDP-FTT-020"] },
@@ -196,17 +196,17 @@ export const falteringGrowthFailureToThrivePresentation: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Severely undernourished, dehydrated or unwell child: admit for assessment and careful nutritional rehabilitation, watching for refeeding problems", claims: ["PDP-FTT-020"] },
+      { action: "Severely undernourished, dehydrated or unwell child: admit for assessment and careful nutritional rehabilitation, watching for refeeding problems", claims: ["PDP-FTT-001", "PDP-FTT-020"] },
     ],
     firstLine: [
-      { action: "Feeding support: breastfeeding assessment, correct formula preparation, structured meals and snacks, calm mealtimes, with health visitor and dietitian input", claims: ["PDP-FTT-020"] },
-      { action: "Set a plan with regular, accurate weighing at agreed intervals and clear goals", claims: ["PDP-FTT-020"] },
+      { action: "Feeding support: breastfeeding assessment, correct formula preparation, structured meals and snacks, calm mealtimes, with health visitor and dietitian input", claims: ["PDP-FTT-001", "PDP-FTT-020"] },
+      { action: "Set a plan with regular, accurate weighing at agreed intervals and clear goals", claims: ["PDP-FTT-001", "PDP-FTT-020"] },
     ],
     definitive: [
       { action: "Treat any cause found: gluten-free diet for coeliac disease, cow's milk protein exclusion for allergy, cardiac treatment, pancreatic enzymes and nutrition for cystic fibrosis", claims: ["PDP-FTT-020"] },
     ],
     escalation: [
-      { action: "Refer to a paediatrician if weight keeps falling despite support, there are red flags, or an organic cause is suspected", claims: ["PDP-FTT-020"] },
+      { action: "Refer to a paediatrician if weight keeps falling despite support, there are red flags, or an organic cause is suspected", claims: ["PDP-FTT-001", "PDP-FTT-020"] },
       { action: "Concern about neglect: follow local safeguarding procedures and discuss with the safeguarding lead", claims: ["PDP-FTT-020"] },
     ],
   },
@@ -316,9 +316,10 @@ export const falteringGrowthFailureToThrivePresentation: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng75, S.ukGuidance, S.textbook],
   claims: [
     { id: "PDP-FTT-010", text: "Growth as energy balance; causes of faltering growth grouped as inadequate intake, poor absorption or losses, increased requirements and impaired use; the pattern of weight falling before length in undernutrition; features of coeliac disease, cow's milk protein allergy, cystic fibrosis and congenital heart disease; constitutional smallness and regression to the mean; complications including developmental effects and missed neglect; and uncertainty about long-term cognitive effects. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "PDP-FTT-001", text: "NICE NG75: most infants regain birth weight by 3 weeks; weight loss of more than 10% in the early days prompts clinical assessment, feeding assessment and support, with weighing no more than daily; thresholds for concern: a fall across 1 or more weight centile spaces if birthweight was below the 9th centile, 2 or more if between the 9th and 91st, 3 or more if above the 91st, or weight below the 2nd centile; measure length to 2 years and height after, plot on UK-WHO charts, use mid-parental height and BMI centile (below 0.4th suggests undernutrition); clinical, developmental and social assessment with a feeding history and observed feeds; consider tests for urinary tract infection and coeliac disease, others only if indicated; weigh no more often than daily under 1 month, weekly at 1 to 6 months, fortnightly at 6 to 12 months and monthly from 1 year; refer for underlying disorder, failure to respond, short stature, rapid weight loss, severe undernutrition or safeguarding concerns; do not admit unless acutely unwell or for a specific reason; enteral tube feeding only after specialist assessment and failed interventions, with goals and a withdrawal plan.", source: "nice-ng75", locator: "Recommendations 1.1.1-1.1.6, 1.2.1-1.2.32, 1.3.1-1.3.3, 1.4.1-1.4.4", review: "unreviewed" },
     { id: "PDP-FTT-020", text: "Assessment of faltering growth with accurate measurement on UK-WHO charts, thresholds that depend on the starting centile, feeding history and observed feed, examination and urine culture; targeted blood tests including coeliac serology on a gluten-containing diet; specialist tests by findings; feeding support with health visitor and dietitian, structured mealtimes and regular weighing; treating specific causes; admission for severe undernutrition with attention to refeeding; paediatric referral for persistent faltering or red flags; and safeguarding procedures when neglect is suspected. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

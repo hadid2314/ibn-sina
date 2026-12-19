@@ -93,7 +93,7 @@ export const infertilitySubfertility: TopicPage = {
         beginner: "Months pass without a pregnancy, which is often very distressing.",
         student: "Most couples having regular intercourse conceive within a year; failure triggers assessment of both partners.",
       },
-      claims: ["GM-INF-001"],
+      claims: ["GM-INF-005"],
     },
     {
       id: "cycle",
@@ -104,7 +104,7 @@ export const infertilitySubfertility: TopicPage = {
         beginner: "Clues in the history point to the cause.",
         student: "Oligomenorrhoea and hirsutism suggest PCOS; galactorrhoea suggests hyperprolactinaemia; hot flushes and amenorrhoea suggest ovarian insufficiency; dysmenorrhoea and deep dyspareunia suggest endometriosis.",
       },
-      claims: ["GM-INF-001"],
+      claims: ["GM-INF-005"],
     },
     {
       id: "tests",
@@ -157,8 +157,8 @@ export const infertilitySubfertility: TopicPage = {
       { text: "Small testes, varicocele or absent vas deferens", node: "sperm", presents: ["scrotal-testicular-pain-and-or-lump-swelling"] },
     ],
     labs: [
-      { text: "Low mid-luteal progesterone (anovulation)", node: "tests", claims: ["GM-INF-001"] },
-      { text: "Abnormal semen analysis", node: "tests", claims: ["GM-INF-001"] },
+      { text: "Low mid-luteal progesterone (anovulation)", node: "tests", claims: ["GM-INF-005"] },
+      { text: "Abnormal semen analysis", node: "tests", claims: ["GM-INF-005"] },
     ],
   },
   investigations: {
@@ -170,36 +170,36 @@ export const infertilitySubfertility: TopicPage = {
           student: "Take about 7 days before the expected period; a raised level confirms ovulation. With irregular cycles add FSH and LH; prolactin if galactorrhoea or a pituitary cause is suspected; TFTs if symptomatic.",
         },
         node: "tests",
-        claims: ["GM-INF-001"],
+        claims: ["GM-INF-005"],
       },
-      { test: "Semen analysis", shows: "Volume, count, motility and morphology; repeat after about three months if abnormal, or sooner if severely abnormal.", node: "sperm", claims: ["GM-INF-001"] },
-      { test: "Chlamydia testing; rubella immunity; cervical screening up to date", shows: "Treats infection before uterine instrumentation and prepares for pregnancy.", node: "tubal", claims: ["GM-INF-001"] },
+      { test: "Semen analysis", shows: "Volume, count, motility and morphology; repeat after about three months if abnormal, or sooner if severely abnormal.", node: "sperm", claims: ["GM-INF-005"] },
+      { test: "Chlamydia testing; rubella immunity; cervical screening up to date", shows: "Treats infection before uterine instrumentation and prepares for pregnancy.", node: "tubal", claims: ["GM-INF-005"] },
     ],
     confirmatory: [
-      { test: "Tubal patency: HSG or hysterosalpingo-contrast sonography (HyCoSy) if no known pelvic disease", shows: "Blocked or abnormal tubes; uterine cavity outline.", node: "tubal", claims: ["GM-INF-001"] },
-      { test: "Pelvic ultrasound", shows: "Polycystic ovarian morphology, fibroids, endometriomas, hydrosalpinx; antral follicle count.", node: "anovulation", claims: ["GM-INF-001", "GM-INF-020"] },
+      { test: "Tubal patency: HSG or hysterosalpingo-contrast sonography (HyCoSy) if no known pelvic disease", shows: "Blocked or abnormal tubes; uterine cavity outline.", node: "tubal", claims: ["GM-INF-005"] },
+      { test: "Pelvic ultrasound", shows: "Polycystic ovarian morphology, fibroids, endometriomas, hydrosalpinx; antral follicle count.", node: "anovulation", claims: ["GM-INF-005", "GM-INF-020"] },
     ],
     definitive: [
-      { test: "Laparoscopy and dye test when pelvic disease (endometriosis, previous infection) is suspected", shows: "Tubal patency with direct view of adhesions and endometriosis, which can be treated at the same time.", node: "tubal", claims: ["GM-INF-001"] },
-      { test: "Male: FSH, LH, testosterone, karyotype and genetic tests for severe male factor", shows: "Separates testicular failure, hypogonadotrophic hypogonadism and obstruction.", node: "sperm", claims: ["GM-INF-001", "GM-INF-020"] },
+      { test: "Laparoscopy and dye test when pelvic disease (endometriosis, previous infection) is suspected", shows: "Tubal patency with direct view of adhesions and endometriosis, which can be treated at the same time.", node: "tubal", claims: ["GM-INF-005"] },
+      { test: "Male: FSH, LH, testosterone, karyotype and genetic tests for severe male factor", shows: "Separates testicular failure, hypogonadotrophic hypogonadism and obstruction.", node: "sperm", claims: ["GM-INF-005", "GM-INF-020"] },
     ],
   },
   management: {
     immediate: [
-      { action: "Lifestyle for both partners: healthy weight, stop smoking, limit alcohol, avoid recreational drugs and anabolic steroids, regular intercourse every two to three days; folic acid before conception for her; psychological support", claims: ["GM-INF-001", "GM-INF-020"] },
+      { action: "Lifestyle for both partners: healthy weight, stop smoking, limit alcohol, avoid recreational drugs and anabolic steroids, regular intercourse every two to three days; folic acid before conception for her; psychological support", claims: ["GM-INF-005", "GM-INF-020"] },
     ],
     firstLine: [
       { action: "Anovulatory PCOS: weight loss if raised BMI, then ovulation induction (for example letrozole or clomifene) with ultrasound monitoring; second line gonadotrophins or laparoscopic ovarian drilling", claims: ["GM-INF-020"] },
-      { action: "Treat specific causes: cabergoline for hyperprolactinaemia, correct thyroid disease, restore weight in hypothalamic amenorrhoea (pulsatile GnRH or gonadotrophins if needed)", claims: ["GM-INF-001", "GM-INF-020"] },
+      { action: "Treat specific causes: cabergoline for hyperprolactinaemia, correct thyroid disease, restore weight in hypothalamic amenorrhoea (pulsatile GnRH or gonadotrophins if needed)", claims: ["GM-INF-005", "GM-INF-020"] },
     ],
     definitive: [
-      { action: "Tubal disease: tubal surgery in selected cases or IVF; remove or occlude a hydrosalpinx before IVF", claims: ["GM-INF-001"] },
-      { action: "Male factor: treat reversible causes; ICSI for severe abnormalities; surgical sperm retrieval for obstruction; donor sperm as an option", claims: ["GM-INF-001", "GM-INF-020"] },
-      { action: "Unexplained subfertility: try for 2 years in total, then up to 4 cycles of IUI with gonadotrophin stimulation or IVF; no stand-alone ovarian stimulation", claims: ["GM-INF-001"] },
+      { action: "Tubal disease: tubal surgery in selected cases or IVF; remove or occlude a hydrosalpinx before IVF", claims: ["GM-INF-005"] },
+      { action: "Male factor: treat reversible causes; ICSI for severe abnormalities; surgical sperm retrieval for obstruction; donor sperm as an option", claims: ["GM-INF-005", "GM-INF-020"] },
+      { action: "Unexplained subfertility: try for 2 years in total, then up to 4 cycles of IUI with gonadotrophin stimulation or IVF; no stand-alone ovarian stimulation", claims: ["GM-INF-005"] },
     ],
     escalation: [
-      { action: "Early specialist referral: woman 36 or older, amenorrhoea, known tubal or pelvic disease, previous cancer treatment, or known male factor; fertility preservation before gonadotoxic treatment", claims: ["GM-INF-001"] },
-      { action: "Monitor for treatment complications: ovarian hyperstimulation syndrome (abdominal pain, distension, breathlessness after stimulation), multiple pregnancy, ectopic pregnancy", claims: ["GM-INF-001", "GM-INF-020"] },
+      { action: "Early specialist referral: woman 36 or older, amenorrhoea, known tubal or pelvic disease, previous cancer treatment, or known male factor; fertility preservation before gonadotoxic treatment", claims: ["GM-INF-005"] },
+      { action: "Monitor for treatment complications: ovarian hyperstimulation syndrome (abdominal pain, distension, breathlessness after stimulation), multiple pregnancy, ectopic pregnancy", claims: ["GM-INF-005", "GM-INF-020"] },
     ],
   },
   reasoning: [
@@ -311,7 +311,7 @@ export const infertilitySubfertility: TopicPage = {
   claims: [
     { id: "GM-INF-001", text: "Definition of subfertility as failure to conceive after a year of regular unprotected intercourse and the clinical clues to its causes (oligomenorrhoea and hirsutism in PCOS, galactorrhoea in hyperprolactinaemia, dysmenorrhoea and deep dyspareunia in endometriosis). Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
     { id: "GM-INF-010", text: "Normal hypothalamic-pituitary-ovarian axis, ovulation, fertilisation and spermatogenesis (about three months); causes of ovulatory, tubal, uterine and male factor subfertility; PCOS pathophysiology; gonadotrophin patterns separating hypothalamic from ovarian failure; effect of female age; ectopic pregnancy risk with tubal damage; psychological effects; possible explanations for unexplained subfertility. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "GM-INF-001", text: "NICE NG257 (2026): over 80% of couples conceive within 1 year (woman under 40); intercourse every 2 to 3 days. Offer assessment of both partners after 1 year without a known cause; refer at presentation if the woman is 36 or over or there is a known cause or predisposing history; expedite referral before treatment that may cause infertility. Mid-luteal progesterone to confirm ovulation; FSH and LH if cycles are irregular; prolactin only with an ovulatory disorder, galactorrhoea or pituitary tumour; thyroid tests only with symptoms; AMH or antral follicle count to predict response to assisted conception, not spontaneous pregnancy. Semen analysis against WHO reference values, repeated ideally after 3 months if abnormal (sooner if gross deficiency), with examination and hormone tests after 2 abnormal results. HSG (or HyCoSy) if no known comorbidity, laparoscopy and dye if comorbidity. Rubella status and chlamydia screening before uterine instrumentation. Weight advice for BMI 30 or over or under 18.5; cabergoline for hyperprolactinaemia; gonadotrophins or GnRH for hypogonadotropic hypogonadism, with ultrasound monitoring for multiple pregnancy and ovarian hyperstimulation; laparoscopic salpingectomy or tubal occlusion for hydrosalpinges before IVF; surgical sperm retrieval or correction for azoospermia; no androgens for semen abnormalities. Unexplained: 2 years, then IUI or IVF. IVF under 42; 3 full cycles under 40, 1 cycle at 40 or 41 if no previous IVF.", source: "nice-ng257", locator: "Recommendations 1.4.1, 1.5.1, 1.16.5, 1.16.8, 1.16.9, 1.17.1, 1.17.3 to 1.17.5, 1.18.4, 1.18.7, 1.18.10 to 1.18.15, 1.20.1, 1.22.1, 1.9.1, 1.10.1, 1.24.3, 1.25.1, 1.25.2, 1.30.2, 1.32.1, 1.33.1, 1.33.2, 1.34.1, 1.34.3, 1.38.1 to 1.38.3, 1.39.3, 1.39.6, 1.39.9", review: "unreviewed" },
+    { id: "GM-INF-005", text: "NICE NG257 (2026): over 80% of couples conceive within 1 year (woman under 40); intercourse every 2 to 3 days. Offer assessment of both partners after 1 year without a known cause; refer at presentation if the woman is 36 or over or there is a known cause or predisposing history; expedite referral before treatment that may cause infertility. Mid-luteal progesterone to confirm ovulation; FSH and LH if cycles are irregular; prolactin only with an ovulatory disorder, galactorrhoea or pituitary tumour; thyroid tests only with symptoms; AMH or antral follicle count to predict response to assisted conception, not spontaneous pregnancy. Semen analysis against WHO reference values, repeated ideally after 3 months if abnormal (sooner if gross deficiency), with examination and hormone tests after 2 abnormal results. HSG (or HyCoSy) if no known comorbidity, laparoscopy and dye if comorbidity. Rubella status and chlamydia screening before uterine instrumentation. Weight advice for BMI 30 or over or under 18.5; cabergoline for hyperprolactinaemia; gonadotrophins or GnRH for hypogonadotropic hypogonadism, with ultrasound monitoring for multiple pregnancy and ovarian hyperstimulation; laparoscopic salpingectomy or tubal occlusion for hydrosalpinges before IVF; surgical sperm retrieval or correction for azoospermia; no androgens for semen abnormalities. Unexplained: 2 years, then IUI or IVF. IVF under 42; 3 full cycles under 40, 1 cycle at 40 or 41 if no previous IVF.", source: "nice-ng257", locator: "Recommendations 1.4.1, 1.5.1, 1.16.5, 1.16.8, 1.16.9, 1.17.1, 1.17.3 to 1.17.5, 1.18.4, 1.18.7, 1.18.10 to 1.18.15, 1.20.1, 1.22.1, 1.9.1, 1.10.1, 1.24.3, 1.25.1, 1.25.2, 1.30.2, 1.32.1, 1.33.1, 1.33.2, 1.34.1, 1.34.3, 1.38.1 to 1.38.3, 1.39.3, 1.39.6, 1.39.9", review: "unreviewed" },
     { id: "GM-INF-020", text: "Ovulation induction in PCOS (letrozole or clomifene, gonadotrophins, ovarian drilling: NICE PCOS recommendations removed pending a new guideline); pelvic ultrasound findings; genetic tests for severe male factor; ICSI and donor sperm indications; folic acid dose; alcohol and drug advice details; ectopic pregnancy risk after treatment. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

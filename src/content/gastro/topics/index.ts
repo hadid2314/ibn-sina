@@ -37,6 +37,7 @@ export function validateTopic(t: TopicPage): string[] {
   const problems: string[] = [];
   const nodeIds = new Set(t.mechanism.map((n) => n.id));
   const claimIds = new Set(t.claims.map((c) => c.id));
+  if (claimIds.size !== t.claims.length) problems.push("duplicate claim id");
   const sourceIds = new Set(t.sources.map((s) => s.id));
   const usedClaims = new Set<string>();
   const collectClaims = (where: string, ids?: string[]) =>

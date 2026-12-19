@@ -78,7 +78,7 @@ export const crystalArthropathy: TopicPage = {
         beginner: "The joint becomes very painful within hours, often overnight, and even light touch hurts.",
         student: "Peaks within 24 hours, settles over 1 to 2 weeks; first MTP joint classic, also ankle, knee, wrist; pseudogout favours knee and wrist in older people; can cause fever.",
       },
-      claims: ["MSK-CRYS-001"],
+      claims: ["MSK-CRYS-005"],
     },
     {
       id: "aspirate",
@@ -89,7 +89,7 @@ export const crystalArthropathy: TopicPage = {
         beginner: "Fluid drawn from the joint shows the crystals under a special microscope.",
         student: "Urate: needle-shaped, negatively birefringent. Calcium pyrophosphate: rhomboid, weakly positively birefringent. Send for Gram stain and culture too.",
       },
-      claims: ["MSK-CRYS-001"],
+      claims: ["MSK-CRYS-005"],
     },
     {
       id: "urate",
@@ -97,7 +97,7 @@ export const crystalArthropathy: TopicPage = {
       label: "Serum urate (may be normal during a flare)",
       from: [{ id: "risk", verb: "is measured as", type: "reveals" }],
       why: "In gout, 360 micromol/L or more supports the diagnosis; if lower during a flare, repeat at least 2 weeks after it settles. It also guides urate-lowering therapy. CRP and white cells are raised in an attack.",
-      claims: ["MSK-CRYS-001", "MSK-CRYS-020"],
+      claims: ["MSK-CRYS-005", "MSK-CRYS-020"],
     },
     {
       id: "tophi",
@@ -151,12 +151,12 @@ export const crystalArthropathy: TopicPage = {
           student: "Diagnostic; essential when septic arthritis is possible (refer immediately), and NICE advises it in gout when the diagnosis is uncertain. Crystals and infection can coexist.",
         },
         node: "aspirate",
-        claims: ["MSK-CRYS-001", "MSK-CRYS-020"],
+        claims: ["MSK-CRYS-005", "MSK-CRYS-020"],
       },
-      { test: "FBC, CRP, renal function, serum urate", shows: "Inflammation, kidney function for drug choice, and urate: 360 micromol/L or more supports gout; if lower in a flare, recheck at least 2 weeks after it settles.", node: "urate", claims: ["MSK-CRYS-001", "MSK-CRYS-020"] },
+      { test: "FBC, CRP, renal function, serum urate", shows: "Inflammation, kidney function for drug choice, and urate: 360 micromol/L or more supports gout; if lower in a flare, recheck at least 2 weeks after it settles.", node: "urate", claims: ["MSK-CRYS-005", "MSK-CRYS-020"] },
     ],
     confirmatory: [
-      { test: "Clinical diagnosis with serum urate in typical gout (sudden red, swollen first MTP joint, or tophi)", shows: "NICE confirms gout clinically with a urate of 360 micromol/L or more; aspiration, then X-ray, ultrasound or dual-energy CT, if still uncertain. Sepsis must still be considered.", node: "flare", claims: ["MSK-CRYS-001"] },
+      { test: "Clinical diagnosis with serum urate in typical gout (sudden red, swollen first MTP joint, or tophi)", shows: "NICE confirms gout clinically with a urate of 360 micromol/L or more; aspiration, then X-ray, ultrasound or dual-energy CT, if still uncertain. Sepsis must still be considered.", node: "flare", claims: ["MSK-CRYS-005"] },
     ],
     definitive: [
       { test: "X-ray or ultrasound of affected joints; screen for cardiovascular risk, diabetes and lipids", shows: "Erosions, tophi, chondrocalcinosis; associated metabolic disease. In young CPPD check calcium, ferritin, magnesium.", node: "tophi", claims: ["MSK-CRYS-020"] },
@@ -165,18 +165,18 @@ export const crystalArthropathy: TopicPage = {
   management: {
     immediate: [
       { action: "If septic arthritis cannot be excluded, aspirate and treat as septic until cultures are back", claims: ["MSK-CRYS-020"] },
-      { action: "Treat the flare early: an NSAID (consider a PPI), colchicine or a short oral corticosteroid course, chosen by comorbidity and preference; intra-articular or intramuscular steroid if these fail or are unsuitable; ice packs help", claims: ["MSK-CRYS-001"] },
+      { action: "Treat the flare early: an NSAID (consider a PPI), colchicine or a short oral corticosteroid course, chosen by comorbidity and preference; intra-articular or intramuscular steroid if these fail or are unsuitable; ice packs help", claims: ["MSK-CRYS-005"] },
     ],
     firstLine: [
       { action: "Continue established urate-lowering therapy during a flare", claims: ["MSK-CRYS-020"] },
-      { action: "Review and change urate-raising medicines where possible (for example a thiazide); advise that excess weight and alcohol worsen gout, and that no specific diet is proven to prevent flares", claims: ["MSK-CRYS-001", "MSK-CRYS-020"] },
+      { action: "Review and change urate-raising medicines where possible (for example a thiazide); advise that excess weight and alcohol worsen gout, and that no specific diet is proven to prevent flares", claims: ["MSK-CRYS-005", "MSK-CRYS-020"] },
     ],
     definitive: [
-      { action: "Offer urate-lowering therapy for multiple or troublesome flares, CKD stage 3 to 5, diuretic use, tophi or chronic gouty arthritis (discuss it after any flare): start 2 to 4 weeks after a flare settles, low dose, titrated on monthly urate to below 360 micromol/L (below 300 with tophi, chronic arthritis or continuing flares), usually lifelong; offer colchicine to prevent flares while titrating", claims: ["MSK-CRYS-001"] },
-      { action: "Allopurinol or febuxostat first line by comorbidity and preference, but allopurinol with major cardiovascular disease; switch to the other if the target is missed or not tolerated. Avoid allopurinol with azathioprine", claims: ["MSK-CRYS-001", "MSK-CRYS-020"] },
+      { action: "Offer urate-lowering therapy for multiple or troublesome flares, CKD stage 3 to 5, diuretic use, tophi or chronic gouty arthritis (discuss it after any flare): start 2 to 4 weeks after a flare settles, low dose, titrated on monthly urate to below 360 micromol/L (below 300 with tophi, chronic arthritis or continuing flares), usually lifelong; offer colchicine to prevent flares while titrating", claims: ["MSK-CRYS-005"] },
+      { action: "Allopurinol or febuxostat first line by comorbidity and preference, but allopurinol with major cardiovascular disease; switch to the other if the target is missed or not tolerated. Avoid allopurinol with azathioprine", claims: ["MSK-CRYS-005", "MSK-CRYS-020"] },
     ],
     escalation: [
-      { action: "Consider rheumatology referral for uncertain diagnosis, treatment that fails or cannot be used, CKD stage 3b to 5, or an organ transplant; CPPD has no urate-lowering equivalent, so treat flares and look for metabolic causes", claims: ["MSK-CRYS-001", "MSK-CRYS-020"] },
+      { action: "Consider rheumatology referral for uncertain diagnosis, treatment that fails or cannot be used, CKD stage 3b to 5, or an organ transplant; CPPD has no urate-lowering equivalent, so treat flares and look for metabolic causes", claims: ["MSK-CRYS-005", "MSK-CRYS-020"] },
     ],
   },
   reasoning: [
@@ -289,7 +289,7 @@ export const crystalArthropathy: TopicPage = {
   claims: [
     { id: "MSK-CRYS-001", text: "Gout presents as rapid-onset, severe, hot, swollen monoarthritis, classically of the first MTP joint, peaking within 24 hours; CPPD favours the knee and wrist in older people. Urate crystals are needle-shaped and negatively birefringent; calcium pyrophosphate crystals are rhomboid and weakly positively birefringent.", source: "physiology-text", review: "unreviewed" },
     { id: "MSK-CRYS-010", text: "Urate metabolism and excretion, causes of hyperuricaemia including diuretics and alcohol, solubility and temperature, NLRP3 inflammasome and IL-1, tophi and erosions, urate stones and cardiometabolic associations, CPPD associations (age, OA, haemochromatosis, hyperparathyroidism, hypomagnesaemia), effect of losartan on urate, and the gap between hyperuricaemia and gout. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "MSK-CRYS-001", text: "Gout: suspect with a sudden red swollen first MTP joint or tophi; consider septic arthritis and CPPD; serum urate of 360 micromol/L or more confirms, repeated 2 weeks after a flare if lower; aspiration and imaging if uncertain; NSAID, colchicine or oral corticosteroid first line for flares, injected steroid if these fail; urate-lowering therapy indications, timing, treat-to-target levels and lifelong use; allopurinol or febuxostat first line, allopurinol in major cardiovascular disease; colchicine prophylaxis; annual urate once at target; referral criteria.", source: "nice-ng219", locator: "Recommendations 1.1.1 to 1.1.9, 1.3.1 to 1.3.6, 1.4.1, 1.4.2, 1.5.1 to 1.5.15, 1.6.1", review: "unreviewed" },
+    { id: "MSK-CRYS-005", text: "Gout: suspect with a sudden red swollen first MTP joint or tophi; consider septic arthritis and CPPD; serum urate of 360 micromol/L or more confirms, repeated 2 weeks after a flare if lower; aspiration and imaging if uncertain; NSAID, colchicine or oral corticosteroid first line for flares, injected steroid if these fail; urate-lowering therapy indications, timing, treat-to-target levels and lifelong use; allopurinol or febuxostat first line, allopurinol in major cardiovascular disease; colchicine prophylaxis; annual urate once at target; referral criteria.", source: "nice-ng219", locator: "Recommendations 1.1.1 to 1.1.9, 1.3.1 to 1.3.6, 1.4.1, 1.4.2, 1.5.1 to 1.5.15, 1.6.1", review: "unreviewed" },
     { id: "MSK-CRYS-020", text: "Gram stain and culture of aspirate and treating as septic until cultures return; FBC, CRP and renal function; cardiovascular, diabetes and lipid screening; continuing urate-lowering therapy during a flare; changing thiazides; avoiding allopurinol with azathioprine; calcium pyrophosphate deposition disease investigation and management. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

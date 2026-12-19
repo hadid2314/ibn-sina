@@ -77,7 +77,7 @@ export const malnutrition: TopicPage = {
         beginner: "Clothes get loose, the face looks hollow and arms and legs get thin and weak.",
         student: "Temporal and interosseous wasting, reduced grip strength, loose clothes or dentures, fatigue and apathy.",
       },
-      claims: ["GM-MAL-001"],
+      claims: ["GM-MAL-005"],
     },
     {
       id: "must",
@@ -88,7 +88,7 @@ export const malnutrition: TopicPage = {
         beginner: "Weighing and measuring the person shows the loss.",
         student: "MUST scores BMI, unintentional weight loss over 3 to 6 months and acute illness with no intake; bloods look for causes and deficiencies rather than diagnosing malnutrition.",
       },
-      claims: ["GM-MAL-001"],
+      claims: ["GM-MAL-005"],
     },
     {
       id: "harm",
@@ -146,7 +146,7 @@ export const malnutrition: TopicPage = {
       { text: "Signs of self-neglect or frailty", node: "cause", presents: ["self-neglect", "frailty"] },
     ],
     labs: [
-      { text: "MUST score from BMI, weight loss and acute illness", node: "must", claims: ["GM-MAL-001"] },
+      { text: "MUST score from BMI, weight loss and acute illness", node: "must", claims: ["GM-MAL-005"] },
       { text: "Low phosphate, potassium or magnesium after feeding starts", node: "refeed", presents: ["electrolyte-abnormalities"], claims: ["GM-MAL-020"] },
     ],
   },
@@ -159,12 +159,12 @@ export const malnutrition: TopicPage = {
           student: "Categorises risk as low, medium or high and triggers a care plan; use measured weight, or estimates such as mid-upper arm circumference when weight cannot be measured.",
         },
         node: "must",
-        claims: ["GM-MAL-001"],
+        claims: ["GM-MAL-005"],
       },
       { test: "Diet and swallowing history, mood and cognition, social circumstances", shows: "Finds the cause: intake, swallowing, depression, dementia, alcohol, poverty, isolation.", node: "cause", claims: ["GM-MAL-020"] },
     ],
     confirmatory: [
-      { test: "FBC, U&E, phosphate, magnesium, LFTs, CRP, glucose, TFTs, haematinics (iron studies, B12, folate), vitamin D", shows: "Baseline electrolytes before feeding, deficiencies, and clues to an underlying disease. Albumin reflects illness and inflammation more than nutrition.", node: "adapt", claims: ["GM-MAL-001", "GM-MAL-020"] },
+      { test: "FBC, U&E, phosphate, magnesium, LFTs, CRP, glucose, TFTs, haematinics (iron studies, B12, folate), vitamin D", shows: "Baseline electrolytes before feeding, deficiencies, and clues to an underlying disease. Albumin reflects illness and inflammation more than nutrition.", node: "adapt", claims: ["GM-MAL-005", "GM-MAL-020"] },
     ],
     definitive: [
       { test: "Dietitian assessment and targeted tests for the cause (for example coeliac serology, imaging or endoscopy for unexplained weight loss)", shows: "A full nutritional assessment and a diagnosis of the underlying disease.", node: "cause", claims: ["GM-MAL-020"] },
@@ -172,19 +172,19 @@ export const malnutrition: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Identify refeeding risk before feeding; give thiamine and other B vitamins before and during feeding; check and replace phosphate, potassium and magnesium; start feeding at a low rate and build up slowly", claims: ["GM-MAL-001"] },
+      { action: "Identify refeeding risk before feeding; give thiamine and other B vitamins before and during feeding; check and replace phosphate, potassium and magnesium; start feeding at a low rate and build up slowly", claims: ["GM-MAL-005"] },
     ],
     firstLine: [
-      { action: "Food first: help with eating, fortified food, snacks, preferred foods; treat the cause (dentition, swallowing, mood, pain, nausea)", claims: ["GM-MAL-001", "GM-MAL-020"] },
-      { action: "Oral nutritional supplements when food alone is not enough; set goals and review weight regularly", claims: ["GM-MAL-001"] },
+      { action: "Food first: help with eating, fortified food, snacks, preferred foods; treat the cause (dentition, swallowing, mood, pain, nausea)", claims: ["GM-MAL-005", "GM-MAL-020"] },
+      { action: "Oral nutritional supplements when food alone is not enough; set goals and review weight regularly", claims: ["GM-MAL-005"] },
     ],
     definitive: [
-      { action: "Enteral tube feeding (nasogastric, or gastrostomy if likely to be needed for 4 weeks or more) if oral intake is inadequate and the gut works and is accessible", claims: ["GM-MAL-001"] },
+      { action: "Enteral tube feeding (nasogastric, or gastrostomy if likely to be needed for 4 weeks or more) if oral intake is inadequate and the gut works and is accessible", claims: ["GM-MAL-005"] },
       { action: "Social support: meals at home, carer support, benefits advice, treatment of depression or alcohol dependence", claims: ["GM-MAL-020"] },
     ],
     escalation: [
-      { action: "Parenteral nutrition only if the gut is not functioning or not accessible (for example intestinal failure, obstruction, high-output fistula), through the nutrition support team", claims: ["GM-MAL-001"] },
-      { action: "Severe refeeding syndrome (arrhythmia, heart failure, seizures): slow feeding, intravenous electrolyte replacement, cardiac monitoring and senior review", claims: ["GM-MAL-001", "GM-MAL-020"] },
+      { action: "Parenteral nutrition only if the gut is not functioning or not accessible (for example intestinal failure, obstruction, high-output fistula), through the nutrition support team", claims: ["GM-MAL-005"] },
+      { action: "Severe refeeding syndrome (arrhythmia, heart failure, seizures): slow feeding, intravenous electrolyte replacement, cardiac monitoring and senior review", claims: ["GM-MAL-005", "GM-MAL-020"] },
     ],
   },
   reasoning: [
@@ -297,7 +297,7 @@ export const malnutrition: TopicPage = {
   claims: [
     { id: "GM-MAL-001", text: "Clinical features of undernutrition: unintentional weight loss, low BMI, muscle wasting, reduced grip strength, loose clothes and dentures, fatigue and apathy. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
     { id: "GM-MAL-010", text: "Starvation physiology (glycogen, lipolysis, ketogenesis, protein sparing), inflammation-driven muscle catabolism, depletion of intracellular phosphate, potassium, magnesium and thiamine, the insulin-driven shifts of refeeding syndrome and its complications, consequences of undernutrition, and albumin as a negative acute-phase protein. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "GM-MAL-001", text: "NICE CG32 (adults): screen inpatients on admission and weekly, outpatients at first appointment, care home residents on admission and GP patients at registration, using BMI and unintentional weight loss (MUST, for example); malnutrition is BMI below 18.5 kg/m2, unintentional weight loss over 10% in 3 to 6 months, or BMI below 20 with loss over 5%; high refeeding risk is one of BMI below 16, loss over 15% in 3 to 6 months, little or no intake for over 10 days, or low potassium, phosphate or magnesium before feeding, or two of BMI below 18.5, loss over 10%, little intake for over 5 days, or alcohol or drug history (insulin, chemotherapy, antacids, diuretics); for high risk start at no more than 10 kcal/kg/day (5 kcal/kg/day in extreme cases such as BMI below 14 or negligible intake for over 15 days, with cardiac monitoring), reaching full needs by 4 to 7 days; give oral thiamine 200 to 300 mg daily, vitamin B co strong and a multivitamin immediately before and for the first 10 days of feeding; give potassium, phosphate and magnesium supplements unless levels are high; enteral tube feeding if oral intake is inadequate or unsafe and the gut works, gastrostomy if 4 weeks or more is likely; parenteral nutrition if the gut is non-functional, inaccessible or perforated, started at no more than 50% of needs.", source: "nice-cg32", locator: "Recommendations 1.2.1-1.2.6, 1.3.1-1.3.3, 1.4.1-1.4.8 (box 1), 1.7.1-1.7.10, 1.8.1-1.8.4", review: "unreviewed" },
+    { id: "GM-MAL-005", text: "NICE CG32 (adults): screen inpatients on admission and weekly, outpatients at first appointment, care home residents on admission and GP patients at registration, using BMI and unintentional weight loss (MUST, for example); malnutrition is BMI below 18.5 kg/m2, unintentional weight loss over 10% in 3 to 6 months, or BMI below 20 with loss over 5%; high refeeding risk is one of BMI below 16, loss over 15% in 3 to 6 months, little or no intake for over 10 days, or low potassium, phosphate or magnesium before feeding, or two of BMI below 18.5, loss over 10%, little intake for over 5 days, or alcohol or drug history (insulin, chemotherapy, antacids, diuretics); for high risk start at no more than 10 kcal/kg/day (5 kcal/kg/day in extreme cases such as BMI below 14 or negligible intake for over 15 days, with cardiac monitoring), reaching full needs by 4 to 7 days; give oral thiamine 200 to 300 mg daily, vitamin B co strong and a multivitamin immediately before and for the first 10 days of feeding; give potassium, phosphate and magnesium supplements unless levels are high; enteral tube feeding if oral intake is inadequate or unsafe and the gut works, gastrostomy if 4 weeks or more is likely; parenteral nutrition if the gut is non-functional, inaccessible or perforated, started at no more than 50% of needs.", source: "nice-cg32", locator: "Recommendations 1.2.1-1.2.6, 1.3.1-1.3.3, 1.4.1-1.4.8 (box 1), 1.7.1-1.7.10, 1.8.1-1.8.4", review: "unreviewed" },
     { id: "GM-MAL-020", text: "Diet, swallowing, mood and social history, blood tests and tests for the cause, food-first measures, social support, and treatment of severe refeeding syndrome. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

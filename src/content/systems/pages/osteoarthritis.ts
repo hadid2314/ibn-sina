@@ -90,7 +90,7 @@ export const osteoarthritis: TopicPage = {
         beginner: "The joint hurts more the more it is used and is stiff for only a few minutes after rest.",
         student: "Pain worse with activity and at day's end; stiffness under 30 minutes; in advanced disease, rest and night pain.",
       },
-      claims: ["MSK-OA-001"],
+      claims: ["MSK-OA-005"],
     },
     {
       id: "signs",
@@ -101,7 +101,7 @@ export const osteoarthritis: TopicPage = {
         beginner: "The joint creaks and has hard knobbly lumps.",
         student: "Heberden nodes at DIP, Bouchard nodes at PIP joints, squaring of the thumb base, reduced range, effusion.",
       },
-      claims: ["MSK-OA-001"],
+      claims: ["MSK-OA-005"],
     },
     {
       id: "xray",
@@ -112,7 +112,7 @@ export const osteoarthritis: TopicPage = {
         beginner: "An X-ray shows the gap between the bones narrowing and bony spurs.",
         student: "Not needed for diagnosis in typical cases; inflammatory markers are normal.",
       },
-      claims: ["MSK-OA-001", "MSK-OA-020"],
+      claims: ["MSK-OA-005", "MSK-OA-020"],
     },
     {
       id: "disability",
@@ -158,12 +158,12 @@ export const osteoarthritis: TopicPage = {
           student: "Age over 45, activity-related pain and no or brief morning stiffness: diagnose without imaging.",
         },
         node: "pain",
-        claims: ["MSK-OA-001"],
+        claims: ["MSK-OA-005"],
       },
       { test: "CRP and ESR if inflammatory disease is possible", shows: "Normal in OA; raised markers point elsewhere.", node: "synovitis", claims: ["MSK-OA-020"] },
     ],
     confirmatory: [
-      { test: "Plain X-ray only with atypical features or suspicion of another diagnosis; not for routine follow-up", shows: "Joint space loss, osteophytes, subchondral sclerosis and cysts.", node: "xray", claims: ["MSK-OA-001", "MSK-OA-020"] },
+      { test: "Plain X-ray only with atypical features or suspicion of another diagnosis; not for routine follow-up", shows: "Joint space loss, osteophytes, subchondral sclerosis and cysts.", node: "xray", claims: ["MSK-OA-005", "MSK-OA-020"] },
     ],
     definitive: [
       { test: "Joint aspiration if a hot swollen joint or crystals suspected", shows: "Excludes septic arthritis and crystal disease.", node: "synovitis", claims: ["MSK-OA-020"] },
@@ -171,19 +171,19 @@ export const osteoarthritis: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Explain that OA is diagnosed clinically, that management follows symptoms and function, and that exercise and weight management are the core treatments; agree a self-management plan and patient-initiated follow-up for most", claims: ["MSK-OA-001"] },
+      { action: "Explain that OA is diagnosed clinically, that management follows symptoms and function, and that exercise and weight management are the core treatments; agree a self-management plan and patient-initiated follow-up for most", claims: ["MSK-OA-005"] },
     ],
     firstLine: [
-      { action: "Therapeutic exercise (strengthening and aerobic) for all, warning that pain may rise at first; if overweight, any weight loss helps and 10% is better than 5%. No acupuncture, TENS or other electrotherapy", claims: ["MSK-OA-001"] },
-      { action: "Topical NSAID: offer for knee OA, consider for other joints; walking aids for lower limb OA; insoles, braces and splints only for instability", claims: ["MSK-OA-001"] },
+      { action: "Therapeutic exercise (strengthening and aerobic) for all, warning that pain may rise at first; if overweight, any weight loss helps and 10% is better than 5%. No acupuncture, TENS or other electrotherapy", claims: ["MSK-OA-005"] },
+      { action: "Topical NSAID: offer for knee OA, consider for other joints; walking aids for lower limb OA; insoles, braces and splints only for instability", claims: ["MSK-OA-005"] },
     ],
     definitive: [
-      { action: "If topical treatment fails or is unsuitable, consider an oral NSAID at the lowest effective dose for the shortest time, with a PPI, after weighing gastrointestinal, renal, liver and cardiovascular risk", claims: ["MSK-OA-001"] },
-      { action: "Consider intra-articular corticosteroid when other medicines fail or to support exercise; relief lasts only 2 to 10 weeks. No hyaluronan injections", claims: ["MSK-OA-001"] },
-      { action: "No strong opioids or glucosamine; paracetamol and weak opioids not routinely, only infrequently and short term when everything else is unsuitable", claims: ["MSK-OA-001"] },
+      { action: "If topical treatment fails or is unsuitable, consider an oral NSAID at the lowest effective dose for the shortest time, with a PPI, after weighing gastrointestinal, renal, liver and cardiovascular risk", claims: ["MSK-OA-005"] },
+      { action: "Consider intra-articular corticosteroid when other medicines fail or to support exercise; relief lasts only 2 to 10 weeks. No hyaluronan injections", claims: ["MSK-OA-005"] },
+      { action: "No strong opioids or glucosamine; paracetamol and weak opioids not routinely, only infrequently and short term when everything else is unsuitable", claims: ["MSK-OA-005"] },
     ],
     escalation: [
-      { action: "Consider referral for hip, knee or shoulder replacement when symptoms substantially affect quality of life and non-surgical care fails, judged clinically rather than by scores; do not exclude anyone because of age, sex, smoking, comorbidity or BMI", claims: ["MSK-OA-001"] },
+      { action: "Consider referral for hip, knee or shoulder replacement when symptoms substantially affect quality of life and non-surgical care fails, judged clinically rather than by scores; do not exclude anyone because of age, sex, smoking, comorbidity or BMI", claims: ["MSK-OA-005"] },
     ],
   },
   reasoning: [
@@ -295,7 +295,7 @@ export const osteoarthritis: TopicPage = {
   claims: [
     { id: "MSK-OA-001", text: "OA presents with activity-related joint pain and stiffness lasting under 30 minutes in people over 45, with crepitus, bony swelling, Heberden and Bouchard nodes and reduced range; inflammatory markers are normal.", source: "physiology-text", review: "unreviewed" },
     { id: "MSK-OA-010", text: "Risk factors, cartilage composition and chondrocyte-driven matrix breakdown, subchondral remodelling and osteophytes, sources of pain and sensitisation, poor correlation between X-ray and pain, complications. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "MSK-OA-001", text: "Clinical diagnosis without imaging at 45 or over with activity-related pain and no or up to 30 minutes of morning stiffness; imaging only if atypical; therapeutic exercise and weight management as core treatments; no acupuncture or electrotherapy; topical NSAID offered for knee and considered for other joints; oral NSAID with gastroprotection; no routine paracetamol or weak opioids; no glucosamine, strong opioids or hyaluronan; intra-articular steroid for 2 to 10 weeks of relief; referral for joint replacement on clinical grounds without exclusion by age, sex, smoking, comorbidity or BMI.", source: "nice-ng226", locator: "Recommendations 1.1.1, 1.1.2, 1.2.2, 1.3.1 to 1.3.11, 1.4.1 to 1.4.10, 1.5.1, 1.5.4, 1.6.1 to 1.6.3", review: "unreviewed" },
+    { id: "MSK-OA-005", text: "Clinical diagnosis without imaging at 45 or over with activity-related pain and no or up to 30 minutes of morning stiffness; imaging only if atypical; therapeutic exercise and weight management as core treatments; no acupuncture or electrotherapy; topical NSAID offered for knee and considered for other joints; oral NSAID with gastroprotection; no routine paracetamol or weak opioids; no glucosamine, strong opioids or hyaluronan; intra-articular steroid for 2 to 10 weeks of relief; referral for joint replacement on clinical grounds without exclusion by age, sex, smoking, comorbidity or BMI.", source: "nice-ng226", locator: "Recommendations 1.1.1, 1.1.2, 1.2.2, 1.3.1 to 1.3.11, 1.4.1 to 1.4.10, 1.5.1, 1.5.4, 1.6.1 to 1.6.3", review: "unreviewed" },
     { id: "MSK-OA-020", text: "Inflammatory markers and joint aspiration to exclude other diagnoses. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
