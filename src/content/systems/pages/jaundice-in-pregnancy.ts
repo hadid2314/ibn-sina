@@ -187,7 +187,7 @@ export const jaundiceInPregnancy: TopicPage = {
         node: "hellp",
         claims: ["OB-JP-020"],
       },
-      { test: "Liver function tests and bile acids, interpreted against pregnancy ranges", shows: "Cholestatic or hepatocellular pattern. Repeat if itch persists with normal results.", node: "bileacids", claims: ["OB-JP-020"] },
+      { test: "Liver function tests and bile acids, interpreted against pregnancy ranges", shows: "Cholestatic or hepatocellular pattern. Repeat if itch persists with normal results.", node: "bileacids", claims: ["OB-JP-001", "OB-JP-020"] },
       { test: "Full blood count and film, clotting screen, urea, electrolytes, creatinine, urate, glucose, lactate dehydrogenase", shows: "Platelets and haemolysis (HELLP); coagulopathy, renal impairment and hypoglycaemia (AFLP).", node: "failure", claims: ["OB-JP-020"] },
     ],
     confirmatory: [
@@ -209,7 +209,7 @@ export const jaundiceInPregnancy: TopicPage = {
     ],
     definitive: [
       { action: "AFLP and HELLP: prompt birth once the mother is stabilised, with the mode decided by the obstetric team; expect and prepare for postpartum haemorrhage", claims: ["OB-JP-020"] },
-      { action: "ICP: timing of birth is planned according to the bile acid level, with earlier planned birth when bile acids are very high; advise women to report reduced fetal movements", claims: ["OB-JP-020"] },
+      { action: "ICP: timing of birth is planned according to the bile acid level, with earlier planned birth when bile acids are very high; advise women to report reduced fetal movements", claims: ["OB-JP-001", "OB-JP-020"] },
     ],
     escalation: [
       { action: "Liver failure, encephalopathy or failure to improve after birth: critical care and early discussion with a liver unit", claims: ["OB-JP-020"] },
@@ -323,9 +323,10 @@ export const jaundiceInPregnancy: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.rcogIcp, S.ukGuidance, S.textbook],
   claims: [
     { id: "OB-JP-010", text: "Liver test changes in normal pregnancy (raised placental ALP, lower albumin); mechanisms and features of intrahepatic cholestasis of pregnancy, acute fatty liver of pregnancy and HELLP syndrome; features that separate them; coincidental causes of jaundice including hepatitis E; fetal risks, including increased stillbirth risk when bile acids reach 100 micromol/L or more; proposed mechanisms of fetal harm. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "OB-JP-001", text: "RCOG Green-top Guideline 43 (2022): intrahepatic cholestasis of pregnancy is graded by peak bile acids: mild 19 to 39, moderate 40 to 99 and severe 100 micromol/L or more. Care options, including timing of birth, are decided with the woman through shared decision-making, and the evidence for many aspects of care is limited.", source: "rcog-gtg43-icp", locator: "Guideline summary page", review: "unreviewed" },
     { id: "OB-JP-020", text: "Initial assessment with blood pressure, urine, glucose, liver tests, bile acids, blood count, clotting and renal function; exclusion of viral, biliary, drug and autoimmune causes; symptomatic treatment and monitoring in cholestasis, the limited role of ursodeoxycholic acid, vitamin K, and timing of birth by bile acid level; stabilisation and prompt birth for acute fatty liver and HELLP; critical care and liver unit involvement; postnatal confirmation of resolution and advice. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

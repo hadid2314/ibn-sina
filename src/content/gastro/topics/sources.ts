@@ -2923,6 +2923,16 @@ export const S = {
     status: "read",
     note: "Recommendations 1.3.11 to 1.3.19 (information for parents, bed sharing, emotional attachment) and 1.4.1 to 1.4.5 (symptoms and signs of illness in babies) read. Other sections not read.",
   },
+  rcogIcp: {
+    id: "rcog-gtg43-icp",
+    title: "Intrahepatic cholestasis of pregnancy (Green-top Guideline No. 43)",
+    issuer: "Royal College of Obstetricians and Gynaecologists (RCOG)",
+    url: "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/intrahepatic-cholestasis-of-pregnancy-green-top-guideline-no-43/",
+    version: "Third edition, published 9 August 2022 (next review was due 2026)",
+    checked: "2026-12-19",
+    status: "read",
+    note: "Only the RCOG summary page was read (severity definitions). The full guideline on Wiley (doi 10.1111/1471-0528.17206) was behind a browser check and was not read.",
+  },
   textbook: {
     id: "physiology-text",
     title: "Physiology and pathology textbook (edition to be chosen by the editor)",
