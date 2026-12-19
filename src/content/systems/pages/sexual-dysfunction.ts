@@ -180,12 +180,12 @@ export const sexualDysfunction: TopicPage = {
           student: "Separates organic from psychogenic patterns, identifies medicines and cardiovascular risk, and finds penile or testicular abnormalities.",
         },
         node: "gradual",
-        claims: ["MHP-SXD-020"],
+        claims: ["MHP-SXD-001", "MHP-SXD-020"],
       },
-      { test: "HbA1c or fasting glucose, lipid profile and cardiovascular risk assessment", shows: "Undiagnosed diabetes and vascular risk factors.", node: "labs", claims: ["MHP-SXD-020"] },
+      { test: "HbA1c or fasting glucose, lipid profile and cardiovascular risk assessment", shows: "Undiagnosed diabetes and vascular risk factors.", node: "labs", claims: ["MHP-SXD-001"] },
     ],
     confirmatory: [
-      { test: "Morning total testosterone, repeated if low, with LH, FSH and prolactin", shows: "Primary or secondary hypogonadism; hyperprolactinaemia suggesting a pituitary cause.", node: "labs", claims: ["MHP-SXD-020"] },
+      { test: "Morning total testosterone, repeated if low, with LH, FSH and prolactin", shows: "Primary or secondary hypogonadism; hyperprolactinaemia suggesting a pituitary cause.", node: "labs", claims: ["MHP-SXD-001", "MHP-SXD-020"] },
     ],
     definitive: [
       { test: "Specialist assessment where indicated: penile Doppler ultrasound, pituitary MRI for raised prolactin, nocturnal erection testing", shows: "Vascular cause, pituitary lesion, or confirmation that the erectile mechanism is intact.", node: "vascular", claims: ["MHP-SXD-020"] },
@@ -193,11 +193,11 @@ export const sexualDysfunction: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Priapism: urgent urology referral the same day; sudden dysfunction with leg weakness, saddle anaesthesia or bladder change: emergency assessment for cauda equina or cord compression", claims: ["MHP-SXD-020"] },
+      { action: "Priapism: urgent urology referral the same day; sudden dysfunction with leg weakness, saddle anaesthesia or bladder change: emergency assessment for cauda equina or cord compression", claims: ["MHP-SXD-001", "MHP-SXD-020"] },
     ],
     firstLine: [
-      { action: "Address lifestyle and cardiovascular risk: stop smoking, weight loss, exercise, reduce alcohol, optimise diabetes and blood pressure control; review and where possible change implicated medicines", claims: ["MHP-SXD-020"] },
-      { action: "Erectile dysfunction: a PDE5 inhibitor (for example sildenafil or tadalafil) taken with sexual stimulation, unless taking nitrates or nicorandil or sexual activity is inadvisable", claims: ["MHP-SXD-020"] },
+      { action: "Address lifestyle and cardiovascular risk: stop smoking, weight loss, exercise, reduce alcohol, optimise diabetes and blood pressure control; review and where possible change implicated medicines", claims: ["MHP-SXD-001", "MHP-SXD-020"] },
+      { action: "Erectile dysfunction: a PDE5 inhibitor (for example sildenafil or tadalafil) taken with sexual stimulation, unless taking nitrates or nicorandil or sexual activity is inadvisable", claims: ["MHP-SXD-001", "MHP-SXD-020"] },
       { action: "Psychosexual counselling or couples therapy for psychogenic, mixed or desire problems; vaginal oestrogen or lubricants for genitourinary syndrome of the menopause", claims: ["MHP-SXD-020"] },
     ],
     definitive: [
@@ -205,7 +205,7 @@ export const sexualDysfunction: TopicPage = {
       { action: "If PDE5 inhibitors fail: vacuum erection devices, intraurethral or intracavernosal alprostadil, or penile prosthesis via urology", claims: ["MHP-SXD-020"] },
     ],
     escalation: [
-      { action: "Refer to urology for failed first-line treatment, Peyronie disease, priapism or after pelvic surgery; endocrinology for hypogonadism or raised prolactin; cardiology if symptoms suggest coronary disease", claims: ["MHP-SXD-020"] },
+      { action: "Refer to urology for failed first-line treatment, Peyronie disease, priapism or after pelvic surgery; endocrinology for hypogonadism or raised prolactin; cardiology if symptoms suggest coronary disease", claims: ["MHP-SXD-001", "MHP-SXD-020"] },
     ],
   },
   reasoning: [
@@ -315,9 +315,10 @@ export const sexualDysfunction: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksErectile, S.ukGuidance, S.textbook],
   claims: [
     { id: "MHP-SXD-010", text: "Physiology of desire, arousal, erection, emission and ejaculation including nitric oxide and cyclic GMP; vascular, neurogenic, hormonal, medication and psychological causes of male and female sexual dysfunction; features separating organic from psychogenic erectile dysfunction; erectile dysfunction as a marker of cardiovascular disease; mechanism of priapism; uncertainty about ED-triggered cardiovascular screening. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "MHP-SXD-001", text: "CKS erectile dysfunction: a symptom, usually of mixed organic and psychogenic cause, and a marker of cardiovascular risk. Assess sexual, relationship, mental health and medical history and cardiac risk of sexual activity; examine cardiovascular risk factors, signs of testosterone deficiency, genitals and prostate as judged. Check HbA1c, lipid profile and fasting morning total testosterone in all men. Manage with information, lifestyle change, optimising underlying conditions and a PDE-5 inhibitor if appropriate, with follow-up at 6 to 8 weeks for dose change or switching. Emergency admission for priapism (painful erection over 4 hours); urology if lifelong, young, trauma, genital abnormality or no response to at least two PDE-5 inhibitors at maximum tolerated dose; endocrinology for suspected hypogonadism; cardiology for high or intermediate cardiac risk; psychosexual or mental health services for psychogenic or relationship causes.", source: "nice-cks-erectile-dysfunction", locator: "Summary", review: "unreviewed" },
     { id: "MHP-SXD-020", text: "History and examination; HbA1c, lipids and cardiovascular risk assessment; morning testosterone repeated with LH, FSH and prolactin; specialist tests such as penile Doppler and pituitary MRI; lifestyle and medicine review; PDE5 inhibitors first line and contraindicated with nitrates or nicorandil; psychosexual therapy; vaginal oestrogen or lubricants for genitourinary syndrome of the menopause; testosterone only for confirmed hypogonadism; vacuum devices, alprostadil and prostheses; same-day urology for priapism; emergency assessment for neurological red flags; specialist referral routes. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

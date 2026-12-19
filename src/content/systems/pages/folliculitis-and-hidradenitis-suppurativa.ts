@@ -178,8 +178,8 @@ export const folliculitisAndHidradenitisSuppurativa: TopicPage = {
       },
     ],
     confirmatory: [
-      { test: "Swab of pus for culture when folliculitis is recurrent, widespread or not responding", shows: "Identifies Staphylococcus aureus and its sensitivities, or Pseudomonas; in HS a swab mainly excludes secondary infection.", node: "swab", claims: ["SK-FHS-020"] },
-      { test: "Nasal swab for staphylococcal carriage in recurrent boils; HbA1c", shows: "Carriage that can be decolonised; undiagnosed diabetes.", node: "boil", claims: ["SK-FHS-020"] },
+      { test: "Swab of pus for culture when folliculitis is recurrent, widespread or not responding", shows: "Identifies Staphylococcus aureus and its sensitivities, or Pseudomonas; in HS a swab mainly excludes secondary infection.", node: "swab", claims: ["SK-FHS-001", "SK-FHS-020"] },
+      { test: "Nasal swab for staphylococcal carriage in recurrent boils; HbA1c", shows: "Carriage that can be decolonised; undiagnosed diabetes.", node: "boil", claims: ["SK-FHS-001", "SK-FHS-020"] },
     ],
     definitive: [
       { test: "Dermatology assessment with severity staging (Hurley stage) and screening for associated conditions", shows: "Extent of tracts and scarring to guide medical and surgical treatment; cardiovascular risk, mood and bowel symptoms. Imaging of tracts is for selected cases.", node: "tracts", claims: ["SK-FHS-020"] },
@@ -187,8 +187,8 @@ export const folliculitisAndHidradenitisSuppurativa: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Painful fluctuant boil or HS abscess: analgesia, and incision and drainage where it is tense and pointing (relieves pain but does not prevent recurrence in HS)", claims: ["SK-FHS-020"] },
-      { action: "Systemically unwell, spreading cellulitis or facial boil: oral or intravenous anti-staphylococcal antibiotic", claims: ["SK-FHS-020"] },
+      { action: "Painful fluctuant boil or HS abscess: analgesia, and incision and drainage where it is tense and pointing (relieves pain but does not prevent recurrence in HS)", claims: ["SK-FHS-001", "SK-FHS-020"] },
+      { action: "Systemically unwell, spreading cellulitis or facial boil: oral or intravenous anti-staphylococcal antibiotic", claims: ["SK-FHS-001", "SK-FHS-020"] },
     ],
     firstLine: [
       { action: "Folliculitis: remove the cause (rest from shaving, loose clothing, avoid sharing towels and razors), antiseptic wash; topical antibiotic for localised disease; oral flucloxacillin if widespread or deep", claims: ["SK-FHS-020"] },
@@ -197,7 +197,7 @@ export const folliculitisAndHidradenitisSuppurativa: TopicPage = {
     ],
     definitive: [
       { action: "HS not controlled: refer to dermatology for oral clindamycin with rifampicin, and other specialist options such as acitretin or dapsone", claims: ["SK-FHS-020"] },
-      { action: "Recurrent staphylococcal folliculitis or boils: decolonisation with nasal antibiotic ointment and antiseptic body wash", claims: ["SK-FHS-020"] },
+      { action: "Recurrent staphylococcal folliculitis or boils: decolonisation with nasal antibiotic ointment and antiseptic body wash", claims: ["SK-FHS-001", "SK-FHS-020"] },
     ],
     escalation: [
       { action: "Moderate to severe HS not responding to conventional treatment: biologic therapy such as adalimumab under specialist care", claims: ["SK-FHS-020"] },
@@ -310,9 +310,10 @@ export const folliculitisAndHidradenitisSuppurativa: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksBoils, S.ukGuidance, S.textbook],
   claims: [
     { id: "SK-FHS-010", text: "Anatomy of the pilosebaceous unit; folliculitis as superficial follicular infection or irritation (Staphylococcus aureus, Pseudomonas after hot tubs, Malassezia), progression to furuncle and carbuncle; hidradenitis suppurativa as follicular occlusion and rupture with persistent inflammation in apocrine-bearing flexures, its risk factors, clinical hallmarks, Hurley staging, associations, complications and the debated role of bacteria. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "SK-FHS-001", text: "CKS boils and carbuncles: mostly Staphylococcus aureus (including MRSA and PVL-producing strains). Urgent same-day incision and drainage for all carbuncles and large or fluctuant boils; small boils usually drain after moist heat (3 to 4 times a day). Consider admission for IV antibiotics if systemically unwell, cellulitis, a site where complications are serious (such as the face) or immunocompromise. Antibiotic (flucloxacillin first line; erythromycin or clarithromycin if penicillin-allergic) for cellulitis, fever, facial lesion, severe pain or comorbidity such as diabetes or immunosuppression. Recurrent: swab and treat for 7 days, mention suspected PVL on the form and discuss confirmed PVL with microbiology; swab the nose (and perineum, groin, axillae, umbilicus if extensive) for carriage; decolonise only after the acute infection has resolved; consider family and close contacts.", source: "nice-cks-boils-carbuncles-staphylococcal-carriage", locator: "Summary", review: "unreviewed" },
     { id: "SK-FHS-020", text: "Clinical diagnosis of both conditions; swabs for recurrent or resistant folliculitis and screening for staphylococcal carriage and diabetes; folliculitis managed by removing the cause, antiseptics, topical antibiotic and oral flucloxacillin by extent, with decolonisation for recurrence; hidradenitis managed with smoking cessation, weight loss, antiseptic wash, topical clindamycin, prolonged oral tetracyclines reviewed at about three months, then specialist clindamycin with rifampicin, acitretin or dapsone, adalimumab and surgery; drainage of tense abscesses for symptom relief. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

@@ -182,10 +182,10 @@ export const neckPainStiffness: TopicPage = {
         claims: ["MSP-NCK-020"],
       },
       { test: "Blood cultures, full blood count, CRP, lactate, glucose and meningococcal PCR when meningitis is suspected", shows: "Infection and severity.", node: "imaging", claims: ["MSP-NCK-020"] },
-      { test: "No imaging for mechanical neck pain without red flags", shows: "Degenerative changes are common and incidental.", node: "mech", claims: ["MSP-NCK-020"] },
+      { test: "No imaging for mechanical neck pain without red flags", shows: "Degenerative changes are common and incidental.", node: "mech", claims: ["MSP-NCK-001", "MSP-NCK-020"] },
     ],
     confirmatory: [
-      { test: "CT head for suspected SAH, then lumbar puncture if CT is negative and the history is convincing; lumbar puncture for meningitis when safe", shows: "Subarachnoid blood, xanthochromia, CSF cell count, protein, glucose and culture.", node: "imaging", claims: ["MSP-NCK-020"] },
+      { test: "CT head for suspected SAH, then lumbar puncture if CT is negative and the history is convincing; lumbar puncture for meningitis when safe", shows: "Subarachnoid blood, xanthochromia, CSF cell count, protein, glucose and culture.", node: "imaging", claims: ["MSP-NCK-002", "MSP-NCK-020"] },
       { test: "CT cervical spine after significant trauma, guided by a decision rule", shows: "Fracture or malalignment.", node: "serious", claims: ["MSP-NCK-020"] },
     ],
     definitive: [
@@ -194,13 +194,13 @@ export const neckPainStiffness: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Suspected bacterial meningitis or meningococcal sepsis: blood cultures, then IV antibiotics immediately without waiting for lumbar puncture or imaging; fluid resuscitation; senior and critical care help; notify public health", claims: ["MSP-NCK-020"] },
+      { action: "Suspected bacterial meningitis or meningococcal sepsis: blood cultures, then IV antibiotics immediately without waiting for lumbar puncture or imaging; fluid resuscitation; senior and critical care help; notify public health", claims: ["MSP-NCK-003", "MSP-NCK-020"] },
       { action: "Suspected cervical spine injury: immobilise the cervical spine and image before moving it", claims: ["MSP-NCK-020"] },
-      { action: "Confirmed SAH: neurosurgical referral, blood pressure management and nimodipine as directed", claims: ["MSP-NCK-020"] },
+      { action: "Confirmed SAH: neurosurgical referral, blood pressure management and nimodipine as directed", claims: ["MSP-NCK-002", "MSP-NCK-020"] },
     ],
     firstLine: [
-      { action: "Mechanical neck pain: reassurance, keep moving, simple analgesia, short-term NSAID if suitable; physiotherapy if persistent", claims: ["MSP-NCK-020"] },
-      { action: "Cervical radiculopathy: analgesia including options for neuropathic pain, physiotherapy, review for progression", claims: ["MSP-NCK-020"] },
+      { action: "Mechanical neck pain: reassurance, keep moving, simple analgesia, short-term NSAID if suitable; physiotherapy if persistent", claims: ["MSP-NCK-001", "MSP-NCK-020"] },
+      { action: "Cervical radiculopathy: analgesia including options for neuropathic pain, physiotherapy, review for progression", claims: ["MSP-NCK-001", "MSP-NCK-020"] },
     ],
     definitive: [
       { action: "Myelopathy or progressive radiculopathy: spinal surgical decompression; epidural abscess: drainage and antibiotics; dissection: antithrombotic treatment under stroke specialists", claims: ["MSP-NCK-020"] },
@@ -316,9 +316,12 @@ export const neckPainStiffness: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng240, S.ng228, S.cksNeckRadic, S.ukGuidance, S.textbook],
   claims: [
     { id: "MSP-NCK-010", text: "Pain-sensitive cervical structures and meninges; mechanical neck pain, whiplash and spondylosis; cervical radiculopathy and degenerative cervical myelopathy; meningeal irritation in meningitis and subarachnoid haemorrhage; cervical fracture, discitis, epidural abscess, metastases, atlantoaxial instability and arterial dissection; complications; natural history of cord compression. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "MSP-NCK-001", text: "CKS cervical radiculopathy: usually from disc herniation or spondylosis; most improve whatever the treatment (about 88% within 4 weeks without surgery). Exclude red flags; Spurling, arm squeeze and axial traction tests together raise the likelihood. X-rays and other imaging are not normally needed. Under 4 to 6 weeks without objective neurological signs: reassurance and advice, oral analgesia, consider amitriptyline, duloxetine, pregabalin or gabapentin, consider physiotherapy. Symptoms for 4 to 6 weeks or more, or objective neurological signs: refer for MRI and consideration of epidural injection or surgery. (Unlike lumbar sciatica under NG59, gabapentinoids remain an option here.)", source: "nice-cks-neck-pain-cervical-radiculopathy", locator: "Summary", review: "unreviewed" },
+    { id: "MSP-NCK-002", text: "NG228: thunderclap headache (peak within 1 to 5 minutes) is a red flag; refer from the community to the emergency department immediately; senior review; urgent non-contrast CT (most accurate within 6 hours); effective analgesia including opioids. Negative CT within 6 hours reported by a radiologist: no routine lumbar puncture. CT negative after 6 hours: consider lumbar puncture at least 12 hours after onset; xanthochromia on spectrophotometry confirms. CT angiography without delay; DSA or MRA if negative and aneurysm suspected. Discuss urgently with neurosurgery; rebleeding risk highest in 24 hours; no severity score alone. Consider enteral nimodipine. Secure the aneurysm at the earliest opportunity: coiling, or clipping if coiling unsuitable. Deterioration: CT first; drain CSF for acute hydrocephalus; euvolaemia and consider vasopressor for delayed cerebral ischaemia; no transcranial Doppler outside research. Written follow-up plan, rehabilitation and consider follow-up imaging.", source: "nice-ng228", locator: "Recommendations 1.1.2 to 1.1.23, 1.2.1 to 1.2.8, 1.3.1 to 1.3.6, 1.4.1 to 1.4.5", review: "unreviewed" },
+    { id: "MSP-NCK-003", text: "Emergency transfer; pre-hospital IV or IM ceftriaxone or benzylpenicillin for strongly suspected meningococcal disease unless it delays transfer, and for meningitis only if transfer is significantly delayed; senior assessment; antibiotics within 1 hour of arrival after bloods and, if safe and not delaying, LP; blood tests including whole-blood PCR and HIV test; throat swab; no routine imaging before LP, imaging criteria and LP contraindications; CSF tests within 4 hours; ceftriaxone (cefotaxime if contraindicated), amoxicillin for Listeria risk, no routine aciclovir; organism-specific durations; IV ceftriaxone 5 days for meningococcal disease; dexamethasone over 3 months, continued only for pneumococcus or Hib; no routine steroids in meningococcal disease.", source: "nice-ng240", locator: "Recommendations 1.2.1 to 1.8.7", review: "unreviewed" },
     { id: "MSP-NCK-020", text: "ABCDE and neurological examination; blood cultures and sepsis bloods; no imaging for mechanical neck pain; CT head then lumbar puncture for suspected SAH; lumbar puncture for meningitis when safe; CT cervical spine after trauma by decision rule; MRI for myelopathy, infection or tumour; angiography for dissection; immediate IV antibiotics and resuscitation for meningitis and public health notification; spinal immobilisation; neurosurgical referral and nimodipine for SAH; conservative care for mechanical pain and radiculopathy; decompression, abscess drainage and antithrombotic treatment for dissection; escalation. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

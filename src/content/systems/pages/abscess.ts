@@ -170,7 +170,7 @@ export const abscess: TopicPage = {
     ],
     confirmatory: [
       { test: "Ultrasound of the swelling", shows: "Separates a drainable collection from cellulitis alone when examination is uncertain, and shows depth and nearby vessels.", node: "markers", claims: ["INF-ABS-020"] },
-      { test: "Pus swab or sample for microscopy, culture and sensitivities", shows: "The organism and its sensitivities, including MRSA; most useful in recurrent, severe or atypical cases.", node: "pus", claims: ["INF-ABS-020"] },
+      { test: "Pus swab or sample for microscopy, culture and sensitivities", shows: "The organism and its sensitivities, including MRSA; most useful in recurrent, severe or atypical cases.", node: "pus", claims: ["INF-ABS-001", "INF-ABS-020"] },
     ],
     definitive: [
       { test: "CT or MRI for suspected deep collections", shows: "A rim-enhancing collection, its source and a route for drainage. MRI is preferred for spine and brain.", node: "markers", claims: ["INF-ABS-020"] },
@@ -182,8 +182,8 @@ export const abscess: TopicPage = {
       { action: "Analgesia", claims: ["INF-ABS-020"] },
     ],
     firstLine: [
-      { action: "Incision and drainage under local or general anaesthetic, breaking down loculi and sending pus for culture", detail: { beginner: "A small cut lets the pus out. This is the cure.", student: "Leave the wound open to heal by secondary intention. Very small boils may settle with warm compresses or discharge on their own." }, claims: ["INF-ABS-020"] },
-      { action: "Add an antibiotic active against S. aureus (commonly flucloxacillin) if there is surrounding cellulitis, fever or systemic upset, immunocompromise or diabetes, or a site that is hard to drain; cover anaerobes near mucosal sites", claims: ["INF-ABS-020"] },
+      { action: "Incision and drainage under local or general anaesthetic, breaking down loculi and sending pus for culture", detail: { beginner: "A small cut lets the pus out. This is the cure.", student: "Leave the wound open to heal by secondary intention. Very small boils may settle with warm compresses or discharge on their own." }, claims: ["INF-ABS-001", "INF-ABS-020"] },
+      { action: "Add an antibiotic active against S. aureus (commonly flucloxacillin) if there is surrounding cellulitis, fever or systemic upset, immunocompromise or diabetes, or a site that is hard to drain; cover anaerobes near mucosal sites", claims: ["INF-ABS-001", "INF-ABS-020"] },
     ],
     definitive: [
       { action: "Deep collections: image-guided percutaneous drainage or surgery, with antibiotics guided by culture", claims: ["INF-ABS-020"] },
@@ -191,7 +191,7 @@ export const abscess: TopicPage = {
     ],
     escalation: [
       { action: "Not settling after drainage: re-examine and re-image for a residual collection, review culture results (MRSA, PVL S. aureus) and seek microbiology advice", claims: ["INF-ABS-020"] },
-      { action: "Recurrent abscesses: check for diabetes, consider staphylococcal carriage and decolonisation, hidradenitis suppurativa and, for perianal disease, Crohn disease", claims: ["INF-ABS-020"] },
+      { action: "Recurrent abscesses: check for diabetes, consider staphylococcal carriage and decolonisation, hidradenitis suppurativa and, for perianal disease, Crohn disease", claims: ["INF-ABS-001", "INF-ABS-020"] },
     ],
   },
   reasoning: [
@@ -301,9 +301,10 @@ export const abscess: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksBoils, S.ukGuidance, S.textbook],
   claims: [
     { id: "INF-ABS-010", text: "Acute inflammation, neutrophil recruitment, liquefactive necrosis and pus formation; the abscess wall and why antibiotics penetrate and act poorly; usual organisms by site; clinical features of superficial and deep abscesses; routes of spread, sinus and fistula formation; risk factors; features of necrotising infection and of an infected false aneurysm; the debate about antibiotics after drainage. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "INF-ABS-001", text: "CKS boils and carbuncles: mostly Staphylococcus aureus (including MRSA and PVL-producing strains). Urgent same-day incision and drainage for all carbuncles and large or fluctuant boils; small boils usually drain after moist heat (3 to 4 times a day). Consider admission for IV antibiotics if systemically unwell, cellulitis, a site where complications are serious (such as the face) or immunocompromise. Antibiotic (flucloxacillin first line; erythromycin or clarithromycin if penicillin-allergic) for cellulitis, fever, facial lesion, severe pain or comorbidity such as diabetes or immunosuppression. Recurrent: swab and treat for 7 days, mention suspected PVL on the form and discuss confirmed PVL with microbiology; swab the nose (and perineum, groin, axillae, umbilicus if extensive) for carriage; decolonise only after the acute infection has resolved; consider family and close contacts.", source: "nice-cks-boils-carbuncles-staphylococcal-carriage", locator: "Summary", review: "unreviewed" },
     { id: "INF-ABS-020", text: "Clinical diagnosis with sepsis assessment and glucose check; bloods and cultures when unwell; ultrasound when uncertain and cross-sectional imaging for deep collections; incision and drainage as primary treatment; adjunctive anti-staphylococcal antibiotics (commonly flucloxacillin) for cellulitis, systemic features, immunocompromise, diabetes or undrainable sites; image-guided drainage of deep collections; assessment of recurrence including MRSA, PVL S. aureus and decolonisation. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

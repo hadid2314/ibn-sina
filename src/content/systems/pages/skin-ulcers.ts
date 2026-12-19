@@ -180,12 +180,12 @@ export const skinUlcers: TopicPage = {
         node: "venous",
         claims: ["SK-ULC-010", "SK-ULC-020"],
       },
-      { test: "Ankle-brachial pressure index by hand-held Doppler", shows: "Arterial disease and whether compression is safe. Unreliable if arteries are calcified.", node: "abpi", claims: ["SK-ULC-020"] },
+      { test: "Ankle-brachial pressure index by hand-held Doppler", shows: "Arterial disease and whether compression is safe. Unreliable if arteries are calcified.", node: "abpi", claims: ["SK-ULC-001", "SK-ULC-020"] },
       { test: "HbA1c or glucose, full blood count, renal function, inflammatory markers", shows: "Diabetes, anaemia and infection, which impair healing.", node: "abpi", claims: ["SK-ULC-020"] },
     ],
     confirmatory: [
       { test: "Venous duplex ultrasound", shows: "Superficial or deep venous reflux or obstruction that can be treated.", node: "venhtn", claims: ["SK-ULC-020"] },
-      { test: "Arterial duplex, toe pressures, and CT or MR angiography", shows: "The site and severity of arterial disease when ABPI is low or unreliable, to plan revascularisation.", node: "isch", claims: ["SK-ULC-020"] },
+      { test: "Arterial duplex, toe pressures, and CT or MR angiography", shows: "The site and severity of arterial disease when ABPI is low or unreliable, to plan revascularisation.", node: "isch", claims: ["SK-ULC-004", "SK-ULC-020"] },
       { test: "Wound swab or deep tissue sample only when there are clinical signs of infection", shows: "The organism; swabbing a colonised but uninfected ulcer is unhelpful.", node: "comp", claims: ["SK-ULC-020"] },
     ],
     definitive: [
@@ -195,18 +195,18 @@ export const skinUlcers: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Diabetic foot ulcer with spreading infection, systemic illness, suspected deep infection or gangrene: urgent hospital referral to the diabetic foot service, with antibiotics by local policy", claims: ["SK-ULC-020"] },
+      { action: "Diabetic foot ulcer with spreading infection, systemic illness, suspected deep infection or gangrene: urgent hospital referral to the diabetic foot service, with antibiotics by local policy", claims: ["SK-ULC-003", "SK-ULC-020"] },
       { action: "Rest pain, tissue loss or gangrene with absent pulses: urgent vascular referral for limb-threatening ischaemia", claims: ["SK-ULC-020"] },
     ],
     firstLine: [
-      { action: "Venous ulcer with adequate arterial supply: multilayer compression bandaging, leg elevation, exercise, simple non-adherent dressings and emollients; treat venous eczema with a topical corticosteroid", claims: ["SK-ULC-020"] },
+      { action: "Venous ulcer with adequate arterial supply: multilayer compression bandaging, leg elevation, exercise, simple non-adherent dressings and emollients; treat venous eczema with a topical corticosteroid", claims: ["SK-ULC-001", "SK-ULC-020"] },
       { action: "Arterial ulcer: no compression; analgesia, wound care and cardiovascular risk reduction (smoking cessation, antiplatelet, statin) while vascular assessment is arranged", claims: ["SK-ULC-020"] },
-      { action: "Neuropathic ulcer: offloading with a cast or specialist footwear, debridement of callus and dead tissue, glucose control and podiatry", claims: ["SK-ULC-020"] },
+      { action: "Neuropathic ulcer: offloading with a cast or specialist footwear, debridement of callus and dead tissue, glucose control and podiatry", claims: ["SK-ULC-003", "SK-ULC-020"] },
     ],
     definitive: [
-      { action: "Venous: refer for assessment of superficial venous reflux and endovenous ablation, which speeds healing and reduces recurrence; lifelong compression hosiery after healing", claims: ["SK-ULC-020"] },
+      { action: "Venous: refer for assessment of superficial venous reflux and endovenous ablation, which speeds healing and reduces recurrence; lifelong compression hosiery after healing", claims: ["SK-ULC-002", "SK-ULC-020"] },
       { action: "Arterial: revascularisation by angioplasty or bypass", claims: ["SK-ULC-020"] },
-      { action: "Neuropathic: care from a multidisciplinary diabetic foot service, foot care education and regular foot checks", claims: ["SK-ULC-020"] },
+      { action: "Neuropathic: care from a multidisciplinary diabetic foot service, foot care education and regular foot checks", claims: ["SK-ULC-003", "SK-ULC-020"] },
     ],
     escalation: [
       { action: "Antibiotics only for clinical infection; prolonged courses and surgical opinion for osteomyelitis", claims: ["SK-ULC-020"] },
@@ -321,9 +321,13 @@ export const skinUlcers: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cg147, S.ng19, S.cg168, S.cksLegUlcerVenous, S.ukGuidance, S.textbook],
   claims: [
     { id: "SK-ULC-010", text: "Calf pump and venous hypertension, lipodermatosclerosis and the skin changes of chronic venous disease; ischaemic ulceration and limb-threatening ischaemia; sensory, motor and autonomic neuropathy in the diabetic foot; distinguishing features of venous, arterial and neuropathic ulcers; meaning of ankle-brachial pressure index ranges and its unreliability with calcified arteries; complications including osteomyelitis and Marjolin ulcer; proposed mechanisms of venous ulceration. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "SK-ULC-001", text: "CKS venous leg ulcer: a break in the skin below the knee not healed within 2 weeks; venous disease causes 60 to 80% of leg ulcers, typically in the gaiter area, from sustained venous hypertension. Assess symptoms, risk factors (immobility, previous DVT), the wound, the legs and other causes of poor healing, and measure ABPI in both legs to exclude arterial insufficiency. Primary care: clean and dress, start compression if appropriate, consider pentoxifylline, manage oedema, venous eczema, pain and infection, advise walking, elevation and emollients, and follow up. Refer if the diagnosis is uncertain, another cause is suspected, or no healing after 2 weeks of adequate treatment. After healing: long-term below-knee graduated compression hosiery.", source: "nice-cks-leg-ulcer-venous", locator: "Summary", review: "unreviewed" },
+    { id: "SK-ULC-002", text: "NICE CG168: refer bleeding varicose veins to a vascular service immediately; refer symptomatic primary or recurrent varicose veins, skin changes of chronic venous insufficiency, superficial vein thrombosis with suspected incompetence, and active (not healed within 2 weeks) or healed venous leg ulcers. Duplex ultrasound to confirm varicose veins and truncal reflux and plan treatment. Truncal reflux: endothermal ablation first, ultrasound-guided foam sclerotherapy if unsuitable, then surgery; compression after intervention for no more than 7 days; no compression hosiery to treat varicose veins unless intervention is unsuitable; no intervention in pregnancy except in exceptional circumstances.", source: "nice-cg168", locator: "Recommendations 1.1.1, 1.2.1, 1.2.2, 1.3.1 to 1.3.4, 1.4.2, 1.4.3", review: "unreviewed" },
+    { id: "SK-ULC-003", text: "NICE NG19: assess foot risk at diagnosis and at least annually, removing shoes and socks and checking for neuropathy with a 10 g monofilament, ischaemia, ulceration, callus, infection, deformity, gangrene and Charcot arthropathy; stratify as low, moderate or high risk (or active problem); refer moderate and high risk to the foot protection service (seen within 6 to 8 and 2 to 4 weeks); refer limb- or life-threatening problems immediately to acute services and all other active foot problems within 1 working day to the multidisciplinary foot care service; treat ulcers with offloading (non-removable casting for suitable plantar ulcers), infection and ischaemia control, debridement and dressings; do not use the Wagner classification.", source: "nice-ng19", locator: "Recommendations 1.2.1-1.2.2, 1.3.2-1.3.13, 1.4.1-1.4.4, 1.5.1-1.5.12", review: "unreviewed" },
+    { id: "SK-ULC-004", text: "CG147: assess for PAD with symptoms, diabetes, non-healing leg or foot wounds, unexplained leg pain or before compression hosiery; examine pulses and measure ABPI with a hand-held Doppler (highest ankle over highest arm pressure); in diabetes a normal or raised ABPI does not exclude PAD. Secondary prevention per NICE guidance; clopidogrel is an option, rivaroxaban plus aspirin for symptomatic PAD at high risk. Duplex ultrasound first when revascularisation is considered, then contrast MR angiography, or CT angiography if MRA is unsuitable. Offer supervised exercise to all with claudication (consider 2 hours a week for 3 months, to maximal pain). Angioplasty only after risk factor advice and failed supervised exercise; no primary stent except complete aorto-iliac occlusion; bypass if angioplasty fails or is unsuitable. Consider naftidrofuryl if exercise fails and revascularisation is declined; review at 3 to 6 months. Critical limb ischaemia: vascular MDT assessment, angioplasty or bypass, paracetamol and opioids for pain, no major amputation until revascularisation options are considered.", source: "nice-cg147", locator: "Recommendations 1.2.1 to 1.2.4, 1.3.1 to 1.3.5, 1.4.1 to 1.4.3, 1.5.1 to 1.5.10, 1.6.1 to 1.6.11", review: "unreviewed" },
     { id: "SK-ULC-020", text: "ABPI before compression (standard compression not applied below 0.8); multilayer compression, venous duplex and referral for endovenous ablation in venous ulcers; no compression, risk reduction and revascularisation in arterial ulcers; offloading, debridement and multidisciplinary diabetic foot care in neuropathic ulcers; urgent referral for infected diabetic foot and limb-threatening ischaemia; swabs and antibiotics only for clinical infection; imaging for osteomyelitis; biopsy of atypical or non-healing ulcers. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

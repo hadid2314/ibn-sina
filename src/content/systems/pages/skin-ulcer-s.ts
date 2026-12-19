@@ -183,12 +183,12 @@ export const skinUlcerS: TopicPage = {
           student: "Record size and features (photograph), pulses, capillary refill, monofilament sensation and ABPI before any compression; use toe pressures if arteries are calcified.",
         },
         node: "abpi",
-        claims: ["SKP-ULC-020"],
+        claims: ["SKP-ULC-001", "SKP-ULC-020"],
       },
       { test: "Blood glucose or HbA1c, full blood count, CRP, renal function; wound swab only if clinically infected", shows: "Undiagnosed diabetes, anaemia, infection and baseline renal function before contrast imaging.", node: "complic", claims: ["SKP-ULC-020"] },
     ],
     confirmatory: [
-      { test: "Arterial duplex ultrasound, CT or MR angiography when ABPI is low or ischaemia is suspected", shows: "Site and extent of arterial disease, for planning revascularisation.", node: "arterial", claims: ["SKP-ULC-020"] },
+      { test: "Arterial duplex ultrasound, CT or MR angiography when ABPI is low or ischaemia is suspected", shows: "Site and extent of arterial disease, for planning revascularisation.", node: "arterial", claims: ["SKP-ULC-004", "SKP-ULC-020"] },
       { test: "Venous duplex ultrasound for venous ulcers", shows: "Superficial or deep venous reflux or obstruction amenable to treatment.", node: "venous", claims: ["SKP-ULC-020"] },
     ],
     definitive: [
@@ -198,16 +198,16 @@ export const skinUlcerS: TopicPage = {
   management: {
     immediate: [
       { action: "Sepsis, spreading infection, wet gangrene or a threatened limb: ABCDE, blood cultures, antibiotics and urgent vascular or surgical review", claims: ["SKP-ULC-020"] },
-      { action: "Active diabetic foot ulcer: same-day or urgent referral to the multidisciplinary diabetic foot service", claims: ["SKP-ULC-020"] },
+      { action: "Active diabetic foot ulcer: same-day or urgent referral to the multidisciplinary diabetic foot service", claims: ["SKP-ULC-003", "SKP-ULC-020"] },
     ],
     firstLine: [
-      { action: "Venous ulcer with adequate arterial supply: wound cleansing, simple dressings, multicomponent compression therapy, leg elevation and exercise", claims: ["SKP-ULC-020"] },
-      { action: "Neuropathic ulcer: offloading (pressure relief footwear or cast), debridement of callus, treat infection, optimise glucose control", claims: ["SKP-ULC-020"] },
-      { action: "Pressure ulcer: relieve pressure, repositioning, pressure-redistributing mattress, nutrition and continence care", claims: ["SKP-ULC-020"] },
+      { action: "Venous ulcer with adequate arterial supply: wound cleansing, simple dressings, multicomponent compression therapy, leg elevation and exercise", claims: ["SKP-ULC-001", "SKP-ULC-020"] },
+      { action: "Neuropathic ulcer: offloading (pressure relief footwear or cast), debridement of callus, treat infection, optimise glucose control", claims: ["SKP-ULC-003", "SKP-ULC-020"] },
+      { action: "Pressure ulcer: relieve pressure, repositioning, pressure-redistributing mattress, nutrition and continence care", claims: ["SKP-ULC-005", "SKP-ULC-020"] },
     ],
     definitive: [
       { action: "Arterial ulcer: no compression; vascular referral for revascularisation; smoking cessation, antiplatelet and statin therapy", claims: ["SKP-ULC-020"] },
-      { action: "Venous ulcer: referral for treatment of superficial venous reflux to speed healing and reduce recurrence; compression stockings after healing", claims: ["SKP-ULC-020"] },
+      { action: "Venous ulcer: referral for treatment of superficial venous reflux to speed healing and reduce recurrence; compression stockings after healing", claims: ["SKP-ULC-002", "SKP-ULC-020"] },
       { action: "Atypical ulcer: dermatology for biopsy and treatment of malignancy, vasculitis or pyoderma gangrenosum", claims: ["SKP-ULC-020"] },
     ],
     escalation: [
@@ -322,9 +322,14 @@ export const skinUlcerS: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cg179, S.cg147, S.ng19, S.cg168, S.cksLegUlcerVenous, S.ukGuidance, S.textbook],
   claims: [
     { id: "SKP-ULC-010", text: "Requirements for skin integrity and wound healing; mechanisms and features of venous, arterial, neuropathic, pressure, malignant, vasculitic and pyoderma gangrenosum ulcers; rest pain and dependency; diabetic foot neuropathy; infection, osteomyelitis, gangrene and amputation; chronic wound biology and biofilm. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "SKP-ULC-001", text: "CKS venous leg ulcer: a break in the skin below the knee not healed within 2 weeks; venous disease causes 60 to 80% of leg ulcers, typically in the gaiter area, from sustained venous hypertension. Assess symptoms, risk factors (immobility, previous DVT), the wound, the legs and other causes of poor healing, and measure ABPI in both legs to exclude arterial insufficiency. Primary care: clean and dress, start compression if appropriate, consider pentoxifylline, manage oedema, venous eczema, pain and infection, advise walking, elevation and emollients, and follow up. Refer if the diagnosis is uncertain, another cause is suspected, or no healing after 2 weeks of adequate treatment. After healing: long-term below-knee graduated compression hosiery.", source: "nice-cks-leg-ulcer-venous", locator: "Summary", review: "unreviewed" },
+    { id: "SKP-ULC-002", text: "NICE CG168: refer bleeding varicose veins to a vascular service immediately; refer symptomatic primary or recurrent varicose veins, skin changes of chronic venous insufficiency, superficial vein thrombosis with suspected incompetence, and active (not healed within 2 weeks) or healed venous leg ulcers. Duplex ultrasound to confirm varicose veins and truncal reflux and plan treatment. Truncal reflux: endothermal ablation first, ultrasound-guided foam sclerotherapy if unsuitable, then surgery; compression after intervention for no more than 7 days; no compression hosiery to treat varicose veins unless intervention is unsuitable; no intervention in pregnancy except in exceptional circumstances.", source: "nice-cg168", locator: "Recommendations 1.1.1, 1.2.1, 1.2.2, 1.3.1 to 1.3.4, 1.4.2, 1.4.3", review: "unreviewed" },
+    { id: "SKP-ULC-003", text: "NICE NG19: assess foot risk at diagnosis and at least annually, removing shoes and socks and checking for neuropathy with a 10 g monofilament, ischaemia, ulceration, callus, infection, deformity, gangrene and Charcot arthropathy; stratify as low, moderate or high risk (or active problem); refer moderate and high risk to the foot protection service (seen within 6 to 8 and 2 to 4 weeks); refer limb- or life-threatening problems immediately to acute services and all other active foot problems within 1 working day to the multidisciplinary foot care service; treat ulcers with offloading (non-removable casting for suitable plantar ulcers), infection and ischaemia control, debridement and dressings; do not use the Wagner classification.", source: "nice-ng19", locator: "Recommendations 1.2.1-1.2.2, 1.3.2-1.3.13, 1.4.1-1.4.4, 1.5.1-1.5.12", review: "unreviewed" },
+    { id: "SKP-ULC-004", text: "CG147: assess for PAD with symptoms, diabetes, non-healing leg or foot wounds, unexplained leg pain or before compression hosiery; examine pulses and measure ABPI with a hand-held Doppler (highest ankle over highest arm pressure); in diabetes a normal or raised ABPI does not exclude PAD. Secondary prevention per NICE guidance; clopidogrel is an option, rivaroxaban plus aspirin for symptomatic PAD at high risk. Duplex ultrasound first when revascularisation is considered, then contrast MR angiography, or CT angiography if MRA is unsuitable. Offer supervised exercise to all with claudication (consider 2 hours a week for 3 months, to maximal pain). Angioplasty only after risk factor advice and failed supervised exercise; no primary stent except complete aorto-iliac occlusion; bypass if angioplasty fails or is unsuitable. Consider naftidrofuryl if exercise fails and revascularisation is declined; review at 3 to 6 months. Critical limb ischaemia: vascular MDT assessment, angioplasty or bypass, paracetamol and opioids for pain, no major amputation until revascularisation options are considered.", source: "nice-cg147", locator: "Recommendations 1.2.1 to 1.2.4, 1.3.1 to 1.3.5, 1.4.1 to 1.4.3, 1.5.1 to 1.5.10, 1.6.1 to 1.6.11", review: "unreviewed" },
+    { id: "SKP-ULC-005", text: "NICE CG179: document pressure ulcer risk on admission or with risk factors, supported by a validated scale (Braden, Waterlow or Norton), reassessed when clinical status changes; skin assessment for those at high risk, checking whether erythema blanches. Reposition at least every 6 hours if at risk and every 4 hours if at high risk; no skin massage; heel offloading; high-specification foam mattress on admission to hospital and for high risk; barrier preparations for moisture damage. For an ulcer: document surface area and category with a validated tool; dietitian assessment, with supplements only for nutritional deficiency; high-specification foam mattress, dynamic surface if not enough; debridement when assessed as needed; moist-healing dressings for category 2 to 4, no gauze; systemic antibiotics only for clinical infection, never on a positive culture alone; no routine topical antiseptics; negative pressure therapy only to reduce dressing changes.", source: "nice-cg179", locator: "Recommendations 1.1.2 to 1.1.13, 1.1.15, 1.1.18, 1.4.1, 1.4.3 to 1.4.5, 1.4.7, 1.4.9, 1.4.13, 1.4.15, 1.4.16, 1.4.18, 1.4.20 to 1.4.22, 1.4.24, 1.4.25", review: "unreviewed" },
     { id: "SKP-ULC-020", text: "Ulcer and limb assessment with ABPI before compression (around 0.8 or above usually allows compression, below about 0.5 suggests severe ischaemia, above about 1.3 unreliable from calcification); toe pressures; bloods and swab only if infected; arterial and venous duplex and angiography; radiograph or MRI for osteomyelitis; biopsy of atypical ulcers; sepsis management; urgent multidisciplinary diabetic foot referral; compression, elevation and venous reflux treatment for venous ulcers; offloading for neuropathic ulcers; pressure relief for pressure ulcers; revascularisation, smoking cessation, antiplatelet and statin for arterial ulcers; urgent vascular referral for rest pain or tissue loss. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
