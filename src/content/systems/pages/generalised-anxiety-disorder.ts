@@ -178,18 +178,18 @@ export const generalisedAnxietyDisorder: TopicPage = {
   management: {
     immediate: [
       { action: "Assess risk of self-harm and suicide, particularly with comorbid depression; agree a safety plan if needed", claims: ["PSY-GAD-020"] },
-      { action: "Explain the diagnosis; advise on sleep, exercise and cutting down caffeine and alcohol; active monitoring", claims: ["PSY-GAD-020"] },
+      { action: "Explain the diagnosis; advise on sleep, exercise and cutting down caffeine and alcohol; active monitoring", claims: ["PSY-GAD-001"] },
     ],
     firstLine: [
-      { action: "Low-intensity psychological interventions through NHS talking therapies: guided or non-facilitated self-help, or psychoeducational groups", claims: ["PSY-GAD-020"] },
-      { action: "If marked impairment or no improvement: high-intensity CBT or applied relaxation, or an SSRI (sertraline is usually first), by informed choice", claims: ["PSY-GAD-020"] },
+      { action: "Low-intensity psychological interventions through NHS talking therapies: guided or non-facilitated self-help, or psychoeducational groups", claims: ["PSY-GAD-001"] },
+      { action: "If marked impairment or no improvement: high-intensity CBT or applied relaxation, or an SSRI (consider sertraline first), by informed choice. CBT or applied relaxation: usually 12 to 15 weekly 1-hour sessions", claims: ["PSY-GAD-001"] },
     ],
     definitive: [
-      { action: "If the first SSRI is ineffective: another SSRI or a serotonin-noradrenaline reuptake inhibitor (SNRI); pregabalin if neither class is tolerated, with attention to its dependence potential", claims: ["PSY-GAD-020"] },
-      { action: "Warn about early side effects including a transient rise in anxiety; review early and regularly, especially in younger adults; continue an effective medicine for many months before a slow taper", claims: ["PSY-GAD-020"] },
+      { action: "If the first SSRI is ineffective: another SSRI or a serotonin-noradrenaline reuptake inhibitor (SNRI); pregabalin if neither class is tolerated, with attention to its dependence potential", claims: ["PSY-GAD-001"] },
+      { action: "Warn about early side effects including a transient rise in anxiety; under 30s: see within 1 week and check suicidal thinking weekly for the first month; review every 2 to 4 weeks for 3 months; continue an effective medicine for at least a year", claims: ["PSY-GAD-001"] },
     ],
     escalation: [
-      { action: "Refer to specialist mental health services for severe impairment, self-neglect, significant risk, complex comorbidity or failure of the steps above. Benzodiazepines only as a short course in a crisis", claims: ["PSY-GAD-020"] },
+      { action: "Refer to specialist mental health services for severe impairment, self-neglect, significant risk, complex comorbidity or failure of the steps above. Benzodiazepines only as a short-term measure in a crisis; no antipsychotics for GAD in primary care", claims: ["PSY-GAD-001"] },
     ],
   },
   reasoning: [
@@ -298,9 +298,10 @@ export const generalisedAnxietyDisorder: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cg113, S.ukGuidance, S.textbook],
   claims: [
     { id: "PSY-GAD-010", text: "Diagnostic features of generalised anxiety disorder including the 6-month duration, risk factors, cognitive models of worry, proposed threat-circuit and neurotransmitter mechanisms, the GAD-7 and its cut-offs, physical mimics, maintaining factors, comorbidity with depression and theories of the function of worry. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "PSY-GAD-020", text: "Assessment with history, GAD-7 and thyroid function; stepped care from education and low-intensity interventions to CBT or applied relaxation or an SSRI with sertraline first; then another SSRI or an SNRI, then pregabalin; early review after starting medicines; avoidance of long-term benzodiazepines and of antipsychotics in primary care; indications for specialist referral. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "PSY-GAD-001", text: "CG113 GAD stepped care: step 1 identify, assess (distress and function, not only symptom count), educate and actively monitor; treat the more severe comorbid disorder first and harmful substance use first. Step 2 low-intensity CBT-based self-help or psychoeducational groups. Step 3 marked impairment or no response: high-intensity CBT or applied relaxation (12 to 15 weekly sessions) or drug treatment; SSRI (consider sertraline first), then another SSRI or an SNRI, pregabalin if SSRIs and SNRIs are not tolerated; no benzodiazepines except short term in crisis; no antipsychotics in primary care. Under 30s: review within 1 week and weekly for a month. Review every 2 to 4 weeks for 3 months; continue an effective drug for at least a year. Step 4 specialist care for severe impairment with risk, self-neglect, complex comorbidity or poor response.", source: "nice-cg113", locator: "Recommendations 1.2.1, 1.2.6 to 1.2.10, 1.2.12, 1.2.17 to 1.2.20, 1.2.23 to 1.2.27, 1.2.30, 1.2.32, 1.2.33, 1.2.37", review: "unreviewed" },
+    { id: "PSY-GAD-020", text: "Thyroid function and other tests to exclude physical causes; caffeine, alcohol and medicine review; sleep and exercise advice. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

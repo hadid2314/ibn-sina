@@ -140,7 +140,7 @@ export const selfHarm: TopicPage = {
       { test: "Tests guided by the type of harm and, for self-poisoning, by the national poisons information service (TOXBASE)", shows: "Detects physical effects that need specific treatment or observation.", node: "physical", claims: ["PSY-SH-020"] },
     ],
     confirmatory: [
-      { test: "Psychosocial assessment by a mental health professional after every episode", shows: "The person's needs, the events and meaning of the act, mental disorder, alcohol and drug use, social circumstances, safeguarding, strengths and current thoughts of suicide. It is itself a therapeutic contact.", node: "thoughts", claims: ["PSY-SH-020"] },
+      { test: "Psychosocial assessment by a mental health professional after every episode", shows: "The person's needs, the events and meaning of the act, mental disorder, alcohol and drug use, social circumstances, safeguarding, strengths and current thoughts of suicide. It is itself a therapeutic contact.", node: "thoughts", claims: ["PSY-SH-001"] },
     ],
     definitive: [
       { test: "Assessment of mental capacity when treatment is refused, and of safeguarding concerns", shows: "Whether the person can make this decision now, and whether a child or adult at risk needs protection.", node: "perpetuating", claims: ["PSY-SH-020"] },
@@ -152,16 +152,16 @@ export const selfHarm: TopicPage = {
       { action: "Respond with compassion and without judgement; ask directly about suicidal thoughts; keep the person safe while they wait", claims: ["PSY-SH-020"] },
     ],
     firstLine: [
-      { action: "Psychosocial assessment before discharge, with family or carers involved if the person agrees", claims: ["PSY-SH-020"] },
-      { action: "Agree a written safety plan: warning signs, coping strategies, people and services to contact, and making the home safer", claims: ["PSY-SH-020"] },
-      { action: "Arrange prompt follow-up after discharge and share the plan with the GP", claims: ["PSY-SH-020"] },
+      { action: "Psychosocial assessment at the earliest opportunity, alongside physical treatment and not delayed by alcohol levels, with family or carers involved if the person agrees", claims: ["PSY-SH-001"] },
+      { action: "Consider a safety plan, held by the person: warning signs, coping strategies, people and services to contact, and making the home safer", claims: ["PSY-SH-001"] },
+      { action: "Initial aftercare within 48 hours if safety concerns continue and share the plan with the GP", claims: ["PSY-SH-001"] },
     ],
     definitive: [
-      { action: "Offer a structured psychological intervention designed for self-harm (CBT based; dialectical behaviour therapy for adolescents with marked emotional dysregulation) and treat any underlying mental disorder or substance misuse", detail: "Medicines are not offered as a specific treatment to reduce self-harm; prescribe with safety in mind.", claims: ["PSY-SH-020"] },
+      { action: "Offer a structured psychological intervention designed for self-harm (CBT-informed, typically 4 to 10 sessions; dialectical behaviour therapy for adolescents with marked emotional dysregulation) and treat any underlying mental disorder or substance misuse", detail: "Medicines are not offered as a specific treatment to reduce self-harm; prescribe with safety in mind.", claims: ["PSY-SH-001"] },
     ],
     escalation: [
       { action: "High immediate risk or severe mental disorder: crisis team or admission; if the person refuses and lacks capacity, act in their best interests under the Mental Capacity Act; consider a Mental Health Act assessment where a mental disorder and serious risk are present", claims: ["PSY-SH-020"] },
-      { action: "Children and young people: assessment by child and adolescent mental health services, usually with admission to a paediatric ward, and follow safeguarding procedures", claims: ["PSY-SH-020"] },
+      { action: "Children and young people: assessment by child and adolescent mental health services, with admission considered when there are safety concerns (16 and 17 year olds on a ward suited to young people), and follow safeguarding procedures", claims: ["PSY-SH-001","PSY-SH-020"] },
     ],
   },
   reasoning: [
@@ -271,9 +271,10 @@ export const selfHarm: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng225, S.ukGuidance, S.textbook],
   claims: [
     { id: "PSY-SH-010", text: "Definition and epidemiology of self-harm, predisposing and precipitating factors, the functions of self-harm and how it is maintained, its relationship to later suicide, the poor relationship between physical severity and intent, and the limits of suicide prediction from risk scales. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "PSY-SH-020", text: "Physical treatment to the usual standard with poisons information advice, psychosocial assessment after every episode, not using risk scales to predict suicide or allocate care, safety planning, prompt follow-up and communication with the GP, structured psychological interventions including CBT-based therapy and dialectical behaviour therapy for adolescents, no medicines as specific treatment, capacity and safeguarding assessment, use of the Mental Capacity Act and Mental Health Act, and care of children and young people. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "PSY-SH-001", text: "NG225: a mental health professional should do a psychosocial assessment at the earliest opportunity after self-harm, alongside physical treatment and not delayed by it or by breath or blood alcohol levels; assess safety before someone leaves early. Do not use risk assessment tools, scales or low, medium or high stratification to predict suicide or repetition or to decide treatment or discharge; do a risk formulation instead. In the emergency department establish severity of injury, distress and immediate safety, and offer referral to liaison psychiatry (crisis services for under-18s). Consider general hospital admission for safety concerns; 16 and 17 year olds on a ward suited to young people. Initial aftercare within 48 hours if safety concerns persist. Offer a CBT-informed psychological intervention for adults (typically 4 to 10 sessions); consider DBT-A for young people with frequent self-harm and emotional dysregulation. Consider a safety plan held by the person. Do not offer drug treatment specifically to reduce self-harm. In primary care consider referral and give regular GP review and a medicines review.", source: "nice-ng225", locator: "Recommendations 1.5.1 to 1.5.15, 1.6.1 to 1.6.6, 1.7.1 to 1.7.18, 1.9.1 to 1.9.6, 1.10.2, 1.11.3 to 1.11.10", review: "unreviewed" },
+    { id: "PSY-SH-020", text: "Poisons information (TOXBASE) and treatment of physical harm; mental capacity and Mental Health Act decisions. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

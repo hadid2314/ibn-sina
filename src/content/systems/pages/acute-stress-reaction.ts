@@ -183,15 +183,15 @@ export const acuteStressReaction: TopicPage = {
     ],
     firstLine: [
       { action: "Explain that the reaction is common and usually settles; advise on sleep, routine, avoiding alcohol and drugs, and where to seek help", claims: ["PSY-ASR-020"] },
-      { action: "Active monitoring with a planned review rather than immediate formal treatment for mild symptoms", claims: ["PSY-ASR-020"] },
+      { action: "Active monitoring with a planned review rather than immediate formal treatment for mild symptoms", claims: ["PSY-ASR-001"] },
     ],
     definitive: [
-      { action: "Do not offer single-session psychological debriefing; do not use benzodiazepines routinely", claims: ["PSY-ASR-020"] },
-      { action: "For severe or persistent symptoms in the first month, refer for trauma-focused cognitive behavioural therapy", claims: ["PSY-ASR-020"] },
+      { action: "Do not offer single-session psychological debriefing; do not offer drugs, including benzodiazepines, to prevent PTSD", claims: ["PSY-ASR-001"] },
+      { action: "Acute stress disorder or clinically important PTSD symptoms within the first month: offer individual trauma-focused CBT", claims: ["PSY-ASR-001"] },
     ],
     escalation: [
       { action: "Urgent mental health assessment for suicidal thoughts, severe dissociation, inability to care for self or dependants, or psychotic features", claims: ["PSY-ASR-020"] },
-      { action: "Symptoms beyond about a month: assess and treat as PTSD", claims: ["PSY-ASR-020"] },
+      { action: "Symptoms beyond about a month: assess and treat as PTSD", claims: ["PSY-ASR-001"] },
     ],
   },
   reasoning: [
@@ -301,9 +301,10 @@ export const acuteStressReaction: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng116, S.ukGuidance, S.textbook],
   claims: [
     { id: "PSY-ASR-010", text: "Threat detection by the amygdala, sympathetic and HPA axis activation, dissociation, the clinical features and time course of acute stress reactions, predisposing and perpetuating factors, differences between ICD-11 and DSM-5 classification, and the relationship to PTSD. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "PSY-ASR-020", text: "Exclude physical causes; assess risk and safeguarding; offer support, information and active monitoring; avoid single-session debriefing and routine benzodiazepines; trauma-focused cognitive behavioural therapy for severe or persistent symptoms; assess for PTSD if symptoms last beyond about a month. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "PSY-ASR-001", text: "NG116: do not offer psychologically-focused debriefing; consider active monitoring for subthreshold symptoms within 1 month with follow-up within 1 month. Adults with acute stress disorder or PTSD symptoms within 1 month, or PTSD after 1 month: offer individual trauma-focused CBT (8 to 12 sessions). Offer EMDR more than 3 months after non-combat trauma (consider at 1 to 3 months if preferred). Consider supported computerised trauma-focused CBT if not severe and no risk. No drugs, including benzodiazepines, to prevent PTSD. Consider venlafaxine or an SSRI such as sertraline if the adult prefers drug treatment, with regular review; consider an antipsychotic such as risperidone, started by a specialist, for disabling symptoms not responding to other treatment. Children: trauma-focused CBT (offer at 7 to 17 years after 3 months); no drug treatment under 18. Do not exclude people because of drug or alcohol misuse.", source: "nice-ng116", locator: "Recommendations 1.6.4 to 1.6.26, 1.7.2", review: "unreviewed" },
+    { id: "PSY-ASR-020", text: "Immediate physical assessment and support; safeguarding; sleep and alcohol advice; urgent mental health assessment criteria. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

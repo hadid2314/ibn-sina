@@ -180,18 +180,18 @@ export const postTraumaticStressDisorder: TopicPage = {
   management: {
     immediate: [
       { action: "Ensure safety: assess suicide risk, agree a safety plan, and address ongoing danger and safeguarding before trauma work begins", claims: ["PSY-PTS-020"] },
-      { action: "Within the first month with mild symptoms: active monitoring with planned follow-up, practical and social support; do not offer single-session psychological debriefing", claims: ["PSY-PTS-020"] },
+      { action: "Within the first month with mild symptoms: active monitoring with planned follow-up, practical and social support; do not offer single-session psychological debriefing", claims: ["PSY-PTS-001"] },
     ],
     firstLine: [
-      { action: "Trauma-focused CBT (including cognitive processing therapy and prolonged exposure) or EMDR, delivered by trained therapists", claims: ["PSY-PTS-020"] },
+      { action: "Individual trauma-focused CBT (for example cognitive processing therapy or cognitive therapy for PTSD; usually 8 to 12 sessions), or EMDR more than 3 months after non-combat trauma; no drug treatment under 18", claims: ["PSY-PTS-001"] },
       { action: "Explain symptoms to the person and family; advise on sleep and on avoiding alcohol as a means of coping", claims: ["PSY-PTS-020"] },
     ],
     definitive: [
-      { action: "If the person prefers medication or therapy is not possible: venlafaxine or an SSRI such as sertraline, with regular review", claims: ["PSY-PTS-020"] },
-      { action: "Treat comorbid depression and substance misuse alongside; do not use benzodiazepines", claims: ["PSY-PTS-020"] },
+      { action: "If the person prefers medication or therapy is not possible: venlafaxine or an SSRI such as sertraline, with regular review", claims: ["PSY-PTS-001"] },
+      { action: "Treat comorbid depression and substance misuse alongside; do not use drugs, including benzodiazepines, to prevent PTSD; do not exclude people from treatment because of substance misuse", claims: ["PSY-PTS-001"] },
     ],
     escalation: [
-      { action: "Refer to specialist trauma services for complex PTSD, severe dissociation, high risk or no response; an antipsychotic such as risperidone may be added by a specialist for disabling symptoms", claims: ["PSY-PTS-020"] },
+      { action: "Refer to specialist trauma services for complex PTSD, severe dissociation, high risk or no response; an antipsychotic such as risperidone may be added by a specialist for disabling symptoms", claims: ["PSY-PTS-001","PSY-PTS-020"] },
     ],
   },
   reasoning: [
@@ -300,9 +300,10 @@ export const postTraumaticStressDisorder: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng116, S.ukGuidance, S.textbook],
   claims: [
     { id: "PSY-PTS-010", text: "Definition of a traumatic event, symptom groups and the one-month duration for PTSD, the ICD-11 description of complex PTSD, risk and protective factors, the cognitive model of trauma memory, reported neurobiological findings, maintaining role of avoidance, comorbidity and suicide risk, distinction from acute stress reaction, and proposed mechanisms of EMDR. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "PSY-PTS-020", text: "Sensitive enquiry and screening; risk, safety and safeguarding assessment; active monitoring for mild symptoms in the first month and no single-session debriefing; trauma-focused CBT or EMDR first line; venlafaxine or an SSRI as the drug alternative; no benzodiazepines; specialist referral for complex PTSD and specialist use of an antipsychotic. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "PSY-PTS-001", text: "NG116: do not offer psychologically-focused debriefing; consider active monitoring for subthreshold symptoms within 1 month with follow-up within 1 month. Adults with acute stress disorder or PTSD symptoms within 1 month, or PTSD after 1 month: offer individual trauma-focused CBT (8 to 12 sessions). Offer EMDR more than 3 months after non-combat trauma (consider at 1 to 3 months if preferred). Consider supported computerised trauma-focused CBT if not severe and no risk. No drugs, including benzodiazepines, to prevent PTSD. Consider venlafaxine or an SSRI such as sertraline if the adult prefers drug treatment, with regular review; consider an antipsychotic such as risperidone, started by a specialist, for disabling symptoms not responding to other treatment. Children: trauma-focused CBT (offer at 7 to 17 years after 3 months); no drug treatment under 18. Do not exclude people because of drug or alcohol misuse.", source: "nice-ng116", locator: "Recommendations 1.6.4 to 1.6.26, 1.7.2", review: "unreviewed" },
+    { id: "PSY-PTS-020", text: "Risk and safeguarding assessment; head injury overlap; sleep and alcohol advice; complex PTSD service pathways. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

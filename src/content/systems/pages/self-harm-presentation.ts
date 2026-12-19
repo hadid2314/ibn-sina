@@ -191,11 +191,11 @@ export const selfHarmPresentation: TopicPage = {
       { test: "Bloods and toxicology as indicated", shows: "Medical harm and the need for antidotes or admission.", node: "tests", claims: ["PSP-SHP-020"] },
     ],
     confirmatory: [
-      { test: "Comprehensive psychosocial assessment by liaison psychiatry (or child and adolescent services for under-18s)", shows: "The person's needs, the function and intent of the self-harm, mental illness, social circumstances, risks, protective factors and safeguarding.", node: "hopeless", claims: ["PSP-SHP-020"] },
+      { test: "Comprehensive psychosocial assessment by liaison psychiatry (or child and adolescent services for under-18s)", shows: "The person's needs, the function and intent of the self-harm, mental illness, social circumstances, risks, protective factors and safeguarding.", node: "hopeless", claims: ["PSP-SHP-001"] },
       { test: "Collateral history from family, carers, GP or existing services, with consent where possible", shows: "Context, past episodes and support available.", node: "social", claims: ["PSP-SHP-020"] },
     ],
     definitive: [
-      { test: "Shared formulation of needs and risks (not a risk score)", shows: "A plan tailored to the person; risk scales are not used to predict suicide or decide care.", node: "suicide", claims: ["PSP-SHP-020"] },
+      { test: "Shared formulation of needs and risks (not a risk score)", shows: "A plan tailored to the person; risk scales are not used to predict suicide or decide care.", node: "suicide", claims: ["PSP-SHP-001"] },
     ],
   },
   management: {
@@ -204,12 +204,12 @@ export const selfHarmPresentation: TopicPage = {
       { action: "If the person wants to leave before assessment and there is concern for their safety: senior review and act within the law (mental capacity or mental health legislation as appropriate)", claims: ["PSP-SHP-020"] },
     ],
     firstLine: [
-      { action: "Psychosocial assessment for everyone presenting after self-harm, with a collaboratively written safety plan (warning signs, coping strategies, people and services to contact, reducing access to means in general terms)", claims: ["PSP-SHP-020"] },
+      { action: "Psychosocial assessment for everyone presenting after self-harm, with a collaboratively written safety plan (warning signs, coping strategies, people and services to contact, reducing access to means in general terms)", claims: ["PSP-SHP-001"] },
       { action: "Under-18s: involve child and adolescent mental health services, consider safeguarding, involve parents or carers as appropriate", claims: ["PSP-SHP-020"] },
     ],
     definitive: [
-      { action: "Psychological intervention specific to self-harm (for example cognitive behavioural approaches), treatment of underlying mental illness and substance misuse, and help with social problems", claims: ["PSP-SHP-020"] },
-      { action: "Prompt follow-up after discharge, with communication to the GP; for people at risk of overdose, review the quantity of medicines prescribed", claims: ["PSP-SHP-020"] },
+      { action: "Psychological intervention specific to self-harm (CBT-informed, typically 4 to 10 sessions; no medicines specifically to reduce self-harm), treatment of underlying mental illness and substance misuse, and help with social problems", claims: ["PSP-SHP-001","PSP-SHP-020"] },
+      { action: "Initial aftercare within 48 hours if safety concerns continue, with communication to the GP; for people at risk of overdose, review the quantity of medicines prescribed", claims: ["PSP-SHP-001"] },
     ],
     escalation: [
       { action: "High intent or ongoing suicidal plans, psychosis or inability to keep safe: crisis team or admission, Mental Health Act assessment if needed; safeguarding referral for children, dependants or adults at risk", claims: ["PSP-SHP-020"] },
@@ -322,9 +322,10 @@ export const selfHarmPresentation: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng225, S.ukGuidance, S.textbook],
   claims: [
     { id: "PSP-SHP-010", text: "Biopsychosocial model of self-harm; emotional regulation and reinforcement; mental illness, alcohol and substance use; adversity, defeat and entrapment; suicidal intent and its indicators; repetition and raised suicide risk, especially soon after discharge and in older men; the motivational-volitional model; poor predictive value of risk scales. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "PSP-SHP-020", text: "ABCDE and treatment of physical harm with toxicology advice; capacity assessment if treatment is refused; initial emergency department assessment of intent and immediate safety; bloods, toxicology and alcohol testing; psychosocial assessment by liaison psychiatry for everyone, with child and adolescent services for under-18s; collateral history; needs-based formulation rather than risk scales; safety planning including reducing access to means in general terms; self-harm-specific psychological intervention; treatment of mental illness and substance misuse; prompt follow-up and GP communication; limiting prescribed medicine quantities; acting within mental capacity or mental health law if the person tries to leave; crisis team, admission, Mental Health Act and safeguarding referral. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "PSP-SHP-001", text: "NG225: a mental health professional should do a psychosocial assessment at the earliest opportunity after self-harm, alongside physical treatment and not delayed by it or by breath or blood alcohol levels; assess safety before someone leaves early. Do not use risk assessment tools, scales or low, medium or high stratification to predict suicide or repetition or to decide treatment or discharge; do a risk formulation instead. In the emergency department establish severity of injury, distress and immediate safety, and offer referral to liaison psychiatry (crisis services for under-18s). Consider general hospital admission for safety concerns; 16 and 17 year olds on a ward suited to young people. Initial aftercare within 48 hours if safety concerns persist. Offer a CBT-informed psychological intervention for adults (typically 4 to 10 sessions); consider DBT-A for young people with frequent self-harm and emotional dysregulation. Consider a safety plan held by the person. Do not offer drug treatment specifically to reduce self-harm. In primary care consider referral and give regular GP review and a medicines review.", source: "nice-ng225", locator: "Recommendations 1.5.1 to 1.5.15, 1.6.1 to 1.6.6, 1.7.1 to 1.7.18, 1.9.1 to 1.9.6, 1.10.2, 1.11.3 to 1.11.10", review: "unreviewed" },
+    { id: "PSP-SHP-020", text: "ABCDE and toxicology advice; capacity assessment; leaving before assessment and the law; collateral history. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

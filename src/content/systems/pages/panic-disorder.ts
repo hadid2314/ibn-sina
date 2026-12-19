@@ -177,19 +177,19 @@ export const panicDisorder: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "During an attack: exclude a medical emergency, stay calm, explain what is happening and coach slow, gentle breathing; rebreathing into a paper bag is not advised", claims: ["PSY-PAN-020"] },
+      { action: "During an attack: exclude a medical emergency, stay calm, explain what is happening and coach slow, gentle breathing; rebreathing into a paper bag is not advised", claims: ["PSY-PAN-001","PSY-PAN-020"] },
       { action: "Ask about low mood and thoughts of self-harm", claims: ["PSY-PAN-020"] },
     ],
     firstLine: [
-      { action: "Explain the panic cycle; offer self-help based on CBT principles and advice on caffeine, alcohol and exercise", claims: ["PSY-PAN-020"] },
-      { action: "Offer CBT or an SSRI by informed choice", claims: ["PSY-PAN-020"] },
+      { action: "Explain the panic cycle; offer self-help based on CBT principles and advice on caffeine, alcohol and exercise", claims: ["PSY-PAN-001"] },
+      { action: "Moderate to severe: CBT (7 to 14 hours in total, completed within 4 months) or an SSRI licensed for panic disorder; antidepressants are the only drugs for longer-term treatment", claims: ["PSY-PAN-001"] },
     ],
     definitive: [
-      { action: "If an SSRI is unsuitable or there is no improvement after an adequate trial (about 12 weeks): consider imipramine or clomipramine", claims: ["PSY-PAN-020"] },
-      { action: "Do not use benzodiazepines, sedating antihistamines or antipsychotics for panic disorder", claims: ["PSY-PAN-020"] },
+      { action: "If an SSRI is unsuitable or there is no improvement after an adequate trial (about 12 weeks): consider imipramine or clomipramine", claims: ["PSY-PAN-001"] },
+      { action: "Do not use benzodiazepines, sedating antihistamines or antipsychotics for panic disorder", claims: ["PSY-PAN-001"] },
     ],
     escalation: [
-      { action: "Refer to specialist mental health services if two interventions have not helped, or for severe agoraphobia, marked comorbidity or significant risk", claims: ["PSY-PAN-020"] },
+      { action: "Refer to specialist mental health services if two interventions have not helped, or for severe agoraphobia, marked comorbidity or significant risk", claims: ["PSY-PAN-001","PSY-PAN-020"] },
     ],
   },
   reasoning: [
@@ -299,9 +299,10 @@ export const panicDisorder: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cg113, S.ukGuidance, S.textbook],
   claims: [
     { id: "PSY-PAN-010", text: "Features and time course of a panic attack, criteria for panic disorder including a month of concern or behaviour change, risk factors, the cognitive and suffocation-alarm models, physiology of hyperventilation and ionised calcium, physical differential diagnoses, maintaining factors and complications including agoraphobia. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "PSY-PAN-020", text: "Initial assessment with ECG, glucose and thyroid function and restraint in further testing; acute handling of an attack without paper-bag rebreathing; CBT or an SSRI first line; imipramine or clomipramine if an SSRI is unsuitable or ineffective after about 12 weeks; avoidance of benzodiazepines, sedating antihistamines and antipsychotics; criteria for specialist referral. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "PSY-PAN-001", text: "CG113 panic disorder: in A&E, ask about current treatment, do the minimum investigations to exclude physical causes, usually do not admit, and refer to primary care. Mild to moderate: individual self-help (facilitated or not) and support groups. Moderate to severe: CBT (7 to 14 hours total, weekly, within 4 months) or an antidepressant; offer an SSRI licensed for panic disorder; if unsuitable or no improvement after 12 weeks, consider imipramine or clomipramine. Do not prescribe benzodiazepines, sedating antihistamines or antipsychotics. Review medication beyond 12 weeks every 8 to 12 weeks; taper antidepressants gradually.", source: "nice-cg113", locator: "Recommendations 1.3.6, 1.3.9, 1.3.10, 1.3.12, 1.3.15, 1.3.16, 1.3.20, 1.3.21, 1.3.25, 1.3.26, 1.3.28, 1.3.30, 1.3.43", review: "unreviewed" },
+    { id: "PSY-PAN-020", text: "Physical tests to exclude mimics; breathing advice during an attack (paper bag); referral criteria to specialist care; risk assessment. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
