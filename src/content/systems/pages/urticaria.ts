@@ -165,7 +165,7 @@ export const urticaria: TopicPage = {
         node: "weal",
         claims: ["SK-URT-010", "SK-URT-020"],
       },
-      { test: "No routine tests in acute urticaria or in mild chronic urticaria that responds to antihistamine", shows: "Tests rarely change management and can mislead.", node: "tests", claims: ["SK-URT-020"] },
+      { test: "No routine tests in acute urticaria or in mild chronic urticaria that responds to antihistamine", shows: "Tests rarely change management and can mislead.", node: "tests", claims: ["SK-URT-001"] },
     ],
     confirmatory: [
       { test: "Chronic urticaria that is severe or not responding: full blood count, an inflammatory marker, thyroid function and thyroid autoantibodies", shows: "Associated autoimmune disease, infection or inflammation.", node: "tests", claims: ["SK-URT-020"] },
@@ -183,19 +183,19 @@ export const urticaria: TopicPage = {
       { action: "Stop a suspected causative drug; stop an ACE inhibitor in anyone with angio-oedema", claims: ["SK-URT-020"] },
     ],
     firstLine: [
-      { action: "Regular non-sedating H1 antihistamine (for example cetirizine, loratadine or fexofenadine), taken daily rather than as needed while symptoms continue", claims: ["SK-URT-020"] },
+      { action: "Regular non-sedating H1 antihistamine (for example cetirizine, loratadine or fexofenadine), taken daily for up to 6 weeks, then for 3 to 6 months if symptoms are likely to persist or recur", claims: ["SK-URT-001"] },
       { action: "Identify and avoid triggers and aggravators: NSAIDs, opioids, alcohol, overheating, tight clothing, and the specific stimulus in inducible urticaria", claims: ["SK-URT-020"] },
       { action: "Explain that acute urticaria usually settles within days to weeks, that chronic urticaria is not usually an allergy and tends to remit with time, and when to call 999", claims: ["SK-URT-020"] },
     ],
     definitive: [
-      { action: "If not controlled: increase the dose of the non-sedating antihistamine (up to four times the standard dose is widely used, outside the licence) before adding other drugs", claims: ["SK-URT-020"] },
-      { action: "Severe acute urticaria or a flare: a short course of oral prednisolone; avoid long-term corticosteroids", claims: ["SK-URT-020"] },
-      { action: "A sedating antihistamine at night or montelukast may be added on clinical judgement", claims: ["SK-URT-020"] },
+      { action: "If not controlled: increase the dose of the non-sedating antihistamine (up to four times the standard dose is widely used, outside the licence) before adding other drugs", claims: ["SK-URT-001"] },
+      { action: "Severe acute urticaria or a flare: a short course (up to 7 days) of oral corticosteroid alongside the antihistamine; avoid long-term corticosteroids", claims: ["SK-URT-001", "SK-URT-020"] },
+      { action: "A sedating antihistamine at night or montelukast may be added on clinical judgement", claims: ["SK-URT-001", "SK-URT-020"] },
     ],
     escalation: [
-      { action: "Refer to dermatology or immunology if chronic urticaria is not controlled on optimised antihistamine: omalizumab, then ciclosporin, are specialist options", claims: ["SK-URT-020"] },
+      { action: "Refer to dermatology or immunology if chronic urticaria is not controlled on optimised antihistamine: omalizumab, then ciclosporin, are specialist options", claims: ["SK-URT-001", "SK-URT-020"] },
       { action: "Refer to allergy services after anaphylaxis or when a specific allergen is suspected; consider an adrenaline auto-injector with training", claims: ["SK-URT-020"] },
-      { action: "Suspected C1 inhibitor deficiency or urticarial vasculitis: specialist referral; acute hereditary angio-oedema attacks are treated with C1 inhibitor concentrate or icatibant", claims: ["SK-URT-020"] },
+      { action: "Suspected C1 inhibitor deficiency or urticarial vasculitis: specialist referral; acute hereditary angio-oedema attacks are treated with C1 inhibitor concentrate or icatibant", claims: ["SK-URT-001", "SK-URT-020"] },
     ],
   },
   reasoning: [
@@ -304,9 +304,10 @@ export const urticaria: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksUrticaria, S.ukGuidance, S.textbook],
   claims: [
     { id: "SK-URT-010", text: "Mast cell activation by IgE-mediated, autoimmune and direct routes; histamine effects on venules and sensory nerves; definitions of weal and angio-oedema; acute (under six weeks) versus chronic (six weeks or more), spontaneous versus inducible; pharmacological aggravation by NSAIDs; bradykinin-mediated angio-oedema with ACE inhibitors and C1 inhibitor deficiency; urticarial vasculitis; anaphylaxis; autoimmune mechanisms in chronic spontaneous urticaria. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "SK-URT-020", text: "Clinical diagnosis with no routine tests in acute urticaria and limited tests in chronic urticaria; allergy testing only when the history indicates; regular non-sedating H1 antihistamine with dose increase (up to fourfold, off-licence) before add-on treatment; short courses of oral corticosteroid for severe episodes; referral for omalizumab or ciclosporin; intramuscular adrenaline 500 micrograms for adult anaphylaxis, repeated after 5 minutes; stopping ACE inhibitors in angio-oedema; C4 and C1 inhibitor testing and specialist treatment of hereditary angio-oedema; biopsy for suspected urticarial vasculitis. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "SK-URT-001", text: "Acute urticaria lasts under 6 weeks; chronic urticaria persists for 6 weeks or longer on a nearly daily basis (spontaneous, autoimmune or inducible). Investigations are not usually required. Acute urticaria is likely to be self-limiting. Offer a daily non-sedating antihistamine for up to 6 weeks, plus a short course (up to 7 days) of oral corticosteroid for severe symptoms; continue daily for 3 to 6 months if persistent or recurrent. If inadequate response: increase the antihistamine up to four times the licensed dose (off-label), switch antihistamine, add calamine or a sedating antihistamine at night, or refer to dermatology or immunology. Also refer suspected urticarial vasculitis (painful, persistent), food or latex allergy, or hard-to-manage inducible urticaria such as solar or cold; refer to a clinical psychologist when quality of life is badly affected.", source: "nice-cks-urticaria", locator: "CKS Urticaria: Summary", review: "unreviewed" },
+    { id: "SK-URT-020", text: "Anaphylaxis management; stopping causative drugs and ACE inhibitors in angio-oedema; trigger avoidance; tests in chronic urticaria (full blood count, inflammatory marker, thyroid function and autoantibodies); targeted IgE or skin-prick testing; provocation tests; biopsy; C4 and C1 inhibitor testing; omalizumab and ciclosporin; allergy referral and adrenaline auto-injector; hereditary angio-oedema treatment. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

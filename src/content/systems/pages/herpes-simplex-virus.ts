@@ -177,10 +177,10 @@ export const herpesSimplexVirus: TopicPage = {
         node: "vesicles",
         claims: ["INF-HSV-020"],
       },
-      { test: "Viral swab from the base of a lesion for HSV PCR", shows: "Confirms HSV and its type. A negative swab from an old, crusted lesion does not exclude it.", node: "pcr", claims: ["INF-HSV-020"] },
+      { test: "Viral swab from the base of a lesion for HSV PCR", shows: "Confirms HSV and its type. A negative swab from an old, crusted lesion does not exclude it.", node: "pcr", claims: ["INF-HSV-001", "INF-HSV-020"] },
     ],
     confirmatory: [
-      { test: "Full sexual health screen in genital herpes (chlamydia, gonorrhoea, syphilis, HIV)", shows: "Other infections may coexist, and syphilis is the key alternative cause of a genital ulcer.", node: "contact", claims: ["INF-HSV-020"] },
+      { test: "Full sexual health screen in genital herpes (chlamydia, gonorrhoea, syphilis, HIV)", shows: "Other infections may coexist, and syphilis is the key alternative cause of a genital ulcer.", node: "contact", claims: ["INF-HSV-001", "INF-HSV-020"] },
       { test: "Fluorescein staining and slit-lamp examination for a painful red eye", shows: "A branching dendritic epithelial ulcer.", node: "encephalitis", claims: ["INF-HSV-020"] },
     ],
     definitive: [
@@ -194,17 +194,17 @@ export const herpesSimplexVirus: TopicPage = {
       { action: "Eczema herpeticum: same-day hospital assessment and systemic aciclovir", claims: ["INF-HSV-020"] },
     ],
     firstLine: [
-      { action: "First-episode genital herpes: oral aciclovir started as early as possible (ideally within 5 days of onset or while new lesions are still forming), without waiting for the swab result", claims: ["INF-HSV-020"] },
-      { action: "Symptom relief: simple analgesia, saline bathing, topical local anaesthetic, passing urine in a warm bath; watch for urinary retention", claims: ["INF-HSV-020"] },
+      { action: "First-episode genital herpes: oral aciclovir started as early as possible (ideally within 5 days of onset or while new lesions are still forming), without waiting for the swab result", claims: ["INF-HSV-001", "INF-HSV-020"] },
+      { action: "Symptom relief: simple analgesia, saline bathing, topical local anaesthetic, passing urine in a warm bath; watch for urinary retention", claims: ["INF-HSV-001", "INF-HSV-020"] },
       { action: "Cold sores: reassurance; most settle untreated. Children with gingivostomatitis need fluids and analgesia, and admission if they cannot drink", claims: ["INF-HSV-020"] },
     ],
     definitive: [
-      { action: "Recurrent genital herpes: supportive care alone, short episodic courses started at the prodrome, or daily suppressive aciclovir for frequent or distressing recurrences", claims: ["INF-HSV-020"] },
-      { action: "Counselling: the natural history, asymptomatic shedding, avoiding sex during episodes, condoms and telling partners", claims: ["INF-HSV-020"] },
+      { action: "Recurrent genital herpes: supportive care alone, short episodic courses started at the prodrome, or daily suppressive aciclovir for frequent or distressing recurrences", claims: ["INF-HSV-001", "INF-HSV-020"] },
+      { action: "Counselling: the natural history, asymptomatic shedding, avoiding sex during episodes, condoms and telling partners", claims: ["INF-HSV-001", "INF-HSV-020"] },
     ],
     escalation: [
-      { action: "Pregnancy: refer to obstetrics and sexual health. Primary genital herpes in the third trimester, especially within 6 weeks of the expected birth, is managed with aciclovir and a recommendation for caesarean birth", claims: ["INF-HSV-020"] },
-      { action: "Immunocompromise, urinary retention, meningism or a neonate with vesicles or unexplained sepsis: admit for intravenous aciclovir and specialist care", claims: ["INF-HSV-020"] },
+      { action: "Pregnancy: refer to obstetrics and sexual health. Primary genital herpes in the third trimester, especially within 6 weeks of the expected birth, is managed with aciclovir and a recommendation for caesarean birth", claims: ["INF-HSV-001", "INF-HSV-020"] },
+      { action: "Immunocompromise, urinary retention, meningism or a neonate with vesicles or unexplained sepsis: admit for intravenous aciclovir and specialist care", claims: ["INF-HSV-001", "INF-HSV-020"] },
     ],
   },
   reasoning: [
@@ -313,9 +313,10 @@ export const herpesSimplexVirus: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksHSVGenital, S.ukGuidance, S.textbook],
   claims: [
     { id: "INF-HSV-010", text: "HSV-1 and HSV-2 virology and transmission, lytic replication in epithelium, retrograde transport and latency in sensory ganglia, reactivation triggers, clinical features of primary and recurrent oral and genital disease, encephalitis, keratitis, eczema herpeticum and neonatal herpes, the mechanism of aciclovir, and the differential diagnosis of genital ulcers. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "INF-HSV-020", text: "Lesion swab PCR as the diagnostic test; sexual health screen with genital herpes; fluorescein examination and urgent ophthalmology without topical steroid for keratitis; immediate intravenous aciclovir for suspected encephalitis with CSF PCR and MRI; early oral aciclovir (within about 5 days) and supportive care for first-episode genital herpes; episodic or suppressive treatment for recurrences; aciclovir and recommended caesarean birth for primary genital herpes in the third trimester, especially within 6 weeks of delivery; admission for eczema herpeticum, immunocompromise and neonates. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "INF-HSV-001", text: "HSV-1 is the most common cause of oro-labial and genital herpes in the UK; HSV-2 more often causes recurrent genital herpes. Primary HSV-2 infection is mostly asymptomatic; the virus becomes latent in sensory ganglia, and asymptomatic shedding can transmit infection. After a first symptomatic HSV-2 episode, people average 4 to 5 recurrences a year, decreasing over time. Complications include urinary retention, proctitis, autoinoculation, systemic infection and neonatal transmission. Consider a viral swab and STI screen if the person cannot attend sexual health services. Discuss oral antivirals for a first episode, and episodic or suppressive treatment for recurrences; advise on reducing transmission. Refer if severely unwell, diagnosis uncertain, no response, immunocompromised with severe symptoms, breakthrough on suppression, or pregnant (urgent sexual health referral for a suspected first episode).", source: "nice-cks-herpes-simplex-genital", locator: "CKS Herpes simplex - genital: Summary", review: "unreviewed" },
+    { id: "INF-HSV-020", text: "Encephalitis investigation and immediate intravenous aciclovir; eye involvement without topical steroid; eczema herpeticum; aciclovir timing within 5 days; symptom relief detail; cold sores and gingivostomatitis care; third-trimester primary infection plan; neonatal disease. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

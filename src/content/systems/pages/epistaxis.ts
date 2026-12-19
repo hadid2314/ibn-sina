@@ -165,7 +165,7 @@ export const epistaxis: TopicPage = {
       { test: "Anterior rhinoscopy with a good light after clearing clots", shows: "A bleeding point on the anterior septum that can be cauterised; if none is seen and bleeding continues, a posterior source is likely.", node: "anterior", claims: ["ENT-EPX-020"] },
     ],
     confirmatory: [
-      { test: "FBC, clotting screen (INR if on warfarin) and group and save for heavy, prolonged or recurrent bleeding or when packing is needed", shows: "Anaemia, thrombocytopenia or coagulopathy and readiness for transfusion. Routine clotting tests are not needed for a simple bleed in a well person not on anticoagulants.", node: "bloods", claims: ["ENT-EPX-020"] },
+      { test: "FBC, clotting screen (INR if on warfarin) and group and save for heavy, prolonged or recurrent bleeding or when packing is needed", shows: "Anaemia, thrombocytopenia or coagulopathy and readiness for transfusion. Routine clotting tests are not needed for a simple bleed in a well person not on anticoagulants.", node: "bloods", claims: ["ENT-EPX-001", "ENT-EPX-020"] },
     ],
     definitive: [
       { test: "Nasal endoscopy by ENT", shows: "Finds a posterior bleeding point and, once the bleed has settled, excludes a tumour in recurrent or unilateral cases.", node: "posterior", claims: ["ENT-EPX-020"] },
@@ -174,21 +174,21 @@ export const epistaxis: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "If heavy bleeding or haemodynamic compromise: protect the airway, high-flow oxygen, two wide-bore cannulae, fluids and blood as needed, and call for senior and ENT help", claims: ["ENT-EPX-020"] },
-      { action: "First aid: sit upright leaning forward, pinch the soft cartilaginous part of the nose firmly for 10 to 15 minutes without releasing, breathe through the mouth and spit out blood; ice to the nose or sucked in the mouth may help", claims: ["ENT-EPX-020"] },
+      { action: "If heavy bleeding or haemodynamic compromise: protect the airway, high-flow oxygen, two wide-bore cannulae, fluids and blood as needed, and call for senior and ENT help", claims: ["ENT-EPX-001"] },
+      { action: "First aid: sit upright leaning forward, pinch the soft cartilaginous part of the nose firmly for 10 to 15 minutes without releasing, breathe through the mouth and spit out blood; ice to the nose or sucked in the mouth may help", claims: ["ENT-EPX-001"] },
     ],
     firstLine: [
-      { action: "If bleeding persists and a point is visible: topical local anaesthetic with vasoconstrictor, then silver nitrate cautery to the point, on one side of the septum only", claims: ["ENT-EPX-020"] },
-      { action: "After a bleed that has stopped: topical antiseptic nasal cream (chlorhexidine with neomycin; avoid in peanut or soya allergy) and advice to avoid picking, blowing, hot drinks, heavy lifting and strenuous exercise for about 24 hours", claims: ["ENT-EPX-020"] },
+      { action: "If bleeding persists and a point is visible: topical local anaesthetic with vasoconstrictor, then silver nitrate cautery to the point, on one side of the septum only", claims: ["ENT-EPX-001", "ENT-EPX-020"] },
+      { action: "After a bleed that has stopped: topical antiseptic nasal cream (chlorhexidine with neomycin; avoid in peanut or soya allergy) and advice to avoid picking, blowing, hot drinks, heavy lifting and strenuous exercise for about 24 hours", claims: ["ENT-EPX-001"] },
     ],
     definitive: [
-      { action: "Cautery fails or no point is seen: anterior nasal packing with a nasal tampon or inflatable pack, and admit under ENT for observation", claims: ["ENT-EPX-020"] },
+      { action: "Cautery fails or no point is seen: anterior nasal packing with a nasal tampon or inflatable pack, and admit under ENT for observation", claims: ["ENT-EPX-001", "ENT-EPX-020"] },
       { action: "Review anticoagulant and antiplatelet treatment with senior or haematology advice: do not stop routinely, but reverse or correct when bleeding is severe or the INR is above range; consider tranexamic acid", claims: ["ENT-EPX-020"] },
     ],
     escalation: [
       { action: "Bleeding continues despite an anterior pack: posterior packing or a balloon catheter with an anterior pack, in a monitored bed", claims: ["ENT-EPX-020"] },
       { action: "Still bleeding or re-bleeding after pack removal: endoscopic sphenopalatine artery ligation in theatre, or radiological embolisation; anterior ethmoidal artery ligation after trauma", claims: ["ENT-EPX-020"] },
-      { action: "Refer recurrent epistaxis for ENT assessment; children under 2 years and people with features of a bleeding disorder or tumour need investigation of the cause", claims: ["ENT-EPX-020"] },
+      { action: "Refer recurrent epistaxis for ENT assessment; children under 2 years and people with features of a bleeding disorder or tumour need investigation of the cause", claims: ["ENT-EPX-001"] },
     ],
   },
   reasoning: [
@@ -297,9 +297,10 @@ export const epistaxis: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksEpistaxis, S.ukGuidance, S.textbook],
   claims: [
     { id: "ENT-EPX-010", text: "Arterial supply of the nose and Little's area, local and systemic causes of epistaxis, features distinguishing anterior from posterior bleeding, effects of swallowed blood and hypovolaemia, complications of bleeding and of packing and cautery, hereditary haemorrhagic telangiectasia, juvenile angiofibroma, and the uncertain relation between hypertension and epistaxis. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "ENT-EPX-020", text: "Resuscitation first in heavy bleeds; first aid with compression of the soft nose for 10 to 15 minutes leaning forward; anterior rhinoscopy; silver nitrate cautery on one side after topical anaesthetic and vasoconstrictor; antiseptic nasal cream and aftercare advice for about 24 hours; anterior then posterior packing with ENT admission; sphenopalatine artery ligation or embolisation; selective blood tests; review of anticoagulation and use of tranexamic acid; referral of children under 2 years, recurrent bleeds and suspected tumour. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "ENT-EPX-001", text: "Manage epistaxis with haemodynamic compromise as an emergency with immediate transfer, using first aid meanwhile: sit leaning forward with the mouth open and pinch the soft part of the nose firmly for 10 to 15 minutes. Admit suspected posterior bleeds (profuse, both nostrils, no site seen). If bleeding stops, a topical antiseptic such as chlorhexidine with neomycin cream may prevent re-bleeding, with self-care advice such as avoiding nose picking and heavy lifting for 24 hours. If bleeding persists after 10 to 15 minutes of pressure, nasal cautery or packing if expertise is available, otherwise immediate transfer. Full blood count if heavy or recurrent bleeding or anaemia suspected; coagulation studies if a clotting disorder is suspected or on warfarin. Consider referral in children under 2 or with a likely underlying cause; refer recurrent epistaxis despite treatment to ENT.", source: "nice-cks-epistaxis-nosebleeds", locator: "CKS Epistaxis: Summary, Management", review: "unreviewed" },
+    { id: "ENT-EPX-020", text: "Resuscitation detail (airway, oxygen, two cannulae, blood); anterior rhinoscopy; silver nitrate cautery technique after topical anaesthetic and vasoconstrictor; peanut or soya allergy caution with the antiseptic cream; group and save; anterior packing and ENT admission; posterior packing or balloon; sphenopalatine artery ligation or embolisation; nasal endoscopy and imaging; review of anticoagulation and tranexamic acid. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

@@ -13,13 +13,13 @@ export const infectiousMononucleosis: TopicPage = {
       "A 17-year-old sixth-form student has had ten days of fever, a very sore throat and overwhelming tiredness. Her GP gave amoxicillin four days ago for presumed tonsillitis, and yesterday she came out in an itchy, blotchy rash all over. Her tonsils are large with a whitish coating, there are tender glands down the back of both sides of her neck, and the tip of her spleen can just be felt. She plays county hockey and has a match on Saturday.",
     question: "What explains the sore throat, the glands, the spleen and the rash together, and what should she be told about Saturday?",
     reveal:
-      "Infectious mononucleosis from Epstein-Barr virus. The virus infects B lymphocytes, and a huge T cell response against them swells the tonsils, lymph nodes and spleen. Amoxicillin commonly triggers a widespread rash in this illness and is not a true penicillin allergy in most. Check a full blood count and heterophile antibody test, stop the antibiotic, treat symptoms, and advise no contact sport for about a month because the enlarged spleen can rupture.",
+      "Infectious mononucleosis from Epstein-Barr virus. The virus infects B lymphocytes, and a huge T cell response against them swells the tonsils, lymph nodes and spleen. Amoxicillin commonly triggers a widespread rash in this illness and is not a true penicillin allergy in most. Check a full blood count and heterophile antibody test, stop the antibiotic, treat symptoms, and advise no contact sport for 3 weeks from symptom onset because the enlarged spleen can rupture.",
   },
   summary: {
     beginner:
       "Glandular fever is an infection, usually of teenagers and young adults, caused by the Epstein-Barr virus and passed on in saliva. It causes a bad sore throat, fever, swollen glands and tiredness that can last weeks. It gets better without specific treatment. The spleen can swell, so contact sports are avoided for a while. A similar illness can be caused by another virus called cytomegalovirus.",
     student:
-      "Infectious mononucleosis is the triad of fever, pharyngitis and lymphadenopathy, with atypical lymphocytes in the blood, caused in most cases by Epstein-Barr virus (EBV). Splenomegaly, mild hepatitis, palatal petechiae and prolonged fatigue are common, and ampicillin or amoxicillin provokes a maculopapular rash. Diagnosis: lymphocytosis with atypical lymphocytes and a positive heterophile antibody (Monospot) test from the second week; EBV serology in young children, the immunocompromised or when the Monospot is negative. Management is supportive, with advice to avoid contact sport and heavy lifting for about a month. Complications include splenic rupture, upper airway obstruction, haemolytic anaemia and thrombocytopenia. Cytomegalovirus (CMV) causes a heterophile-negative illness with less pharyngitis, and matters most in pregnancy and the immunocompromised.",
+      "Infectious mononucleosis is the triad of fever, pharyngitis and lymphadenopathy, with atypical lymphocytes in the blood, caused in most cases by Epstein-Barr virus (EBV). Splenomegaly, mild hepatitis, palatal petechiae and prolonged fatigue are common, and ampicillin or amoxicillin provokes a maculopapular rash. Diagnosis: lymphocytosis with atypical lymphocytes and a positive heterophile antibody (Monospot) test from the second week; EBV serology in young children, the immunocompromised or when the Monospot is negative. Management is supportive, with advice to avoid contact sport and heavy lifting for 3 weeks from symptom onset. Complications include splenic rupture, upper airway obstruction, haemolytic anaemia and thrombocytopenia. Cytomegalovirus (CMV) causes a heterophile-negative illness with less pharyngitis, and matters most in pregnancy and the immunocompromised.",
     advanced:
       "The illness is immunopathology: symptoms follow the cytotoxic T cell response, not viral cytolysis, which is why primary infection in early childhood is usually silent and delayed infection in adolescence is symptomatic. EBV persists for life in memory B cells and is linked to Burkitt lymphoma, Hodgkin lymphoma, nasopharyngeal carcinoma and post-transplant lymphoproliferative disease. The heterophile-negative differential is important: CMV, primary HIV infection and toxoplasmosis present alike, and HIV must not be missed.",
   },
@@ -33,7 +33,7 @@ export const infectiousMononucleosis: TopicPage = {
     "Teenager with sore throat, fever, posterior cervical nodes and marked fatigue: think glandular fever.",
     "Atypical lymphocytes plus a positive heterophile test (from the second week) confirm EBV.",
     "Treatment is supportive; avoid amoxicillin, which causes a rash.",
-    "No contact sport or heavy lifting for about a month: risk of splenic rupture.",
+    "No contact sport or heavy lifting for 3 weeks from symptom onset: risk of splenic rupture.",
     "Monospot negative: consider CMV, toxoplasmosis and primary HIV infection.",
   ],
   mechanism: [
@@ -165,7 +165,7 @@ export const infectiousMononucleosis: TopicPage = {
       { text: "Stridor, drooling or muffled voice", node: "rupture", presents: ["stridor"] },
     ],
     labs: [
-      { text: "Lymphocytosis with atypical lymphocytes on the blood film", node: "blood", claims: ["INF-IM-020"] },
+      { text: "Lymphocytosis with atypical lymphocytes on the blood film", node: "blood", claims: ["INF-IM-001", "INF-IM-020"] },
       { text: "Positive heterophile antibody test", node: "blood", claims: ["INF-IM-020"] },
       { text: "Mildly raised transaminases; occasionally low platelets or haemolysis", node: "nodes" },
     ],
@@ -179,30 +179,30 @@ export const infectiousMononucleosis: TopicPage = {
           student: "A lymphocytosis in which atypical lymphocytes form a substantial fraction, and a positive heterophile test. A negative test in the first week should be repeated.",
         },
         node: "blood",
-        claims: ["INF-IM-020"],
+        claims: ["INF-IM-001", "INF-IM-020"],
       },
-      { test: "Liver function tests", shows: "Mild transaminase rise is expected and supports the diagnosis.", node: "nodes", claims: ["INF-IM-020"] },
+      { test: "Liver function tests if symptoms are severe or a liver complication is suspected", shows: "Mild transaminase rise is expected and supports the diagnosis.", node: "nodes", claims: ["INF-IM-001"] },
     ],
     confirmatory: [
-      { test: "EBV-specific serology (viral capsid antigen IgM and IgG, nuclear antigen IgG) in children under 12, the immunocompromised, or when the Monospot is negative", shows: "Acute infection: capsid IgM positive with nuclear antigen antibody absent. Past infection: capsid IgG and nuclear antigen IgG.", node: "blood", claims: ["INF-IM-020"] },
+      { test: "EBV-specific serology (viral capsid antigen IgM and IgG, nuclear antigen IgG) in children under 12, the immunocompromised, or when the Monospot is negative", shows: "Acute infection: capsid IgM positive with nuclear antigen antibody absent. Past infection: capsid IgG and nuclear antigen IgG.", node: "blood", claims: ["INF-IM-001", "INF-IM-020"] },
     ],
     definitive: [
-      { test: "For heterophile-negative illness: CMV and toxoplasma serology and an HIV test", shows: "The alternative causes of a mononucleosis-like illness.", node: "cmv", claims: ["INF-IM-020"] },
+      { test: "For heterophile-negative illness: CMV and toxoplasma serology and an HIV test", shows: "The alternative causes of a mononucleosis-like illness.", node: "cmv", claims: ["INF-IM-001"] },
       { test: "Urgent abdominal imaging if splenic rupture is suspected in a stable patient", shows: "Splenic laceration and free blood.", node: "rupture", claims: ["INF-IM-020"] },
     ],
   },
   management: {
     immediate: [
-      { action: "Admit urgently if there is stridor, drooling, inability to swallow fluids, dehydration or abdominal pain suggesting splenic rupture", claims: ["INF-IM-020"] },
+      { action: "Admit urgently if there is stridor, drooling, inability to swallow fluids, dehydration or abdominal pain suggesting splenic rupture", claims: ["INF-IM-001", "INF-IM-020"] },
       { action: "Threatened airway: senior ENT and anaesthetic help; corticosteroids are used for this indication", claims: ["INF-IM-020"] },
     ],
     firstLine: [
-      { action: "Supportive care: fluids, paracetamol or ibuprofen, rest as needed and a gradual return to normal activity; explain that fatigue may last weeks", claims: ["INF-IM-020"] },
-      { action: "Avoid contact or collision sport and heavy lifting for about the first month; avoid alcohol while unwell", claims: ["INF-IM-020"] },
+      { action: "Supportive care: fluids, paracetamol or ibuprofen, rest as needed and a gradual return to normal activity; explain that fatigue may last weeks", claims: ["INF-IM-001", "INF-IM-020"] },
+      { action: "Avoid contact or collision sport and heavy lifting for 3 weeks after symptom onset; avoid alcohol while unwell", claims: ["INF-IM-001", "INF-IM-020"] },
     ],
     definitive: [
       { action: "No antiviral and no routine corticosteroid. Avoid amoxicillin and ampicillin; if streptococcal infection also needs treating, use phenoxymethylpenicillin", claims: ["INF-IM-020"] },
-      { action: "Limit spread: avoid kissing and sharing cups or cutlery while unwell. Exclusion from school or work is not required", claims: ["INF-IM-020"] },
+      { action: "Limit spread: avoid kissing and sharing cups or cutlery while unwell. Exclusion from school or work is not required", claims: ["INF-IM-001", "INF-IM-020"] },
     ],
     escalation: [
       { action: "Haematology advice for significant haemolysis, thrombocytopenia or a blood film that raises the possibility of leukaemia; review if lymphadenopathy or fatigue persists", claims: ["INF-IM-020"] },
@@ -261,7 +261,7 @@ export const infectiousMononucleosis: TopicPage = {
       stem: "A 20-year-old student has confirmed glandular fever. She is drinking well, her airway is not compromised and her spleen is just palpable.",
       lead: "Which advice is most appropriate?",
       options: [
-        { text: "Rest as needed, simple analgesia and no contact sport for about a month", why: "Correct. Supportive care with protection of the spleen." },
+        { text: "Rest as needed, simple analgesia and no contact sport for 3 weeks", why: "Correct. Supportive care with protection of the spleen." },
         { text: "A course of oral aciclovir", why: "Antivirals do not improve the illness.", errorType: "mechanism" },
         { text: "A course of amoxicillin for the exudative tonsillitis", why: "Ineffective and likely to cause a rash.", errorType: "knowledge" },
         { text: "A course of oral prednisolone to speed recovery", why: "Steroids are kept for airway compromise and severe complications.", errorType: "threshold" },
@@ -315,9 +315,10 @@ export const infectiousMononucleosis: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksIM, S.ukGuidance, S.textbook],
   claims: [
     { id: "INF-IM-010", text: "EBV transmission and incubation (about 4 to 7 weeks), infection of B cells through CD21, the CD8 T cell response as atypical lymphocytes and the source of symptoms, clinical features including splenomegaly in about half and the aminopenicillin rash, complications (splenic rupture, airway obstruction, haematological), latency and associated malignancies, CMV mononucleosis, congenital CMV and CMV in the immunocompromised, the heterophile-negative differential, and the epidemiological association with multiple sclerosis. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "INF-IM-020", text: "Full blood count with film and heterophile antibody test in the second week for people over 12; EBV serology for children under 12, the immunocompromised and Monospot-negative illness; CMV, toxoplasma and HIV testing when heterophile-negative; supportive management; avoiding contact sport and heavy lifting for about the first month; avoiding amoxicillin and ampicillin; no routine antivirals or steroids, with steroids for airway compromise; no exclusion from school or work; criteria for admission; ganciclovir or valganciclovir for CMV as a specialist decision. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "INF-IM-001", text: "Infectious mononucleosis is caused by Epstein-Barr virus in 80 to 90% of cases, spread by saliva, with an incubation of about 4 to 7 weeks; it is most common at 15 to 24 years and usually self-limiting over 2 to 4 weeks. Complications include hepatitis, airway obstruction, splenic rupture, sepsis, prolonged fatigue and lymphoproliferative cancers. Test with EBV serology in children under 12, the immunocompromised or when rapid diagnosis is needed; otherwise full blood count with differential and a heterophile antibody (monospot) test in the second week. Consider CMV, HIV and toxoplasma testing, and liver function tests if severe or a liver complication is suspected. Emergency admission for serious complications; analgesia, antipyretics, hydration, rest and hygiene; avoid heavy lifting and contact or collision sport for 3 weeks after symptom onset.", source: "nice-cks-infectious-mononucleosis-glandular-fever", locator: "CKS Infectious mononucleosis: Summary", review: "unreviewed" },
+    { id: "INF-IM-020", text: "Blood film appearance and heterophile antibody positivity as diagnostic findings; urgent abdominal imaging for suspected splenic rupture; corticosteroids for a threatened airway; avoiding alcohol; no antiviral or routine corticosteroid; avoiding amoxicillin and ampicillin; school or work exclusion; haematology advice; CMV antivirals in special groups. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

@@ -111,7 +111,7 @@ export const conjunctivitis: TopicPage = {
         beginner: "Most people need no tests. A swab is sent for newborn babies and for severe or stubborn cases.",
         student: "Bacterial culture, and tests for Neisseria gonorrhoeae and Chlamydia trachomatis, in neonates, hyperacute purulent disease and conjunctivitis that persists.",
       },
-      claims: ["EYE-CONJ-020"],
+      claims: ["EYE-CONJ-001", "EYE-CONJ-020"],
     },
     {
       id: "spread",
@@ -177,23 +177,23 @@ export const conjunctivitis: TopicPage = {
       { test: "Fluorescein staining of the cornea", shows: "An epithelial defect, ulcer or dendritic pattern when there is pain, photophobia or contact lens wear; normal in simple conjunctivitis.", node: "cornea", claims: ["EYE-CONJ-020"] },
     ],
     definitive: [
-      { test: "Conjunctival swabs for bacterial culture, gonococcus and chlamydia", shows: "The organism in neonates, hyperacute purulent conjunctivitis and disease that fails to settle; positive sexually transmitted results lead to testing and treatment of partners or the mother.", node: "swab", claims: ["EYE-CONJ-020"] },
+      { test: "Conjunctival swabs for bacterial culture, gonococcus and chlamydia", shows: "The organism in neonates, hyperacute purulent conjunctivitis and disease that fails to settle; positive sexually transmitted results lead to testing and treatment of partners or the mother.", node: "swab", claims: ["EYE-CONJ-001", "EYE-CONJ-020"] },
     ],
   },
   management: {
     immediate: [
-      { action: "Same-day ophthalmology assessment for red flags: reduced vision, photophobia, significant pain, contact lens wear with a painful red eye, corneal involvement, or any conjunctivitis in the first month of life", claims: ["EYE-CONJ-020"] },
+      { action: "Same-day ophthalmology assessment for red flags: reduced vision, photophobia, significant pain, contact lens wear with a painful red eye, corneal involvement, or any conjunctivitis in the first month of life", claims: ["EYE-CONJ-001", "EYE-CONJ-020"] },
     ],
     firstLine: [
-      { action: "Infective: explain that it is self-limiting, usually within one to two weeks; clean lids with cooled boiled water, use cool compresses and lubricant drops, and stop contact lens wear until it has settled", claims: ["EYE-CONJ-020"] },
-      { action: "Hygiene to limit spread: hand washing, separate towels and pillows. Exclusion from school or nursery is not routinely needed", claims: ["EYE-CONJ-020"] },
+      { action: "Infective: explain that it is self-limiting, viral usually within 7 days and bacterial within 5 to 10 days; clean lids with cooled boiled water, use cool compresses and lubricant drops, and stop contact lens wear until it has settled", claims: ["EYE-CONJ-001", "EYE-CONJ-020"] },
+      { action: "Hygiene to limit spread: hand washing, separate towels and pillows. Exclusion from school or nursery is not routinely needed", claims: ["EYE-CONJ-001", "EYE-CONJ-020"] },
       { action: "Allergic: avoid the allergen, cool compresses, topical antihistamine or a mast cell stabiliser such as sodium cromoglicate, with an oral antihistamine if there are nasal symptoms", claims: ["EYE-CONJ-020"] },
     ],
     definitive: [
-      { action: "Bacterial conjunctivitis that is severe or not settling: topical chloramphenicol drops or ointment (fusidic acid drops are an alternative); a delayed prescription is reasonable", claims: ["EYE-CONJ-020"] },
+      { action: "Bacterial conjunctivitis that is severe or not settling: topical chloramphenicol drops or ointment (fusidic acid drops are an alternative); a delayed prescription is reasonable", claims: ["EYE-CONJ-001", "EYE-CONJ-020"] },
     ],
     escalation: [
-      { action: "Ophthalmia neonatorum, suspected gonococcal or chlamydial conjunctivitis: urgent referral, swabs and systemic antibiotics, with assessment of the mother or sexual partners", claims: ["EYE-CONJ-020"] },
+      { action: "Ophthalmia neonatorum, suspected gonococcal or chlamydial conjunctivitis: urgent referral, swabs and systemic antibiotics, with assessment of the mother or sexual partners", claims: ["EYE-CONJ-001", "EYE-CONJ-020"] },
       { action: "Persistent symptoms, or severe allergic eye disease needing topical corticosteroids: refer, as steroid drops should be started and supervised by ophthalmology", claims: ["EYE-CONJ-020"] },
     ],
   },
@@ -304,9 +304,10 @@ export const conjunctivitis: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksConjInf, S.ukGuidance, S.textbook],
   claims: [
     { id: "EYE-CONJ-010", text: "Structure and defences of the conjunctiva; common bacterial and viral organisms; type I hypersensitivity in allergic conjunctivitis; superficial injection versus ciliary flush; discharge types, follicles, papillae and preauricular lymphadenopathy; sparing of acuity, cornea and pupil; contagious spread; corneal complications of gonococcal, chlamydial and adenoviral infection; self-limiting course of bacterial conjunctivitis. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "EYE-CONJ-020", text: "Clinical diagnosis with acuity, pupil and corneal assessment; fluorescein staining; swabs in neonatal, hyperacute and persistent disease; red flags for same-day ophthalmology; self-care, hygiene and no routine school exclusion; topical chloramphenicol or fusidic acid for severe or persistent bacterial cases and delayed prescribing; topical antihistamines, mast cell stabilisers and oral antihistamines for allergic disease; urgent referral and systemic treatment for ophthalmia neonatorum and sexually transmitted conjunctivitis; specialist supervision of steroid drops. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "EYE-CONJ-001", text: "Infective conjunctivitis is most often viral (adenovirus); bacterial causes are mainly Streptococcus pneumoniae, Staphylococcus aureus and Haemophilus influenzae; hyperacute disease is typically gonococcal. Viral usually resolves within 7 days and bacterial within 5 to 10 days; viral and bacterial are hard to tell apart clinically. Exclude serious causes of red eye. Do not swab routinely; swab if not needing referral and not responding. Refer urgently with red flags, ophthalmia neonatorum, suspected gonococcal, chlamydial or herpes infection, orbital or periorbital cellulitis, severe disease (corneal ulcer, keratitis, pseudomembrane), recent intraocular surgery, severe systemic disease or corneal involvement with soft contact lenses. Primary care: reassure, lid cleaning, cool compresses, lubricants, avoid contact lenses, infection control, and judicious topical chloramphenicol or fusidic acid if bacterial is suspected, possibly as a delayed prescription.", source: "nice-cks-conjunctivitis-infective", locator: "CKS Conjunctivitis - infective: Summary", review: "unreviewed" },
+    { id: "EYE-CONJ-020", text: "Full examination detail and fluorescein staining; school exclusion not routinely needed; allergic conjunctivitis treatment (antihistamine, sodium cromoglicate, oral antihistamine); systemic antibiotics in neonatal and sexually transmitted conjunctivitis; ophthalmology-supervised steroid drops. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

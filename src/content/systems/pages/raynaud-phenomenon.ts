@@ -151,9 +151,9 @@ export const raynaudPhenomenon: TopicPage = {
           student: "Age of onset, symmetry, ulcers, skin changes and systemic features; unequal arm pressures or absent pulses suggest an arterial cause.",
         },
         node: "spasm",
-        claims: ["MSK-RAY-020"],
+        claims: ["MSK-RAY-001"],
       },
-      { test: "FBC, ESR or CRP, renal and thyroid function, ANA", shows: "Screens for connective tissue disease, inflammation and hypothyroidism.", node: "tests", claims: ["MSK-RAY-020"] },
+      { test: "FBC, ESR or CRP, renal and thyroid function, ANA", shows: "Screens for connective tissue disease, inflammation and hypothyroidism.", node: "tests", claims: ["MSK-RAY-001"] },
     ],
     confirmatory: [
       { test: "Nailfold capillaroscopy and specific autoantibodies (anti-centromere, anti-Scl-70, others)", shows: "Distinguish secondary from primary Raynaud and identify the likely disease.", node: "tests", claims: ["MSK-RAY-020"] },
@@ -164,15 +164,15 @@ export const raynaudPhenomenon: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Digital ulceration, persistent ischaemia or gangrene: same-day or urgent specialist referral; treat infection; intravenous prostanoid may be needed", claims: ["MSK-RAY-020"] },
+      { action: "Digital ulceration, persistent ischaemia or gangrene: same-day or urgent specialist referral; treat infection; intravenous prostanoid may be needed", claims: ["MSK-RAY-001", "MSK-RAY-020"] },
     ],
     firstLine: [
-      { action: "Keep the whole body warm (gloves, layers, hand warmers), stop smoking, manage stress, and avoid vibrating tools", claims: ["MSK-RAY-020"] },
-      { action: "Review and stop drugs that can worsen it, such as non-selective beta-blockers where possible", claims: ["MSK-RAY-020"] },
+      { action: "Keep the whole body warm (gloves, layers, hand warmers), stop smoking, manage stress, and avoid vibrating tools", claims: ["MSK-RAY-001"] },
+      { action: "Review and stop drugs that can worsen it, such as non-selective beta-blockers where possible", claims: ["MSK-RAY-001", "MSK-RAY-020"] },
     ],
     definitive: [
-      { action: "If symptoms affect daily life: a dihydropyridine calcium-channel blocker such as nifedipine (side effects include flushing, headache, ankle swelling)", claims: ["MSK-RAY-020"] },
-      { action: "Secondary Raynaud: refer to rheumatology and treat the underlying disease", claims: ["MSK-RAY-020"] },
+      { action: "If symptoms affect daily life: a dihydropyridine calcium-channel blocker such as nifedipine (side effects include flushing, headache, ankle swelling)", claims: ["MSK-RAY-001", "MSK-RAY-020"] },
+      { action: "Secondary Raynaud: refer to rheumatology and treat the underlying disease", claims: ["MSK-RAY-001"] },
     ],
     escalation: [
       { action: "Specialist options for refractory disease: phosphodiesterase-5 inhibitors, other vasodilators, intravenous prostanoid, endothelin receptor antagonists for recurrent ulcers in systemic sclerosis, and occasionally digital sympathectomy or botulinum toxin", claims: ["MSK-RAY-020"] },
@@ -283,9 +283,10 @@ export const raynaudPhenomenon: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksRaynaud, S.ukGuidance, S.textbook],
   claims: [
     { id: "MSK-RAY-010", text: "Physiology of digital vasoconstriction and the triphasic colour change; alpha-2 adrenoceptor hypersensitivity in primary Raynaud; features distinguishing primary from secondary Raynaud; secondary causes (connective tissue diseases, vibration, drugs, cervical rib, cryoglobulinaemia, hypothyroidism); structural vasculopathy and digital ulcers in systemic sclerosis; predictive value of capillaroscopy and autoantibodies. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "MSK-RAY-020", text: "Clinical assessment including nailfold capillaries and bilateral arm blood pressures; FBC, inflammatory markers, thyroid function and ANA; capillaroscopy and specific antibodies; further tests in atypical cases; warmth, smoking cessation and trigger avoidance; stopping beta-blockers; nifedipine first line; rheumatology referral for secondary disease; urgent referral for ulcers or critical ischaemia; specialist vasodilators, prostanoids, endothelin receptor antagonists and surgery for refractory disease. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "MSK-RAY-001", text: "Raynaud phenomenon is cold- or stress-induced episodic vasospasm of the digits with clearly demarcated blanching (needed for the diagnosis), then cyanosis and/or erythema. Primary in 80 to 90%; secondary (10 to 20%) to connective tissue disease (particularly systemic sclerosis), obstructive vascular disease, drugs or vibration, more likely with onset over 30 or painful, asymmetrical episodes, and can cause ulceration, necrosis and gangrene. Examine digits, skin, nails (including nailfold capillaries), pulses and blood pressure in both arms; bloods: full blood count, inflammatory markers, thyroid function and ANA. Admit or refer urgently for critical ischaemia, severe ulceration or infection, or suspected occlusive vascular disease; refer to rheumatology for suspected secondary disease or frequent severe episodes; paediatric referral at 12 years or under. Lifestyle: avoid cold and triggers, keep warm, stop smoking, manage stress; oral nifedipine first line if bothersome symptoms persist.", source: "nice-cks-raynauds-phenomenon", locator: "CKS Raynaud's phenomenon: Summary", review: "unreviewed" },
+    { id: "MSK-RAY-020", text: "Capillaroscopy and specific autoantibodies; cryoglobulins, electrophoresis and imaging; intravenous prostanoid; avoiding vibrating tools and drugs such as beta-blockers; specialist options for refractory disease. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

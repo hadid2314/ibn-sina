@@ -159,7 +159,7 @@ export const croup: TopicPage = {
           student: "Stridor at rest, degree of recession, air entry, colour, alertness, heart and respiratory rate. Diagnosis is clinical. Do not examine the throat or lie the child down.",
         },
         node: "stridor",
-        claims: ["PAED-CRP-020"],
+        claims: ["PAED-CRP-001"],
       },
       { test: "Pulse oximetry, applied without distressing the child", shows: "Hypoxia is a late sign and indicates severe obstruction.", node: "spo2", claims: ["PAED-CRP-020"] },
     ],
@@ -173,14 +173,14 @@ export const croup: TopicPage = {
   management: {
     immediate: [
       { action: "Keep the child calm and upright with the parent; do not examine the throat, cannulate or separate the child unless essential", claims: ["PAED-CRP-020"] },
-      { action: "Severe croup or impending failure: high-flow oxygen, nebulised adrenaline, and call senior paediatric, anaesthetic and ENT help", detail: "Adrenaline works within minutes by constricting mucosal vessels but wears off within a couple of hours, so the child must be observed for rebound.", claims: ["PAED-CRP-020"] },
+      { action: "Severe croup or impending failure: high-flow oxygen, nebulised adrenaline, and call senior paediatric, anaesthetic and ENT help", detail: "Adrenaline works within minutes by constricting mucosal vessels but wears off within a couple of hours, so the child must be observed for rebound.", claims: ["PAED-CRP-001", "PAED-CRP-020"] },
     ],
     firstLine: [
-      { action: "A single dose of oral dexamethasone for every child with croup, including mild croup", detail: "Oral prednisolone is an alternative; nebulised budesonide or intramuscular dexamethasone if the child cannot take oral medicine.", claims: ["PAED-CRP-020"] },
-      { action: "Mild croup: home with safety-net advice (return if stridor at rest, recession, blue or pale colour, drowsiness, drooling or poor drinking); paracetamol or ibuprofen for distress", claims: ["PAED-CRP-020"] },
+      { action: "A single dose of oral dexamethasone for every child with croup, including mild croup", detail: "Nebulised budesonide or intramuscular dexamethasone (0.6 mg/kg) if the child cannot take oral medicine.", claims: ["PAED-CRP-001"] },
+      { action: "Mild croup: home with safety-net advice (return if stridor at rest, recession, blue or pale colour, drowsiness, drooling or poor drinking); paracetamol or ibuprofen for distress", claims: ["PAED-CRP-001"] },
     ],
     definitive: [
-      { action: "Moderate or severe croup, or a child who remains symptomatic after dexamethasone: admit for observation; most improve over hours and the illness settles within about 48 hours", claims: ["PAED-CRP-020"] },
+      { action: "Moderate or severe croup, or a child who remains symptomatic after dexamethasone: admit for observation; most improve over hours and the illness settles within about 48 hours", claims: ["PAED-CRP-001"] },
     ],
     escalation: [
       { action: "Failure to improve, exhaustion or falling consciousness: intubation by the most senior anaesthetist available with ENT present, then intensive care; reconsider the diagnosis (bacterial tracheitis, epiglottitis, foreign body)", claims: ["PAED-CRP-020"] },
@@ -292,9 +292,10 @@ export const croup: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksCroup, S.ukGuidance, S.textbook],
   claims: [
     { id: "PAED-CRP-010", text: "Paediatric airway anatomy (subglottis and cricoid ring), the relation between radius and resistance, viral causes and epidemiology of croup, the clinical features and their mechanisms, signs of severity and respiratory failure, the features that separate croup from epiglottitis, bacterial tracheitis and foreign body, and proposed explanations for nocturnal worsening. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "PAED-CRP-020", text: "Clinical diagnosis without throat examination or routine tests; severity assessment; a single dose of oral dexamethasone for all children with croup with prednisolone, nebulised budesonide or intramuscular dexamethasone as alternatives; discharge of mild croup with safety-net advice; oxygen and nebulised adrenaline with senior, anaesthetic and ENT help for severe croup; admission and observation; intubation and reconsideration of the diagnosis if failing; endoscopy for atypical or recurrent croup. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "PAED-CRP-001", text: "Croup usually affects children aged 6 months to 3 years and is usually caused by parainfluenza virus. Severity: mild (barking cough, no stridor or recession at rest), moderate (stridor and sternal recession at rest, little or no agitation), severe (plus agitation or lethargy), impending respiratory failure. Mild croup is usually managed at home with safety-net advice and paracetamol or ibuprofen; symptoms usually resolve within 48 hours. Admit moderate, severe or impending failure, and consider admission with chronic lung disease, congenital heart disease, immunodeficiency, respiratory rate over 60, high fever or poor fluid intake. Give all children a single oral dose of dexamethasone 0.15 mg/kg; if too unwell for oral treatment, nebulised budesonide 2 mg or intramuscular dexamethasone 0.6 mg/kg.", source: "nice-cks-croup", locator: "CKS Croup: Diagnosis, Assessment, Management", review: "unreviewed" },
+    { id: "PAED-CRP-020", text: "No routine tests and no throat examination; pulse oximetry; nebulised adrenaline and senior, anaesthetic and ENT help for severe croup; intubation and reconsideration of the diagnosis if failing; endoscopy for atypical or recurrent croup. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

@@ -166,7 +166,7 @@ export const varicellaZosterVirus: TopicPage = {
           student: "Crops at different stages (chickenpox) or a unilateral dermatomal eruption (shingles). Ask about immunosuppression, pregnancy and vulnerable contacts.",
         },
         node: "chickenpox",
-        claims: ["INF-VZV-020"],
+        claims: ["INF-VZV-001", "INF-VZV-002"],
       },
     ],
     confirmatory: [
@@ -200,22 +200,22 @@ export const varicellaZosterVirus: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Admit and give intravenous aciclovir for severe or complicated disease: pneumonitis, encephalitis, disseminated infection, or chickenpox or widespread zoster in an immunocompromised patient", claims: ["INF-VZV-020"] },
-      { action: "Ophthalmic zoster with eye symptoms or Hutchinson sign: same-day ophthalmology assessment", claims: ["INF-VZV-020"] },
+      { action: "Admit and give intravenous aciclovir for severe or complicated disease: pneumonitis, encephalitis, disseminated infection, or chickenpox or widespread zoster in an immunocompromised patient", claims: ["INF-VZV-001", "INF-VZV-002", "INF-VZV-020"] },
+      { action: "Ophthalmic zoster with eye symptoms or Hutchinson sign: same-day ophthalmology assessment", claims: ["INF-VZV-002", "INF-VZV-020"] },
     ],
     firstLine: [
-      { action: "Chickenpox in a healthy child: fluids, paracetamol, soothing emollient or antihistamine for itch, short nails; avoid non-steroidal anti-inflammatory drugs and aspirin; keep away from school and from vulnerable people until all lesions have crusted", claims: ["INF-VZV-020"] },
-      { action: "Chickenpox in an adult or adolescent presenting within 24 hours of the rash: consider oral aciclovir", claims: ["INF-VZV-020"] },
-      { action: "Shingles: oral aciclovir, valaciclovir or famciclovir started within 72 hours of the rash, particularly if over 50, immunocompromised, non-truncal or with moderate to severe pain or rash; analgesia; cover the rash and avoid contact with non-immune pregnant women, neonates and immunocompromised people until crusted", claims: ["INF-VZV-020"] },
+      { action: "Chickenpox in a healthy child: fluids, paracetamol, calamine lotion or chlorphenamine for itch (avoid chlorphenamine under 1 year), short nails; avoid non-steroidal anti-inflammatory drugs and aspirin; keep away from school and from vulnerable people until all lesions have crusted", claims: ["INF-VZV-001", "INF-VZV-020"] },
+      { action: "Chickenpox in an immunocompetent adult or adolescent (14 years or older) presenting within 24 hours of the rash: consider oral aciclovir, particularly if severe or at risk of complications", claims: ["INF-VZV-001"] },
+      { action: "Shingles: oral aciclovir, valaciclovir or famciclovir started within 72 hours of the rash, particularly if over 50, immunocompromised, non-truncal or with moderate to severe pain or rash; analgesia; cover the rash and avoid contact with non-immune pregnant women, neonates and immunocompromised people until crusted", claims: ["INF-VZV-002", "INF-VZV-020"] },
     ],
     definitive: [
       { action: "Post-herpetic neuralgia: neuropathic analgesia such as amitriptyline, duloxetine, gabapentin or pregabalin, with topical options for localised pain", claims: ["INF-VZV-020"] },
-      { action: "Prevention: varicella vaccine (a live vaccine, now included in the UK childhood programme and also offered to non-immune healthcare workers and close contacts of immunocompromised people) and shingles vaccine for older adults and severely immunosuppressed adults", claims: ["INF-VZV-020"] },
+      { action: "Prevention: varicella vaccine (a live vaccine, in the UK childhood programme since January 2026 and also offered to non-immune healthcare workers and close contacts of immunocompromised people) and shingles vaccine from age 60 until the 80th birthday, and for immunocompromised people over 50 with no upper age limit", claims: ["INF-VZV-001", "INF-VZV-002", "INF-VZV-020"] },
     ],
     escalation: [
-      { action: "Significant exposure in a non-immune pregnant woman, a neonate or an immunocompromised person: urgent advice on post-exposure prophylaxis (oral antiviral, or varicella zoster immunoglobulin where that is unsuitable)", claims: ["INF-VZV-020"] },
-      { action: "Chickenpox in pregnancy: oral aciclovir if presenting within 24 hours of the rash, specialist obstetric and fetal medicine advice, and urgent hospital assessment for chest or neurological symptoms", claims: ["INF-VZV-020"] },
-      { action: "Maternal rash around the time of delivery: neonatal team involvement for prophylaxis and treatment of the baby", claims: ["INF-VZV-020"] },
+      { action: "Significant exposure in a non-immune pregnant woman, a neonate or an immunocompromised person: urgent advice on post-exposure prophylaxis (oral antiviral, or varicella zoster immunoglobulin where that is unsuitable)", claims: ["INF-VZV-001", "INF-VZV-020"] },
+      { action: "Chickenpox in pregnancy: oral aciclovir if presenting within 24 hours of the rash, specialist obstetric and fetal medicine advice, and urgent hospital assessment for chest or neurological symptoms", claims: ["INF-VZV-001", "INF-VZV-020"] },
+      { action: "Maternal rash around the time of delivery: neonatal team involvement for prophylaxis and treatment of the baby", claims: ["INF-VZV-001", "INF-VZV-020"] },
     ],
   },
   reasoning: [
@@ -325,9 +325,11 @@ export const varicellaZosterVirus: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksShingles, S.cksChickenpox, S.ukGuidance, S.textbook],
   claims: [
     { id: "INF-VZV-010", text: "VZV as a herpesvirus spread by droplets and vesicle fluid; incubation of about 10 to 21 days and infectivity from about 2 days before the rash until crusting; viraemic spread producing crops of lesions; latency in sensory ganglia controlled by cell-mediated immunity; reactivation along one dermatome; complications of chickenpox (bacterial superinfection, pneumonitis, encephalitis, cerebellar ataxia, fetal varicella syndrome, neonatal varicella) and of zoster (post-herpetic neuralgia, ophthalmic zoster, Ramsay Hunt syndrome); the exogenous boosting hypothesis. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "INF-VZV-020", text: "Clinical diagnosis with vesicle PCR for atypical cases and VZV IgG after exposure in pregnancy or immunosuppression; HIV testing in unusual zoster; symptomatic care for healthy children with avoidance of NSAIDs and aspirin and exclusion until lesions crust; oral aciclovir for adults and pregnant women presenting within 24 hours of the chickenpox rash; intravenous aciclovir for severe or immunocompromised cases; oral antivirals within 72 hours for shingles and the groups prioritised; same-day ophthalmology for ophthalmic zoster; neuropathic analgesia for post-herpetic neuralgia; post-exposure prophylaxis with an oral antiviral or immunoglobulin for susceptible high-risk contacts; neonatal management; varicella vaccine in the UK childhood programme and shingles vaccine eligibility. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "INF-VZV-001", text: "Chickenpox spreads by personal contact or droplets with an incubation of 1 to 3 weeks and is infectious from 24 hours before the rash until the vesicles have crusted, usually about 5 days after onset. Complications include bacterial skin infection, pneumonitis (more common in adults), severe maternal disease and fetal varicella syndrome, neonatal chickenpox, and disseminated disease in immunocompromise. UK childhood immunisation began in January 2026; chickenpox has been notifiable since April 2025. Laboratory tests are rarely needed. Admit with serious complications; seek immediate specialist advice for infection in pregnancy, neonates or immunocompromise. Consider antivirals for immunocompetent people aged 14 or over presenting within 24 hours of rash onset. Symptom care: paracetamol, calamine, chlorphenamine (avoid in pregnancy, breastfeeding and under 1 year).", source: "nice-cks-chickenpox", locator: "CKS Chickenpox: Summary", review: "unreviewed" },
+    { id: "INF-VZV-002", text: "Post-herpetic neuralgia is pain persisting or appearing more than 90 days after rash onset. Shingles is diagnosed clinically: prodromal pain then a unilateral dermatomal vesicular rash, usually T1 to L2 in immunocompetent people. Admit or seek immediate specialist advice for severe immunocompromise, ophthalmic involvement, systemic illness, severe, widespread or multidermatomal rash, or an immunocompromised child. Offer oral antivirals where appropriate and manage pain; avoid contact with non-immune pregnant women, immunocompromised people and babies under 1 month; cover weeping lesions. Seek advice in pregnancy or breastfeeding, new vesicles after 7 days of antivirals, delayed healing, recurrence or poor pain control. UK shingles vaccination: aged 60 until the 80th birthday, and immunocompromised people over 50 with no upper age limit.", source: "nice-cks-shingles", locator: "CKS Shingles: Summary", review: "unreviewed" },
+    { id: "INF-VZV-020", text: "Vesicle PCR for atypical rashes; VZV IgG after exposure in pregnancy or immunosuppression; chest X-ray, oximetry and CSF PCR in complications; HIV testing in unusual zoster; intravenous aciclovir; avoiding NSAIDs and aspirin; antiviral choice and 72-hour window with higher-risk groups; neuropathic analgesia for post-herpetic neuralgia; post-exposure prophylaxis; aciclovir in pregnancy and neonatal management. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

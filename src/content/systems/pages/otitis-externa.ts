@@ -163,11 +163,11 @@ export const otitisExterna: TopicPage = {
           student: "A clinical diagnosis. Establish whether the tympanic membrane is intact, since this governs the choice of drops, and exclude mastoiditis and necrotising disease.",
         },
         node: "canal",
-        claims: ["ENT-OE-020"],
+        claims: ["ENT-OE-001"],
       },
     ],
     confirmatory: [
-      { test: "Ear swab for microscopy, bacterial and fungal culture", shows: "Reserved for failure of first-line treatment, recurrent or chronic disease, suspected fungal infection, or severe or spreading infection.", node: "swab", claims: ["ENT-OE-020"] },
+      { test: "Ear swab for microscopy, bacterial and fungal culture", shows: "Reserved for failure of first-line treatment, recurrent or chronic disease, suspected fungal infection, or severe or spreading infection.", node: "swab", claims: ["ENT-OE-001"] },
       { test: "Blood glucose or HbA1c", shows: "Undiagnosed diabetes in recurrent, severe or necrotising disease.", node: "swab", claims: ["ENT-OE-020"] },
     ],
     definitive: [
@@ -176,16 +176,16 @@ export const otitisExterna: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Pain relief with paracetamol or ibuprofen; this is often undertreated", claims: ["ENT-OE-020"] },
-      { action: "Suspected necrotising otitis externa (severe pain out of proportion, granulation tissue, cranial nerve palsy, in a person with diabetes or immunocompromise): urgent same-day ENT referral", claims: ["ENT-OE-020"] },
+      { action: "Pain relief with paracetamol or ibuprofen; this is often undertreated", claims: ["ENT-OE-001", "ENT-OE-020"] },
+      { action: "Suspected necrotising otitis externa (severe pain out of proportion, granulation tissue, cranial nerve palsy, in a person with diabetes or immunocompromise): urgent same-day ENT referral", claims: ["ENT-OE-001", "ENT-OE-020"] },
     ],
     firstLine: [
-      { action: "Topical treatment for about 7 days: acetic acid spray for mild disease, or an antibiotic with or without a corticosteroid", claims: ["ENT-OE-020"] },
+      { action: "Topical treatment for about 7 days: acetic acid spray for mild disease, or an antibiotic with or without a corticosteroid", claims: ["ENT-OE-001", "ENT-OE-020"] },
       { action: "If the eardrum is perforated, has a grommet or cannot be seen: avoid aminoglycoside-containing drops; a quinolone drop is the usual alternative", detail: "Aminoglycosides can reach the inner ear through a perforation and are ototoxic.", claims: ["ENT-OE-020"] },
-      { action: "Self-care: keep the ear dry, do not use cotton buds, remove hearing aids or earplugs where possible until it settles, and treat underlying skin disease", claims: ["ENT-OE-020"] },
+      { action: "Self-care: keep the ear dry, do not use cotton buds, remove hearing aids or earplugs where possible until it settles, and treat underlying skin disease", claims: ["ENT-OE-001"] },
     ],
     definitive: [
-      { action: "If debris or swelling stops drops reaching the skin: clean the canal (ideally microsuction) and insert a wick soaked in the topical preparation", claims: ["ENT-OE-020"] },
+      { action: "If debris or swelling stops drops reaching the skin: clean the canal (ideally microsuction) and insert a wick soaked in the topical preparation", claims: ["ENT-OE-001", "ENT-OE-020"] },
       { action: "Fungal infection: stop antibacterial drops, clean the canal and use a topical antifungal", claims: ["ENT-OE-020"] },
     ],
     escalation: [
@@ -300,9 +300,10 @@ export const otitisExterna: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksOtitisExterna, S.ukGuidance, S.textbook],
   claims: [
     { id: "ENT-OE-010", text: "Anatomy and defences of the external auditory canal; risk factors; Pseudomonas aeruginosa and Staphylococcus aureus as the usual organisms and fungal infection after prolonged drops; mechanism of pain and tragal tenderness; clinical features and differential diagnosis; necrotising otitis externa as skull base osteomyelitis in diabetes and immunocompromise with cranial nerve involvement; aminoglycoside ototoxicity through a perforation; comparative evidence on topical treatments. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "ENT-OE-020", text: "Clinical diagnosis with assessment of the tympanic membrane; swabs reserved for treatment failure, recurrence or severe disease; glucose testing; imaging and biopsy for suspected necrotising disease; analgesia; topical acetic acid or antibiotic with or without corticosteroid for about 7 days; avoidance of aminoglycoside drops with a perforation or grommet; self-care and water avoidance; microsuction and wick; topical antifungal for fungal infection; oral flucloxacillin only for spreading or systemic infection; ENT referral for failure; urgent referral and prolonged antipseudomonal antibiotics for necrotising otitis externa. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "ENT-OE-001", text: "Acute otitis externa (under 6 weeks) is usually bacterial (Pseudomonas aeruginosa or Staphylococcus aureus); chronic (over 3 months) may be fungal; necrotising otitis externa is a life-threatening osteomyelitis of the temporal bone, associated with diabetes, immunocompromise, older age and radiotherapy, with unremitting pain, discharge, granulation tissue and possible facial palsy. Examine the canal, pinna and local nodes. Swab for microscopy, culture and sensitivity if treatment fails, infection is severe, recurrent or chronic, the canal is occluded or cellulitis spreads beyond it. Self-care: avoid ear trauma, keep the ear clean and dry, consider over-the-counter acetic acid 2% drops or spray; analgesia; aural toilet for debris; consider a topical antibiotic or antifungal with or without corticosteroid; follow-up or specialist referral for persistent or severe symptoms, immunocompromise or canal stenosis.", source: "nice-cks-otitis-externa", locator: "CKS Otitis externa: Summary", review: "unreviewed" },
+    { id: "ENT-OE-020", text: "Glucose testing; imaging, inflammatory markers and urgent ENT admission for necrotising disease; treatment for about 7 days; avoiding aminoglycoside drops with a perforated or unseen drum; wick insertion; topical antifungal for fungal disease; oral flucloxacillin for spreading cellulitis; ENT referral for failure or recurrence; prolonged antipseudomonal antibiotics for necrotising disease. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

@@ -126,7 +126,7 @@ export const scabies: TopicPage = {
     { label: "Sites", items: ["Finger webs", "Wrists", "Elbows", "Axillae", "Waist", "Genitals", "Nipples", "Infants: palms, soles, scalp"] },
     { label: "Lesions", items: ["Burrows", "Papules", "Excoriations", "Nodules", "Crusts"] },
     { label: "At risk", items: ["Households", "Sexual partners", "Care homes", "Overcrowding", "Immunosuppression"] },
-    { label: "Treatment", items: ["Permethrin 5%", "Malathion", "Oral ivermectin", "Treat contacts", "Launder bedding"] },
+    { label: "Treatment", items: ["Permethrin 5%", "Oral ivermectin", "Treat contacts", "Launder bedding"] },
     { label: "Mimics", items: ["Eczema", "Urticaria", "Insect bites", "Dermatitis herpetiformis", "Pruritus of systemic disease"] },
   ],
   presentation: {
@@ -152,33 +152,33 @@ export const scabies: TopicPage = {
           student: "Typical distribution with burrows is diagnostic; treatment is started on clinical grounds.",
         },
         node: "sign",
-        claims: ["SK-SCA-020"],
+        claims: ["SK-SCA-001"],
       },
     ],
     confirmatory: [
       { test: "Dermoscopy, or the ink test on a suspected burrow", shows: "The mite at the end of a burrow; ink rubbed over the skin and wiped off tracks into the burrow.", node: "micro", claims: ["SK-SCA-020"] },
     ],
     definitive: [
-      { test: "Microscopy of skin scrapings", shows: "Mites, eggs or faecal pellets. Useful in atypical or crusted disease and in outbreaks; sensitivity is low in classical scabies.", node: "micro", claims: ["SK-SCA-020"] },
+      { test: "Microscopy of skin scrapings", shows: "Mites, eggs or faecal pellets. Useful in atypical or crusted disease and in outbreaks; sensitivity is low in classical scabies.", node: "micro", claims: ["SK-SCA-001", "SK-SCA-020"] },
       { test: "Sexual health screen when sexually acquired; consider testing for immunosuppression in crusted scabies", shows: "Coexisting sexually transmitted infection, or an underlying cause such as HIV.", node: "crusted", claims: ["SK-SCA-020"] },
     ],
   },
   management: {
     immediate: [
-      { action: "Crusted scabies: isolate with contact precautions, inform infection prevention and the health protection team, and seek specialist advice the same day", claims: ["SK-SCA-020"] },
+      { action: "Crusted scabies: isolate with contact precautions, inform infection prevention and the health protection team, and seek specialist advice the same day", claims: ["SK-SCA-001", "SK-SCA-020"] },
     ],
     firstLine: [
-      { action: "Permethrin 5% cream to the whole body, including between fingers and toes, under nails and the genitals, left on for the advised period (8 to 12 hours), washed off, and repeated after one week", claims: ["SK-SCA-020"] },
-      { action: "Treat all household members and close or sexual contacts on the same day, whether or not they itch", claims: ["SK-SCA-020"] },
-      { action: "Machine wash bedding, clothing and towels on a hot cycle on the day of first treatment, or seal away items that cannot be washed for several days", claims: ["SK-SCA-020"] },
+      { action: "Permethrin 5% cream to the whole body, including between fingers and toes, under nails and the genitals, left on for the advised period (8 to 12 hours), washed off, and repeated after one week", claims: ["SK-SCA-001", "SK-SCA-020"] },
+      { action: "Treat all household members and close contacts and sexual partners from the past month on the same day, whether or not they itch", claims: ["SK-SCA-001"] },
+      { action: "Machine wash bedding, clothing and towels at 60°C or above and dry in a hot dryer (or dry-clean), or seal items in a plastic bag for at least 72 hours", claims: ["SK-SCA-001"] },
     ],
     definitive: [
-      { action: "Malathion aqueous liquid if permethrin is unsuitable or has failed", claims: ["SK-SCA-020"] },
-      { action: "Explain that itch can continue for some weeks after successful treatment; emollients, crotamiton or a sedating antihistamine at night may help", claims: ["SK-SCA-020"] },
-      { action: "Treat secondary bacterial infection", claims: ["SK-SCA-020"] },
+      { action: "Oral ivermectin 200 micrograms/kg, repeated after 7 days, is an equally effective licensed alternative to permethrin; consider it first in eczema or other skin conditions", claims: ["SK-SCA-001"] },
+      { action: "Explain that itch can continue for up to 4 weeks after successful treatment; crotamiton 10% cream (or hydrocortisone 1% once mites are eradicated) and a sedating antihistamine at night may help; retreat if symptoms persist beyond 2 to 4 weeks or new burrows appear", claims: ["SK-SCA-001"] },
+      { action: "Treat secondary bacterial infection", claims: ["SK-SCA-001"] },
     ],
     escalation: [
-      { action: "Oral ivermectin for crusted scabies (with topical treatment), for treatment failure or in outbreaks, on specialist advice", claims: ["SK-SCA-020"] },
+      { action: "Oral ivermectin for crusted scabies (with topical treatment), with topical treatment for suspected resistance after retreatment, or in outbreaks, with dermatology advice", claims: ["SK-SCA-001", "SK-SCA-020"] },
       { action: "Care home or ward outbreak: coordinated treatment of residents and staff with the health protection team", claims: ["SK-SCA-020"] },
     ],
   },
@@ -287,9 +287,10 @@ export const scabies: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksScabies, S.ukGuidance, S.textbook],
   claims: [
     { id: "SK-SCA-010", text: "Sarcoptes scabiei life cycle and transmission; delayed hypersensitivity and the interval before symptoms; burrows, papules and nodules and their distribution, including in infants; dermoscopy and microscopy findings; secondary bacterial infection; crusted scabies; post-scabetic itch; the question of permethrin resistance. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "SK-SCA-020", text: "Clinical diagnosis, dermoscopy, ink test and scrapings; sexual health and immunosuppression testing in selected cases; permethrin 5% cream to the whole body for 8 to 12 hours, repeated after one week; simultaneous treatment of all household and close contacts; laundering; malathion as an alternative; symptomatic treatment of itch; oral ivermectin for crusted scabies, treatment failure and outbreaks; isolation and health protection involvement. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "SK-SCA-001", text: "Diagnosis is usually from history and examination, with skin scraping microscopy to confirm. Treat the person and all household members, sexual partners from the past month and close contacts, even without symptoms, with permethrin 5% cream or oral ivermectin 200 micrograms/kg repeated after 7 days (similar effectiveness, both licensed; consider ivermectin in eczema). Decontaminate bedding, clothing and towels at 60°C or above with hot drying, dry-cleaning, or sealing in a bag for at least 72 hours. Itch may last up to 4 weeks; crotamiton or, once mites are eradicated, hydrocortisone 1%, and a sedating antihistamine at night; retreat if symptoms persist beyond 2 to 4 weeks or new burrows appear. Suspected crusted scabies: dermatology advice, possible admission with isolation and barrier nursing, topical treatment plus oral ivermectin, and investigation for immunodeficiency. Seek specialist advice under 2 months.", source: "nice-cks-scabies", locator: "CKS Scabies: Summary; Scenario: Management of scabies", review: "unreviewed" },
+    { id: "SK-SCA-020", text: "Dermoscopy and the ink test; sexual health screen; health protection team for crusted scabies and outbreaks; permethrin application time of 8 to 12 hours and repeat after one week. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
