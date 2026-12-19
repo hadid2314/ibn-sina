@@ -18,3 +18,31 @@ Links into a condition appear automatically under "What can lead here" on that c
 ## Limits
 - A link says a path exists, not how often it happens in a given patient.
 - Non-gastro targets open their outline pages until those systems get study pages; their steps are unknown, so the chain stops there.
+
+## Branch points (trial, gallstones only, 2026-12-19)
+
+The editor asked for learners to be told, while working through a mechanism,
+that "from this point other conditions can arise", with typical and atypical
+routes. Trial on one condition before any rollout; the editor approves first.
+
+- `branchTrial` in `src/content/links/types.ts` lists the conditions that show
+  branch points (only `gallstones`). Steps with outgoing links get an orange dot
+  on the Mechanism map; selecting one opens a panel under the explanation
+  (`src/components/explorer/BranchPoint.tsx`).
+- First pass: predict (Student and Advanced), then reveal routes grouped
+  Typical and Atypical. Later passes show a collapsed button. Beginners see the
+  routes without the prediction step.
+- `route: "typical" | "atypical"` on a link is a teaching grouping, never a
+  measured frequency. Two atypical drafts added: gallstone ileus
+  (cholecystitis step to intestinal obstruction) and Mirizzi syndrome (meal
+  step to jaundice). Textbook verification pending, clinical review needed.
+- "Follow this route" opens the target at `#mechanism` with
+  `?from=<slug>&step=<step>`; the target shows a "Back to" banner that returns
+  to `?at=<step>`, which opens the source mechanism on that step.
+- "Save the connection" keeps a list in this browser only
+  (`ibnsina.connections.v1`); it is shown as My connections on the Linking
+  mechanisms tab. Syncing it to accounts needs a database change (the
+  `user_store` key check), so it is not synced yet.
+- Two unscored connection questions sit under Practice
+  (`src/content/links/questions.ts`); `validateLinks` checks each rests on a
+  real link.

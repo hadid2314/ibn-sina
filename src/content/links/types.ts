@@ -17,6 +17,9 @@
  */
 export type LinkKind = "causation" | "complication" | "risk" | "association";
 
+/** Teaching grouping for branch points. Not a measured frequency. */
+export type LinkRoute = "typical" | "atypical";
+
 export type ConditionLink = {
   /** Slug of the condition whose mechanism holds the step. Needs a full study page. */
   from: string;
@@ -37,6 +40,12 @@ export type ConditionLink = {
   caveat?: string;
   /** True when the link itself is uncertain or debated. Drawn dashed. */
   uncertain?: boolean;
+  /**
+   * Trial (branch points): "typical" is a route most learners should expect
+   * from this step; "atypical" is a rarer or easy-to-miss route. A teaching
+   * grouping only: it states no frequency. Left empty on links not yet sorted.
+   */
+  route?: LinkRoute;
   /** Never filled by Claude. A qualified reviewer changes this when they sign it off. */
   review: "needs-clinical-review";
 };
@@ -54,3 +63,10 @@ export const linkKindMeaning: Record<LinkKind, string> = {
   risk: "Raises the chance over months or years. Most people with this condition never develop it.",
   association: "Seen together more often than chance. The shared cause or the direction is not settled.",
 };
+
+/**
+ * Branch point trial: conditions whose mechanism shows "other conditions can
+ * arise here" panels. One condition until the editor approves a rollout.
+ * Kept here, not in ./index.ts, so client code can import it without the study pages.
+ */
+export const branchTrial: string[] = ["gallstones"];

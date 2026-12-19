@@ -10,27 +10,43 @@ const L = (x: Omit<ConditionLink, "review">): ConditionLink => ({ ...x, review: 
 export const gastroLinks: ConditionLink[] = [
   // Gallstones
   L({
-    from: "gallstones", step: "cholecystitis", to: "cholecystitis", kind: "complication", verb: "stays stuck and inflames",
+    from: "gallstones", step: "cholecystitis", to: "cholecystitis", kind: "complication", route: "typical", verb: "stays stuck and inflames",
     plain: "If a stone stays stuck in the gallbladder's exit, the trapped bile irritates the wall and it becomes inflamed.",
     via: "A stone that stays impacted in the cystic duct stops the gallbladder emptying. Trapped, concentrated bile inflames the wall, pressure rises and wall blood flow falls; infection often follows.",
     watch: "Pain that lasts beyond a few hours, fever, Murphy sign.",
   }),
   L({
-    from: "gallstones", step: "cbd", to: "acute-cholangitis", kind: "complication", verb: "blocks the bile duct, and infection builds behind it",
+    from: "gallstones", step: "cbd", to: "acute-cholangitis", kind: "complication", route: "typical", verb: "blocks the bile duct, and infection builds behind it",
     plain: "A stone that slips into the main bile duct can block it. Bile stops flowing and germs grow in it.",
     via: "A stone in the common bile duct obstructs drainage. Static bile lets gut bacteria multiply, and the rising duct pressure pushes bacteria and toxins into the blood.",
     watch: "Fever, right upper quadrant pain and jaundice together.",
   }),
   L({
-    from: "gallstones", step: "cbd", to: "jaundice", kind: "causation", verb: "blocks bile drainage, causing",
+    from: "gallstones", step: "cbd", to: "jaundice", kind: "causation", route: "typical", verb: "blocks bile drainage, causing",
     plain: "When the main bile duct is blocked, the yellow pigment bilirubin backs up into the blood.",
     via: "Conjugated bilirubin cannot drain into the duodenum, so it refluxes into the blood: obstructive (post-hepatic) jaundice with dark urine and pale stools.",
   }),
   L({
-    from: "gallstones", step: "pancreatitis", to: "acute-pancreatitis", kind: "complication", verb: "blocks the ampulla, triggering",
+    from: "gallstones", step: "pancreatitis", to: "acute-pancreatitis", kind: "complication", route: "typical", verb: "blocks the ampulla, triggering",
     plain: "A stone stuck where the bile duct and pancreatic duct meet can set off inflammation of the pancreas.",
     via: "A stone passing through or lodging at the ampulla of Vater obstructs pancreatic outflow. Enzymes activate inside acinar cells and the gland begins to digest itself.",
     caveat: "How a passing stone starts acinar injury (bile reflux, duct pressure, or both) is still debated.",
+  }),
+  // Atypical routes (branch point trial, 2026-12-19). Drafts from general
+  // teaching knowledge; textbook verification pending; no frequency stated.
+  L({
+    from: "gallstones", step: "cholecystitis", to: "intestinal-obstruction", kind: "complication", route: "atypical", verb: "can erode into the bowel and, as gallstone ileus, cause",
+    plain: "Rarely, a long-inflamed gallbladder sticks to the bowel and wears a hole into it. A large stone passes through and can block the small bowel further down.",
+    via: "Repeated inflammation glues the gallbladder to the duodenum. Pressure from a large stone erodes both walls and forms a cholecystoenteric fistula. The stone travels down the small bowel and impacts where the lumen is narrowest, usually near the ileocaecal valve: a mechanical obstruction.",
+    watch: "Older person with colicky pain, vomiting and distension that comes and goes; air in the biliary tree on imaging.",
+    caveat: "Rare. Textbook verification pending. Classically described in older women; it can occur without a clear history of biliary pain.",
+  }),
+  L({
+    from: "gallstones", step: "meal", to: "jaundice", kind: "causation", route: "atypical", verb: "can press on the common hepatic duct (Mirizzi syndrome), causing",
+    plain: "A stone stuck in the gallbladder's neck can squash the main bile duct next to it from the outside, so bile backs up even though no stone is in that duct.",
+    via: "A stone impacted in the gallbladder neck or cystic duct, with the inflammation around it, compresses the adjacent common hepatic duct. Bile drainage is obstructed from outside the duct, giving obstructive jaundice with no stone in the common bile duct.",
+    watch: "Jaundice with a stone in the gallbladder neck but a clear common bile duct on imaging.",
+    caveat: "Uncommon. Textbook verification pending. Matters at surgery because the anatomy is distorted and the duct is at risk of injury.",
   }),
 
   // Acute pancreatitis

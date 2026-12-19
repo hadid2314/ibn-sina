@@ -15,6 +15,48 @@ test.describe("gastroenterology explorer", () => {
     await expect(page.getByRole("tab").last()).toHaveText("Curiosity");
   });
 
+  test("branch point trial: predict, reveal typical and atypical routes, save, follow and come back", async ({ page }) => {
+    await page.goto("/gastro/gallstones?at=cbd#mechanism");
+    const panel = page.locator(".branch-point");
+    await expect(panel).toContainText("From here, 2 other conditions can arise.");
+    await panel.getByLabel(/Before you look/).fill("cholangitis");
+    await panel.getByRole("button", { name: "Reveal the routes" }).click();
+    await expect(panel.getByRole("heading", { name: "Typical" })).toBeVisible();
+    await expect(panel).toContainText("Acute cholangitis");
+    await expect(panel).toContainText("Your guess: cholangitis");
+    await panel.getByRole("button", { name: "Save the connection" }).first().click();
+    await expect(panel.getByRole("button", { name: "Saved to my connections" })).toHaveCount(1);
+
+    await panel.getByRole("link", { name: "Follow this route" }).first().click();
+    await expect(page).toHaveURL(/from=gallstones&step=cbd#mechanism$/);
+    await expect(page.locator(".route-banner")).toContainText("You came here from");
+    await page.getByRole("link", { name: /^Back to Gallstones/ }).click();
+    await expect(page).toHaveURL(/\?at=cbd#mechanism$/);
+    // Coming back lands on the same step.
+    await expect(page.locator(".node[aria-pressed=true]").first()).toContainText("Common bile duct");
+    // A later visit skips the prediction and shows the routes collapsed.
+    await page.reload();
+    await expect(page.locator(".branch-point").getByRole("button", { name: /Show the 2 routes/ })).toBeVisible();
+
+    await page.goto("/gastro/gallstones?at=cholecystitis#mechanism");
+    await page.locator(".branch-point").getByRole("button", { name: "Reveal the routes" }).click();
+    await expect(page.locator(".bp-atypical")).toContainText("Obstruction");
+
+    await page.goto("/gastro/gallstones#links");
+    await expect(page.locator(".my-connections")).toContainText("Acute cholangitis");
+  });
+
+  test("connection questions mark the answer and point back to the step", async ({ page }) => {
+    await page.goto("/gastro/gallstones#practice");
+    const q = page.locator(".cq").nth(1);
+    await q.locator(".option").nth(1).click();
+    await q.getByRole("button", { name: "Check" }).click();
+    await expect(q.locator(".option.right")).toContainText("gallstone ileus");
+    await q.getByRole("button", { name: "See the step on the mechanism" }).click();
+    await expect(page).toHaveURL(/#mechanism$/);
+    await expect(page.locator(".node[aria-pressed=true]").first()).toContainText("cholecystitis");
+  });
+
   test("Linking mechanisms: pick a step, follow the chain, walk back, and keep the place when the level changes", async ({ page }) => {
     await page.goto("/gastro/gallstones#links");
     await expect(page.getByRole("heading", { name: "Linking mechanisms", level: 2 })).toBeVisible();
@@ -268,7 +310,7 @@ test.describe("gastroenterology explorer", () => {
     await expect(page.getByRole("table")).toContainText("Red");
   });
 
-  for (const path of ["/", "/systems/gi", "/gastro/jaundice", "/gastro/jaundice#mechanism", "/gastro/jaundice#practice", "/gastro/jaundice#curiosity", "/gastro/jaundice#mind-map", "/gastro/gallstones#links", "/gastro/nausea", "/patient-log", "/progress"]) {
+  for (const path of ["/", "/systems/gi", "/gastro/jaundice", "/gastro/jaundice#mechanism", "/gastro/jaundice#practice", "/gastro/jaundice#curiosity", "/gastro/jaundice#mind-map", "/gastro/gallstones#links", "/gastro/gallstones?at=cbd#mechanism", "/gastro/gallstones#practice", "/gastro/nausea", "/patient-log", "/progress"]) {
     test(`no automated accessibility violations on ${path}`, async ({ page }) => {
       await page.goto(path);
       await page.waitForTimeout(1200);

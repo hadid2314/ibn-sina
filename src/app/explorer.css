@@ -1476,3 +1476,55 @@
   .ex .mtile:hover b, .ex .mtile:focus-visible b { color: #fff3e6; }
   .ex .mtile:hover .mtile-note, .ex .mtile:focus-visible .mtile-note { color: #ffcfa3; }
 }
+
+/* =====================================================================
+ * Branch points (trial on one condition). A quiet panel under the chosen
+ * mechanism step: predict, reveal typical and atypical routes, then keep
+ * going, follow a route into the next condition, or save the connection.
+ * ===================================================================== */
+.ex .branch-point {
+  --bp: #8f3a1c; --lk-causation: #8f3a1c; --lk-complication: #8f1d2c; --lk-risk: #7a5000; --lk-association: #5b6470;
+  margin-top: 1rem; padding: 0.9rem 1rem 1rem; border-radius: 14px;
+  border: 1px solid color-mix(in srgb, var(--bp) 35%, var(--line)); background: color-mix(in srgb, var(--bp) 5%, var(--card));
+  display: grid; gap: 0.6rem;
+}
+@media screen {
+  .ex .branch-point { --bp: #f0a07a; --lk-causation: #f0a07a; --lk-complication: #f08aa0; --lk-risk: #e7b84a; --lk-association: #a1a9a0; }
+}
+.ex .branch-point p { margin: 0; }
+.ex .bp-kicker { font: 600 0.78rem/1 var(--body); letter-spacing: 0.08em; text-transform: uppercase; color: var(--bp); }
+.ex .bp-lead { font-weight: 600; }
+.ex .bp-predict { display: grid; gap: 0.5rem; }
+.ex .bp-predict textarea { width: 100%; font: inherit; padding: 0.6rem 0.75rem; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: inherit; }
+.ex .bp-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+.ex .bp-actions .btn { min-height: 44px; }
+.ex .bp-yours { font-size: 0.95em; opacity: 0.85; }
+.ex .bp-group h4 { margin: 0.4rem 0 0.5rem; font: 600 1rem/1.2 var(--body); }
+.ex .bp-group h4 span { font-weight: 400; opacity: 0.75; margin-left: 0.35rem; }
+.ex .bp-group ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.6rem; }
+.ex .bp-route { padding: 0.7rem 0.85rem; border-radius: 12px; background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--lk-causation); display: grid; gap: 0.4rem; }
+.ex .bp-route.lk-complication { border-left: 2px solid var(--lk-complication); }
+.ex .bp-route.lk-risk { border-left: 3px dashed var(--lk-risk); }
+.ex .bp-route.lk-association { border-left: 3px dotted var(--lk-association); }
+.ex .bp-atypical .bp-route { border-style: dashed; border-left-style: solid; }
+.ex .bp-route-head { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: baseline; }
+.ex .bp-kind { font: 600 0.75rem/1 var(--body); letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.8; }
+.ex .bp-verb { font-style: italic; opacity: 0.9; }
+.ex .bp-watch, .ex .bp-caveat, .ex .bp-note { font-size: 0.92em; }
+.ex .bp-caveat, .ex .bp-note { opacity: 0.78; }
+.ex .node.has-branch { position: relative; }
+.ex .node.has-branch::after { content: ""; position: absolute; top: -6px; right: -6px; width: 14px; height: 14px; border-radius: 50%; background: #f0a07a; border: 2px solid var(--paper); }
+.ex .node.has-branch.ghost::after { display: none; }
+.ex .branch-hint .bp-dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: #f0a07a; vertical-align: middle; margin-right: 0.35rem; }
+.ex .route-banner { display: flex; flex-wrap: wrap; gap: 0.75rem 1rem; align-items: center; justify-content: space-between; margin: 0 0 1rem; border-left: 3px solid #f0a07a; }
+.ex .route-banner p { margin: 0; max-width: 62ch; }
+.ex .my-connections { margin-top: 1.5rem; }
+.ex .my-connections ul { list-style: none; padding: 0; margin: 0.5rem 0 0; display: grid; gap: 0.4rem; }
+.ex .my-connections li { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; justify-content: space-between; align-items: baseline; }
+.ex .cq-set { margin-top: 2.5rem; }
+.ex .cq .stem { font-family: var(--body); font-weight: 400; }
+@media print {
+  .ex .branch-point .bp-actions, .ex .bp-predict, .ex .route-banner .btn { display: none; }
+}
+.ex .chain .branch-point li { padding: 0.7rem 0.85rem; }
+.ex .chain .branch-point li::before { content: none; }

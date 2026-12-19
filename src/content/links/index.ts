@@ -1,12 +1,13 @@
 import type { ConditionLink, LinkKind } from "./types";
 import { gastroLinks } from "./gastro";
+import { connectionQuestions } from "./questions";
 import { topicPages } from "@/content/gastro/topics";
 import { getEntry as getGastroEntry, displayName } from "@/content/gastro/catalogue";
 import { getMlaEntry, hrefFor, mlaName } from "@/content/mla";
 import type { NodeKind } from "@/content/gastro/types";
 
-export type { ConditionLink, LinkKind } from "./types";
-export { linkKindLabel, linkKindMeaning } from "./types";
+export type { ConditionLink, LinkKind, LinkRoute } from "./types";
+export { linkKindLabel, linkKindMeaning, branchTrial } from "./types";
 
 /** Every link, all systems. A new system adds its own file and one line here. */
 export const allLinks: ConditionLink[] = [...gastroLinks];
@@ -94,6 +95,12 @@ export function validateLinks(links: ConditionLink[] = allLinks): string[] {
     if (!kinds.includes(l.kind)) problems.push(`${id}: unknown kind "${l.kind}"`);
     if (!l.verb.trim() || !l.plain.trim() || !l.via.trim()) problems.push(`${id}: verb, plain and via are all required`);
     if (l.review !== "needs-clinical-review") problems.push(`${id}: review status may only be changed by a qualified reviewer`);
+    if (l.route !== undefined && l.route !== "typical" && l.route !== "atypical") problems.push(`${id}: route must be typical or atypical`);
+  }
+  for (const q of connectionQuestions) {
+    if (!links.some((l) => l.from === q.from && l.step === q.link.step && l.to === q.link.to))
+      problems.push(`question ${q.id}: rests on a link that does not exist (${q.from} ${q.link.step} -> ${q.link.to})`);
+    if (q.correct < 0 || q.correct >= q.options.length) problems.push(`question ${q.id}: correct answer out of range`);
   }
   return problems;
 }

@@ -5,7 +5,7 @@ import { useState, useSyncExternalStore } from "react";
 import type { CatalogueEntry, Finding, Level, MechanismNode, TopicPage } from "@/content/gastro/types";
 import { displayName, regionLabel } from "@/content/gastro/catalogue";
 import { getMlaEntry, hrefFor, mlaName } from "@/content/mla";
-import { useLevel, useProgress } from "@/lib/useLocal";
+import { useConnections, useLevel, useProgress } from "@/lib/useLocal";
 import { ragLabel } from "@/lib/progress";
 import Icon from "./Icon";
 import { BubbleStage } from "./Depth";
@@ -20,6 +20,10 @@ import { plates } from "@/content/gastro/plates";
 import PatientViewer from "@/components/patient3d/PatientViewer";
 import LinkingMechanisms from "./LinkingMechanisms";
 import type { LinkGraph } from "@/content/links";
+import { branchTrial } from "@/content/links/types";
+import { connectionQuestionsFor } from "@/content/links/questions";
+import BranchPoint from "./BranchPoint";
+import ConnectionQuestions from "./ConnectionQuestions";
 
 const tabs = [
   { id: "overview", label: "Overview" },
@@ -48,6 +52,9 @@ const subscribeHash = (cb: () => void) => {
   };
 };
 const readHash = () => window.location.hash.slice(1);
+const readSearch = () => window.location.search;
+/** Query string, read in the browser only so pages stay static. */
+const useSearch = () => new URLSearchParams(useSyncExternalStore(subscribeHash, readSearch, () => ""));
 
 /** The open section lives in the URL hash, so back and forward return to the exact section. */
 function useTab(): [TabId, (t: TabId) => void] {
@@ -134,6 +141,24 @@ export default function TopicView({ topic, entry, place, graph }: { topic: Topic
   const [shownAnswers, setShownAnswers] = useState<Set<number>>(new Set());
   const [allSteps, setAllSteps] = useState(false);
   const [mechStep, setMechStep] = useState<string | null>(null);
+  const query = useSearch();
+  // ?at=<step> opens the mechanism on that step (the way back from a followed route).
+  const at = query.get("at") ?? undefined;
+  const atStep = at && topic.mechanism.some((n) => n.id === at) ? at : undefined;
+  // ?from=<slug>&step=<step> says the reader followed a branch point here from another condition.
+  const routeFrom = query.get("from");
+  const routeStep = query.get("step");
+  const fromNode = routeFrom ? graph?.nodes[routeFrom] : undefined;
+  const fromStepLabel = fromNode?.steps?.find((x) => x.id === routeStep)?.label;
+  const branching = Boolean(graph && branchTrial.includes(topic.slug));
+  const branchIds = branching ? [...new Set(graph!.links.filter((l) => l.from === topic.slug).map((l) => l.step))] : undefined;
+  const renderBranch = branching
+    ? (id: string) => (
+        <BranchPoint key={id} graph={graph!} step={id} level={level} />
+      )
+    : undefined;
+  const [connections, , removeConnection, connKey] = useConnections();
+  const myConnections = Object.entries(connections).filter(([, c]) => c.from === topic.slug || c.to === topic.slug);
   const showClaims = level !== "beginner";
   const overlay = topic.levels ?? {};
   const lv = (t: string) => (level === "student" ? t : (overlay[t]?.[level] ?? t));
@@ -434,6 +459,29 @@ export default function TopicView({ topic, entry, place, graph }: { topic: Topic
               <p className="print-only mind-print-head">
                 <b>{displayName(entry)}</b> <span>{levelNames[level]}: how it happens</span>
               </p>
+              {fromNode && routeStep && (
+                <div className="route-banner card">
+                  <p>
+                    You came here from <b>{fromNode.name}</b>
+                    {fromStepLabel ? (
+                      <>
+                        {" "}
+                        at the step <b>{lv(fromStepLabel)}</b>
+                      </>
+                    ) : null}
+                    . Work through how {displayName(entry).toLowerCase()} unfolds, then go back to where you branched off.
+                  </p>
+                  <Link className="btn ghost" href={`${fromNode.href}?at=${encodeURIComponent(routeStep)}#mechanism`}>
+                    Back to {fromNode.name}
+                  </Link>
+                </div>
+              )}
+              {branching && (
+                <p className="panel-intro branch-hint">
+                  <span className="bp-dot" aria-hidden="true" />
+                  Steps with an orange dot are branch points: other conditions can arise there. Select one to predict where it leads.
+                </p>
+              )}
               {plates[topic.slug] && (
                 <p className="panel-intro">
                   <Link href={`/gastro/${topic.slug}/stages`}>See each stage drawn as a picture</Link>
@@ -443,12 +491,14 @@ export default function TopicView({ topic, entry, place, graph }: { topic: Topic
                 <div className="mech-with-patient">
                   <div>
                   <Mechanism
-                    key={`${focus.nonce}-${level === "advanced" ? "a" : "b"}`}
+                    key={`${focus.nonce}-${level === "advanced" ? "a" : "b"}-${atStep ?? ""}`}
                     nodes={topic.mechanism}
                     level={level}
-                    initialFocus={focus.id}
+                    initialFocus={focus.id ?? atStep}
                     onClaim={openClaim}
                     onStep={setMechStep}
+                    branchIds={branchIds}
+                    renderBranch={renderBranch}
                     back={cameFrom ? { label: tabs.find((t) => t.id === cameFrom.tab)?.label ?? "where you were", onBack: goBack } : undefined}
                   />
                   </div>
@@ -458,11 +508,13 @@ export default function TopicView({ topic, entry, place, graph }: { topic: Topic
                 </div>
               ) : (
                 <Mechanism
-                  key={`${focus.nonce}-${level === "advanced" ? "a" : "b"}`}
+                  key={`${focus.nonce}-${level === "advanced" ? "a" : "b"}-${atStep ?? ""}`}
                   nodes={topic.mechanism}
                   level={level}
-                  initialFocus={focus.id}
+                  initialFocus={focus.id ?? atStep}
                   onClaim={openClaim}
+                  branchIds={branchIds}
+                  renderBranch={renderBranch}
                   back={cameFrom ? { label: tabs.find((t) => t.id === cameFrom.tab)?.label ?? "where you were", onBack: goBack } : undefined}
                 />
               )}
@@ -473,7 +525,33 @@ export default function TopicView({ topic, entry, place, graph }: { topic: Topic
             <>
               <h2>Linking mechanisms</h2>
               {graph && graph.links.length > 0 ? (
-                <LinkingMechanisms graph={graph} level={level} />
+                <>
+                  <LinkingMechanisms graph={graph} level={level} />
+                  {myConnections.length > 0 && (
+                    <section className="card my-connections" aria-labelledby="myconn-head">
+                      <h3 id="myconn-head">My connections</h3>
+                      <p className="level-hint">Saved on this device from branch points.</p>
+                      <ul>
+                        {myConnections.map(([id, c]) => {
+                          const f = graph.nodes[c.from];
+                          const t = graph.nodes[c.to];
+                          const st = f?.steps?.find((x) => x.id === c.step)?.label;
+                          return (
+                            <li key={id}>
+                              <span>
+                                <b>{f?.name ?? c.from}</b>
+                                {st ? <> ({lv(st)})</> : null} → <b>{t?.name ?? c.to}</b>
+                              </span>
+                              <button type="button" className="linkish" onClick={() => removeConnection(connKey(c))}>
+                                Remove
+                              </button>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    </section>
+                  )}
+                </>
               ) : (
                 <p className="panel-intro">No links written for this condition yet.</p>
               )}
@@ -641,6 +719,7 @@ export default function TopicView({ topic, entry, place, graph }: { topic: Topic
               <h2>Five assessed questions</h2>
               <p className="panel-intro">One at a time. Rate your confidence before you check. Q1 and Q2 you mark yourself against a checklist; Q3 to Q5 are marked strictly.</p>
               <Practice topic={topic} />
+              <ConnectionQuestions questions={connectionQuestionsFor(topic.slug)} onFollow={(step) => openMap(step, "cq-head")} />
             </>
           )}
 
