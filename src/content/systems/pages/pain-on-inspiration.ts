@@ -182,7 +182,7 @@ export const painOnInspiration: TopicPage = {
   investigations: {
     initial: [
       { test: "Observations including oxygen saturation", shows: "Hypoxia, tachycardia or hypotension suggest PE, pneumothorax or pneumonia.", node: "pain", claims: ["RSP-PLP-020"] },
-      { test: "ECG", shows: "Sinus tachycardia or right heart strain in PE; widespread ST elevation and PR depression in pericarditis; excludes myocardial infarction.", node: "inflamed", claims: ["RSP-PLP-020"] },
+      { test: "ECG", shows: "Sinus tachycardia or right heart strain in PE; widespread ST elevation and PR depression in pericarditis; excludes myocardial infarction.", node: "inflamed", claims: ["RSP-PLP-002", "RSP-PLP-020"] },
       {
         test: "Chest radiograph",
         shows: {
@@ -195,10 +195,10 @@ export const painOnInspiration: TopicPage = {
       { test: "Bloods: FBC, CRP, U&E, troponin", shows: "Infection, myocardial involvement, and renal function before contrast.", node: "inflamed", claims: ["RSP-PLP-020"] },
     ],
     confirmatory: [
-      { test: "Two-level Wells score, then D-dimer if PE is unlikely or CTPA if likely", shows: "Excludes or confirms pulmonary embolism.", node: "infarct", claims: ["RSP-PLP-020"] },
+      { test: "Two-level Wells score, then D-dimer if PE is unlikely or CTPA if likely", shows: "Excludes or confirms pulmonary embolism.", node: "infarct", claims: ["RSP-PLP-001", "RSP-PLP-020"] },
     ],
     definitive: [
-      { test: "CT pulmonary angiography (or ventilation-perfusion scan if CT is unsuitable)", shows: "Filling defects in the pulmonary arteries.", node: "tests", claims: ["RSP-PLP-020"] },
+      { test: "CT pulmonary angiography (or ventilation-perfusion scan if CT is unsuitable)", shows: "Filling defects in the pulmonary arteries.", node: "tests", claims: ["RSP-PLP-001", "RSP-PLP-020"] },
       { test: "Echocardiogram", shows: "Pericardial effusion in pericarditis; right ventricular strain in large PE.", node: "inflamed", claims: ["RSP-PLP-020"] },
     ],
   },
@@ -206,16 +206,16 @@ export const painOnInspiration: TopicPage = {
     immediate: [
       { action: "ABCDE assessment; oxygen if hypoxic", claims: ["RSP-PLP-020"] },
       { action: "Suspected tension pneumothorax: immediate needle decompression or thoracostomy, then a chest drain", claims: ["RSP-PLP-020"] },
-      { action: "PE likely and no contraindication: start anticoagulation while awaiting imaging", claims: ["RSP-PLP-020"] },
+      { action: "PE likely and no contraindication: start anticoagulation while awaiting imaging", claims: ["RSP-PLP-001", "RSP-PLP-020"] },
     ],
     firstLine: [
-      { action: "Pneumothorax: conservative care, aspiration or a chest drain depending on size, symptoms and underlying lung disease", claims: ["RSP-PLP-020"] },
+      { action: "Pneumothorax: conservative care, aspiration or a chest drain depending on size, symptoms and underlying lung disease", claims: ["RSP-PLP-003", "RSP-PLP-020"] },
       { action: "Pneumonia: antibiotics guided by severity; pericarditis and viral pleurisy: NSAIDs, with colchicine often added in pericarditis", claims: ["RSP-PLP-020"] },
       { action: "Adequate analgesia for all causes, so that the patient can breathe deeply and cough", claims: ["RSP-PLP-020"] },
     ],
     definitive: [
-      { action: "Confirmed PE: continue anticoagulation for a defined period and look for a provoking cause", claims: ["RSP-PLP-020"] },
-      { action: "Recurrent or persistent pneumothorax: respiratory and thoracic surgical referral", claims: ["RSP-PLP-020"] },
+      { action: "Confirmed PE: continue anticoagulation for a defined period and look for a provoking cause", claims: ["RSP-PLP-001", "RSP-PLP-020"] },
+      { action: "Recurrent or persistent pneumothorax: respiratory and thoracic surgical referral", claims: ["RSP-PLP-003", "RSP-PLP-020"] },
     ],
     escalation: [
       { action: "PE with shock: senior and critical care review for thrombolysis", claims: ["RSP-PLP-020"] },
@@ -329,9 +329,12 @@ export const painOnInspiration: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.btsPleural2023, S.cksChestPain, S.ng158, S.ukGuidance, S.textbook],
   claims: [
     { id: "RSP-PLP-010", text: "Pain innervation of the parietal pleura, pericardium and chest wall; insensitivity of the visceral pleura; pleural inflammation, pulmonary infarction, pneumothorax and chest wall mechanisms; referred shoulder tip and abdominal pain; examination findings including rubs; radiographic and ECG findings; tension pneumothorax physiology; atelectasis from splinting; effusion separating inflamed pleura. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "RSP-PLP-001", text: "Two-level Wells score (PE likely above 4); CTPA immediately if likely; D-dimer within 4 hours if unlikely, with an age-adjusted threshold considered over 50; V/Q SPECT if contrast allergy, creatinine clearance below 30 mL/min or high radiation risk; interim anticoagulation if tests are delayed beyond 4 hours; no further cancer tests without symptoms or signs; apixaban or rivaroxaban first, else LMWH then dabigatran or edoxaban, or LMWH with a vitamin K antagonist; outpatient care for low-risk PE; thrombolysis and unfractionated heparin only with haemodynamic instability; at least 3 months then review; cancer and antiphospholipid syndrome choices; vena cava filters in limited cases.", source: "nice-ng158", locator: "Recommendations 1.1.1 to 1.9.5 (diagnosis, treatment, duration, cancer, antiphospholipid syndrome, filters)", review: "unreviewed" },
+    { id: "RSP-PLP-002", text: "Chest pain causes: cardiac (ACS, stable angina, dissection, pericarditis, tamponade, myocarditis, heart failure, arrhythmia), respiratory (PE, pneumothorax, pneumonia, asthma, effusion), gastrointestinal (pancreatitis, oesophageal rupture, peptic ulcer, reflux, spasm), musculoskeletal, herpes zoster, cancer and non-specific pain (about 16% in primary care). Emergency admission for RR over 30, HR over 130, systolic under 90 or diastolic under 60 mmHg, SpO2 under 92% or cyanosis, altered consciousness or temperature over 38.5 C, and for suspected ACS with current pain, complications, or pain in the last 12 hours with an abnormal or unavailable ECG. Same-day assessment for suspected ACS with pain in the last 12 hours and a normal ECG, or pain 12 to 72 hours ago, without complications; urgent (within 2 weeks) for pain over 72 hours ago without complications, such as a rapid access chest pain clinic; routine referral for unexplained or persistent pain.", source: "nice-cks-chest-pain", locator: "Summary", review: "unreviewed" },
+    { id: "RSP-PLP-003", text: "BTS 2023: conservative management can be considered for minimally symptomatic or asymptomatic primary spontaneous pneumothorax in adults, whatever its size; ambulatory management for primary spontaneous pneumothorax where support, expertise and follow-up exist; otherwise needle aspiration or tube drainage. Chemical pleurodesis can be considered to prevent recurrence of secondary spontaneous pneumothorax. Surgery can be considered at first presentation when preventing recurrence matters (tension pneumothorax, high-risk occupations such as divers and pilots), and should be considered after a second ipsilateral or first contralateral pneumothorax; surgical pleurodesis and/or bullectomy, usually by VATS. Autologous blood pleurodesis or endobronchial therapy for persistent air leak if unfit for surgery. Discuss options with the patient, favouring the least invasive; give discharge and activity advice to everyone.", source: "bts-pleural-2023", locator: "Summary of recommendations and good practice points: spontaneous pneumothorax", review: "unreviewed" },
     { id: "RSP-PLP-020", text: "Observations, ECG, chest radiograph and bloods; two-level Wells score with D-dimer or CT pulmonary angiography; echocardiography; oxygen if hypoxic; immediate decompression of tension pneumothorax; anticoagulation pending imaging; management of pneumothorax by size and symptoms; antibiotics for pneumonia; NSAIDs and colchicine for pericarditis; analgesia and physiotherapy; thrombolysis for PE with shock; high-dependency care for multiple rib fractures in older people; specialist referral for recurrent pneumothorax. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

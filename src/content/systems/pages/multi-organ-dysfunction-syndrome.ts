@@ -157,7 +157,7 @@ export const multiOrganDysfunctionSyndrome: TopicPage = {
           student: "Hypoxaemia, metabolic acidosis and raised lactate; the PaO2/FiO2 ratio grades lung injury.",
         },
         node: "labs",
-        claims: ["GM-MODS-020"],
+        claims: ["GM-MODS-001", "GM-MODS-020"],
       },
       { test: "FBC, U&E, liver function, coagulation, fibrinogen, glucose", shows: "Thrombocytopenia, AKI, cholestasis and DIC pattern.", node: "labs", claims: ["GM-MODS-020"] },
     ],
@@ -170,8 +170,8 @@ export const multiOrganDysfunctionSyndrome: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Recognise early, escalate to senior and critical care teams; oxygen, IV access, fluid resuscitation guided by response", claims: ["GM-MODS-020"] },
-      { action: "If sepsis is suspected: cultures then broad-spectrum antibiotics without delay; find and control the source", claims: ["GM-MODS-020"] },
+      { action: "Recognise early, escalate to senior and critical care teams; oxygen, IV access, fluid resuscitation guided by response", claims: ["GM-MODS-001", "GM-MODS-020"] },
+      { action: "If sepsis is suspected: cultures then broad-spectrum antibiotics without delay; find and control the source", claims: ["GM-MODS-001", "GM-MODS-020"] },
     ],
     firstLine: [
       { action: "Circulation: vasopressor (noradrenaline first line) to maintain perfusion pressure once fluid-replete, with arterial and central lines", claims: ["GM-MODS-020"] },
@@ -290,9 +290,10 @@ export const multiOrganDysfunctionSyndrome: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng253, S.ukGuidance, S.textbook],
   claims: [
     { id: "GM-MODS-010", text: "Definition of MODS; triggers; PAMPs, DAMPs and cytokine cascades; endothelial glycocalyx injury, nitric oxide and tissue factor; microcirculatory shunting and mitochondrial dysfunction (cytopathic hypoxia); organ manifestations; compensatory immune suppression; mortality rising with organ number; post-intensive care syndrome; mimics such as HLH and paracetamol hepatotoxicity; hypotheses of adaptive organ shutdown. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "GM-MODS-001", text: "Adults 16 and over (not pregnant or recently pregnant), hospital settings: grade risk with history, examination and NEWS2 using clinical judgement (7 or more high, 5 to 6 medium, 1 to 4 low, 0 very low); a single parameter scoring 3 needs high-priority review by FY2 or above; mottled or ashen skin, non-blanching rash or cyanosis, or deterioration, raise risk above the score. Recalculate every 30 minutes (high), hourly (medium), 4 to 6 hours (low). Take microbiological and blood samples before antimicrobials. High risk: urgent FY2+ assessment; venous gas with glucose and lactate, blood culture, FBC, CRP, U&E, creatinine, LFTs, clotting, consider procalcitonin; broad-spectrum IV antibiotics within 1 hour of the NEWS2 score; IV fluid bolus within 1 hour unless contraindicated, isotonic crystalloid (balanced such as Hartmann's, or 0.9% saline), 250 mL ideally over 10 to 15 minutes, repeat to 1,000 mL total with reassessment, then senior advice. Vasopressors after discussion with critical care, possibly peripherally. No response within 1 hour: senior decision maker attends, critical care involved. Medium risk with lactate over 2 mmol/L or AKI: treat as high risk; otherwise review within 1 hour and consider deferring antibiotics up to 3 hours (low risk up to 6 hours).", source: "nice-ng253", locator: "Recommendations 1.6.1 to 1.6.5, 1.8.1 to 1.8.9, 1.8.11, 1.8.15 to 1.8.23", review: "unreviewed" },
     { id: "GM-MODS-020", text: "Early recognition and escalation; ABCDE and early warning scores; blood gas, lactate, bloods, coagulation, cultures and source imaging; SOFA scoring; prompt antibiotics and source control in sepsis; fluid guided by response; noradrenaline first-line vasopressor; lung-protective ventilation and prone positioning; renal replacement therapy indications; blood products in DIC; nutrition, VTE and stress ulcer prophylaxis, care bundles and early mobilisation; ECMO in selected cases; goals of care and rehabilitation. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

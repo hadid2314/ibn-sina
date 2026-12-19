@@ -179,9 +179,9 @@ export const hospitalAcquiredInfections: TopicPage = {
           student: "Severity and source: inspect every device and wound, examine chest and abdomen, and review the drug chart for recent antibiotics.",
         },
         node: "features",
-        claims: ["INF-HAI-020"],
+        claims: ["INF-HAI-001", "INF-HAI-020"],
       },
-      { test: "Blood cultures before antibiotics, with full blood count, C-reactive protein, renal function and lactate", shows: "Bacteraemia, the inflammatory response and organ dysfunction.", node: "cultures", claims: ["INF-HAI-020"] },
+      { test: "Blood cultures before antibiotics, with full blood count, C-reactive protein, renal function and lactate", shows: "Bacteraemia, the inflammatory response and organ dysfunction.", node: "cultures", claims: ["INF-HAI-001", "INF-HAI-020"] },
     ],
     confirmatory: [
       { test: "Samples directed by the suspected site: urine culture, sputum culture, wound swab or pus", shows: "The organism and its sensitivities. Interpret with the clinical picture, because devices and wounds are often colonised.", node: "colonisation", claims: ["INF-HAI-020"] },
@@ -195,7 +195,7 @@ export const hospitalAcquiredInfections: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Sepsis: senior review, oxygen if hypoxic, intravenous fluids, cultures and then intravenous antibiotics within the first hour, with urine output monitoring", claims: ["INF-HAI-020"] },
+      { action: "Sepsis: senior review, oxygen if hypoxic, intravenous fluids, cultures and then intravenous antibiotics within the first hour, with urine output monitoring", claims: ["INF-HAI-001", "INF-HAI-020"] },
       { action: "Isolate patients with diarrhoea or a suspected transmissible infection, and use the correct protective equipment", claims: ["INF-HAI-020"] },
     ],
     firstLine: [
@@ -317,9 +317,10 @@ export const hospitalAcquiredInfections: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng253, S.ukGuidance, S.textbook],
   claims: [
     { id: "INF-HAI-010", text: "Definition of hospital acquired infection (onset 48 hours or more after admission), host, device, antibiotic and transmission factors, colonisation versus infection, biofilm, colonisation resistance and C. difficile pathogenesis, the main syndromes and organisms, clinical features including atypical presentation in older people, and the timing of post-operative fever. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "INF-HAI-001", text: "Adults 16 and over (not pregnant or recently pregnant), hospital settings: grade risk with history, examination and NEWS2 using clinical judgement (7 or more high, 5 to 6 medium, 1 to 4 low, 0 very low); a single parameter scoring 3 needs high-priority review by FY2 or above; mottled or ashen skin, non-blanching rash or cyanosis, or deterioration, raise risk above the score. Recalculate every 30 minutes (high), hourly (medium), 4 to 6 hours (low). Take microbiological and blood samples before antimicrobials. High risk: urgent FY2+ assessment; venous gas with glucose and lactate, blood culture, FBC, CRP, U&E, creatinine, LFTs, clotting, consider procalcitonin; broad-spectrum IV antibiotics within 1 hour of the NEWS2 score; IV fluid bolus within 1 hour unless contraindicated, isotonic crystalloid (balanced such as Hartmann's, or 0.9% saline), 250 mL ideally over 10 to 15 minutes, repeat to 1,000 mL total with reassessment, then senior advice. Vasopressors after discussion with critical care, possibly peripherally. No response within 1 hour: senior decision maker attends, critical care involved. Medium risk with lactate over 2 mmol/L or AKI: treat as high risk; otherwise review within 1 hour and consider deferring antibiotics up to 3 hours (low risk up to 6 hours).", source: "nice-ng253", locator: "Recommendations 1.6.1 to 1.6.5, 1.8.1 to 1.8.9, 1.8.11, 1.8.15 to 1.8.23", review: "unreviewed" },
     { id: "INF-HAI-020", text: "Sepsis screening with cultures before antibiotics and treatment within the first hour; site-directed samples, chest X-ray and C. difficile stool testing; paired line cultures and imaging for collections; source control by device removal and drainage; empirical antibiotics by local policy with review at 48 to 72 hours; oral vancomycin, stopping the provoking antibiotic and isolation for C. difficile; soap and water hand washing for diarrhoeal illness; no treatment of asymptomatic catheter bacteriuria; prevention by hand hygiene, asepsis, device review, MRSA screening and decolonisation, and stewardship. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

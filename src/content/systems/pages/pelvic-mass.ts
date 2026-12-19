@@ -33,7 +33,7 @@ export const pelvicMass: TopicPage = {
     "Pregnancy test first in anyone who could be pregnant.",
     "Ultrasound (transvaginal and transabdominal) is the first imaging for a pelvic mass.",
     "Postmenopausal woman with a mass: CA-125 and ultrasound, and refer urgently if a mass or ascites is found.",
-    "Persistent bloating, early satiety, pelvic pain or urinary frequency in a woman over 50: think ovarian cancer.",
+    "Persistent bloating, early satiety, pelvic pain or urinary frequency in a woman aged 40 or over: check CA-125 and think ovarian cancer.",
     "Sudden pain with an ovarian mass: torsion until proved otherwise; it is a surgical emergency.",
   ],
   mechanism: [
@@ -175,10 +175,10 @@ export const pelvicMass: TopicPage = {
         claims: ["GYP-QPM-020"],
       },
       { test: "Abdominal, speculum and bimanual examination", shows: "Origin of the mass, whether it moves with the cervix (uterine) or separately (adnexal), tenderness, ascites.", node: "pressure", claims: ["GYP-QPM-020"] },
-      { test: "Full blood count, renal function, CRP; CA-125 in women over 50 or with suspicious features", shows: "Anaemia from heavy bleeding, infection markers, renal function before contrast; CA-125 for malignancy risk.", node: "markers", claims: ["GYP-QPM-020"] },
+      { test: "Full blood count, renal function, CRP; CA-125 in women aged 40 or over with persistent symptoms, or with suspicious features", shows: "Anaemia from heavy bleeding, infection markers, renal function before contrast; CA-125 for malignancy risk.", node: "markers", claims: ["GYP-QPM-001", "GYP-QPM-020"] },
     ],
     confirmatory: [
-      { test: "Transvaginal and transabdominal pelvic ultrasound", shows: "Uterine versus adnexal origin, cystic versus solid, septa and papillary projections, ascites; fibroids and their position.", node: "markers", claims: ["GYP-QPM-020"] },
+      { test: "Transvaginal and transabdominal pelvic ultrasound", shows: "Uterine versus adnexal origin, cystic versus solid, septa and papillary projections, ascites; fibroids and their position.", node: "markers", claims: ["GYP-QPM-001", "GYP-QPM-020"] },
       { test: "Risk of malignancy index from ultrasound score, menopausal status and CA-125", shows: "Stratifies adnexal masses for referral to a gynaecological oncology centre.", node: "markers", claims: ["GYP-QPM-020"] },
     ],
     definitive: [
@@ -199,7 +199,7 @@ export const pelvicMass: TopicPage = {
       { action: "Suspected ovarian cancer: multidisciplinary team management, usually cytoreductive surgery with platinum-based chemotherapy", claims: ["GYP-QPM-020"] },
     ],
     escalation: [
-      { action: "Palpable mass or ascites not obviously fibroids, or high-risk ultrasound and CA-125: urgent suspected cancer referral to gynaecological oncology. Shock or suspected ectopic or torsion: emergency gynaecology", claims: ["GYP-QPM-020"] },
+      { action: "Palpable mass or ascites not obviously fibroids, or high-risk ultrasound and CA-125: urgent suspected cancer referral to gynaecological oncology. Shock or suspected ectopic or torsion: emergency gynaecology", claims: ["GYP-QPM-001", "GYP-QPM-020"] },
     ],
   },
   reasoning: [
@@ -223,7 +223,7 @@ export const pelvicMass: TopicPage = {
       prompt: "Where does ovarian cancer spread first, and what does that do to the abdomen?",
       keyPoints: ["Ovary lies free in the peritoneal cavity", "Tumour cells shed onto the peritoneum early", "Peritoneal deposits produce ascites", "Ascites and omental disease distend the abdomen and press on the stomach", "Visceral stretch gives vague discomfort, not sharp pain"],
       model: "The ovary sits free in the peritoneal cavity, so cancer cells shed early onto the peritoneum and omentum. Peritoneal deposits produce ascites and omental thickening, which distend the abdomen and compress the stomach and bladder. The result is vague bloating, early satiety and urinary frequency rather than sharp localised pain, so the diagnosis is often made late.",
-      rule: "Bloated, over 50, new: think ovary.",
+      rule: "Persistent bloating at 40 or over: CA-125, then ultrasound if raised.",
     },
     q2: {
       kind: "recognition",
@@ -309,9 +309,10 @@ export const pelvicMass: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng12, S.ukGuidance, S.textbook],
   claims: [
     { id: "GYP-QPM-010", text: "Pelvic anatomy and the normal size of the uterus and ovaries; causes of pelvic masses by organ (pregnancy, fibroids, adenomyosis, functional and neoplastic ovarian cysts, ectopic pregnancy, hydrosalpinx, tubo-ovarian abscess, bladder, bowel and kidney mimics); pressure symptoms; peritoneal spread of ovarian cancer and ascites; torsion, rupture and haemorrhage; venous compression and thrombosis; tubal origin of high-grade serous cancer and the screening debate. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "GYP-QPM-001", text: "NICE NG12 (updated April 2026): refer on the suspected cancer pathway if examination finds ascites or a pelvic or abdominal mass that is not obviously fibroids. For persistent or frequent (especially more than 12 times a month) bloating, early satiety or loss of appetite, pelvic or abdominal pain, or urinary urgency or frequency, and for new irritable bowel symptoms at 50 or over: at 40 or over measure CA125 and arrange urgent ultrasound if it reaches the age-specific threshold (35 IU/mL at 40 to 49, 31 at 50 to 59, 24 at 60 to 69, 25 at 70 to 79, 31 at 80 and over); at 39 or under do not use CA125 alone and consider urgent ultrasound. Refer if ultrasound suggests cancer; otherwise look for other causes and safety-net.", source: "nice-ng12", locator: "Recommendations 1.5.1 to 1.5.11 and table 1", review: "unreviewed" },
     { id: "GYP-QPM-020", text: "Pregnancy test first and empty bladder before examination; examination; full blood count, renal function, CRP; CA-125 in women with persistent symptoms, then ultrasound if it reaches the age-specific threshold (NICE NG12, April 2026); transvaginal and transabdominal ultrasound; risk of malignancy index; germ cell tumour markers in younger women with a complex mass; CT staging and histology; resuscitation and urgent laparoscopy for torsion or rupture; repeat ultrasound for small simple premenopausal cysts; symptom-based fibroid treatment; cystectomy for persistent benign cysts; surgery and chemotherapy for ovarian cancer; urgent suspected cancer referral for a mass or ascites. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

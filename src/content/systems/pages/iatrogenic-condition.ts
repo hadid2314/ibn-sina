@@ -175,12 +175,12 @@ export const iatrogenicCondition: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "ABCDE assessment; anaphylaxis: adrenaline 500 micrograms intramuscularly (0.5 mL of 1 in 1000) for an adult, repeated after 5 minutes if needed", claims: ["OTH-IAT-020"] },
+      { action: "ABCDE assessment; anaphylaxis: adrenaline 500 micrograms intramuscularly (0.5 mL of 1 in 1000) for an adult, repeated after 5 minutes if needed", claims: ["OTH-IAT-002", "OTH-IAT-020"] },
       { action: "Stop, withhold or reverse the likely cause (for example naloxone for opioid toxicity, anticoagulant reversal for major bleeding)", claims: ["OTH-IAT-020"] },
     ],
     firstLine: [
       { action: "Treat the consequence: correct fluids and electrolytes, treat infection, manage the complication", claims: ["OTH-IAT-020"] },
-      { action: "Full medicines reconciliation and review; record the reaction clearly in the notes and allergy record", claims: ["OTH-IAT-020"] },
+      { action: "Full medicines reconciliation and review; record the reaction clearly in the notes and allergy record", claims: ["OTH-IAT-001", "OTH-IAT-020"] },
     ],
     definitive: [
       { action: "Be open: explain to the patient and family what happened, apologise and record the conversation (duty of candour)", claims: ["OTH-IAT-020"] },
@@ -296,9 +296,11 @@ export const iatrogenicCondition: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.rcukAnaphylaxis, S.cg183, S.ukGuidance, S.textbook],
   claims: [
     { id: "OTH-IAT-010", text: "Types of iatrogenic harm, type A and type B adverse drug reactions, pharmacokinetic and pharmacodynamic changes with age, drug causes of electrolyte disturbance and kidney injury, prescribing cascades, dechallenge, systems thinking (Swiss cheese model), and evidence on reporting culture. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "OTH-IAT-001", text: "NICE CG183: suspect drug allergy from the history, examination and timing (anaphylaxis or urticaria usually within 1 hour; exanthem or fixed drug eruption 6 to 10 days after first exposure; DRESS 2 to 6 weeks; Stevens-Johnson syndrome or toxic epidermal necrolysis 7 to 14 days; within 3 days of re-exposure). Allergy is more likely if the drug is known to cause that reaction or a similar reaction occurred before, and less likely with a possible non-drug cause or gastrointestinal symptoms alone. After suspected drug anaphylaxis take 2 timed mast cell tryptase samples; do not use specific IgE testing outside specialist settings. Consider stopping the drug, treat the reaction, send severe reactions to hospital, and document the drug, reaction, date and drugs to avoid, recording allergy separately from adverse drug reactions and checking allergy status before every prescription. Refer to a specialist drug allergy service after suspected anaphylaxis or a severe non-immediate cutaneous reaction (DRESS, Stevens-Johnson syndrome, toxic epidermal necrolysis), and for suspected beta-lactam allergy when a beta-lactam is needed or likely to be needed often. After a non-selective NSAID reaction avoid all non-selective NSAIDs; asthma with nasal polyps suggests NSAID-sensitive asthma.", source: "nice-cg183", locator: "Recommendations 1.1 to 1.4", review: "unreviewed" },
+    { id: "OTH-IAT-002", text: "Recognition by sudden airway, breathing or circulation problems usually with skin changes; call for help, remove trigger, lie flat (sit if breathing easier, left side if pregnant); IM adrenaline 1 mg/mL into the anterolateral thigh: over 12 years 500 micrograms, 6 to 12 years 300, 6 months to 6 years 150, under 6 months 100 to 150; airway, high-flow oxygen, pulse oximetry, ECG and BP monitoring; repeat IM adrenaline after 5 minutes and give a crystalloid bolus (adults 500 to 1,000 mL, children 10 mL/kg); refractory algorithm if no improvement after two doses; IV adrenaline only by experienced specialists.", source: "rcuk-anaphylaxis-2021", locator: "Anaphylaxis algorithm 2021 (one-page algorithm and its footnotes 1 to 3)", review: "unreviewed" },
     { id: "OTH-IAT-020", text: "Medication review against the timeline, blood tests and targeted tests, ABCDE and adrenaline for anaphylaxis, stopping or reversing the cause, medicines reconciliation, duty of candour, Yellow Card reporting of suspected ADRs, local incident reporting and escalation of serious incidents. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

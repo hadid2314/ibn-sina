@@ -200,12 +200,12 @@ export const earAndNasalDischarge: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Look for complications: mastoid swelling, facial weakness, vertigo, meningism, periorbital swelling; admit and give IV antibiotics with urgent ENT review if present", claims: ["ENP-EAD-020"] },
+      { action: "Look for complications: mastoid swelling, facial weakness, vertigo, meningism, periorbital swelling; admit and give IV antibiotics with urgent ENT review if present", claims: ["ENP-EAD-002", "ENP-EAD-020"] },
       { action: "Suspected CSF leak: avoid nose blowing, refer urgently to neurosurgery or ENT", claims: ["ENP-EAD-020"] },
     ],
     firstLine: [
-      { action: "Otitis externa: analgesia, keep the ear dry, topical antibiotic with or without steroid drops; aural toilet or a wick if the canal is very swollen", claims: ["ENP-EAD-020"] },
-      { action: "AOM with perforation: analgesia and keep water out; oral antibiotics are often given when the ear is discharging; check the drum has healed", claims: ["ENP-EAD-020"] },
+      { action: "Otitis externa: analgesia, keep the ear dry, topical antibiotic with or without steroid drops; aural toilet or a wick if the canal is very swollen", claims: ["ENP-EAD-001", "ENP-EAD-020"] },
+      { action: "AOM with perforation: analgesia and keep water out; oral antibiotics are often given when the ear is discharging; check the drum has healed", claims: ["ENP-EAD-002", "ENP-EAD-020"] },
       { action: "Rhinosinusitis: most is viral and settles; saline and analgesia, intranasal corticosteroid if prolonged, antibiotics only if severe or bacterial features", claims: ["ENP-EAD-020"] },
     ],
     definitive: [
@@ -213,7 +213,7 @@ export const earAndNasalDischarge: TopicPage = {
       { action: "Cholesteatoma: surgical removal; nasal foreign body: removal by a trained clinician", claims: ["ENP-EAD-020"] },
     ],
     escalation: [
-      { action: "Severe ear pain with granulation in an older person with diabetes: urgent ENT for suspected necrotising otitis externa. Unilateral bloody nasal discharge in an adult: urgent ENT on a suspected cancer pathway", claims: ["ENP-EAD-020"] },
+      { action: "Severe ear pain with granulation in an older person with diabetes: urgent ENT for suspected necrotising otitis externa. Unilateral bloody nasal discharge in an adult: urgent ENT on a suspected cancer pathway", claims: ["ENP-EAD-001", "ENP-EAD-020"] },
     ],
   },
   reasoning: [
@@ -322,9 +322,11 @@ export const earAndNasalDischarge: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng91, S.cksOtitisExterna, S.ukGuidance, S.textbook],
   claims: [
     { id: "ENP-EAD-010", text: "Clearance of the ear canal, middle ear and nasal sinuses; mechanisms and features of otitis externa, acute otitis media with perforation, chronic suppurative otitis media, cholesteatoma, rhinitis, rhinosinusitis, nasal foreign body and CSF leak; necrotising otitis externa; complications including mastoiditis, facial palsy, labyrinthitis, meningitis, brain abscess and orbital cellulitis; theories of persistent discharge. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "ENP-EAD-001", text: "Acute otitis externa (under 6 weeks) is usually bacterial (Pseudomonas aeruginosa or Staphylococcus aureus); chronic (over 3 months) may be fungal; necrotising otitis externa is a life-threatening osteomyelitis of the temporal bone, associated with diabetes, immunocompromise, older age and radiotherapy, with unremitting pain, discharge, granulation tissue and possible facial palsy. Examine the canal, pinna and local nodes. Swab for microscopy, culture and sensitivity if treatment fails, infection is severe, recurrent or chronic, the canal is occluded or cellulitis spreads beyond it. Self-care: avoid ear trauma, keep the ear clean and dry, consider over-the-counter acetic acid 2% drops or spray; analgesia; aural toilet for debris; consider a topical antibiotic or antifungal with or without corticosteroid; follow-up or specialist referral for persistent or severe symptoms, immunocompromise or canal stenosis.", source: "nice-cks-otitis-externa", locator: "CKS Otitis externa: Summary", review: "unreviewed" },
+    { id: "ENP-EAD-002", text: "NG91: acute otitis media is self-limiting (about 3 days, up to 1 week); regular paracetamol or ibuprofen; consider phenazone with lidocaine eardrops if no immediate antibiotic and no perforation or discharge. Most children: no antibiotic or back-up prescription (use if no improvement in 3 days). Otorrhoea, or under 2 with bilateral infection: consider no, back-up or immediate antibiotic. Systemically very unwell or high risk: immediate antibiotic; refer to hospital for severe systemic infection or complications such as mastoiditis. Amoxicillin 5 to 7 days first choice; clarithromycin if allergic (erythromycin in pregnancy). Decongestants and antihistamines do not help.", source: "nice-ng91", locator: "Recommendations 1.1.3 to 1.1.14, 1.2.1 (table 1)", review: "unreviewed" },
     { id: "ENP-EAD-020", text: "Otoscopy, rhinoscopy, tuning fork and cranial nerve examination; swabs; glucose and inflammatory markers; microsuction and audiometry; beta-2 transferrin for CSF; CT or MRI imaging; admission and IV antibiotics for complications; CSF leak precautions and referral; topical drops, dry ear and aural toilet for otitis externa; analgesia and oral antibiotics for perforated otitis media; conservative care, intranasal steroid and selective antibiotics for rhinosinusitis; ENT management of CSOM and cholesteatoma; foreign body removal; urgent referral for suspected necrotising otitis externa or sinonasal cancer. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

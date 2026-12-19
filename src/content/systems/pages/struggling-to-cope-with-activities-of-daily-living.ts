@@ -179,10 +179,10 @@ export const strugglingToCopeWithActivitiesOfDailyLiving: TopicPage = {
     ],
     confirmatory: [
       { test: "Occupational therapy and physiotherapy assessment, ideally at home", shows: "Exactly which tasks fail, safety risks and the equipment, adaptations or care needed.", node: "assess", claims: ["GMP-SADL-020"] },
-      { test: "Mental capacity assessment for a specific decision when there is doubt", shows: "Whether the person can understand, retain, weigh and communicate a decision about their care.", node: "cognitive", claims: ["GMP-SADL-020"] },
+      { test: "Mental capacity assessment for a specific decision when there is doubt", shows: "Whether the person can understand, retain, weigh and communicate a decision about their care.", node: "cognitive", claims: ["GMP-SADL-002", "GMP-SADL-020"] },
     ],
     definitive: [
-      { test: "Multidisciplinary or comprehensive geriatric assessment, with memory clinic or mental health referral where indicated", shows: "A diagnosis for cognitive or mood disorder and a shared care and support plan.", node: "screen", claims: ["GMP-SADL-020"] },
+      { test: "Multidisciplinary or comprehensive geriatric assessment, with memory clinic or mental health referral where indicated", shows: "A diagnosis for cognitive or mood disorder and a shared care and support plan.", node: "screen", claims: ["GMP-SADL-001", "GMP-SADL-020"] },
     ],
   },
   management: {
@@ -192,7 +192,7 @@ export const strugglingToCopeWithActivitiesOfDailyLiving: TopicPage = {
     ],
     firstLine: [
       { action: "Treat contributing conditions: optimise chronic disease, correct sensory loss, treat depression, address alcohol use", claims: ["GMP-SADL-020"] },
-      { action: "Simplify medicines and support adherence (fewer doses, compliance aids, pharmacist review)", claims: ["GMP-SADL-020"] },
+      { action: "Simplify medicines and support adherence (fewer doses, compliance aids, pharmacist review)", claims: ["GMP-SADL-001", "GMP-SADL-020"] },
       { action: "Occupational therapy equipment and home adaptations; physiotherapy for strength and balance; reablement", claims: ["GMP-SADL-020"] },
     ],
     definitive: [
@@ -201,7 +201,7 @@ export const strugglingToCopeWithActivitiesOfDailyLiving: TopicPage = {
       { action: "Advance care planning; lasting power of attorney discussions while the person has capacity", claims: ["GMP-SADL-020"] },
     ],
     escalation: [
-      { action: "Memory clinic, older adult mental health or geriatric services; best-interests decision-making under mental capacity law when the person lacks capacity for a specific decision", claims: ["GMP-SADL-020"] },
+      { action: "Memory clinic, older adult mental health or geriatric services; best-interests decision-making under mental capacity law when the person lacks capacity for a specific decision", claims: ["GMP-SADL-002", "GMP-SADL-020"] },
     ],
   },
   reasoning: [
@@ -310,9 +310,11 @@ export const strugglingToCopeWithActivitiesOfDailyLiving: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng108, S.ng56, S.ukGuidance, S.textbook],
   claims: [
     { id: "GMP-SADL-010", text: "Components of independent living; personal versus instrumental activities of daily living and the order in which they fail; physical, cognitive, mental health and social causes of functional decline and how they interact; consequences of unmet need including self-neglect, carer breakdown and crisis admission; evidence on reablement. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "GMP-SADL-001", text: "Multimorbidity is 2 or more long-term conditions, including symptom complexes such as frailty. Use a multimorbidity approach for anyone on 15 or more regular medicines and consider it at 10 to 14; consider tools such as the eFI to find people at risk of unplanned admission. Consider assessing frailty in people with multimorbidity, cautiously in acute illness and without physical performance tests then. Primary care: informal gait speed, self-rated health 6 or less out of 10, more than 5 seconds to walk 4 metres, or PRISMA-7 score 3 or more. Hospital outpatients: also Timed Up and Go over 12 seconds.", source: "nice-ng56", locator: "Recommendations 1.1.1 and 1.3.2 to 1.4.5", review: "unreviewed" },
+    { id: "GMP-SADL-002", text: "NICE NG108: follow the 5 principles of the Mental Capacity Act 2005 and assume capacity unless there is evidence that an assessment is needed. Capacity is decision-specific and time-specific; a person lacks it only if an impairment or disturbance of the mind or brain is the reason they cannot understand, retain, use or weigh the information, or communicate the decision, after all practicable support. Prepare by being clear about the decision, the options and the salient information; make reasonable adjustments such as a better time or place; use communication aids, interpreters or speech and language therapy; involve family or carers with consent. Do not use single tools such as the MMSE as the basis for assessing capacity. Do not assume a person lacks capacity because a decision seems risky or unwise; information only needs to be retained long enough to make the decision; capacity and insight are different. A capacity assessment must be made and recorded before a best interests decision (except in emergencies); identify the decision maker, help the person give their own views, and consult carers, family, advocates, attorneys and deputies about the person's wishes and values.", source: "nice-ng108", locator: "Recommendations 1.1.4, 1.1.53 to 1.1.71, 1.1.78 to 1.1.86", review: "unreviewed" },
     { id: "GMP-SADL-020", text: "History with informant; examination and delirium check; cognitive and mood screening including self-harm risk; bloods for reversible causes; medication review including anticholinergic burden; functional tools such as the Barthel index; occupational therapy and physiotherapy assessment; decision-specific mental capacity assessment and best-interests decisions under mental capacity law; comprehensive geriatric assessment and specialist referral; safeguarding concerns; treatment of contributing conditions; medicine simplification; equipment, adaptations and reablement; social care needs assessment, carer's assessment, bereavement and community support, financial advice; advance care planning and lasting power of attorney. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

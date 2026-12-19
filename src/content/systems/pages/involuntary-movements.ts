@@ -194,7 +194,7 @@ export const involuntaryMovements: TopicPage = {
     ],
     firstLine: [
       { action: "Correct metabolic causes and stop or reduce offending medicines where safe", claims: ["NEP-INV-020"] },
-      { action: "Refer persistent or unexplained involuntary movements to neurology", claims: ["NEP-INV-020"] },
+      { action: "Refer persistent or unexplained involuntary movements to neurology", claims: ["NEP-INV-001", "NEP-INV-020"] },
     ],
     definitive: [
       { action: "Specialist treatment of the cause: symptomatic treatment of chorea, botulinum toxin for focal dystonia, behavioural therapy for tics, levodopa dose adjustment for dyskinesia", claims: ["NEP-INV-020"] },
@@ -310,9 +310,10 @@ export const involuntaryMovements: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng127, S.ukGuidance, S.textbook],
   claims: [
     { id: "NEP-INV-010", text: "Basal ganglia direct and indirect pathways and dopamine; mechanisms and causes of chorea, ballism, dystonia, myoclonus, tics and tardive dyskinesia; acute dystonia and neuroleptic malignant syndrome after dopamine blockade; metabolic myoclonus; Huntington's disease inheritance; debate on persistence of tardive dyskinesia. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "NEP-INV-001", text: "NICE NG127: suspect essential tremor in an adult with a symmetrical postural tremor and no features of parkinsonism; review regular medicines, check thyroid function and assess alcohol use with a tool such as AUDIT. Refer for neurological assessment only if symptoms are disabling and first-line treatment (as in the BNF) is ineffective or not tolerated; consider a movement disorder clinic for troublesome head tremor. Refer parkinsonian, asymmetric tremor, or tremor with stiffness, slowness, balance or gait problems for neurological assessment before treatment.", source: "nice-ng127", locator: "Recommendations for adults aged over 16, 1.15.1 to 1.15.4", review: "unreviewed" },
     { id: "NEP-INV-020", text: "Classification of the movement and drug history; metabolic bloods, creatine kinase and MRI; genetic testing after counselling; anticholinergic (procyclidine) for acute dystonia; stopping the antipsychotic, supportive care and critical care for neuroleptic malignant syndrome; neurology referral; botulinum toxin for focal dystonia and behavioural therapy for tics. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

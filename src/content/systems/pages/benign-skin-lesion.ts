@@ -170,10 +170,10 @@ export const benignSkinLesion: TopicPage = {
         node: "malignant",
         claims: ["SK-BSL-020"],
       },
-      { test: "ABCDE or weighted 7-point checklist for pigmented lesions (major features score 2, minor 1; 3 or more is suspicious)", shows: "A structured threshold for referral. Refer on clinical suspicion even with a low score.", node: "naevus", claims: ["SK-BSL-020"] },
+      { test: "ABCDE or weighted 7-point checklist for pigmented lesions (major features score 2, minor 1; 3 or more is suspicious)", shows: "A structured threshold for referral. Refer on clinical suspicion even with a low score.", node: "naevus", claims: ["SK-BSL-001", "SK-BSL-020"] },
     ],
     confirmatory: [
-      { test: "Dermoscopy by a trained clinician; clinical photography for monitoring", shows: "Pattern features that separate seborrhoeic keratosis, naevus, dermatofibroma and melanoma more accurately than the naked eye.", node: "dermoscopy", claims: ["SK-BSL-020"] },
+      { test: "Dermoscopy by a trained clinician; clinical photography for monitoring", shows: "Pattern features that separate seborrhoeic keratosis, naevus, dermatofibroma and melanoma more accurately than the naked eye.", node: "dermoscopy", claims: ["SK-BSL-002", "SK-BSL-020"] },
     ],
     definitive: [
       { test: "Complete excision biopsy with histology when there is diagnostic doubt", shows: "The diagnosis and, for melanoma, the thickness. Do not shave, punch or partly sample a suspected melanoma outside specialist care.", node: "dermoscopy", claims: ["SK-BSL-020"] },
@@ -181,7 +181,7 @@ export const benignSkinLesion: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Suspected melanoma or squamous cell carcinoma: urgent suspected cancer referral to dermatology", claims: ["SK-BSL-020"] },
+      { action: "Suspected melanoma or squamous cell carcinoma: urgent suspected cancer referral to dermatology", claims: ["SK-BSL-001", "SK-BSL-020"] },
       { action: "Acutely inflamed or infected cyst: incision and drainage if there is an abscess; antibiotics if there is surrounding cellulitis; excise later when settled", claims: ["SK-BSL-020"] },
     ],
     firstLine: [
@@ -304,9 +304,11 @@ export const benignSkinLesion: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng14, S.ng12, S.ukGuidance, S.textbook],
   claims: [
     { id: "SK-BSL-010", text: "Normal epidermal and dermal cell populations; cell of origin, appearance and natural history of melanocytic naevi, seborrhoeic keratosis, dermatofibroma, epidermoid cyst and actinic keratosis; senescence in benign naevi; progression of actinic keratosis to squamous cell carcinoma; relation of naevi to melanoma; differential diagnosis. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "SK-BSL-001", text: "NICE NG12 (updated April 2026): refer on the suspected cancer pathway for a suspicious pigmented lesion scoring 3 or more on the weighted 7-point checklist (major features 2 points each: change in size, irregular shape, irregular colour; minor 1 point each: diameter 7 mm or more, inflammation, oozing, change in sensation), or if dermoscopy suggests melanoma; consider it for a lesion suggesting nodular melanoma or squamous cell carcinoma. For suspected basal cell carcinoma (rolled edge ulcer, fine surface vessels, pearly nodule) consider non-urgent referral, and a suspected cancer pathway referral only if delay could matter because of site or size.", source: "nice-ng12", locator: "Recommendations 1.7.1 to 1.7.7", review: "unreviewed" },
+    { id: "SK-BSL-002", text: "NICE NG14: assess pigmented lesions in secondary care with dermoscopy, using baseline photography and review at 3 months for an atypical lesion not needing excision. Do not offer imaging or sentinel lymph node biopsy for stage IA melanoma; consider sentinel node biopsy for Breslow thickness 0.8 to 1.0 mm with ulceration, lymphovascular invasion or mitotic index 2 or more, and above 1.0 mm. CT staging: consider for stage IIB, offer for stage IIC to IV. BRAF analysis: not for stage IA or IB, consider for IIA, do for IIB to IV. Excision clinical margins: at least 0.5 cm for stage 0, 1 cm for stage I, 2 cm for stage II (1 cm if 2 cm would cause unacceptable morbidity); consider topical imiquimod for stage 0 if surgery is unacceptable.", source: "nice-ng14", locator: "Recommendations 1.3.1 to 1.3.10, 1.4.1 to 1.4.7, 1.5.1 to 1.5.4", review: "unreviewed" },
     { id: "SK-BSL-020", text: "History and full skin examination; ABCDE and the weighted 7-point checklist with a score of 3 or more as suspicious; dermoscopy and photography; complete excision biopsy and avoidance of partial biopsy of suspected melanoma; urgent suspected cancer referral; reassurance for benign lesions; cryotherapy, curettage and cyst excision; sun protection and lesion or field treatment of actinic keratosis; management of an inflamed cyst; referral and surveillance criteria. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

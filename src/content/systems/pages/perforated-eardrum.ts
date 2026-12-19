@@ -195,7 +195,7 @@ export const perforatedEardrum: TopicPage = {
     ],
     firstLine: [
       { action: "Watchful waiting: keep the ear dry (cotton wool with petroleum jelly when washing, no swimming), nothing in the canal, and expect healing within six to eight weeks", claims: ["ENT-PE-020"] },
-      { action: "If caused by acute otitis media, manage as for that condition; if the ear is infected and discharging, treat the infection, with non-ototoxic (quinolone) drops preferred where topical treatment is used", claims: ["ENT-PE-020"] },
+      { action: "If caused by acute otitis media, manage as for that condition; if the ear is infected and discharging, treat the infection, with non-ototoxic (quinolone) drops preferred where topical treatment is used", claims: ["ENT-PE-001", "ENT-PE-020"] },
     ],
     definitive: [
       { action: "Re-examine to confirm healing and recovery of hearing", claims: ["ENT-PE-020"] },
@@ -313,9 +313,10 @@ export const perforatedEardrum: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng91, S.ukGuidance, S.textbook],
   claims: [
     { id: "ENT-PE-010", text: "Structure and function of the tympanic membrane and impedance matching; causes of perforation; mechanism of conductive hearing loss and its dependence on size, middle ear volume and ossicular integrity; tuning fork findings; healing by epithelial migration; chronic suppurative otitis media; ossicular, inner ear and facial nerve injury; and the link between marginal perforation and cholesteatoma. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "ENT-PE-001", text: "NG91: acute otitis media is self-limiting (about 3 days, up to 1 week); regular paracetamol or ibuprofen; consider phenazone with lidocaine eardrops if no immediate antibiotic and no perforation or discharge. Most children: no antibiotic or back-up prescription (use if no improvement in 3 days). Otorrhoea, or under 2 with bilateral infection: consider no, back-up or immediate antibiotic. Systemically very unwell or high risk: immediate antibiotic; refer to hospital for severe systemic infection or complications such as mastoiditis. Amoxicillin 5 to 7 days first choice; clarithromycin if allergic (erythromycin in pregnancy). Decongestants and antihistamines do not help.", source: "nice-ng91", locator: "Recommendations 1.1.3 to 1.1.14, 1.2.1 (table 1)", review: "unreviewed" },
     { id: "ENT-PE-020", text: "Otoscopy, tuning fork and facial nerve examination; audiometry and tympanometry findings; urgent ENT assessment for vertigo, facial weakness, sensorineural loss or penetrating injury; watchful waiting with water precautions and no irrigation, expecting healing within six to eight weeks; treatment of infection with preference for non-ototoxic drops; review to confirm healing; myringoplasty for persistent symptomatic perforation; referral for suspected cholesteatoma. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
