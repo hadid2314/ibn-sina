@@ -162,10 +162,10 @@ export const atopicDermatitisEczema: TopicPage = {
         test: "Clinical diagnosis: itchy skin plus flexural involvement, dry skin, early onset and personal or family history of atopy",
         shows: {
           beginner: "The pattern and the story make the diagnosis. No blood test is needed.",
-          student: "An itchy condition with typical distribution for age, generalised dry skin, onset in the first two years and atopic history. Assess severity and effect on sleep, school and mood.",
+          student: "In children: itchy skin plus 3 or more of flexural dermatitis now or before (cheeks and extensor surfaces at 18 months or under), dry skin in the last 12 months, asthma or hay fever (or atopy in a first-degree relative under 4) and onset under 2. In Asian, Black Caribbean and Black African children extensor, discoid or follicular patterns are more common. Assess severity and effect on sleep, school and mood.",
         },
         node: "rash",
-        claims: ["SK-AD-020"],
+        claims: ["SK-AD-001"],
       },
       { test: "Identify triggers and review how treatments are actually being used", shows: "Under-use of emollients and fear of steroids are common reasons for poor control.", node: "barrier", claims: ["SK-AD-020"] },
     ],
@@ -173,26 +173,26 @@ export const atopicDermatitisEczema: TopicPage = {
       { test: "Bacterial swab if infection is recurrent, widespread or not responding; viral swab if eczema herpeticum is suspected", shows: "The organism and sensitivities. Do not delay antiviral treatment for the result.", node: "staph", claims: ["SK-AD-020"] },
     ],
     definitive: [
-      { test: "Allergy assessment (specific IgE or skin prick tests) for infants with severe eczema and immediate food reactions or faltering growth; patch testing if contact allergy is suspected", shows: "A relevant allergen in a selected minority. Routine allergy testing is not helpful.", node: "ige", claims: ["SK-AD-020"] },
+      { test: "Allergy assessment (specific IgE or skin prick tests) for infants with severe eczema and immediate food reactions or faltering growth; patch testing if contact allergy is suspected", shows: "A relevant allergen in a selected minority. Most children with mild eczema need no allergy tests; consider food allergy with immediate reactions or uncontrolled moderate to severe eczema in infants with gut symptoms or faltering growth.", node: "ige", claims: ["SK-AD-001"] },
     ],
   },
   management: {
     immediate: [
-      { action: "Suspected eczema herpeticum: same-day hospital assessment and systemic aciclovir; involve ophthalmology if near the eye", claims: ["SK-AD-020"] },
+      { action: "Suspected eczema herpeticum: start systemic aciclovir immediately and refer for same-day specialist dermatology advice; same-day ophthalmology too if around the eyes", claims: ["SK-AD-001"] },
       { action: "Infected flare: short course of oral flucloxacillin (a macrolide if penicillin allergic) and continue emollient and steroid", claims: ["SK-AD-020"] },
     ],
     firstLine: [
-      { action: "Emollients in large quantities, applied often and continued when the skin is clear; an emollient soap substitute for washing", detail: "Paraffin-based emollients soak into clothing and bedding and are a fire hazard near naked flames or cigarettes.", claims: ["SK-AD-020"] },
-      { action: "Topical corticosteroid matched to severity: mild potency (hydrocortisone) for mild eczema and for the face, moderate for moderate, potent for severe flares on the body for short periods", claims: ["SK-AD-020"] },
+      { action: "Unperfumed emollients in large quantities (250 to 500 g a week in children), applied often to the whole body and continued when the skin is clear; an emollient soap substitute for washing; no emollient bath additives", detail: "Paraffin-based emollients soak into clothing and bedding and are a fire hazard near naked flames or cigarettes.", claims: ["SK-AD-001"] },
+      { action: "Topical corticosteroid matched to severity: mild potency (hydrocortisone) for mild eczema and for the face, moderate for moderate, potent for severe; mild on the face and neck (moderate for 3 to 5 days in a severe flare); once or twice daily to active areas only; no potent steroid under 12 months without specialist supervision", claims: ["SK-AD-001"] },
       { action: "Avoid triggers; education and a written plan for stepping treatment up and down", claims: ["SK-AD-020"] },
     ],
     definitive: [
-      { action: "Topical calcineurin inhibitors (tacrolimus, pimecrolimus) as second line, useful on the face and where steroid atrophy is a concern", claims: ["SK-AD-020"] },
-      { action: "Frequent flares: maintenance topical treatment on usual sites on two days a week; medicated bandages for lichenified limbs", claims: ["SK-AD-020"] },
+      { action: "Topical calcineurin inhibitors (tacrolimus, pimecrolimus) second line only (never for mild eczema or first line), started with specialist advice; useful on the face and where steroid atrophy is a concern", claims: ["SK-AD-001"] },
+      { action: "Frequent flares (2 or 3 a month): once controlled, consider topical corticosteroid on problem areas on 2 consecutive days a week, reviewed within 3 to 6 months; medicated bandages for lichenified limbs", claims: ["SK-AD-001"] },
     ],
     escalation: [
-      { action: "Refer to dermatology if uncontrolled, the diagnosis is uncertain, facial eczema fails treatment, or there is major effect on sleep, schooling or mental health", claims: ["SK-AD-020"] },
-      { action: "Specialist options: phototherapy, systemic immunosuppressants (ciclosporin, methotrexate, azathioprine), dupilumab and oral Janus kinase inhibitors", claims: ["SK-AD-020"] },
+      { action: "Refer urgently (within 2 weeks) if severe and not responding to optimal topical treatment after 1 week or if treatment of infection fails; routinely if uncontrolled, the diagnosis is uncertain, facial eczema fails treatment, or there is major effect on sleep, schooling or mental health", claims: ["SK-AD-001"] },
+      { action: "Specialist options: phototherapy, systemic immunosuppressants (ciclosporin, methotrexate, azathioprine), dupilumab and oral Janus kinase inhibitors", claims: ["SK-AD-001","SK-AD-020"] },
     ],
   },
   reasoning: [
@@ -301,9 +301,10 @@ export const atopicDermatitisEczema: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cg57, S.ukGuidance, S.textbook],
   claims: [
     { id: "SK-AD-010", text: "Stratum corneum structure and filaggrin; barrier defect and transepidermal water loss; type 2 inflammation and the itch-scratch cycle; distribution by age and appearance in different skin tones; IgE and atopy; S. aureus colonisation and infection; eczema herpeticum; differential diagnosis; the atopic march and dual allergen exposure hypothesis. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "SK-AD-020", text: "Clinical diagnostic features; assessment of severity and adherence; swabs; selective allergy testing; emollients and soap substitutes, including the fire hazard; stepped topical corticosteroid potency by severity and site; topical calcineurin inhibitors; twice-weekly maintenance and bandages; flucloxacillin for infected eczema; same-day aciclovir for eczema herpeticum; referral criteria; phototherapy, systemic immunosuppressants, dupilumab and JAK inhibitors. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "SK-AD-001", text: "CG57 (children under 12): diagnose atopic eczema from itchy skin plus 3 or more criteria (flexural dermatitis now or previously, dry skin in 12 months, asthma or allergic rhinitis or family atopy under 4, onset under 2). Stepped care: emollients always; mild, moderate or potent topical corticosteroid matched to severity, mild on face and neck; topical calcineurin inhibitors second line from age 2 with specialist advice; bandages; phototherapy and systemic therapy for severe disease under specialist care. Most children with mild eczema need no allergy tests. Eczema herpeticum: immediate systemic aciclovir and same-day specialist referral. Consider topical corticosteroid on 2 consecutive days a week for frequent flares. Urgent referral if severe and unresponsive after 1 week.", source: "nice-cg57", locator: "Recommendations 1.1.1.2, 1.4.1.2, 1.4.1.5, table 2, 1.5.1.4, 1.5.1.11, 1.5.1.13, 1.5.1.17, 1.5.1.19, 1.5.1.21 to 1.5.1.24, 1.5.1.40, 1.5.1.41, 1.5.1.43, 1.7.1.1 to 1.7.1.3", review: "unreviewed" },
+    { id: "SK-AD-020", text: "Adult management (no NICE guideline for adults; CKS not yet read); antibiotic choice for infected eczema (NG190); dupilumab and Janus kinase inhibitors (technology appraisals); patch testing. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

@@ -172,11 +172,11 @@ export const prostateCancer: TopicPage = {
       { test: "Urinalysis, renal function, full blood count, alkaline phosphatase and calcium", shows: "Infection, obstruction, marrow involvement and bone turnover.", node: "bone", claims: ["MH-PCA-020"] },
     ],
     confirmatory: [
-      { test: "Multiparametric MRI of the prostate before biopsy", shows: "Identifies and scores suspicious areas, targets the biopsy and lets some men with a low-suspicion scan avoid biopsy.", node: "tumour", claims: ["MH-PCA-020"] },
-      { test: "Prostate biopsy (transperineal or transrectal, ultrasound-guided)", shows: "Histological diagnosis and Gleason score: the two commonest patterns are each graded and added; a higher score means more aggressive disease.", node: "tumour", claims: ["MH-PCA-020"] },
+      { test: "Multiparametric MRI of the prostate before biopsy", shows: "First-line test for suspected localised cancer, reported on a 5-point Likert scale: biopsy at 3 or more; at 1 or 2 biopsy can be omitted after a shared decision.", node: "tumour", claims: ["MH-PCA-001"] },
+      { test: "MRI-influenced prostate biopsy (transperineal or transrectal, ultrasound-guided); not on PSA alone", shows: "Histological diagnosis and Gleason score: the two commonest patterns are each graded and added; a higher score means more aggressive disease.", node: "tumour", claims: ["MH-PCA-001"] },
     ],
     definitive: [
-      { test: "Staging for intermediate and high-risk disease: isotope bone scan, CT or PET-CT", shows: "Nodal and bone metastases; bone deposits are sclerotic.", node: "mets", claims: ["MH-PCA-020"] },
+      { test: "Staging and risk group: Cambridge Prognostic Group (CPG) 1 to 5 from Gleason grade group, PSA and T stage; bone scan, CT or PET-CT, not routinely for CPG 1 or 2", shows: "Nodal and bone metastases; bone deposits are sclerotic.", node: "mets", claims: ["MH-PCA-001","MH-PCA-020"] },
       { test: "Urgent whole-spine MRI (within 24 hours) when cord compression is suspected", shows: "Level and extent of compression; more than one level is common.", node: "cord", claims: ["MH-PCA-020"] },
     ],
   },
@@ -186,17 +186,17 @@ export const prostateCancer: TopicPage = {
       { action: "Obstructive renal impairment: relieve with a catheter if the bladder is obstructed, or nephrostomy or stents for ureteric obstruction", claims: ["MH-PCA-020"] },
     ],
     firstLine: [
-      { action: "Low-risk localised disease: offer active surveillance (regular PSA, examination and repeat MRI or biopsy, with radical treatment if it progresses) as an alternative to immediate radical treatment", claims: ["MH-PCA-020"] },
-      { action: "Intermediate and high-risk localised disease: radical prostatectomy or radical radiotherapy (external beam, usually with a period of androgen deprivation, or brachytherapy), chosen with the man after discussing effects on continence, erections and bowel function", claims: ["MH-PCA-020"] },
+      { action: "CPG 1: offer active surveillance (PSA every 3 to 4 months in year 1, repeat MRI, radical treatment if it progresses); radical treatment only if surveillance is not suitable or wanted. CPG 2: a choice of active surveillance, radical prostatectomy or radical radiotherapy", claims: ["MH-PCA-001"] },
+      { action: "CPG 3: offer radical prostatectomy or radical radiotherapy (consider surveillance if immediate treatment is declined). CPG 4 and 5: no active surveillance; radical treatment if the cancer can be controlled long term. External beam radiotherapy comes with 6 months of androgen deprivation, chosen with the man after discussing effects on continence, erections and bowel function", claims: ["MH-PCA-001"] },
     ],
     definitive: [
-      { action: "Locally advanced disease: radiotherapy combined with androgen deprivation therapy", claims: ["MH-PCA-020"] },
-      { action: "Metastatic disease: androgen deprivation with a GnRH agonist (covering the initial testosterone flare with an anti-androgen), a GnRH antagonist or bilateral orchidectomy, usually combined with docetaxel or an androgen receptor pathway inhibitor", claims: ["MH-PCA-020"] },
+      { action: "Locally advanced disease: radiotherapy combined with androgen deprivation therapy (consider continuing it up to 3 years for CPG 4 and 5); discuss docetaxel if high risk and fit", claims: ["MH-PCA-001"] },
+      { action: "Metastatic disease: androgen deprivation with a GnRH agonist (covering the initial testosterone flare with an anti-androgen), a GnRH antagonist or bilateral orchidectomy, plus docetaxel (six 3-weekly cycles, started within 12 weeks of androgen deprivation) if no significant comorbidities, or an androgen receptor pathway inhibitor; no combined androgen blockade first line", claims: ["MH-PCA-001","MH-PCA-020"] },
     ],
     escalation: [
       { action: "Castration-resistant disease: further systemic therapy through the oncology multidisciplinary team; palliative radiotherapy and bone-protecting agents for painful bone metastases; early palliative care involvement", claims: ["MH-PCA-020"] },
       { action: "Men unfit for radical treatment: watchful waiting, with hormone treatment started when symptoms develop", claims: ["MH-PCA-020"] },
-      { action: "Manage effects of androgen deprivation: assess fracture risk, cardiovascular risk and mood; offer support for hot flushes and sexual dysfunction", claims: ["MH-PCA-020"] },
+      { action: "Manage effects of androgen deprivation: assess fracture risk (bisphosphonate if osteoporotic), cardiovascular risk and mood; supervised resistance and aerobic exercise twice a week for 12 weeks for fatigue; PDE5 inhibitor and erectile dysfunction services; support for hot flushes", claims: ["MH-PCA-001","MH-PCA-020"] },
     ],
   },
   reasoning: [
@@ -306,9 +306,10 @@ export const prostateCancer: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng131, S.ukGuidance, S.textbook],
   claims: [
     { id: "MH-PCA-010", text: "Zonal origin of prostate adenocarcinoma, androgen dependence, risk factors (age, Black ethnicity, family history, BRCA2), PSA biology and non-malignant causes of a raised PSA, DRE findings, routes of local, lymphatic and haematogenous spread, osteoblastic bone metastases with raised alkaline phosphatase, complications including cord compression and ureteric obstruction, castration resistance, and the overdiagnosis problem in screening. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "MH-PCA-020", text: "PSA and DRE after counselling and referral for an abnormal prostate or PSA above the age-specific range; multiparametric MRI before biopsy; biopsy and Gleason scoring; staging by risk; active surveillance for low-risk disease; radical prostatectomy or radiotherapy for localised disease; radiotherapy with androgen deprivation for locally advanced disease; androgen deprivation (with anti-androgen cover for GnRH agonist flare) combined with docetaxel or an androgen receptor pathway inhibitor for metastatic disease; watchful waiting; management of treatment effects; dexamethasone and whole-spine MRI within 24 hours for suspected cord compression; absence of a national screening programme. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "MH-PCA-001", text: "NG131: offer multiparametric MRI first line for suspected localised prostate cancer (5-point Likert); MRI-influenced biopsy at Likert 3 or more; consider omitting biopsy at 1 or 2 after a shared decision; do not biopsy on PSA alone. Cambridge Prognostic Group 1 to 5 risk stratification; no routine bone scan for CPG 1 or 2. CPG 1 offer active surveillance; CPG 2 choice of surveillance, prostatectomy or radiotherapy; CPG 3 offer radical treatment; CPG 4 and 5 no surveillance. Radical radiotherapy with 6 months androgen deprivation for CPG 2 to 5, consider up to 3 years for CPG 4 and 5. Metastatic: docetaxel 75 mg/m2 six 3-weekly cycles within 12 weeks of starting androgen deprivation if no significant comorbidities; orchidectomy as an alternative to LHRH agonist; no combined androgen blockade first line. On androgen deprivation: assess fracture risk, supervised exercise twice weekly for 12 weeks, PDE5 inhibitors.", source: "nice-ng131", locator: "Recommendations 1.2.2 to 1.2.6, table 1, 1.2.16, 1.3.8 to 1.3.12, 1.3.14, 1.3.21 to 1.3.23, 1.3.26, 1.3.27, 1.4.10, 1.4.13, 1.4.14, 1.4.19, 1.5.6 to 1.5.8", review: "unreviewed" },
+    { id: "MH-PCA-020", text: "PSA counselling and referral thresholds (NG12); initial blood tests; metastatic spinal cord compression care (NG234); relief of obstructive renal impairment; androgen receptor pathway inhibitors (technology appraisals); castration-resistant disease; watchful waiting. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
