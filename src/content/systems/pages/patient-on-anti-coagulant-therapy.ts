@@ -197,12 +197,12 @@ export const patientOnAntiCoagulantTherapy: TopicPage = {
       { action: "Warfarin major bleeding: prothrombin complex concentrate and intravenous vitamin K (check doses in the current UK reference)", claims: ["PHP-ACG-020"] },
     ],
     firstLine: [
-      { action: "Dabigatran: idarucizumab; factor Xa inhibitors: specific reversal agent or prothrombin complex concentrate as the local protocol directs; heparin: protamine", claims: ["PHP-ACG-020"] },
+      { action: "Dabigatran: idarucizumab; apixaban and rivaroxaban: specific reversal agent or prothrombin complex concentrate as the local protocol directs (edoxaban has no licensed antidote); heparin: protamine", claims: ["PHP-ACG-001", "PHP-ACG-020"] },
       { action: "High INR without major bleeding: withhold warfarin and give oral vitamin K according to the INR level and bleeding risk, then find the cause", claims: ["PHP-ACG-020"] },
     ],
     definitive: [
       { action: "Procedures: plan interruption according to the agent, renal function and bleeding risk of the procedure; bridging only for selected high thrombotic risk; restart when haemostasis is secure", claims: ["PHP-ACG-020"] },
-      { action: "Ongoing care: review indication and duration, dose for renal function and weight, interactions, adherence, falls and bleeding risk; give written information and an alert card", claims: ["PHP-ACG-020"] },
+      { action: "Ongoing care: review indication and duration, dose for renal function and weight, interactions, adherence, falls and bleeding risk; give written information and an alert card", claims: ["PHP-ACG-001", "PHP-ACG-020"] },
       { action: "After a bleed: decide with the patient and specialists whether and when to restart, balancing thrombotic risk against re-bleeding", claims: ["PHP-ACG-020"] },
     ],
     escalation: [
@@ -316,9 +316,10 @@ export const patientOnAntiCoagulantTherapy: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksAnticoag, S.ukGuidance, S.textbook],
   claims: [
     { id: "PHP-ACG-010", text: "The coagulation cascade and vitamin K-dependent factors; mechanisms of warfarin, factor Xa inhibitors, dabigatran and heparins; drug interactions and renal accumulation; heparin-induced thrombocytopenia; bleeding and thrombotic complications; anticoagulants unmasking lesions and factors in individual bleeding risk. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "PHP-ACG-001", text: "UK oral anticoagulants: warfarin (a vitamin K antagonist inhibiting factors II, VII, IX and X and proteins C and S) and the DOACs apixaban, edoxaban and rivaroxaban (direct reversible factor Xa inhibitors) and dabigatran (direct thrombin inhibitor). DOACs are licensed for stroke prevention in non-valvular AF with at least one risk factor and for treatment and secondary prevention of DVT and PE. Bleeding is the commonest adverse effect. Warfarin, apixaban, dabigatran and rivaroxaban have antidotes; edoxaban currently has none. DOACs need no INR monitoring but do need regular review of treatment, bleeding, thromboembolic events and information.", source: "nice-cks-anticoagulation-oral", locator: "Summary", review: "unreviewed" },
     { id: "PHP-ACG-020", text: "Establishing agent, indication, last dose and renal function; INR target usually 2.5 (range 2 to 3) on warfarin for most indications; full blood count, clotting, renal function and group and save; CT head after head injury on anticoagulants; drug-specific assays; platelet monitoring on heparin; investigating the bleeding source; prothrombin complex concentrate and intravenous vitamin K for major warfarin bleeding; oral vitamin K for high INR without major bleeding; idarucizumab for dabigatran; factor Xa inhibitor reversal per local protocol; protamine for heparin; peri-procedural interruption and selective bridging; ongoing review; restarting after a bleed; escalation pathways. Doses deliberately omitted. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

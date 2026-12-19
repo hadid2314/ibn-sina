@@ -174,12 +174,12 @@ export const cough: TopicPage = {
   },
   investigations: {
     initial: [
-      { test: "Chest radiograph", shows: "Needed for any chronic cough, and urgently with red flags or a smoking history.", node: "film", claims: ["RSP-CGH-020"] },
-      { test: "Oxygen saturation, temperature and observations in acute cough", shows: "Identifies pneumonia and patients who need hospital assessment.", node: "lung", claims: ["RSP-CGH-020"] },
-      { test: "Medication review", shows: "ACE inhibitor use.", node: "outside", claims: ["RSP-CGH-020"] },
+      { test: "Chest radiograph", shows: "Needed for any chronic cough, and urgently with red flags or a smoking history.", node: "film", claims: ["RSP-CGH-001", "RSP-CGH-020"] },
+      { test: "Oxygen saturation, temperature and observations in acute cough", shows: "Identifies pneumonia and patients who need hospital assessment.", node: "lung", claims: ["RSP-CGH-001"] },
+      { test: "Medication review", shows: "ACE inhibitor use.", node: "outside", claims: ["RSP-CGH-001"] },
     ],
     confirmatory: [
-      { test: "Spirometry with reversibility and fractional exhaled nitric oxide", shows: "Asthma or COPD; a raised nitric oxide suggests eosinophilic airway inflammation.", node: "airways", claims: ["RSP-CGH-020"] },
+      { test: "Spirometry with reversibility and fractional exhaled nitric oxide", shows: "Asthma or COPD; a raised nitric oxide suggests eosinophilic airway inflammation.", node: "airways", claims: ["RSP-CGH-001", "RSP-CGH-020"] },
       {
         test: "Sputum culture, and acid-fast bacilli testing if TB is suspected",
         shows: {
@@ -197,18 +197,18 @@ export const cough: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Acute cough with breathlessness, hypoxia or signs of pneumonia: assess severity and treat as pneumonia or an exacerbation", claims: ["RSP-CGH-020"] },
+      { action: "Acute cough with breathlessness, hypoxia or signs of pneumonia: assess severity and treat as pneumonia or an exacerbation", claims: ["RSP-CGH-001", "RSP-CGH-020"] },
       { action: "Red flags (haemoptysis, weight loss, hoarseness, smoking history): urgent chest radiograph and referral on the suspected lung cancer pathway if suspicion persists", claims: ["RSP-CGH-020"] },
     ],
     firstLine: [
       { action: "Uncomplicated acute viral cough: self-care advice such as honey and fluids; antibiotics are not routinely needed", claims: ["RSP-CGH-020"] },
-      { action: "Treat the likely cause of chronic cough: stop an ACE inhibitor, treat asthma or rhinitis, treat reflux if typical symptoms; stop smoking", claims: ["RSP-CGH-020"] },
+      { action: "Treat the likely cause of chronic cough: stop an ACE inhibitor, treat asthma or rhinitis, treat reflux if typical symptoms; stop smoking", claims: ["RSP-CGH-001"] },
     ],
     definitive: [
       { action: "Specific treatment once the cause is confirmed: for example anti-tuberculous therapy, airway clearance for bronchiectasis, cancer treatment", claims: ["RSP-CGH-020"] },
     ],
     escalation: [
-      { action: "Chronic cough unexplained after initial tests and treatment trials: refer to a respiratory or specialist cough clinic", claims: ["RSP-CGH-020"] },
+      { action: "Chronic cough unexplained after initial tests and treatment trials: refer to a respiratory or specialist cough clinic", claims: ["RSP-CGH-001"] },
       { action: "Suspected TB: isolate in hospital, refer to the TB service and notify", claims: ["RSP-CGH-020"] },
     ],
   },
@@ -318,9 +318,10 @@ export const cough: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksCough, S.ukGuidance, S.textbook],
   claims: [
     { id: "RSP-CGH-010", text: "The cough reflex and its receptors; upper airway, airway, parenchymal and extrapulmonary mechanisms including reflux and ACE inhibitor-related bradykinin; acute, subacute and chronic cough by duration; examination and radiographic findings; complications of persistent cough; cough hypersensitivity. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "RSP-CGH-020", text: "Chest radiograph for chronic cough and urgently with red flags; suspected lung cancer pathway referral; observations in acute cough; medication review; spirometry, exhaled nitric oxide, sputum testing including for tuberculosis; CT and bronchoscopy; self-care and no routine antibiotics for acute viral cough; stopping ACE inhibitors, treating asthma, rhinitis and reflux; smoking cessation; specialist referral for unexplained chronic cough; isolation, referral and notification for suspected TB. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "RSP-CGH-001", text: "Cough is acute (under 3 weeks, usually viral URTI), sub-acute (3 to 8 weeks, usually post-infectious) or chronic (over 8 weeks: smoking, ACE inhibitors, upper airway cough syndrome, asthma, GORD, eosinophilic bronchitis). Other causes include pneumonia, exacerbations, pneumothorax, PE, foreign body, heart failure, ILD, lung cancer, OSA, pertussis, TB and aortic aneurysm. Tests by context: pulse oximetry if unwell, peak flow for asthma, pertussis serology, CRP if pneumonia suspected, spirometry and chest X-ray for chronic cough of uncertain cause. Emergency admission for suspected PE, pneumothorax or foreign body, or signs of serious illness: respiratory rate over 30, heart rate over 130, systolic BP under 90 mmHg, SpO2 under 92% or central cyanosis, peak flow under 33% predicted, altered consciousness, accessory muscle use. Treat the cause or use sequential treatment trials; refer to a respiratory physician if no response or the diagnosis is uncertain.", source: "nice-cks-cough", locator: "Summary", review: "unreviewed" },
+    { id: "RSP-CGH-020", text: "Exhaled nitric oxide; sputum culture and acid-fast bacilli; CT chest; bronchoscopy; urgent chest X-ray and suspected lung cancer pathway for red flags; self-care advice for viral cough; TB isolation and notification. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

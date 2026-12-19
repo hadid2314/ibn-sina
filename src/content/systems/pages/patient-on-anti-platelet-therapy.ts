@@ -183,7 +183,7 @@ export const patientOnAntiPlateletTherapy: TopicPage = {
     ],
     confirmatory: [
       { test: "Upper gastrointestinal endoscopy", shows: "The bleeding lesion, endoscopic therapy, and the risk of re-bleeding that guides restarting antiplatelets.", node: "gi", claims: ["PHP-APL-020"] },
-      { test: "Helicobacter pylori testing", shows: "A treatable cause of ulcers in patients on long-term antiplatelets.", node: "gi", claims: ["PHP-APL-020"] },
+      { test: "Helicobacter pylori testing", shows: "A treatable cause of ulcers in patients on long-term antiplatelets.", node: "gi", claims: ["PHP-APL-001"] },
     ],
     definitive: [
       { test: "Review of the indication, stent date and planned duration with the cardiology or stroke team", shows: "How dangerous interruption would be and when single therapy is acceptable.", node: "stop", claims: ["PHP-APL-020"] },
@@ -195,13 +195,13 @@ export const patientOnAntiPlateletTherapy: TopicPage = {
       { action: "Decide on antiplatelets jointly with cardiology (or stroke team) and the bleeding team: often withhold the P2Y12 inhibitor and continue aspirin; restart as soon as haemostasis allows", claims: ["PHP-APL-020"] },
     ],
     firstLine: [
-      { action: "Prevent bleeding: proton pump inhibitor for those at higher gastrointestinal risk, avoid NSAIDs, treat Helicobacter pylori", claims: ["PHP-APL-020"] },
+      { action: "Prevent bleeding: proton pump inhibitor for those at higher gastrointestinal risk, avoid NSAIDs, treat Helicobacter pylori", claims: ["PHP-APL-001"] },
       { action: "Elective surgery: postpone non-urgent surgery until DAPT is complete; otherwise plan with cardiology, usually continuing aspirin and stopping the P2Y12 inhibitor for an agent-specific number of days", claims: ["PHP-APL-020"] },
     ],
     definitive: [
-      { action: "Complete the planned DAPT duration (typically 12 months after ACS, individualised by bleeding and ischaemic risk), then continue single antiplatelet therapy long term", claims: ["PHP-APL-020"] },
-      { action: "Side effects: switch agents for intolerable ticagrelor breathlessness or aspirin sensitivity on specialist advice; check for interacting drugs that reduce clopidogrel activation", claims: ["PHP-APL-020"] },
-      { action: "Patient education: do not stop without advice, carry a stent card, avoid over-the-counter NSAIDs, report black stools", claims: ["PHP-APL-020"] },
+      { action: "Complete the planned DAPT duration (typically 12 months after ACS, individualised by bleeding and ischaemic risk), then continue single antiplatelet therapy long term", claims: ["PHP-APL-001"] },
+      { action: "Side effects: switch agents for intolerable ticagrelor breathlessness or aspirin sensitivity on specialist advice; check for interacting drugs that reduce clopidogrel activation", claims: ["PHP-APL-001", "PHP-APL-020"] },
+      { action: "Patient education: do not stop without advice, carry a stent card, avoid over-the-counter NSAIDs, report black stools", claims: ["PHP-APL-001", "PHP-APL-020"] },
     ],
     escalation: [
       { action: "Chest pain with ST elevation after interruption: treat as STEMI and activate primary PCI. Intracranial haemorrhage or uncontrolled bleeding: neurosurgery, haematology, interventional radiology; platelet transfusion only on specialist advice", claims: ["PHP-APL-020"] },
@@ -314,9 +314,10 @@ export const patientOnAntiPlateletTherapy: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksAntiplatelet, S.ukGuidance, S.textbook],
   claims: [
     { id: "PHP-APL-010", text: "Platelet adhesion, activation and aggregation; aspirin's irreversible COX-1 inhibition and gastric effects; P2Y12 inhibitors, clopidogrel activation by CYP2C19; platelet lifespan and offset of effect; gastrointestinal bleeding mechanisms; stent thrombosis after premature interruption; side effects of aspirin and ticagrelor; variation in clopidogrel response. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "PHP-APL-020", text: "Establishing agent, indication and stent date; full blood count, urea, clotting screen and crossmatch; upper gastrointestinal bleeding risk scoring and endoscopy; Helicobacter pylori testing; ECG and troponin for chest pain; joint cardiology and bleeding team decisions, often withholding the P2Y12 inhibitor and continuing aspirin; proton pump inhibitor and NSAID avoidance; peri-operative planning and postponing elective surgery; DAPT typically 12 months after ACS then single therapy; switching for side effects; patient education; STEMI pathway for stent thrombosis; platelet transfusion only on specialist advice. Doses deliberately omitted. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "PHP-APL-001", text: "Aspirin irreversibly inhibits cyclo-oxygenase and thromboxane production; clopidogrel, prasugrel and ticagrelor block the P2Y12 receptor; dipyridamole is a phosphodiesterase inhibitor. Antiplatelets are for secondary prevention (ACS, angina, PAD, after MI, PCI, stroke or TIA) and are not routinely used for primary prevention. Long-term monotherapy: aspirin 75 mg for stable coronary disease; clopidogrel 75 mg for stable cerebrovascular disease and symptomatic PAD. DAPT after ACS: aspirin plus a P2Y12 inhibitor, the second agent usually continued for up to 12 months (prasugrel and ticagrelor more effective but bleed more); after elective PCI for stable disease, aspirin plus clopidogrel for 6 months; after TIA or minor stroke, DAPT for 3 to 4 weeks in some cases. To reduce dyspepsia: low-dose aspirin, test and treat H. pylori after ulcer or GI bleeding, PPI if high risk (avoid omeprazole and esomeprazole with clopidogrel), refer if symptoms persist. Tell dental and surgical teams before procedures.", source: "nice-cks-antiplatelet-treatment", locator: "Summary", review: "unreviewed" },
+    { id: "PHP-APL-020", text: "Bleeding assessment and blood tests; risk scoring and endoscopy; ECG and troponin; joint decisions on withholding the P2Y12 inhibitor during bleeding; elective surgery planning; ticagrelor breathlessness; stent card; STEMI after interruption. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

@@ -179,12 +179,12 @@ export const bruising: TopicPage = {
           student: "Isolated thrombocytopenia, pancytopenia, blasts, platelet clumping (a false low count) or fragments.",
         },
         node: "tests",
-        claims: ["HAP-BRU-020"],
+        claims: ["HAP-BRU-001"],
       },
-      { test: "Coagulation screen: PT, APTT, fibrinogen", shows: "Factor deficiency, anticoagulant effect, liver disease or DIC.", node: "tests", claims: ["HAP-BRU-020"] },
+      { test: "Coagulation screen: PT, APTT, fibrinogen", shows: "Factor deficiency, anticoagulant effect, liver disease or DIC.", node: "tests", claims: ["HAP-BRU-001", "HAP-BRU-020"] },
     ],
     confirmatory: [
-      { test: "Liver and renal function", shows: "Liver synthetic failure or uraemic platelet dysfunction.", node: "factors", claims: ["HAP-BRU-020"] },
+      { test: "Liver and renal function", shows: "Liver synthetic failure or uraemic platelet dysfunction.", node: "factors", claims: ["HAP-BRU-001"] },
       { test: "Von Willebrand studies and factor assays (haematology)", shows: "Inherited bleeding disorders when the history is strong.", node: "factors", claims: ["HAP-BRU-020"] },
     ],
     definitive: [
@@ -194,19 +194,19 @@ export const bruising: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Unexplained petechiae or bruising in a child or young person: same-day FBC and assessment for leukaemia", claims: ["HAP-BRU-020"] },
+      { action: "Unexplained petechiae or bruising in a child or young person: same-day FBC and assessment for leukaemia", claims: ["HAP-BRU-001", "HAP-BRU-020"] },
       { action: "Fever with a non-blanching rash: treat as meningococcal sepsis until proven otherwise", claims: ["HAP-BRU-020"] },
-      { action: "Active or wet mucosal bleeding, headache or confusion with a bleeding disorder: emergency assessment", claims: ["HAP-BRU-020"] },
+      { action: "Active or wet mucosal bleeding, headache or confusion with a bleeding disorder: emergency assessment", claims: ["HAP-BRU-001", "HAP-BRU-020"] },
     ],
     firstLine: [
-      { action: "Very low platelets or abnormal film: same-day haematology advice", claims: ["HAP-BRU-020"] },
-      { action: "Review and stop contributing medicines where safe; reverse anticoagulants for major bleeding", claims: ["HAP-BRU-020"] },
+      { action: "Very low platelets or abnormal film: same-day haematology advice", claims: ["HAP-BRU-001", "HAP-BRU-020"] },
+      { action: "Review and stop contributing medicines where safe; reverse anticoagulants for major bleeding", claims: ["HAP-BRU-001"] },
     ],
     definitive: [
       { action: "Treat the cause: ITP under haematology (often corticosteroids or immunoglobulin when treatment is needed); factor replacement in haemophilia; vitamin K for deficiency", claims: ["HAP-BRU-020"] },
     ],
     escalation: [
-      { action: "Suspected abuse: follow local safeguarding procedures, document carefully and refer the same day; any bruise in a non-mobile baby needs paediatric and safeguarding assessment", claims: ["HAP-BRU-020"] },
+      { action: "Suspected abuse: follow local safeguarding procedures, document carefully and refer the same day; any bruise in a non-mobile baby needs paediatric and safeguarding assessment", claims: ["HAP-BRU-001", "HAP-BRU-020"] },
     ],
   },
   reasoning: [
@@ -316,9 +316,10 @@ export const bruising: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksBruising, S.ukGuidance, S.textbook],
   claims: [
     { id: "HAP-BRU-010", text: "Primary and secondary haemostasis, vitamin K-dependent factors, causes of vessel, platelet and coagulation factor disorders, bleeding patterns by type, interpretation of PT, APTT and platelet count, haemophilia inheritance, leukaemia presentation, bruising patterns suggestive of abuse, unreliability of ageing bruises by colour, and platelet function in ITP. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "HAP-BRU-020", text: "First tests (FBC, film, PT, APTT, fibrinogen, liver and renal function), specialist bleeding tests, marrow examination, same-day FBC for unexplained petechiae or bruising in a child, treating fever with non-blanching rash as meningococcal sepsis, same-day haematology advice for very low platelets, anticoagulant reversal for major bleeding, ITP and haemophilia treatment principles, and safeguarding assessment for any bruise in a non-mobile baby. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "HAP-BRU-001", text: "Causes of easy bruising: trauma (accidental or non-accidental), vascular fragility, platelet disorders (ITP, aplastic anaemia, haematological malignancy), coagulation disorders (haemophilia, von Willebrand disease, vitamin K deficiency) and drugs (corticosteroids, antiplatelets, anticoagulants, NSAIDs); a bleeding disorder does not exclude non-accidental injury. Ask about trauma, mucocutaneous or prolonged bleeding, medicines, alcohol and family history; judge the pattern against age, mobility and explanation. Adults: FBC and film, coagulation screen, liver, renal and thyroid function; children: FBC, film and coagulation screen. Normal results do not exclude mild disorders. Emergency department for significant or progressive bleeding; immediate referral to social care or police for suspected abuse; immediate assessment for leukaemia in children with unexplained petechiae, hepatosplenomegaly or a suggestive FBC, and in adults with a suggestive FBC; periorbital bruising with an abdominal mass or organomegaly in a child: assessment within 48 hours for neuroblastoma. Refer to haematology for thrombocytopenia, an abnormal coagulation screen, or a suspected disorder despite normal results.", source: "nice-cks-bruising", locator: "Summary", review: "unreviewed" },
+    { id: "HAP-BRU-020", text: "Fibrinogen; von Willebrand studies and factor assays; marrow examination; skeletal survey; non-blanching rash with fever as meningococcal sepsis; anticoagulant reversal; treatment of ITP, haemophilia and vitamin K deficiency; any bruise in a non-mobile baby. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
