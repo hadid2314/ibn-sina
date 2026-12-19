@@ -181,7 +181,7 @@ export const endometrialCancer: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Urgent suspected cancer referral for postmenopausal bleeding (standard UK teaching: women aged 55 and over)", claims: ["GYN-EC-020"] },
+      { action: "Urgent suspected cancer referral for postmenopausal bleeding at 55 and over when not explained by HRT; consider it under 55", claims: ["GYN-EC-001"] },
       { action: "Treat anaemia and review any oestrogen-only HRT or tamoxifen with the prescribing team", claims: ["GYN-EC-020"] },
     ],
     firstLine: [
@@ -300,9 +300,10 @@ export const endometrialCancer: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng12, S.ukGuidance, S.textbook],
   claims: [
     { id: "GYN-EC-010", text: "Endometrial response to oestrogen and progesterone, peripheral aromatisation, risk and protective factors, the hyperplasia to carcinoma sequence, oestrogen-driven and non-oestrogen-driven tumour types, patterns of spread, causes of postmenopausal bleeding, the endometrial effect of tamoxifen, and molecular classification. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "GYN-EC-020", text: "Urgent suspected cancer referral for postmenopausal bleeding in women aged 55 and over; transvaginal ultrasound first with a commonly taught endometrial thickness cut-off of 4 mm; outpatient endometrial sampling and hysteroscopy with biopsy; hysteroscopy for women on tamoxifen; MRI and CT staging; total hysterectomy with bilateral salpingo-oophorectomy; adjuvant radiotherapy and chemotherapy by risk; progestogen (levonorgestrel intrauterine system) for hyperplasia without atypia and hysterectomy for atypical hyperplasia; progestogen for women unfit for surgery. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "GYN-EC-001", text: "NICE NG12 (updated April 2026): refer on the suspected cancer pathway at 55 and over with unexplained postmenopausal bleeding that cannot be attributed to HRT, and consider referral under 55. Consider urgent direct access ultrasound at 55 and over with unexplained vaginal discharge presenting for the first time or with thrombocytosis or haematuria, or with visible haematuria plus low haemoglobin, thrombocytosis or high blood glucose. Unscheduled bleeding on HRT follows British Menopause Society guidance.", source: "nice-ng12", locator: "Recommendations 1.5.12 to 1.5.15", review: "unreviewed" },
+    { id: "GYN-EC-020", text: "Transvaginal ultrasound first with a commonly taught endometrial thickness cut-off of 4 mm; outpatient endometrial sampling and hysteroscopy with biopsy; hysteroscopy for women on tamoxifen; MRI and CT staging; total hysterectomy with bilateral salpingo-oophorectomy; adjuvant radiotherapy and chemotherapy by risk; progestogen (levonorgestrel intrauterine system) for hyperplasia without atypia and hysterectomy for atypical hyperplasia; progestogen for women unfit for surgery. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

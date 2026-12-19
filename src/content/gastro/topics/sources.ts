@@ -1463,6 +1463,16 @@ export const S = {
     status: "read",
     note: "Read the recommendations on assessment, detoxification medicines and settings.",
   },
+  ng60: {
+    id: "nice-ng60",
+    title: "HIV testing: increasing uptake among people who may have undiagnosed HIV (NG60)",
+    issuer: "National Institute for Health and Care Excellence (NICE)",
+    url: "https://www.nice.org.uk/guidance/ng60",
+    version: "Published 1 December 2016, last updated 26 September 2025",
+    checked: "2026-12-19",
+    status: "read",
+    note: "Read recommendations 1.1 and 1.2 and the terms used. Testing only; treatment is outside its scope.",
+  },
   textbook: {
     id: "physiology-text",
     title: "Physiology and pathology textbook (edition to be chosen by the editor)",

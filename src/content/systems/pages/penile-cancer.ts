@@ -167,7 +167,7 @@ export const penileCancer: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Urgent suspected cancer referral for a penile mass or ulcer when infection has been excluded or has not resolved with treatment, and for unexplained persistent symptoms of the glans or foreskin", claims: ["MH-PEN-020"] },
+      { action: "Urgent suspected cancer referral for a penile mass or ulcer when infection has been excluded or has not resolved with treatment, and for unexplained persistent symptoms of the glans or foreskin", claims: ["MH-PEN-001"] },
     ],
     firstLine: [
       { action: "Management by a specialist penile cancer multidisciplinary team", claims: ["MH-PEN-020"] },
@@ -288,9 +288,10 @@ export const penileCancer: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng12, S.ukGuidance, S.textbook],
   claims: [
     { id: "MH-PEN-010", text: "Squamous histology, risk factors (HPV, phimosis, lichen sclerosus, smoking, immunosuppression) and the protective effect of childhood circumcision, penile intraepithelial neoplasia, HPV-dependent and HPV-independent pathways, clinical appearance, concealment by phimosis, lymphatic drainage to inguinal then pelvic nodes and the prognostic weight of nodal status. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "MH-PEN-020", text: "Examination of the penis and groins; testing for sexually transmitted infection where relevant; urgent suspected cancer referral for a penile mass or ulcer when infection is excluded or persists after treatment and for unexplained persistent symptoms of the glans or foreskin; biopsy; MRI for local staging; ultrasound, needle sampling, sentinel node biopsy and CT for nodal and distant staging; specialist multidisciplinary care; penis-preserving treatments, glansectomy and penectomy; inguinal lymphadenectomy; chemotherapy, radiotherapy and supportive care. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "MH-PEN-001", text: "NICE NG12 (updated April 2026): consider a suspected cancer pathway referral for a penile mass or ulcerated lesion when a sexually transmitted infection has been excluded, or a lesion that persists after treatment for a sexually transmitted infection, and for unexplained or persistent symptoms of the foreskin or glans.", source: "nice-ng12", locator: "Recommendations 1.6.9 and 1.6.10", review: "unreviewed" },
+    { id: "MH-PEN-020", text: "Examination of the penis and groins; testing for sexually transmitted infection where relevant; biopsy; MRI for local staging; ultrasound, needle sampling, sentinel node biopsy and CT for nodal and distant staging; specialist multidisciplinary care; penis-preserving treatments, glansectomy and penectomy; inguinal lymphadenectomy; chemotherapy, radiotherapy and supportive care. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

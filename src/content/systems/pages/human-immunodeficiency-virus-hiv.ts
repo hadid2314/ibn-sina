@@ -173,9 +173,9 @@ export const humanImmunodeficiencyVirusHiv: TopicPage = {
           student: "Positive in most people by about 4 weeks after infection. If the exposure was recent and the test is negative, repeat after the window period (taken as 45 days for a laboratory test). Any doctor can offer the test with ordinary verbal consent.",
         },
         node: "test",
-        claims: ["INF-HIV-020"],
+        claims: ["INF-HIV-001"],
       },
-      { test: "Point-of-care or self-sampling tests", shows: "Useful for access; a reactive result needs laboratory confirmation and the window period is longer.", node: "test", claims: ["INF-HIV-020"] },
+      { test: "Point-of-care or self-sampling tests", shows: "Useful for access; a reactive result needs laboratory confirmation and the window period is longer.", node: "test", claims: ["INF-HIV-001"] },
     ],
     confirmatory: [
       { test: "Confirmatory laboratory assay on the first sample and a second sample to confirm identity", shows: "Confirms infection and distinguishes HIV-1 from HIV-2 before the diagnosis is given.", node: "test", claims: ["INF-HIV-020"] },
@@ -311,9 +311,10 @@ export const humanImmunodeficiencyVirusHiv: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng60, S.ukGuidance, S.textbook],
   claims: [
     { id: "INF-HIV-010", text: "HIV transmission, entry through CD4 and co-receptors, reverse transcription and integration, primary viraemia and seroconversion illness (typically 2 to 6 weeks after exposure), clinical latency with CD4 decline, indicator conditions, opportunistic infections by CD4 count (PCP and candidiasis below about 200), AIDS-defining cancers, the latent reservoir and immune reconstitution syndrome. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "INF-HIV-020", text: "Fourth-generation antigen and antibody testing with a 45-day window period and confirmation on a second sample; baseline CD4 count, viral load, resistance and co-infection screening; ART for everyone regardless of CD4 count, usually two nucleoside reverse transcriptase inhibitors plus an integrase inhibitor; undetectable equals untransmittable; PEP within 72 hours for 28 days; PrEP with tenofovir and emtricitabine; co-trimoxazole prophylaxis below a CD4 count of 200 and for treatment of PCP with steroids if hypoxic; management in pregnancy including formula feeding. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "INF-HIV-001", text: "NICE NG60: make both fourth-generation serological testing (detecting HIV antibody and p24 antigen together, positive about 1 month after infection) and point-of-care testing available. In all areas, offer and recommend HIV testing in hospital, emergency departments and general practice to people not previously diagnosed who have symptoms or an indicator condition (for example an infectious mononucleosis-like illness), come from a country or group with a high rate of HIV, are men who have sex with men or trans women who have sex with men not tested in the past year, have a sexually transmitted infection, have injected drugs, or are partners of someone with or at high risk of HIV. Routinely test at first attendance at drug dependency, termination of pregnancy, hepatitis B, hepatitis C, lymphoma and tuberculosis services, and everyone attending sexual health services. In high prevalence areas (2 to 5 per 1,000 people aged 15 to 59), also test everyone having blood taken for another reason in hospital and new registrants in general practice; in extremely high prevalence areas (5 or more per 1,000), test everyone admitted to hospital. Retest after the window period if recently exposed, and recommend at least annual testing for groups with a high rate of HIV, every 3 months for men who have sex with men having condomless sex with new or casual partners.", source: "nice-ng60", locator: "Recommendations 1.1.2 to 1.1.10, 1.2.5 and 1.2.6; Terms used in this guideline", review: "unreviewed" },
+    { id: "INF-HIV-020", text: "Laboratory confirmation on a second sample and the window period quoted by specialist bodies; baseline CD4 count, viral load, resistance and co-infection screening; ART for everyone regardless of CD4 count, usually two nucleoside reverse transcriptase inhibitors plus an integrase inhibitor; undetectable equals untransmittable; PEP within 72 hours for 28 days; PrEP with tenofovir and emtricitabine; co-trimoxazole prophylaxis below a CD4 count of 200 and for treatment of PCP with steroids if hypoxic; management in pregnancy including formula feeding. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

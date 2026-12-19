@@ -177,7 +177,7 @@ export const cervicalCancer: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Urgent suspected cancer referral to gynaecology or colposcopy when the cervix looks consistent with cancer", claims: ["GYN-CC-020"] },
+      { action: "Urgent suspected cancer referral to gynaecology or colposcopy when the cervix looks consistent with cancer", claims: ["GYN-CC-001", "GYN-CC-020"] },
       { action: "Heavy bleeding from a tumour: resuscitate, vaginal pack, tranexamic acid, and urgent gynaecological oncology review", claims: ["GYN-CC-020"] },
     ],
     firstLine: [
@@ -299,9 +299,10 @@ export const cervicalCancer: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng12, S.ukGuidance, S.textbook],
   claims: [
     { id: "GYN-CC-010", text: "Anatomy of the transformation zone; HPV types 16 and 18, E6 and p53, E7 and pRb; CIN and progression to invasion; squamous and adenocarcinoma; risk factors; symptoms and signs; routes of spread; ureteric obstruction and fistulae; benign causes of postcoital bleeding; determinants of HPV persistence. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "GYN-CC-020", text: "Examination of the cervix in women with symptoms and urgent suspected cancer referral when it looks abnormal; screening not to be used to investigate symptoms; colposcopy and biopsy; staging with MRI and CT or PET-CT; multidisciplinary planning; excision for microinvasive disease; radical hysterectomy or trachelectomy for early disease; chemoradiotherapy for locally advanced disease; palliation and management of haemorrhage and ureteric obstruction. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "GYN-CC-001", text: "NICE NG12 (updated April 2026): consider a suspected cancer pathway referral if, on examination, the appearance of the cervix is consistent with cervical cancer.", source: "nice-ng12", locator: "Recommendation 1.5.16", review: "unreviewed" },
+    { id: "GYN-CC-020", text: "Screening not to be used to investigate symptoms; colposcopy and biopsy; staging with MRI and CT or PET-CT; multidisciplinary planning; excision for microinvasive disease; radical hysterectomy or trachelectomy for early disease; chemoradiotherapy for locally advanced disease; palliation and management of haemorrhage and ureteric obstruction. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

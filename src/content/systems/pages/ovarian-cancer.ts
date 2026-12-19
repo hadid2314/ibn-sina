@@ -18,7 +18,7 @@ export const ovarianCancer: TopicPage = {
     beginner:
       "Ovarian cancer grows on or near the ovary and spreads early across the lining of the abdomen. It causes vague symptoms such as constant bloating, feeling full quickly, tummy pain and needing to pass urine often, so it is often found late. A blood test and a scan are the first steps. Treatment is an operation to remove as much tumour as possible, with chemotherapy.",
     student:
-      "Most ovarian cancers are epithelial, and high-grade serous carcinoma is the commonest type; many arise from the fimbrial end of the fallopian tube. Germ cell tumours affect younger women. Risk rises with age, with more lifetime ovulations (nulliparity, early menarche, late menopause), with BRCA1 or BRCA2 variants and Lynch syndrome, and with endometriosis; the combined pill, pregnancy and breastfeeding protect. Persistent bloating, early satiety, pelvic or abdominal pain and urinary urgency or frequency, especially over 50, need serum cancer antigen 125 (CA125); if 35 IU/mL or more, arrange abdominal and pelvic ultrasound. The risk of malignancy index (RMI) combines ultrasound score, menopausal status and CA125; 250 or more goes to the specialist multidisciplinary team. Treatment is staging and cytoreductive surgery with platinum-based chemotherapy.",
+      "Most ovarian cancers are epithelial, and high-grade serous carcinoma is the commonest type; many arise from the fimbrial end of the fallopian tube. Germ cell tumours affect younger women. Risk rises with age, with more lifetime ovulations (nulliparity, early menarche, late menopause), with BRCA1 or BRCA2 variants and Lynch syndrome, and with endometriosis; the combined pill, pregnancy and breastfeeding protect. Persistent bloating, early satiety, pelvic or abdominal pain and urinary urgency or frequency, from age 40, need serum cancer antigen 125 (CA125); if it reaches the threshold for age (35 IU/mL at 40 to 49, falling to 24 to 31 IU/mL in older age bands), arrange abdominal and pelvic ultrasound; under 40, consider ultrasound without relying on CA125. The risk of malignancy index (RMI) combines ultrasound score, menopausal status and CA125; 250 or more goes to the specialist multidisciplinary team. Treatment is staging and cytoreductive surgery with platinum-based chemotherapy.",
     advanced:
       "CA125 is neither sensitive in early disease nor specific: it rises with endometriosis, menstruation, pelvic infection, liver disease, heart failure and any peritoneal irritation, and mucinous tumours may not raise it. The histological types are distinct diseases with different origins (tubal epithelium for high-grade serous, endometriosis for clear cell and endometrioid), which is why a single screening test has not reduced mortality. Homologous recombination deficiency, including BRCA variants, predicts platinum sensitivity and benefit from PARP inhibitor maintenance.",
   },
@@ -30,7 +30,7 @@ export const ovarianCancer: TopicPage = {
   },
   keyPoints: [
     "Persistent bloating, early satiety, pelvic or abdominal pain, urinary urgency or frequency, especially over 50: test CA125.",
-    "CA125 of 35 IU/mL or more: ultrasound of abdomen and pelvis.",
+    "CA125 at or above the age-specific threshold (from 24 to 35 IU/mL by age band): ultrasound of abdomen and pelvis.",
     "Ascites or a pelvic or abdominal mass on examination: urgent suspected cancer referral without waiting for tests.",
     "RMI = ultrasound score x menopausal status x CA125; 250 or more needs the specialist team.",
     "New irritable bowel symptoms after 50 should prompt CA125.",
@@ -151,7 +151,7 @@ export const ovarianCancer: TopicPage = {
       { text: "Pleural effusion, usually right-sided", node: "effusion", presents: ["pleural-effusion-presentation"] },
     ],
     labs: [
-      { text: "CA125 of 35 IU/mL or more", node: "ca125", claims: ["GYN-OVCA-020"] },
+      { text: "CA125 at or above the age-specific threshold", node: "ca125", claims: ["GYN-OVCA-002"] },
       { text: "Complex adnexal mass, ascites or omental deposits on imaging", node: "ca125" },
     ],
   },
@@ -161,10 +161,10 @@ export const ovarianCancer: TopicPage = {
         test: "Serum CA125",
         shows: {
           beginner: "A blood marker that is often raised in ovarian cancer, though other conditions raise it too.",
-          student: "Measure in primary care for persistent or frequent suggestive symptoms, especially over 50. A result of 35 IU/mL or more leads to ultrasound; a normal result with persisting symptoms needs reassessment.",
+          student: "Measure in primary care for persistent or frequent suggestive symptoms from age 40. Ultrasound follows if it reaches the threshold for age: 35 IU/mL at 40 to 49, 31 at 50 to 59, 24 at 60 to 69, 25 at 70 to 79 and 31 at 80 and over. Under 40, do not rely on CA125 alone: consider ultrasound directly. A normal result with persisting symptoms needs reassessment.",
         },
         node: "ca125",
-        claims: ["GYN-OVCA-001", "GYN-OVCA-020"],
+        claims: ["GYN-OVCA-001", "GYN-OVCA-002", "GYN-OVCA-020"],
       },
       { test: "Ultrasound of abdomen and pelvis", shows: "Characterises the mass (multilocular, solid areas, bilateral), ascites and metastases, giving the ultrasound score for the RMI.", node: "ca125", claims: ["GYN-OVCA-001"] },
     ],
@@ -180,7 +180,7 @@ export const ovarianCancer: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Urgent suspected cancer referral if examination finds ascites or a pelvic or abdominal mass that is not obviously fibroids", claims: ["GYN-OVCA-020"] },
+      { action: "Urgent suspected cancer referral if examination finds ascites or a pelvic or abdominal mass that is not obviously fibroids", claims: ["GYN-OVCA-002", "GYN-OVCA-020"] },
       { action: "Relieve symptoms: drain tense ascites or a pleural effusion, treat pain and nausea, and assess thromboembolic risk", claims: ["GYN-OVCA-020"] },
     ],
     firstLine: [
@@ -225,8 +225,8 @@ export const ovarianCancer: TopicPage = {
       kind: "recognition",
       stem: "A 57-year-old sees her GP with six weeks of bloating on most days and new urinary frequency. Urinalysis is normal. Abdominal examination is normal.",
       prompt: "What should the GP arrange first?",
-      keyPoints: ["Persistent, frequent symptoms over 50", "Serum CA125", "Ultrasound if 35 IU/mL or more", "Reassess if normal but symptoms persist"],
-      model: "Measure serum CA125. If it is 35 IU/mL or more, arrange an ultrasound of the abdomen and pelvis; if the scan suggests cancer, refer urgently.",
+      keyPoints: ["Persistent, frequent symptoms over 50", "Serum CA125", "Ultrasound if at or above the threshold for age", "Reassess if normal but symptoms persist"],
+      model: "Measure serum CA125. If it is at or above the threshold for her age (35 IU/mL at 40 to 49, 31 IU/mL at 50 to 59), arrange an ultrasound of the abdomen and pelvis; if the scan suggests cancer, refer urgently.",
       answerLabel: "Serum CA125",
       rule: "Persistent bloating over 50: CA125.",
     },
@@ -304,10 +304,11 @@ export const ovarianCancer: TopicPage = {
       },
     ],
   },
-  sources: [S.cg122, S.ukGuidance, S.textbook],
+  sources: [S.ng12, S.cg122, S.ukGuidance, S.textbook],
   claims: [
     { id: "GYN-OVCA-010", text: "Histological types and their origins, risk and protective factors, transcoelomic spread, mechanisms of ascites and symptoms, sources of CA125 and its non-specificity, complications including bowel obstruction, effusion and thromboembolism, FIGO staging in outline, and why population screening has not reduced mortality. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
     { id: "GYN-OVCA-001", text: "NICE CG122: CA125 in secondary care if not already done, with AFP and beta-hCG under 40; ultrasound of abdomen and pelvis first; risk of malignancy index I with referral to the specialist team at 250 or more; CT abdomen and pelvis (thorax if indicated) if ovarian cancer is suggested; no routine MRI; tissue diagnosis (image-guided biopsy histology preferred) before chemotherapy except in exceptional cases. Apparent stage 1: retroperitoneal node assessment but not systematic lymphadenectomy; no adjuvant chemotherapy for optimally staged low-risk stage 1, 6 cycles of carboplatin for high-risk stage 1. Surgery aims for complete resection of macroscopic disease; first-line paclitaxel with platinum or platinum alone; PARP inhibitor maintenance (niraparib, olaparib, rucaparib) after response in advanced high-grade disease per technology appraisals.", source: "nice-cg122", locator: "Recommendations 1.2.1.1, 1.2.1.2, 1.2.2.1, 1.2.3.1 to 1.2.3.3, 1.2.4.1 to 1.2.4.3, 1.4.1.1, 1.4.1.2, 1.4.2.1, 1.4.2.2, 1.5.1.1, 1.5.3.1, 1.5.4.1 to 1.5.4.4", review: "unreviewed" },
-    { id: "GYN-OVCA-020", text: "Primary care CA125 and ultrasound pathway and urgent referral criteria (see NG12); symptom relief; BRCA testing; fertility-sparing surgery; relapse; bowel obstruction; risk-reducing surgery. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "GYN-OVCA-002", text: "NICE NG12 (updated April 2026): refer on the suspected cancer pathway if examination finds ascites or a pelvic or abdominal mass that is not obviously fibroids. For persistent or frequent (especially more than 12 times a month) bloating, early satiety or loss of appetite, pelvic or abdominal pain, or urinary urgency or frequency, and for new irritable bowel symptoms at 50 or over: at 40 or over measure CA125 and arrange urgent ultrasound if it reaches the age-specific threshold (35 IU/mL at 40 to 49, 31 at 50 to 59, 24 at 60 to 69, 25 at 70 to 79, 31 at 80 and over); at 39 or under do not use CA125 alone and consider urgent ultrasound. Refer if ultrasound suggests cancer; otherwise look for other causes and safety-net.", source: "nice-ng12", locator: "Recommendations 1.5.1 to 1.5.11 and table 1", review: "unreviewed" },
+    { id: "GYN-OVCA-020", text: "Symptom relief; BRCA testing; fertility-sparing surgery; relapse; bowel obstruction; risk-reducing surgery. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

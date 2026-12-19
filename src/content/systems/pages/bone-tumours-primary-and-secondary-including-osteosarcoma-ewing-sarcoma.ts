@@ -158,13 +158,13 @@ export const boneTumoursPrimaryAndSecondaryIncludingOsteosarcomaEwingSarcoma: To
   investigations: {
     initial: [
       {
-        test: "Urgent plain radiograph of the painful bone",
+        test: "Very urgent (within 48 hours) plain radiograph of the painful bone",
         shows: {
           beginner: "The first picture of the bone shows whether something is eating into it.",
           student: "Aggressive versus non-aggressive features; any young person with unexplained bone swelling or pain needs a prompt X-ray.",
         },
         node: "xray",
-        claims: ["MSK-BT-020"],
+        claims: ["MSK-BT-001"],
       },
       { test: "Bloods: FBC, calcium, ALP, renal function, inflammatory markers; myeloma screen and PSA where relevant", shows: "Hypercalcaemia, raised ALP, evidence of myeloma or a primary.", node: "calcium", claims: ["MSK-BT-020"] },
     ],
@@ -177,7 +177,7 @@ export const boneTumoursPrimaryAndSecondaryIncludingOsteosarcomaEwingSarcoma: To
   },
   management: {
     immediate: [
-      { action: "Suspected primary bone sarcoma: urgent referral to a specialist bone sarcoma service; suspected spinal cord compression or hypercalcaemia: treat as an emergency", claims: ["MSK-BT-020"] },
+      { action: "Suspected primary bone sarcoma: urgent referral to a specialist bone sarcoma service; suspected spinal cord compression or hypercalcaemia: treat as an emergency", claims: ["MSK-BT-001", "MSK-BT-020"] },
     ],
     firstLine: [
       { action: "Osteosarcoma: neoadjuvant chemotherapy, surgical resection (limb-sparing where possible), then adjuvant chemotherapy", claims: ["MSK-BT-020"] },
@@ -297,9 +297,10 @@ export const boneTumoursPrimaryAndSecondaryIncludingOsteosarcomaEwingSarcoma: To
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng12, S.ukGuidance, S.textbook],
   claims: [
     { id: "MSK-BT-010", text: "Bone remodelling and growth; common primaries for bone metastases and lytic versus sclerotic patterns; osteosarcoma (age, metaphyseal site, sunburst and Codman's triangle, RB1, TP53, Paget disease and radiation associations); Ewing sarcoma (diaphysis and pelvis, onion-skin, systemic features, EWSR1-FLI1); chondrosarcoma and benign bone tumours; pathological fracture; pulmonary metastases; seed and soil mechanisms. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "MSK-BT-020", text: "Urgent X-ray for unexplained bone pain or swelling in young people; bloods including calcium, ALP, myeloma screen and PSA; MRI of the whole bone and staging CT chest; biopsy at a specialist bone sarcoma centre; neoadjuvant chemotherapy and limb-sparing surgery for osteosarcoma; chemotherapy with surgery or radiotherapy for Ewing sarcoma; radiotherapy, bisphosphonate or denosumab and prophylactic fixation for metastases; emergency management of hypercalcaemia and metastatic spinal cord compression. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "MSK-BT-001", text: "NICE NG12 (updated April 2026): in children and young people consider a very urgent (within 48 hours) direct access X-ray for unexplained bone swelling or pain, and a very urgent referral (appointment within 48 hours) for specialist assessment if an X-ray suggests bone sarcoma. In adults consider a suspected cancer pathway referral if an X-ray suggests bone sarcoma.", source: "nice-ng12", locator: "Recommendations 1.11.1 to 1.11.3", review: "unreviewed" },
+    { id: "MSK-BT-020", text: "Bloods including calcium, ALP, myeloma screen and PSA; MRI of the whole bone and staging CT chest; biopsy at a specialist bone sarcoma centre; neoadjuvant chemotherapy and limb-sparing surgery for osteosarcoma; chemotherapy with surgery or radiotherapy for Ewing sarcoma; radiotherapy, bisphosphonate or denosumab and prophylactic fixation for metastases; emergency management of hypercalcaemia and metastatic spinal cord compression. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

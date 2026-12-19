@@ -178,7 +178,7 @@ export const vulvalCancer: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Refer urgently on the suspected cancer pathway; do not continue topical treatment for a persistent or changing lesion without a biopsy", claims: ["GYN-VUL-020"] },
+      { action: "Refer urgently on the suspected cancer pathway; do not continue topical treatment for a persistent or changing lesion without a biopsy", claims: ["GYN-VUL-001"] },
     ],
     firstLine: [
       { action: "Management in a gynaecological cancer centre by a multidisciplinary team", claims: ["GYN-VUL-020"] },
@@ -303,9 +303,10 @@ export const vulvalCancer: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng12, S.ukGuidance, S.textbook],
   claims: [
     { id: "GYN-VUL-010", text: "Histological types; HPV-associated and HPV-independent pathways with their precursor lesions and molecular features; risk factors; clinical features; lymphatic drainage and pattern of spread; nodal status as the main prognostic factor; relationship of lichen sclerosus to cancer risk. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "GYN-VUL-020", text: "Urgent suspected cancer referral for unexplained vulval lump, ulceration or bleeding; incisional biopsy before treatment; examination of other lower genital tract sites; staging imaging and groin node assessment; wide local excision; sentinel node biopsy for small unifocal tumours with clinically negative groins and lymphadenectomy otherwise; omission of groin surgery for the most superficially invasive small tumours; adjuvant radiotherapy or chemoradiotherapy; treatment of advanced disease; follow-up. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "GYN-VUL-001", text: "NICE NG12 (updated April 2026): consider a suspected cancer pathway referral for an unexplained vulval lump, ulceration or bleeding.", source: "nice-ng12", locator: "Recommendation 1.5.17", review: "unreviewed" },
+    { id: "GYN-VUL-020", text: "Incisional biopsy before treatment; examination of other lower genital tract sites; staging imaging and groin node assessment; wide local excision; sentinel node biopsy for small unifocal tumours with clinically negative groins and lymphadenectomy otherwise; omission of groin surgery for the most superficially invasive small tumours; adjuvant radiotherapy or chemoradiotherapy; treatment of advanced disease; follow-up. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

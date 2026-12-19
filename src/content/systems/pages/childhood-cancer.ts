@@ -182,10 +182,10 @@ export const childhoodCancer: TopicPage = {
           student: "Persistent or unexplained symptoms, and three or more attendances with the same unresolved problem, should prompt investigation or referral.",
         },
         node: "mass",
-        claims: ["PAED-CAN-020"],
+        claims: ["PAED-CAN-001", "PAED-CAN-020"],
       },
-      { test: "Very urgent full blood count and blood film for unexplained pallor, persistent fatigue, fever, infection, bruising, bleeding, bone pain or generalised lymphadenopathy", shows: "Cytopenias or blasts suggest leukaemia and need same-day specialist discussion.", node: "film", claims: ["PAED-CAN-020"] },
-      { test: "Red reflex examination", shows: "An absent or white reflex needs urgent ophthalmology assessment for retinoblastoma (also cataract and other causes).", node: "leukocoria", claims: ["PAED-CAN-020"] },
+      { test: "Very urgent full blood count and blood film for unexplained pallor, persistent fatigue, fever, infection, bruising, bleeding, bone pain or generalised lymphadenopathy", shows: "Cytopenias or blasts suggest leukaemia and need same-day specialist discussion.", node: "film", claims: ["PAED-CAN-001"] },
+      { test: "Red reflex examination", shows: "An absent or white reflex needs ophthalmology assessment on the suspected cancer pathway for retinoblastoma (also cataract and other causes).", node: "leukocoria", claims: ["PAED-CAN-001"] },
     ],
     confirmatory: [
       { test: "Imaging directed by the presentation: abdominal ultrasound for a mass, MRI of the brain for suspected tumour, X-ray for persistent localised bone pain, chest X-ray for suspected lymphoma or leukaemia", shows: "Locates the tumour and reveals a mediastinal mass before any sedation or anaesthetic.", node: "mass", claims: ["PAED-CAN-020"] },
@@ -198,7 +198,7 @@ export const childhoodCancer: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Unexplained petechiae or hepatosplenomegaly: immediate specialist assessment for leukaemia. Palpable abdominal mass, suspected brain tumour or absent red reflex: urgent referral along the suspected cancer pathway", claims: ["PAED-CAN-020"] },
+      { action: "Unexplained petechiae or hepatosplenomegaly: immediate specialist assessment for leukaemia. Palpable abdominal mass or unexplained enlarged abdominal organ: very urgent referral (seen within 48 hours) for neuroblastoma or Wilms tumour. Absent red reflex: ophthalmology referral on the suspected cancer pathway. Suspected brain tumour: urgent referral", claims: ["PAED-CAN-001", "PAED-CAN-020"] },
       { action: "Fever or an unwell child on chemotherapy: treat as neutropenic sepsis with immediate empirical intravenous broad-spectrum antibiotics after cultures, without waiting for the blood count", claims: ["PAED-CAN-020"] },
     ],
     firstLine: [
@@ -322,9 +322,10 @@ export const childhoodCancer: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng12, S.ukGuidance, S.textbook],
   claims: [
     { id: "PAED-CAN-010", text: "Relative frequency of childhood cancers, origin in precursor cells with few genetic events, predisposition syndromes, the two-hit model of RB1 loss in retinoblastoma with heritable and sporadic forms, marrow replacement and cytopenias, mass effects of Wilms tumour, neuroblastoma, lymphoma, sarcoma and brain tumours, leukocoria and squint, tumour lysis and neutropenic sepsis, late effects, and hypotheses on prenatal initiation. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "PAED-CAN-020", text: "Recognition and referral for suspected childhood cancer including immediate assessment for unexplained petechiae or hepatosplenomegaly, very urgent full blood count for features of leukaemia, urgent referral for abdominal mass, suspected brain tumour and absent red reflex, weight given to parental concern and repeat attendance; directed imaging, tumour markers, tissue diagnosis and staging, no biopsy in retinoblastoma, genetic testing; treatment in principal treatment centres; supportive care; immediate antibiotics for febrile neutropenia; management of oncological emergencies; late-effects follow-up and palliative care. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "PAED-CAN-001", text: "NICE NG12 (updated April 2026): refer children and young people with unexplained petechiae or hepatosplenomegaly for immediate specialist assessment for leukaemia, and offer a very urgent full blood count for pallor, persistent fatigue, unexplained fever or persistent infection, generalised lymphadenopathy, persistent or unexplained bone pain, or unexplained bruising or bleeding. Consider very urgent referral (within 48 hours) for a palpable abdominal mass or unexplained enlarged abdominal organ (neuroblastoma, Wilms tumour; also unexplained visible haematuria for Wilms tumour), and for X-ray findings suggesting bone sarcoma. Consider a suspected cancer pathway referral to ophthalmology for an absent red reflex. Take parents' and carers' persistent concern into account when deciding to refer.", source: "nice-ng12", locator: "Recommendations 1.10.2, 1.10.3, 1.11.2, 1.12.1 to 1.12.3 and 1.13.1", review: "unreviewed" },
+    { id: "PAED-CAN-020", text: "Urgent referral for suspected brain tumour; weight given to repeat attendance; directed imaging, tumour markers, tissue diagnosis and staging, no biopsy in retinoblastoma, genetic testing; treatment in principal treatment centres; supportive care; immediate antibiotics for febrile neutropenia; management of oncological emergencies; late-effects follow-up and palliative care. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

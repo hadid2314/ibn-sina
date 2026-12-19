@@ -3,7 +3,7 @@ import { S } from "@/content/gastro/topics/sources";
 
 /**
  * Renal cancer, centred on renal cell carcinoma in adults. Teaching draft, not clinically reviewed.
- * No UK guideline was read for this page: referral, investigation and management are general UK teaching and flagged unchecked.
+ * Referral checked against NICE NG12 on 2026-12-19; investigation and management are general UK teaching and flagged unchecked.
  */
 export const renalCancer: TopicPage = {
   slug: "renal-cancer",
@@ -169,7 +169,7 @@ export const renalCancer: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Urgent suspected cancer referral for unexplained visible haematuria in an older adult, or when imaging shows a solid renal mass", claims: ["KID-RCC-020"] },
+      { action: "Urgent suspected cancer referral for unexplained visible haematuria in an older adult, or when imaging shows a solid renal mass", claims: ["KID-RCC-001", "KID-RCC-020"] },
       { action: "Treat symptomatic hypercalcaemia with intravenous fluids, and heavy bleeding or clot retention as emergencies", claims: ["KID-RCC-020"] },
     ],
     firstLine: [
@@ -289,9 +289,10 @@ export const renalCancer: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng12, S.ukGuidance, S.textbook],
   claims: [
     { id: "KID-RCC-010", text: "Types of renal cancer and risk factors; VHL loss and hypoxia-inducible factor signalling in clear cell carcinoma; clinical features including the classic triad, incidental presentation and paraneoplastic syndromes; venous anatomy explaining left varicocele; renal vein and caval invasion and patterns of metastasis; natural history of small renal masses; Wilms tumour in children. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "KID-RCC-020", text: "Urgent suspected cancer referral for unexplained visible haematuria or a solid renal mass; initial blood and urine tests and ultrasound; contrast-enhanced CT for diagnosis and staging; cystoscopy in haematuria assessment; role of biopsy; partial or radical nephrectomy for localised disease; ablation or active surveillance for small tumours in selected patients; multidisciplinary team decisions; immunotherapy and targeted therapy for advanced disease. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "KID-RCC-001", text: "NICE NG12 (updated April 2026): refer on the suspected cancer pathway at 45 and over with unexplained visible haematuria without urinary tract infection, or visible haematuria that persists or recurs after successful treatment of a urinary tract infection.", source: "nice-ng12", locator: "Recommendation 1.6.6", review: "unreviewed" },
+    { id: "KID-RCC-020", text: "Referral for a solid renal mass on imaging; initial blood and urine tests and ultrasound; contrast-enhanced CT for diagnosis and staging; cystoscopy in haematuria assessment; role of biopsy; partial or radical nephrectomy for localised disease; ablation or active surveillance for small tumours in selected patients; multidisciplinary team decisions; immunotherapy and targeted therapy for advanced disease. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

@@ -179,7 +179,7 @@ export const testicularCancer: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Urgent suspected cancer referral for a non-painful enlargement or a change in shape or texture of the testis, with urgent ultrasound", claims: ["MH-TCA-020"] },
+      { action: "Urgent suspected cancer referral for a non-painful enlargement or a change in shape or texture of the testis, with urgent ultrasound", claims: ["MH-TCA-001"] },
       { action: "Discuss and offer sperm storage before orchidectomy or chemotherapy", detail: "Many men already have reduced sperm counts at diagnosis, and chemotherapy can lower fertility further.", claims: ["MH-TCA-020"] },
     ],
     firstLine: [
@@ -302,9 +302,10 @@ export const testicularCancer: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng12, S.ukGuidance, S.textbook],
   claims: [
     { id: "MH-TCA-010", text: "Testicular embryology and lymphatic drainage; germ cell neoplasia in situ; classification into seminoma, non-seminomatous and non-germ cell tumours; risk factors; clinical features of an intratesticular mass; sources and meaning of AFP, beta-hCG and LDH; hCG and gynaecomastia; patterns of spread; platinum sensitivity of germ cell tumours. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "MH-TCA-020", text: "Urgent suspected cancer referral and urgent scrotal ultrasound for testicular enlargement or change; tumour markers before orchidectomy and repeated after; staging CT; no trans-scrotal biopsy; radical inguinal orchidectomy with offer of a prosthesis; sperm storage before treatment; surveillance or adjuvant chemotherapy for disease confined to the testis; cisplatin-based combination chemotherapy for metastatic disease, radiotherapy for some seminomas; resection of residual masses; salvage treatment and long-term follow-up for late effects. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "MH-TCA-001", text: "NICE NG12 (updated April 2026): consider a suspected cancer pathway referral for a non-painful enlargement or change in shape or texture of the testis, and consider an urgent direct access ultrasound for unexplained or persistent testicular symptoms.", source: "nice-ng12", locator: "Recommendations 1.6.7 and 1.6.8", review: "unreviewed" },
+    { id: "MH-TCA-020", text: "Tumour markers before orchidectomy and repeated after; staging CT; no trans-scrotal biopsy; radical inguinal orchidectomy with offer of a prosthesis; sperm storage before treatment; surveillance or adjuvant chemotherapy for disease confined to the testis; cisplatin-based combination chemotherapy for metastatic disease, radiotherapy for some seminomas; resection of residual masses; salvage treatment and long-term follow-up for late effects. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

@@ -113,7 +113,7 @@ export const pelvicMass: TopicPage = {
       from: [{ id: "ovary", verb: "is assessed by", type: "reveals" }],
       why: {
         beginner: "A scan shows what the lump is made of, and blood tests help judge whether it may be cancer.",
-        student: "Ultrasound: solid areas, multiple loculi, bilateral lesions, ascites or metastases raise suspicion. CA-125 (raised at 35 IU/mL or more) with ultrasound score and menopausal status gives the RMI. Under 40 with a complex mass: alpha-fetoprotein, hCG and lactate dehydrogenase.",
+        student: "Ultrasound: solid areas, multiple loculi, bilateral lesions, ascites or metastases raise suspicion. CA-125 with ultrasound score and menopausal status gives the RMI. Under 40 with a complex mass: alpha-fetoprotein, hCG and lactate dehydrogenase.",
       },
       claims: ["GYP-QPM-020"],
     },
@@ -312,6 +312,6 @@ export const pelvicMass: TopicPage = {
   sources: [S.ukGuidance, S.textbook],
   claims: [
     { id: "GYP-QPM-010", text: "Pelvic anatomy and the normal size of the uterus and ovaries; causes of pelvic masses by organ (pregnancy, fibroids, adenomyosis, functional and neoplastic ovarian cysts, ectopic pregnancy, hydrosalpinx, tubo-ovarian abscess, bladder, bowel and kidney mimics); pressure symptoms; peritoneal spread of ovarian cancer and ascites; torsion, rupture and haemorrhage; venous compression and thrombosis; tubal origin of high-grade serous cancer and the screening debate. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "GYP-QPM-020", text: "Pregnancy test first and empty bladder before examination; examination; full blood count, renal function, CRP; CA-125 (raised at 35 IU/mL or more) in women over 50 with persistent symptoms, then ultrasound if raised; transvaginal and transabdominal ultrasound; risk of malignancy index; germ cell tumour markers in younger women with a complex mass; CT staging and histology; resuscitation and urgent laparoscopy for torsion or rupture; repeat ultrasound for small simple premenopausal cysts; symptom-based fibroid treatment; cystectomy for persistent benign cysts; surgery and chemotherapy for ovarian cancer; urgent suspected cancer referral for a mass or ascites. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "GYP-QPM-020", text: "Pregnancy test first and empty bladder before examination; examination; full blood count, renal function, CRP; CA-125 in women with persistent symptoms, then ultrasound if it reaches the age-specific threshold (NICE NG12, April 2026); transvaginal and transabdominal ultrasound; risk of malignancy index; germ cell tumour markers in younger women with a complex mass; CT staging and histology; resuscitation and urgent laparoscopy for torsion or rupture; repeat ultrasound for small simple premenopausal cysts; symptom-based fibroid treatment; cystectomy for persistent benign cysts; surgery and chemotherapy for ovarian cancer; urgent suspected cancer referral for a mass or ascites. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
