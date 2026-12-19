@@ -186,7 +186,7 @@ export const mesentericAdenitis: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Assess for peritonism and sepsis first; if appendicitis or another surgical cause is possible, keep nil by mouth and ask for surgical review", claims: ["PAED-MAD-020"] },
+      { action: "Assess for peritonism and sepsis first; if appendicitis or another surgical cause is possible, keep nil by mouth and ask for surgical review", claims: ["PAED-MAD-001", "PAED-MAD-020"] },
       { action: "Give analgesia: pain relief does not mask the signs of a surgical abdomen", claims: ["PAED-MAD-020"] },
     ],
     firstLine: [
@@ -307,9 +307,10 @@ export const mesentericAdenitis: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksAbdoPainAcute, S.ukGuidance, S.textbook],
   claims: [
     { id: "PAED-MAD-010", text: "Reactive enlargement of ileocaecal mesenteric nodes after viral (or Yersinia) infection; visceral versus parietal pain; clinical features that separate adenitis from appendicitis (recent upper respiratory infection, higher fever, cervical nodes, preserved appetite, soft abdomen, shifting tenderness); ultrasound appearance and the frequency of enlarged nodes in asymptomatic children; lymphoid hyperplasia as a lead point for intussusception; primary and secondary adenitis. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "PAED-MAD-001", text: "CKS acute abdominal pain (under 7 days): causes are gastrointestinal, genitourinary, gynaecological or obstetric, hepatobiliary and pancreatic, or other; most common in primary care are gastroenteritis, IBS, urological causes and gastritis; appendicitis is among the commonest emergencies (lifetime risk 7 to 8%); non-specific abdominal pain makes up 13 to 40% of surgical admissions with abdominal pain; up to 10% in emergency departments have a severe cause or need surgery. Assess history, vital signs and examination guided by site (rectal, pelvic or testicular examination as appropriate) with appropriate investigations. Emergency admission for suspected life-threatening causes or severe illness; urgent referral for red flags; other referral by clinical judgement.", source: "nice-cks-abdominal-pain-acute", locator: "Summary", review: "unreviewed" },
     { id: "PAED-MAD-020", text: "Assessment of the child with acute abdominal pain including urinalysis; selective use of blood tests and ultrasound; active observation and laparoscopy when appendicitis cannot be excluded; analgesia not withheld; supportive treatment without antibiotics; safety-net advice; surgical admission for progression and investigation of secondary causes when symptoms persist. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

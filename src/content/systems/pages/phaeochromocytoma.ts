@@ -188,7 +188,7 @@ export const phaeochromocytoma: TopicPage = {
       {
         action: "Hypertensive crisis: high-dependency care with continuous monitoring and a short-acting intravenous alpha-blocker (phentolamine) under senior and specialist guidance",
         detail: "Do not give a beta-blocker until alpha-blockade is established.",
-        claims: ["EN-PHAE-020"],
+        claims: ["EN-PHAE-001", "EN-PHAE-020"],
       },
     ],
     firstLine: [
@@ -311,9 +311,10 @@ export const phaeochromocytoma: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng136, S.ukGuidance, S.textbook],
   claims: [
     { id: "EN-PHAE-010", text: "Chromaffin cell physiology and adrenoceptor actions; continuous metabolism of catecholamines to metanephrines within the tumour; mechanisms of hypertension, paroxysmal symptoms, volume contraction and the hazard of unopposed beta-blockade; triggers and consequences of crisis; catecholamine cardiomyopathy; hereditary syndromes and the pseudohypoxia model of SDH and VHL tumours. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "EN-PHAE-001", text: "Clinic BP 180/120 mmHg or higher: same-day specialist referral if retinal haemorrhage or papilloedema (accelerated hypertension) or life-threatening symptoms such as new confusion, chest pain, signs of heart failure or acute kidney injury; same-day referral if suspected phaeochromocytoma (for example labile or postural hypotension, headache, palpitations, pallor, abdominal pain or diaphoresis). Otherwise investigate target organ damage as soon as possible: if found, consider starting treatment immediately; if not, repeat clinic BP within 7 days.", source: "nice-ng136", locator: "Recommendations 1.5.1 to 1.5.3", review: "unreviewed" },
     { id: "EN-PHAE-020", text: "Plasma free or 24-hour urinary fractionated metanephrines as first-line tests; imaging only after biochemical confirmation; functional imaging and genetic testing; avoiding biopsy; alpha-blockade first with volume repletion, beta-blocker only afterwards; intravenous phentolamine for crisis; adrenalectomy in a specialist centre with postoperative monitoring for hypotension and hypoglycaemia; long-term follow-up. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

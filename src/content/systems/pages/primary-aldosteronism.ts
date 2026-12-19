@@ -173,7 +173,7 @@ export const primaryAldosteronism: TopicPage = {
           student: "Hypokalaemia with alkalosis supports the diagnosis, but potassium is normal in most cases. Correct hypokalaemia before measuring the ratio because low potassium suppresses aldosterone.",
         },
         node: "lowk",
-        claims: ["EN-PA-020"],
+        claims: ["EN-PA-002", "EN-PA-020"],
       },
       {
         test: "Plasma aldosterone to renin ratio",
@@ -192,10 +192,10 @@ export const primaryAldosteronism: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Correct significant hypokalaemia with potassium replacement and check an ECG; treat severe hypertension along the usual pathway", claims: ["EN-PA-020"] },
+      { action: "Correct significant hypokalaemia with potassium replacement and check an ECG; treat severe hypertension along the usual pathway", claims: ["EN-PA-002", "EN-PA-020"] },
     ],
     firstLine: [
-      { action: "Refer to endocrinology or a specialist hypertension service when the aldosterone to renin ratio is raised", claims: ["EN-PA-020"] },
+      { action: "Refer to endocrinology or a specialist hypertension service when the aldosterone to renin ratio is raised", claims: ["EN-PA-001", "EN-PA-020"] },
       { action: "Bilateral disease, or unilateral disease where surgery is not wanted or suitable: a mineralocorticoid receptor antagonist, usually spironolactone", detail: "Monitor potassium and renal function. Spironolactone also blocks androgen receptors and can cause gynaecomastia and menstrual disturbance; eplerenone or amiloride are alternatives.", claims: ["EN-PA-020"] },
     ],
     definitive: [
@@ -312,9 +312,11 @@ export const primaryAldosteronism: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksHypoK, S.ng136, S.ukGuidance, S.textbook],
   claims: [
     { id: "EN-PA-010", text: "The renin-angiotensin-aldosterone system and aldosterone action on the collecting duct; causes of primary aldosteronism; sodium retention, aldosterone escape and the absence of oedema; renin suppression and the contrast with secondary hyperaldosteronism; potassium and hydrogen ion loss; effects of hypokalaemia; excess cardiovascular and renal injury; changing estimates of prevalence. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "EN-PA-001", text: "Lifestyle advice; no calcium, magnesium or potassium supplements to reduce BP. Offer drugs for stage 2 at any age; discuss drugs for stage 1 under 80 with target organ damage, established cardiovascular disease, renal disease, diabetes or 10-year risk 10% or more; consider under 60 with risk below 10%; consider over 80 if clinic BP over 150/90; under 40 consider specialist evaluation for secondary causes. Targets: under 80 clinic below 140/90 (ABPM or HBPM below 135/85); 80 and over below 150/90 (below 145/85).", source: "nice-ng136", locator: "Recommendations 1.4.1 to 1.4.7, 1.4.9, 1.4.10, 1.4.12 to 1.4.14, 1.4.20 to 1.4.22", review: "unreviewed" },
+    { id: "EN-PA-002", text: "Hypokalaemia is serum potassium below 3.5 mmol/L: mild 3.0 to 3.4, moderate 2.5 to 2.9, severe below 2.5; clinical severity depends on symptoms and ECG changes. Features include weakness, cramps, paralysis, respiratory failure, constipation and ileus, polyuria and arrhythmias. Causes: diuretics, beta-agonists, insulin, corticosteroids, hyperaldosteronism, Cushing, hypomagnesaemia, vomiting and diarrhoea, alcohol, alkalosis, thyrotoxicosis and poor intake. Assess with medicines review, blood pressure, volume status and ECG. Admit immediately for potassium below 2.5 mmol/L, symptoms (especially arrhythmia, paralysis, respiratory failure or severe weakness), hypovolaemia, DKA, HHS, thyrotoxic crisis, acid-base disturbance, or severe (below 0.5 mmol/L) or symptomatic hypomagnesaemia. Discuss asymptomatic moderate hypokalaemia, high-risk comorbidity or unclear cause with a specialist. Otherwise treat the cause, stop culprit medicines, consider oral potassium, correct magnesium and recheck after 2 weeks.", source: "nice-cks-hypokalaemia", locator: "CKS Hypokalaemia: Summary", review: "unreviewed" },
     { id: "EN-PA-020", text: "Whom to test; correcting potassium before testing; the aldosterone to renin ratio as the screening test and the effects of antihypertensive medicines on it; specialist confirmatory testing; adrenal CT and adrenal vein sampling to subtype; laparoscopic adrenalectomy for unilateral disease; mineralocorticoid receptor antagonists for bilateral disease with monitoring of potassium and renal function; alternatives when spironolactone is not tolerated. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

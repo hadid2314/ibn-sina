@@ -178,14 +178,14 @@ export const organomegaly: TopicPage = {
           student: "Leukaemia, myeloproliferative disease, haemolysis, atypical lymphocytes and cytopenias.",
         },
         node: "film",
-        claims: ["CVP-ORG-020"],
+        claims: ["CVP-ORG-001", "CVP-ORG-020"],
       },
       { test: "LFTs, clotting, albumin, U&E, LDH, CRP; reticulocytes and bilirubin if haemolysis suspected", shows: "Liver function, cell turnover and inflammation.", node: "congest", claims: ["CVP-ORG-020"] },
-      { test: "Thick and thin blood films (or rapid antigen test) urgently if travelled to a malaria area", shows: "Malaria parasites.", node: "infect", claims: ["CVP-ORG-020"] },
+      { test: "Thick and thin blood films (or rapid antigen test) urgently if travelled to a malaria area", shows: "Malaria parasites.", node: "infect", claims: ["CVP-ORG-002", "CVP-ORG-020"] },
     ],
     confirmatory: [
       { test: "Abdominal ultrasound with Doppler", shows: "Organ size, liver texture, focal lesions, portal and hepatic vein flow, ascites.", node: "exam", claims: ["CVP-ORG-020"] },
-      { test: "Monospot or EBV serology, hepatitis serology, liver screen as indicated", shows: "Infective and chronic liver causes.", node: "infect", claims: ["CVP-ORG-020"] },
+      { test: "Monospot or EBV serology, hepatitis serology, liver screen as indicated", shows: "Infective and chronic liver causes.", node: "infect", claims: ["CVP-ORG-003", "CVP-ORG-020"] },
     ],
     definitive: [
       { test: "Specialist tests: CT, bone marrow biopsy, BCR-ABL testing, lymph node or liver biopsy", shows: "Confirms lymphoma, leukaemia, myeloproliferative neoplasm or infiltrative liver disease.", node: "infiltrate", claims: ["CVP-ORG-020"] },
@@ -194,12 +194,12 @@ export const organomegaly: TopicPage = {
   management: {
     immediate: [
       { action: "Left upper quadrant pain with shock: treat as splenic rupture (ABCDE, major haemorrhage protocol, urgent surgical review)", claims: ["CVP-ORG-020"] },
-      { action: "Fever after travel to a malaria area: same-day malaria testing and treatment", claims: ["CVP-ORG-020"] },
-      { action: "Blasts on film or severe cytopenias: same-day haematology discussion", claims: ["CVP-ORG-020"] },
+      { action: "Fever after travel to a malaria area: same-day malaria testing and treatment", claims: ["CVP-ORG-002", "CVP-ORG-020"] },
+      { action: "Blasts on film or severe cytopenias: same-day haematology discussion", claims: ["CVP-ORG-001", "CVP-ORG-020"] },
     ],
     firstLine: [
-      { action: "Suspected haematological cancer (unexplained splenomegaly, abnormal film, B symptoms): urgent suspected cancer referral to haematology", claims: ["CVP-ORG-020"] },
-      { action: "EBV with splenomegaly: supportive care and advice to avoid contact sport until the spleen has returned to normal", claims: ["CVP-ORG-020"] },
+      { action: "Suspected haematological cancer (unexplained splenomegaly, abnormal film, B symptoms): urgent suspected cancer referral to haematology", claims: ["CVP-ORG-001", "CVP-ORG-020"] },
+      { action: "EBV with splenomegaly: supportive care and advice to avoid contact sport until the spleen has returned to normal", claims: ["CVP-ORG-003", "CVP-ORG-020"] },
       { action: "Hepatomegaly with abnormal LFTs or a focal lesion: liver screen and hepatology or urgent cancer referral as indicated", claims: ["CVP-ORG-020"] },
     ],
     definitive: [
@@ -316,9 +316,12 @@ export const organomegaly: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksIM, S.cksMalaria, S.ng12, S.ukGuidance, S.textbook],
   claims: [
     { id: "CVP-ORG-010", text: "Normal liver and spleen anatomy and function; mechanisms of organomegaly (congestion, infiltration, reactive hyperplasia, haemolysis and extramedullary haematopoiesis); causes of hepatomegaly, splenomegaly, massive splenomegaly and hepatosplenomegaly; examination features distinguishing spleen, kidney and liver; blood film features; splenic rupture in EBV; hypersplenism and portal hypertension; clonal mutations in myelofibrosis. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "CVP-ORG-001", text: "NICE NG12 (updated April 2026): in adults with pallor, persistent fatigue, unexplained fever, unexplained persistent or recurrent infection, generalised lymphadenopathy, unexplained bruising, bleeding or petechiae, or hepatosplenomegaly, consider a very urgent (within 48 hours) full blood count. Refer children and young people for immediate specialist assessment if they have unexplained petechiae or hepatosplenomegaly, and offer a very urgent full blood count for pallor, persistent fatigue, unexplained fever, persistent infection, generalised lymphadenopathy, persistent or unexplained bone pain, or unexplained bruising or bleeding.", source: "nice-ng12", locator: "Recommendations 1.10.1 to 1.10.3", review: "unreviewed" },
+    { id: "CVP-ORG-002", text: "Malaria is Plasmodium infection of red cells spread by female Anopheles mosquitoes: falciparum causes most deaths; vivax and ovale have dormant liver stages causing relapse months or years later; malariae can persist; knowlesi can be severe. Suspect malaria in anyone unwell or febrile who has visited an endemic area, whatever their chemoprophylaxis; it is often misdiagnosed as a viral illness, influenza, gastroenteritis or hepatitis, and absence of fever does not exclude it. Severe features: impaired consciousness, seizures, prostration, renal impairment, acidosis, hypoglycaemia, respiratory distress, severe anaemia, bleeding, shock and haemoglobinuria. Admit immediately for suspected severe or complicated malaria, suspected falciparum, pregnancy, children and people over 65; discuss all others urgently with infectious diseases. All cases are notifiable.", source: "nice-cks-malaria", locator: "CKS Malaria: Summary", review: "unreviewed" },
+    { id: "CVP-ORG-003", text: "Infectious mononucleosis is caused by Epstein-Barr virus in 80 to 90% of cases, spread by saliva, with an incubation of about 4 to 7 weeks; it is most common at 15 to 24 years and usually self-limiting over 2 to 4 weeks. Complications include hepatitis, airway obstruction, splenic rupture, sepsis, prolonged fatigue and lymphoproliferative cancers. Test with EBV serology in children under 12, the immunocompromised or when rapid diagnosis is needed; otherwise full blood count with differential and a heterophile antibody (monospot) test in the second week. Consider CMV, HIV and toxoplasma testing, and liver function tests if severe or a liver complication is suspected. Emergency admission for serious complications; analgesia, antipyretics, hydration, rest and hygiene; avoid heavy lifting and contact or collision sport for 3 weeks after symptom onset.", source: "nice-cks-infectious-mononucleosis-glandular-fever", locator: "CKS Infectious mononucleosis: Summary", review: "unreviewed" },
     { id: "CVP-ORG-020", text: "FBC and blood film; LFTs, clotting, albumin, U&E, LDH, CRP and haemolysis screen; urgent malaria films or antigen test after travel; abdominal ultrasound with Doppler; EBV, hepatitis serology and liver screen; specialist CT, marrow biopsy, BCR-ABL and tissue biopsy; resuscitation for splenic rupture; same-day haematology for blasts or severe cytopenias; urgent suspected cancer referral; avoiding contact sport in EBV splenomegaly; hepatology referral; cause-specific treatment; vaccination, antibiotic advice and alert card after splenectomy; admission for severe malaria, acute leukaemia, decompensated liver disease or rupture. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

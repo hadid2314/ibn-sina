@@ -189,11 +189,11 @@ export const myocarditis: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Admit with cardiac monitoring; treat as an acute coronary syndrome until that has been reasonably excluded", claims: ["CV-MYO-020"] },
+      { action: "Admit with cardiac monitoring; treat as an acute coronary syndrome until that has been reasonably excluded", claims: ["CV-MYO-001", "CV-MYO-020"] },
       { action: "Haemodynamic instability, sustained ventricular arrhythmia or high-grade block: urgent senior cardiology and critical care review", claims: ["CV-MYO-020"] },
     ],
     firstLine: [
-      { action: "Supportive care; standard heart failure treatment if the ventricle is impaired", claims: ["CV-MYO-020"] },
+      { action: "Supportive care; standard heart failure treatment if the ventricle is impaired", claims: ["CV-MYO-002", "CV-MYO-020"] },
       { action: "Stop any causative medicine and treat an identified underlying cause", claims: ["CV-MYO-020"] },
       { action: "Avoid strenuous exercise and competitive sport for several months, returning only after specialist review", claims: ["CV-MYO-020"] },
     ],
@@ -324,9 +324,11 @@ export const myocarditis: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng106, S.cksChestPain, S.ukGuidance, S.textbook],
   claims: [
     { id: "CV-MYO-010", text: "Definition and causes of myocarditis; direct viral injury followed by immune-mediated injury; patchy non-ischaemic distribution of necrosis and scar; troponin as a marker of myocyte injury; non-specific ECG changes; presentations from chest pain to cardiogenic shock; arrhythmia and sudden death; progression to dilated cardiomyopathy; distinction from pericarditis; fulminant and specific histological types; hypotheses for progression. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "CV-MYO-001", text: "Chest pain causes: cardiac (ACS, stable angina, dissection, pericarditis, tamponade, myocarditis, heart failure, arrhythmia), respiratory (PE, pneumothorax, pneumonia, asthma, effusion), gastrointestinal (pancreatitis, oesophageal rupture, peptic ulcer, reflux, spasm), musculoskeletal, herpes zoster, cancer and non-specific pain (about 16% in primary care). Emergency admission for RR over 30, HR over 130, systolic under 90 or diastolic under 60 mmHg, SpO2 under 92% or cyanosis, altered consciousness or temperature over 38.5 C, and for suspected ACS with current pain, complications, or pain in the last 12 hours with an abnormal or unavailable ECG. Same-day assessment for suspected ACS with pain in the last 12 hours and a normal ECG, or pain 12 to 72 hours ago, without complications; urgent (within 2 weeks) for pain over 72 hours ago without complications, such as a rapid access chest pain clinic; routine referral for unexplained or persistent pain.", source: "nice-cks-chest-pain", locator: "Summary", review: "unreviewed" },
+    { id: "CV-MYO-002", text: "HFrEF: offer ACE inhibitor, beta-blocker, MRA and SGLT2 inhibitor; consider switching ACE inhibitor to ARNI if symptomatic on maximum tolerated doses; ivabradine per TA267; hydralazine with nitrate if ACE inhibitors, ARNIs and ARBs not tolerated; digoxin if worsening despite optimised treatment; avoid verapamil, diltiazem and short-acting dihydropyridines. HFpEF: consider MRA and SGLT2 inhibitor.", source: "nice-ng106", locator: "Recommendations 1.4.1, 1.4.2, 1.4.8 to 1.4.12, 1.5.5", review: "unreviewed" },
     { id: "CV-MYO-020", text: "ECG with monitoring, troponin and other bloods, chest X-ray; echocardiography; coronary imaging to exclude an acute coronary syndrome; cardiac MRI as the main non-invasive diagnostic test; endomyocardial biopsy in selected cases; admission and monitoring; supportive care and heart failure treatment; stopping a causative medicine; avoiding strenuous exercise for several months; follow-up imaging; immunosuppression for specific types; mechanical circulatory support and transplantation; device assessment. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

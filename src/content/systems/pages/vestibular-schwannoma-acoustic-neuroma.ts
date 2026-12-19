@@ -170,10 +170,10 @@ export const vestibularSchwannomaAcousticNeuroma: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Sudden hearing loss in one ear, or signs of raised intracranial pressure: urgent ENT or neurosurgical assessment, without waiting for routine audiology", claims: ["NEU-VS-020"] },
+      { action: "Sudden hearing loss in one ear, or signs of raised intracranial pressure: urgent ENT or neurosurgical assessment, without waiting for routine audiology", claims: ["NEU-VS-001", "NEU-VS-020"] },
     ],
     firstLine: [
-      { action: "Refer unilateral or asymmetric sensorineural hearing loss, or persistent unilateral tinnitus, to ENT or audiovestibular medicine for audiometry and MRI", claims: ["NEU-VS-020"] },
+      { action: "Refer unilateral or asymmetric sensorineural hearing loss, or persistent unilateral tinnitus, to ENT or audiovestibular medicine for audiometry and MRI", claims: ["NEU-VS-001", "NEU-VS-020"] },
       { action: "Once diagnosed, management is planned by a skull base multidisciplinary team", claims: ["NEU-VS-020"] },
     ],
     definitive: [
@@ -292,9 +292,10 @@ export const vestibularSchwannomaAcousticNeuroma: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksHearingLoss, S.ukGuidance, S.textbook],
   claims: [
     { id: "NEU-VS-010", text: "Anatomy of the internal auditory meatus and cerebellopontine angle, Schwann cell origin and the NF2 (merlin) tumour suppressor, central vestibular compensation, the order of cranial nerve involvement, interpretation of Rinne and Weber tests, mass effects of large tumours, and proposed mechanisms of hearing loss. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "NEU-VS-001", text: "Adult hearing loss is conductive or sensorineural; sudden means developing within 72 hours; ageing and noise are the commonest causes; complications include isolation, depression, dementia and falls. Assess history (ototoxic drugs, family history), otoscopy, cranial nerves, cerebellar signs and the head and neck, with tuning fork tests. Immediate ENT or emergency referral: sudden loss within the past 30 days not explained by outer or middle ear causes, unilateral loss with focal neurology, loss with head or neck injury, or a possibly serious infection. Urgent ENT: sudden loss over 30 days ago or rapidly progressive. Suspected cancer pathway for a possible head or neck malignancy. Routine ENT: unilateral or asymmetric gradual loss, fluctuating loss without URTI, hyperacusis, troublesome or pulsatile tinnitus, recurrent vertigo, or loss not due to age. Routine audiology for other sensorineural loss. Manage wax and infection in primary care.", source: "nice-cks-hearing-loss-in-adults", locator: "Summary", review: "unreviewed" },
     { id: "NEU-VS-020", text: "Referral of unilateral or asymmetric sensorineural hearing loss and unilateral tinnitus for audiometry and MRI of the internal auditory meatus; urgent assessment of sudden hearing loss or raised intracranial pressure; skull base multidisciplinary management with surveillance, stereotactic radiosurgery or microsurgery; rehabilitation; genetic assessment and specialist care for NF2-related schwannomatosis. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

@@ -162,7 +162,7 @@ export const carotidDissection: TopicPage = {
           student: "Excludes haemorrhage, shows early infarction and large vessel occlusion, and shows the dissected segment. It is the usual first test in suspected stroke.",
         },
         node: "imaging",
-        claims: ["CV-CD-020"],
+        claims: ["CV-CD-001", "CV-CD-020"],
       },
     ],
     confirmatory: [
@@ -175,7 +175,7 @@ export const carotidDissection: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Acute focal deficit: treat as acute stroke with immediate imaging and assessment for thrombolysis and thrombectomy on the usual criteria", claims: ["CV-CD-020"] },
+      { action: "Acute focal deficit: treat as acute stroke with immediate imaging and assessment for thrombolysis and thrombectomy on the usual criteria", claims: ["CV-CD-001", "CV-CD-020"] },
       { action: "Neck or head pain with Horner's syndrome but no deficit: same-day discussion with the stroke team and urgent angiography", claims: ["CV-CD-020"] },
     ],
     firstLine: [
@@ -296,9 +296,10 @@ export const carotidDissection: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng128, S.ukGuidance, S.textbook],
   claims: [
     { id: "CV-CD-010", text: "Anatomy of the internal carotid artery and its sympathetic plexus, triggers and predispositions for dissection, intramural haematoma and pseudoaneurysm, the basis of pain, partial Horner's syndrome, cranial nerve palsies and pulsatile tinnitus, embolic and haemodynamic mechanisms of stroke, and the rationale for each antithrombotic approach. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "CV-CD-001", text: "Over 16s: exclude hypoglycaemia; non-enhanced CT immediately (within 1 hour) if thrombolysis or thrombectomy indicated, anticoagulated, bleeding tendency, GCS below 13, progressive or fluctuating symptoms, papilloedema, neck stiffness, fever or severe headache, otherwise within 24 hours; CT angiography if thrombectomy possible, plus perfusion beyond 6 hours. Thrombolysis (alteplase or tenecteplase, per technology appraisals) within 4.5 hours with haemorrhage excluded; consider BP 185/110 or lower before thrombolysis. Thrombectomy within 6 hours for proximal anterior occlusion (with thrombolysis if eligible), 6 to 24 hours if salvageable tissue; select NIHSS above 5 and mRS below 3. Aspirin 300 mg within 24 hours once haemorrhage excluded, daily for 2 weeks; no routine anticoagulation. Oxygen only if saturation below 95%; glucose 4 to 11 mmol/L. ICH: reverse warfarin with PCC and IV vitamin K; consider rapid BP lowering if within 6 hours and systolic 150 to 220 (target 140 or lower, fall no more than 60 mmHg in 1 hour), not if GCS below 6, structural cause, early surgery or massive haematoma. Swallow screen before oral intake. Urgent endarterectomy for 50 to 99% NASCET (70 to 99% ECST) symptomatic stenosis. Consider decompressive hemicraniectomy within 48 hours for malignant MCA infarction meeting criteria.", source: "nice-ng128", locator: "Recommendations 1.1.2, 1.2.4, 1.3.2, 1.3.3, 1.4.1, 1.4.5 to 1.4.9, 1.4.12, 1.4.16, 1.5.1, 1.5.2, 1.5.4 to 1.5.7, 1.5.10, 1.6.1, 1.9.5", review: "unreviewed" },
     { id: "CV-CD-020", text: "CT or MR angiography from arch to brain as the diagnostic test, with fat-suppressed MRI and follow-up imaging; acute stroke managed on the usual thrombolysis and thrombectomy pathway; antithrombotic treatment with an antiplatelet or an anticoagulant for several months; caution with anticoagulation after large infarcts; avoidance of neck manipulation; stenting in selected cases; rehabilitation, secondary prevention and driving advice. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

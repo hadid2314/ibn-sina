@@ -165,7 +165,7 @@ export const osteomyelitis: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Sepsis: resuscitate and give empirical intravenous antibiotics immediately after cultures; otherwise obtain cultures and, where feasible, a bone sample before starting", claims: ["MSK-OM-020"] },
+      { action: "Sepsis: resuscitate and give empirical intravenous antibiotics immediately after cultures; otherwise obtain cultures and, where feasible, a bone sample before starting", claims: ["MSK-OM-001", "MSK-OM-020"] },
     ],
     firstLine: [
       { action: "Empirical antibiotics covering Staphylococcus aureus per local guidance, adjusted to culture; prolonged course (several weeks), intravenous then oral when improving", claims: ["MSK-OM-020"] },
@@ -282,9 +282,10 @@ export const osteomyelitis: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng141, S.ukGuidance, S.textbook],
   claims: [
     { id: "MSK-OM-010", text: "Bone vascular anatomy and metaphyseal predilection in children; routes of infection and risk factors; organisms and associations (Staphylococcus aureus, Kingella, Salmonella in sickle cell, Pseudomonas, mixed flora in diabetic foot, tuberculosis); pathogenesis of sequestrum, involucrum and sinus; biofilm and intracellular persistence; complications including septic arthritis, growth disturbance and Marjolin ulcer. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "MSK-OM-001", text: "NG141: exclude mimics (immunisation or bite reactions, venous insufficiency); consider a swab only if skin is broken with penetrating injury, water exposure or infection acquired abroad; consider marking the edge. Offer an antibiotic, orally unless unable or severely unwell; review IV by 48 hours. Adults: flucloxacillin 5 to 7 days; clarithromycin, doxycycline or (in pregnancy) erythromycin if allergic; near the eyes or nose co-amoxiclav 7 days. Manage predisposing conditions (diabetes, venous insufficiency, eczema, oedema). Reassess if worse, not improving in 2 to 3 days, systemically very unwell, disproportionate pain or spreading. Refer to hospital for orbital cellulitis, osteomyelitis, septic arthritis, necrotising fasciitis or sepsis. No routine prophylaxis; specialists may consider it after 2 or more treated episodes in 12 months.", source: "nice-ng141", locator: "Recommendations 1.1.1 to 1.1.14, 1.2.1 (table 1), 1.3.1, 1.3.2", review: "unreviewed" },
     { id: "MSK-OM-020", text: "FBC, CRP, ESR and blood cultures before antibiotics; X-ray changes late (about 10 to 14 days); MRI as the investigation of choice; bone biopsy for culture; immediate empirical antibiotics in sepsis; prolonged antibiotics covering Staphylococcus aureus per local guidance, intravenous then oral; surgical drainage, debridement and removal of infected metalwork; multidisciplinary care for chronic and diabetic foot osteomyelitis. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

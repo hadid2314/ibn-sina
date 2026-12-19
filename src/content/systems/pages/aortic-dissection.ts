@@ -176,7 +176,7 @@ export const aorticDissection: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Resuscitation area, oxygen if hypoxic, large-bore access, intravenous opioid analgesia and crossmatch", claims: ["CV-AD-020"] },
+      { action: "Resuscitation area, oxygen if hypoxic, large-bore access, intravenous opioid analgesia and crossmatch", claims: ["CV-AD-001", "CV-AD-020"] },
       { action: "Lower heart rate and systolic pressure with an intravenous beta-blocker such as labetalol, aiming for a systolic pressure of roughly 100 to 120 mmHg if organ perfusion allows", claims: ["CV-AD-020"] },
       { action: "Do not give thrombolysis or anticoagulation", claims: ["CV-AD-020"] },
     ],
@@ -298,9 +298,10 @@ export const aorticDissection: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksChestPain, S.ukGuidance, S.textbook],
   claims: [
     { id: "CV-AD-010", text: "Risk factors for aortic dissection, intimal tear and false lumen formation, sites of tears, the character of the pain, mechanisms of pulse deficit, tamponade, aortic regurgitation, coronary involvement and branch malperfusion, the Stanford classification, and the behaviour of D-dimer. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "CV-AD-001", text: "Chest pain causes: cardiac (ACS, stable angina, dissection, pericarditis, tamponade, myocarditis, heart failure, arrhythmia), respiratory (PE, pneumothorax, pneumonia, asthma, effusion), gastrointestinal (pancreatitis, oesophageal rupture, peptic ulcer, reflux, spasm), musculoskeletal, herpes zoster, cancer and non-specific pain (about 16% in primary care). Emergency admission for RR over 30, HR over 130, systolic under 90 or diastolic under 60 mmHg, SpO2 under 92% or cyanosis, altered consciousness or temperature over 38.5 C, and for suspected ACS with current pain, complications, or pain in the last 12 hours with an abnormal or unavailable ECG. Same-day assessment for suspected ACS with pain in the last 12 hours and a normal ECG, or pain 12 to 72 hours ago, without complications; urgent (within 2 weeks) for pain over 72 hours ago without complications, such as a rapid access chest pain clinic; routine referral for unexplained or persistent pain.", source: "nice-cks-chest-pain", locator: "Summary", review: "unreviewed" },
     { id: "CV-AD-020", text: "Bedside tests do not exclude dissection; CT angiography of the whole aorta is diagnostic, with echocardiography if unstable; opioid analgesia; intravenous beta-blocker to control heart rate and a systolic pressure of roughly 100 to 120 mmHg; avoidance of thrombolysis and anticoagulation; emergency surgery for type A; medical management of uncomplicated type B with endovascular repair if complicated; long-term blood pressure control and imaging. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

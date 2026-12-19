@@ -189,7 +189,7 @@ export const pericardialDisease: TopicPage = {
   management: {
     immediate: [
       { action: "Cardiac tamponade: urgent pericardiocentesis, with echocardiographic guidance where possible; give intravenous fluid as a bridge and call senior help", claims: ["CV-PCD-020"] },
-      { action: "Exclude the dangerous mimics of chest pain: myocardial infarction, aortic dissection and pulmonary embolism", claims: ["CV-PCD-020"] },
+      { action: "Exclude the dangerous mimics of chest pain: myocardial infarction, aortic dissection and pulmonary embolism", claims: ["CV-PCD-001", "CV-PCD-020"] },
     ],
     firstLine: [
       { action: "Acute pericarditis: an NSAID (or aspirin) with gastric protection until symptoms and inflammatory markers settle, then taper", claims: ["CV-PCD-020"] },
@@ -324,9 +324,10 @@ export const pericardialDisease: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksChestPain, S.ukGuidance, S.textbook],
   claims: [
     { id: "CV-PCD-010", text: "Structure and function of the pericardium; causes of pericarditis; mechanism of pleuritic positional pain, friction rub and diffuse ECG changes; diagnostic features of acute pericarditis; pericardial effusion and the pressure-volume behaviour of the pericardium; haemodynamics of tamponade, Beck's triad and pulsus paradoxus; constrictive pericarditis and Kussmaul's sign; proposed action of colchicine. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "CV-PCD-001", text: "Chest pain causes: cardiac (ACS, stable angina, dissection, pericarditis, tamponade, myocarditis, heart failure, arrhythmia), respiratory (PE, pneumothorax, pneumonia, asthma, effusion), gastrointestinal (pancreatitis, oesophageal rupture, peptic ulcer, reflux, spasm), musculoskeletal, herpes zoster, cancer and non-specific pain (about 16% in primary care). Emergency admission for RR over 30, HR over 130, systolic under 90 or diastolic under 60 mmHg, SpO2 under 92% or cyanosis, altered consciousness or temperature over 38.5 C, and for suspected ACS with current pain, complications, or pain in the last 12 hours with an abnormal or unavailable ECG. Same-day assessment for suspected ACS with pain in the last 12 hours and a normal ECG, or pain 12 to 72 hours ago, without complications; urgent (within 2 weeks) for pain over 72 hours ago without complications, such as a rapid access chest pain clinic; routine referral for unexplained or persistent pain.", source: "nice-cks-chest-pain", locator: "Summary", review: "unreviewed" },
     { id: "CV-PCD-020", text: "ECG, troponin, inflammatory markers and chest X-ray as first tests; echocardiography for effusion and tamponade; pericardial fluid analysis and cross-sectional imaging in selected cases; urgent pericardiocentesis for tamponade; exclusion of infarction, dissection and embolism; NSAID or aspirin with gastric protection plus colchicine; exercise restriction; treatment of the cause; high-risk features prompting admission; corticosteroids as a later option in recurrence; pericardial window and pericardiectomy. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

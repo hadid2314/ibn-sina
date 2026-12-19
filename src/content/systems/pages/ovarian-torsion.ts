@@ -182,7 +182,7 @@ export const ovarianTorsion: TopicPage = {
   management: {
     immediate: [
       { action: "Analgesia, antiemetic, intravenous access and fluids, nil by mouth; pregnancy test", claims: ["GYN-OT-020"] },
-      { action: "Urgent senior gynaecology review; treat as a time-critical surgical emergency", claims: ["GYN-OT-020"] },
+      { action: "Urgent senior gynaecology review; treat as a time-critical surgical emergency", claims: ["GYN-OT-001", "GYN-OT-020"] },
     ],
     firstLine: [
       { action: "Urgent laparoscopy with detorsion of the ovary and tube", claims: ["GYN-OT-020"] },
@@ -301,9 +301,10 @@ export const ovarianTorsion: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksAbdoPainAcute, S.ukGuidance, S.textbook],
   claims: [
     { id: "GYN-OT-010", text: "Ovarian ligaments and dual blood supply, lead points and risk factors for torsion, the sequence of venous then arterial obstruction, the clinical features and their mechanisms, intermittent torsion, differential diagnosis of acute pelvic pain, consequences of infarction, and the reasoning behind ovarian conservation. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "GYN-OT-001", text: "CKS acute abdominal pain (under 7 days): causes are gastrointestinal, genitourinary, gynaecological or obstetric, hepatobiliary and pancreatic, or other; most common in primary care are gastroenteritis, IBS, urological causes and gastritis; appendicitis is among the commonest emergencies (lifetime risk 7 to 8%); non-specific abdominal pain makes up 13 to 40% of surgical admissions with abdominal pain; up to 10% in emergency departments have a severe cause or need surgery. Assess history, vital signs and examination guided by site (rectal, pelvic or testicular examination as appropriate) with appropriate investigations. Emergency admission for suspected life-threatening causes or severe illness; urgent referral for red flags; other referral by clinical judgement.", source: "nice-cks-abdominal-pain-acute", locator: "Summary", review: "unreviewed" },
     { id: "GYN-OT-020", text: "Pregnancy test in all women of reproductive age with acute pelvic pain; baseline bloods and urinalysis; transvaginal or transabdominal ultrasound with Doppler, with preserved flow not excluding torsion; a cyst over about 5 cm as the classic risk; diagnostic laparoscopy as the definitive test; analgesia and urgent senior review; laparoscopic detorsion with ovarian conservation and cystectomy; salpingo-oophorectomy for necrosis, suspected malignancy or after the menopause; management of sepsis; oophoropexy as a specialist decision. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

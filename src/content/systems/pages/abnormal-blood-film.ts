@@ -172,7 +172,7 @@ export const abnormalBloodFilm: TopicPage = {
     confirmatory: [
       { test: "Ferritin, vitamin B12, folate; haemoglobin analysis", shows: "The cause of microcytes, macrocytes or target cells.", node: "size", claims: ["HAEM-FILM-020"] },
       { test: "Haemolysis screen and direct antiglobulin test; clotting screen with fibrinogen", shows: "Confirms haemolysis, separates immune from non-immune causes, and separates DIC from TTP.", node: "shapes", claims: ["HAEM-FILM-020"] },
-      { test: "Thick and thin films or rapid antigen test after travel", shows: "Malaria parasites.", node: "damage", claims: ["HAEM-FILM-020"] },
+      { test: "Thick and thin films or rapid antigen test after travel", shows: "Malaria parasites.", node: "damage", claims: ["HAEM-FILM-002", "HAEM-FILM-020"] },
     ],
     definitive: [
       { test: "Bone marrow aspirate and trephine with flow cytometry and genetic tests", shows: "The diagnosis when blasts, a leucoerythroblastic film or unexplained cytopenias are present.", node: "marrow", claims: ["HAEM-FILM-020"] },
@@ -180,7 +180,7 @@ export const abnormalBloodFilm: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Blasts, or fragments with a low platelet count: discuss with the on-call haematologist the same day", claims: ["HAEM-FILM-020"] },
+      { action: "Blasts, or fragments with a low platelet count: discuss with the on-call haematologist the same day", claims: ["HAEM-FILM-001", "HAEM-FILM-020"] },
       { action: "Suspected TTP: urgent transfer for plasma exchange; avoid platelet transfusion unless there is life-threatening bleeding", claims: ["HAEM-FILM-020"] },
     ],
     firstLine: [
@@ -188,7 +188,7 @@ export const abnormalBloodFilm: TopicPage = {
     ],
     definitive: [
       { action: "Howell-Jolly bodies without a known reason: look for the cause of hyposplenism and offer vaccination and infection advice", claims: ["HAEM-FILM-020"] },
-      { action: "Persistent unexplained abnormalities: refer to haematology for marrow examination", claims: ["HAEM-FILM-020"] },
+      { action: "Persistent unexplained abnormalities: refer to haematology for marrow examination", claims: ["HAEM-FILM-001", "HAEM-FILM-020"] },
     ],
     escalation: [
       { action: "A deteriorating patient with haemolysis, bleeding or sepsis and an abnormal film needs senior review and critical care discussion while the specific diagnosis is pursued", claims: ["HAEM-FILM-020"] },
@@ -300,9 +300,11 @@ export const abnormalBloodFilm: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksMalaria, S.ng12, S.ukGuidance, S.textbook],
   claims: [
     { id: "HAEM-FILM-010", text: "Normal red cell morphology and splenic function; mechanisms of microcytosis, megaloblastic change, schistocyte and spherocyte formation, oxidative haemolysis, hyposplenic changes and leucoerythroblastic films; the standard associations of each film appearance; artefacts including EDTA platelet clumping; the patterns that separate TTP from DIC. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "HAEM-FILM-001", text: "NICE NG12 (updated April 2026): in adults with pallor, persistent fatigue, unexplained fever, unexplained persistent or recurrent infection, generalised lymphadenopathy, unexplained bruising, bleeding or petechiae, or hepatosplenomegaly, consider a very urgent (within 48 hours) full blood count. Refer children and young people for immediate specialist assessment if they have unexplained petechiae or hepatosplenomegaly, and offer a very urgent full blood count for pallor, persistent fatigue, unexplained fever, persistent infection, generalised lymphadenopathy, persistent or unexplained bone pain, or unexplained bruising or bleeding.", source: "nice-ng12", locator: "Recommendations 1.10.1 to 1.10.3", review: "unreviewed" },
+    { id: "HAEM-FILM-002", text: "Malaria is Plasmodium infection of red cells spread by female Anopheles mosquitoes: falciparum causes most deaths; vivax and ovale have dormant liver stages causing relapse months or years later; malariae can persist; knowlesi can be severe. Suspect malaria in anyone unwell or febrile who has visited an endemic area, whatever their chemoprophylaxis; it is often misdiagnosed as a viral illness, influenza, gastroenteritis or hepatitis, and absence of fever does not exclude it. Severe features: impaired consciousness, seizures, prostration, renal impairment, acidosis, hypoglycaemia, respiratory distress, severe anaemia, bleeding, shock and haemoglobinuria. Admit immediately for suspected severe or complicated malaria, suspected falciparum, pregnancy, children and people over 65; discuss all others urgently with infectious diseases. All cases are notifiable.", source: "nice-cks-malaria", locator: "CKS Malaria: Summary", review: "unreviewed" },
     { id: "HAEM-FILM-020", text: "When to request a film, repeat platelet count in citrate for clumping, confirmatory tests by appearance, marrow examination for blasts or unexplained cytopenias, same-day haematology discussion for blasts or fragments with thrombocytopenia, urgent plasma exchange and avoidance of platelet transfusion in suspected TTP, and vaccination advice for hyposplenism. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
