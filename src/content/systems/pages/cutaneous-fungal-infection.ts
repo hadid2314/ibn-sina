@@ -163,7 +163,7 @@ export const cutaneousFungalInfection: TopicPage = {
           student: "Typical localised tinea corporis, pedis or cruris, candidal intertrigo and pityriasis versicolor can be diagnosed and treated clinically.",
         },
         node: "ring",
-        claims: ["SK-CFI-020"],
+        claims: ["SK-CFI-001", "SK-CFI-020"],
       },
     ],
     confirmatory: [
@@ -171,7 +171,7 @@ export const cutaneousFungalInfection: TopicPage = {
         test: "Skin scrapings from the active edge, plucked hairs or nail clippings for microscopy and culture",
         shows: "Confirms fungal infection and species. Send before oral treatment, for scalp and nail disease, and when the diagnosis is uncertain or treatment has failed.",
         node: "mycology",
-        claims: ["SK-CFI-020"],
+        claims: ["SK-CFI-001", "SK-CFI-020"],
       },
     ],
     definitive: [
@@ -181,11 +181,11 @@ export const cutaneousFungalInfection: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Stop any topical corticosteroid being used alone on the rash; give hygiene advice (dry skin folds and toe webs, do not share towels, treat household contacts and check pets if relevant)", claims: ["SK-CFI-020"] },
+      { action: "Stop any topical corticosteroid being used alone on the rash; give hygiene advice (dry skin folds and toe webs, do not share towels, treat household contacts and check pets if relevant)", claims: ["SK-CFI-001", "SK-CFI-020"] },
       { action: "Suspected tinea capitis or kerion in a child: send samples and start oral antifungal treatment without waiting for culture; a kerion is not an abscess and should not be incised", claims: ["SK-CFI-020"] },
     ],
     firstLine: [
-      { action: "Localised tinea of body, groin or foot: topical terbinafine or an imidazole (clotrimazole, miconazole), continued beyond clinical clearance", claims: ["SK-CFI-020"] },
+      { action: "Localised tinea of body, groin or foot: topical terbinafine or an imidazole (clotrimazole, miconazole), continued beyond clinical clearance", claims: ["SK-CFI-001", "SK-CFI-020"] },
       { action: "Candidal intertrigo: topical imidazole and measures to keep the area dry; pityriasis versicolor: ketoconazole shampoo used as a body wash, or a topical imidazole", claims: ["SK-CFI-020"] },
     ],
     definitive: [
@@ -193,8 +193,8 @@ export const cutaneousFungalInfection: TopicPage = {
       { action: "Onychomycosis: treat only if symptomatic or at risk, after positive mycology; oral terbinafine for months, with amorolfine nail lacquer an option for limited distal disease", claims: ["SK-CFI-020"] },
     ],
     escalation: [
-      { action: "Extensive, recurrent or treatment-resistant skin infection: confirm by mycology and use an oral antifungal (terbinafine or itraconazole), checking interactions and liver function where indicated", claims: ["SK-CFI-020"] },
-      { action: "Refer to dermatology for kerion, diagnostic doubt, immunosuppressed patients or failure of oral treatment", claims: ["SK-CFI-020"] },
+      { action: "Extensive, recurrent or treatment-resistant skin infection: confirm by mycology and use an oral antifungal (terbinafine or itraconazole), checking interactions and liver function where indicated", claims: ["SK-CFI-001", "SK-CFI-020"] },
+      { action: "Refer to dermatology for kerion, diagnostic doubt, immunosuppressed patients or failure of oral treatment", claims: ["SK-CFI-001", "SK-CFI-020"] },
     ],
   },
   reasoning: [
@@ -303,9 +303,10 @@ export const cutaneousFungalInfection: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksTineaBody, S.ukGuidance, S.textbook],
   claims: [
     { id: "SK-CFI-010", text: "Skin defences against fungi; dermatophyte keratin digestion and confinement to stratum corneum, hair and nail; centrifugal spread and annular morphology; site-based forms of tinea; candidal intertrigo and pityriasis versicolor; kerion, tinea incognito and toe-web infection as a portal for cellulitis; principles of mycology and Wood's light; anthropophilic versus zoophilic inflammation. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "SK-CFI-020", text: "Clinical diagnosis of typical localised infection; microscopy and culture of scrapings, hair or nail before oral treatment and in scalp, nail, uncertain or resistant disease; Wood's light and biopsy in selected cases; screening for diabetes or immunosuppression in recurrent disease; stopping lone topical corticosteroids and hygiene advice; topical terbinafine or imidazole for localised tinea and candidal intertrigo; ketoconazole shampoo for pityriasis versicolor; oral terbinafine or griseofulvin for tinea capitis started without waiting for culture; oral terbinafine or amorolfine lacquer for confirmed onychomycosis; oral treatment and referral for extensive or resistant disease. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "SK-CFI-001", text: "Tinea corporis and cruris are dermatophyte infections (mainly Trichophyton rubrum); groin infection usually spreads from hands, feet or nails. Risk factors: heat, humidity, tight clothing, obesity, hyperhidrosis. Diagnose clinically: itchy annular patches with an active scaly edge and clearer centre; the edge may be lost in moist flexures. Send skin samples for microscopy and culture if severe or extensive in adults or the diagnosis is uncertain. Mild disease: topical terbinafine or an imidazole, with a short course of mild topical corticosteroid if markedly inflamed. Severe or extensive disease in adults: oral terbinafine first line (itraconazole or griseofulvin as alternatives), guided by mycology. Treat coexisting nail, foot or hand infection. If treatment fails, check adherence, reinfection and tinea incognito from steroid misuse, sample and consider oral treatment. Refer for severe disease or failed topical treatment in children, diagnostic doubt, failure or frequent recurrence, or immunocompromise.", source: "nice-cks-fungal-skin-infection-body-groin", locator: "CKS Fungal skin infection - body and groin: Summary", review: "unreviewed" },
+    { id: "SK-CFI-020", text: "Wood's light and biopsy; glucose testing; tinea capitis and kerion management; candidal intertrigo and pityriasis versicolor; onychomycosis treatment. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

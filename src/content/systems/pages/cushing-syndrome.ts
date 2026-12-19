@@ -152,7 +152,7 @@ export const cushingSyndrome: TopicPage = {
   },
   investigations: {
     initial: [
-      { test: "Full medication history including inhaled, topical, injected and nasal steroids", shows: "Exogenous glucocorticoid, the commonest cause; no dynamic testing is then needed.", node: "source", claims: ["EN-CUSH-020"] },
+      { test: "Full medication history including inhaled, topical, injected and nasal steroids", shows: "Exogenous glucocorticoid, the commonest cause; no dynamic testing is then needed.", node: "source", claims: ["EN-CUSH-001"] },
       {
         test: "Overnight 1 mg dexamethasone suppression test, 24-hour urinary free cortisol or late-night salivary cortisol",
         shows: {
@@ -160,7 +160,7 @@ export const cushingSyndrome: TopicPage = {
           student: "First-line tests of hypercortisolism. A random cortisol is not useful. Oral oestrogen and enzyme-inducing drugs cause false positive suppression tests.",
         },
         node: "tests",
-        claims: ["EN-CUSH-020"],
+        claims: ["EN-CUSH-001"],
       },
     ],
     confirmatory: [
@@ -175,10 +175,10 @@ export const cushingSyndrome: TopicPage = {
   management: {
     immediate: [
       { action: "Treat the dangerous consequences: severe hypokalaemia, hyperglycaemia, hypertension, infection and psychosis; consider thromboprophylaxis", claims: ["EN-CUSH-020"] },
-      { action: "Refer to endocrinology for confirmation and localisation", claims: ["EN-CUSH-020"] },
+      { action: "Refer to endocrinology for confirmation and localisation", claims: ["EN-CUSH-001"] },
     ],
     firstLine: [
-      { action: "Exogenous: reduce glucocorticoid to the lowest effective dose and taper slowly where the underlying disease allows; never stop abruptly", claims: ["EN-CUSH-020"] },
+      { action: "Exogenous: reduce glucocorticoid to the lowest effective dose and taper slowly where the underlying disease allows; never stop abruptly", claims: ["EN-CUSH-001"] },
       { action: "Cushing disease: trans-sphenoidal removal of the pituitary adenoma", claims: ["EN-CUSH-020"] },
       { action: "Adrenal tumour: adrenalectomy. Ectopic ACTH: remove the tumour where possible", claims: ["EN-CUSH-020"] },
     ],
@@ -188,7 +188,7 @@ export const cushingSyndrome: TopicPage = {
     ],
     escalation: [
       { action: "Persistent or recurrent Cushing disease: repeat surgery, pituitary radiotherapy or bilateral adrenalectomy", detail: "Bilateral adrenalectomy cures the cortisol excess but requires lifelong glucocorticoid and mineralocorticoid replacement and risks growth of the pituitary tumour with pigmentation (Nelson syndrome).", claims: ["EN-CUSH-020"] },
-      { action: "Assess and treat bone density, cardiovascular risk and mood during follow-up", claims: ["EN-CUSH-020"] },
+      { action: "Assess and treat bone density, cardiovascular risk and mood during follow-up", claims: ["EN-CUSH-001", "EN-CUSH-020"] },
     ],
   },
   reasoning: [
@@ -297,9 +297,10 @@ export const cushingSyndrome: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksCushing, S.ukGuidance, S.textbook],
   claims: [
     { id: "EN-CUSH-010", text: "Hypothalamic-pituitary-adrenal axis, feedback and circadian rhythm; exogenous, pituitary, ectopic and adrenal causes of glucocorticoid excess; catabolic, fat-redistributing, metabolic, skeletal, psychiatric and immune effects of cortisol; mineralocorticoid action and pigmentation in ectopic ACTH; pseudo-Cushing states; axis suppression after cure; rationale for petrosal sinus sampling. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "EN-CUSH-020", text: "Medication history; overnight dexamethasone suppression test, urinary free cortisol and late-night salivary cortisol as first-line tests; confirmation before localisation; plasma ACTH; adrenal CT, pituitary MRI, petrosal sinus sampling and body imaging; tapering exogenous steroid; trans-sphenoidal surgery or adrenalectomy; metyrapone or ketoconazole; post-operative glucocorticoid replacement; options for persistent disease; management of complications. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "EN-CUSH-001", text: "Cushing syndrome results from prolonged glucocorticoid excess; exogenous (therapeutic corticosteroids by any route) is the most common cause, and Cushing disease (ACTH-secreting pituitary tumour) is the most common endogenous cause. Deaths are mainly cardiovascular, infective and thromboembolic. Discriminating features include proximal myopathy, facial plethora, violaceous striae, easy bruising, recurrent infection, poor healing and early osteoporosis. Suspect it with features unusual for age, multiple progressive features or an adrenal incidentaloma; in children, slowing growth with weight gain or atypical puberty. Exogenous: no routine cortisol tests; reduce glucocorticoid gradually. Endogenous: urgent specialist advice in pregnancy or childhood; in adults, first-line screening with an overnight dexamethasone suppression test, 24-hour urinary free cortisol or late-night salivary cortisol, and refer to endocrinology after any abnormal result or with persisting suspicion. Long-term follow-up for hypertension, lipids, diabetes, osteoporosis and mental health.", source: "nice-cks-cushings-syndrome", locator: "CKS Cushing's syndrome: Summary", review: "unreviewed" },
+    { id: "EN-CUSH-020", text: "Confirmatory and localising tests (low-dose dexamethasone test, ACTH, adrenal CT, pituitary MRI, petrosal sinus sampling); treating dangerous metabolic consequences and thromboprophylaxis; surgery for pituitary, adrenal and ectopic causes; metyrapone or ketoconazole; post-operative glucocorticoid replacement; radiotherapy or bilateral adrenalectomy. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

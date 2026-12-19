@@ -162,7 +162,7 @@ export const cutaneousWarts: TopicPage = {
           student: "Diagnosis is clinical: papillomatous surface, interrupted skin lines and thrombosed capillaries. No test is needed for typical warts.",
         },
         node: "dots",
-        claims: ["SK-WRT-020"],
+        claims: ["SK-WRT-001", "SK-WRT-020"],
       },
     ],
     confirmatory: [
@@ -180,17 +180,17 @@ export const cutaneousWarts: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Explain that warts are benign and usually clear without treatment or scarring; offering no treatment is appropriate, especially in children", claims: ["SK-WRT-020"] },
-      { action: "Reduce spread: do not pick or bite, cover with a waterproof plaster or wear verruca socks for swimming, do not share towels; children need not be kept out of school or sport", claims: ["SK-WRT-020"] },
+      { action: "Explain that warts are benign and usually clear without treatment or scarring; offering no treatment is appropriate, especially in children", claims: ["SK-WRT-001", "SK-WRT-020"] },
+      { action: "Reduce spread: do not pick or bite, cover with a waterproof plaster or wear verruca socks for swimming, do not share towels; children need not be kept out of school or sport", claims: ["SK-WRT-001", "SK-WRT-020"] },
     ],
     firstLine: [
-      { action: "If treatment is wanted: daily topical salicylic acid after soaking and paring or filing, continued for up to about three months; protect surrounding skin and avoid on the face", claims: ["SK-WRT-020"] },
+      { action: "If treatment is wanted: daily topical salicylic acid after soaking and paring or filing, continued for up to about three months; protect surrounding skin and avoid on the face", claims: ["SK-WRT-001", "SK-WRT-020"] },
     ],
     definitive: [
-      { action: "Cryotherapy with liquid nitrogen, repeated at intervals of a few weeks; it is painful, can blister and cause pigment change, and is poorly tolerated by young children", claims: ["SK-WRT-020"] },
+      { action: "Cryotherapy with liquid nitrogen, repeated at intervals of a few weeks; it is painful, can blister and cause pigment change, and is poorly tolerated by young children", claims: ["SK-WRT-001", "SK-WRT-020"] },
     ],
     escalation: [
-      { action: "Refer to dermatology for diagnostic doubt, facial warts needing treatment, extensive or recalcitrant warts, and immunosuppressed patients; specialist options include other topical agents and contact immunotherapy", claims: ["SK-WRT-020"] },
+      { action: "Refer to dermatology for diagnostic doubt, facial warts needing treatment, extensive or recalcitrant warts, and immunosuppressed patients; specialist options include other topical agents and contact immunotherapy", claims: ["SK-WRT-001", "SK-WRT-020"] },
       { action: "Avoid salicylic acid and cryotherapy on feet with poor circulation or neuropathy (for example in diabetes) without podiatry or specialist advice", claims: ["SK-WRT-020"] },
     ],
   },
@@ -300,9 +300,10 @@ export const cutaneousWarts: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksWarts, S.ukGuidance, S.textbook],
   claims: [
     { id: "SK-WRT-010", text: "Epidermal renewal; HPV transmission, entry through microtrauma and infection of basal keratinocytes; viral life cycle tied to keratinocyte differentiation; histology and clinical types of cutaneous wart; thrombosed capillaries and interrupted skin lines; distinction from corns and molluscum; autoinoculation; spontaneous regression through cell-mediated immunity; behaviour in immunosuppression and link to squamous cell carcinoma. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "SK-WRT-020", text: "Clinical diagnosis with paring and dermoscopy; biopsy of atypical or resistant lesions and consideration of immunodeficiency; no treatment as an appropriate option; advice on limiting spread without exclusion from school or sport; topical salicylic acid with paring as first-line treatment for up to about three months; cryotherapy as an alternative with its adverse effects; caution on feet with poor circulation or neuropathy; referral for facial, extensive, recalcitrant or uncertain lesions and for immunosuppressed patients. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "SK-WRT-001", text: "Cutaneous warts are HPV infection of keratinocytes, spread by skin contact or contaminated floors; they peak in school years and early adulthood, may resolve at any time (faster in children) and almost never become malignant in immunocompetent people. Diagnosis is clinical by type: common, periungual, plane, filiform, palmar and plantar (verrucae, with dark dots from thrombosed capillaries) and mosaic. Most resolve without treatment; advise on reducing spread. Consider treatment if painful, unsightly, persistent or requested: topical salicylic acid, cryotherapy, or both for non-facial warts in adults and older children (cryotherapy is not recommended for younger children). Refer to dermatology for diagnostic doubt, facial warts, multiple recalcitrant warts with immunocompromise, extensive warts or failure of primary care treatment.", source: "nice-cks-warts-verrucae", locator: "CKS Warts and verrucae: Summary", review: "unreviewed" },
+    { id: "SK-WRT-020", text: "Dermoscopy; biopsy of atypical lesions; testing for immunodeficiency; school attendance; salicylic acid duration of about three months and cryotherapy intervals; specialist options; avoiding treatment of feet with poor circulation or neuropathy. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

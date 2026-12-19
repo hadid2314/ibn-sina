@@ -135,7 +135,7 @@ export const malaria: TopicPage = {
         beginner: "Two types of malaria leave sleeping parasites in the liver that wake up and cause the illness again.",
         student: "Hypnozoites are not killed by drugs that treat the blood stage. Primaquine clears them but causes haemolysis in G6PD deficiency, so test first.",
       },
-      claims: ["INF-MAL-010", "INF-MAL-020"],
+      claims: ["INF-MAL-010", "INF-MAL-001", "INF-MAL-020"],
     },
   ],
   mindMap: [
@@ -198,13 +198,13 @@ export const malaria: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Assess airway, breathing, circulation and conscious level; check capillary glucose and correct hypoglycaemia", claims: ["INF-MAL-020"] },
-      { action: "Severe or complicated falciparum malaria: IV artesunate without delay, in a high-dependency or intensive care setting, with infectious diseases advice", claims: ["INF-MAL-020"] },
+      { action: "Assess airway, breathing, circulation and conscious level; check capillary glucose and correct hypoglycaemia", claims: ["INF-MAL-001", "INF-MAL-020"] },
+      { action: "Severe or complicated falciparum malaria: IV artesunate without delay, in a high-dependency or intensive care setting, with infectious diseases advice", claims: ["INF-MAL-001", "INF-MAL-020"] },
     ],
     firstLine: [
-      { action: "Uncomplicated falciparum: admit and give an oral artemisinin combination therapy such as artemether with lumefantrine", claims: ["INF-MAL-020"] },
+      { action: "Uncomplicated falciparum: admit and give an oral artemisinin combination therapy such as artemether with lumefantrine", claims: ["INF-MAL-001", "INF-MAL-020"] },
       { action: "Non-falciparum malaria: an oral ACT or chloroquine for the blood stage", claims: ["INF-MAL-020"] },
-      { action: "Notify the health protection team; malaria is a notifiable disease", claims: ["INF-MAL-020"] },
+      { action: "Notify the health protection team; malaria is a notifiable disease", claims: ["INF-MAL-001"] },
     ],
     definitive: [
       { action: "P. vivax and P. ovale: primaquine after the blood-stage course to clear hypnozoites, once G6PD status is known; not given in pregnancy", claims: ["INF-MAL-020"] },
@@ -212,7 +212,7 @@ export const malaria: TopicPage = {
     ],
     escalation: [
       { action: "Careful fluid balance (overload risks pulmonary oedema), frequent glucose monitoring, treatment of seizures, broad-spectrum antibiotics if bacterial sepsis is possible, renal replacement or ventilation if needed", claims: ["INF-MAL-020"] },
-      { action: "Pregnant women, children and anyone with high parasitaemia: early specialist advice and a low threshold for parenteral treatment", claims: ["INF-MAL-020"] },
+      { action: "Pregnant women, children and anyone with high parasitaemia: early specialist advice and a low threshold for parenteral treatment", claims: ["INF-MAL-001", "INF-MAL-020"] },
     ],
   },
   reasoning: [
@@ -322,9 +322,10 @@ export const malaria: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksMalaria, S.ukGuidance, S.textbook],
   claims: [
     { id: "INF-MAL-010", text: "Plasmodium life cycle (sporozoites, liver stage, hypnozoites in vivax and ovale, erythrocytic cycle), cytokine-mediated fever, haemolysis and splenomegaly, falciparum cytoadherence and sequestration, features of severe malaria, risk groups among UK travellers, protective red cell variants, and uncertainty over the pathogenesis of cerebral malaria. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "INF-MAL-020", text: "Same-day thick and thin films with a rapid diagnostic test, repeated if negative (three negative films before exclusion); baseline bloods including glucose and lactate; parasitaemia above about 2% treated as higher risk; IV artesunate for severe falciparum; oral artemisinin combination therapy for uncomplicated falciparum with admission; ACT or chloroquine for non-falciparum; primaquine after G6PD testing for vivax and ovale and not in pregnancy; cautious fluids and glucose monitoring; notification. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "INF-MAL-001", text: "Malaria is Plasmodium infection of red cells spread by female Anopheles mosquitoes: falciparum causes most deaths; vivax and ovale have dormant liver stages causing relapse months or years later; malariae can persist; knowlesi can be severe. Suspect malaria in anyone unwell or febrile who has visited an endemic area, whatever their chemoprophylaxis; it is often misdiagnosed as a viral illness, influenza, gastroenteritis or hepatitis, and absence of fever does not exclude it. Severe features: impaired consciousness, seizures, prostration, renal impairment, acidosis, hypoglycaemia, respiratory distress, severe anaemia, bleeding, shock and haemoglobinuria. Admit immediately for suspected severe or complicated malaria, suspected falciparum, pregnancy, children and people over 65; discuss all others urgently with infectious diseases. All cases are notifiable.", source: "nice-cks-malaria", locator: "CKS Malaria: Summary", review: "unreviewed" },
+    { id: "INF-MAL-020", text: "Thick and thin films with rapid diagnostic test and repeat films; baseline bloods, cultures and imaging; G6PD testing; IV artesunate for severe falciparum; oral artemisinin combination therapy; chloroquine for non-falciparum; primaquine for hypnozoites; fluid balance and supportive care; travel advice. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

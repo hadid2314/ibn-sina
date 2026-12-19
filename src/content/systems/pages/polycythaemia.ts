@@ -163,7 +163,7 @@ export const polycythaemia: TopicPage = {
         node: "hct",
         claims: ["HAEM-POLY-020"],
       },
-      { test: "History of smoking, alcohol, diuretics, testosterone and sleep symptoms; oxygen saturation; renal and liver function", shows: "Common relative and secondary causes.", node: "cause", claims: ["HAEM-POLY-020"] },
+      { test: "History of smoking, alcohol, diuretics, testosterone and sleep symptoms; oxygen saturation; renal and liver function", shows: "Common relative and secondary causes.", node: "cause", claims: ["HAEM-POLY-001", "HAEM-POLY-020"] },
     ],
     confirmatory: [
       {
@@ -173,7 +173,7 @@ export const polycythaemia: TopicPage = {
           student: "JAK2 positive with low EPO: PV. JAK2 negative with normal or raised EPO: look for a secondary cause.",
         },
         node: "epo",
-        claims: ["HAEM-POLY-020"],
+        claims: ["HAEM-POLY-001", "HAEM-POLY-020"],
       },
     ],
     definitive: [
@@ -187,12 +187,12 @@ export const polycythaemia: TopicPage = {
       { action: "Acute thrombosis or marked hyperviscosity symptoms: treat the event and seek urgent haematology advice about venesection", claims: ["HAEM-POLY-020"] },
     ],
     firstLine: [
-      { action: "Relative polycythaemia: rehydrate, review diuretics, reduce alcohol, stop smoking, lose weight, control blood pressure", claims: ["HAEM-POLY-020"] },
-      { action: "Hypoxic secondary polycythaemia: treat the cause (stop smoking, continuous positive airway pressure for sleep apnoea, long-term oxygen where indicated)", claims: ["HAEM-POLY-020"] },
-      { action: "Persistent unexplained raised haematocrit, or features of polycythaemia vera: refer to haematology", claims: ["HAEM-POLY-020"] },
+      { action: "Relative polycythaemia: rehydrate, review diuretics, reduce alcohol, stop smoking, lose weight, control blood pressure", claims: ["HAEM-POLY-001", "HAEM-POLY-020"] },
+      { action: "Hypoxic secondary polycythaemia: treat the cause (stop smoking, continuous positive airway pressure for sleep apnoea, long-term oxygen where indicated)", claims: ["HAEM-POLY-001", "HAEM-POLY-020"] },
+      { action: "Persistent unexplained raised haematocrit, or features of polycythaemia vera: refer to haematology", claims: ["HAEM-POLY-001", "HAEM-POLY-020"] },
     ],
     definitive: [
-      { action: "Polycythaemia vera: venesection to keep haematocrit below 0.45, low-dose aspirin, and cytoreduction (hydroxycarbamide) if high risk", claims: ["HAEM-POLY-020"] },
+      { action: "Polycythaemia vera: venesection to keep haematocrit below 0.45, low-dose aspirin, and cytoreduction (hydroxycarbamide) if high risk", claims: ["HAEM-POLY-001", "HAEM-POLY-020"] },
       { action: "EPO-secreting tumour: treat the tumour; testosterone-related: review dose or stop", claims: ["HAEM-POLY-020"] },
     ],
     escalation: [
@@ -304,9 +304,10 @@ export const polycythaemia: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksPoly, S.ukGuidance, S.textbook],
   claims: [
     { id: "HAEM-POLY-010", text: "Renal oxygen sensing, HIF and erythropoietin; classification of polycythaemia into relative, secondary (hypoxic, inappropriate erythropoietin, exogenous) and primary; suppressed erythropoietin in polycythaemia vera; haematocrit, viscosity and oxygen delivery; hyperviscosity symptoms, plethora and thrombosis. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "HAEM-POLY-020", text: "Haematocrit thresholds for investigation (above 0.52 in men, 0.48 in women, persistent); repeat blood count, history, oxygen saturation and ferritin; JAK2 mutation and serum erythropoietin to classify; imaging and respiratory or sleep investigations for secondary causes; management of relative and secondary polycythaemia by treating the cause; referral of unexplained cases; venesection to a haematocrit below 0.45, aspirin and hydroxycarbamide in polycythaemia vera; limited role of venesection in secondary polycythaemia. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "HAEM-POLY-001", text: "Absolute erythrocytosis (raised red cell mass) is primary (polycythaemia vera), secondary (raised erythropoietin, usually from chronic hypoxia from lung disease, or from renal disease, renal tumours or hepatoma) or idiopathic; apparent erythrocytosis has a normal red cell mass with low plasma volume (thiazides, heavy smoking, heavy alcohol). Complications: thrombosis and cardiovascular events; in polycythaemia vera also bleeding, myelofibrosis and rarely AML. Confirm with a sample taken without a tourniquet where possible; a haematocrit above 0.56 in women or 0.60 in men defines absolute erythrocytosis, and a rising trend may also be investigated. Polycythaemia vera features: aquagenic itch, splenomegaly, thrombocytosis and neutrophilia; JAK2 V617F and erythropoietin (usually low in PV, often high in secondary) help. Apparent: treat the cause and recheck haematocrit after 2 months. Secondary: specialist management of the cause, recheck after 2 months. PV: haematology referral for aspirin, venesection and cytoreduction if high thrombotic risk. Manage cardiovascular risk factors in all.", source: "nice-cks-polycythaemia-erythrocytosis", locator: "CKS Polycythaemia/erythrocytosis: Summary", review: "unreviewed" },
+    { id: "HAEM-POLY-020", text: "Investigation thresholds of haematocrit above 0.52 in men and 0.48 in women; repeat blood count with film and ferritin; imaging, lung function, blood gas and sleep studies; specialist tests; urgent advice for thrombosis or hyperviscosity; venesection target below 0.45; hydroxycarbamide; EPO-secreting tumours and testosterone. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

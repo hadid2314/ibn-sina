@@ -18,7 +18,7 @@ export const breastAbscessMastitis: TopicPage = {
     beginner:
       "Mastitis is a sore, red, swollen area of the breast. It is most common in women who are breastfeeding, when milk gets stuck in part of the breast and sometimes becomes infected. Carrying on feeding from that breast helps it clear, and some women need antibiotics. An abscess is a pocket of pus that can follow; it has to be drained, usually with a needle guided by a scan.",
     student:
-      "Mastitis is inflammation of the breast, with or without infection. Lactational mastitis follows milk stasis from poor attachment, infrequent feeds or a blocked duct; infection is usually with Staphylococcus aureus entering through a damaged nipple. Non-lactational mastitis is mostly periductal mastitis in younger women who smoke, often with mixed organisms including anaerobes, and in older women is associated with duct ectasia. It presents with a painful, red, hot, swollen segment of breast, fever and malaise. Lactational mastitis is treated by continued milk removal, analgesia and, if there is a nipple fissure, no improvement after 12 to 24 hours of effective milk removal or a positive culture, an antibiotic (flucloxacillin first line). Non-lactational mastitis is treated with a broader antibiotic such as co-amoxiclav. A breast abscess is a localised collection of pus: a fluctuant, tender lump, often with fever. It needs same-day surgical referral, ultrasound, and needle aspiration (repeated as needed) or incision and drainage, with pus sent for culture. Inflammation that does not settle needs assessment to exclude inflammatory breast cancer.",
+      "Mastitis is inflammation of the breast, with or without infection. Lactational mastitis follows milk stasis from poor attachment, infrequent feeds or a blocked duct; infection is usually with Staphylococcus aureus entering through a damaged nipple. Non-lactational mastitis is mostly periductal mastitis in younger women who smoke, often with mixed organisms including anaerobes, and in older women is associated with duct ectasia. It presents with a painful, red, hot, swollen segment of breast, fever and malaise. Lactational mastitis is treated by continued milk removal, analgesia and, if there is a nipple fissure, no improvement after 24 hours of appropriate self-care and effective milk removal or a positive culture, an antibiotic (flucloxacillin first line). Non-lactational mastitis is treated with a broader antibiotic such as co-amoxiclav. A breast abscess is a localised collection of pus: a fluctuant, tender lump, often with fever. It needs same-day surgical referral, ultrasound, and needle aspiration (repeated as needed) or incision and drainage, with pus sent for culture. Inflammation that does not settle needs assessment to exclude inflammatory breast cancer.",
     advanced:
       "The boundary between non-infective and infective mastitis is not sharp: bacteria are found in the milk of healthy women, and symptoms do not reliably tell the two apart, which is why milk removal comes first and antibiotics are added on clinical grounds. Periductal mastitis is a separate disease driven by squamous metaplasia of the lactiferous ducts and smoking; its abscesses recur and can form a mammary duct fistula unless the affected duct is excised. Granulomatous mastitis and tuberculosis are rare mimics.",
   },
@@ -31,7 +31,7 @@ export const breastAbscessMastitis: TopicPage = {
   keyPoints: [
     "Lactational mastitis starts with milk stasis; emptying the breast is the treatment.",
     "Keep breastfeeding or expressing from the affected side.",
-    "Antibiotic if the nipple is cracked, symptoms persist after 12 to 24 hours of effective milk removal, or culture is positive: flucloxacillin first line.",
+    "Antibiotic if the nipple is cracked, symptoms persist after 24 hours of appropriate self-care and effective milk removal, or culture is positive: flucloxacillin first line.",
     "Fluctuant lump or no response to antibiotics: abscess, same-day referral, ultrasound and drainage.",
     "Non-lactational mastitis: think smoking and periductal disease; cover anaerobes.",
     "Inflammation that does not resolve: exclude inflammatory breast cancer.",
@@ -163,7 +163,7 @@ export const breastAbscessMastitis: TopicPage = {
           student: "Mastitis is a clinical diagnosis. Look for attachment problems, nipple damage, a fluctuant mass and signs of sepsis.",
         },
         node: "mastitis",
-        claims: ["BR-MAS-020"],
+        claims: ["BR-MAS-001"],
       },
       { test: "Breast milk culture in selected cases", shows: "Considered when mastitis is severe, recurrent, hospital acquired or not responding to the first antibiotic.", node: "us", claims: ["BR-MAS-020"] },
     ],
@@ -177,14 +177,14 @@ export const breastAbscessMastitis: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Suspected breast abscess: same-day referral to the surgical or breast team", claims: ["BR-MAS-020"] },
+      { action: "Suspected breast abscess: same-day referral to the surgical or breast team", claims: ["BR-MAS-001"] },
       { action: "Signs of sepsis or rapidly spreading infection: admit for intravenous antibiotics", claims: ["BR-MAS-020"] },
     ],
     firstLine: [
-      { action: "Lactational mastitis: continue breastfeeding or expressing from the affected breast, with help on positioning and attachment", detail: "Milk from the affected breast is safe for a healthy term baby. Stopping suddenly worsens stasis and raises the risk of abscess.", claims: ["BR-MAS-020"] },
-      { action: "Paracetamol or ibuprofen, rest, fluids and a warm compress or warm shower before feeds", claims: ["BR-MAS-020"] },
-      { action: "Add an oral antibiotic if there is an infected nipple fissure, no improvement after 12 to 24 hours of effective milk removal, or a positive milk culture: flucloxacillin, or a macrolide such as erythromycin or clarithromycin in penicillin allergy", claims: ["BR-MAS-020"] },
-      { action: "Non-lactational mastitis: an oral antibiotic that covers anaerobes, such as co-amoxiclav, and support to stop smoking", claims: ["BR-MAS-020"] },
+      { action: "Lactational mastitis: continue breastfeeding or expressing from the affected breast, with help on positioning and attachment", detail: "Milk from the affected breast is safe for a healthy term baby. Stopping suddenly worsens stasis and raises the risk of abscess.", claims: ["BR-MAS-001"] },
+      { action: "Simple analgesia (paracetamol or ibuprofen) and a cold compress to the breast; manage predisposing factors such as poor attachment, nipple damage and smoking", claims: ["BR-MAS-001"] },
+      { action: "Add an oral antibiotic if there is an infected nipple fissure, no improvement after 24 hours of appropriate self-care and effective milk removal, or a positive milk culture: flucloxacillin, or a macrolide such as erythromycin or clarithromycin in penicillin allergy", claims: ["BR-MAS-001", "BR-MAS-020"] },
+      { action: "Non-lactational mastitis: an oral antibiotic that covers anaerobes, such as co-amoxiclav, and support to stop smoking", claims: ["BR-MAS-001", "BR-MAS-020"] },
     ],
     definitive: [
       { action: "Abscess: ultrasound-guided needle aspiration under local anaesthetic, repeated every few days until no pus re-collects, with antibiotics guided by culture", claims: ["BR-MAS-020"] },
@@ -193,7 +193,7 @@ export const breastAbscessMastitis: TopicPage = {
     escalation: [
       { action: "No response to antibiotics: reassess for an abscess, send cultures and consider a resistant organism", claims: ["BR-MAS-020"] },
       { action: "Recurrent periductal abscess or mammary duct fistula: excision of the diseased duct and fistula track by a breast surgeon", claims: ["BR-MAS-020"] },
-      { action: "Inflammation or a lump that persists after treatment: urgent breast clinic assessment", claims: ["BR-MAS-020"] },
+      { action: "Inflammation or a lump that persists after treatment: urgent breast clinic assessment", claims: ["BR-MAS-001", "BR-MAS-020"] },
     ],
   },
   reasoning: [
@@ -204,7 +204,7 @@ export const breastAbscessMastitis: TopicPage = {
     { answer: "Engorgement (bilateral, whole breast), a blocked duct (small tender lump, no fever), abscess, cellulitis, and inflammatory breast cancer." },
     { answer: "Fluctuance, sepsis, spreading skin changes, and any inflammation that does not settle with treatment or occurs in a woman who is not lactating and is older." },
     { answer: "Remove the milk, relieve pain, add an antibiotic when infection is likely, and drain pus. Match the antibiotic to the setting: Staphylococcus aureus in lactation, mixed organisms otherwise." },
-    { answer: "Lactating or not, nipple fissure, response at 12 to 24 hours, presence of a collection on ultrasound, penicillin allergy, culture results, and persistence that raises the question of cancer." },
+    { answer: "Lactating or not, nipple fissure, response at 24 hours, presence of a collection on ultrasound, penicillin allergy, culture results, and persistence that raises the question of cancer." },
   ],
   twist: {
     change: "A 58-year-old woman who is not breastfeeding has three weeks of a red, swollen, heavy breast with pitted skin. She has no fever and a course of antibiotics has made no difference.",
@@ -301,9 +301,10 @@ export const breastAbscessMastitis: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksMastitis, S.ukGuidance, S.textbook],
   claims: [
     { id: "BR-MAS-010", text: "Breast anatomy and lactation physiology; milk stasis as the start of lactational mastitis; non-infective and infective inflammation; Staphylococcus aureus and nipple damage; periductal mastitis, smoking and duct ectasia; abscess formation and why drainage is needed; clinical features; mammary duct fistula; inflammatory breast cancer as a mimic; uncertainty over the role of infection. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "BR-MAS-020", text: "Clinical diagnosis of mastitis; continued breastfeeding or expressing, attachment support and simple analgesia; indications for an antibiotic in lactational mastitis (nipple fissure, no improvement after 12 to 24 hours of effective milk removal, positive culture) with flucloxacillin first line and a macrolide in penicillin allergy; co-amoxiclav for non-lactational mastitis; milk culture in selected cases; same-day referral, ultrasound and needle aspiration or incision and drainage for abscess; admission for sepsis; duct excision for recurrent periductal disease; assessment for cancer when inflammation persists. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "BR-MAS-001", text: "Lactational mastitis is usually caused by milk stasis, with or without infection (most often Staphylococcus aureus); non-lactational mastitis is usually infective (S aureus, enterococci, anaerobes), central from periductal mastitis or peripheral. Suspect mastitis with a painful, tender, red, hard, often wedge-shaped area with fever or malaise. Infection is more likely with an infected nipple fissure, no improvement after 24 hours of self-care, or positive milk culture. Suspect an abscess with recent mastitis and a painful swollen lump with overlying redness and fever: refer urgently to a general surgeon. Use a suspected cancer referral for an underlying mass. First line: reassurance, simple analgesia and a cold compress, continue breastfeeding including from the affected side, manage predisposing factors (attachment, nipple damage, smoking), oral antibiotics if indicated, and advice to prevent recurrence.", source: "nice-cks-mastitis-breast-abscess", locator: "CKS Mastitis and breast abscess: Summary", review: "unreviewed" },
+    { id: "BR-MAS-020", text: "Milk culture and ultrasound; aspiration and incision and drainage; admission for sepsis; specific antibiotic choices (flucloxacillin, macrolide, co-amoxiclav) not read on the summary; management of non-response, periductal fistula and persistent masses. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

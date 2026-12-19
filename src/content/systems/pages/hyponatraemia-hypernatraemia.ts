@@ -167,13 +167,13 @@ export const hyponatraemiaHypernatraemia: TopicPage = {
           student: "Low osmolality confirms true hyponatraemia. A normal or high osmolality suggests hyperglycaemia, or an artefact from very high lipids or protein.",
         },
         node: "sodium",
-        claims: ["KID-SOD-020"],
+        claims: ["KID-SOD-001", "KID-SOD-020"],
       },
-      { test: "Paired urine osmolality and urine sodium, with clinical assessment of volume status", shows: "Urine osmolality shows whether ADH is acting; urine sodium separates renal from extra-renal loss and supports SIADH when it is not low. Interpret with care on diuretics.", node: "urine", claims: ["KID-SOD-020"] },
+      { test: "Paired urine osmolality and urine sodium, with clinical assessment of volume status", shows: "Urine osmolality shows whether ADH is acting; urine sodium separates renal from extra-renal loss and supports SIADH when it is not low. Interpret with care on diuretics.", node: "urine", claims: ["KID-SOD-001", "KID-SOD-020"] },
     ],
     confirmatory: [
       { test: "Thyroid function and morning cortisol", shows: "Hypothyroidism and adrenal insufficiency must be excluded before diagnosing SIADH.", node: "adh", claims: ["KID-SOD-020"] },
-      { test: "Medicines review and chest radiograph; further imaging of chest or brain as indicated", shows: "The cause of SIADH.", node: "adh", claims: ["KID-SOD-020"] },
+      { test: "Medicines review and chest radiograph; further imaging of chest or brain as indicated", shows: "The cause of SIADH.", node: "adh", claims: ["KID-SOD-001", "KID-SOD-020"] },
     ],
     definitive: [
       { test: "Frequent repeat sodium during correction", shows: "The rate of rise, so that over-correction is caught and reversed early.", node: "demyelination", claims: ["KID-SOD-020"] },
@@ -182,11 +182,11 @@ export const hyponatraemiaHypernatraemia: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Hyponatraemia with seizures, coma or other severe symptoms: get senior or critical care help and give boluses of hypertonic sodium chloride, rechecking sodium after each", detail: "The aim is a small early rise to relieve cerebral oedema, not a normal sodium.", claims: ["KID-SOD-020"] },
+      { action: "Hyponatraemia with seizures, coma or other severe symptoms: get senior or critical care help and give boluses of hypertonic sodium chloride, rechecking sodium after each", detail: "The aim is a small early rise to relieve cerebral oedema, not a normal sodium.", claims: ["KID-SOD-001", "KID-SOD-020"] },
       { action: "Hypernatraemia with shock: restore circulating volume with isotonic fluid first, then correct the water deficit", claims: ["KID-SOD-020"] },
     ],
     firstLine: [
-      { action: "Treat by cause. Hypovolaemic: 0.9% sodium chloride. SIADH: stop the causative medicine, treat the underlying illness and restrict fluid. Hypervolaemic: fluid and salt restriction and treatment of the underlying condition", claims: ["KID-SOD-020"] },
+      { action: "Treat by cause. Hypovolaemic: 0.9% sodium chloride. SIADH: stop the causative medicine, treat the underlying illness and restrict fluid. Hypervolaemic: fluid and salt restriction and treatment of the underlying condition", claims: ["KID-SOD-001", "KID-SOD-020"] },
       { action: "Limit the rise in sodium to about 10 mmol/L in the first 24 hours, with a lower limit for those at high risk of demyelination", claims: ["KID-SOD-020"] },
       { action: "Hypernatraemia: replace water by mouth or enterally where possible, otherwise with hypotonic intravenous fluid, lowering sodium by no more than about 10 mmol/L in 24 hours", claims: ["KID-SOD-020"] },
     ],
@@ -306,9 +306,10 @@ export const hyponatraemiaHypernatraemia: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksHypoNa, S.ukGuidance, S.textbook],
   claims: [
     { id: "KID-SOD-010", text: "Osmoregulation by thirst and ADH versus volume regulation, non-osmotic ADH release, causes of hyponatraemia by volume status, causes and laboratory features of SIADH, cerebral cell swelling and adaptation, acute versus chronic hyponatraemia, osmotic demyelination and its risk factors, adrenal insufficiency, causes and features of hypernatraemia, cranial and nephrogenic diabetes insipidus, and uncertainty over second-line treatment of SIADH. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "KID-SOD-020", text: "Assessment with serum osmolality, glucose, paired urine osmolality and sodium, volume status, thyroid function and cortisol; hypertonic saline boluses with senior support for severe symptoms; cause-based treatment (isotonic saline in hypovolaemia, stopping causative medicines and fluid restriction in SIADH, fluid restriction in hypervolaemia); limiting correction to about 10 mmol/L in the first 24 hours with frequent monitoring and specialist advice on over-correction; second-line agents for SIADH; slow water replacement in hypernatraemia; water deprivation test and desmopressin. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "KID-SOD-001", text: "Hyponatraemia is serum sodium below 135 mmol/L: mild 130 to 135, moderate 125 to 129, severe below 125; acute if under 48 hours, chronic if 48 hours or more. It is classified by osmolality (hypertonic, isotonic pseudo-hyponatraemia, hypotonic) and hypotonic cases by volume status. Causes are often multiple: medicines (most commonly thiazides), SIADH, heart, kidney and liver disease. Complications: cerebral oedema in severe or acute cases, osmotic demyelination from over-rapid correction of chronic hyponatraemia, fractures and falls. Most people are asymptomatic; severe or rapid changes cause vomiting, headache, drowsiness, seizures and coma. Assess history, medicines and volume status; investigations include repeat sodium, U&E, serum osmolality, and urine osmolality and sodium. Admit acute, severe or symptomatic hyponatraemia or hypovolaemia; discuss asymptomatic moderate hyponatraemia with endocrinology; stop or reduce contributing medicines; monitor.", source: "nice-cks-hyponatraemia", locator: "CKS Hyponatraemia: Summary", review: "unreviewed" },
+    { id: "KID-SOD-020", text: "Thyroid function and cortisol; repeat sodium during correction; hypernatraemia assessment, water deprivation test and treatment; hypertonic saline boluses; correction limit of about 10 mmol/L in 24 hours and re-lowering; fluid restriction, tolvaptan and urea in SIADH; hydrocortisone and desmopressin. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

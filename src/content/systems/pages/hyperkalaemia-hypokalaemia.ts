@@ -160,8 +160,8 @@ export const hyperkalaemiaHypokalaemia: TopicPage = {
       { test: "Repeat potassium urgently (a blood gas analyser gives a rapid result) with urea, creatinine, bicarbonate and glucose", shows: "Confirms a true result, and shows kidney function, acidosis and hyperglycaemia.", node: "level", claims: ["KID-POT-020"] },
     ],
     confirmatory: [
-      { test: "Medicines review; creatine kinase, cortisol, full blood count as indicated", shows: "Causative medicines, rhabdomyolysis, adrenal insufficiency, and very high cell counts that cause a spurious result.", node: "excretion", claims: ["KID-POT-020"] },
-      { test: "In hypokalaemia: magnesium, bicarbonate, and urinary potassium", shows: "Hypomagnesaemia prevents correction; alkalosis suggests vomiting or diuretics; a high urinary potassium places the loss in the kidney.", claims: ["KID-POT-020"] },
+      { test: "Medicines review; creatine kinase, cortisol, full blood count as indicated", shows: "Causative medicines, rhabdomyolysis, adrenal insufficiency, and very high cell counts that cause a spurious result.", node: "excretion", claims: ["KID-POT-001", "KID-POT-020"] },
+      { test: "In hypokalaemia: magnesium, bicarbonate, and urinary potassium", shows: "Hypomagnesaemia prevents correction; alkalosis suggests vomiting or diuretics; a high urinary potassium places the loss in the kidney.", claims: ["KID-POT-001", "KID-POT-020"] },
     ],
     definitive: [
       { test: "In hypokalaemia with hypertension: aldosterone to renin ratio", shows: "Screens for primary hyperaldosteronism.", claims: ["KID-POT-020"] },
@@ -176,11 +176,11 @@ export const hyperkalaemiaHypokalaemia: TopicPage = {
     firstLine: [
       { action: "Stop potassium-retaining medicines and supplements; treat the cause, including acute kidney injury, acidosis and obstruction", claims: ["KID-POT-020"] },
       { action: "Remove potassium from the body: restore urine output, and use a potassium binder (sodium zirconium cyclosilicate or patiromer) where appropriate", claims: ["KID-POT-020"] },
-      { action: "Mild hypokalaemia: oral potassium chloride and treatment of the cause", claims: ["KID-POT-020"] },
+      { action: "Mild hypokalaemia (3.0 to 3.4 mmol/L): treat the cause, stop contributing medicines, consider oral potassium chloride, and recheck after about 2 weeks", claims: ["KID-POT-001", "KID-POT-020"] },
     ],
     definitive: [
-      { action: "Severe or symptomatic hypokalaemia: intravenous potassium chloride, diluted and by infusion pump, never as a bolus; on a general ward the rate should not normally exceed 10 mmol an hour, and faster rates need cardiac monitoring in a high-dependency area", claims: ["KID-POT-020"] },
-      { action: "Replace magnesium when it is low; review diuretics, and consider a potassium-sparing diuretic if losses continue", claims: ["KID-POT-020"] },
+      { action: "Severe or symptomatic hypokalaemia: intravenous potassium chloride, diluted and by infusion pump, never as a bolus; on a general ward the rate should not normally exceed 10 mmol an hour, and faster rates need cardiac monitoring in a high-dependency area", claims: ["KID-POT-001", "KID-POT-020"] },
+      { action: "Replace magnesium when it is low; review diuretics, and consider a potassium-sparing diuretic if losses continue", claims: ["KID-POT-001", "KID-POT-020"] },
     ],
     escalation: [
       { action: "Hyperkalaemia that persists despite medical treatment, especially with oliguria: urgent haemodialysis through nephrology or critical care", claims: ["KID-POT-020"] },
@@ -293,9 +293,10 @@ export const hyperkalaemiaHypokalaemia: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksHypoK, S.ukGuidance, S.textbook],
   claims: [
     { id: "KID-POT-010", text: "Distribution of potassium and the sodium-potassium ATPase, renal secretion in the collecting duct under aldosterone, causes of hyperkalaemia and hypokalaemia including medicines and spurious results, effects on resting membrane potential and cardiac conduction, ECG changes in each, neuromuscular effects, the action of calcium on threshold potential, mineralocorticoid excess, the role of magnesium, and the poor correlation between potassium level and ECG change. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "KID-POT-020", text: "Grading of hyperkalaemia (mild 5.5 to 5.9, moderate 6.0 to 6.4, severe 6.5 mmol/L or more); immediate ECG and repeat sample; intravenous calcium for ECG changes or severe hyperkalaemia; insulin with glucose and nebulised salbutamol with glucose monitoring; stopping causative medicines; potassium binders; dialysis for refractory cases; oral or dilute intravenous potassium chloride for hypokalaemia with a usual ward limit of 10 mmol an hour and no bolus; magnesium replacement; aldosterone to renin ratio in hypertension with hypokalaemia. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "KID-POT-001", text: "Hypokalaemia is serum potassium below 3.5 mmol/L: mild 3.0 to 3.4, moderate 2.5 to 2.9, severe below 2.5; clinical severity depends on symptoms and ECG changes. Features include weakness, cramps, paralysis, respiratory failure, constipation and ileus, polyuria and arrhythmias. Causes: diuretics, beta-agonists, insulin, corticosteroids, hyperaldosteronism, Cushing, hypomagnesaemia, vomiting and diarrhoea, alcohol, alkalosis, thyrotoxicosis and poor intake. Assess with medicines review, blood pressure, volume status and ECG. Admit immediately for potassium below 2.5 mmol/L, symptoms (especially arrhythmia, paralysis, respiratory failure or severe weakness), hypovolaemia, DKA, HHS, thyrotoxic crisis, acid-base disturbance, or severe (below 0.5 mmol/L) or symptomatic hypomagnesaemia. Discuss asymptomatic moderate hypokalaemia, high-risk comorbidity or unclear cause with a specialist. Otherwise treat the cause, stop culprit medicines, consider oral potassium, correct magnesium and recheck after 2 weeks.", source: "nice-cks-hypokalaemia", locator: "CKS Hypokalaemia: Summary", review: "unreviewed" },
+    { id: "KID-POT-020", text: "Hyperkalaemia grading, ECG, calcium, insulin with glucose, salbutamol, binders and dialysis; aldosterone to renin ratio; serial monitoring; intravenous potassium rate limits; potassium-sparing diuretics. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

@@ -169,7 +169,7 @@ export const anaemia: TopicPage = {
         node: "count",
         claims: ["HAEM-ANA-020"],
       },
-      { test: "Ferritin, vitamin B12 and folate", shows: "Low ferritin confirms iron deficiency. Ferritin rises with inflammation, so interpret alongside C-reactive protein and transferrin saturation.", node: "stores", claims: ["HAEM-ANA-020"] },
+      { test: "Ferritin, vitamin B12 and folate", shows: "Ferritin below 30 micrograms/L confirms iron deficiency. Ferritin rises with inflammation, so interpret alongside C-reactive protein and transferrin saturation.", node: "stores", claims: ["HAEM-ANA-001", "HAEM-ANA-020"] },
       { test: "Renal, liver and thyroid function", shows: "Chronic kidney disease, liver disease and hypothyroidism as causes.", node: "oxygen", claims: ["HAEM-ANA-020"] },
     ],
     confirmatory: [
@@ -177,7 +177,7 @@ export const anaemia: TopicPage = {
       { test: "Haemolysis screen; intrinsic factor antibodies in B12 deficiency; haemoglobinopathy screen if microcytic with normal ferritin", shows: "The specific cause once the MCV group is known.", node: "count", claims: ["HAEM-ANA-020"] },
     ],
     definitive: [
-      { test: "Upper and lower gastrointestinal endoscopy", shows: "The source of blood loss in men and postmenopausal women with unexplained iron deficiency anaemia, on an urgent suspected cancer pathway where criteria are met.", node: "loss", claims: ["HAEM-ANA-020"] },
+      { test: "Upper and lower gastrointestinal endoscopy", shows: "The source of blood loss in men and postmenopausal women with unexplained iron deficiency anaemia, on an urgent suspected cancer pathway where criteria are met.", node: "loss", claims: ["HAEM-ANA-001", "HAEM-ANA-020"] },
       { test: "Bone marrow examination", shows: "Reserved for unexplained cytopenias or suspected marrow disease.", node: "haem", claims: ["HAEM-ANA-020"] },
     ],
   },
@@ -187,12 +187,12 @@ export const anaemia: TopicPage = {
       { action: "In a stable adult use a restrictive transfusion threshold (haemoglobin about 70 g/L, higher with acute coronary syndrome) and give one unit at a time, reassessing after each", claims: ["HAEM-ANA-020"] },
     ],
     firstLine: [
-      { action: "Iron deficiency: oral iron once daily, with advice about dark stools, constipation and nausea; recheck the blood count after a few weeks", claims: ["HAEM-ANA-020"] },
-      { action: "Continue iron for about three months after the haemoglobin is normal to refill stores", claims: ["HAEM-ANA-020"] },
+      { action: "Iron deficiency: oral iron once daily, with advice about dark stools, constipation and nausea; recheck the blood count after 2 to 4 weeks (expect a rise of at least 20 g/L, otherwise specialist assessment)", claims: ["HAEM-ANA-001"] },
+      { action: "Continue iron for 3 months after the iron deficiency is corrected to refill stores", claims: ["HAEM-ANA-001"] },
       { action: "Vitamin B12 deficiency: intramuscular hydroxocobalamin; folate deficiency: oral folic acid, after B12 deficiency has been excluded or treated", claims: ["HAEM-ANA-020"] },
     ],
     definitive: [
-      { action: "Treat the cause: the bleeding lesion, coeliac disease, heavy menstrual bleeding, the offending medicine", claims: ["HAEM-ANA-020"] },
+      { action: "Treat the cause: the bleeding lesion, coeliac disease, heavy menstrual bleeding, the offending medicine", claims: ["HAEM-ANA-001", "HAEM-ANA-020"] },
     ],
     escalation: [
       { action: "Intravenous iron if oral iron is not tolerated, not absorbed or too slow (for example late pregnancy or before surgery)", claims: ["HAEM-ANA-020"] },
@@ -307,9 +307,10 @@ export const anaemia: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksIDA, S.ukGuidance, S.textbook],
   claims: [
     { id: "HAEM-ANA-010", text: "Erythropoiesis and its requirements, iron balance and hepcidin, the sequence of iron depletion, microcytosis from delayed haemoglobin synthesis, compensation for anaemia, clinical features, the MCV classification and causes, patterns of iron studies in iron deficiency, chronic disease and thalassaemia trait, and the neurological risk of folate without B12. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "HAEM-ANA-020", text: "Initial tests (blood count, film, reticulocytes, haematinics, organ function), coeliac serology and urinalysis in iron deficiency, urgent gastrointestinal investigation of unexplained iron deficiency anaemia in men and postmenopausal women, oral iron once daily continued for about three months after correction, intravenous iron when oral fails, hydroxocobalamin before folic acid, a restrictive red cell transfusion threshold of about 70 g/L with single-unit transfusion, and referral criteria. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "HAEM-ANA-001", text: "Anaemia: haemoglobin below 130 g/L in men over 15, below 120 g/L in non-pregnant women over 15 and children 12 to 14, below 110 g/L in pregnancy (105 g/L adequate in the second and third trimesters) and below 100 g/L postpartum. Ferritin below 30 micrograms/L confirms iron deficiency, but ferritin is raised by inflammation and less reliable in pregnancy. Find and treat the cause. Refer urgently on a suspected colorectal cancer pathway if FIT is at least 10 micrograms haemoglobin per gram of faeces. Refer to gastroenterology all men and postmenopausal women with iron deficiency anaemia unless there is overt non-GI bleeding (more urgently if haemoglobin below 120 g/L in men or below 100 g/L in postmenopausal women), and premenopausal women with colonic symptoms, strong family history, persistent anaemia or amenorrhoea. A diagnostic trial of iron may be used in premenopausal women with menorrhagia or in pregnancy, but not in men or postmenopausal women. Treat with one tablet daily of ferrous sulfate, fumarate or gluconate, continued for 3 months after correction; check haemoglobin at 2 to 4 weeks and seek specialist assessment if the rise is less than 20 g/L.", source: "nice-cks-anaemia-iron-deficiency", locator: "CKS Anaemia - iron deficiency: Summary", review: "unreviewed" },
+    { id: "HAEM-ANA-020", text: "General anaemia work-up (film, reticulocytes, B12, folate, organ function, haemolysis screen, marrow); coeliac serology and urinalysis; transfusion thresholds; B12 and folate treatment; intravenous iron; haematology referral and erythropoiesis-stimulating agents. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
