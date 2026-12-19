@@ -171,7 +171,7 @@ export const peripheralNeuropathy: TopicPage = {
         node: "cause",
         claims: ["PNS-PN-010"],
       },
-      { test: "HbA1c or glucose, vitamin B12 and folate, FBC, renal, liver and thyroid function, ESR, serum protein electrophoresis", shows: "The common treatable causes.", node: "cause", claims: ["PNS-PN-020"] },
+      { test: "HbA1c or glucose, vitamin B12 and folate, FBC, renal, liver and thyroid function, ESR, serum protein electrophoresis", shows: "The common treatable causes.", node: "cause", claims: ["PNS-PN-001", "PNS-PN-020"] },
     ],
     confirmatory: [
       { test: "Nerve conduction studies and electromyography", shows: "Confirm neuropathy and classify it as axonal or demyelinating; arranged when the cause is unclear, the course is rapid, or weakness or asymmetry is prominent.", node: "ncs", claims: ["PNS-PN-020"] },
@@ -183,7 +183,7 @@ export const peripheralNeuropathy: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Acute progressive weakness: urgent admission, serial forced vital capacity, cardiac monitoring, and intravenous immunoglobulin or plasma exchange for Guillain-Barre syndrome", claims: ["PNS-PN-020"] },
+      { action: "Acute progressive weakness: urgent admission, serial forced vital capacity, cardiac monitoring, and intravenous immunoglobulin or plasma exchange for Guillain-Barre syndrome", claims: ["PNS-PN-001", "PNS-PN-020"] },
       { action: "Suspected vasculitic neuropathy (painful, stepwise, asymmetric): urgent specialist referral", claims: ["PNS-PN-020"] },
     ],
     firstLine: [
@@ -195,7 +195,7 @@ export const peripheralNeuropathy: TopicPage = {
       { action: "Chronic inflammatory demyelinating polyneuropathy: corticosteroids, intravenous immunoglobulin or plasma exchange under neurology", claims: ["PNS-PN-020"] },
     ],
     escalation: [
-      { action: "Refer to neurology when the cause is not found, progression is rapid, motor involvement or asymmetry is prominent, or the pattern is demyelinating", claims: ["PNS-PN-020"] },
+      { action: "Refer to neurology when the cause is not found, progression is rapid, motor involvement or asymmetry is prominent, or the pattern is demyelinating", claims: ["PNS-PN-001", "PNS-PN-020"] },
       { action: "Falling vital capacity or bulbar weakness: critical care for ventilation", claims: ["PNS-PN-020"] },
     ],
   },
@@ -305,9 +305,10 @@ export const peripheralNeuropathy: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng127, S.ukGuidance, S.textbook],
   claims: [
     { id: "PNS-PN-010", text: "Fibre types and functions; length-dependent dying-back axonopathy and the glove-and-stocking pattern; demyelinating, small-fibre, ganglionopathy and mononeuritis multiplex patterns; causes including diabetes, alcohol, vitamin B12 deficiency, drugs, paraprotein and hereditary neuropathy; clinical signs; nerve conduction patterns; foot complications; features of Guillain-Barre syndrome; chronic idiopathic axonal polyneuropathy. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "PNS-PN-001", text: "NICE NG127: with persistent distal (stocking or glove-and-stocking) altered sensation and depressed reflexes, be alert to peripheral neuropathy and consider checking vitamin B12, thyroid function, coeliac serology, renal function, glucose and ESR, and alcohol use (AUDIT); refer for neurological assessment if no cause is found. Refer immediately rapidly progressive symmetrical numbness and weakness or imbalance; distal sensory change with brisk reflexes suggests brain or spine disease.", source: "nice-ng127", locator: "Recommendations for adults aged over 16, 1.10.2 to 1.10.6", review: "unreviewed" },
     { id: "PNS-PN-020", text: "Screening blood tests for treatable causes; indications for nerve conduction studies, lumbar puncture and specialist tests; forced vital capacity and cardiac monitoring with intravenous immunoglobulin or plasma exchange in Guillain-Barre syndrome; treating causes; neuropathic pain with amitriptyline, duloxetine, gabapentin or pregabalin; foot protection; immunotherapy for CIDP; referral triggers. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

@@ -192,7 +192,7 @@ export const peripheralNerveInjuriesPalsies: TopicPage = {
       { action: "Record neurovascular status before and after reducing a fracture or dislocation; release tight casts or dressings", claims: ["PNS-PNI-020"] },
     ],
     firstLine: [
-      { action: "Closed compression palsy: remove the cause, splint to hold a functional position (wrist splint, ankle-foot orthosis), physiotherapy to keep joints mobile, and observe for recovery", claims: ["PNS-PNI-020"] },
+      { action: "Closed compression palsy: remove the cause, splint to hold a functional position (wrist splint, ankle-foot orthosis), physiotherapy to keep joints mobile, and observe for recovery", claims: ["PNS-PNI-001", "PNS-PNI-020"] },
       { action: "Carpal tunnel syndrome: night wrist splint in neutral, consider corticosteroid injection, treat underlying causes", claims: ["PNS-PNI-020"] },
     ],
     definitive: [
@@ -309,9 +309,10 @@ export const peripheralNerveInjuriesPalsies: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng127, S.ukGuidance, S.textbook],
   claims: [
     { id: "PNS-PNI-010", text: "Peripheral nerve structure; Seddon classification; neurapraxia, Wallerian degeneration and regeneration at about 1 mm a day; motor and sensory territories and classic sites of injury of the median, ulnar, radial, axillary, long thoracic and common peroneal nerves and brachial plexus; distinction from radiculopathy; timing of electrodiagnostic changes; limits of recovery after repair. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "PNS-PNI-001", text: "NICE NG127: for clear compression neuropathy of the radial, common peroneal or ulnar nerve without features of radiculopathy, refer to orthotic services for a splint, review after 6 weeks and refer for neurological assessment if not improving; advise avoiding further pressure on the nerve.", source: "nice-ng127", locator: "Recommendations for adults aged over 16, 1.7.9 and 1.7.10", review: "unreviewed" },
     { id: "PNS-PNI-020", text: "Imaging after trauma; nerve conduction studies and EMG for localisation and grading; screening for diabetes and hypothyroidism; urgent exploration of open injuries with a deficit; neurovascular checks around reduction; splinting, steroid injection and decompression for entrapment; nerve repair, grafting and transfer; neuropathic pain treatment. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

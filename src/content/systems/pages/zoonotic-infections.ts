@@ -169,9 +169,9 @@ export const zoonoticInfections: TopicPage = {
     confirmatory: [
       {
         test: "Lyme serology (ELISA) when there is no erythema migrans but compatible symptoms and exposure",
-        shows: "If negative and taken within about 4 weeks of symptom onset, repeat 4 to 6 weeks later. A negative test after 12 weeks of symptoms makes Lyme disease unlikely.",
+        shows: "If negative and taken within about 4 weeks of symptom onset, repeat 4 to 6 weeks later. If it is still negative but symptoms have lasted 12 weeks or more and suspicion remains, do an immunoblot. A positive or equivocal ELISA is followed by an immunoblot.",
         node: "serology",
-        claims: ["INF-ZOO-020"],
+        claims: ["INF-ZOO-001"],
       },
     ],
     definitive: [
@@ -201,16 +201,16 @@ export const zoonoticInfections: TopicPage = {
       { action: "Animal bite: irrigate thoroughly, assess tetanus status, give prophylactic antibiotics (co-amoxiclav) for higher-risk wounds, and for any bite abroad or bat contact seek urgent advice on rabies post-exposure vaccine and immunoglobulin", claims: ["INF-ZOO-020"] },
     ],
     firstLine: [
-      { action: "Erythema migrans: oral doxycycline for three weeks without waiting for or requesting serology; amoxicillin if doxycycline is unsuitable (for example pregnancy), azithromycin as a further alternative", claims: ["INF-ZOO-020"] },
+      { action: "Erythema migrans: oral doxycycline for three weeks without waiting for or requesting serology; amoxicillin if doxycycline is unsuitable (for example pregnancy), azithromycin as a further alternative", claims: ["INF-ZOO-001"] },
       { action: "Warn about a Jarisch-Herxheimer reaction (fever and worse symptoms in the first day or so of treatment), which is not an allergy, and that symptoms may take weeks to months to settle", claims: ["INF-ZOO-020"] },
     ],
     definitive: [
-      { action: "Lyme disease with cranial nerve or peripheral nerve involvement, arthritis or stable carditis: oral antibiotics, with longer courses for arthritis", claims: ["INF-ZOO-020"] },
+      { action: "Lyme disease with cranial nerve or peripheral nerve involvement, arthritis or stable carditis: oral antibiotics, with longer courses for arthritis", claims: ["INF-ZOO-001"] },
       { action: "Leptospirosis: doxycycline for mild disease and intravenous benzylpenicillin or a cephalosporin with organ support for severe disease; other zoonoses treated on specialist advice; notify notifiable infections", claims: ["INF-ZOO-020"] },
       { action: "Prevention: cover skin and use repellent in tick areas, check for ticks daily; avoid unpasteurised dairy; protective clothing for farm, abattoir and sewer work; hand washing after animal contact", claims: ["INF-ZOO-020"] },
     ],
     escalation: [
-      { action: "Central nervous system Lyme disease, or carditis with haemodynamic instability: intravenous ceftriaxone, cardiac monitoring and cardiology input (temporary pacing may be needed)", claims: ["INF-ZOO-020"] },
+      { action: "Central nervous system Lyme disease, or carditis with haemodynamic instability: intravenous ceftriaxone, cardiac monitoring and cardiology input (temporary pacing may be needed)", claims: ["INF-ZOO-001", "INF-ZOO-020"] },
       { action: "Persisting symptoms after treatment: look for another diagnosis, reinfection or treatment failure; a second course with a different antibiotic may be considered, but not prolonged or repeated courses beyond that; discuss with a specialist", claims: ["INF-ZOO-020"] },
       { action: "Children, pregnancy, focal neurological signs or uncertain diagnosis: discuss with an infection specialist", claims: ["INF-ZOO-020"] },
     ],
@@ -320,9 +320,10 @@ export const zoonoticInfections: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng95, S.ukGuidance, S.textbook],
   claims: [
     { id: "INF-ZOO-010", text: "Definition and routes of zoonotic infection; Borrelia burgdorferi transmission by Ixodes ticks with risk rising with duration of attachment; erythema migrans and its timing and appearance; disseminated disease affecting nerves, heart and joints and late skin change; delayed antibody response; features and exposures of leptospirosis, Q fever, brucellosis, psittacosis, cat scratch disease, toxoplasmosis and bite infections; uncertainty about the cause of persisting symptoms after treated Lyme disease. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "INF-ZOO-001", text: "NICE NG95: diagnose Lyme disease clinically from erythema migrans (an enlarging, usually non-itchy, non-painful red rash, appearing 1 to 4 weeks, range 3 days to 3 months, after a tick bite) without testing. Without erythema migrans but with clinical suspicion, offer an IgM and IgG ELISA and consider treating while waiting if suspicion is high; follow a positive or equivocal ELISA with an immunoblot; if negative within 4 weeks of onset and suspicion remains, repeat 4 to 6 weeks later; if negative with symptoms for 12 weeks or more, do an immunoblot. Do not rule out Lyme disease on negative tests when suspicion is high. Adults and young people 12 and over: erythema migrans or non-focal symptoms, oral doxycycline for 21 days (amoxicillin 21 days, or azithromycin 17 days, as alternatives; no azithromycin with cardiac involvement); cranial or peripheral nerve involvement, doxycycline 21 days; central nervous system involvement, intravenous ceftriaxone 21 days; arthritis or acrodermatitis, 28 days; carditis, doxycycline 21 days, or intravenous ceftriaxone if haemodynamically unstable.", source: "nice-ng95", locator: "Recommendations 1.2.1 to 1.2.20 and table 1", review: "unreviewed" },
     { id: "INF-ZOO-020", text: "Clinical diagnosis and treatment of erythema migrans without serology; two-tier ELISA and immunoblot testing with repeat at 4 to 6 weeks if an early test is negative and the significance of a negative test after 12 weeks; ECG and lumbar puncture for organ involvement; tick removal and no routine prophylaxis; oral doxycycline for three weeks first line with amoxicillin or azithromycin as alternatives; intravenous ceftriaxone for central nervous system disease or unstable carditis; Jarisch-Herxheimer reaction; no prolonged repeated antibiotic courses for persisting symptoms; bite wound care with co-amoxiclav, tetanus and rabies post-exposure assessment; antibiotics for leptospirosis; investigation of other zoonoses with microbiology advice; prevention and notification. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

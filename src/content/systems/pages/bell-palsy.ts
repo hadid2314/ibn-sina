@@ -171,18 +171,18 @@ export const bellPalsy: TopicPage = {
   management: {
     immediate: [
       { action: "Forehead-sparing weakness or any limb, speech or visual symptoms: manage as a suspected stroke with emergency assessment", claims: ["PNS-BP-020"] },
-      { action: "Start eye protection at once: lubricating drops by day, ointment and taping the lid closed at night", claims: ["PNS-BP-020"] },
+      { action: "Start eye protection at once: lubricating drops by day, ointment and taping the lid closed at night", claims: ["PNS-BP-001", "PNS-BP-020"] },
     ],
     firstLine: [
       { action: "Oral prednisolone for people presenting within 72 hours of onset", claims: ["PNS-BP-020"] },
-      { action: "Explain the likely good recovery, advise on eye care and oral hygiene, and arrange review", claims: ["PNS-BP-020"] },
+      { action: "Explain the likely good recovery, advise on eye care and oral hygiene, and arrange review", claims: ["PNS-BP-001", "PNS-BP-020"] },
     ],
     definitive: [
       { action: "Antiviral treatment alone is not used; vesicles suggest Ramsay Hunt syndrome, which is treated with an antiviral and a corticosteroid", claims: ["PNS-BP-020"] },
       { action: "Refer urgently to ophthalmology if the cornea remains exposed, or the eye is red or painful or vision falls", claims: ["PNS-BP-020"] },
     ],
     escalation: [
-      { action: "No improvement after about three weeks, diagnostic doubt or recurrence: refer urgently to ENT or neurology", claims: ["PNS-BP-020"] },
+      { action: "No improvement after about three weeks, diagnostic doubt or recurrence: refer urgently to ENT or neurology", claims: ["PNS-BP-001", "PNS-BP-020"] },
       { action: "Residual weakness or synkinesis after several months: facial physiotherapy, botulinum toxin or plastic surgery referral", claims: ["PNS-BP-020"] },
     ],
   },
@@ -292,9 +292,10 @@ export const bellPalsy: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng127, S.ukGuidance, S.textbook],
   claims: [
     { id: "PNS-BP-010", text: "Anatomy and branches of the facial nerve; bilateral cortical supply of the upper face and the upper versus lower motor neurone distinction; viral reactivation hypothesis; oedema and compression within the facial canal; neurapraxia versus axonal degeneration; associated symptoms from stapedius, chorda tympani and lacrimal fibres; exposure keratopathy; synkinesis and crocodile tears; differential diagnosis including Ramsay Hunt syndrome; associations with pregnancy and diabetes. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "PNS-BP-001", text: "NICE NG127: do not routinely refer adults with an uncomplicated episode of Bell's palsy (unilateral lower motor neurone weakness of the whole face including eye closure) without evidence of another cause such as middle ear disease; advise on eye care and explain that recovery rates vary and maximum recovery can take several months; consider referral if aberrant reinnervation develops (for example gustatory sweating or jaw-winking).", source: "nice-ng127", locator: "Recommendations for adults aged over 16, 1.7.11 to 1.7.13", review: "unreviewed" },
     { id: "PNS-BP-020", text: "Clinical diagnosis with examination of ear, mouth and parotid; targeted tests and imaging only for atypical features; prednisolone within 72 hours of onset; antivirals alone not used; eye lubrication and night-time taping; urgent ophthalmology referral for corneal exposure or a painful red eye; urgent referral if no improvement after about three weeks or atypical features; emergency stroke assessment for forehead-sparing weakness; treatment of Ramsay Hunt syndrome. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

@@ -179,7 +179,7 @@ export const guillainBarreInflammatoryDemyelinatingPolyneuropathy: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Admit; ABCDE assessment; serial FVC, swallow assessment and cardiac monitoring; early discussion with neurology and intensive care", claims: ["PNS-GBS-020"] },
+      { action: "Admit; ABCDE assessment; serial FVC, swallow assessment and cardiac monitoring; early discussion with neurology and intensive care", claims: ["PNS-GBS-001", "PNS-GBS-020"] },
       { action: "Falling FVC, bulbar weakness or autonomic instability: transfer to intensive care for elective intubation and ventilation before collapse", claims: ["PNS-GBS-020"] },
     ],
     firstLine: [
@@ -301,9 +301,10 @@ export const guillainBarreInflammatoryDemyelinatingPolyneuropathy: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng127, S.ukGuidance, S.textbook],
   claims: [
     { id: "PNS-GBS-010", text: "Myelin and saltatory conduction; reflex arc; preceding infections and molecular mimicry with gangliosides; demyelinating and axonal variants; Miller Fisher syndrome and anti-GQ1b; ascending weakness, areflexia, pain, facial and bulbar weakness; albuminocytological dissociation and its timing; respiratory failure and autonomic instability; time course of GBS (nadir within four weeks) and CIDP (beyond eight weeks); differential diagnosis. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "PNS-GBS-001", text: "NICE NG127: refer immediately adults with rapidly progressive (within 4 weeks) symmetrical limb weakness for neurological assessment and assessment of bulbar and respiratory function, and adults with rapidly progressive (hours to days) symmetrical numbness and weakness or imbalance.", source: "nice-ng127", locator: "Recommendations for adults aged over 16, 1.7.2 and 1.10.2", review: "unreviewed" },
     { id: "PNS-GBS-020", text: "Serial forced vital capacity and cardiac monitoring, with the commonly taught trigger of about 20 mL/kg for intensive care review; blood tests; lumbar puncture and nerve conduction studies; spinal MRI for atypical features; antibody testing; intravenous immunoglobulin or plasma exchange for those unable to walk unaided; no role for corticosteroids in GBS; thromboprophylaxis, analgesia and supportive care; rehabilitation; immunomodulation for CIDP. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

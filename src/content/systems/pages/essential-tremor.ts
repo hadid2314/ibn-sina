@@ -154,16 +154,16 @@ export const essentialTremor: TopicPage = {
           student: "Characterises the tremor and looks for parkinsonism, dystonia, cerebellar signs and neuropathy. Include family history, alcohol response and effect on daily life.",
         },
         node: "sign",
-        claims: ["NEU-ET-020"],
+        claims: ["NEU-ET-001", "NEU-ET-020"],
       },
-      { test: "Medicines and substance review: beta-agonists, valproate, lithium, antidepressants, caffeine, alcohol", shows: "Drug-induced and enhanced physiological tremor are common and reversible.", node: "adrenergic", claims: ["NEU-ET-020"] },
+      { test: "Medicines and substance review: beta-agonists, valproate, lithium, antidepressants, caffeine, alcohol", shows: "Drug-induced and enhanced physiological tremor are common and reversible.", node: "adrenergic", claims: ["NEU-ET-001", "NEU-ET-020"] },
     ],
     confirmatory: [
-      { test: "Thyroid function tests; urea and electrolytes, liver function and glucose", shows: "Thyrotoxicosis and metabolic causes of enhanced physiological tremor.", node: "tests", claims: ["NEU-ET-020"] },
+      { test: "Thyroid function tests; urea and electrolytes, liver function and glucose", shows: "Thyrotoxicosis and metabolic causes of enhanced physiological tremor.", node: "tests", claims: ["NEU-ET-001", "NEU-ET-020"] },
       { test: "Serum caeruloplasmin and copper studies in a young patient", shows: "Wilson's disease, a treatable cause of tremor that must not be missed in younger adults.", node: "tests", claims: ["NEU-ET-020"] },
     ],
     definitive: [
-      { test: "Specialist review, with dopamine transporter imaging if Parkinson's disease cannot be excluded clinically", shows: "Normal uptake supports essential tremor; reduced striatal uptake indicates a degenerative parkinsonian disorder. Brain imaging is reserved for atypical features such as unilateral tremor, sudden onset or other signs.", node: "tests", claims: ["NEU-ET-020"] },
+      { test: "Specialist review, with dopamine transporter imaging if Parkinson's disease cannot be excluded clinically", shows: "Normal uptake supports essential tremor; reduced striatal uptake indicates a degenerative parkinsonian disorder. Brain imaging is reserved for atypical features such as unilateral tremor, sudden onset or other signs.", node: "tests", claims: ["NEU-ET-001", "NEU-ET-020"] },
     ],
   },
   management: {
@@ -289,9 +289,10 @@ export const essentialTremor: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng127, S.ukGuidance, S.textbook],
   claims: [
     { id: "NEU-ET-010", text: "Clinical definition of essential tremor as a bilateral action tremor with possible head and voice involvement; inheritance; proposed origin in the olivo-cerebellar and cerebello-thalamo-cortical circuits and its uncertainty; adrenergic amplification and the effect of alcohol; natural history; features that distinguish it from Parkinson's disease, enhanced physiological, drug-induced, cerebellar and dystonic tremor and Wilson's disease. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "NEU-ET-001", text: "NICE NG127: suspect essential tremor in an adult with a symmetrical postural tremor and no features of parkinsonism; review regular medicines, check thyroid function and assess alcohol use with a tool such as AUDIT. Refer for neurological assessment only if symptoms are disabling and first-line treatment (as in the BNF) is ineffective or not tolerated; consider a movement disorder clinic for troublesome head tremor. Refer parkinsonian, asymmetric tremor, or tremor with stiffness, slowness, balance or gait problems for neurological assessment before treatment.", source: "nice-ng127", locator: "Recommendations for adults aged over 16, 1.15.1 to 1.15.4", review: "unreviewed" },
     { id: "NEU-ET-020", text: "Clinical diagnosis with medicines review, thyroid function and other blood tests, caeruloplasmin in younger patients, and dopamine transporter imaging only when Parkinson's disease cannot be excluded; no treatment for mild tremor; propranolol first line with its contraindications; primidone as alternative; topiramate, gabapentin and botulinum toxin as specialist options; advice about alcohol; deep brain stimulation of the thalamus or focused ultrasound thalamotomy for severe drug-resistant tremor. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

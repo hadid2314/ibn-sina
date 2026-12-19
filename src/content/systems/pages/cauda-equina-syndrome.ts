@@ -169,7 +169,7 @@ export const caudaEquinaSyndrome: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Suspected CES: same-day emergency referral and emergency MRI; analgesia; catheterise if in retention", claims: ["MSK-CES-020"] },
+      { action: "Suspected CES: same-day emergency referral and emergency MRI; analgesia; catheterise if in retention", claims: ["MSK-CES-001", "MSK-CES-020"] },
     ],
     firstLine: [
       { action: "Confirmed compression from a disc: urgent surgical decompression (discectomy or laminectomy) by the spinal team", claims: ["MSK-CES-020"] },
@@ -288,9 +288,10 @@ export const caudaEquinaSyndrome: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng127, S.ukGuidance, S.textbook],
   claims: [
     { id: "MSK-CES-010", text: "Anatomy of the conus medullaris and cauda equina; sacral root supply to bladder, bowel, perineum and sexual function; causes of compression; lower motor neurone pattern; CES-I versus CES-R and outcome; long-term complications; the debate on timing of decompression. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "MSK-CES-001", text: "NICE NG127: refer immediately, in line with local pathways, adults with severe low back pain radiating into the leg and new-onset disturbance of bladder, bowel or sexual function, or new perineal numbness, for assessment for cauda equina syndrome.", source: "nice-ng127", locator: "Recommendations for adults aged over 16, 1.7.3", review: "unreviewed" },
     { id: "MSK-CES-020", text: "Clinical red flags, examination including perianal sensation and DRE, post-void bladder scan, emergency MRI of the lumbosacral spine with same-day spinal referral, catheterisation for retention, urgent surgical decompression of confirmed compression, treatment of the cause, follow-up of residual dysfunction and safety-netting. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

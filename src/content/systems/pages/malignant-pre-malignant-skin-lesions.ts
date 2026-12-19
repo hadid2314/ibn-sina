@@ -180,7 +180,7 @@ export const malignantPreMalignantSkinLesions: TopicPage = {
           student: "Change over time, risk factors, ABCDE or 7-point checklist, comparison with the person's other naevi, and regional nodes. Dermoscopy by a trained clinician improves accuracy.",
         },
         node: "change",
-        claims: ["SK-MAL-010", "SK-MAL-020"],
+        claims: ["SK-MAL-010", "SK-MAL-002", "SK-MAL-020"],
       },
     ],
     confirmatory: [
@@ -193,14 +193,14 @@ export const malignantPreMalignantSkinLesions: TopicPage = {
       { test: "Punch or incisional biopsy where the diagnosis of AK, Bowen disease, BCC or SCC is uncertain", shows: "Type and depth before choosing treatment; typical lesions may be excised directly.", node: "histo", claims: ["SK-MAL-020"] },
     ],
     definitive: [
-      { test: "Staging: sentinel lymph node biopsy for thicker melanomas; imaging when spread is suspected", shows: "Microscopic nodal disease and distant metastases, which set the stage and the place of systemic treatment.", node: "mets", claims: ["SK-MAL-020"] },
-      { test: "Tumour genetics (for example BRAF) in advanced melanoma", shows: "Whether targeted therapy is an option.", node: "mel", claims: ["SK-MAL-020"] },
+      { test: "Staging: sentinel lymph node biopsy for thicker melanomas; imaging when spread is suspected", shows: "Microscopic nodal disease and distant metastases, which set the stage and the place of systemic treatment.", node: "mets", claims: ["SK-MAL-002"] },
+      { test: "Tumour genetics (for example BRAF) in advanced melanoma", shows: "Whether targeted therapy is an option.", node: "mel", claims: ["SK-MAL-002"] },
     ],
   },
   management: {
     immediate: [
-      { action: "Suspected melanoma or SCC: urgent suspected cancer referral to dermatology; do not biopsy or shave a suspected melanoma in primary care", claims: ["SK-MAL-020"] },
-      { action: "Suspected BCC: routine referral, or urgent if it threatens an important structure such as the eye, nose or ear", claims: ["SK-MAL-020"] },
+      { action: "Suspected melanoma or SCC: urgent suspected cancer referral to dermatology; do not biopsy or shave a suspected melanoma in primary care", claims: ["SK-MAL-001", "SK-MAL-020"] },
+      { action: "Suspected BCC: non-urgent referral; consider a suspected cancer pathway referral only if delay could matter because of site or size", claims: ["SK-MAL-001"] },
     ],
     firstLine: [
       { action: "Actinic keratosis: sun protection and emollient for mild lesions; topical fluorouracil, imiquimod or diclofenac gel for fields of lesions; cryotherapy for a few discrete lesions", claims: ["SK-MAL-020"] },
@@ -209,7 +209,7 @@ export const malignantPreMalignantSkinLesions: TopicPage = {
       { action: "SCC: surgical excision with a margin; radiotherapy as an alternative or adjuvant in selected cases; examine regional nodes", claims: ["SK-MAL-020"] },
     ],
     definitive: [
-      { action: "Melanoma: wide local excision of the scar, with the margin set by Breslow thickness, after discussion at a skin cancer multidisciplinary team meeting", claims: ["SK-MAL-020"] },
+      { action: "Melanoma: wide local excision of the scar, with a clinical margin of 0.5 cm for stage 0, 1 cm for stage I and 2 cm for stage II, after discussion at a skin cancer multidisciplinary team meeting", claims: ["SK-MAL-002"] },
       { action: "Education on sun protection and skin self-examination; follow-up by stage; check vitamin D advice for people avoiding the sun", claims: ["SK-MAL-020"] },
     ],
     escalation: [
@@ -324,9 +324,11 @@ export const malignantPreMalignantSkinLesions: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng14, S.ng12, S.ukGuidance, S.textbook],
   claims: [
     { id: "SK-MAL-010", text: "UV-induced carcinogenesis in keratinocytes and melanocytes; clinical and histological features of actinic keratosis, Bowen disease, basal cell carcinoma, squamous cell carcinoma and melanoma subtypes; ABCDE and the weighted 7-point checklist; Breslow thickness as the main prognostic factor; risk in immunosuppression; naevi as risk markers. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "SK-MAL-020", text: "Urgent suspected cancer referral for suspected melanoma (including a 7-point checklist score of 3 or more) and SCC, routine referral for low-risk BCC; no partial biopsy of suspected melanoma in primary care; excision biopsy then wide local excision by Breslow thickness; sentinel node biopsy and systemic therapy for advanced melanoma; topical, destructive and surgical options for actinic keratosis, Bowen disease, BCC and SCC; surveillance in immunosuppression. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "SK-MAL-001", text: "NICE NG12 (updated April 2026): refer on the suspected cancer pathway for a suspicious pigmented lesion scoring 3 or more on the weighted 7-point checklist (major features 2 points each: change in size, irregular shape, irregular colour; minor 1 point each: diameter 7 mm or more, inflammation, oozing, change in sensation), or if dermoscopy suggests melanoma; consider it for a lesion suggesting nodular melanoma or squamous cell carcinoma. For suspected basal cell carcinoma (rolled edge ulcer, fine surface vessels, pearly nodule) consider non-urgent referral, and a suspected cancer pathway referral only if delay could matter because of site or size.", source: "nice-ng12", locator: "Recommendations 1.7.1 to 1.7.7", review: "unreviewed" },
+    { id: "SK-MAL-002", text: "NICE NG14: assess pigmented lesions in secondary care with dermoscopy, using baseline photography and review at 3 months for an atypical lesion not needing excision. Do not offer imaging or sentinel lymph node biopsy for stage IA melanoma; consider sentinel node biopsy for Breslow thickness 0.8 to 1.0 mm with ulceration, lymphovascular invasion or mitotic index 2 or more, and above 1.0 mm. CT staging: consider for stage IIB, offer for stage IIC to IV. BRAF analysis: not for stage IA or IB, consider for IIA, do for IIB to IV. Excision clinical margins: at least 0.5 cm for stage 0, 1 cm for stage I, 2 cm for stage II (1 cm if 2 cm would cause unacceptable morbidity); consider topical imiquimod for stage 0 if surgery is unacceptable.", source: "nice-ng14", locator: "Recommendations 1.3.1 to 1.3.10, 1.4.1 to 1.4.7, 1.5.1 to 1.5.4", review: "unreviewed" },
+    { id: "SK-MAL-020", text: "No partial biopsy of suspected melanoma in primary care; systemic therapy for advanced melanoma; topical, destructive and surgical options for actinic keratosis, Bowen disease, BCC and SCC; surveillance in immunosuppression. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

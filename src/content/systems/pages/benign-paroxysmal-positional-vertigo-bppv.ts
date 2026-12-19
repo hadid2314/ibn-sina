@@ -165,7 +165,7 @@ export const benignParoxysmalPositionalVertigoBppv: TopicPage = {
           student: "From sitting with the head turned 45 degrees, the patient is laid back with the neck slightly extended over the end of the couch. Positive: vertigo with torsional, upbeating nystagmus after a latency, lasting under a minute and fatiguing. Take care with neck or back disease and vascular risk.",
         },
         node: "nystagmus",
-        claims: ["ENT-BPPV-020"],
+        claims: ["ENT-BPPV-001"],
       },
       { test: "Supine roll test when the history is typical but the Dix-Hallpike test is negative", shows: "Horizontal nystagmus in lateral canal disease.", node: "nystagmus", claims: ["ENT-BPPV-020"] },
     ],
@@ -175,11 +175,11 @@ export const benignParoxysmalPositionalVertigoBppv: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Exclude red flags for a central cause: constant vertigo, new severe headache, diplopia, dysarthria, limb weakness or ataxia, inability to stand, new unilateral hearing loss; arrange urgent assessment if present", claims: ["ENT-BPPV-020"] },
+      { action: "Exclude red flags for a central cause: constant vertigo, new severe headache, diplopia, dysarthria, limb weakness or ataxia, inability to stand, new unilateral hearing loss; arrange urgent assessment if present", claims: ["ENT-BPPV-001", "ENT-BPPV-020"] },
       { action: "Explain the condition and its benign course; advise on falls risk, getting out of bed slowly, and not driving or working at heights while symptomatic", claims: ["ENT-BPPV-020"] },
     ],
     firstLine: [
-      { action: "Particle repositioning (Epley) manoeuvre for posterior canal BPPV, by a trained clinician; repeat if symptoms persist", claims: ["ENT-BPPV-020"] },
+      { action: "Particle repositioning (Epley) manoeuvre for posterior canal BPPV, by a trained clinician; repeat if symptoms persist", claims: ["ENT-BPPV-001", "ENT-BPPV-020"] },
       { action: "Watchful waiting is reasonable if symptoms are mild, since many cases settle over several weeks", claims: ["ENT-BPPV-020"] },
     ],
     definitive: [
@@ -297,9 +297,10 @@ export const benignParoxysmalPositionalVertigoBppv: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng127, S.ukGuidance, S.textbook],
   claims: [
     { id: "ENT-BPPV-010", text: "Vestibular anatomy and physiology, canalithiasis and cupulolithiasis, why the posterior canal is most affected, the timing and direction of nystagmus, associated causes, clinical features that separate BPPV from Meniere's disease, vestibular neuronitis and central vertigo, and proposed reasons for recurrence. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "ENT-BPPV-001", text: "NICE NG127: for transient rotational vertigo on head movement, offer the Hallpike manoeuvre if a trained professional is available (otherwise refer locally); if BPPV is diagnosed, offer a canalith repositioning manoeuvre such as the Epley manoeuvre unless there is unstable cervical spine disease. BPPV is common after head injury or labyrinthitis. Refer immediately, via local stroke pathways, a sudden acute vestibular syndrome not explained by BPPV or postural hypotension if no one trained in the HINTS test is available. Dizziness without imbalance or focal deficit is unlikely to be serious.", source: "nice-ng127", locator: "Recommendations for adults aged over 16, 1.2.4 to 1.2.6", review: "unreviewed" },
     { id: "ENT-BPPV-020", text: "Diagnosis by history and the Dix-Hallpike test (supine roll test for the lateral canal); imaging and audiometry only for atypical features; red flags for a central cause; explanation, safety and driving advice; Epley manoeuvre first line with watchful waiting as an option; Brandt-Daroff exercises; vestibular sedatives not used as treatment; referral when uncertain or persistent; surgery rarely. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
