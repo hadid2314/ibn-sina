@@ -167,16 +167,16 @@ export const chlamydia: TopicPage = {
           student: "The test of choice. Add rectal and pharyngeal swabs according to sexual history. If exposure was very recent, repeat about two weeks after exposure.",
         },
         node: "naat",
-        claims: ["INF-CHL-020"],
+        claims: ["INF-CHL-001"],
       },
       { test: "Pregnancy test in women with pain or bleeding", shows: "Excludes ectopic pregnancy and guides antibiotic choice.", node: "pid", claims: ["INF-CHL-020"] },
     ],
     confirmatory: [
-      { test: "Full STI screen: gonorrhoea NAAT on the same sample, and blood tests for HIV and syphilis", shows: "Co-infection is common; one STI is a reason to test for the others.", node: "naat", claims: ["INF-CHL-020"] },
+      { test: "Full STI screen: gonorrhoea NAAT on the same sample, and blood tests for HIV and syphilis", shows: "Co-infection is common; one STI is a reason to test for the others.", node: "naat", claims: ["INF-CHL-001", "INF-CHL-020"] },
     ],
     definitive: [
       { test: "LGV testing of a chlamydia-positive rectal sample in people with proctitis", shows: "Identifies the invasive L serovars, which need longer treatment.", node: "entry", claims: ["INF-CHL-020"] },
-      { test: "Test of cure in pregnancy, and where symptoms persist or adherence is doubtful", shows: "Not needed routinely after doxycycline. Taken some weeks after treatment because NAAT detects dead organisms for a time.", node: "naat", claims: ["INF-CHL-020"] },
+      { test: "Test of cure in pregnancy, and where symptoms persist or adherence is doubtful", shows: "Not needed routinely after doxycycline. Taken some weeks after treatment because NAAT detects dead organisms for a time.", node: "naat", claims: ["INF-CHL-001"] },
     ],
   },
   management: {
@@ -184,13 +184,13 @@ export const chlamydia: TopicPage = {
       { action: "Treat on clinical suspicion without waiting for results if there is PID or epididymo-orchitis, or if a partner has confirmed infection", claims: ["INF-CHL-020"] },
     ],
     firstLine: [
-      { action: "Doxycycline for 7 days", detail: { beginner: "A week of antibiotic capsules.", student: "Contraindicated in pregnancy and breastfeeding. Azithromycin is the usual alternative; it is less effective for rectal infection." }, claims: ["INF-CHL-020"] },
-      { action: "Advise no sex, including with condoms and oral sex, until the patient and partners have completed treatment (or for 7 days after single-dose azithromycin)", claims: ["INF-CHL-020"] },
-      { action: "Partner notification: test and treat current and recent partners, supported by the sexual health service", claims: ["INF-CHL-020"] },
+      { action: "Doxycycline for 7 days", detail: { beginner: "A week of antibiotic capsules.", student: "Contraindicated in pregnancy and breastfeeding. Azithromycin is the usual alternative; it is less effective for rectal infection." }, claims: ["INF-CHL-001"] },
+      { action: "Advise no sex, including with condoms and oral sex, until the patient and partners have completed treatment (or for 7 days after single-dose azithromycin)", claims: ["INF-CHL-001"] },
+      { action: "Partner notification: test and treat current and recent partners, supported by the sexual health service", claims: ["INF-CHL-001"] },
     ],
     definitive: [
-      { action: "Pregnancy: azithromycin (erythromycin or amoxicillin are alternatives), followed by a test of cure", claims: ["INF-CHL-020"] },
-      { action: "Offer a repeat test about three months after treatment to people under 25, because reinfection is common; condom advice and contraception review", claims: ["INF-CHL-020"] },
+      { action: "Pregnancy or breastfeeding: after specialist discussion, azithromycin, amoxicillin or erythromycin (doxycycline is contraindicated in pregnancy), followed by a test of cure in pregnancy", claims: ["INF-CHL-001"] },
+      { action: "Offer a repeat test 3 to 6 months after treatment to people under 25 (consider it over 25 if at high risk), because reinfection is common; condom advice and contraception review", claims: ["INF-CHL-001", "INF-CHL-020"] },
     ],
     escalation: [
       { action: "PID: a broader regimen covering gonorrhoea and anaerobes for a longer course; admit if systemically unwell, pregnant or a tubo-ovarian abscess is suspected", claims: ["INF-CHL-020"] },
@@ -303,9 +303,10 @@ export const chlamydia: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksChlamydia, S.ukGuidance, S.textbook],
   claims: [
     { id: "INF-CHL-010", text: "Chlamydia trachomatis as an obligate intracellular bacterium with elementary and reticulate bodies; tropism for columnar epithelium; why infection is commonly asymptomatic; clinical features in women and men; ascent and immune-mediated tubal damage; complications including PID, ectopic pregnancy, infertility, perihepatitis, epididymo-orchitis, reactive arthritis, neonatal infection and LGV; risk factors; natural history and the uncertainty about progression rates and screening benefit. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "INF-CHL-020", text: "NAAT on vulvovaginal swab or first-void urine with extragenital sampling by exposure and repeat testing about two weeks after exposure; full STI screen; doxycycline for 7 days first line; azithromycin (or erythromycin or amoxicillin) and test of cure in pregnancy; abstinence until treatment is complete; partner notification; repeat testing at about three months in under-25s; LGV testing in proctitis; empirical broader treatment for PID; assessment of persistent symptoms. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "INF-CHL-001", text: "Chlamydia is the most common bacterial STI in the UK and is asymptomatic in at least 70% of women and 50% of men. The National Chlamydia Screening Programme recommends annual screening for sexually active women under 25, or more often with a change of partner. Sample of choice: vulvovaginal swab in women, first-void urine in men. Treat promptly; ideally refer to genitourinary medicine for treatment, STI screening and partner notification. First line: doxycycline 100 mg twice daily for 7 days (contraindicated in pregnancy); in pregnancy or breastfeeding, after specialist discussion, azithromycin, amoxicillin or erythromycin. No sex, even with condoms, until the person and partners have completed treatment (or 7 days after azithromycin). Test of cure in pregnancy, poor adherence or persisting symptoms. Repeat test 3 to 6 months after treatment for under 25s.", source: "nice-cks-chlamydia-uncomplicated-genital", locator: "CKS Chlamydia - uncomplicated genital: Summary", review: "unreviewed" },
+    { id: "INF-CHL-020", text: "Extragenital sampling by exposure and repeat testing about two weeks after exposure; pregnancy test; LGV testing; empirical treatment before results; PID regimen and admission; Mycoplasma genitalium testing for persistent symptoms. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

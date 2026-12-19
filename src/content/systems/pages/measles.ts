@@ -171,7 +171,7 @@ export const measles: TopicPage = {
           student: "The prodrome followed by a descending rash in an unvaccinated person is enough to act on. Ask about contact with pregnant women, infants and immunocompromised people.",
         },
         node: "rash",
-        claims: ["INF-MEA-020"],
+        claims: ["INF-MEA-001"],
       },
     ],
     confirmatory: [
@@ -185,18 +185,18 @@ export const measles: TopicPage = {
   management: {
     immediate: [
       { action: "Isolate on arrival, away from waiting areas, and tell staff who are not known to be immune to keep away", claims: ["INF-MEA-020"] },
-      { action: "Notify the local health protection team on clinical suspicion, without waiting for the test result", claims: ["INF-MEA-020"] },
+      { action: "Notify the local health protection team on clinical suspicion, without waiting for the test result", claims: ["INF-MEA-001"] },
     ],
     firstLine: [
-      { action: "Supportive care at home: fluids, paracetamol or ibuprofen for distress, rest, and clear advice on when to return", claims: ["INF-MEA-020"] },
-      { action: "Stay away from nursery, school or work for at least 4 days after the rash appears, and avoid vulnerable people", claims: ["INF-MEA-020"] },
+      { action: "Supportive care at home: fluids, paracetamol or ibuprofen for distress, rest, and clear advice on when to return", claims: ["INF-MEA-001"] },
+      { action: "Stay away from nursery, school or work for 4 days after the rash first appears, and avoid vulnerable people", claims: ["INF-MEA-001"] },
     ],
     definitive: [
-      { action: "Contacts: MMR for susceptible contacts if it can be given soon after exposure; human normal immunoglobulin considered for infants, pregnant women and immunocompromised people, on health protection advice", claims: ["INF-MEA-020"] },
+      { action: "Contacts: MMR for susceptible contacts if it can be given soon after exposure; human normal immunoglobulin considered for infants, pregnant women and immunocompromised people, on health protection advice", claims: ["INF-MEA-001", "INF-MEA-020"] },
       { action: "Offer MMR catch-up to anyone without two recorded doses once recovered; MMR is a live vaccine and is not given in pregnancy or severe immunosuppression", claims: ["INF-MEA-020"] },
     ],
     escalation: [
-      { action: "Admit (to a side room) for breathing difficulty, dehydration, reduced consciousness or seizures, and for unwell infants, pregnant women and immunocompromised people; treat bacterial pneumonia or otitis media with antibiotics", claims: ["INF-MEA-020"] },
+      { action: "Admit (to a side room) for breathing difficulty, dehydration, reduced consciousness or seizures, and for unwell infants, pregnant women and immunocompromised people; treat bacterial pneumonia or otitis media with antibiotics", claims: ["INF-MEA-001", "INF-MEA-020"] },
       { action: "Vitamin A may be given to children admitted with severe measles, on specialist advice", claims: ["INF-MEA-020"] },
     ],
   },
@@ -306,9 +306,10 @@ export const measles: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksMeasles, S.ukGuidance, S.textbook],
   claims: [
     { id: "INF-MEA-010", text: "Measles virology and airborne spread, incubation of about 10 to 14 days, prodrome with Koplik spots, immune-mediated descending rash, infectivity around rash onset, lymphocyte infection and immune suppression, complications (otitis media, pneumonia, encephalitis at roughly 1 in 1000, SSPE), risk groups and differential diagnosis of childhood rashes. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "INF-MEA-020", text: "Isolation on arrival; notification on clinical suspicion; oral fluid IgM and RNA testing through the health protection team; supportive care; exclusion for at least 4 days after rash onset; post-exposure MMR or human normal immunoglobulin for susceptible and vulnerable contacts; MMR catch-up and contraindications; admission criteria; vitamin A in severe childhood measles. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "INF-MEA-001", text: "Measles is a highly contagious airborne morbillivirus infection. Complications include otitis media, pneumonia, convulsions, encephalitis, blindness and subacute sclerosing panencephalitis (about 1 in 25,000). It is more severe in adults, infants, immunocompromised people and pregnancy. Prodrome of fever, cough, coryza and conjunctivitis, then a maculopapular rash with or without Koplik spots; usually resolves over about a week. Notify the health protection team on suspicion (notifiable). Rest, fluids, paracetamol or ibuprofen. Stay away from nursery, school or work for 4 days after the rash first appears and avoid susceptible people. Seek early specialist advice for unwell susceptible people; urgent health protection advice for immunocompromised, pregnant or infant contacts. Admit for serious complications such as pneumonia, febrile convulsions or encephalitis.", source: "nice-cks-measles", locator: "CKS Measles: Summary", review: "unreviewed" },
+    { id: "INF-MEA-020", text: "Oral fluid IgM and RNA testing; hospital investigations; IgG in exposed pregnant or immunocompromised contacts; isolation on arrival; MMR and immunoglobulin for contacts; MMR catch-up; vitamin A in severe measles. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

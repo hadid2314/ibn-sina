@@ -177,18 +177,18 @@ export const pelvicInflammatoryDisease: TopicPage = {
           student: "Excludes ectopic pregnancy, the key differential, and guides antibiotic choice and the need for admission.",
         },
         node: "pain",
-        claims: ["GYN-PID-020"],
+        claims: ["GYN-PID-001"],
       },
       {
         test: "Vulvovaginal or endocervical NAAT for chlamydia and gonorrhoea (and Mycoplasma genitalium where available); gonorrhoea culture if positive",
         shows: "Supports the diagnosis and guides partner treatment. A negative result does not exclude PID.",
         node: "tests",
-        claims: ["GYN-PID-020"],
+        claims: ["GYN-PID-001"],
       },
-      { test: "Blood tests for HIV and syphilis; urinalysis", shows: "Screens for other sexually transmitted infections and for a urinary cause of pain.", node: "infection", claims: ["GYN-PID-020"] },
+      { test: "Blood tests for HIV and syphilis; urinalysis", shows: "Screens for other sexually transmitted infections and for a urinary cause of pain.", node: "infection", claims: ["GYN-PID-001"] },
     ],
     confirmatory: [
-      { test: "CRP, full blood count and temperature", shows: "Mark severity and help follow response; normal values do not exclude mild disease.", node: "tests", claims: ["GYN-PID-020"] },
+      { test: "CRP, full blood count and temperature", shows: "Mark severity and help follow response; normal values do not exclude mild disease.", node: "tests", claims: ["GYN-PID-001", "GYN-PID-020"] },
       { test: "Transvaginal ultrasound", shows: "Looks for a tubo-ovarian abscess or hydrosalpinx and for other causes of pain. Often normal in uncomplicated PID.", node: "abscess", claims: ["GYN-PID-020"] },
     ],
     definitive: [
@@ -197,8 +197,8 @@ export const pelvicInflammatoryDisease: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Start empirical antibiotics as soon as PID is suspected, without waiting for swab results; give analgesia", claims: ["GYN-PID-020"] },
-      { action: "Admit for intravenous antibiotics if there are signs of sepsis, pregnancy, suspected tubo-ovarian abscess, a surgical emergency cannot be excluded, or oral treatment is not tolerated or has failed", claims: ["GYN-PID-020"] },
+      { action: "Start empirical antibiotics as soon as PID is suspected, without waiting for swab results; give analgesia", claims: ["GYN-PID-001"] },
+      { action: "Admit for intravenous antibiotics if there are signs of sepsis, pregnancy, suspected tubo-ovarian abscess, a surgical emergency cannot be excluded, or oral treatment is not tolerated or has failed", claims: ["GYN-PID-001", "GYN-PID-020"] },
     ],
     firstLine: [
       {
@@ -206,12 +206,12 @@ export const pelvicInflammatoryDisease: TopicPage = {
         detail: "Alternative oral regimens exist (for example a fluoroquinolone-based course) but are avoided where gonorrhoea is likely because of resistance. Follow local sexual health guidance.",
         claims: ["GYN-PID-020"],
       },
-      { action: "Advise no sexual intercourse until the woman and her partner have completed treatment; trace and treat current partners empirically", claims: ["GYN-PID-020"] },
+      { action: "Advise no sexual intercourse until the woman and her partner have completed treatment; trace and treat current partners empirically", claims: ["GYN-PID-001"] },
     ],
     definitive: [
-      { action: "Review at about 72 hours: if no clear improvement, reconsider the diagnosis, arrange imaging and consider admission", claims: ["GYN-PID-020"] },
+      { action: "Review at about 72 hours: if no clear improvement, reconsider the diagnosis, arrange imaging and consider admission", claims: ["GYN-PID-001"] },
       { action: "Intrauterine device in place: it can usually stay; consider removal if there is no response within about 72 hours, with emergency contraception if needed", claims: ["GYN-PID-020"] },
-      { action: "Explain the risks to future fertility and of ectopic pregnancy, the value of condoms, and offer full sexual health screening", claims: ["GYN-PID-020"] },
+      { action: "Explain the risks to future fertility and of ectopic pregnancy, the value of condoms, and offer full sexual health screening", claims: ["GYN-PID-001", "GYN-PID-020"] },
     ],
     escalation: [
       { action: "Tubo-ovarian abscess not settling on intravenous antibiotics: image-guided or laparoscopic drainage; ruptured abscess with peritonitis needs emergency surgery", claims: ["GYN-PID-020"] },
@@ -324,9 +324,10 @@ export const pelvicInflammatoryDisease: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksPID, S.ukGuidance, S.textbook],
   claims: [
     { id: "GYN-PID-010", text: "Ascending polymicrobial infection from the cervix; risk factors; endometritis, salpingitis, tubo-ovarian abscess and perihepatitis; clinical features including cervical motion tenderness; tubal scarring with infertility, ectopic pregnancy and chronic pelvic pain; subclinical infection and immune-mediated tubal injury. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "GYN-PID-020", text: "Pregnancy test in all; NAATs for chlamydia and gonorrhoea with the caveat that negative results do not exclude PID; HIV and syphilis testing; ultrasound for suspected abscess; laparoscopy for diagnostic doubt; low threshold for empirical treatment with ceftriaxone, doxycycline and metronidazole for 14 days; criteria for admission; review at about 72 hours; partner treatment and abstinence; intrauterine device may be left in place unless no response; drainage of abscess. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "GYN-PID-001", text: "PID is upper genital tract infection, commonly but not only from chlamydia, gonorrhoea or Mycoplasma genitalium, often mixed. Risk factors include age under 25, no barrier contraception, previous PID or STI, new or multiple partners and uterine instrumentation. Complications include ectopic pregnancy, tubal infertility and chronic pelvic pain. Diagnosis is clinical (lower abdominal, adnexal, cervical motion or uterine tenderness); investigations by judgement include a pregnancy test, STI swabs, inflammatory markers and HIV and syphilis serology. Admit urgently if pregnant, ectopic suspected, severe complication, systemically unwell or primary care management not possible. Start empirical antibiotics as soon as a working diagnosis is made, before results. Abstain until she and partners have finished treatment, are symptom-free and have had any test of cure. Review within 72 hours; screen and treat partners.", source: "nice-cks-pelvic-inflammatory-disease", locator: "CKS Pelvic inflammatory disease: Summary", review: "unreviewed" },
+    { id: "GYN-PID-020", text: "Transvaginal ultrasound and laparoscopy; outpatient regimen of intramuscular ceftriaxone then doxycycline and metronidazole for 14 days (regimen not read in CKS prescribing pages); intrauterine device management; drainage or surgery for tubo-ovarian abscess. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

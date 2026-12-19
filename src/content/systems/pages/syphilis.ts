@@ -176,12 +176,12 @@ export const syphilis: TopicPage = {
           student: "A treponemal test screens; a second, different treponemal test confirms; the RPR titre gives activity and a baseline for follow-up. Repeat if exposure was recent and the first test is negative.",
         },
         node: "serology",
-        claims: ["INF-SYP-020"],
+        claims: ["INF-SYP-001", "INF-SYP-020"],
       },
-      { test: "Full sexual health screen: HIV, hepatitis B and C as indicated, chlamydia and gonorrhoea", shows: "Co-infection is common and changes management.", node: "exposure", claims: ["INF-SYP-020"] },
+      { test: "Full sexual health screen: HIV, hepatitis B and C as indicated, chlamydia and gonorrhoea", shows: "Co-infection is common and changes management.", node: "exposure", claims: ["INF-SYP-001", "INF-SYP-020"] },
     ],
     confirmatory: [
-      { test: "Dark-ground microscopy or PCR of fluid from an ulcer or moist lesion", shows: "The organism itself, useful in early primary disease before serology turns positive. Swab for herpes simplex at the same time.", node: "chancre", claims: ["INF-SYP-020"] },
+      { test: "Dark-ground microscopy or PCR of fluid from an ulcer or moist lesion", shows: "The organism itself, useful in early primary disease before serology turns positive. Swab for herpes simplex at the same time.", node: "chancre", claims: ["INF-SYP-001", "INF-SYP-020"] },
     ],
     definitive: [
       { test: "Assessment for neurological, eye, ear and cardiovascular involvement, with lumbar puncture and imaging when symptoms or signs suggest it", shows: "Neurosyphilis (cerebrospinal fluid pleocytosis, raised protein, reactive serology) or aortic disease, which change the treatment regimen and follow-up.", node: "tertiary", claims: ["INF-SYP-020"] },
@@ -189,13 +189,13 @@ export const syphilis: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Refer to or manage with a sexual health (genitourinary medicine) service; advise no sexual contact until treatment and follow-up advice are complete", claims: ["INF-SYP-020"] },
+      { action: "Refer to or manage with a sexual health (genitourinary medicine) service; advise no sexual contact until treatment and follow-up advice are complete", claims: ["INF-SYP-001"] },
       { action: "Pregnancy with positive serology, or any neurological, eye or ear symptoms: urgent specialist assessment", claims: ["INF-SYP-020"] },
     ],
     firstLine: [
       { action: "Intramuscular benzathine benzylpenicillin: a single dose for early infection, a longer weekly course for late latent infection", claims: ["INF-SYP-020"] },
       { action: "Warn about the Jarisch-Herxheimer reaction (fever, rigors, headache and aches within hours of the first dose in early disease): self-limiting, managed with rest and paracetamol, and not a penicillin allergy", claims: ["INF-SYP-020"] },
-      { action: "Partner notification with testing and treatment of contacts; offer HIV testing and other screening", claims: ["INF-SYP-020"] },
+      { action: "Partner notification with testing and treatment of contacts; offer HIV testing and other screening", claims: ["INF-SYP-001", "INF-SYP-020"] },
     ],
     definitive: [
       { action: "Follow-up RPR titres over the following months: a fourfold fall indicates response; a fourfold rise suggests reinfection or treatment failure", claims: ["INF-SYP-020"] },
@@ -313,9 +313,10 @@ export const syphilis: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksSyphilis, S.ukGuidance, S.textbook],
   claims: [
     { id: "INF-SYP-010", text: "Transmission and early dissemination of Treponema pallidum; obliterative endarteritis; incubation of about three weeks; features of primary, secondary, latent, tertiary (gumma, cardiovascular, neurosyphilis) and congenital syphilis; behaviour of treponemal and non-treponemal antibody tests, including early false negatives, the prozone effect and biological false positives; mechanism of the Jarisch-Herxheimer reaction; immune evasion and persistence; differential diagnosis of genital ulcers and of the rash. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "INF-SYP-020", text: "Diagnosis by treponemal and quantitative non-treponemal serology with dark-ground microscopy or PCR of lesions; full sexual health screen including HIV; assessment for neurological, ocular, otological and cardiovascular involvement; management in sexual health services; intramuscular benzathine benzylpenicillin as a single dose for early infection and a weekly course for late latent infection; Jarisch-Herxheimer warning; partner notification; follow-up RPR with fourfold change as the measure of response or reinfection; doxycycline or desensitisation in penicillin allergy; specialist regimens for neurosyphilis and in pregnancy; antenatal screening. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "INF-SYP-001", text: "Syphilis (Treponema pallidum) is mostly sexually transmitted from infectious lesions. Early syphilis (within 2 years: primary, secondary, early latent) and late syphilis (late latent, tertiary); untreated, about a third progress. Complications: neurosyphilis at any stage, cardiovascular disease (aortic aneurysm, aortic regurgitation), gummas, adverse pregnancy outcomes and easier HIV transmission. Suspect with a solitary painless indurated chancre, non-itchy rash on palms and soles, condylomata lata, oral patches, generalised lymphadenopathy or unexplained neurological or eye symptoms. Refer all suspected syphilis to a sexual health service; advise no sexual contact until syphilis is excluded or treatment success is confirmed. Testing may include lesion swabs and serology; interpretation needs specialist input and often repeat testing. Offer other STI screening and partner notification through the clinic.", source: "nice-cks-syphilis", locator: "CKS Syphilis: Summary", review: "unreviewed" },
+    { id: "INF-SYP-020", text: "Serology types (treponemal and RPR); dark-ground microscopy or PCR; lumbar puncture and imaging for neurological involvement; urgent assessment in pregnancy and neurological symptoms; benzathine benzylpenicillin regimens; Jarisch-Herxheimer reaction; RPR follow-up; penicillin allergy alternatives; neurosyphilis regimen; pregnancy and cardiovascular management. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

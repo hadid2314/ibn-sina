@@ -12,7 +12,7 @@ export const mumps: TopicPage = {
       "A 20-year-old university student has had two days of fever, headache and earache, and it hurts to chew. This morning he woke with a swelling in front of and below his left ear that hides the angle of his jaw; the right side is now starting to swell too. Several people in his hall of residence have been unwell. He is not sure he had all his childhood vaccines. He asks whether it is true that this illness can affect fertility.",
     question: "Which gland is swollen, and what complication should he be told to look out for over the next week?",
     reveal:
-      "Mumps. The parotid glands are inflamed, which lifts the ear lobe and obscures the angle of the jaw. About a week after the swelling, post-pubertal males may develop painful swelling of a testis (orchitis). It is usually one-sided and infertility is rare. Treatment is rest, fluids and simple analgesia; he should stay away from others for 5 days after the swelling began, and the case is notified.",
+      "Mumps. The parotid glands are inflamed, which lifts the ear lobe and obscures the angle of the jaw. About a week after the swelling, post-pubertal males may develop painful swelling of a testis (orchitis). It is usually one-sided, which only transiently lowers the sperm count. Treatment is rest, fluids and simple analgesia; he should stay away from others for 5 days after the swelling began, and the case is notified.",
   },
   summary: {
     beginner:
@@ -159,7 +159,7 @@ export const mumps: TopicPage = {
           student: "Bilateral tender parotid swelling in a young adult during an outbreak is typical. Examine the testes, abdomen and neck, and check hearing if there are symptoms.",
         },
         node: "parotitis",
-        claims: ["INF-MUM-020"],
+        claims: ["INF-MUM-001"],
       },
     ],
     confirmatory: [
@@ -175,16 +175,16 @@ export const mumps: TopicPage = {
       { action: "Look for complications that need same-day assessment: acute scrotal pain where torsion cannot be excluded, signs of meningitis or encephalitis, severe abdominal pain", claims: ["INF-MUM-020"] },
     ],
     firstLine: [
-      { action: "Rest, fluids, paracetamol or ibuprofen, soft food and avoidance of acidic drinks; warm or cool packs to the parotid", claims: ["INF-MUM-020"] },
-      { action: "Stay away from school, university or work for 5 days after the onset of parotid swelling; good hand and respiratory hygiene", claims: ["INF-MUM-020"] },
-      { action: "Notify the health protection team; mumps is a notifiable disease", claims: ["INF-MUM-020"] },
+      { action: "Rest, fluids, paracetamol or ibuprofen (no aspirin under 16), soft food and avoidance of acidic drinks; warm or cool packs to the parotid", claims: ["INF-MUM-001"] },
+      { action: "Stay away from school, university or work for 5 days after the onset of parotid swelling; good hand and respiratory hygiene", claims: ["INF-MUM-001"] },
+      { action: "Notify the health protection team; mumps is a notifiable disease", claims: ["INF-MUM-001"] },
     ],
     definitive: [
-      { action: "Orchitis: analgesia, scrotal support and rest; reassure that fertility is rarely affected", claims: ["INF-MUM-020"] },
-      { action: "Offer MMR to complete two doses once recovered, and to under-vaccinated contacts (it does not reliably prevent mumps after exposure but protects in future)", claims: ["INF-MUM-020"] },
+      { action: "Orchitis: analgesia, scrotal support and rest; unilateral orchitis only transiently affects sperm, but bilateral orchitis can cause infertility; refer if semen analysis is abnormal or there is infertility afterwards", claims: ["INF-MUM-001"] },
+      { action: "Offer MMR to complete two doses once recovered, and to under-vaccinated contacts (it does not reliably prevent mumps after exposure but protects in future)", claims: ["INF-MUM-001", "INF-MUM-020"] },
     ],
     escalation: [
-      { action: "Refer to hospital for suspected meningitis or encephalitis, pancreatitis, severe orchitis or possible torsion; refer to audiology and ENT for hearing loss", claims: ["INF-MUM-020"] },
+      { action: "Refer to hospital for suspected meningitis or encephalitis, pancreatitis, severe orchitis or possible torsion; refer to audiology and ENT for hearing loss", claims: ["INF-MUM-001", "INF-MUM-020"] },
     ],
   },
   reasoning: [
@@ -293,9 +293,10 @@ export const mumps: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksMumps, S.ukGuidance, S.textbook],
   claims: [
-    { id: "INF-MUM-010", text: "Mumps virology and spread, incubation of about 2 to 3 weeks, parotid anatomy and the features of parotitis, salivary amylase, complications (orchitis in roughly a quarter of post-pubertal males with rare sterility, aseptic meningitis, pancreatitis, oophoritis, unilateral deafness), differential diagnosis of parotid swelling, and waning vaccine immunity. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "INF-MUM-020", text: "Clinical diagnosis with oral fluid IgM or RNA confirmation; notification; supportive care; exclusion for 5 days after onset of parotid swelling; management of orchitis and exclusion of torsion; investigation and referral for neurological, pancreatic and hearing complications; MMR catch-up. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "INF-MUM-010", text: "Mumps virology and spread, incubation of about 2 to 3 weeks, parotid anatomy and the features of parotitis, salivary amylase, complications (orchitis in roughly a quarter of post-pubertal males, with infertility a risk mainly when bilateral, aseptic meningitis, pancreatitis, oophoritis, unilateral deafness), differential diagnosis of parotid swelling, and waning vaccine immunity. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "INF-MUM-001", text: "Mumps (paramyxovirus) spreads by droplets, fomites or saliva; incubation 14 to 18 days (12 to 25); most infectious from 1 to 2 days before to about 9 days after symptom onset. Parotitis in 95% of symptomatic cases. Epididymo-orchitis affects about 25% of post-pubertal males; unilateral disease transiently lowers sperm quality, while bilateral disease (15 to 30% of affected men) causes infertility in 30 to 87% of them. Oophoritis in about 5% of post-pubertal women rarely affects fertility. Other complications: aseptic meningitis, transient hearing loss, pancreatitis. Notifiable. Usually resolves over 1 to 2 weeks; rest, fluids, paracetamol or ibuprofen (no aspirin under 16), warm or cold packs; stay off school or work for 5 days after parotitis starts. Admit or refer for encephalitis, meningitis, or infertility or abnormal semen analysis after orchitis. Offer MMR to contacts not fully immunised unless pregnant or severely immunocompromised.", source: "nice-cks-mumps", locator: "CKS Mumps: Summary", review: "unreviewed" },
+    { id: "INF-MUM-020", text: "Oral fluid IgM or RNA testing; scrotal ultrasound, lumbar puncture, lipase and audiometry; same-day assessment for possible torsion; MMR not reliably preventing infection after exposure. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

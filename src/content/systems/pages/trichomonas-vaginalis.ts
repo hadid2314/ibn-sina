@@ -173,7 +173,7 @@ export const trichomonasVaginalis: TopicPage = {
         test: "High vaginal swab for wet-mount microscopy",
         shows: "Motile trichomonads if read promptly; quick but insensitive, so a negative result does not exclude infection.",
         node: "test",
-        claims: ["INF-TV-020"],
+        claims: ["INF-TV-001", "INF-TV-020"],
       },
     ],
     definitive: [
@@ -181,30 +181,30 @@ export const trichomonasVaginalis: TopicPage = {
         test: "NAAT for Trichomonas vaginalis on a vaginal swab (urine or urethral sample in men)",
         shows: "The most sensitive test and the preferred one where available.",
         node: "test",
-        claims: ["INF-TV-020"],
+        claims: ["INF-TV-001", "INF-TV-020"],
       },
       {
         test: "Tests for chlamydia, gonorrhoea, HIV and syphilis",
         shows: "Coexisting STIs are common and are looked for in everyone with TV.",
         node: "spread",
-        claims: ["INF-TV-020"],
+        claims: ["INF-TV-001"],
       },
     ],
   },
   management: {
     immediate: [
-      { action: "Refer to or manage with sexual health services; advise no sexual contact until the patient and partners have completed treatment", claims: ["INF-TV-020"] },
+      { action: "Refer to or manage with sexual health services; advise no sexual contact for at least 1 week and until the patient and partners have completed treatment and follow-up", claims: ["INF-TV-001"] },
     ],
     firstLine: [
-      { action: "Oral metronidazole (a course over several days or a single larger dose); topical treatment is unreliable because the urethra and glands are also infected", claims: ["INF-TV-020"] },
-      { action: "Treat current sexual partners at the same time, whatever their test result, and notify recent partners", claims: ["INF-TV-020"] },
+      { action: "Oral metronidazole 400 to 500 mg twice daily for 7 days (500 mg twice daily in HIV); topical treatment is unreliable because the urethra and glands are also infected", claims: ["INF-TV-001", "INF-TV-020"] },
+      { action: "Treat current sexual partners at the same time, whatever their test result, including partners from the 4 weeks before presentation, and screen them for other STIs", claims: ["INF-TV-001"] },
     ],
     definitive: [
       { action: "Full STI screen and discussion of condom use", claims: ["INF-TV-020"] },
-      { action: "Pregnancy and breastfeeding: metronidazole is used for symptomatic infection; high single doses are usually avoided", claims: ["INF-TV-020"] },
+      { action: "Pregnancy and breastfeeding: oral metronidazole 400 mg twice daily for 7 days when breastfeeding or symptomatic in pregnancy; seek specialist advice if asymptomatic in pregnancy", claims: ["INF-TV-001"] },
     ],
     escalation: [
-      { action: "Persistent or recurrent symptoms: check adherence, vomiting and partner treatment (reinfection is the usual cause) before considering resistance; then retest and seek specialist genitourinary advice", claims: ["INF-TV-020"] },
+      { action: "Persistent or recurrent symptoms: check adherence, vomiting and partner treatment (reinfection is the usual cause) before considering resistance; then retest and seek specialist genitourinary advice", claims: ["INF-TV-001"] },
     ],
   },
   reasoning: [
@@ -313,9 +313,10 @@ export const trichomonasVaginalis: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksTrich, S.ukGuidance, S.textbook],
   claims: [
     { id: "INF-TV-010", text: "Trichomonas vaginalis as a sexually transmitted flagellated protozoan without a cyst stage; adherence to squamous epithelium, loss of lactobacilli with raised pH, neutrophilic vaginitis and urethritis; clinical features in women and men including the frequency of asymptomatic infection and the strawberry cervix; associations with HIV transmission, preterm birth and low birth weight, and the lack of proven benefit from treating asymptomatic infection in pregnancy. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "INF-TV-020", text: "Diagnosis by NAAT on a vaginal swab as the most sensitive test, with wet-mount microscopy quick but insensitive; vaginal pH above 4.5; screening for other STIs; systemic oral metronidazole rather than topical treatment; simultaneous treatment of partners and abstinence until treatment is complete; use of metronidazole for symptomatic infection in pregnancy avoiding high single doses; reassessing adherence and reinfection before considering resistance. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "INF-TV-001", text: "Trichomoniasis is the most common non-viral STI worldwide; up to 50% of women and 15 to 50% of men are asymptomatic. Complications include preterm birth, low birthweight, infertility and increased HIV transmission. Test women with a high vaginal swab from the posterior fornix (urine or self-taken swab if microscopy is unavailable) and men with a urethral swab and/or urine; offer tests for chlamydia, gonorrhoea, HIV and syphilis. Treat with oral metronidazole 400 to 500 mg twice daily for 7 days (400 mg in breastfeeding and symptomatic pregnancy; 500 mg in HIV; specialist advice if asymptomatic in pregnancy). Treat current partners and those from the previous 4 weeks. Abstain for at least 1 week and until partners are treated and followed up. No routine test of cure. For persistent symptoms: check adherence and reinfection, reconsider the diagnosis, consider a repeat 7-day course, and seek GUM advice.", source: "nice-cks-trichomoniasis", locator: "CKS Trichomoniasis: Summary", review: "unreviewed" },
+    { id: "INF-TV-020", text: "Wet-mount appearance and NAAT sensitivity; vaginal pH; why topical treatment is unreliable; condom discussion; resistance testing. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

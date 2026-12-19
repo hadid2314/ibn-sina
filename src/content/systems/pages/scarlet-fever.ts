@@ -160,11 +160,11 @@ export const scarletFever: TopicPage = {
           student: "Typical features in a child with a contact history are sufficient to start antibiotics without waiting for tests.",
         },
         node: "rash",
-        claims: ["PAED-SF-020"],
+        claims: ["PAED-SF-001"],
       },
     ],
     confirmatory: [
-      { test: "Throat swab for culture or rapid antigen test", shows: "Group A streptococcus. Most useful when the diagnosis is uncertain, in an outbreak, or when the public health team requests it.", node: "swab", claims: ["PAED-SF-020"] },
+      { test: "Throat swab for culture or rapid antigen test", shows: "Group A streptococcus. Not routinely needed; most useful when the diagnosis is uncertain, in an outbreak, or when the public health team requests it.", node: "swab", claims: ["PAED-SF-001", "PAED-SF-020"] },
     ],
     definitive: [
       { test: "If complications are suspected: urine dipstick and blood pressure, renal function, antistreptolysin O titre, ECG and echocardiogram", shows: "Glomerulonephritis (haematuria, proteinuria, hypertension) or rheumatic carditis.", node: "immune", claims: ["PAED-SF-020"] },
@@ -173,16 +173,16 @@ export const scarletFever: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Assess for sepsis or invasive infection; a child who is seriously unwell, has severe pain out of proportion, or is immunocompromised is referred to hospital the same day", claims: ["PAED-SF-020"] },
+      { action: "Assess for sepsis or invasive infection; a child who is seriously unwell, has severe pain out of proportion, or is immunocompromised is referred to hospital the same day", claims: ["PAED-SF-001", "PAED-SF-020"] },
     ],
     firstLine: [
-      { action: "Oral phenoxymethylpenicillin for 10 days, with advice to complete the course; amoxicillin is an alternative when taste or adherence is a problem", claims: ["PAED-SF-020"] },
-      { action: "Paracetamol or ibuprofen for fever and pain, with fluids", claims: ["PAED-SF-020"] },
+      { action: "Oral phenoxymethylpenicillin for 10 days, with advice to complete the course; amoxicillin is an alternative when taste or adherence is a problem", claims: ["PAED-SF-001", "PAED-SF-020"] },
+      { action: "Paracetamol or ibuprofen for fever and pain, with fluids", claims: ["PAED-SF-001", "PAED-SF-020"] },
     ],
     definitive: [
-      { action: "Notify the local health protection team (scarlet fever is a notifiable disease) and keep the child away from nursery or school until 24 hours after starting antibiotics", claims: ["PAED-SF-020"] },
+      { action: "Notify the local health protection team (scarlet fever is a notifiable disease) and keep the child away from nursery or school until 24 hours after starting antibiotics", claims: ["PAED-SF-001", "PAED-SF-020"] },
       { action: "True penicillin allergy: a macrolide such as clarithromycin", claims: ["PAED-SF-020"] },
-      { action: "Safety-net: return if not improving after a few days of antibiotics, or with ear pain, difficulty swallowing, joint pain, dark urine or swelling in the following weeks", claims: ["PAED-SF-020"] },
+      { action: "Safety-net: return if not improving after a few days of antibiotics, or with ear pain, difficulty swallowing, joint pain, dark urine or swelling in the following weeks", claims: ["PAED-SF-001", "PAED-SF-020"] },
     ],
     escalation: [
       { action: "Suspected invasive group A streptococcal infection or toxic shock: hospital admission, intravenous antibiotics and sepsis management, with surgical review for deep soft tissue infection", claims: ["PAED-SF-020"] },
@@ -296,9 +296,10 @@ export const scarletFever: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksScarlet, S.ukGuidance, S.textbook],
   claims: [
     { id: "PAED-SF-010", text: "Group A streptococcal pharyngitis, pyrogenic exotoxins as superantigens, the clinical features and course of scarlet fever, suppurative and non-suppurative complications, differential diagnosis including Kawasaki disease, and the rise in notifications in England from 2014 with proposed explanations. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "PAED-SF-020", text: "Clinical diagnosis supported by throat swab; phenoxymethylpenicillin for 10 days with amoxicillin or a macrolide as alternatives; exclusion from nursery or school until 24 hours after starting antibiotics; statutory notification; safety-netting, tests for complications and hospital management of invasive group A streptococcal infection. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "PAED-SF-001", text: "Scarlet fever is a notifiable group A streptococcal infection, most common at 2 to 8 years; incubation 2 to 3 days; infectious for 2 to 3 weeks unless treated. Higher risk of invasive disease: age 75 or over, immunosuppression, diabetes, cardiovascular disease, malignancy, skin breakdown, recent chickenpox or influenza, injecting drug use, alcohol dependence, pregnancy, 28 days postpartum and neonates. Complications: otitis media, peritonsillar abscess, sinusitis; rheumatic fever and post-streptococcal glomerulonephritis; invasive infection (pneumonia, meningitis, toxic shock, necrotising fasciitis). Suspect with sore throat, fever, headache and vomiting, then a sandpaper blanching rash on the trunk within 48 hours, strawberry tongue, cervical nodes and circumoral pallor. Throat swabs and bloods are not routinely needed. Admit urgently if severe or at risk; phenoxymethylpenicillin for 10 days first line; notify the health protection team; follow up if not improved after 7 days.", source: "nice-cks-scarlet-fever", locator: "CKS Scarlet fever: Summary", review: "unreviewed" },
+    { id: "PAED-SF-020", text: "Tests for suspected complications or systemic illness; amoxicillin and macrolide alternatives; exclusion until 24 hours after antibiotics; specific safety-net symptoms; invasive infection management; outbreak control. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

@@ -20,7 +20,7 @@ export const whoopingCough: TopicPage = {
     beginner:
       "Whooping cough is a very catching chest infection caused by a bacterium. It starts like a cold, then causes long fits of coughing that can end in a gasp (the whoop) or vomiting, and it can drag on for three months. It is most dangerous for young babies, who may stop breathing instead of coughing. Antibiotics early on stop it spreading. Vaccination of babies, young children and pregnant women is the main protection.",
     student:
-      "Whooping cough (pertussis) is a notifiable respiratory infection caused by Bordetella pertussis, a Gram-negative coccobacillus spread by droplets. Catarrhal phase (one to two weeks of coryza, most infectious), paroxysmal phase (weeks of coughing paroxysms with an inspiratory whoop, post-tussive vomiting, and apnoea or cyanosis in young infants) and a long convalescent phase (the hundred-day cough). Suspect it with a cough of two weeks or more plus paroxysms, whoop, post-tussive vomiting, or apnoea in an infant. Tests: nasopharyngeal swab or aspirate for polymerase chain reaction (PCR) or culture early; serology or oral fluid for anti-pertussis toxin IgG later; lymphocytosis on full blood count. Management: admit infants under six months and anyone with apnoea, cyanosis or complications; a macrolide (clarithromycin or azithromycin; erythromycin in pregnancy) if started within the first few weeks of cough, which reduces spread more than symptoms; notify; exclude from nursery, school or work until 48 hours of antibiotics; prophylaxis for close contacts when a vulnerable person is in the household. Prevention is by the childhood schedule and vaccination in every pregnancy.",
+      "Whooping cough (pertussis) is a notifiable respiratory infection caused by Bordetella pertussis, a Gram-negative coccobacillus spread by droplets. Catarrhal phase (one to two weeks of coryza, most infectious), paroxysmal phase (weeks of coughing paroxysms with an inspiratory whoop, post-tussive vomiting, and apnoea or cyanosis in young infants) and a long convalescent phase (the hundred-day cough). Suspect it with a cough of two weeks or more plus paroxysms, whoop, post-tussive vomiting, or apnoea in an infant. Tests: nasopharyngeal swab or aspirate for polymerase chain reaction (PCR) or culture early; serology or oral fluid for anti-pertussis toxin IgG later; lymphocytosis on full blood count. Management: admit infants under six months and anyone with apnoea, cyanosis or complications; a macrolide (clarithromycin or azithromycin; erythromycin in pregnancy) if the cough started within the previous 21 days, which reduces spread more than symptoms; notify; exclude from nursery, school or work until 48 hours of antibiotics; prophylaxis for close contacts when a vulnerable person is in the household. Prevention is by the childhood schedule and vaccination in every pregnancy.",
     advanced:
       "The bacterium does not invade: disease is toxin-mediated, and the cough continues long after the organism has been cleared, so antibiotics given late do not shorten it. The mechanism of the paroxysmal cough itself is not established; pertussis toxin explains the lymphocytosis but not clearly the cough. In young infants extreme lymphocytosis causes leucocyte aggregates in the pulmonary vasculature and refractory pulmonary hypertension, the main mechanism of death. Immunity after acellular vaccine wanes within years and protects against disease better than against carriage, which sustains transmission from adolescents and adults to infants.",
   },
@@ -179,7 +179,7 @@ export const whoopingCough: TopicPage = {
           student: "A cough of two weeks or more with paroxysms, whoop, post-tussive vomiting, or apnoea in an infant, makes the clinical diagnosis. Ask about the mother's vaccination in pregnancy and vulnerable household contacts.",
         },
         node: "paroxysm",
-        claims: ["PAED-WC-020"],
+        claims: ["PAED-WC-001"],
       },
       { test: "Full blood count; oxygen saturation; chest X-ray if pneumonia is suspected", shows: "Lymphocytosis supports the diagnosis and a very high count in an infant marks severity; X-ray looks for consolidation.", node: "lympho", claims: ["PAED-WC-020"] },
     ],
@@ -192,16 +192,16 @@ export const whoopingCough: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Admit infants under six months who are unwell, and anyone with apnoea, cyanosis, significant breathing difficulty, feeding difficulty or complications such as pneumonia or seizures; nurse with respiratory isolation, monitoring, oxygen and gentle suction as needed", claims: ["PAED-WC-020"] },
+      { action: "Admit infants under six months who are unwell, and anyone with apnoea, cyanosis, significant breathing difficulty, feeding difficulty or complications such as pneumonia or seizures; nurse with respiratory isolation, monitoring, oxygen and gentle suction as needed", claims: ["PAED-WC-001", "PAED-WC-020"] },
     ],
     firstLine: [
-      { action: "Macrolide antibiotic if within the treatment window of the first few weeks of cough: clarithromycin for young infants, azithromycin or clarithromycin for older children and adults, erythromycin in pregnancy; co-trimoxazole if macrolides cannot be used", claims: ["PAED-WC-020"] },
-      { action: "Notify the local health protection team on clinical suspicion, without waiting for laboratory confirmation", claims: ["PAED-WC-020"] },
-      { action: "Advice: rest, fluids, paracetamol or ibuprofen for comfort; the cough may last weeks to months despite antibiotics; stay away from nursery, school or work until 48 hours of antibiotics have been taken", claims: ["PAED-WC-020"] },
+      { action: "Macrolide antibiotic if cough onset was within the previous 21 days: clarithromycin for young infants, azithromycin or clarithromycin for older children and adults, erythromycin in pregnancy; co-trimoxazole if macrolides cannot be used", claims: ["PAED-WC-001", "PAED-WC-020"] },
+      { action: "Notify the local health protection team by phone within 24 hours of clinical suspicion, without waiting for laboratory confirmation", claims: ["PAED-WC-001"] },
+      { action: "Advice: rest, fluids, paracetamol or ibuprofen for comfort; the cough may last weeks to months despite antibiotics; stay away from nursery, school or work until 48 hours of antibiotics have been taken, or for 21 days from the start of the cough if untreated", claims: ["PAED-WC-001"] },
     ],
     definitive: [
-      { action: "Antibiotic prophylaxis for close contacts when there is a vulnerable person in the household (such as an unimmunised infant or a woman in late pregnancy), guided by the health protection team", claims: ["PAED-WC-020"] },
-      { action: "Complete or catch up the routine immunisations of the patient and contacts; offer pertussis vaccine in every pregnancy", claims: ["PAED-WC-020"] },
+      { action: "Antibiotic prophylaxis for close contacts when there is a vulnerable person in the household (such as an unimmunised infant or a woman in late pregnancy), guided by the health protection team", claims: ["PAED-WC-001", "PAED-WC-020"] },
+      { action: "Complete or catch up the routine immunisations of the patient and contacts; offer pertussis vaccine in every pregnancy", claims: ["PAED-WC-001", "PAED-WC-020"] },
     ],
     escalation: [
       { action: "Recurrent apnoea, respiratory failure, very high lymphocyte count or suspected pulmonary hypertension in an infant: paediatric intensive care", claims: ["PAED-WC-020"] },
@@ -314,9 +314,10 @@ export const whoopingCough: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksPertussis, S.ukGuidance, S.textbook],
   claims: [
     { id: "PAED-WC-010", text: "Bordetella pertussis microbiology and droplet spread; adhesins and toxins (tracheal cytotoxin, pertussis toxin, adenylate cyclase toxin); loss of mucociliary clearance; catarrhal, paroxysmal and convalescent phases; whoop, post-tussive vomiting and infant apnoea; mechanism of lymphocytosis; pressure complications, pneumonia, seizures, encephalopathy and pulmonary hypertension in infants; waning immunity and proposed reasons for resurgence. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "PAED-WC-020", text: "Clinical case definition (cough of two weeks or more with a typical feature); nasopharyngeal PCR or culture early and anti-pertussis toxin IgG in serum or oral fluid later; admission of young or unwell infants; macrolide treatment within the first few weeks of cough with choice by age and pregnancy, co-trimoxazole as the alternative; notification on suspicion; exclusion until 48 hours of antibiotics; contact prophylaxis where there is a vulnerable household member; childhood and pregnancy vaccination; intensive care for severe infant disease. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "PAED-WC-001", text: "Whooping cough (Bordetella pertussis) spreads by respiratory secretions; incubation about 7 to 10 days; untreated people are infectious for 21 days from cough onset. Phases: catarrhal 1 to 2 weeks, paroxysmal about 1 week (paroxysms, whoop, post-tussive vomiting; infants may have apnoea), convalescent 2 to 3 weeks. Infants under 6 months have high rates of severe illness and death. Suspect with an acute cough of 14 days or more plus paroxysms, whoop, post-tussive vomiting or apnoea, or typical features with a confirmed contact in the previous 21 days. Notifiable: phone the health protection team within 24 hours. Admit life-threatening infection or complications, with a low threshold at 6 months or younger. Antibiotics if cough onset was within 21 days; manage close contacts; complete vaccinations. Exclusion until 48 hours of appropriate antibiotics, or 21 days from cough onset if untreated.", source: "nice-cks-whooping-cough", locator: "CKS Whooping cough: Summary", review: "unreviewed" },
+    { id: "PAED-WC-020", text: "Full blood count, oximetry and chest X-ray; PCR and culture early and anti-pertussis toxin IgG later; macrolide choice by age and pregnancy and co-trimoxazole alternative; contact prophylaxis details; pertussis vaccine in pregnancy; intensive care criteria in infants. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

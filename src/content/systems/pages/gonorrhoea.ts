@@ -171,35 +171,35 @@ export const gonorrhoea: TopicPage = {
           student: "Most sensitive test at every site. A reactive result from a low-prevalence population or an extragenital site is confirmed by the laboratory with a second target.",
         },
         node: "tests",
-        claims: ["INF-GON-020"],
+        claims: ["INF-GON-001", "INF-GON-020"],
       },
       { test: "Microscopy of a Gram-stained urethral (or cervical) smear in symptomatic patients, where available", shows: "Intracellular Gram-negative diplococci allow diagnosis and treatment at the same visit.", node: "tests", claims: ["INF-GON-020"] },
     ],
     confirmatory: [
-      { test: "Culture from every infected site before antibiotics", shows: "Antimicrobial sensitivities, to guide treatment if first-line fails and to track resistance.", node: "variation", claims: ["INF-GON-020"] },
-      { test: "Chlamydia NAAT, and blood tests for HIV and syphilis", shows: "Co-infection, especially with chlamydia, is common.", node: "tests", claims: ["INF-GON-020"] },
+      { test: "Culture from every infected site before antibiotics", shows: "Antimicrobial sensitivities, to guide treatment if first-line fails and to track resistance.", node: "variation", claims: ["INF-GON-001"] },
+      { test: "Chlamydia NAAT, and blood tests for HIV and syphilis", shows: "Co-infection, especially with chlamydia, is common.", node: "tests", claims: ["INF-GON-001"] },
     ],
     definitive: [
       { test: "Suspected disseminated infection: blood cultures, joint aspirate for microscopy, culture and NAAT, and swabs of all mucosal sites", shows: "Joint and blood cultures are often negative; the organism is more often found at a silent mucosal site.", node: "dgi", claims: ["INF-GON-020"] },
-      { test: "Test of cure after treatment", shows: "Confirms eradication and detects treatment failure from resistance; timing depends on the test used.", node: "variation", claims: ["INF-GON-020"] },
+      { test: "Test of cure after treatment", shows: "Confirms eradication and detects treatment failure from resistance; timing depends on the test used.", node: "variation", claims: ["INF-GON-001"] },
     ],
   },
   management: {
     immediate: [
-      { action: "Refer to or discuss with a sexual health service; take cultures, then treat at the first visit when microscopy is positive or a partner has confirmed infection", claims: ["INF-GON-020"] },
-      { action: "Neonatal conjunctivitis, septic arthritis or suspected disseminated infection: same-day hospital assessment and intravenous treatment", claims: ["INF-GON-020"] },
+      { action: "Refer to or discuss with a sexual health service; take cultures, then treat at the first visit when microscopy is positive or a partner has confirmed infection", claims: ["INF-GON-001", "INF-GON-020"] },
+      { action: "Neonatal conjunctivitis, septic arthritis or suspected disseminated infection: same-day hospital assessment and intravenous treatment", claims: ["INF-GON-001", "INF-GON-020"] },
     ],
     firstLine: [
       { action: "A single intramuscular dose of ceftriaxone", detail: { beginner: "One injection cures most infections.", student: "Oral ciprofloxacin as a single dose is an option only when sensitivity is known before treatment. Ceftriaxone is also used in pregnancy." }, claims: ["INF-GON-020"] },
       { action: "No sex until 7 days after the patient and partners have been treated", claims: ["INF-GON-020"] },
-      { action: "Partner notification with testing and treatment of recent partners", claims: ["INF-GON-020"] },
+      { action: "Partner notification with testing and treatment of recent partners", claims: ["INF-GON-001"] },
     ],
     definitive: [
-      { action: "Test of cure for all patients, and treat chlamydia if present or not excluded", claims: ["INF-GON-020"] },
-      { action: "Offer HIV and syphilis testing, hepatitis B vaccination and HIV pre-exposure prophylaxis where indicated, and condom advice", claims: ["INF-GON-020"] },
+      { action: "Test of cure for all patients, and treat chlamydia if present or not excluded", claims: ["INF-GON-001", "INF-GON-020"] },
+      { action: "Offer HIV and syphilis testing, hepatitis B vaccination and HIV pre-exposure prophylaxis where indicated, and condom advice", claims: ["INF-GON-001", "INF-GON-020"] },
     ],
     escalation: [
-      { action: "Treatment failure or a resistant isolate: seek specialist and microbiology advice, re-culture, treat according to sensitivities and report to public health surveillance", claims: ["INF-GON-020"] },
+      { action: "Treatment failure or a resistant isolate: seek specialist and microbiology advice, re-culture, treat according to sensitivities and report to public health surveillance", claims: ["INF-GON-001", "INF-GON-020"] },
       { action: "PID or epididymo-orchitis: ceftriaxone plus a longer oral regimen covering chlamydia (and anaerobes in PID)", claims: ["INF-GON-020"] },
     ],
   },
@@ -310,9 +310,10 @@ export const gonorrhoea: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksGonorrhoea, S.ukGuidance, S.textbook],
   claims: [
     { id: "INF-GON-010", text: "Neisseria gonorrhoeae as a Gram-negative diplococcus infecting columnar epithelium; adherence by pili and Opa proteins, IgA protease and the neutrophil response; incubation and symptom patterns by sex and site; antigenic variation, lack of immunity, natural competence and the history of antimicrobial resistance; complications including PID, epididymo-orchitis, disseminated infection and ophthalmia neonatorum; the association with complement deficiency; differential diagnosis; the antigenic relationship to the meningococcus and the state of vaccine evidence. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "INF-GON-020", text: "NAAT at all exposed sites with confirmation of reactive results; microscopy in symptomatic patients; culture before treatment; testing for chlamydia, HIV and syphilis; single-dose intramuscular ceftriaxone first line with oral ciprofloxacin only if sensitivity is known; abstinence for 7 days after treatment of patient and partners; partner notification; test of cure for all; management of treatment failure with surveillance reporting; longer regimens for PID, epididymo-orchitis and disseminated infection; prevention measures including the offer of group B meningococcal vaccine to those at highest risk. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "INF-GON-001", text: "Gonorrhoea infects the urethra, endocervix, rectum, pharynx and conjunctiva; it is symptomatic in over 90% of men (discharge, dysuria 2 to 8 days after exposure) and about 50% of women; rectal and pharyngeal infection is usually asymptomatic. Diagnose by NAAT or culture. Refer all suspected cases to a sexual health service. Admit suspected disseminated gonorrhoea and severe or complicated PID; refer conjunctival infection, other complications, treatment failure or allergy, and suspected ascending infection. Take a culture before antibiotics where possible; screen for other STIs and HIV; patient-led partner notification; follow up at 1 week. Test of cure for everyone, prioritising persistent symptoms, pharyngeal infection, non-first-line treatment or acquisition in the Asia-Pacific region.", source: "nice-cks-gonorrhoea", locator: "CKS Gonorrhoea: Summary", review: "unreviewed" },
+    { id: "INF-GON-020", text: "Sampling sites and Gram-stained microscopy; investigations for disseminated infection; single-dose intramuscular ceftriaxone (dose not read on the CKS summary); no sex until 7 days after treatment; treating chlamydia; hepatitis B vaccination and HIV PrEP; reporting resistance; PID and epididymo-orchitis regimens. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

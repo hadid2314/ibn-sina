@@ -100,7 +100,7 @@ export const rubella: TopicPage = {
         beginner: "Blood or a gum swab shows new antibodies or the virus itself.",
         student: "IgM appears around the time of the rash; IgG seroconversion or a rise between paired samples, low IgG avidity, or RNA detection supports recent infection. Thrombocytopenia occasionally occurs.",
       },
-      claims: ["INF-RUB-020"],
+      claims: ["INF-RUB-001", "INF-RUB-020"],
     },
     {
       id: "placenta",
@@ -138,7 +138,7 @@ export const rubella: TopicPage = {
       { text: "Mild fever, sore throat and feeling slightly unwell", node: "joints", presents: ["fever"] },
       { text: "Pink rash starting on the face and spreading down, gone in about 3 days", node: "rash", presents: ["skin-rash-acute-and-chronic"], claims: ["INF-RUB-010"] },
       { text: "Aching, stiff small joints", node: "joints", presents: ["joint-pain-swelling-stiffness-acute-and-chronic"] },
-      { text: "A pregnant woman reporting a rash or contact with a rash illness", node: "placenta", claims: ["INF-RUB-020"] },
+      { text: "A pregnant woman reporting a rash or contact with a rash illness", node: "placenta", claims: ["INF-RUB-001"] },
     ],
     signs: [
       { text: "Discrete pink maculopapular rash", node: "rash" },
@@ -146,7 +146,7 @@ export const rubella: TopicPage = {
       { text: "Newborn with absent red reflex, a heart murmur, failed hearing screen, small head or purpuric rash", node: "crs", presents: ["congenital-abnormalities", "loss-of-red-reflex", "heart-murmurs", "hearing-loss"], claims: ["INF-RUB-010"] },
     ],
     labs: [
-      { text: "Rubella-specific IgM, IgG seroconversion or viral RNA", node: "serology", claims: ["INF-RUB-020"] },
+      { text: "Rubella-specific IgM, IgG seroconversion or viral RNA", node: "serology", claims: ["INF-RUB-001", "INF-RUB-020"] },
       { text: "Occasional thrombocytopenia", node: "serology" },
     ],
   },
@@ -159,7 +159,7 @@ export const rubella: TopicPage = {
           student: "Two documented MMR doses make rubella very unlikely. Dates matter because the interpretation of serology and the fetal risk both depend on timing.",
         },
         node: "exposure",
-        claims: ["INF-RUB-020"],
+        claims: ["INF-RUB-001"],
       },
     ],
     confirmatory: [
@@ -173,15 +173,15 @@ export const rubella: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Rash or rash contact in pregnancy: same-day discussion with virology or the health protection team and urgent serology; do not rely on a past history of rubella or on the look of the rash", claims: ["INF-RUB-020"] },
-      { action: "Notify the health protection team of any suspected case", claims: ["INF-RUB-020"] },
+      { action: "Rash or rash contact in pregnancy: same-day discussion with virology or the health protection team and urgent serology; do not rely on a past history of rubella or on the look of the rash", claims: ["INF-RUB-001", "INF-RUB-020"] },
+      { action: "Notify the health protection team of any suspected case", claims: ["INF-RUB-001"] },
     ],
     firstLine: [
-      { action: "Supportive care: rest, fluids and paracetamol; non-steroidal anti-inflammatory drugs for arthralgia in people who are not pregnant", claims: ["INF-RUB-020"] },
-      { action: "Stay away from work or school for 5 days after the rash appears and avoid contact with pregnant women", claims: ["INF-RUB-020"] },
+      { action: "Supportive care: rest, fluids and paracetamol; non-steroidal anti-inflammatory drugs for arthralgia in people who are not pregnant", claims: ["INF-RUB-001"] },
+      { action: "Stay away from work or school for at least 5 days after the rash appears and avoid contact with pregnant women", claims: ["INF-RUB-001"] },
     ],
     definitive: [
-      { action: "Confirmed infection in pregnancy: prompt referral to fetal medicine for counselling on gestation-specific risk and the options, including continuing with surveillance or termination", claims: ["INF-RUB-020"] },
+      { action: "Confirmed infection in pregnancy: prompt referral to fetal medicine for counselling on gestation-specific risk and the options, including continuing with surveillance or termination", claims: ["INF-RUB-001", "INF-RUB-020"] },
       { action: "Prevention: MMR for anyone without two documented doses; for women found susceptible in pregnancy, give after delivery; avoid pregnancy for one month after vaccination", claims: ["INF-RUB-020"] },
     ],
     escalation: [
@@ -293,9 +293,10 @@ export const rubella: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksRubella, S.ukGuidance, S.textbook],
   claims: [
     { id: "INF-RUB-010", text: "Rubella virology and droplet spread, incubation of 2 to 3 weeks, period of infectivity, mild rash illness with occipital and postauricular lymphadenopathy and arthralgia, frequent subclinical infection, transplacental infection and gestation-dependent fetal risk, features of congenital rubella syndrome, prolonged shedding by affected infants, and differential diagnosis of rash illness. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "INF-RUB-020", text: "Need for laboratory confirmation (IgM, IgG seroconversion, avidity, RNA); investigation of rash or rash contact in pregnancy for rubella and parvovirus B19 using the booking sample; notification; supportive care; exclusion for 5 days after rash onset; fetal medicine referral; MMR contraindicated in pregnancy and given postnatally, with pregnancy avoided for one month after; follow-up of affected infants. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "INF-RUB-001", text: "Rubella spreads by contact or droplets and is usually mild, resolving within a week, but infection in non-immune pregnant women can cause miscarriage, stillbirth and congenital rubella syndrome, with a high likelihood of multiple defects before 8 to 10 weeks; after 20 weeks there is no documented risk of congenital rubella syndrome. No clinical feature is specific, so laboratory confirmation is needed. Features: face-first pink maculopapular rash for 3 to 4 days, suboccipital, postauricular and cervical lymphadenopathy, arthralgia (more in adult women), mild fever. Always exclude rubella in a pregnant woman with a rubella-like rash, whatever her vaccination history. Notifiable: tell the health protection team immediately. Rest, fluids, paracetamol or ibuprofen; stay away from school or work for at least 5 days after the rash and avoid pregnant women. Refer confirmed rubella at 20 weeks or less urgently to obstetrics; arrange serology for exposed pregnant women who do not meet immunity criteria.", source: "nice-cks-rubella", locator: "CKS Rubella: Summary", review: "unreviewed" },
+    { id: "INF-RUB-020", text: "Specific laboratory tests (IgM, IgG, avidity, RNA) and parvovirus B19 testing with the booking blood; fetal medicine and neonatal assessment; MMR timing and avoiding pregnancy after vaccination; congenital rubella follow-up. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
