@@ -182,7 +182,7 @@ export const abnormalGait: TopicPage = {
       { test: "FBC, B12 and folate, HbA1c, thyroid function, renal and bone profile, creatine kinase", shows: "Treatable metabolic and nutritional causes of neuropathy and myopathy.", node: "tests", claims: ["NEP-GAIT-020"] },
     ],
     confirmatory: [
-      { test: "Urgent MRI of the whole spine if cord or cauda equina compression is suspected", shows: "Compression needing same-day surgical or oncological treatment.", node: "falls", claims: ["NEP-GAIT-020"] },
+      { test: "Urgent MRI of the whole spine if cord or cauda equina compression is suspected", shows: "Compression needing same-day surgical or oncological treatment.", node: "falls", claims: ["NEP-GAIT-001", "NEP-GAIT-020"] },
       { test: "MRI brain for cerebellar, pyramidal or hydrocephalic patterns", shows: "Stroke, demyelination, tumour, ventricular enlargement.", node: "cerebellar", claims: ["NEP-GAIT-020"] },
     ],
     definitive: [
@@ -192,7 +192,7 @@ export const abnormalGait: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Sudden gait disturbance with stroke features: stroke pathway; with back pain, bilateral leg signs or sphincter change: emergency assessment for cord or cauda equina compression", claims: ["NEP-GAIT-020"] },
+      { action: "Sudden gait disturbance with stroke features: stroke pathway; with back pain, bilateral leg signs or sphincter change: emergency assessment for cord or cauda equina compression", claims: ["NEP-GAIT-001", "NEP-GAIT-020"] },
       { action: "Make the patient safe from falls: walking aid, supervised mobilisation, check lying and standing blood pressure", claims: ["NEP-GAIT-020"] },
     ],
     firstLine: [
@@ -203,7 +203,7 @@ export const abnormalGait: TopicPage = {
       { action: "Refer suspected parkinsonism untreated to a specialist; physiotherapy, ankle-foot orthosis for foot drop", claims: ["NEP-GAIT-020"] },
     ],
     escalation: [
-      { action: "Neurology referral for progressive, unexplained or mixed patterns; neurosurgery for myelopathy, compression or normal pressure hydrocephalus", claims: ["NEP-GAIT-020"] },
+      { action: "Neurology referral for progressive, unexplained or mixed patterns; neurosurgery for myelopathy, compression or normal pressure hydrocephalus", claims: ["NEP-GAIT-001", "NEP-GAIT-020"] },
     ],
   },
   reasoning: [
@@ -313,9 +313,10 @@ export const abnormalGait: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng127, S.ukGuidance, S.textbook],
   claims: [
     { id: "NEP-GAIT-010", text: "Components of normal gait; localisation of hemiplegic, spastic, parkinsonian, cerebellar, sensory ataxic, high-stepping and waddling gaits; the Romberg test; causes including drug-induced parkinsonism, B12 deficiency, neuropathy and normal pressure hydrocephalus; cord compression as a red flag; models of freezing of gait. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "NEP-GAIT-001", text: "NICE NG127: refer immediately children with new-onset gait abnormality to acute paediatric services. In adults, refer immediately for cauda equina assessment with severe back pain radiating to the leg and new bladder, bowel or sexual dysfunction or perineal numbness; sudden weakness may be a stroke or TIA; slowly progressive limb weakness goes for neuromuscular assessment; lower limb claudication with adequate circulation may be lumbar canal stenosis needing specialist assessment and imaging.", source: "nice-ng127", locator: "Recommendations 1.25.1, 1.7.1 to 1.7.6", review: "unreviewed" },
     { id: "NEP-GAIT-020", text: "Investigation and management of abnormal gait: blood tests for treatable neuropathy and myopathy causes, urgent whole-spine MRI for suspected compression, brain MRI for central patterns, nerve conduction studies, specialist diagnosis of parkinsonism before treatment, medicine review, falls prevention, physiotherapy and orthoses, and referral routes. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

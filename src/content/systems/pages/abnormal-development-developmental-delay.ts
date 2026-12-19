@@ -184,7 +184,7 @@ export const abnormalDevelopmentDevelopmentalDelay: TopicPage = {
       { test: "Formal hearing test and vision assessment for any speech or global delay", shows: "Sensorineural or conductive hearing loss; visual impairment.", node: "speech", claims: ["PDP-DEV-020"] },
     ],
     confirmatory: [
-      { test: "Creatine kinase in a boy with motor delay", shows: "Markedly raised in Duchenne muscular dystrophy.", node: "motorsign", claims: ["PDP-DEV-020"] },
+      { test: "Creatine kinase in a boy with motor delay", shows: "Markedly raised in Duchenne muscular dystrophy.", node: "motorsign", claims: ["PDP-DEV-001", "PDP-DEV-020"] },
       { test: "Thyroid function, full blood count and ferritin, other bloods as indicated", shows: "Hypothyroidism, iron deficiency, other treatable contributors.", node: "brain", claims: ["PDP-DEV-020"] },
     ],
     definitive: [
@@ -193,11 +193,11 @@ export const abnormalDevelopmentDevelopmentalDelay: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Take parental concern seriously; check for regression, safeguarding concerns and acute neurological signs, which need same-day paediatric assessment", claims: ["PDP-DEV-020"] },
+      { action: "Take parental concern seriously; check for regression, safeguarding concerns and acute neurological signs, which need same-day paediatric assessment", claims: ["PDP-DEV-001", "PDP-DEV-020"] },
     ],
     firstLine: [
-      { action: "Refer to the local child development service (community paediatrics) for multidisciplinary assessment", claims: ["PDP-DEV-020"] },
-      { action: "Arrange audiology for any speech delay, and speech and language therapy, physiotherapy or occupational therapy for the affected domains", claims: ["PDP-DEV-020"] },
+      { action: "Refer to the local child development service (community paediatrics) for multidisciplinary assessment", claims: ["PDP-DEV-001", "PDP-DEV-020"] },
+      { action: "Arrange audiology for any speech delay, and speech and language therapy, physiotherapy or occupational therapy for the affected domains", claims: ["PDP-DEV-001", "PDP-DEV-020"] },
     ],
     definitive: [
       { action: "Treat the cause where possible (for example thyroxine for hypothyroidism, hearing aids or grommets for hearing loss) and coordinate education, health and care support", claims: ["PDP-DEV-020"] },
@@ -314,9 +314,10 @@ export const abnormalDevelopmentDevelopmentalDelay: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng127, S.ukGuidance, S.textbook],
   claims: [
     { id: "PDP-DEV-010", text: "Normal development across four domains and its dependence on brain maturation, senses and environment; causes of global, motor and speech delay; signs of cerebral palsy and Duchenne muscular dystrophy; regression as a sign of neurodegenerative or metabolic disease; sensitive periods; and the growing role of genetic testing in unexplained delay. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "PDP-DEV-001", text: "NICE NG127 (children under 16): refer urgently to paediatric services a child with dysmorphic features and developmental delay. Refer to a child development service, and consider physiotherapy or occupational therapy, a child not sitting unsupported by 8 months, not walking independently by 15 months (girls) or 18 months (boys), corrected for gestation, or showing hand preference before 1 year; in a boy, consider a creatine kinase to exclude Duchenne muscular dystrophy before specialist review. Refer motor regression to paediatric neurodevelopmental or neurology services and new-onset gait abnormality immediately to acute paediatrics. Consider speech and language referral for abnormal speech development over 2 years, and remember that speech and language delay or regression can be a sign of autism.", source: "nice-ng127", locator: "Recommendations 1.22.1, 1.25.1 to 1.25.5, 1.29.2, 1.29.3", review: "unreviewed" },
     { id: "PDP-DEV-020", text: "Assessment of developmental delay by domain with growth and examination; hearing and vision testing for speech or global delay; creatine kinase in boys not walking by 18 months; thyroid function, genetic and targeted metabolic tests and imaging when indicated; red flags including regression and hand preference before 12 months; referral to a child development service and therapies; treating reversible causes; genetic counselling; urgent neurology referral for regression; and safeguarding procedures when neglect is suspected. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

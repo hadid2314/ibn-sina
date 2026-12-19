@@ -177,7 +177,7 @@ export const huntingtonDisease: TopicPage = {
   management: {
     immediate: [
       { action: "Assess and manage suicide risk and depression at diagnosis and at each review", claims: ["GEN-HD-020"] },
-      { action: "Refer to a specialist Huntington disease or neurogenetics service and offer genetic counselling to the family", claims: ["GEN-HD-020"] },
+      { action: "Refer to a specialist Huntington disease or neurogenetics service and offer genetic counselling to the family", claims: ["GEN-HD-001", "GEN-HD-020"] },
     ],
     firstLine: [
       { action: "Multidisciplinary support: physiotherapy for balance, occupational therapy, speech and language therapy for speech and swallowing, dietitian for high energy needs, social care and carer support", claims: ["GEN-HD-020"] },
@@ -298,9 +298,10 @@ export const huntingtonDisease: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng127, S.ukGuidance, S.textbook],
   claims: [
     { id: "GEN-HD-010", text: "Autosomal dominant inheritance of an expanded CAG repeat in HTT on chromosome 4, relation of repeat length to onset, anticipation and paternal expansion, toxic gain of function of mutant huntingtin, selective loss of striatal medium spiny neurons with the indirect pathway first, basal ganglia circuitry explaining chorea and later rigidity, the cognitive and psychiatric features and raised suicide risk, caudate atrophy on imaging, the juvenile form, the usual course and cause of death, other causes of chorea, and somatic instability as a modifier. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "GEN-HD-001", text: "NICE NG127: refer adults with involuntary movements of the face, neck, limbs or trunk that cannot be temporarily suppressed by concentration for neurological assessment.", source: "nice-ng127", locator: "Recommendation 1.14.5", review: "unreviewed" },
     { id: "GEN-HD-020", text: "Diagnostic genetic testing with counselling, the approximate repeat threshold for full penetrance, the counselling protocol for predictive testing and not testing children predictively, MRI and blood tests for other causes of chorea, assessment of suicide risk, specialist and multidisciplinary care, tetrabenazine or an antipsychotic for troublesome chorea, treatment of depression, absence of disease-modifying treatment, driving notification, advance care planning, reproductive options, and swallowing assessment and palliative care in advanced disease. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

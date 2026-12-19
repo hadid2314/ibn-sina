@@ -166,12 +166,12 @@ export const raisedIntracranialPressure: TopicPage = {
           student: "Detects impending herniation and gives a baseline. Papilloedema may be absent in acute rises.",
         },
         node: "disc",
-        claims: ["NEU-ICP-020"],
+        claims: ["NEU-ICP-001", "NEU-ICP-020"],
       },
       { test: "Capillary glucose, urea and electrolytes, full blood count, clotting, blood gas", shows: "Hypoglycaemia, hyponatraemia, coagulopathy, hypoxia and hypercapnia are all correctable contributors.", node: "volume", claims: ["NEU-ICP-020"] },
     ],
     confirmatory: [
-      { test: "Urgent CT head", shows: "Identifies the cause and the degree of mass effect, and guides neurosurgical decisions. Lumbar puncture is contraindicated until a mass lesion or obstructive hydrocephalus has been excluded.", node: "ct", claims: ["NEU-ICP-020"] },
+      { test: "Urgent CT head", shows: "Identifies the cause and the degree of mass effect, and guides neurosurgical decisions. Lumbar puncture is contraindicated until a mass lesion or obstructive hydrocephalus has been excluded.", node: "ct", claims: ["NEU-ICP-001", "NEU-ICP-020"] },
     ],
     definitive: [
       { test: "MRI with contrast and venography as indicated", shows: "Characterises tumours and abscesses and detects venous sinus thrombosis.", node: "volume", claims: ["NEU-ICP-020"] },
@@ -303,9 +303,10 @@ export const raisedIntracranialPressure: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng127, S.ukGuidance, S.textbook],
   claims: [
     { id: "NEU-ICP-010", text: "The Monro-Kellie doctrine and pressure-volume curve, causes of raised ICP and types of cerebral oedema, cerebral perfusion pressure and autoregulation, the effect of carbon dioxide on cerebral blood volume, the mechanism of papilloedema, sixth nerve palsy and Cushing's response, herniation syndromes and normal ICP values. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "NEU-ICP-001", text: "NICE NG127 (children): where head circumference crosses 2 or more centile lines, refer for paediatric assessment and cranial imaging, and refer immediately if there are signs of raised intracranial pressure (tense fontanelle, sixth nerve palsy, failure of upward gaze, vomiting, ataxia, headache). Refer immediately a child with new-onset squint and ataxia, vomiting or headache, and urgently a child with paralytic squint even without other signs of raised pressure.", source: "nice-ng127", locator: "Recommendations 1.22.3, 1.30.2, 1.30.3", review: "unreviewed" },
     { id: "NEU-ICP-020", text: "Serial neurological assessment; correctable metabolic contributors; urgent CT head and the contraindication to lumbar puncture; airway protection at GCS 8 or less with normal oxygen and carbon dioxide levels; head-up positioning; blood pressure support and avoidance of hypotonic fluids; osmotic therapy; dexamethasone for tumour or abscess oedema only; neurosurgical treatment of the cause; ICP monitoring, treatment thresholds and decompressive craniectomy. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

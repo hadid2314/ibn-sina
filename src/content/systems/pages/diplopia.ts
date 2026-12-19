@@ -201,7 +201,7 @@ export const diplopia: TopicPage = {
   management: {
     immediate: [
       { action: "Painful or pupil-involving third nerve palsy: same-day vascular imaging and urgent neurosurgical referral", claims: ["EYP-DIP-020"] },
-      { action: "Suspected myasthenia with bulbar or breathing symptoms: measure forced vital capacity and involve neurology and critical care early", claims: ["EYP-DIP-020"] },
+      { action: "Suspected myasthenia with bulbar or breathing symptoms: measure forced vital capacity and involve neurology and critical care early", claims: ["EYP-DIP-001", "EYP-DIP-020"] },
       { action: "Suspected giant cell arteritis: start high-dose corticosteroid without waiting for biopsy and refer the same day", claims: ["EYP-DIP-020"] },
     ],
     firstLine: [
@@ -213,7 +213,7 @@ export const diplopia: TopicPage = {
       { action: "Monocular diplopia: refraction and treatment of the optical cause (for example cataract surgery)", claims: ["EYP-DIP-020"] },
     ],
     escalation: [
-      { action: "Emergency referral for new diplopia with headache, papilloedema, other neurological signs, a dilated pupil or bulbar weakness; urgent ophthalmology or orthoptics for the rest", claims: ["EYP-DIP-020"] },
+      { action: "Emergency referral for new diplopia with headache, papilloedema, other neurological signs, a dilated pupil or bulbar weakness; urgent ophthalmology or orthoptics for the rest", claims: ["EYP-DIP-001", "EYP-DIP-020"] },
     ],
   },
   reasoning: [
@@ -323,9 +323,10 @@ export const diplopia: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng127, S.ukGuidance, S.textbook],
   claims: [
     { id: "EYP-DIP-010", text: "Binocular single vision and extraocular muscle innervation; monocular optical diplopia; microvascular versus compressive cranial nerve palsy and the superficial pupillomotor fibres of the third nerve; patterns of third, fourth and sixth nerve palsy; myasthenia gravis and fatigable weakness; restrictive orbital disease; internuclear ophthalmoplegia; dangerous complications; why ocular muscles show myasthenia early. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "EYP-DIP-001", text: "NICE NG127 (children): refer immediately a child with new-onset squint and loss of the red reflex (ophthalmology) or with ataxia, vomiting or headache (acute paediatrics); refer urgently a paralytic squint for neurological assessment even without other signs of raised intracranial pressure; refer non-paralytic squint to ophthalmology. Adults with progressive bulbar or limb weakness: neuromuscular referral, immediately if breathless at rest or lying flat.", source: "nice-ng127", locator: "Recommendations 1.30.1 to 1.30.4, 1.7.5, 1.13.2", review: "unreviewed" },
     { id: "EYP-DIP-020", text: "Cover test, eye movement, pupil, fundal and neurological examination; glucose, blood pressure, ESR and CRP; thyroid function and acetylcholine receptor antibodies; same-day CT or MR angiography for painful or pupil-involving third nerve palsy; MRI brain and orbits; orthoptic and neurophysiological assessment; forced vital capacity and early neurology and critical care input for bulbar myasthenia; high-dose corticosteroid without waiting for biopsy in suspected giant cell arteritis; observation with risk factor control for isolated microvascular palsy; patching or prisms; no driving while diplopic; treatment of the cause; referral urgency. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

@@ -182,12 +182,12 @@ export const myastheniaGravis: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Suspected crisis: admit, serial FVC, nil by mouth if swallow unsafe, early critical care and anaesthetic review; treat the trigger and stop provoking drugs", claims: ["PNS-MG-020"] },
+      { action: "Suspected crisis: admit, serial FVC, nil by mouth if swallow unsafe, early critical care and anaesthetic review; treat the trigger and stop provoking drugs", claims: ["PNS-MG-001", "PNS-MG-020"] },
       { action: "Intravenous immunoglobulin or plasma exchange for crisis or severe worsening", claims: ["PNS-MG-020"] },
     ],
     firstLine: [
       { action: "Pyridostigmine (an acetylcholinesterase inhibitor) for symptom relief; antimuscarinic side effects such as cramps and diarrhoea are common", claims: ["PNS-MG-020"] },
-      { action: "Refer to neurology; review all medicines for those that worsen MG", claims: ["PNS-MG-020"] },
+      { action: "Refer to neurology; review all medicines for those that worsen MG", claims: ["PNS-MG-001", "PNS-MG-020"] },
     ],
     definitive: [
       { action: "Prednisolone, introduced cautiously because weakness can transiently worsen, with bone protection; add a steroid-sparing agent such as azathioprine", claims: ["PNS-MG-020"] },
@@ -304,9 +304,10 @@ export const myastheniaGravis: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng127, S.ukGuidance, S.textbook],
   claims: [
     { id: "PNS-MG-010", text: "Neuromuscular junction physiology and the safety factor; AChR and MuSK antibody mechanisms; thymic associations; fatigable ocular, bulbar and proximal weakness with normal reflexes and sensation; neurophysiology findings; myasthenic crisis and its triggers; drugs that worsen myasthenia; features of Lambert-Eaton syndrome; hypotheses for ocular muscle susceptibility. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "PNS-MG-001", text: "NICE NG127: for adults with slowly progressive limb or neck weakness, or progressive slurred speech, refer for neuromuscular assessment; refer urgently if there is any swallowing impairment and immediately if there is breathlessness at rest or when lying flat.", source: "nice-ng127", locator: "Recommendations 1.7.5, 1.13.2", review: "unreviewed" },
     { id: "PNS-MG-020", text: "Investigation with AChR then MuSK antibodies, neurophysiology and thymic imaging; FVC monitoring in bulbar or respiratory weakness; pyridostigmine first, then prednisolone with a steroid-sparing agent; thymectomy for thymoma and selected generalised disease; intravenous immunoglobulin or plasma exchange and critical care for crisis; specialist biological therapy for refractory disease. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

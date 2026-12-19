@@ -188,18 +188,18 @@ export const speechAndLanguageProblems: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Sudden speech or language disturbance: treat as stroke; check glucose, urgent CT and stroke team; thrombolysis within 4.5 hours of last known well and thrombectomy if eligible", claims: ["NEP-SPL-020"] },
+      { action: "Sudden speech or language disturbance: treat as stroke; check glucose, urgent CT and stroke team; thrombolysis within 4.5 hours of last known well and thrombectomy if eligible", claims: ["NEP-SPL-001", "NEP-SPL-020"] },
       { action: "Keep nil by mouth until the swallow is screened when dysarthria or stroke is present", claims: ["NEP-SPL-020"] },
     ],
     firstLine: [
       { action: "Refer for speech and language therapy assessment and support for communication and swallowing", claims: ["NEP-SPL-020"] },
-      { action: "Child with delayed talking: hearing test, developmental review, and referral to speech and language therapy; community paediatrics if other domains are affected", claims: ["NEP-SPL-020"] },
+      { action: "Child with delayed talking: hearing test, developmental review, and referral to speech and language therapy; community paediatrics if other domains are affected", claims: ["NEP-SPL-001", "NEP-SPL-020"] },
     ],
     definitive: [
       { action: "Treat the cause: stroke care and secondary prevention, treatment of glue ear, management of neuromuscular or degenerative disease", claims: ["NEP-SPL-020"] },
     ],
     escalation: [
-      { action: "Regression of language in a child, progressive dysarthria with fasciculations, or progressive aphasia without stroke: specialist (paediatric or neurology) referral", claims: ["NEP-SPL-020"] },
+      { action: "Regression of language in a child, progressive dysarthria with fasciculations, or progressive aphasia without stroke: specialist (paediatric or neurology) referral", claims: ["NEP-SPL-001", "NEP-SPL-020"] },
       { action: "Persistent hoarseness, especially in a smoker: urgent ENT referral", claims: ["NEP-SPL-020"] },
     ],
   },
@@ -309,9 +309,10 @@ export const speechAndLanguageProblems: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng127, S.ukGuidance, S.textbook],
   claims: [
     { id: "NEP-SPL-010", text: "Language lateralisation, Broca and Wernicke areas and the arcuate fasciculus; aphasia types; dysarthria types (cerebellar, pseudobulbar, bulbar, extrapyramidal, myasthenic) and dysphonia; link between dysarthria and dysphagia; childhood language development milestones (first words around 12 months, two-word phrases around 2 years) and causes of delay including hearing loss and glue ear; primary progressive aphasia; recovery after stroke. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "NEP-SPL-001", text: "NICE NG127: refer adults with sudden-onset speech or language disturbance immediately for assessment for a vascular event on the local stroke pathway. For progressive slurred or disrupted speech, refer for neuromuscular assessment (urgently if swallowing is impaired, immediately if breathless at rest or lying flat). Consider referring persistent unexplained dysphonia for laryngeal dystonia assessment once ENT examination has excluded a structural cause or cancer; dysphonia can be an early sign of Parkinson's disease. In children, refer urgently new-onset slurred or disrupted speech not due to medicines, drugs or alcohol; consider speech and language referral for abnormal speech development over 2 years; speech and language delay or regression can be a sign of autism.", source: "nice-ng127", locator: "Recommendations 1.13.1 to 1.13.4, 1.29.1 to 1.29.3", review: "unreviewed" },
     { id: "NEP-SPL-020", text: "Bedside language and speech assessment; capillary glucose; sudden onset treated as stroke with urgent CT, thrombolysis within 4.5 hours of last known well and thrombectomy if eligible; swallow screen and nil by mouth until assessed; speech and language therapy referral; audiology and developmental review in children with delayed talking; specialist referral for regression or progressive disorders; urgent ENT referral for persistent hoarseness. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

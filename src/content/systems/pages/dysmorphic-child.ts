@@ -199,7 +199,7 @@ export const dysmorphicChild: TopicPage = {
       { action: "Share concerns with parents early, honestly and privately, using neutral descriptive language and without labelling before a diagnosis", claims: ["GEP-DYS-020"] },
     ],
     firstLine: [
-      { action: "Refer to clinical genetics for diagnosis and counselling; arrange the genetic test appropriate to the suspected cause", claims: ["GEP-DYS-020"] },
+      { action: "Refer to clinical genetics for diagnosis and counselling; arrange the genetic test appropriate to the suspected cause", claims: ["GEP-DYS-001", "GEP-DYS-020"] },
     ],
     definitive: [
       { action: "Once diagnosed, follow condition-specific surveillance (for example cardiac, thyroid, hearing and vision checks in trisomy 21) with multidisciplinary care and early developmental support", claims: ["GEP-DYS-020"] },
@@ -314,9 +314,10 @@ export const dysmorphicChild: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng127, S.ukGuidance, S.textbook],
   claims: [
     { id: "GEP-DYS-010", text: "Embryonic development of face, limbs and organs and neural crest contribution; features and mechanisms of trisomies 21, 18 and 13, Turner syndrome, 22q11.2 deletion, Williams syndrome, Noonan syndrome, achondroplasia, neurofibromatosis type 1, fetal alcohol and valproate spectrum disorders; minor anomalies as markers; associated hidden problems; facial analysis software and its limits. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "GEP-DYS-001", text: "NICE NG127: refer urgently to paediatric services children with dysmorphic features and developmental delay.", source: "nice-ng127", locator: "Recommendation 1.22.1", review: "unreviewed" },
     { id: "GEP-DYS-020", text: "History, pedigree, growth and systematic examination with consented photographs; echocardiogram, thyroid function, full blood count and calcium; rapid aneuploidy testing and karyotype; chromosomal microarray; exome or genome sequencing with parental testing through clinical genetics; treating urgent problems first; early sensitive communication with parents; condition-specific surveillance and multidisciplinary support; recurrence-risk counselling and cascade testing. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

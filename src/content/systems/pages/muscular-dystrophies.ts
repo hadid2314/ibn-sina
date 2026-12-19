@@ -166,7 +166,7 @@ export const muscularDystrophies: TopicPage = {
           student: "Grossly raised in Duchenne and Becker from infancy; a normal CK makes Duchenne very unlikely. Check it before investigating raised transaminases as liver disease.",
         },
         node: "ck",
-        claims: ["PNS-MD-020"],
+        claims: ["PNS-MD-001", "PNS-MD-020"],
       },
     ],
     confirmatory: [
@@ -184,7 +184,7 @@ export const muscularDystrophies: TopicPage = {
       { action: "Before any anaesthetic, alert the anaesthetist: suxamethonium and volatile agents risk hyperkalaemia and rhabdomyolysis", claims: ["PNS-MD-020"] },
     ],
     firstLine: [
-      { action: "Refer to a specialist neuromuscular multidisciplinary team; offer genetic counselling and carrier testing to the family", claims: ["PNS-MD-020"] },
+      { action: "Refer to a specialist neuromuscular multidisciplinary team; offer genetic counselling and carrier testing to the family", claims: ["PNS-MD-001", "PNS-MD-020"] },
       { action: "Duchenne: long-term corticosteroid (prednisolone or deflazacort) to slow loss of strength, with monitoring of growth, weight, bone health and behaviour", claims: ["PNS-MD-020"] },
       { action: "Physiotherapy, stretching, night splints, orthoses, mobility aids and educational support", claims: ["PNS-MD-020"] },
     ],
@@ -303,9 +303,10 @@ export const muscularDystrophies: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng127, S.ukGuidance, S.textbook],
   claims: [
     { id: "PNS-MD-010", text: "Function of dystrophin and the glycoprotein complex; X-linked inheritance, reading-frame rule and new mutation rate; contraction-induced membrane damage, necrosis and fibrofatty replacement; creatine kinase and transaminase release; clinical course of Duchenne and Becker dystrophy; cardiac, respiratory and skeletal complications; features and inheritance of myotonic dystrophy; principles of exon skipping and gene therapy. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "PNS-MD-001", text: "NICE NG127: for adults with slowly progressive limb or neck weakness, refer for assessment of neuromuscular disorders (urgently with swallowing impairment, immediately with breathlessness at rest or lying flat). In a boy with motor delay or regression, or limb weakness, consider a creatine kinase to exclude Duchenne muscular dystrophy before specialist review; refer children with progressive limb weakness urgently for neurological assessment.", source: "nice-ng127", locator: "Recommendations 1.7.5, 1.24.2, 1.24.4, 1.25.3, 1.25.5", review: "unreviewed" },
     { id: "PNS-MD-020", text: "Creatine kinase as the first test; genetic testing before biopsy; cardiac and respiratory surveillance; multidisciplinary neuromuscular care and genetic counselling; long-term corticosteroids in Duchenne with side-effect monitoring; physiotherapy and orthoses; ACE inhibitors and beta-blockers for cardiomyopathy; non-invasive ventilation, vaccination and assisted cough; scoliosis surgery and bone protection; anaesthetic precautions; access to mutation-specific treatments. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
