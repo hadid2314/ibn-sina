@@ -159,10 +159,10 @@ export const adrenalInsufficiency: TopicPage = {
         test: "Urea and electrolytes, glucose, and an early morning (about 9 am) serum cortisol",
         shows: {
           beginner: "Cortisol should be at its highest in the morning. A very low level suggests the glands are failing.",
-          student: "A very low morning cortisol makes the diagnosis likely and a clearly high one makes it unlikely; values between need dynamic testing. Laboratories set their own cut-offs.",
+          student: "NICE (8 am to 9 am, adults): below 150 nmol/L suggests adrenal insufficiency (refer, consider starting treatment); 150 to 300 nmol/L is uncertain (repeat, seek advice); above 300 nmol/L makes it very unlikely. Oral oestrogen and recent steroid injections distort the result.",
         },
         node: "bloods",
-        claims: ["EN-AI-020"],
+        claims: ["EN-AI-001"],
       },
     ],
     confirmatory: [
@@ -184,20 +184,20 @@ export const adrenalInsufficiency: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Suspected adrenal crisis: hydrocortisone 100 mg IV or IM immediately, without waiting for results", detail: "Take blood for cortisol and ACTH first only if this causes no delay. Continue hydrocortisone by infusion or regular injection until the patient is stable and eating.", claims: ["EN-AI-020"] },
-      { action: "Rapid intravenous 0.9% sodium chloride, correct hypoglycaemia, monitor potassium and treat the precipitating illness", claims: ["EN-AI-020"] },
+      { action: "Suspected adrenal crisis: hydrocortisone 100 mg IV or IM immediately, without waiting for results", detail: "Take blood for cortisol and ACTH first only if this causes no delay. Continue hydrocortisone by infusion or regular injection until the patient is stable and eating.", claims: ["EN-AI-001"] },
+      { action: "1 litre of 0.9% sodium chloride intravenously over 30 minutes, then further fluid guided by haemodynamics, correct hypoglycaemia, monitor potassium and treat the precipitating illness", claims: ["EN-AI-001"] },
     ],
     firstLine: [
-      { action: "Lifelong glucocorticoid replacement, usually hydrocortisone in two or three divided doses with the largest on waking", claims: ["EN-AI-020"] },
-      { action: "Primary disease: add fludrocortisone, adjusted by postural blood pressure, electrolytes and renin", claims: ["EN-AI-020"] },
+      { action: "Lifelong glucocorticoid replacement, usually hydrocortisone 15 to 25 mg a day in 2 to 4 divided doses (prednisolone 3 to 5 mg once daily as an alternative)", claims: ["EN-AI-001"] },
+      { action: "Primary disease: add fludrocortisone, adjusted by postural blood pressure, electrolytes and renin", claims: ["EN-AI-001"] },
     ],
     definitive: [
-      { action: "Education on sick day rules: double the glucocorticoid dose during febrile illness; use the intramuscular hydrocortisone kit and call for help if vomiting or unable to take tablets", claims: ["EN-AI-020"] },
-      { action: "Steroid emergency card and medical alert identification; additional steroid cover for surgery, labour and invasive procedures", claims: ["EN-AI-020"] },
+      { action: "Education on sick day rules: during significant illness take at least 40 mg hydrocortisone a day in 2 to 4 doses (or at least 10 mg prednisolone); repeat a dose at double strength if vomited within 30 minutes, and use the intramuscular hydrocortisone kit and attend hospital if vomiting recurs; 2 or 3 emergency kits", claims: ["EN-AI-001"] },
+      { action: "Steroid emergency card and medical alert identification; additional steroid cover for surgery, labour and invasive procedures", claims: ["EN-AI-001"] },
     ],
     escalation: [
-      { action: "Refer to endocrinology; screen periodically for associated autoimmune disease in Addison disease", claims: ["EN-AI-020"] },
-      { action: "People on long-term glucocorticoids: taper, do not stop abruptly, and treat as at risk of crisis during illness", claims: ["EN-AI-020"] },
+      { action: "Refer to endocrinology; screen periodically for associated autoimmune disease in Addison disease", claims: ["EN-AI-001", "EN-AI-020"] },
+      { action: "People on long-term glucocorticoids: taper, do not stop abruptly, and treat as at risk of crisis during illness", claims: ["EN-AI-001"] },
     ],
   },
   reasoning: [
@@ -306,9 +306,10 @@ export const adrenalInsufficiency: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng243, S.ukGuidance, S.textbook],
   claims: [
     { id: "EN-AI-010", text: "Hypothalamic-pituitary-adrenal axis and renin control of aldosterone; causes of primary, secondary and tertiary adrenal insufficiency; mechanisms of pigmentation, hyponatraemia, hyperkalaemia, hypotension and hypoglycaemia; clinical features; precipitants and features of adrenal crisis; autoimmune associations; limits of conventional replacement. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "EN-AI-020", text: "Morning cortisol and short Synacthen test; ACTH, renin, adrenal antibodies and imaging to find level and cause; immediate hydrocortisone 100 mg IV or IM and 0.9% sodium chloride in adrenal crisis without waiting for results; hydrocortisone replacement with fludrocortisone in primary disease; sick day rules, emergency injection kit, steroid emergency card and peri-procedure cover; tapering of long-term glucocorticoids. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "EN-AI-001", text: "NICE NG243: 8 am to 9 am serum cortisol for suspected adrenal insufficiency (adults: below 150 nmol/L likely, 150 to 300 uncertain, above 300 very unlikely); wait 4 weeks after steroid injections and stop oral oestrogen for 6 weeks before testing. Replacement: hydrocortisone 15 to 25 mg daily in divided doses, prednisolone 3 to 5 mg as an alternative, fludrocortisone from 50 micrograms adjusted to electrolytes, renin and postural symptoms in primary disease. Steroid Emergency Card; 2 or 3 intramuscular hydrocortisone emergency kits with training. Sick-day dosing: at least 40 mg hydrocortisone or 10 mg prednisolone daily; admit and give 100 mg IM or IV hydrocortisone if oral steroids cannot be absorbed; peri-procedure cover. Adrenal crisis: hydrocortisone IV or IM immediately (no risk of overdose), ambulance to hospital, 1 L 0.9% sodium chloride over 30 minutes, frequent monitoring of blood pressure, electrolytes and glucose, hydrocortisone continued by infusion or 4 times daily injections until stable, treat the cause and involve endocrinology. Withdraw long-term glucocorticoids by tapering.", source: "nice-ng243", locator: "Recommendations 1.1.3, 1.1.4, 1.2.8 to 1.2.12, 1.3.2, 1.3.7, 1.3.10, 1.4.1, 1.4.2, 1.4.5 to 1.4.8, 1.6.1, 1.7.1 to 1.7.9, 1.9.7; tables 1 and 2", review: "unreviewed" },
+    { id: "EN-AI-020", text: "Short Synacthen test, ACTH, renin, adrenal antibodies, adrenal CT and pituitary imaging to find the level and cause; screening for associated autoimmune disease. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

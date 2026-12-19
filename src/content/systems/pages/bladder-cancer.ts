@@ -168,11 +168,11 @@ export const bladderCancer: TopicPage = {
     ],
     confirmatory: [
       { test: "Flexible cystoscopy", shows: "Direct view of the bladder under local anaesthetic; the key diagnostic test.", node: "cystoscopy", claims: ["KID-BLC-020"] },
-      { test: "Upper tract imaging: CT urogram or renal ultrasound", shows: "Renal and ureteric tumours, stones and hydronephrosis as other sources of bleeding.", node: "obstruction", claims: ["KID-BLC-020"] },
+      { test: "Upper tract imaging: CT urogram or renal ultrasound", shows: "Renal and ureteric tumours, stones and hydronephrosis as other sources of bleeding.", node: "obstruction", claims: ["KID-BLC-001"] },
     ],
     definitive: [
-      { test: "TURBT with histology", shows: "Grade and depth of invasion; detrusor muscle must be in the specimen to stage reliably.", node: "invasion", claims: ["KID-BLC-020"] },
-      { test: "Staging CT or MRI for muscle-invasive or high-risk disease", shows: "Local extent, nodes and distant spread.", node: "spread", claims: ["KID-BLC-020"] },
+      { test: "TURBT with histology", shows: "Grade and depth of invasion; detrusor muscle must be in the specimen to stage reliably.", node: "invasion", claims: ["KID-BLC-001"] },
+      { test: "Staging CT or MRI for muscle-invasive or high-risk disease", shows: "Local extent, nodes and distant spread.", node: "spread", claims: ["KID-BLC-001"] },
     ],
   },
   management: {
@@ -180,12 +180,12 @@ export const bladderCancer: TopicPage = {
       { action: "Heavy bleeding with clot retention: resuscitate, insert a three-way catheter and start bladder washout and irrigation", claims: ["KID-BLC-020"] },
     ],
     firstLine: [
-      { action: "TURBT, with a single dose of intravesical chemotherapy (mitomycin C) at the time of resection", claims: ["KID-BLC-020"] },
+      { action: "TURBT, with a single dose of intravesical chemotherapy (mitomycin C) at the time of resection", claims: ["KID-BLC-001"] },
       { action: "Help to stop smoking", claims: ["KID-BLC-020"] },
     ],
     definitive: [
-      { action: "Non-muscle-invasive disease: treatment set by risk group, with a course of intravesical chemotherapy for intermediate risk and intravesical BCG for high risk, followed by cystoscopic surveillance", claims: ["KID-BLC-020"] },
-      { action: "Muscle-invasive disease: radical cystectomy with urinary diversion (ileal conduit or bladder reconstruction) or radical radiotherapy with a radiosensitiser, usually with cisplatin-based chemotherapy beforehand", claims: ["KID-BLC-020"] },
+      { action: "Non-muscle-invasive disease: treatment set by risk group, with a course of intravesical chemotherapy for intermediate risk and intravesical BCG for high risk, followed by cystoscopic surveillance", claims: ["KID-BLC-001"] },
+      { action: "Muscle-invasive disease: radical cystectomy with urinary diversion (ileal conduit or bladder reconstruction) or radical radiotherapy with a radiosensitiser, usually with cisplatin-based chemotherapy beforehand", claims: ["KID-BLC-001"] },
     ],
     escalation: [
       { action: "Locally advanced or metastatic disease: systemic chemotherapy or immunotherapy through the specialist multidisciplinary team, relief of ureteric obstruction where appropriate, palliative radiotherapy for bleeding or pain, and palliative care", claims: ["KID-BLC-020"] },
@@ -297,9 +297,10 @@ export const bladderCancer: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng2, S.ukGuidance, S.textbook],
   claims: [
     { id: "KID-BLC-010", text: "Risk factors and histological types of bladder cancer, urinary carcinogen exposure and field change, papillary tumours and carcinoma in situ, painless haematuria and irritative symptoms, staging by depth of invasion, complications (ureteric obstruction, metastasis, recurrence), schistosomiasis and squamous carcinoma, and the immunological action of intravesical BCG. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "KID-BLC-020", text: "Urgent suspected cancer referral criteria for haematuria (age 45 and over with unexplained visible haematuria; age 60 and over with non-visible haematuria plus dysuria or raised white cell count); flexible cystoscopy and upper tract imaging; TURBT with single-dose intravesical mitomycin C; risk-based intravesical chemotherapy or BCG and cystoscopic surveillance; radical cystectomy or radiotherapy with chemotherapy for muscle-invasive disease; systemic and palliative treatment for advanced disease; management of clot retention. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "KID-BLC-001", text: "NICE NG2: cystoscopy is not replaced by urinary biomarkers; white-light TURBT with photodynamic diagnosis, narrow-band imaging, cytology or a biomarker, obtaining detrusor muscle; single dose of intravesical mitomycin C with the first TURBT; CT or MRI staging for muscle-invasive or high-risk disease being considered for radical treatment; consider CT urography for upper tract involvement. Intermediate risk: at least 6 doses of intravesical mitomycin C. High risk: repeat TURBT within 6 weeks, then a choice of induction and maintenance intravesical BCG or radical cystectomy. Cystoscopic follow-up by risk (low risk at 3 and 12 months only). Muscle-invasive urothelial cancer: neoadjuvant cisplatin-based chemotherapy, then a choice of radical cystectomy (stoma or continent diversion) or radiotherapy with a radiosensitiser.", source: "nice-ng2", locator: "Recommendations 1.2.1 to 1.2.10, 1.3.3, 1.3.5, 1.3.6, 1.3.8, 1.4.3, 1.4.7, 1.4.9, 1.5.2, 1.5.5, 1.5.8", review: "unreviewed" },
+    { id: "KID-BLC-020", text: "Urgent suspected cancer referral criteria for haematuria (see NG12); initial urine and blood tests; flexible cystoscopy in the haematuria clinic; clot retention management; smoking cessation; advanced disease. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

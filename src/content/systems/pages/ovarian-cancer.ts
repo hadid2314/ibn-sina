@@ -164,17 +164,17 @@ export const ovarianCancer: TopicPage = {
           student: "Measure in primary care for persistent or frequent suggestive symptoms, especially over 50. A result of 35 IU/mL or more leads to ultrasound; a normal result with persisting symptoms needs reassessment.",
         },
         node: "ca125",
-        claims: ["GYN-OVCA-020"],
+        claims: ["GYN-OVCA-001", "GYN-OVCA-020"],
       },
-      { test: "Ultrasound of abdomen and pelvis", shows: "Characterises the mass (multilocular, solid areas, bilateral), ascites and metastases, giving the ultrasound score for the RMI.", node: "ca125", claims: ["GYN-OVCA-020"] },
+      { test: "Ultrasound of abdomen and pelvis", shows: "Characterises the mass (multilocular, solid areas, bilateral), ascites and metastases, giving the ultrasound score for the RMI.", node: "ca125", claims: ["GYN-OVCA-001"] },
     ],
     confirmatory: [
-      { test: "Risk of malignancy index", shows: "Ultrasound score multiplied by menopausal status and CA125; 250 or more is referred to the specialist gynaecological cancer team.", node: "ca125", claims: ["GYN-OVCA-020"] },
-      { test: "CT of chest, abdomen and pelvis", shows: "Extent of peritoneal, nodal and distant disease, to stage and to plan surgery.", node: "seeding", claims: ["GYN-OVCA-020"] },
-      { test: "Alpha-fetoprotein, beta-hCG and LDH in women under 40", shows: "Markers of germ cell tumours.", node: "transform", claims: ["GYN-OVCA-020"] },
+      { test: "Risk of malignancy index", shows: "Ultrasound score multiplied by menopausal status and CA125; 250 or more is referred to the specialist gynaecological cancer team.", node: "ca125", claims: ["GYN-OVCA-001"] },
+      { test: "CT of chest, abdomen and pelvis", shows: "Extent of peritoneal, nodal and distant disease, to stage and to plan surgery.", node: "seeding", claims: ["GYN-OVCA-001"] },
+      { test: "Alpha-fetoprotein, beta-hCG and LDH in women under 40", shows: "Markers of germ cell tumours.", node: "transform", claims: ["GYN-OVCA-001"] },
     ],
     definitive: [
-      { test: "Histology from surgery or image-guided biopsy; cytology of ascitic or pleural fluid", shows: "Tissue diagnosis and type are required before chemotherapy; staging is surgical and pathological.", node: "transform", claims: ["GYN-OVCA-020"] },
+      { test: "Histology from surgery or image-guided biopsy; cytology of ascitic or pleural fluid", shows: "Tissue diagnosis and type are required before chemotherapy; staging is surgical and pathological.", node: "transform", claims: ["GYN-OVCA-001"] },
       { test: "Germline and tumour BRCA testing", shows: "Guides maintenance treatment and identifies relatives at risk.", node: "risk", claims: ["GYN-OVCA-020"] },
     ],
   },
@@ -184,12 +184,12 @@ export const ovarianCancer: TopicPage = {
       { action: "Relieve symptoms: drain tense ascites or a pleural effusion, treat pain and nausea, and assess thromboembolic risk", claims: ["GYN-OVCA-020"] },
     ],
     firstLine: [
-      { action: "Specialist multidisciplinary team plans treatment by stage, fitness and histology", claims: ["GYN-OVCA-020"] },
-      { action: "Staging and cytoreductive surgery: hysterectomy, bilateral salpingo-oophorectomy, omentectomy and removal of all visible disease", claims: ["GYN-OVCA-020"] },
-      { action: "Platinum-based chemotherapy (carboplatin, usually with paclitaxel) after surgery, or before it when primary surgery cannot clear the disease", claims: ["GYN-OVCA-020"] },
+      { action: "Specialist multidisciplinary team plans treatment by stage, fitness and histology", claims: ["GYN-OVCA-001", "GYN-OVCA-020"] },
+      { action: "Staging and cytoreductive surgery: hysterectomy, bilateral salpingo-oophorectomy, omentectomy and removal of all visible disease", claims: ["GYN-OVCA-001"] },
+      { action: "Platinum-based chemotherapy (carboplatin, usually with paclitaxel) after surgery, or before it when primary surgery cannot clear the disease", claims: ["GYN-OVCA-001"] },
     ],
     definitive: [
-      { action: "Maintenance treatment in advanced disease that responds to platinum, for example a PARP inhibitor, guided by BRCA and homologous recombination status", claims: ["GYN-OVCA-020"] },
+      { action: "Maintenance treatment in advanced disease that responds to platinum, for example a PARP inhibitor, guided by BRCA and homologous recombination status", claims: ["GYN-OVCA-001", "GYN-OVCA-020"] },
       { action: "Fertility-sparing surgery may be possible for early-stage disease and germ cell tumours in young women", claims: ["GYN-OVCA-020"] },
     ],
     escalation: [
@@ -304,9 +304,10 @@ export const ovarianCancer: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cg122, S.ukGuidance, S.textbook],
   claims: [
     { id: "GYN-OVCA-010", text: "Histological types and their origins, risk and protective factors, transcoelomic spread, mechanisms of ascites and symptoms, sources of CA125 and its non-specificity, complications including bowel obstruction, effusion and thromboembolism, FIGO staging in outline, and why population screening has not reduced mortality. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "GYN-OVCA-020", text: "Symptom-triggered CA125 in primary care with ultrasound at 35 IU/mL or more; direct urgent referral for ascites or a mass; risk of malignancy index with referral to the specialist team at 250 or more; germ cell markers under 40; CT staging and tissue diagnosis; cytoreductive surgery with platinum-based chemotherapy; PARP inhibitor maintenance; BRCA testing and risk-reducing surgery; management of relapse and obstruction. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "GYN-OVCA-001", text: "NICE CG122: CA125 in secondary care if not already done, with AFP and beta-hCG under 40; ultrasound of abdomen and pelvis first; risk of malignancy index I with referral to the specialist team at 250 or more; CT abdomen and pelvis (thorax if indicated) if ovarian cancer is suggested; no routine MRI; tissue diagnosis (image-guided biopsy histology preferred) before chemotherapy except in exceptional cases. Apparent stage 1: retroperitoneal node assessment but not systematic lymphadenectomy; no adjuvant chemotherapy for optimally staged low-risk stage 1, 6 cycles of carboplatin for high-risk stage 1. Surgery aims for complete resection of macroscopic disease; first-line paclitaxel with platinum or platinum alone; PARP inhibitor maintenance (niraparib, olaparib, rucaparib) after response in advanced high-grade disease per technology appraisals.", source: "nice-cg122", locator: "Recommendations 1.2.1.1, 1.2.1.2, 1.2.2.1, 1.2.3.1 to 1.2.3.3, 1.2.4.1 to 1.2.4.3, 1.4.1.1, 1.4.1.2, 1.4.2.1, 1.4.2.2, 1.5.1.1, 1.5.3.1, 1.5.4.1 to 1.5.4.4", review: "unreviewed" },
+    { id: "GYN-OVCA-020", text: "Primary care CA125 and ultrasound pathway and urgent referral criteria (see NG12); symptom relief; BRCA testing; fertility-sparing surgery; relapse; bowel obstruction; risk-reducing surgery. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
