@@ -155,11 +155,11 @@ export const lowerBackPainAndSciatica: TopicPage = {
           student: "Triage into non-specific, radicular or serious pathology; risk stratification (for example STarT Back) for non-specific pain.",
         },
         node: "redflag",
-        claims: ["MSK-LBP-020"],
+        claims: ["MSK-LBP-001"],
       },
     ],
     confirmatory: [
-      { test: "No routine imaging for non-specific low back pain", shows: "Imaging is kept for suspected serious pathology or when the result will change management, such as before surgery.", node: "tests", claims: ["MSK-LBP-020"] },
+      { test: "No routine imaging for non-specific low back pain", shows: "Imaging is kept for suspected serious pathology or when the result will change management, such as before surgery.", node: "tests", claims: ["MSK-LBP-001"] },
       { test: "Bloods (FBC, CRP, ESR, myeloma screen, bone profile, PSA where relevant) if red flags", shows: "Infection, malignancy or metabolic bone disease.", node: "tests", claims: ["MSK-LBP-020"] },
     ],
     definitive: [
@@ -171,15 +171,15 @@ export const lowerBackPainAndSciatica: TopicPage = {
       { action: "Red flags: emergency or urgent pathway according to cause (cauda equina, cord compression, infection, fracture, malignancy)", claims: ["MSK-LBP-020"] },
     ],
     firstLine: [
-      { action: "Reassurance and self-management: stay active, avoid bed rest, return to work early; NSAID at the lowest effective dose for the shortest time if suitable, with gastric protection where needed", claims: ["MSK-LBP-020"] },
-      { action: "Do not use paracetamol alone, and avoid routine opioids for chronic low back pain; weak opioid with or without paracetamol only short term for acute pain if an NSAID is unsuitable", claims: ["MSK-LBP-020"] },
+      { action: "Reassurance and self-management: stay active, avoid bed rest, return to work early; NSAID at the lowest effective dose for the shortest time if suitable, with gastric protection where needed", claims: ["MSK-LBP-001"] },
+      { action: "Do not use paracetamol alone, and avoid routine opioids for chronic low back pain; weak opioid with or without paracetamol only short term for acute pain if an NSAID is unsuitable", claims: ["MSK-LBP-001"] },
     ],
     definitive: [
-      { action: "Group exercise programme; manual therapy only alongside exercise; psychological approaches (cognitive behavioural) for higher-risk or persistent pain; combined physical and psychological programme where needed", claims: ["MSK-LBP-020"] },
-      { action: "Sciatica: as above, with a trial of a neuropathic pain medicine if appropriate and specialist referral if persistent", claims: ["MSK-LBP-020"] },
+      { action: "Group exercise programme; manual therapy only alongside exercise; more intensive support for people at higher risk of a poor outcome; promote return to work. No belts, corsets, orthotics, traction, acupuncture, ultrasound or TENS", claims: ["MSK-LBP-001"] },
+      { action: "Sciatica: as above; do not offer gabapentinoids, other antiepileptics, oral corticosteroids or benzodiazepines, and no opioids for chronic sciatica; specialist referral if persistent", claims: ["MSK-LBP-001"] },
     ],
     escalation: [
-      { action: "Persistent disabling sciatica with concordant imaging: epidural injection or spinal decompression; radiofrequency denervation in selected facet pain", claims: ["MSK-LBP-020"] },
+      { action: "Acute severe sciatica: consider epidural local anaesthetic and steroid. Persistent sciatica with concordant imaging after failed non-surgical care: consider spinal decompression. Chronic back pain from facet joints: radiofrequency denervation after a positive medial branch block. No spinal injections for back pain, no fusion outside trials", claims: ["MSK-LBP-001"] },
     ],
   },
   reasoning: [
@@ -288,9 +288,10 @@ export const lowerBackPainAndSciatica: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng59, S.ukGuidance, S.textbook],
   claims: [
     { id: "MSK-LBP-010", text: "Lumbar anatomy and pain sources; non-specific, radicular and serious categories; referred versus radicular pain; red flags for cauda equina, fracture, malignancy, infection and inflammatory disease; inflammatory back pain features; yellow flags and the biopsychosocial model of persistence. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "MSK-LBP-020", text: "Red flag screening and risk stratification; no routine imaging for non-specific low back pain; targeted bloods and MRI for red flags; stay active and return to work; NSAID if suitable; no paracetamol alone and no routine opioids for chronic pain; exercise, manual therapy only with exercise, and psychological approaches; neuropathic medicines and specialist referral for sciatica; epidural injection, decompression or radiofrequency denervation in selected cases. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "MSK-LBP-001", text: "NG59 (over 16s): exclude specific causes and think again about alternative diagnoses; consider risk stratification such as STarT Back; no routine imaging outside specialist care, and imaging in specialist care only if it would change management. Self-management advice and keep active; consider group exercise; manual therapy only with exercise; no belts, orthotics, traction, acupuncture, ultrasound, TENS or interferential. Consider oral NSAID at lowest dose for shortest time; weak opioid only for acute pain if NSAID unsuitable; no paracetamol alone; no opioids for chronic low back pain; no SSRIs, SNRIs, tricyclics, gabapentinoids or antiepileptics. Sciatica: no gabapentinoids, other antiepileptics, oral corticosteroids or benzodiazepines; no opioids for chronic sciatica. No spinal injections for low back pain; consider epidural local anaesthetic and steroid for acute severe sciatica; consider decompression if non-surgical care fails with concordant imaging; radiofrequency denervation after a positive medial branch block; no fusion outside trials, no disc replacement.", source: "nice-ng59", locator: "Recommendations 1.1.1 to 1.1.6, 1.2.1 to 1.2.12, 1.2.16 to 1.2.30, 1.3.1 to 1.3.10", review: "unreviewed" },
+    { id: "MSK-LBP-020", text: "Red flag list and blood tests; MRI urgency for cauda equina, cord compression and infection (NG234, cauda equina pathways); bed rest advice. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

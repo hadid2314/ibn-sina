@@ -147,7 +147,7 @@ export const peripheralVascularDisease: TopicPage = {
       { text: "Pale or mottled limb with sensory loss or weakness", node: "acute" },
     ],
     labs: [
-      { text: "ABPI below 0.9", node: "abpi", claims: ["CV-PAD-020"] },
+      { text: "ABPI below 0.9", node: "abpi", claims: ["CV-PAD-001","CV-PAD-020"] },
       { text: "Raised glucose or HbA1c, raised lipids, impaired renal function", node: "risk" },
       { text: "Irregular pulse or atrial fibrillation on ECG in embolic acute ischaemia", node: "acute" },
     ],
@@ -158,36 +158,36 @@ export const peripheralVascularDisease: TopicPage = {
         test: "History, pulses in both legs and ABPI with a hand-held Doppler",
         shows: {
           beginner: "The story and missing pulses suggest the problem. Comparing ankle and arm pressures confirms it.",
-          student: "ABPI below 0.9 supports PAD. A normal resting value does not exclude it, and calcified arteries give falsely high readings.",
+          student: "ABPI below 0.9 supports PAD. A normal resting value does not exclude it, and calcified arteries give falsely high readings; in diabetes a normal or raised ABPI does not exclude PAD.",
         },
         node: "abpi",
-        claims: ["CV-PAD-020"],
+        claims: ["CV-PAD-001"],
       },
       { test: "Blood pressure, FBC, renal function, lipids, HbA1c, ECG", shows: "Modifiable cardiovascular risk, anaemia that worsens ischaemia, and atrial fibrillation.", node: "risk", claims: ["CV-PAD-020"] },
     ],
     confirmatory: [
-      { test: "Duplex ultrasound of the leg arteries", shows: "Site and severity of stenosis or occlusion; the usual first imaging when revascularisation is being considered.", node: "plaque", claims: ["CV-PAD-020"] },
+      { test: "Duplex ultrasound of the leg arteries", shows: "Site and severity of stenosis or occlusion; the usual first imaging when revascularisation is being considered.", node: "plaque", claims: ["CV-PAD-001"] },
     ],
     definitive: [
-      { test: "CT or MR angiography; catheter angiography at the time of intervention", shows: "The anatomy needed to plan angioplasty or bypass. Contrast and renal function need thought.", node: "plaque", claims: ["CV-PAD-020"] },
+      { test: "Contrast MR angiography (CT angiography if MRA is unsuitable); catheter angiography at the time of intervention", shows: "The anatomy needed to plan angioplasty or bypass. Contrast and renal function need thought.", node: "plaque", claims: ["CV-PAD-001"] },
     ],
   },
   management: {
     immediate: [
       { action: "Acute limb ischaemia: urgent vascular surgical review, analgesia, oxygen if hypoxic, intravenous heparin and keep nil by mouth", detail: "Revascularisation is by embolectomy, thrombolysis, angioplasty or bypass depending on cause and viability.", claims: ["CV-PAD-020"] },
-      { action: "Rest pain, ulceration or gangrene: urgent referral to the vascular team, with pain relief and foot protection", claims: ["CV-PAD-020"] },
+      { action: "Rest pain, ulceration or gangrene: urgent referral to the vascular team, with pain relief and foot protection", claims: ["CV-PAD-001"] },
     ],
     firstLine: [
       { action: "Stop smoking, with support and pharmacotherapy", claims: ["CV-PAD-020"] },
-      { action: "Supervised exercise programme for claudication: walking to near-maximal pain, resting, then repeating", claims: ["CV-PAD-020"] },
-      { action: "Secondary prevention: an antiplatelet (clopidogrel is the usual choice), a high-intensity statin, and control of blood pressure and diabetes", claims: ["CV-PAD-020"] },
+      { action: "Supervised exercise programme for claudication: offered to everyone with claudication, for example 2 hours a week for 3 months, walking to maximal pain", claims: ["CV-PAD-001"] },
+      { action: "Secondary prevention: an antiplatelet (clopidogrel is an option; rivaroxaban plus aspirin for symptomatic PAD at high risk), a high-intensity statin, and control of blood pressure and diabetes", claims: ["CV-PAD-001","CV-PAD-020"] },
     ],
     definitive: [
-      { action: "Revascularisation by angioplasty with or without stenting, or bypass surgery, when claudication remains limiting after exercise and risk factor treatment", claims: ["CV-PAD-020"] },
-      { action: "Naftidrofuryl may be tried for claudication when exercise has not helped and revascularisation is unsuitable or declined", claims: ["CV-PAD-020"] },
+      { action: "Angioplasty when claudication remains limiting after risk factor advice and supervised exercise and imaging shows it is suitable (primary stent only for complete aorto-iliac occlusion); bypass if angioplasty fails or is unsuitable", claims: ["CV-PAD-001"] },
+      { action: "Consider naftidrofuryl oxalate when supervised exercise has not helped and the person prefers not to have revascularisation; stop if no benefit at 3 to 6 months. Cilostazol and pentoxifylline are not recommended", claims: ["CV-PAD-001"] },
     ],
     escalation: [
-      { action: "Limb-threatening ischaemia: revascularisation discussed by a vascular multidisciplinary team; amputation when the limb cannot be saved or pain and infection cannot be controlled", claims: ["CV-PAD-020"] },
+      { action: "Limb-threatening ischaemia: revascularisation discussed by a vascular multidisciplinary team; amputation when the limb cannot be saved or pain and infection cannot be controlled", claims: ["CV-PAD-001"] },
     ],
   },
   reasoning: [
@@ -295,9 +295,10 @@ export const peripheralVascularDisease: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cg147, S.ukGuidance, S.textbook],
   claims: [
     { id: "CV-PAD-010", text: "Atherosclerosis of the lower limb arteries, flow reserve and exertional muscle ischaemia, levels of disease and the muscle groups affected, features of chronic limb-threatening and acute limb ischaemia including the six Ps, embolus versus thrombosis, neurogenic claudication as a mimic, and proposed mechanisms of benefit from exercise. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "CV-PAD-020", text: "ABPI below 0.9 supporting PAD and falsely high values with calcification; duplex ultrasound then CT or MR angiography before intervention; smoking cessation, supervised exercise, clopidogrel and a statin; naftidrofuryl in selected people; angioplasty or bypass for limiting claudication or limb-threatening disease; urgent vascular referral and heparin in acute limb ischaemia; amputation when the limb cannot be saved. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "CV-PAD-001", text: "CG147: assess for PAD with symptoms, diabetes, non-healing leg or foot wounds, unexplained leg pain or before compression hosiery; examine pulses and measure ABPI with a hand-held Doppler (highest ankle over highest arm pressure); in diabetes a normal or raised ABPI does not exclude PAD. Secondary prevention per NICE guidance; clopidogrel is an option, rivaroxaban plus aspirin for symptomatic PAD at high risk. Duplex ultrasound first when revascularisation is considered, then contrast MR angiography, or CT angiography if MRA is unsuitable. Offer supervised exercise to all with claudication (consider 2 hours a week for 3 months, to maximal pain). Angioplasty only after risk factor advice and failed supervised exercise; no primary stent except complete aorto-iliac occlusion; bypass if angioplasty fails or is unsuitable. Consider naftidrofuryl if exercise fails and revascularisation is declined; review at 3 to 6 months. Critical limb ischaemia: vascular MDT assessment, angioplasty or bypass, paracetamol and opioids for pain, no major amputation until revascularisation options are considered.", source: "nice-cg147", locator: "Recommendations 1.2.1 to 1.2.4, 1.3.1 to 1.3.5, 1.4.1 to 1.4.3, 1.5.1 to 1.5.10, 1.6.1 to 1.6.11", review: "unreviewed" },
+    { id: "CV-PAD-020", text: "Acute limb ischaemia management (outside CG147); baseline blood tests and ECG; smoking cessation drug choice; ABPI 0.9 cut-off. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

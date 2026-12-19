@@ -165,11 +165,11 @@ export const intervertebralDiscProlapse: TopicPage = {
       { action: "Exclude red flags; emergency referral and MRI for suspected cauda equina syndrome or rapidly progressive weakness", claims: ["MSK-IDP-020"] },
     ],
     firstLine: [
-      { action: "Explain the usually favourable course; stay active and avoid bed rest; analgesia (an NSAID if suitable); short-term options for severe pain; physiotherapy and exercise", claims: ["MSK-IDP-020"] },
-      { action: "Persistent neuropathic leg pain: a neuropathic pain medicine may be tried, with review of benefit and harms", claims: ["MSK-IDP-020"] },
+      { action: "Explain the usually favourable course; stay active and avoid bed rest; analgesia (an NSAID if suitable); short-term options for severe pain; physiotherapy and exercise", claims: ["MSK-IDP-001"] },
+      { action: "Persistent neuropathic leg pain: NICE advises against gabapentinoids, other antiepileptics, oral corticosteroids and benzodiazepines for sciatica, and against opioids for chronic sciatica; NSAID at lowest dose for shortest time if used", claims: ["MSK-IDP-001"] },
     ],
     definitive: [
-      { action: "Persistent disabling radicular pain despite conservative care, with matching MRI: consider epidural steroid injection or discectomy", claims: ["MSK-IDP-020"] },
+      { action: "Persistent disabling radicular pain despite conservative care, with matching MRI: consider epidural local anaesthetic and steroid for acute severe sciatica, or spinal decompression when non-surgical care has failed", claims: ["MSK-IDP-001"] },
     ],
     escalation: [
       { action: "Progressive motor deficit or cauda equina syndrome: urgent surgical decompression", claims: ["MSK-IDP-020"] },
@@ -281,9 +281,10 @@ export const intervertebralDiscProlapse: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng59, S.ukGuidance, S.textbook],
   claims: [
     { id: "MSK-IDP-010", text: "Disc structure and degeneration; posterolateral herniation and traversing root compression; mechanical and inflammatory radicular pain; root signs for L4, L5 and S1; straight leg raise and femoral stretch tests; cauda equina risk with central discs; asymptomatic herniation and spontaneous regression. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "MSK-IDP-020", text: "Red flag screen; MRI only for red flags, progressive deficit or when injection or surgery is considered; emergency MRI for suspected cauda equina syndrome; conservative care with analgesia, staying active and physiotherapy; neuropathic pain medicine for persistent radicular pain; epidural steroid injection or discectomy for persistent disabling radicular pain with concordant imaging; urgent decompression for progressive deficit or cauda equina syndrome. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "MSK-IDP-001", text: "NG59 on sciatica (over 16s): do not offer gabapentinoids, other antiepileptics, oral corticosteroids or benzodiazepines; no opioids for chronic sciatica; NSAIDs with caution at lowest dose for shortest time; consider epidural local anaesthetic and steroid for acute severe sciatica; consider spinal decompression when non-surgical treatment has not helped and imaging matches the symptoms; BMI, smoking or distress should not affect surgical referral; no routine imaging in non-specialist settings.", source: "nice-ng59", locator: "Recommendations 1.1.4, 1.2.16 to 1.2.21, 1.3.5, 1.3.7, 1.3.8", review: "unreviewed" },
+    { id: "MSK-IDP-020", text: "Natural history and red flags; MRI timing for cauda equina syndrome; urgent decompression for progressive deficit. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

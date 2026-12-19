@@ -168,15 +168,15 @@ export const aorticAneurysm: TopicPage = {
         test: "Abdominal ultrasound",
         shows: {
           beginner: "Measures the width of the aorta. It is the test used for screening and for check-ups.",
-          student: "Confirms the aneurysm and its diameter. At the bedside in an unstable patient it shows an aneurysm is present but cannot reliably show a leak.",
+          student: "Confirms the aneurysm and its inner-to-inner anterior-posterior diameter. Men 66 and over can self-refer to NHS screening; consider a scan in women 70 and over with risk factors. At the bedside in an unstable patient it shows an aneurysm is present but cannot reliably show a leak.",
         },
         node: "scan",
-        claims: ["CV-AAA-020"],
+        claims: ["CV-AAA-001"],
       },
       { test: "In suspected rupture: full blood count, clotting, renal function, crossmatch and activation of the major haemorrhage protocol", shows: "Prepares for transfusion; results must not delay transfer.", node: "shock", claims: ["CV-AAA-020"] },
     ],
     confirmatory: [
-      { test: "CT angiography of the aorta", shows: "Size, extent and relation to the renal and iliac arteries for planning repair; in a stable patient with suspected rupture it shows retroperitoneal haematoma.", node: "rupture", claims: ["CV-AAA-020"] },
+      { test: "CT angiography of the aorta", shows: "Size, extent and relation to the renal and iliac arteries for planning repair; in a stable patient with suspected rupture it shows retroperitoneal haematoma.", node: "rupture", claims: ["CV-AAA-001"] },
     ],
     definitive: [
       { test: "Pre-operative assessment of fitness: cardiac, respiratory and renal function", shows: "Whether the risk of elective repair is lower than the risk of rupture for this person.", node: "dilate", claims: ["CV-AAA-020"] },
@@ -184,19 +184,19 @@ export const aorticAneurysm: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Suspected rupture: call the vascular team and anaesthetist at once, two large cannulae, crossmatch, and transfer straight to theatre or CT according to stability", claims: ["CV-AAA-020"] },
-      { action: "Permissive hypotension: give blood or fluid only to keep the patient conscious, not to reach a normal blood pressure", claims: ["CV-AAA-020"] },
+      { action: "Suspected rupture: call the vascular team and anaesthetist at once, two large cannulae, crossmatch, and immediate bedside ultrasound and discussion with the regional vascular service; once accepted, leave the referring unit within 30 minutes", claims: ["CV-AAA-001","CV-AAA-020"] },
+      { action: "Permissive hypotension: give blood or fluid only to keep the patient conscious, not to reach a normal blood pressure", claims: ["CV-AAA-001","CV-AAA-020"] },
     ],
     firstLine: [
-      { action: "Small and medium aneurysms: ultrasound surveillance (3.0 to 4.4 cm yearly, 4.5 to 5.4 cm every 3 months)", claims: ["CV-AAA-020"] },
-      { action: "Stop smoking, control blood pressure, and offer an antiplatelet and a statin for cardiovascular risk", claims: ["CV-AAA-020"] },
+      { action: "Small and medium aneurysms: ultrasound surveillance at NHS screening programme intervals (3.0 to 4.4 cm yearly, 4.5 to 5.4 cm every 3 months); refer 3.0 to 5.4 cm to be seen by vascular services within 12 weeks", claims: ["CV-AAA-001","CV-AAA-020"] },
+      { action: "Stop smoking, control blood pressure, and offer an antiplatelet and a statin for cardiovascular risk", claims: ["CV-AAA-001","CV-AAA-020"] },
     ],
     definitive: [
-      { action: "Refer to a vascular surgeon and consider elective repair at 5.5 cm or more, if symptomatic, or if growing by more than 1 cm in a year", claims: ["CV-AAA-020"] },
-      { action: "Repair is by open surgery with a synthetic graft or by endovascular stent graft through the femoral arteries; the choice depends on anatomy, fitness and preference", claims: ["CV-AAA-020"] },
+      { action: "5.5 cm or more: seen by vascular services within 2 weeks. Consider repair if symptomatic, 5.5 cm or more, or larger than 4.0 cm and growing more than 1 cm in a year", claims: ["CV-AAA-001"] },
+      { action: "Unruptured: offer open repair unless the abdomen, anaesthetic risk or comorbidity rule it out; consider endovascular repair (EVAR) for a hostile abdomen, or EVAR or conservative care if unfit for open surgery. No routine preoperative beta blockers", claims: ["CV-AAA-001"] },
     ],
     escalation: [
-      { action: "Ruptured aneurysm: emergency open or endovascular repair; where survival is very unlikely because of frailty or comorbidity, a senior decision for palliative care with the patient and family", claims: ["CV-AAA-020"] },
+      { action: "Ruptured aneurysm: emergency EVAR or open repair (EVAR benefits most people, especially men over 70 and women; open repair may suit men under 70); watch for abdominal compartment syndrome; where survival is very unlikely because of frailty or comorbidity, a senior decision for palliative care with the patient and family", claims: ["CV-AAA-001","CV-AAA-020"] },
       { action: "After endovascular repair: lifelong imaging surveillance for leaks around the graft", claims: ["CV-AAA-020"] },
     ],
   },
@@ -307,9 +307,10 @@ export const aorticAneurysm: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng156, S.ukGuidance, S.textbook],
   claims: [
     { id: "CV-AAA-010", text: "Risk factors for abdominal aortic aneurysm, degeneration of the media, the law of Laplace and accelerating growth, mural thrombus and embolism, the clinical features of rupture including mimicry of renal colic, and the limits of diameter as a predictor. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "CV-AAA-020", text: "Definition at 3.0 cm; one-off ultrasound screening of men at 65 in England with surveillance intervals by size; ultrasound for diagnosis and CT angiography for planning and for stable suspected rupture; risk factor treatment; referral and consideration of repair at 5.5 cm, if symptomatic or growing more than 1 cm a year; open or endovascular repair; permissive hypotension and emergency repair in rupture; surveillance after endovascular repair. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "CV-AAA-001", text: "NG156: men 66 and over can self-refer to NHS AAA screening; consider aortic ultrasound in women 70 and over with risk factors. Refer AAA 5.5 cm or more to be seen within 2 weeks, 3.0 to 5.4 cm within 12 weeks. Suspected rupture: immediate bedside ultrasound, discuss with the regional vascular service, leave within 30 minutes once accepted, consider permissive hypotension. Surveillance at NHS screening intervals. Consider repair if symptomatic, 5.5 cm or more, or over 4.0 cm and growing more than 1 cm a year. Unruptured: open repair unless contraindicated; EVAR for hostile abdomen; EVAR or conservative care if unfit for open repair. Ruptured: EVAR or open, EVAR better for most, especially men over 70 and women. No routine preoperative beta blockers. CT angiography before elective repair.", source: "nice-ng156", locator: "Recommendations 1.1.1 to 1.1.11, 1.2.3, 1.3.3, 1.3.5, 1.4.6, 1.5.1, 1.5.3 to 1.5.5, 1.6.1 to 1.6.6", review: "unreviewed" },
+    { id: "CV-AAA-020", text: "Pre-transfusion bloods and major haemorrhage protocol; antiplatelet and statin choice; specific surveillance intervals (NHS screening programme); fitness assessment; palliative decisions; post-EVAR imaging schedule (NG156 section 1.7 not read). Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

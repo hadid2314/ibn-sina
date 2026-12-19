@@ -180,15 +180,15 @@ export const aneurysmsIschaemicLimbAndOcclusions: TopicPage = {
           student: "Below 0.9 supports PAD and below 0.5 suggests severe disease. A normal or high value with a typical history, especially in diabetes, needs further testing rather than reassurance.",
         },
         node: "abpi",
-        claims: ["CV-LIMB-020"],
+        claims: ["CV-LIMB-001"],
       },
       { test: "Blood pressure, HbA1c, lipids, renal function, full blood count, ECG", shows: "Modifiable risk and coexisting cardiac disease.", node: "risk", claims: ["CV-LIMB-020"] },
     ],
     confirmatory: [
-      { test: "Arterial duplex ultrasound", shows: "First imaging test when revascularisation is being considered: site and severity of stenosis or occlusion, and the size of a popliteal aneurysm.", node: "plaque", claims: ["CV-LIMB-020"] },
+      { test: "Arterial duplex ultrasound", shows: "First imaging test when revascularisation is being considered: site and severity of stenosis or occlusion, and the size of a popliteal aneurysm.", node: "plaque", claims: ["CV-LIMB-001"] },
     ],
     definitive: [
-      { test: "CT or MR angiography; catheter angiography at the time of intervention", shows: "A map of inflow, the lesion and run-off vessels to plan angioplasty or bypass.", node: "plaque", claims: ["CV-LIMB-020"] },
+      { test: "Contrast MR angiography (CT angiography if MRA is unsuitable); catheter angiography at the time of intervention", shows: "A map of inflow, the lesion and run-off vessels to plan angioplasty or bypass.", node: "plaque", claims: ["CV-LIMB-001"] },
     ],
   },
   management: {
@@ -198,16 +198,16 @@ export const aneurysmsIschaemicLimbAndOcclusions: TopicPage = {
     ],
     firstLine: [
       { action: "Stop smoking, with support; control blood pressure and diabetes", claims: ["CV-LIMB-020"] },
-      { action: "Antiplatelet (clopidogrel is usually preferred) and a high-intensity statin", claims: ["CV-LIMB-020"] },
-      { action: "Supervised exercise programme for claudication: walking to the point of pain, repeatedly, over several months", claims: ["CV-LIMB-020"] },
+      { action: "Antiplatelet (clopidogrel is an option; rivaroxaban plus aspirin for symptomatic PAD at high risk) and a high-intensity statin", claims: ["CV-LIMB-001","CV-LIMB-020"] },
+      { action: "Supervised exercise programme for claudication: offered to everyone with claudication, for example 2 hours a week for 3 months, walking to maximal pain", claims: ["CV-LIMB-001"] },
     ],
     definitive: [
-      { action: "Revascularisation by angioplasty, with or without a stent, or by bypass surgery when claudication remains disabling or the limb is threatened", claims: ["CV-LIMB-020"] },
-      { action: "Naftidrofuryl oxalate is an option for claudication when exercise has not helped and the person prefers not to be referred for revascularisation", claims: ["CV-LIMB-020"] },
+      { action: "Revascularisation by angioplasty, with or without a stent, or by bypass surgery when claudication stays limiting after risk factor advice and supervised exercise, or the limb is threatened (decided by a vascular MDT)", claims: ["CV-LIMB-001"] },
+      { action: "Naftidrofuryl oxalate is an option for claudication when exercise has not helped and the person prefers not to be referred for revascularisation", claims: ["CV-LIMB-001"] },
       { action: "Popliteal aneurysm: elective repair, by bypass with exclusion or a stent graft, when large or symptomatic", claims: ["CV-LIMB-020"] },
     ],
     escalation: [
-      { action: "Amputation at the lowest level that will heal, with rehabilitation, when revascularisation is impossible or has failed; decided by a vascular multidisciplinary team", claims: ["CV-LIMB-020"] },
+      { action: "Amputation at the lowest level that will heal, with rehabilitation, when revascularisation is impossible or has failed; decided by a vascular multidisciplinary team", claims: ["CV-LIMB-001","CV-LIMB-020"] },
     ],
   },
   reasoning: [
@@ -317,9 +317,10 @@ export const aneurysmsIschaemicLimbAndOcclusions: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cg147, S.ukGuidance, S.textbook],
   claims: [
     { id: "CV-LIMB-010", text: "Atherosclerotic peripheral arterial disease, collateral formation, the supply-demand basis of claudication, the features of chronic limb-threatening and acute limb ischaemia, interpretation of the ankle brachial pressure index including falsely high readings, the behaviour of popliteal aneurysms, and proposed mechanisms of benefit from exercise. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "CV-LIMB-020", text: "ABPI as the first test with thresholds of 0.9 and 0.5; duplex then CT or MR angiography when revascularisation is considered; smoking cessation, antiplatelet (clopidogrel preferred), statin and supervised exercise for claudication; naftidrofuryl as an option; angioplasty or bypass for disabling or limb-threatening disease; urgent referral for rest pain or tissue loss; heparin and emergency vascular review for acute ischaemia; repair of popliteal aneurysm; amputation by multidisciplinary decision. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "CV-LIMB-001", text: "CG147: assess for PAD with symptoms, diabetes, non-healing leg or foot wounds, unexplained leg pain or before compression hosiery; examine pulses and measure ABPI with a hand-held Doppler (highest ankle over highest arm pressure); in diabetes a normal or raised ABPI does not exclude PAD. Secondary prevention per NICE guidance; clopidogrel is an option, rivaroxaban plus aspirin for symptomatic PAD at high risk. Duplex ultrasound first when revascularisation is considered, then contrast MR angiography, or CT angiography if MRA is unsuitable. Offer supervised exercise to all with claudication (consider 2 hours a week for 3 months, to maximal pain). Angioplasty only after risk factor advice and failed supervised exercise; no primary stent except complete aorto-iliac occlusion; bypass if angioplasty fails or is unsuitable. Consider naftidrofuryl if exercise fails and revascularisation is declined; review at 3 to 6 months. Critical limb ischaemia: vascular MDT assessment, angioplasty or bypass, paracetamol and opioids for pain, no major amputation until revascularisation options are considered.", source: "nice-cg147", locator: "Recommendations 1.2.1 to 1.2.4, 1.3.1 to 1.3.5, 1.4.1 to 1.4.3, 1.5.1 to 1.5.10, 1.6.1 to 1.6.11", review: "unreviewed" },
+    { id: "CV-LIMB-020", text: "Acute limb ischaemia; popliteal aneurysm repair thresholds; amputation level and rehabilitation; ABPI cut-offs of 0.9 and 0.5; baseline tests. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
