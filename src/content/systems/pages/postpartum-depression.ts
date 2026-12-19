@@ -34,7 +34,7 @@ export const postpartumDepression: TopicPage = {
     "Postnatal depression: depressive symptoms lasting two weeks or more in the postnatal year.",
     "Always ask about thoughts of self-harm, suicide and harm to the baby.",
     "Screen with the depression identification questions and the Edinburgh Postnatal Depression Scale.",
-    "Confusion, delusions or hallucinations after birth mean postpartum psychosis: same-day psychiatric assessment.",
+    "Confusion, delusions or hallucinations after birth mean postpartum psychosis: psychiatric assessment within 4 hours.",
     "Suicide is a leading cause of maternal death in the year after pregnancy.",
   ],
   mechanism: [
@@ -247,7 +247,7 @@ export const postpartumDepression: TopicPage = {
         { text: "Normal adjustment to parenthood", why: "Delusional beliefs are never normal adjustment.", errorType: "reading" },
       ],
       correct: 0,
-      explanation: "Delusions, confusion and rapid change in the first two weeks indicate postpartum psychosis and need same-day assessment.",
+      explanation: "Delusions, confusion and rapid change in the first two weeks indicate postpartum psychosis and need assessment within 4 hours.",
       rule: "Psychotic features after birth: emergency.",
       safetyCritical: true,
     },

@@ -184,10 +184,10 @@ export const puerperium: TopicPage = {
           student: "Trends in heart rate, temperature, respiratory rate and blood pressure flag sepsis and pre-eclampsia; examination finds the source.",
         },
         node: "flags",
-        claims: ["OBP-PUE-020"],
+        claims: ["OBP-PUE-001", "OBP-PUE-020"],
       },
       { test: "Suspected sepsis: blood cultures, lactate, full blood count, C-reactive protein, renal and liver function, clotting, vaginal and wound swabs, urine culture", shows: "Severity of sepsis and the organism; group A streptococcus needs urgent action.", node: "tests", claims: ["OBP-PUE-020"] },
-      { test: "Mental state assessment and enquiry about mood, sleep, thoughts of harm and previous mental illness", shows: "Distinguishes baby blues, depression and psychosis; identifies risk.", node: "mood", claims: ["OBP-PUE-020"] },
+      { test: "Mental state assessment and enquiry about mood, sleep, thoughts of harm and previous mental illness", shows: "Distinguishes baby blues, depression and psychosis; identifies risk.", node: "mood", claims: ["OBP-PUE-001", "OBP-PUE-020"] },
     ],
     confirmatory: [
       { test: "Pelvic ultrasound for heavy or offensive loss", shows: "Retained products of conception or collections.", node: "involution", claims: ["OBP-PUE-020"] },
@@ -199,20 +199,20 @@ export const puerperium: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Suspected puerperal sepsis: ABCDE, sepsis bundle within the hour (cultures, lactate, intravenous broad-spectrum antibiotics, fluids, urine output), early senior and critical care input", claims: ["OBP-PUE-020"] },
-      { action: "Heavy secondary bleeding: resuscitate, uterotonics and antibiotics, and evacuation of retained products if present", claims: ["OBP-PUE-020"] },
+      { action: "Suspected puerperal sepsis: ABCDE, sepsis bundle within the hour (cultures, lactate, intravenous broad-spectrum antibiotics, fluids, urine output), early senior and critical care input", claims: ["OBP-PUE-001", "OBP-PUE-020"] },
+      { action: "Heavy secondary bleeding: resuscitate, uterotonics and antibiotics, and evacuation of retained products if present", claims: ["OBP-PUE-001", "OBP-PUE-020"] },
     ],
     firstLine: [
-      { action: "Routine postnatal care: check bleeding, wound and perineal healing, bladder and bowel function, feeding, mood and blood pressure; give anti-D if indicated and advice on contraception and pelvic floor exercises", claims: ["OBP-PUE-020"] },
-      { action: "Mastitis: continue feeding or expressing, analgesia, and antibiotics if symptoms persist or infection is likely", claims: ["OBP-PUE-020"] },
+      { action: "Routine postnatal care: check bleeding, wound and perineal healing, bladder and bowel function, feeding, mood and blood pressure; give anti-D if indicated and advice on contraception and pelvic floor exercises", claims: ["OBP-PUE-001", "OBP-PUE-020"] },
+      { action: "Mastitis: continue feeding or expressing, analgesia, and antibiotics if symptoms persist or infection is likely", claims: ["OBP-PUE-003", "OBP-PUE-020"] },
     ],
     definitive: [
-      { action: "VTE: risk assessment after birth with low molecular weight heparin prophylaxis when indicated; treatment-dose anticoagulation for confirmed VTE (compatible with breastfeeding)", claims: ["OBP-PUE-020"] },
-      { action: "Postnatal depression: psychological therapy and support, with antidepressants chosen for compatibility with breastfeeding when needed", claims: ["OBP-PUE-020"] },
+      { action: "VTE: risk assessment after birth with low molecular weight heparin prophylaxis when indicated; treatment-dose anticoagulation for confirmed VTE (compatible with breastfeeding)", claims: ["OBP-PUE-001", "OBP-PUE-020"] },
+      { action: "Postnatal depression: psychological therapy and support, with antidepressants chosen for compatibility with breastfeeding when needed", claims: ["OBP-PUE-002", "OBP-PUE-020"] },
     ],
     escalation: [
-      { action: "Suspected postpartum psychosis: same-day perinatal psychiatric assessment, usually admission to a mother and baby unit; safeguarding where there is risk to the baby", claims: ["OBP-PUE-020"] },
-      { action: "Postnatal pre-eclampsia (raised blood pressure with headache or proteinuria): same-day obstetric review", claims: ["OBP-PUE-020"] },
+      { action: "Suspected postpartum psychosis: perinatal psychiatric assessment within 4 hours, usually admission to a mother and baby unit; safeguarding where there is risk to the baby", claims: ["OBP-PUE-001", "OBP-PUE-002", "OBP-PUE-020"] },
+      { action: "Postnatal pre-eclampsia (raised blood pressure with headache or proteinuria): same-day obstetric review", claims: ["OBP-PUE-001", "OBP-PUE-020"] },
     ],
   },
   reasoning: [
@@ -227,7 +227,7 @@ export const puerperium: TopicPage = {
   ],
   twist: {
     change: "Instead, on day 8 the same woman is afebrile, with normal lochia, but her partner reports she has barely slept for three days, is talking rapidly, believes the baby has been swapped and is frightened of the midwife.",
-    consequence: "This suggests postpartum psychosis. She needs same-day perinatal psychiatric assessment, likely admission to a mother and baby unit, an organic screen including infection and thyroid function, and attention to the safety of mother and baby.",
+    consequence: "This suggests postpartum psychosis. She needs perinatal psychiatric assessment within 4 hours, likely admission to a mother and baby unit, an organic screen including infection and thyroid function, and attention to the safety of mother and baby.",
   },
   questions: {
     q1: {
@@ -322,9 +322,12 @@ export const puerperium: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksMastitis, S.cg192, S.cksPostnatal, S.ukGuidance, S.textbook],
   claims: [
     { id: "OBP-PUE-010", text: "Hormonal changes after placental delivery; uterine involution and lochia; physiology of lactation and oxytocin; persisting hypercoagulability and postnatal VTE risk; biopsychosocial basis of postnatal mood change, baby blues, depression and psychosis; endometritis, mastitis and other postnatal infections; secondary postpartum haemorrhage; group A streptococcal sepsis; causes of postnatal maternal death; hypotheses for postpartum psychosis. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "OBP-PUE-020", text: "Postnatal observations with an early warning score; sepsis assessment and bundle within the hour with cultures, lactate and intravenous antibiotics; pelvic ultrasound for retained products; compression ultrasound and CT pulmonary angiography or ventilation-perfusion scanning for VTE, D-dimer unhelpful; postnatal VTE risk assessment and low molecular weight heparin; routine postnatal checks including anti-D, contraception and pelvic floor advice; mastitis management; treatment of postnatal depression compatible with breastfeeding; same-day perinatal psychiatry and mother and baby unit for postpartum psychosis; same-day review for postnatal pre-eclampsia. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "OBP-PUE-001", text: "NICE CKS Postnatal care (revised February 2026): covers the first eight weeks after birth. Complications include iron deficiency anaemia, perineal pain, secondary postpartum haemorrhage, mastitis, maternal sepsis, postnatal depression and postpartum psychosis; leading causes of maternal death include thrombosis, cardiac disease, mental health conditions, epilepsy and stroke. Assess the birth, support, mood, sleep, attachment, feeding, lochia, bladder and bowel, perineal or wound healing, and symptoms of sepsis or venous thromboembolism; examine blood pressure, BMI, mental state and wound or perineum as appropriate. Give vitamin D advice for breastfeeding women, contraception and lifestyle advice. Arrange emergency admission for features of postpartum haemorrhage, sepsis, postpartum pre-eclampsia or eclampsia, venous thromboembolism or postpartum psychosis; refer urgently for suspected perineal wound breakdown.", source: "nice-cks-postnatal-care", locator: "CKS Postnatal care: Summary", review: "unreviewed" },
+    { id: "OBP-PUE-002", text: "NICE CG192: at booking and in the early postnatal period, and at later contacts in the first year, consider asking the 2 depression identification questions and the GAD-2; if positive, at risk or of concern, consider the EPDS or PHQ-9 as part of a full assessment or refer to the GP (or to mental health services if severe illness is suspected); refer all women with suspected or past severe mental illness to secondary (preferably perinatal) mental health services; refer suspected postpartum psychosis for assessment within 4 hours; for persistent subthreshold or mild to moderate depression consider facilitated self-help; for moderate or severe depression consider a high-intensity psychological intervention such as CBT and/or a TCA, SSRI or SNRI, weighing breastfeeding and medicine risks with specialist advice; no valproate or carbamazepine for mental health problems in women planning pregnancy, pregnant or breastfeeding; inpatient care within 12 months of childbirth should normally be in a specialist mother and baby unit.", source: "nice-cg192", locator: "Recommendations 1.4.2-1.4.36, 1.5.4-1.5.12, 1.8.1-1.8.8, 1.10.1", review: "unreviewed" },
+    { id: "OBP-PUE-003", text: "Lactational mastitis is usually caused by milk stasis, with or without infection (most often Staphylococcus aureus); non-lactational mastitis is usually infective (S aureus, enterococci, anaerobes), central from periductal mastitis or peripheral. Suspect mastitis with a painful, tender, red, hard, often wedge-shaped area with fever or malaise. Infection is more likely with an infected nipple fissure, no improvement after 24 hours of self-care, or positive milk culture. Suspect an abscess with recent mastitis and a painful swollen lump with overlying redness and fever: refer urgently to a general surgeon. Use a suspected cancer referral for an underlying mass. First line: reassurance, simple analgesia and a cold compress, continue breastfeeding including from the affected side, manage predisposing factors (attachment, nipple damage, smoking), oral antibiotics if indicated, and advice to prevent recurrence.", source: "nice-cks-mastitis-breast-abscess", locator: "CKS Mastitis and breast abscess: Summary", review: "unreviewed" },
+    { id: "OBP-PUE-020", text: "Postnatal observations with an early warning score; sepsis assessment and bundle within the hour with cultures, lactate and intravenous antibiotics; pelvic ultrasound for retained products; compression ultrasound and CT pulmonary angiography or ventilation-perfusion scanning for VTE, D-dimer unhelpful; postnatal VTE risk assessment and low molecular weight heparin; routine postnatal checks including anti-D, contraception and pelvic floor advice; mastitis management; treatment of postnatal depression compatible with breastfeeding; perinatal psychiatry assessment within 4 hours and mother and baby unit for postpartum psychosis; same-day review for postnatal pre-eclampsia. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

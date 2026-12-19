@@ -14,7 +14,7 @@ export const mentalHealthProblemsInPregnancyOrPostpartum: TopicPage = {
       "A 29-year-old woman is brought to the GP by her partner eight days after the birth of her first baby. For two days she has barely slept, is talking quickly and jumping between topics, and says the baby has been sent to test her. Last night she was found awake at 3 am rearranging the house and praying loudly. She had a period of severe depression with a few weeks of very high mood when she was 21. Her temperature is normal and the birth was uncomplicated.",
     question: "What is the most likely diagnosis, and what should happen today?",
     reveal:
-      "Postpartum (puerperal) psychosis: an abrupt onset in the first weeks after birth of sleeplessness, mania-like symptoms, confusion and delusional beliefs about the baby, in a woman with a probable history of bipolar disorder. It is a psychiatric emergency because the risks to mother and baby can rise quickly. She needs same-day assessment by the specialist perinatal mental health or crisis team, with a physical check to exclude organic causes, and usually admission, ideally to a mother and baby unit. She should not be left alone with the baby until assessed.",
+      "Postpartum (puerperal) psychosis: an abrupt onset in the first weeks after birth of sleeplessness, mania-like symptoms, confusion and delusional beliefs about the baby, in a woman with a probable history of bipolar disorder. It is a psychiatric emergency because the risks to mother and baby can rise quickly. She needs assessment within 4 hours by the specialist perinatal mental health or crisis team, with a physical check to exclude organic causes, and usually admission, ideally to a mother and baby unit. She should not be left alone with the baby until assessed.",
   },
   summary: {
     beginner:
@@ -33,7 +33,7 @@ export const mentalHealthProblemsInPregnancyOrPostpartum: TopicPage = {
   },
   keyPoints: [
     "Baby blues: first week, mild, resolves within about two weeks; support only.",
-    "Postpartum psychosis: abrupt onset in the first weeks, mania, psychosis, confusion; emergency same-day referral.",
+    "Postpartum psychosis: abrupt onset in the first weeks, mania, psychosis, confusion; emergency referral for assessment within 4 hours.",
     "Bipolar disorder carries a high risk of postpartum relapse; plan before and during pregnancy.",
     "Ask about thoughts of self-harm and of harm to the baby, and about safeguarding.",
     "Do not stop psychiatric medication abruptly in pregnancy without specialist advice; avoid valproate.",
@@ -197,7 +197,7 @@ export const mentalHealthProblemsInPregnancyOrPostpartum: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Suspected postpartum psychosis or high risk: same-day referral to the perinatal mental health or crisis team; ensure mother and baby are not left alone; consider admission, ideally to a mother and baby unit", claims: ["PSP-PNM-001", "PSP-PNM-020"] },
+      { action: "Suspected postpartum psychosis or high risk: referral (assessment within 4 hours for suspected psychosis) to the perinatal mental health or crisis team; ensure mother and baby are not left alone; consider admission, ideally to a mother and baby unit", claims: ["PSP-PNM-001", "PSP-PNM-020"] },
       { action: "Treat any physical cause (sepsis, pre-eclampsia, thyroid disease)", claims: ["PSP-PNM-020"] },
     ],
     firstLine: [
@@ -220,7 +220,7 @@ export const mentalHealthProblemsInPregnancyOrPostpartum: TopicPage = {
     { answer: "Most common: baby blues, depression and anxiety. Most dangerous: postpartum psychosis, severe depression with suicidal thoughts, and physical mimics such as sepsis, pre-eclampsia and cerebral venous thrombosis. Also obsessive-compulsive disorder, post-traumatic stress, relapse of bipolar disorder or schizophrenia, thyroiditis and substance misuse." },
     { answer: "Rapid onset or a significant change in mental state, new thoughts of violent self-harm, estrangement from the baby, psychotic features, and a bipolar history." },
     { answer: "Screen everyone, assess risk to mother and baby, exclude physical causes, then match care to severity: support, psychological therapy, medication with specialist advice, or urgent admission." },
-    { answer: "Psychosis or high risk prompts same-day specialist care; pregnancy and breastfeeding shape medication choice; safeguarding concerns add a referral." },
+    { answer: "Psychosis or high risk prompts urgent specialist care (within 4 hours for suspected psychosis); pregnancy and breastfeeding shape medication choice; safeguarding concerns add a referral." },
   ],
   twist: {
     change: "Instead, the same woman is seen at six weeks: she is sleeping when the baby sleeps, but says she has terrible thoughts of dropping the baby, which horrify her, so she avoids carrying him on the stairs and checks him constantly.",
@@ -240,9 +240,9 @@ export const mentalHealthProblemsInPregnancyOrPostpartum: TopicPage = {
       stem: "Five days after birth, a 32-year-old woman becomes perplexed and restless, stops sleeping and tells the midwife that the baby is not hers and has been swapped. She is afebrile.",
       prompt: "What is the most likely diagnosis and how urgent is it?",
       keyPoints: ["Onset within days of birth", "Delusions about the baby", "Perplexity and sleeplessness", "Rapid change in mental state", "Postpartum psychosis: emergency"],
-      model: "Postpartum psychosis. It needs same-day assessment by perinatal or crisis mental health services, a physical check for organic causes, and usually admission to a mother and baby unit, with the baby kept safe meanwhile.",
+      model: "Postpartum psychosis. It needs assessment within 4 hours by perinatal or crisis mental health services, a physical check for organic causes, and usually admission to a mother and baby unit, with the baby kept safe meanwhile.",
       answerLabel: "Postpartum psychosis",
-      rule: "Days after birth, sudden psychosis: same-day help.",
+      rule: "Days after birth, sudden psychosis: assessment within 4 hours.",
     },
     q3: {
       kind: "discrimination",
@@ -323,6 +323,6 @@ export const mentalHealthProblemsInPregnancyOrPostpartum: TopicPage = {
   claims: [
     { id: "PSP-PNM-010", text: "Hormonal, sleep, immune and psychosocial changes of pregnancy and the puerperium; baby blues and its time course; perinatal depression, anxiety and obsessive-compulsive disorder; postpartum psychosis, its timing, features and association with bipolar disorder; relapse after stopping medication; physical mimics; suicide as a leading cause of maternal death in the year after birth; effects on bonding and child development; uncertain mechanisms. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
     { id: "PSP-PNM-001", text: "NICE CG192: at booking and in the early postnatal period, and at later contacts in the first year, consider asking the 2 depression identification questions and the GAD-2; if positive, at risk or of concern, consider the EPDS or PHQ-9 as part of a full assessment or refer to the GP (or to mental health services if severe illness is suspected); refer all women with suspected or past severe mental illness to secondary (preferably perinatal) mental health services; refer suspected postpartum psychosis for assessment within 4 hours; for persistent subthreshold or mild to moderate depression consider facilitated self-help; for moderate or severe depression consider a high-intensity psychological intervention such as CBT and/or a TCA, SSRI or SNRI, weighing breastfeeding and medicine risks with specialist advice; no valproate or carbamazepine for mental health problems in women planning pregnancy, pregnant or breastfeeding; inpatient care within 12 months of childbirth should normally be in a specialist mother and baby unit.", source: "nice-cg192", locator: "Recommendations 1.4.2-1.4.36, 1.5.4-1.5.12, 1.8.1-1.8.8, 1.10.1", review: "unreviewed" },
-    { id: "PSP-PNM-020", text: "Mood screening at booking and postnatally with history of personal and family mental illness; risk assessment for mother and baby with safeguarding and domestic abuse enquiry; physical examination, blood pressure, urinalysis, thyroid function, blood count, inflammatory markers and imaging when indicated; same-day perinatal or crisis referral and mother and baby unit for postpartum psychosis or high risk; support for baby blues; psychological therapy for mild to moderate illness; medication after risk-benefit discussion with specialist advice; avoid valproate; pre-conception and birth planning in bipolar disorder; do not stop medication abruptly; Mental Health Act and safeguarding referral when needed. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "PSP-PNM-020", text: "Mood screening at booking and postnatally with history of personal and family mental illness; risk assessment for mother and baby with safeguarding and domestic abuse enquiry; physical examination, blood pressure, urinalysis, thyroid function, blood count, inflammatory markers and imaging when indicated; perinatal or crisis referral (assessment within 4 hours for suspected psychosis) and mother and baby unit for postpartum psychosis or high risk; support for baby blues; psychological therapy for mild to moderate illness; medication after risk-benefit discussion with specialist advice; avoid valproate; pre-conception and birth planning in bipolar disorder; do not stop medication abruptly; Mental Health Act and safeguarding referral when needed. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

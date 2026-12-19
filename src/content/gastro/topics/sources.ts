@@ -2703,6 +2703,16 @@ export const S = {
     status: "read",
     note: "Summary read: definitions (over 3 months), prognosis, biopsychosocial assessment, chronic primary pain offers, considers and do-not-offer list, specialist referral.",
   },
+  cksPostnatal: {
+    id: "nice-cks-postnatal-care",
+    title: "Postnatal care (Clinical Knowledge Summary)",
+    issuer: "National Institute for Health and Care Excellence (NICE) Clinical Knowledge Summaries",
+    url: "https://cks.nice.org.uk/topics/postnatal-care/",
+    version: "Last revised February 2026",
+    checked: "2026-12-19",
+    status: "read",
+    note: "Summary read: first eight weeks, complications, maternal death causes, assessment, management and emergency admission features.",
+  },
   textbook: {
     id: "physiology-text",
     title: "Physiology and pathology textbook (edition to be chosen by the editor)",
