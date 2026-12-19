@@ -190,7 +190,7 @@ export const papilloedema: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Same-day referral to hospital (ophthalmology, neurology or the emergency department by local pathway) for anyone with suspected papilloedema", claims: ["EYE-PAP-020"] },
+      { action: "Same-day referral to hospital (ophthalmology, neurology or the emergency department by local pathway) for anyone with suspected papilloedema", claims: ["EYE-PAP-001", "EYE-PAP-020"] },
       { action: "Measure blood pressure and treat a hypertensive emergency; assess for reduced consciousness, focal signs and fever", claims: ["EYE-PAP-020"] },
     ],
     firstLine: [
@@ -311,9 +311,10 @@ export const papilloedema: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cg150, S.ukGuidance, S.textbook],
   claims: [
     { id: "EYE-PAP-010", text: "Anatomy of the optic nerve sheath and lamina cribrosa; Monro-Kellie doctrine; axoplasmic stasis as the mechanism of disc swelling; fundal signs of papilloedema; symptoms of raised intracranial pressure including transient visual obscurations, pulsatile tinnitus and sixth nerve palsy; field changes and progression to optic atrophy; causes of raised intracranial pressure and associations of idiopathic intracranial hypertension; differential diagnosis of a swollen disc; proposed mechanisms of idiopathic intracranial hypertension. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "EYE-PAP-001", text: "NICE CG150: evaluate, and consider investigation or referral for, headache with any red flag: worsening headache with fever; sudden onset reaching maximum within 5 minutes; new neurological deficit, cognitive dysfunction or personality change; impaired consciousness; head trauma within about 3 months; headache triggered by cough, Valsalva, sneeze or exercise; orthostatic headache; features of giant cell arteritis or acute angle-closure glaucoma; or a substantial change in headache character. Also consider investigation or referral for new headache with compromised immunity, malignancy (under 20, or a cancer that spreads to the brain) or unexplained vomiting.", source: "nice-cg150", locator: "Recommendations 1.1.1, 1.1.2", review: "unreviewed" },
     { id: "EYE-PAP-020", text: "Same-day referral for suspected papilloedema; blood pressure measurement; urgent neuroimaging with venography before lumbar puncture; opening pressure above 25 cmH2O in adults supporting idiopathic intracranial hypertension when imaging and CSF are normal; perimetry and OCT for monitoring; treatment of the underlying cause; weight loss and acetazolamide for idiopathic intracranial hypertension; CSF diversion or optic nerve sheath fenestration for threatened vision. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

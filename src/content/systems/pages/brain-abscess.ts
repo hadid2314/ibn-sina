@@ -179,7 +179,7 @@ export const brainAbscess: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "ABCDE assessment, treat seizures, urgent imaging and same-day neurosurgical referral; do not perform a lumbar puncture", claims: ["NEU-ABS-020"] },
+      { action: "ABCDE assessment, treat seizures, urgent imaging and same-day neurosurgical referral; do not perform a lumbar puncture", claims: ["NEU-ABS-001", "NEU-ABS-020"] },
       { action: "Empirical intravenous antibiotics on microbiology advice, typically a third-generation cephalosporin with metronidazole; take blood cultures first and do not delay if the patient is unwell", detail: "If aspiration is imminent and the patient is stable, antibiotics are sometimes held briefly until pus is obtained; this is a senior decision.", claims: ["NEU-ABS-020"] },
     ],
     firstLine: [
@@ -301,9 +301,10 @@ export const brainAbscess: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cg150, S.ukGuidance, S.textbook],
   claims: [
     { id: "NEU-ABS-010", text: "Routes of infection and usual organisms, site by source, stages from cerebritis to encapsulated abscess, ring enhancement and diffusion restriction, mass effect and raised intracranial pressure, clinical features including the frequent absence of fever, complications (herniation, intraventricular rupture) and the differential of ring-enhancing lesions. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "NEU-ABS-001", text: "NICE CG150: evaluate, and consider investigation or referral for, headache with any red flag: worsening headache with fever; sudden onset reaching maximum within 5 minutes; new neurological deficit, cognitive dysfunction or personality change; impaired consciousness; head trauma within about 3 months; headache triggered by cough, Valsalva, sneeze or exercise; orthostatic headache; features of giant cell arteritis or acute angle-closure glaucoma; or a substantial change in headache character. Also consider investigation or referral for new headache with compromised immunity, malignancy (under 20, or a cancer that spreads to the brain) or unexplained vomiting.", source: "nice-cg150", locator: "Recommendations 1.1.1, 1.1.2", review: "unreviewed" },
     { id: "NEU-ABS-020", text: "Urgent contrast CT then MRI with diffusion-weighted imaging; blood cultures; avoidance of lumbar puncture; neurosurgical aspiration or excision; empirical intravenous cephalosporin with metronidazole on microbiology advice, continued for several weeks and tailored to cultures; search for and treatment of the source; limited role of dexamethasone; approach to suspected toxoplasmosis in HIV. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

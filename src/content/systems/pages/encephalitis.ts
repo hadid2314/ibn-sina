@@ -151,7 +151,7 @@ export const encephalitis: TopicPage = {
           student: "Excludes hypoglycaemia and identifies sepsis and metabolic causes of encephalopathy. Sodium may be low.",
         },
         node: "fever",
-        claims: ["NEU-ENC-020"],
+        claims: ["NEU-ENC-001", "NEU-ENC-020"],
       },
       { test: "CT head before lumbar puncture when there are focal signs, seizures, papilloedema or a reduced conscious level", shows: "Identifies mass effect that would make lumbar puncture unsafe; often normal early in encephalitis. Imaging must not delay aciclovir.", node: "oedema", claims: ["NEU-ENC-020"] },
     ],
@@ -287,9 +287,10 @@ export const encephalitis: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cg150, S.ukGuidance, S.textbook],
   claims: [
     { id: "NEU-ENC-010", text: "Infective and autoimmune causes of encephalitis; HSV latency and predilection for temporal and orbitofrontal regions; pathology of parenchymal inflammation and necrosis; clinical features and distinction from meningitis; typical CSF, MRI and EEG findings; cerebral oedema; outcome and sequelae, including high mortality when HSV encephalitis is untreated; anti-NMDA receptor encephalitis and its association with ovarian teratoma; host susceptibility. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "NEU-ENC-001", text: "NICE CG150: evaluate, and consider investigation or referral for, headache with any red flag: worsening headache with fever; sudden onset reaching maximum within 5 minutes; new neurological deficit, cognitive dysfunction or personality change; impaired consciousness; head trauma within about 3 months; headache triggered by cough, Valsalva, sneeze or exercise; orthostatic headache; features of giant cell arteritis or acute angle-closure glaucoma; or a substantial change in headache character. Also consider investigation or referral for new headache with compromised immunity, malignancy (under 20, or a cancer that spreads to the brain) or unexplained vomiting.", source: "nice-cg150", locator: "Recommendations 1.1.1, 1.1.2", review: "unreviewed" },
     { id: "NEU-ENC-020", text: "Immediate empirical intravenous aciclovir with renal dose adjustment and hydration; indications for CT before lumbar puncture; CSF analysis with PCR for HSV, varicella zoster virus and enterovirus and repeat sampling when early PCR is negative; MRI, EEG, HIV and antibody testing; 14 to 21 days of aciclovir for confirmed HSV; antibiotics when bacterial meningitis is possible; immunotherapy and tumour search for autoimmune encephalitis; notification; critical care escalation and rehabilitation. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

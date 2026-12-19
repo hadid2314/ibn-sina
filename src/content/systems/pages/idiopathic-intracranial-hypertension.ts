@@ -164,7 +164,7 @@ export const idiopathicIntracranialHypertension: TopicPage = {
         test: "Urgent MRI brain with MR venography (or CT with CT venography)",
         shows: "Excludes a space-occupying lesion, hydrocephalus and cerebral venous sinus thrombosis. Imaging comes before lumbar puncture when there is papilloedema.",
         node: "lp",
-        claims: ["NEU-IIH-020"],
+        claims: ["NEU-IIH-001", "NEU-IIH-020"],
       },
     ],
     definitive: [
@@ -303,9 +303,10 @@ export const idiopathicIntracranialHypertension: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cg150, S.ukGuidance, S.textbook],
   claims: [
     { id: "NEU-IIH-010", text: "CSF production and absorption, the continuity of the subarachnoid space with the optic nerve sheath, the mechanism of papilloedema and of sixth nerve palsy as a false localising sign, associations with obesity and medicines, the pattern of visual field loss and the debate over venous sinus stenosis. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "NEU-IIH-001", text: "NICE CG150: evaluate, and consider investigation or referral for, headache with any red flag: worsening headache with fever; sudden onset reaching maximum within 5 minutes; new neurological deficit, cognitive dysfunction or personality change; impaired consciousness; head trauma within about 3 months; headache triggered by cough, Valsalva, sneeze or exercise; orthostatic headache; features of giant cell arteritis or acute angle-closure glaucoma; or a substantial change in headache character. Also consider investigation or referral for new headache with compromised immunity, malignancy (under 20, or a cancer that spreads to the brain) or unexplained vomiting.", source: "nice-cg150", locator: "Recommendations 1.1.1, 1.1.2", review: "unreviewed" },
     { id: "NEU-IIH-020", text: "Urgent assessment of papilloedema with blood pressure and visual function; imaging with venography before lumbar puncture; opening pressure above 25 cmH2O with normal CSF; weight loss as the main treatment; acetazolamide or topiramate with pregnancy precautions for topiramate; separate headache management; CSF diversion or optic nerve sheath fenestration for threatened vision; joint neurology and ophthalmology follow-up. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

@@ -147,7 +147,7 @@ export const cerebralVenousSinusThrombosisCvst: TopicPage = {
           student: "Plain CT excludes other causes and may show a dense sinus, oedema or atypical haemorrhage. CT venography shows the filling defect and is quick and widely available.",
         },
         node: "venogram",
-        claims: ["NEU-CVST-020"],
+        claims: ["NEU-CVST-001", "NEU-CVST-020"],
       },
       { test: "Full blood count, clotting screen, renal function, inflammatory markers, pregnancy test", shows: "Baseline before anticoagulation and clues to cause (infection, polycythaemia, thrombocytosis, thrombocytopenia).", node: "risk", claims: ["NEU-CVST-020"] },
     ],
@@ -281,9 +281,10 @@ export const cerebralVenousSinusThrombosisCvst: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cg150, S.ukGuidance, S.textbook],
   claims: [
     { id: "NEU-CVST-010", text: "Cerebral venous anatomy and CSF absorption; risk factors; propagation of sinus and cortical vein thrombosis; raised venous pressure and intracranial pressure; vasogenic and cytotoxic oedema; haemorrhagic venous infarction outside arterial territories; clinical syndromes including isolated intracranial hypertension, seizures and deep venous thrombosis; imaging signs; determinants of outcome. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "NEU-CVST-001", text: "NICE CG150: evaluate, and consider investigation or referral for, headache with any red flag: worsening headache with fever; sudden onset reaching maximum within 5 minutes; new neurological deficit, cognitive dysfunction or personality change; impaired consciousness; head trauma within about 3 months; headache triggered by cough, Valsalva, sneeze or exercise; orthostatic headache; features of giant cell arteritis or acute angle-closure glaucoma; or a substantial change in headache character. Also consider investigation or referral for new headache with compromised immunity, malignancy (under 20, or a cancer that spreads to the brain) or unexplained vomiting.", source: "nice-cg150", locator: "Recommendations 1.1.1, 1.1.2", review: "unreviewed" },
     { id: "NEU-CVST-020", text: "CT or MR venography for diagnosis; limited value of D-dimer; baseline bloods and search for cause; treatment-dose low molecular weight heparin including with haemorrhagic infarction; oral anticoagulation for 3 to 12 months or longer by cause; anticoagulant choice in pregnancy and breastfeeding; treatment of seizures, raised intracranial pressure and the underlying cause; endovascular treatment or decompressive surgery for deterioration; avoidance of oestrogen afterwards. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
