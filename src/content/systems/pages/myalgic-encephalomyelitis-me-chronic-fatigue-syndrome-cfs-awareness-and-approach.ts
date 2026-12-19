@@ -101,7 +101,7 @@ export const myalgicEncephalomyelitisMeChronicFatigueSyndromeCfsAwarenessAndAppr
       from: [{ id: "biology", verb: "may show as", type: "causes" }],
       uncertain: true,
       why: "Dizziness, palpitations or worse symptoms on standing; some people meet criteria for postural tachycardia. An active stand test can show a heart rate rise.",
-      claims: ["GM-CFS-010", "GM-CFS-020"],
+      claims: ["GM-CFS-010", "GM-CFS-001", "GM-CFS-020"],
     },
     {
       id: "tests",
@@ -112,7 +112,7 @@ export const myalgicEncephalomyelitisMeChronicFatigueSyndromeCfsAwarenessAndAppr
         beginner: "Standard blood tests are normal; they are done to look for other illnesses.",
         student: "No diagnostic test; abnormal results suggest an alternative or additional diagnosis.",
       },
-      claims: ["GM-CFS-020"],
+      claims: ["GM-CFS-001", "GM-CFS-020"],
     },
     {
       id: "pushcrash",
@@ -168,31 +168,31 @@ export const myalgicEncephalomyelitisMeChronicFatigueSyndromeCfsAwarenessAndAppr
           student: "Establishes core features and severity, identifies orthostatic intolerance, and looks for red flags or features of another condition.",
         },
         node: "pem",
-        claims: ["GM-CFS-020"],
+        claims: ["GM-CFS-001"],
       },
-      { test: "FBC, ESR or CRP, renal and liver function, thyroid function, HbA1c or glucose, calcium, CK, coeliac serology, urinalysis (ferritin in children and young people)", shows: "Excludes anaemia, inflammation, endocrine, metabolic and muscle disease.", node: "tests", claims: ["GM-CFS-020"] },
+      { test: "Urinalysis, FBC, urea and electrolytes, liver and thyroid function, ESR or plasma viscosity, CRP, calcium and phosphate, HbA1c, ferritin, coeliac screen and creatine kinase", shows: "Excludes anaemia, inflammation, endocrine, metabolic and muscle disease.", node: "tests", claims: ["GM-CFS-001"] },
     ],
     confirmatory: [
-      { test: "Clinical diagnosis when core symptoms persist for at least 3 months and are not better explained by another condition", shows: "Confirms the pattern; suspect earlier and give interim advice to manage activity.", node: "core", claims: ["GM-CFS-020"] },
+      { test: "Clinical diagnosis when core symptoms persist for at least 3 months and are not better explained by another condition", shows: "Confirms the pattern; suspect earlier and give interim advice to manage activity.", node: "core", claims: ["GM-CFS-001"] },
     ],
     definitive: [
-      { test: "Targeted tests only for specific features (for example sleep studies for suspected sleep apnoea)", shows: "Identifies alternative or coexisting conditions without a broad search.", node: "tests", claims: ["GM-CFS-020"] },
+      { test: "Targeted tests only for specific features (for example sleep studies for suspected sleep apnoea)", shows: "Identifies alternative or coexisting conditions without a broad search.", node: "tests", claims: ["GM-CFS-001", "GM-CFS-020"] },
     ],
   },
   management: {
     immediate: [
-      { action: "Believe and validate the person; explain that the condition is recognised and the cause is not yet known; while awaiting diagnosis advise managing activity within limits rather than pushing through", claims: ["GM-CFS-020"] },
+      { action: "Believe and validate the person; explain that the condition is recognised and the cause is not yet known; while awaiting diagnosis advise managing activity within limits rather than pushing through", claims: ["GM-CFS-001"] },
     ],
     firstLine: [
-      { action: "Energy management (pacing): identify a sustainable activity level including cognitive load, plan rest, avoid boom-and-bust; adjust over time with flexibility", claims: ["GM-CFS-020"] },
-      { action: "Symptom management: sleep advice, pain management, orthostatic intolerance measures, attention to diet and hydration; treat coexisting depression or anxiety", claims: ["GM-CFS-020"] },
+      { action: "Energy management (pacing): identify a sustainable activity level including cognitive load, plan rest, avoid boom-and-bust; adjust over time with flexibility", claims: ["GM-CFS-001"] },
+      { action: "Symptom management: sleep advice, pain management, orthostatic intolerance measures, attention to diet and hydration; treat coexisting depression or anxiety", claims: ["GM-CFS-001", "GM-CFS-020"] },
     ],
     definitive: [
-      { action: "Specialist ME/CFS team care plan; CBT may be offered to support coping and reduce distress, not as a cure; do not offer graded exercise therapy based on fixed incremental increases", claims: ["GM-CFS-020"] },
-      { action: "Support with work, education and benefits; reasonable adjustments", claims: ["GM-CFS-020"] },
+      { action: "Specialist ME/CFS team care plan; CBT may be offered to support coping and reduce distress, not as a cure; do not offer graded exercise therapy based on fixed incremental increases", claims: ["GM-CFS-001"] },
+      { action: "Support with work, education and benefits; reasonable adjustments", claims: ["GM-CFS-001", "GM-CFS-020"] },
     ],
     escalation: [
-      { action: "Severe or very severe ME: home-based care, adjustments for light and sound sensitivity, nutrition and swallowing support, pressure area care; plan hospital admissions to reduce harm", claims: ["GM-CFS-020"] },
+      { action: "Severe or very severe ME: home-based care, adjustments for light and sound sensitivity, nutrition and swallowing support, pressure area care; plan hospital admissions to reduce harm", claims: ["GM-CFS-001", "GM-CFS-020"] },
     ],
   },
   reasoning: [
@@ -301,9 +301,10 @@ export const myalgicEncephalomyelitisMeChronicFatigueSyndromeCfsAwarenessAndAppr
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng206, S.ukGuidance, S.textbook],
   claims: [
     { id: "GM-CFS-010", text: "ME/CFS features (fatigue not relieved by rest, post-exertional malaise, unrefreshing sleep, cognitive difficulty, orthostatic intolerance, pain, sensory sensitivity); frequent post-infectious onset; proposed but unproven immune, autonomic and energy metabolism mechanisms; debated role of psychological factors; the dispute over graded exercise; overlap with long COVID; and research on repeat exercise testing. Cause unknown. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "GM-CFS-020", text: "Clinical diagnosis when core symptoms persist at least 3 months and are not explained by another condition; history including PEM and lying and standing observations; limited exclusion bloods (FBC, inflammatory markers, renal, liver and thyroid function, glucose, calcium, CK, coeliac serology, urinalysis, ferritin in young people); interim advice to manage activity; believe and validate; energy management; symptom management; CBT as supportive only; no graded exercise therapy with fixed increments; specialist ME/CFS service; tailored home-based care for severe ME. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "GM-CFS-001", text: "NICE NG206: suspect ME/CFS when the core symptoms (debilitating fatigue, post-exertional malaise, unrefreshing sleep, cognitive difficulties) have persisted for 6 weeks in adults or 4 weeks in children; assess, examine and exclude other diagnoses with urinalysis, FBC, urea and electrolytes, liver and thyroid function, ESR or plasma viscosity, CRP, calcium and phosphate, HbA1c, ferritin, coeliac screen and creatine kinase; while suspected, advise not to push through symptoms and to rest as needed; diagnose when symptoms have persisted for 3 months and are not explained by another condition, and refer to an ME/CFS specialist team; energy management is a self-management strategy, not a cure; do not offer exercise as a cure, generalised exercise programmes or graded exercise therapy with fixed increments, nor the Lightning Process or any medicine or supplement to cure ME/CFS; offer CBT only if the person wants it to support symptom management, explaining it is not curative; orthostatic intolerance medicines only under specialist oversight; assess severe ME/CFS for pressure ulcers, thrombosis and contractures.", source: "nice-ng206", locator: "Recommendations 1.2.2-1.2.6, 1.3.1, 1.4.1-1.4.4, 1.10.1, 1.11.1-1.11.14, 1.12.6-1.12.34", review: "unreviewed" },
+    { id: "GM-CFS-020", text: "Targeted investigations such as sleep studies, symptom management detail (sleep, pain, diet), work and education adjustments, and specific care in severe or very severe ME/CFS. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

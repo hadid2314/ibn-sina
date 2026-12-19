@@ -180,16 +180,16 @@ export const interstitialLungDisease: TopicPage = {
           student: "A restrictive pattern with reduced TLCO; serial FVC and TLCO track progression.",
         },
         node: "tests",
-        claims: ["RESP-ILD-020"],
+        claims: ["RESP-ILD-001", "RESP-ILD-020"],
       },
       { test: "Blood tests: full blood count, renal and liver function, autoantibodies (antinuclear antibody, rheumatoid factor, anti-CCP), and precipitins where exposure suggests", shows: "Evidence of connective tissue disease or sensitisation to an inhaled antigen.", node: "injury", claims: ["RESP-ILD-020"] },
     ],
     confirmatory: [
-      { test: "High-resolution CT of the chest", shows: "The pattern and distribution of disease. Basal, subpleural reticulation with honeycombing (a UIP pattern) in the right clinical setting allows IPF to be diagnosed without biopsy.", node: "tests", claims: ["RESP-ILD-020"] },
+      { test: "High-resolution CT of the chest", shows: "The pattern and distribution of disease. Basal, subpleural reticulation with honeycombing (a UIP pattern) in the right clinical setting allows IPF to be diagnosed without biopsy.", node: "tests", claims: ["RESP-ILD-001", "RESP-ILD-020"] },
     ],
     definitive: [
-      { test: "Specialist ILD multidisciplinary team review of clinical, imaging and any pathology findings", shows: "The consensus diagnosis on which treatment depends.", node: "fibrosis", claims: ["RESP-ILD-020"] },
-      { test: "Bronchoalveolar lavage or lung biopsy in selected patients when HRCT and history are not diagnostic", shows: "Cell pattern or histology that separates the types; biopsy carries risk in fibrotic lung and is not routine.", node: "repair", claims: ["RESP-ILD-020"] },
+      { test: "Specialist ILD multidisciplinary team review of clinical, imaging and any pathology findings", shows: "The consensus diagnosis on which treatment depends.", node: "fibrosis", claims: ["RESP-ILD-001", "RESP-ILD-020"] },
+      { test: "Bronchoalveolar lavage or lung biopsy in selected patients when HRCT and history are not diagnostic", shows: "Cell pattern or histology that separates the types; biopsy carries risk in fibrotic lung and is not routine.", node: "repair", claims: ["RESP-ILD-001", "RESP-ILD-020"] },
     ],
   },
   management: {
@@ -199,16 +199,16 @@ export const interstitialLungDisease: TopicPage = {
     ],
     firstLine: [
       { action: "Refer suspected ILD to a specialist respiratory service for multidisciplinary diagnosis", claims: ["RESP-ILD-020"] },
-      { action: "For all: stop smoking, vaccination, pulmonary rehabilitation, information and support, and treatment of cough and reflux where troublesome", claims: ["RESP-ILD-020"] },
+      { action: "For all: stop smoking, vaccination, pulmonary rehabilitation, information and support, and treatment of cough and reflux where troublesome", claims: ["RESP-ILD-001", "RESP-ILD-020"] },
     ],
     definitive: [
-      { action: "IPF: an antifibrotic, pirfenidone or nintedanib, started by a specialist; these slow the fall in lung function. Do not use immunosuppression for IPF", claims: ["RESP-ILD-020"] },
+      { action: "IPF: an antifibrotic (nintedanib, or pirfenidone when FVC is 50 to 80% predicted) started by a specialist under NICE technology appraisals; these slow the fall in lung function. Do not use azathioprine, mycophenolate, co-trimoxazole, ambrisentan or bosentan to modify IPF", claims: ["RESP-ILD-001"] },
       { action: "Inflammatory ILDs such as those with connective tissue disease, and hypersensitivity pneumonitis not settling with avoidance: corticosteroid and other immunosuppressants under specialist care", claims: ["RESP-ILD-020"] },
     ],
     escalation: [
-      { action: "Assess for ambulatory and long-term oxygen when hypoxaemic", claims: ["RESP-ILD-020"] },
-      { action: "Refer suitable patients early for lung transplant assessment", claims: ["RESP-ILD-020"] },
-      { action: "Palliative care for breathlessness and cough, with advance care planning; IPF has a prognosis comparable to many cancers", claims: ["RESP-ILD-020"] },
+      { action: "Assess for ambulatory and long-term oxygen when hypoxaemic", claims: ["RESP-ILD-001", "RESP-ILD-020"] },
+      { action: "Discuss lung transplantation 3 to 6 months after an IPF diagnosis (sooner if indicated) and refer for assessment if the person wishes and there are no absolute contraindications", claims: ["RESP-ILD-001"] },
+      { action: "Palliative care for breathlessness and cough, with advance care planning; IPF has a prognosis comparable to many cancers", claims: ["RESP-ILD-001", "RESP-ILD-020"] },
     ],
   },
   reasoning: [
@@ -317,9 +317,10 @@ export const interstitialLungDisease: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cg163, S.ukGuidance, S.textbook],
   claims: [
     { id: "RESP-ILD-010", text: "Structure of the interstitium and diffusion reserve, classification and causes of interstitial lung disease, epithelial injury and aberrant repair in idiopathic pulmonary fibrosis, restrictive physiology and reduced gas transfer, clinical features, zonal distribution of causes, HRCT patterns, complications including acute exacerbation and lung cancer, and the model explaining the failure of immunosuppression in IPF. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "RESP-ILD-020", text: "Investigation with chest X-ray, spirometry and gas transfer, exertional oximetry, autoantibodies and precipitins, HRCT, and selected lavage or biopsy; diagnosis by specialist multidisciplinary team; removal of causative exposures and medicines; antifibrotics (pirfenidone, nintedanib) for IPF and avoidance of immunosuppression in IPF; immunosuppression for inflammatory types; smoking cessation, vaccination, pulmonary rehabilitation; oxygen assessment; transplant referral; palliative care. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "RESP-ILD-001", text: "NICE CG163 (idiopathic pulmonary fibrosis in adults): be aware of IPF with age over 45, persistent exertional breathlessness and cough, bilateral inspiratory crackles and clubbing; diagnose only by consensus of a specialist ILD multidisciplinary team using clinical features, lung function and imaging, with bronchoalveolar lavage, transbronchial or surgical biopsy if needed; measure decline with spirometry and gas transfer; offer smoking cessation, pulmonary rehabilitation assessment at diagnosis and every 6 to 12 months, and best supportive care from diagnosis (oxygen assessment, opioids or benzodiazepines for breathlessness at rest, treat reflux and other causes of cough, palliative care); nintedanib and pirfenidone through technology appraisals; do not use ambrisentan, azathioprine, bosentan, co-trimoxazole or mycophenolate to modify progression; discuss lung transplantation 3 to 6 months after diagnosis.", source: "nice-cg163", locator: "Recommendations 1.1.1, 1.2.1-1.2.7, 1.3.1-1.3.4, 1.4.1-1.4.3, 1.5.1-1.5.18", review: "unreviewed" },
+    { id: "RESP-ILD-020", text: "Investigation of other interstitial lung diseases (chest X-ray, autoantibodies, precipitins), stopping causative drugs or exposures, vaccination, acute deterioration, and immunosuppression for inflammatory ILDs and hypersensitivity pneumonitis. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

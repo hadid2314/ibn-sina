@@ -174,7 +174,7 @@ export const endStageRenalDisease: TopicPage = {
       { test: "ECG and chest radiograph when unwell", shows: "Hyperkalaemic changes, pericarditis, pulmonary oedema.", node: "overload", claims: ["KID-ESRD-020"] },
     ],
     confirmatory: [
-      { test: "Assessment for dialysis access and transplantation", shows: "Vein mapping for a fistula; blood group, tissue typing, virology, cardiovascular fitness and a search for cancer and infection before transplant listing or living donation.", node: "rrt", claims: ["KID-ESRD-020"] },
+      { test: "Assessment for dialysis access and transplantation", shows: "Vein mapping for a fistula; blood group, tissue typing, virology, cardiovascular fitness and a search for cancer and infection before transplant listing or living donation.", node: "rrt", claims: ["KID-ESRD-001", "KID-ESRD-020"] },
     ],
     definitive: [
       { test: "Peritoneal dialysis fluid cell count and culture when the fluid is cloudy", shows: "A raised white cell count with neutrophils confirms peritonitis and culture guides antibiotics.", node: "access", claims: ["KID-ESRD-020"] },
@@ -187,16 +187,16 @@ export const endStageRenalDisease: TopicPage = {
       { action: "Suspected line sepsis, peritoneal dialysis peritonitis or an unwell transplant recipient: take cultures, start treatment and contact the renal unit the same day", claims: ["KID-ESRD-020"] },
     ],
     firstLine: [
-      { action: "Prepare early: education and shared decision about transplant, haemodialysis, peritoneal dialysis or conservative care; form a fistula well before it is needed; assess for transplant, including living donors", claims: ["KID-ESRD-020"] },
-      { action: "Continue managing anaemia, mineral and bone disorder, acidosis, blood pressure and diet (potassium, phosphate, salt and fluid)", claims: ["KID-ESRD-020"] },
+      { action: "Prepare at least 1 year ahead: education and shared decision about transplant, haemodialysis, peritoneal dialysis or conservative care; create an arteriovenous fistula around 6 months before dialysis (peritoneal catheter around 2 weeks before); assess for transplant, including living donors", claims: ["KID-ESRD-001"] },
+      { action: "Continue managing anaemia, mineral and bone disorder, acidosis, blood pressure and diet (potassium, phosphate, salt and fluid)", claims: ["KID-ESRD-001", "KID-ESRD-020"] },
       { action: "Preserve arm veins and protect the fistula arm from cannulas, venepuncture and blood pressure cuffs", claims: ["KID-ESRD-020"] },
     ],
     definitive: [
-      { action: "Kidney transplantation for those fit enough, ideally before dialysis is needed, with lifelong immunosuppression (commonly tacrolimus, mycophenolate and prednisolone)", detail: "Tacrolimus levels are raised by medicines that inhibit its metabolism, such as clarithromycin and azole antifungals, and lowered by enzyme inducers; check before prescribing.", claims: ["KID-ESRD-020"] },
-      { action: "Haemodialysis or peritoneal dialysis, chosen by the patient's preference, home circumstances and medical suitability", claims: ["KID-ESRD-020"] },
+      { action: "Kidney transplantation for those fit enough, ideally before dialysis is needed, with lifelong immunosuppression (commonly tacrolimus, mycophenolate and prednisolone)", detail: "Tacrolimus levels are raised by medicines that inhibit its metabolism, such as clarithromycin and azole antifungals, and lowered by enzyme inducers; check before prescribing.", claims: ["KID-ESRD-001", "KID-ESRD-020"] },
+      { action: "Haemodialysis or peritoneal dialysis, chosen by the patient's preference, home circumstances and medical suitability", claims: ["KID-ESRD-001", "KID-ESRD-020"] },
     ],
     escalation: [
-      { action: "Conservative (non-dialytic) management with symptom control and advance care planning for those who choose it or are unlikely to benefit from dialysis; palliative care when dialysis is withdrawn", claims: ["KID-ESRD-020"] },
+      { action: "Conservative (non-dialytic) management with symptom control and advance care planning for those who choose it or are unlikely to benefit from dialysis; palliative care when dialysis is withdrawn", claims: ["KID-ESRD-001", "KID-ESRD-020"] },
     ],
   },
   reasoning: [
@@ -306,9 +306,10 @@ export const endStageRenalDisease: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng107, S.ukGuidance, S.textbook],
   claims: [
     { id: "KID-ESRD-010", text: "Causes and pathophysiology of kidney failure, uraemic features, biochemical pattern, fluid overload, principles of haemodialysis and peritoneal dialysis (diffusion and ultrafiltration), what dialysis does not replace, complications of dialysis access, transplant rejection and complications of immunosuppression, tacrolimus interactions, cardiovascular mortality, and observational comparisons of dialysis with conservative care. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "KID-ESRD-020", text: "Definition of ESRD as eGFR below 15 or RRT; starting RRT for symptoms or uncontrolled complications; early preparation with education, fistula formation and transplant assessment; transplantation as treatment of choice for suitable patients, pre-emptive where possible; choice between haemodialysis and peritoneal dialysis; conservative management; investigation and same-day renal unit management of peritoneal dialysis peritonitis, line sepsis and graft dysfunction; protection of the fistula arm; indications for urgent dialysis. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "KID-ESRD-001", text: "NICE NG107: consider starting dialysis for symptoms of uraemia affecting daily life, biochemical measures or uncontrollable fluid overload, or at an eGFR of around 5 to 7 mL/min/1.73 m2 without symptoms; start assessment for renal replacement therapy or conservative management at least 1 year ahead, with shared decision-making; offer a choice of RRT or conservative management; include living donor transplantation, and offer pre-emptive living donor transplant or pre-emptive listing to eligible people; do not exclude from transplant on BMI alone; offer dialysis at home or in centre (consider haemodiafiltration in centre; peritoneal dialysis first choice for children 2 years and under); create an arteriovenous fistula around 6 months before dialysis, with ultrasound vessel mapping, and a surgically placed peritoneal catheter around 2 weeks before; specialist renal dietitian assessment.", source: "nice-ng107", locator: "Recommendations 1.1.2, 1.2.1-1.2.3, 1.3.1-1.3.11, 1.4.1-1.4.4, 1.5.4, 1.6.1-1.6.2, 1.7.1-1.7.2, 1.8.1-1.8.11", review: "unreviewed" },
+    { id: "KID-ESRD-020", text: "Definition of ESRD, emergency management of hyperkalaemia, pulmonary oedema, line sepsis and peritonitis, transplant immunosuppression and graft dysfunction, fistula arm protection, and management of anaemia, bone disease and acidosis. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

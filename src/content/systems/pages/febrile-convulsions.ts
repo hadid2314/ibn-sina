@@ -150,7 +150,7 @@ export const febrileConvulsions: TopicPage = {
     ],
     labs: [
       { text: "Capillary blood glucose normal", node: "tests" },
-      { text: "Urine dipstick and culture when no focus is found", node: "tests", claims: ["PAED-FC-020"] },
+      { text: "Urine dipstick and culture when no focus is found", node: "tests", claims: ["PAED-FC-001", "PAED-FC-020"] },
     ],
   },
   investigations: {
@@ -163,14 +163,14 @@ export const febrileConvulsions: TopicPage = {
           student: "Duration, focal features, recurrence, recovery, development, immunisations, family history, recent antibiotics (which can mask meningitis). Examine ears, throat, chest, skin, fontanelle and neck; assess for serious illness as for any febrile child.",
         },
         node: "fever",
-        claims: ["PAED-FC-020"],
+        claims: ["PAED-FC-001", "PAED-FC-020"],
       },
     ],
     confirmatory: [
-      { test: "Urine microscopy and culture; blood tests and cultures if no focus, unwell, or a complex seizure", shows: "Identifies urinary infection or bacteraemia. Not all children with a simple seizure and a clear focus need blood tests.", node: "tests", claims: ["PAED-FC-020"] },
+      { test: "Urine microscopy and culture; blood tests and cultures if no focus, unwell, or a complex seizure", shows: "Identifies urinary infection or bacteraemia. Not all children with a simple seizure and a clear focus need blood tests.", node: "tests", claims: ["PAED-FC-001", "PAED-FC-020"] },
     ],
     definitive: [
-      { test: "Lumbar puncture when meningitis or encephalitis is suspected, with a lower threshold in infants and in those pre-treated with antibiotics", shows: "Excludes CNS infection. It is deferred while consciousness is reduced or there are signs of raised intracranial pressure, and treatment is given first.", node: "postictal", claims: ["PAED-FC-020"] },
+      { test: "Lumbar puncture when meningitis or encephalitis is suspected, with a lower threshold in infants and in those pre-treated with antibiotics", shows: "Excludes CNS infection. It is deferred while consciousness is reduced or there are signs of raised intracranial pressure, and treatment is given first.", node: "postictal", claims: ["PAED-FC-001", "PAED-FC-020"] },
       { test: "EEG and brain imaging", shows: "Not indicated after a simple febrile seizure; considered by a paediatrician after complex, focal or prolonged seizures or abnormal neurology.", node: "recur", claims: ["PAED-FC-020"] },
     ],
   },
@@ -180,14 +180,14 @@ export const febrileConvulsions: TopicPage = {
       { action: "Seizure lasting more than 5 minutes: benzodiazepine (buccal midazolam or rectal diazepam; intravenous lorazepam if access is in place) and an emergency ambulance; follow the status epilepticus pathway if it continues", claims: ["PAED-FC-020"] },
     ],
     firstLine: [
-      { action: "Identify and treat the cause of the fever; paracetamol or ibuprofen for distress, not to prevent seizures; encourage fluids", detail: "Antipyretics and tepid sponging do not reduce the risk of recurrence.", claims: ["PAED-FC-020"] },
-      { action: "Paediatric assessment for a first febrile seizure, any complex feature, age under 18 months, no clear focus, recent antibiotics, incomplete recovery or high parental anxiety", claims: ["PAED-FC-020"] },
+      { action: "Identify and treat the cause of the fever; paracetamol or ibuprofen for distress, not to prevent seizures; encourage fluids", detail: "Antipyretics and tepid sponging do not reduce the risk of recurrence.", claims: ["PAED-FC-001"] },
+      { action: "Paediatric assessment for a first febrile seizure, any complex feature, age under 18 months, no clear focus, recent antibiotics, incomplete recovery or high parental anxiety", claims: ["PAED-FC-001", "PAED-FC-020"] },
     ],
     definitive: [
       { action: "Explain and give written advice: what a febrile seizure is, the one-in-three chance of another, first aid, when to call an ambulance, and that the outlook is excellent; continue routine immunisations", claims: ["PAED-FC-020"] },
     ],
     escalation: [
-      { action: "Any suspicion of meningitis, encephalitis or sepsis: treat immediately with intravenous antibiotics (and aciclovir if encephalitis is possible) without waiting for tests", claims: ["PAED-FC-020"] },
+      { action: "Any suspicion of meningitis, encephalitis or sepsis: treat immediately with intravenous antibiotics (and aciclovir if encephalitis is possible) without waiting for tests", claims: ["PAED-FC-001", "PAED-FC-020"] },
       { action: "Recurrent prolonged febrile seizures: paediatrician may supply rescue buccal midazolam with training for the family. Regular antiepileptic medicine is not used for simple febrile seizures", claims: ["PAED-FC-020"] },
     ],
   },
@@ -298,9 +298,10 @@ export const febrileConvulsions: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng143, S.ukGuidance, S.textbook],
   claims: [
     { id: "PAED-FC-010", text: "Excitatory and inhibitory balance in the developing brain, proposed mechanisms linking fever and cytokines to seizures, genetic susceptibility, definitions of simple and complex febrile seizures and febrile status, common sources of fever, clinical course and post-ictal recovery, recurrence and epilepsy risk factors, differential diagnosis, and the debate about hippocampal injury. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "PAED-FC-001", text: "NICE NG143 (under 5s with fever): assess with the traffic light system; children with red features need urgent face-to-face assessment within 2 hours or specialist referral, amber features need face-to-face assessment or a safety net; test urine for urinary tract infection as set out in the UTI guideline; infants under 3 months need blood count, culture, CRP and urine testing, with lumbar puncture under 1 month and in unwell 1 to 3 month olds; consider immediate parenteral antibiotics with reduced consciousness and look for meningitis and herpes simplex encephalitis; antipyretics do not prevent febrile convulsions and should not be used for this purpose, nor solely to lower temperature, but may be used for distress; do not rely on response to antipyretics to judge severity.", source: "nice-ng143", locator: "Recommendations 1.2.3-1.2.14, 1.3.2-1.3.5, 1.4.2-1.4.8, 1.5.2-1.5.21, 1.6.1-1.6.5, 1.7.1", review: "unreviewed" },
     { id: "PAED-FC-020", text: "First aid and airway care; benzodiazepine (buccal midazolam, rectal diazepam or intravenous lorazepam) and ambulance for seizures over 5 minutes; capillary glucose; search for the focus of fever with urine testing and selective blood tests; indications and contraindications for lumbar puncture; no routine EEG or imaging after a simple seizure; indications for paediatric assessment or admission; antipyretics for comfort only; parental information and continued immunisation; immediate antimicrobials for suspected CNS infection; rescue midazolam for recurrent prolonged seizures and no regular antiepileptic medicine. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

@@ -166,7 +166,7 @@ export const kawasakiDisease: TopicPage = {
           student: "Diagnosis is clinical. Features are often sequential, so ask parents and review photographs. Consider incomplete disease in any young child with prolonged unexplained fever and inflammation.",
         },
         node: "mucocut",
-        claims: ["PAED-KD-020"],
+        claims: ["PAED-KD-001", "PAED-KD-020"],
       },
       { test: "Full blood count, CRP, ESR, liver function, albumin, urea and electrolytes; urine microscopy and culture", shows: "Supports the diagnosis (inflammation, neutrophilia, later thrombocytosis, sterile pyuria) and gives a baseline.", node: "bloods", claims: ["PAED-KD-020"] },
     ],
@@ -301,9 +301,10 @@ export const kawasakiDisease: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng143, S.ukGuidance, S.textbook],
   claims: [
     { id: "PAED-KD-010", text: "Structure of medium arteries and wall tension; epidemiology of Kawasaki disease and hypotheses about its cause; immune activation and the pathology of the arteritis; the principal clinical features and their timing; typical laboratory findings including second-week thrombocytosis; the timing and frequency of coronary artery aneurysms with and without treatment; thrombosis and late stenosis; incomplete disease in infants; the differential diagnosis. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "PAED-KD-001", text: "NICE NG143: do not use the duration of fever to predict serious illness, but assess any child with fever lasting 5 days or longer for Kawasaki disease; additional features include bilateral non-exudative conjunctival injection, red cracked lips, strawberry tongue or red oral mucosa, oedema and erythema of the hands and feet, polymorphous rash and cervical lymphadenopathy; infants under 1 year may have fewer features but a higher risk of coronary artery abnormalities.", source: "nice-ng143", locator: "Recommendations 1.2.14, 1.2.25, 1.2.27", review: "unreviewed" },
     { id: "PAED-KD-020", text: "Clinical diagnosis using fever of 5 days or more plus four of five principal features, with a low threshold in infants; baseline blood and urine tests and tests for differentials; ECG; echocardiography at diagnosis and at about 2 and 6 weeks; same-day senior paediatric involvement; high-dose intravenous immunoglobulin ideally within 10 days; aspirin in the acute phase then at low dose until a normal 6-week echocardiogram; postponing live vaccines after immunoglobulin; second-line immunoglobulin, corticosteroids or biological treatment for resistant or high-risk disease; long-term antiplatelet or anticoagulant treatment and cardiology follow-up for aneurysms. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
