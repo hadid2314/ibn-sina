@@ -166,9 +166,9 @@ export const giantCellArteritis: TopicPage = {
           student: "Raised inflammatory markers support the diagnosis; a normal result makes GCA less likely but does not exclude it. Baseline tests before long-term steroids.",
         },
         node: "acute-phase",
-        claims: ["MSK-GCA-020"],
+        claims: ["MSK-GCA-001", "MSK-GCA-020"],
       },
-      { test: "Urgent eye examination if visual symptoms", shows: "Optic disc swelling or pallor and retinal ischaemia.", node: "vision", claims: ["MSK-GCA-020"] },
+      { test: "Urgent eye examination if visual symptoms", shows: "Optic disc swelling or pallor and retinal ischaemia.", node: "vision", claims: ["MSK-GCA-001"] },
     ],
     confirmatory: [
       { test: "Temporal artery ultrasound", shows: "Non-compressible halo of wall oedema; done urgently by a specialist service soon after steroids start.", node: "granuloma", claims: ["MSK-GCA-020"] },
@@ -180,15 +180,15 @@ export const giantCellArteritis: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Start high-dose oral prednisolone on clinical suspicion, the same day, without waiting for confirmation; same-day referral to rheumatology", claims: ["MSK-GCA-020"] },
-      { action: "Visual loss or amaurosis: emergency ophthalmology assessment and intravenous methylprednisolone", claims: ["MSK-GCA-020"] },
+      { action: "Start high-dose oral prednisolone 40 to 60 mg once daily on strong clinical suspicion, the same day, without waiting for confirmation; urgent discussion and fast-track referral to rheumatology; take FBC, ESR and CRP before or straight after the first dose without delaying referral", claims: ["MSK-GCA-001"] },
+      { action: "Visual loss or diplopia: same-day ophthalmology assessment (the specialist may advise a one-off high-dose steroid dose in primary care) and intravenous methylprednisolone", claims: ["MSK-GCA-001", "MSK-GCA-020"] },
     ],
     firstLine: [
       { action: "Bone protection (calcium and vitamin D, consider a bisphosphonate) and a proton pump inhibitor while on high-dose steroids", claims: ["MSK-GCA-020"] },
       { action: "Steroid card and advice not to stop suddenly; monitor glucose, blood pressure and weight", claims: ["MSK-GCA-020"] },
     ],
     definitive: [
-      { action: "Gradual steroid taper over many months, guided by symptoms and inflammatory markers", claims: ["MSK-GCA-020"] },
+      { action: "Specialist taper once in remission, over many months, with monitoring for relapse; reconsider the diagnosis if there is no rapid response", claims: ["MSK-GCA-001"] },
     ],
     escalation: [
       { action: "Relapse on tapering or steroid dependence: specialist steroid-sparing treatment, typically tocilizumab (IL-6 receptor blocker), sometimes methotrexate", claims: ["MSK-GCA-020"] },
@@ -301,9 +301,10 @@ export const giantCellArteritis: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksGCA, S.ukGuidance, S.textbook],
   claims: [
     { id: "MSK-GCA-010", text: "Epidemiology of GCA (age over 50, female predominance, HLA-DR4, link with PMR); adventitial dendritic cell and T cell activation, IL-6 driven acute phase response, granulomatous inflammation with giant cells at the internal elastic lamina, skip lesions and intimal hyperplasia; mechanisms of jaw claudication, arteritic anterior ischaemic optic neuropathy and large-vessel complications; the role of ultrasound in diagnosis. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "MSK-GCA-020", text: "Inflammatory markers and baseline bloods; start high-dose oral prednisolone on suspicion without waiting for confirmation, intravenous methylprednisolone and emergency ophthalmology for visual symptoms; same-day specialist referral; temporal artery ultrasound or biopsy soon after starting steroids; large-vessel imaging when indicated; bone protection, gastroprotection and steroid safety advice; slow taper; tocilizumab or methotrexate for relapsing or steroid-dependent disease; aneurysm surveillance. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "MSK-GCA-001", text: "Giant cell arteritis is a granulomatous vasculitis of medium and large arteries, usually over 50; cranial disease involves extracranial carotid branches and large-vessel disease the aorta and its branches. Complications: vision loss, aortic aneurysm, dissection and stenosis, stroke. Suspect at 50 or over with new headache, temporal artery abnormalities, visual disturbance, scalp tenderness, jaw or tongue claudication, systemic features, PMR features or large-vessel signs. New vision loss or diplopia: same-day ophthalmology (the specialist may advise a one-off high-dose steroid in primary care). Without visual involvement: urgent specialist discussion and fast-track referral, and start oral prednisolone 40 to 60 mg daily if strongly suspected; FBC, ESR and CRP before or straight after starting, without delaying referral. Specialist follow-up, tapering once in remission, monitoring for relapse and steroid adverse effects; reconsider the diagnosis if no rapid response.", source: "nice-cks-giant-cell-arteritis", locator: "CKS Giant cell arteritis: Summary", review: "unreviewed" },
+    { id: "MSK-GCA-020", text: "Intravenous methylprednisolone for visual loss; temporal artery ultrasound and biopsy; large-vessel imaging; bone protection and proton pump inhibitor; tocilizumab or methotrexate for relapse; aortic surveillance. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

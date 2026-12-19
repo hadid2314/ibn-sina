@@ -109,7 +109,7 @@ export const polymyalgiaRheumatica: TopicPage = {
         beginner: "Some people also get inflamed arteries in the head, which can threaten sight.",
         student: "PMR and GCA overlap; GCA can appear at diagnosis or later, often as steroids are tapered. Low-dose steroids do not protect against it.",
       },
-      claims: ["MSK-PMR-010", "MSK-PMR-020"],
+      claims: ["MSK-PMR-010", "MSK-PMR-001", "MSK-PMR-020"],
     },
     {
       id: "steroid",
@@ -117,7 +117,7 @@ export const polymyalgiaRheumatica: TopicPage = {
       label: "Relapse on tapering and steroid side effects",
       from: [{ id: "immune", verb: "is suppressed but not cured, so", type: "worsens" }],
       why: "Relapse is common during the taper; the cumulative dose brings osteoporosis, diabetes, hypertension, weight gain, cataract and infection.",
-      claims: ["MSK-PMR-020"],
+      claims: ["MSK-PMR-001", "MSK-PMR-020"],
     },
   ],
   mindMap: [
@@ -157,7 +157,7 @@ export const polymyalgiaRheumatica: TopicPage = {
       { test: "Protein electrophoresis, rheumatoid factor or anti-CCP, urinalysis; chest X-ray if indicated", shows: "Screens for myeloma, rheumatoid arthritis and other systemic disease.", node: "markers", claims: ["MSK-PMR-020"] },
     ],
     confirmatory: [
-      { test: "Clinical diagnosis with response to low-dose prednisolone", shows: "Marked improvement within about a week supports PMR; a poor response should prompt review of the diagnosis.", node: "stiffness", claims: ["MSK-PMR-020"] },
+      { test: "Clinical diagnosis with response to low-dose prednisolone", shows: "Marked improvement within about a week supports PMR; a poor response should prompt review of the diagnosis.", node: "stiffness", claims: ["MSK-PMR-001"] },
     ],
     definitive: [
       { test: "Ultrasound or MRI of shoulders and hips (specialist)", shows: "Subdeltoid or trochanteric bursitis and biceps tenosynovitis when the diagnosis is uncertain.", node: "bursitis", claims: ["MSK-PMR-020"] },
@@ -168,14 +168,14 @@ export const polymyalgiaRheumatica: TopicPage = {
       { action: "Ask about GCA symptoms; if present, treat as GCA with urgent high-dose steroids and same-day referral", claims: ["MSK-PMR-020"] },
     ],
     firstLine: [
-      { action: "Low-dose oral prednisolone once mimics are excluded; review response after about a week", claims: ["MSK-PMR-020"] },
-      { action: "Bone protection (calcium and vitamin D, consider a bisphosphonate), steroid card and advice not to stop suddenly", claims: ["MSK-PMR-020"] },
+      { action: "Low-dose oral prednisolone once mimics are excluded; review response after about a week", claims: ["MSK-PMR-001", "MSK-PMR-020"] },
+      { action: "Bone protection (calcium and vitamin D, consider a bisphosphonate), steroid card and advice not to stop suddenly", claims: ["MSK-PMR-001", "MSK-PMR-020"] },
     ],
     definitive: [
-      { action: "Slow taper over one to two years guided by symptoms and inflammatory markers; return to the last effective dose for relapse", claims: ["MSK-PMR-020"] },
+      { action: "Slow taper over one to two years guided by symptoms and inflammatory markers; return to the last effective dose for relapse", claims: ["MSK-PMR-001"] },
     ],
     escalation: [
-      { action: "Refer to rheumatology if atypical (under 60, peripheral arthritis, normal markers, poor response) or for relapse; consider methotrexate as a steroid-sparing agent", claims: ["MSK-PMR-020"] },
+      { action: "Refer to rheumatology if atypical (under 60, peripheral arthritis, normal markers, poor response) or for relapse; consider methotrexate as a steroid-sparing agent", claims: ["MSK-PMR-001", "MSK-PMR-020"] },
     ],
   },
   reasoning: [
@@ -283,9 +283,10 @@ export const polymyalgiaRheumatica: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksPMR, S.ukGuidance, S.textbook],
   claims: [
     { id: "MSK-PMR-010", text: "Epidemiology of PMR (over 50, female predominance, link with GCA); IL-6 driven innate immune activation; imaging evidence of bursitis, tenosynovitis and synovitis rather than myositis; normal CK and strength; clinical features and mimics; subclinical large-vessel vasculitis on PET-CT. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "MSK-PMR-020", text: "Baseline tests to exclude mimics (inflammatory markers, FBC, renal, liver, calcium, CK, TSH, protein electrophoresis, rheumatoid factor or anti-CCP, urinalysis); screen for GCA and treat with urgent high-dose steroids if present; low-dose prednisolone with review of response after about a week; bone protection and steroid safety advice; slow taper over one to two years; referral for atypical features, poor response or relapse; methotrexate as steroid-sparing agent. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "MSK-PMR-001", text: "Polymyalgia rheumatica is seldom diagnosed under 50, peaks over 65 and is more common in women. Suspect it over 50 with bilateral shoulder and/or pelvic girdle pain for more than 2 weeks, morning stiffness over 45 minutes and an acute phase response. Working diagnosis: core features, exclusion of mimics such as rheumatoid arthritis and fibromyalgia, response to oral corticosteroids within a week and normal inflammatory markers within 4 weeks. Giant cell arteritis may occur abruptly early in the course. Treatment often lasts 1 to 2 years; taper gradually once symptoms are controlled; relapse is common and responds to restarting or increasing the dose. Assess for relapse, GCA and steroid adverse effects, and manage osteoporosis risk. Refer to rheumatology if the diagnosis is doubtful (atypical features, no acute phase response, poor response), if steroids cannot be reduced without relapse, or if needed for more than 2 years.", source: "nice-cks-polymyalgia-rheumatica", locator: "CKS Polymyalgia rheumatica: Summary", review: "unreviewed" },
+    { id: "MSK-PMR-020", text: "Baseline tests to exclude mimics (full list, CK, TSH, protein electrophoresis, rheumatoid factor or anti-CCP); imaging; urgent high-dose steroids for GCA; bone protection detail and steroid card; methotrexate as a steroid-sparing agent. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

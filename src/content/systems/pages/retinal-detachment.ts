@@ -173,7 +173,7 @@ export const retinalDetachment: TopicPage = {
           student: "Acuity indicates whether the macula is on or off; a field defect and RAPD suggest an established detachment. A normal direct ophthalmoscope view does not exclude a peripheral tear.",
         },
         node: "curtain",
-        claims: ["EYE-RD-020"],
+        claims: ["EYE-RD-001", "EYE-RD-020"],
       },
     ],
     confirmatory: [
@@ -186,8 +186,8 @@ export const retinalDetachment: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Field loss, a curtain, or reduced acuity with flashes or floaters: same-day referral to the eye emergency service", claims: ["EYE-RD-020"] },
-      { action: "New flashes or floaters without field loss or reduced vision: urgent assessment by someone able to examine the peripheral retina, with advice to return at once if a shadow appears", claims: ["EYE-RD-020"] },
+      { action: "Field loss, a curtain, or reduced acuity with flashes or floaters: same-day referral to the eye emergency service", claims: ["EYE-RD-001"] },
+      { action: "New flashes or floaters without field loss or reduced vision: urgent assessment within 24 hours by someone competent in slit-lamp examination and indirect ophthalmoscopy, with advice to return at once if a shadow appears", claims: ["EYE-RD-001"] },
     ],
     firstLine: [
       { action: "Retinal tear without detachment: laser retinopexy or cryotherapy to weld the retina around the break", claims: ["EYE-RD-020"] },
@@ -308,9 +308,10 @@ export const retinalDetachment: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksRD, S.ukGuidance, S.textbook],
   claims: [
     { id: "EYE-RD-010", text: "Attachment of the neurosensory retina to the RPE and dependence of photoreceptors on it; vitreous liquefaction and posterior vitreous detachment; formation of horseshoe tears; rhegmatogenous, tractional and exudative types; risk factors; symptoms of flashes, floaters and field loss and the inverted relationship between field defect and detachment; examination findings including tobacco dust; consequences of macular detachment; proliferative vitreoretinopathy; conditions needed for a retinal break to progress; features of migraine aura. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "EYE-RD-020", text: "Same-day referral for flashes or floaters with field loss or reduced acuity; urgent peripheral retinal examination for new flashes or floaters alone; dilated examination with indentation; B-scan ultrasound when there is no fundal view; OCT of the macula; laser retinopexy or cryotherapy for tears; vitrectomy, scleral buckling or pneumatic retinopexy for detachment; greater urgency when the macula is attached; posturing and avoidance of flying and nitrous oxide with intraocular gas; examination of the other eye. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "EYE-RD-001", text: "Retinal detachment separates the neurosensory retina from the pigment epithelium: rhegmatogenous (most common, from a tear as the vitreous separates), exudative and tractional (proliferative diabetic retinopathy). Incidence about 10 to 15 per 100,000 a year. Risk factors: myopia, family history, trauma, cataract surgery, proliferative diabetic retinopathy. Untreated symptomatic detachment leads to permanent visual loss; repair before the macula detaches reduces the risk. Suspect with new floaters or flashes, sudden painless progressive field loss or reduced, blurred or distorted vision. With signs of sight-threatening disease (field loss, reduced acuity, fundal signs of detachment or vitreous haemorrhage): same-day referral to an ophthalmologist with retinal expertise. Without them: urgent review within 24 hours by someone competent in slit-lamp and indirect ophthalmoscopy. Advise on driving, warning signs and eye protection in at-risk sports.", source: "nice-cks-retinal-detachment", locator: "CKS Retinal detachment: Summary", review: "unreviewed" },
+    { id: "EYE-RD-020", text: "Specialist examination with indentation, B-scan ultrasound and OCT; laser or cryotherapy for tears; positioning while awaiting surgery; vitrectomy, buckling and pneumatic retinopexy; gas tamponade precautions; re-detachment. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

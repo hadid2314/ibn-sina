@@ -164,7 +164,7 @@ export const rosacea: TopicPage = {
           student: "Persistent centrofacial erythema or phymatous change is diagnostic on its own; flushing, papules and pustules, telangiectasia and eye features support it. Ask about topical steroid use.",
         },
         node: "erythema",
-        claims: ["SK-ROS-020"],
+        claims: ["SK-ROS-001"],
       },
     ],
     confirmatory: [
@@ -177,22 +177,22 @@ export const rosacea: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Eye pain, photophobia or reduced vision: urgent ophthalmology review for possible keratitis", claims: ["SK-ROS-020"] },
+      { action: "Eye pain, photophobia or reduced vision: urgent ophthalmology review for possible keratitis", claims: ["SK-ROS-001", "SK-ROS-020"] },
       { action: "Stop any topical corticosteroid on the face, warning that redness may flare briefly", claims: ["SK-ROS-020"] },
     ],
     firstLine: [
-      { action: "Identify and avoid triggers; daily broad-spectrum high-factor sunscreen; soap-free cleanser and non-oily emollient; cosmetic camouflage if wanted", claims: ["SK-ROS-020"] },
-      { action: "Papules and pustules: topical ivermectin; alternatives are topical metronidazole or azelaic acid", claims: ["SK-ROS-020"] },
-      { action: "Persistent erythema: topical brimonidine used as needed, warning of rebound redness", claims: ["SK-ROS-020"] },
-      { action: "Ocular symptoms: lid hygiene and lubricating eye drops", claims: ["SK-ROS-020"] },
+      { action: "Identify and avoid triggers; daily broad-spectrum high-factor sunscreen; soap-free cleanser and non-oily emollient; cosmetic camouflage if wanted", claims: ["SK-ROS-001"] },
+      { action: "Mild to moderate papules and pustules: topical ivermectin first line; alternatives include topical metronidazole or azelaic acid", claims: ["SK-ROS-001", "SK-ROS-020"] },
+      { action: "Persistent erythema: topical brimonidine used as needed, warning of rebound redness", claims: ["SK-ROS-001"] },
+      { action: "Ocular symptoms: lid hygiene and lubricating eye drops", claims: ["SK-ROS-001"] },
     ],
     definitive: [
-      { action: "Moderate to severe papulopustular disease: add a course of oral doxycycline to topical treatment, then maintain with topical treatment", claims: ["SK-ROS-020"] },
-      { action: "Telangiectasia: vascular laser or intense pulsed light, which is often not available on the NHS", claims: ["SK-ROS-020"] },
+      { action: "Moderate to severe papulopustular disease: add a course of oral doxycycline to topical treatment, then maintain with topical treatment", claims: ["SK-ROS-001"] },
+      { action: "Telangiectasia: vascular laser or intense pulsed light, which is often not available on the NHS", claims: ["SK-ROS-001", "SK-ROS-020"] },
     ],
     escalation: [
-      { action: "Refer to dermatology if not responding, if the diagnosis is uncertain or for rhinophyma (laser or surgical reshaping); specialists may use low-dose isotretinoin", claims: ["SK-ROS-020"] },
-      { action: "Address psychological distress, which can be out of proportion to the visible signs", claims: ["SK-ROS-020"] },
+      { action: "Refer to dermatology if not responding, if the diagnosis is uncertain or for rhinophyma (laser or surgical reshaping); specialists may use low-dose isotretinoin", claims: ["SK-ROS-001", "SK-ROS-020"] },
+      { action: "Address psychological distress, which can be out of proportion to the visible signs", claims: ["SK-ROS-001"] },
     ],
   },
   reasoning: [
@@ -301,9 +301,10 @@ export const rosacea: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksRosacea, S.ukGuidance, S.textbook],
   claims: [
     { id: "SK-ROS-010", text: "Facial vascular control; triggers; neurovascular hyper-reactivity, cathelicidin and Demodex hypotheses; flushing, persistent erythema, telangiectasia, papules and pustules without comedones; phymatous and ocular disease; differentiation from acne and lupus; worsening with topical corticosteroids. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "SK-ROS-020", text: "Clinical diagnosis; autoantibodies and biopsy only to exclude mimics; slit-lamp examination for eye symptoms; trigger avoidance, sun protection and skin care; topical ivermectin, metronidazole or azelaic acid for papules and pustules; brimonidine for erythema; oral doxycycline for more severe disease; laser for telangiectasia; lid hygiene and lubricants; urgent ophthalmology for suspected keratitis; dermatology referral, isotretinoin and surgery for rhinophyma. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "SK-ROS-001", text: "Rosacea is a chronic inflammatory centrofacial condition diagnosed by phenotype: at least one diagnostic feature (phymatous change, persistent erythema) or two major features (flushing, papules and pustules, telangiectasia, ocular rosacea). Ocular rosacea can cause blepharitis, chalazion, conjunctivitis, keratitis or anterior uveitis, with or without skin disease. Triggers include UV light, alcohol, smoking, spicy food, hot drinks, temperature, stress and exercise. Advise trigger avoidance, sun protection, skincare and camouflage; address psychosocial impact. First line by phenotype: topical brimonidine for persistent erythema, topical ivermectin for mild to moderate papules and pustules, adding oral doxycycline for moderate to severe papules and pustules; review response. Refer to dermatology if erythema or papules do not respond, severe telangiectasia persists or the diagnosis is uncertain; plastic surgery for non-inflamed phymatous disease; ophthalmology (urgency by judgement) for suspected keratitis or uveitis or unresponsive eye symptoms.", source: "nice-cks-rosacea", locator: "CKS Rosacea: Summary", review: "unreviewed" },
+    { id: "SK-ROS-020", text: "ANA and biopsy to exclude mimics; slit-lamp examination; stopping facial corticosteroids; topical metronidazole and azelaic acid as alternatives; rebound redness with brimonidine; laser or intense pulsed light; specialist isotretinoin. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

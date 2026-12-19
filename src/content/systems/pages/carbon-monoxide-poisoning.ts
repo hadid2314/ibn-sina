@@ -159,7 +159,7 @@ export const carbonMonoxidePoisoning: TopicPage = {
           student: "Raised COHb (higher baseline in smokers), normal PaO2, metabolic acidosis with raised lactate in severe cases. A normal level after oxygen does not exclude exposure.",
         },
         node: "test",
-        claims: ["GM-CO-020"],
+        claims: ["GM-CO-001", "GM-CO-020"],
       },
       { test: "12-lead ECG and troponin", shows: "Myocardial ischaemia or arrhythmia.", node: "cardiac", claims: ["GM-CO-020"] },
     ],
@@ -167,18 +167,18 @@ export const carbonMonoxidePoisoning: TopicPage = {
       { test: "Pregnancy test in women of childbearing age; glucose; paracetamol and salicylate levels if self-poisoning is possible", shows: "Fetal risk lowers the threshold for specialist advice; looks for co-ingestion.", node: "symptoms", claims: ["GM-CO-020"] },
     ],
     definitive: [
-      { test: "Neurological and cognitive assessment, with brain imaging if abnormal", shows: "Baseline and later detection of delayed neuropsychiatric sequelae.", node: "dns", claims: ["GM-CO-020"] },
+      { test: "Neurological and cognitive assessment, with brain imaging if abnormal", shows: "Baseline and later detection of delayed neuropsychiatric sequelae.", node: "dns", claims: ["GM-CO-001", "GM-CO-020"] },
     ],
   },
   management: {
     immediate: [
-      { action: "Remove from the source (without endangering rescuers); ABCDE; 100% oxygen through a tight-fitting non-rebreather mask with reservoir; intubate and ventilate with 100% oxygen if consciousness is reduced", claims: ["GM-CO-020"] },
+      { action: "Remove from the source (without endangering rescuers); ABCDE; 100% oxygen through a tight-fitting non-rebreather mask with reservoir; intubate and ventilate with 100% oxygen if consciousness is reduced", claims: ["GM-CO-001", "GM-CO-020"] },
     ],
     firstLine: [
-      { action: "Continue high-flow oxygen until COHb is low and symptoms have resolved; cardiac monitoring; treat seizures and acidosis; consider cyanide toxicity in smoke inhalation with severe lactic acidosis", claims: ["GM-CO-020"] },
+      { action: "Continue 100% oxygen until symptoms have resolved and COHb is 2% or lower in non-smokers (10% or lower in smokers); cardiac monitoring; treat seizures and acidosis; consider cyanide toxicity in smoke inhalation with severe lactic acidosis", claims: ["GM-CO-001", "GM-CO-020"] },
     ],
     definitive: [
-      { action: "Before discharge: identify the source, advise not to return until it is made safe, check others in the household, inform the gas emergency service or relevant authority, advise on CO alarms; arrange follow-up for delayed neuropsychiatric symptoms", claims: ["GM-CO-020"] },
+      { action: "Before discharge: identify the source, advise not to return until it is made safe, check others in the household, inform the gas emergency service or relevant authority, advise on CO alarms; arrange follow-up for delayed neuropsychiatric symptoms", claims: ["GM-CO-001", "GM-CO-020"] },
     ],
     escalation: [
       { action: "Severe cases (loss of consciousness, neurological signs, myocardial ischaemia, pregnancy, very high COHb): seek specialist advice from the poisons information service and discuss hyperbaric oxygen; critical care if needed", claims: ["GM-CO-020"] },
@@ -289,9 +289,10 @@ export const carbonMonoxidePoisoning: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksCO, S.ukGuidance, S.textbook],
   claims: [
     { id: "GM-CO-010", text: "Sources of CO; affinity for haemoglobin about 200 to 250 times that of oxygen; carboxyhaemoglobin, reduced oxygen content and left shift of the dissociation curve; normal PaO2; cytochrome oxidase and myoglobin binding and neuroinflammation; clinical features and household clustering; myocardial injury; delayed neuropsychiatric sequelae; fetal vulnerability; COHb half-life about 4 to 5 hours on air and roughly 1 hour on 100% oxygen; cyanide co-poisoning in fires; conflicting evidence on hyperbaric oxygen. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "GM-CO-020", text: "Co-oximetry COHb on arterial or venous gas; pulse oximetry unreliable; ECG and troponin; pregnancy test and co-ingestion screen; neurological follow-up; removal from source, 100% oxygen by non-rebreather mask or ventilation; continuing oxygen until COHb low and symptoms resolved; consider cyanide in smoke inhalation; source safety, household checks, reporting and CO alarms; specialist and poisons service advice for severe cases and pregnancy, including hyperbaric oxygen. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "GM-CO-001", text: "Carbon monoxide binds haemoglobin with about 240 times the affinity of oxygen, forming carboxyhaemoglobin and causing tissue hypoxia; it is underdiagnosed (about 40 deaths and over 440 admissions a year in England and Wales). Sources include faulty fuel-burning appliances, engine exhaust in enclosed spaces, fire smoke, barbecues or camping stoves indoors and shisha. Suspect when symptoms correlate with exposure to a source. Highest risk: older people, children, pregnancy, cardiorespiratory disease, anaemia. Low exposure: headache, dizziness, nausea; high exposure: confusion, hypotension, myocardial infarction, loss of consciousness; chronic exposure: cognitive and neuropsychological problems. Management: exhaled CO breath test, heparinised venous sample, CO-pulse oximetry if available, 100% oxygen by tight-fitting mask until asymptomatic and COHb 2% or lower in non-smokers (10% or lower in smokers), neurological examination, emergency referral if needed or at increased risk, advice to avoid re-exposure and follow-up for delayed symptoms.", source: "nice-cks-carbon-monoxide-poisoning", locator: "CKS Carbon monoxide poisoning: Summary", review: "unreviewed" },
+    { id: "GM-CO-020", text: "Arterial or venous gas co-oximetry in hospital; ECG and troponin; pregnancy test and co-ingestion screen; intubation; cyanide toxicity in smoke inhalation; informing the gas emergency service; poisons service advice and hyperbaric oxygen in severe cases. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

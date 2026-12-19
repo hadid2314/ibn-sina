@@ -159,7 +159,7 @@ export const cholesteatoma: TopicPage = {
           student: "Attic crust, retraction pocket, marginal or attic perforation, keratin or granulation. A wax-like crust over the attic should be treated as suspicious. Tuning forks suggest a conductive loss.",
         },
         node: "keratin",
-        claims: ["ENT-CHOL-020"],
+        claims: ["ENT-CHOL-001", "ENT-CHOL-020"],
       },
       { test: "Ear swab only if discharge persists despite treatment", shows: "Guides topical therapy; does not make or exclude the diagnosis.", node: "discharge", claims: ["ENT-CHOL-020"] },
     ],
@@ -174,18 +174,18 @@ export const cholesteatoma: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Same-day ENT assessment if there is facial weakness, vertigo, sudden hearing loss, mastoid swelling, severe headache, fever, neck stiffness or drowsiness with a discharging ear", claims: ["ENT-CHOL-020"] },
+      { action: "Same-day ENT assessment if there is facial weakness, vertigo, sudden hearing loss, mastoid swelling, severe headache, fever, neck stiffness or drowsiness with a discharging ear", claims: ["ENT-CHOL-001", "ENT-CHOL-020"] },
     ],
     firstLine: [
-      { action: "Refer suspected cholesteatoma to ENT on a prompt (not routine watch-and-wait) basis; do not keep repeating antibiotic courses in primary care", claims: ["ENT-CHOL-020"] },
+      { action: "Refer suspected cholesteatoma to ENT on a prompt (not routine watch-and-wait) basis; do not keep repeating antibiotic courses in primary care", claims: ["ENT-CHOL-001", "ENT-CHOL-020"] },
       { action: "While awaiting assessment: keep the ear dry, aural toilet by microsuction, and topical antibiotic drops (with or without steroid) to settle infection", claims: ["ENT-CHOL-020"] },
     ],
     definitive: [
       { action: "Surgical removal: mastoidectomy (canal wall up or canal wall down) with repair of the drum and, at the same or a later operation, ossicular reconstruction. The first aim is a safe, dry ear; hearing comes second", claims: ["ENT-CHOL-020"] },
-      { action: "Long-term follow-up for residual or recurrent disease: clinic microscopy, diffusion-weighted MRI or a planned second-look operation; regular cleaning of a mastoid cavity", claims: ["ENT-CHOL-020"] },
+      { action: "Long-term follow-up for residual or recurrent disease: clinic microscopy, diffusion-weighted MRI or a planned second-look operation; regular cleaning of a mastoid cavity", claims: ["ENT-CHOL-001", "ENT-CHOL-020"] },
     ],
     escalation: [
-      { action: "Intracranial or other serious complication: admit, intravenous antibiotics, urgent imaging, joint ENT and neurosurgical care and urgent mastoid surgery", claims: ["ENT-CHOL-020"] },
+      { action: "Intracranial or other serious complication: admit, intravenous antibiotics, urgent imaging, joint ENT and neurosurgical care and urgent mastoid surgery", claims: ["ENT-CHOL-001", "ENT-CHOL-020"] },
       { action: "Patient unfit for or declining surgery: regular microsuction and topical treatment under ENT, accepting the ongoing risk; hearing aid options (including bone conduction) for residual loss", claims: ["ENT-CHOL-020"] },
     ],
   },
@@ -295,9 +295,10 @@ export const cholesteatoma: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksChol, S.ukGuidance, S.textbook],
   claims: [
     { id: "ENT-CHOL-010", text: "Middle ear anatomy and ventilation, formation of attic retraction pockets, keratin accumulation and infection, mechanisms of bone erosion, typical otoscopic appearance, the pattern of ossicular loss, and the anatomical basis of facial nerve, labyrinthine and intracranial complications. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "ENT-CHOL-020", text: "Otoscopy including the attic, tuning forks and facial nerve examination; ENT referral for suspected cholesteatoma with same-day referral for complications; otomicroscopy, audiometry and CT of the temporal bones; topical treatment and microsuction as temporary measures; mastoid surgery as definitive treatment; follow-up with diffusion-weighted MRI or second-look surgery; emergency management of intracranial complications. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "ENT-CHOL-001", text: "Cholesteatoma is a benign but locally invasive mass of keratinising squamous epithelium in the middle ear or mastoid, usually acquired (retraction pocket, perforation or implantation) and rarely congenital. Complications include recurrent infection, hearing loss, temporal bone erosion with facial palsy, vertigo, mastoiditis, meningitis and intracranial abscess. Suspect with recurrent or persistent unilateral purulent discharge, progressive hearing loss or tinnitus, ear pain, vertigo or facial weakness (advanced disease). Examine both ears for a white mass, retraction pocket with debris, perforation or bone erosion, plus head, neck and cranial nerves; if the drum cannot be seen, treat empirically or refer for otomicroscopy. Admit as an emergency for advanced disease or serious complications; otherwise prompt ENT referral for audiology, imaging, diagnosis, surgery and follow-up. Prolonged follow-up after surgery detects residual or recurrent disease.", source: "nice-cks-cholesteatoma", locator: "CKS Cholesteatoma: Summary", review: "unreviewed" },
+    { id: "ENT-CHOL-020", text: "Ear swab use; otomicroscopy, audiometry, CT and diffusion-weighted MRI; aural toilet and topical drops while waiting; mastoidectomy options; management of intracranial complications; non-surgical care. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

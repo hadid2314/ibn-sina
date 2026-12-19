@@ -164,12 +164,12 @@ export const meniereDisease: TopicPage = {
           student: "Duration separates Ménière disease from positional vertigo (seconds) and neuritis (days). A negative Dix-Hallpike test and normal neurology support the diagnosis.",
         },
         node: "vertigo",
-        claims: ["ENT-MEN-020"],
+        claims: ["ENT-MEN-001", "ENT-MEN-020"],
       },
     ],
     confirmatory: [
-      { test: "Pure tone audiometry, repeated over time", shows: "Documents sensorineural loss in the affected ear, typically low to mid frequency and fluctuating; required to make the diagnosis.", node: "audiogram", claims: ["ENT-MEN-020"] },
-      { test: "ENT assessment to confirm the diagnosis", shows: "The diagnosis rests on clinical criteria (recurrent vertigo of typical duration, documented hearing loss, fluctuating aural symptoms) and exclusion of other causes.", node: "hydrops", claims: ["ENT-MEN-020"] },
+      { test: "Pure tone audiometry, repeated over time", shows: "Documents sensorineural loss in the affected ear, typically low to mid frequency and fluctuating; required to make the diagnosis.", node: "audiogram", claims: ["ENT-MEN-001"] },
+      { test: "ENT assessment to confirm the diagnosis", shows: "The diagnosis rests on clinical criteria (recurrent vertigo of typical duration, documented hearing loss, fluctuating aural symptoms) and exclusion of other causes.", node: "hydrops", claims: ["ENT-MEN-001"] },
     ],
     definitive: [
       { test: "MRI of the internal acoustic meatus", shows: "Excludes vestibular schwannoma and other retrocochlear lesions as the cause of asymmetric hearing loss and tinnitus.", node: "audiogram", claims: ["ENT-MEN-020"] },
@@ -178,13 +178,13 @@ export const meniereDisease: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Acute attack: a short course of prochlorperazine or an antihistamine (cyclizine, cinnarizine or promethazine), given by a buccal or intramuscular route if vomiting", claims: ["ENT-MEN-020"] },
-      { action: "Admit if vomiting is severe enough to need intravenous fluids", claims: ["ENT-MEN-020"] },
+      { action: "Acute attack: a short course of prochlorperazine or an antihistamine (cyclizine, cinnarizine or promethazine), given by a buccal or intramuscular route if vomiting", claims: ["ENT-MEN-001"] },
+      { action: "Admit if vomiting is severe enough to need intravenous fluids", claims: ["ENT-MEN-001"] },
     ],
     firstLine: [
-      { action: "Refer to ENT to confirm the diagnosis and exclude other causes", claims: ["ENT-MEN-020"] },
-      { action: "A trial of betahistine to reduce the frequency and severity of attacks", detail: "Widely used in the UK although the trial evidence for benefit is weak.", claims: ["ENT-MEN-020"] },
-      { action: "Safety advice: stop driving and inform the DVLA; consider risks at work, on ladders, with machinery and when swimming; keep rescue medicine to hand", claims: ["ENT-MEN-020"] },
+      { action: "Refer to ENT to confirm the diagnosis and exclude other causes", claims: ["ENT-MEN-001"] },
+      { action: "A trial of betahistine to reduce the frequency and severity of attacks", detail: "Widely used in the UK although the trial evidence for benefit is weak.", claims: ["ENT-MEN-001"] },
+      { action: "Safety advice: stop driving and inform the DVLA; consider risks at work, on ladders, with machinery and when swimming; keep rescue medicine to hand", claims: ["ENT-MEN-001", "ENT-MEN-020"] },
       { action: "Hearing aids, tinnitus support, vestibular rehabilitation for imbalance between attacks, and attention to anxiety and low mood", claims: ["ENT-MEN-020"] },
     ],
     definitive: [
@@ -301,9 +301,10 @@ export const meniereDisease: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksMeniere, S.ukGuidance, S.textbook],
   claims: [
     { id: "ENT-MEN-010", text: "Endolymph physiology; endolymphatic hydrops and the membrane rupture theory with their uncertainties; clinical syndrome of episodic vertigo lasting 20 minutes to hours with fluctuating low-frequency sensorineural hearing loss, tinnitus and aural fullness; natural history including burnout of vertigo, permanent hearing loss, drop attacks and bilateral involvement; differential diagnosis by duration of vertigo; hydrops in asymptomatic ears. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "ENT-MEN-020", text: "Clinical assessment with audiometry; ENT referral to confirm the diagnosis; MRI to exclude vestibular schwannoma; short course of prochlorperazine or an antihistamine for attacks with buccal or intramuscular routes when vomiting; trial of betahistine for prevention; driving cessation and DVLA notification; hearing, tinnitus and psychological support and vestibular rehabilitation; intratympanic corticosteroid or gentamicin and surgery in refractory disease. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "ENT-MEN-001", text: "Meniere disease causes episodes of vertigo, fluctuating hearing loss, tinnitus and aural fullness, possibly from endolymphatic hydrops; it is an uncommon cause of vertigo. Definite diagnosis: two or more spontaneous vertigo episodes of 20 minutes to 12 hours, audiometrically documented low-to-medium frequency sensorineural loss in the affected ear, fluctuating aural symptoms, and no better vestibular diagnosis (probable: episodes of 20 minutes to 24 hours with fluctuating aural symptoms). Confirmation needs ENT referral and formal audiology. Advise keeping medicine to hand and considering risks of driving, swimming and machinery. Acute attacks: a short course of prochlorperazine or an antihistamine; admit for intravenous labyrinthine sedatives and fluids if severe. Consider a trial of betahistine to reduce frequency and severity.", source: "nice-cks-menieres-disease", locator: "CKS Meniere's disease: Summary", review: "unreviewed" },
+    { id: "ENT-MEN-020", text: "Informing the DVLA; MRI of the internal acoustic meatus and vestibular tests; hearing aids, tinnitus support and vestibular rehabilitation; intratympanic steroid or gentamicin; surgery; reassessment for another diagnosis. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

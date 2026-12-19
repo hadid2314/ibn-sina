@@ -166,7 +166,7 @@ export const contactDermatitis: TopicPage = {
           student: "Ask about occupation, hobbies, cosmetics, jewellery, gloves, topical medicines, timing after contact and change on days off. Diagnosis is clinical.",
         },
         node: "exposure",
-        claims: ["SK-CD-020"],
+        claims: ["SK-CD-001"],
       },
     ],
     confirmatory: [
@@ -174,7 +174,7 @@ export const contactDermatitis: TopicPage = {
         test: "Patch testing (dermatology)",
         shows: "Identifies the allergen in suspected allergic contact dermatitis, in persistent or occupational hand dermatitis and when eczema does not respond to treatment.",
         node: "patch",
-        claims: ["SK-CD-020"],
+        claims: ["SK-CD-001"],
       },
     ],
     definitive: [
@@ -183,21 +183,21 @@ export const contactDermatitis: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Identify and stop contact with the suspected irritant or allergen", claims: ["SK-CD-020"] },
+      { action: "Identify and stop contact with the suspected irritant or allergen", claims: ["SK-CD-001"] },
       { action: "Severe acute blistering or facial reaction (for example to hair dye): a potent topical corticosteroid or a short oral corticosteroid course, and check for airway or systemic involvement", claims: ["SK-CD-020"] },
     ],
     firstLine: [
-      { action: "Soap substitute and frequent emollients to restore the barrier", claims: ["SK-CD-020"] },
-      { action: "Topical corticosteroid matched in potency to site and severity (potent for hands, mild for face and flexures) until settled", claims: ["SK-CD-020"] },
+      { action: "Soap substitute and frequent emollients to restore the barrier", claims: ["SK-CD-001"] },
+      { action: "Topical corticosteroid matched in potency to site and severity (potent for hands, mild for face and flexures) until settled", claims: ["SK-CD-001", "SK-CD-020"] },
       { action: "Hand protection: appropriate gloves with cotton liners for wet work, dried hands, and reduced wet-work time", claims: ["SK-CD-020"] },
     ],
     definitive: [
-      { action: "Refer for patch testing, then give written advice on avoiding each relevant allergen and where it is found", claims: ["SK-CD-020"] },
-      { action: "Occupational health involvement and workplace changes; occupational dermatitis is reportable by the employer", claims: ["SK-CD-020"] },
+      { action: "Refer for patch testing, then give written advice on avoiding each relevant allergen and where it is found", claims: ["SK-CD-001", "SK-CD-020"] },
+      { action: "Occupational health involvement and workplace changes; occupational dermatitis is reportable by the employer", claims: ["SK-CD-001", "SK-CD-020"] },
     ],
     escalation: [
-      { action: "Chronic hand dermatitis not controlled by avoidance and topical treatment: dermatology for topical calcineurin inhibitors, phototherapy or systemic treatment such as alitretinoin", claims: ["SK-CD-020"] },
-      { action: "Treat secondary bacterial infection", claims: ["SK-CD-020"] },
+      { action: "Chronic hand dermatitis not controlled by avoidance and topical treatment: dermatology for topical calcineurin inhibitors, phototherapy or systemic treatment such as alitretinoin", claims: ["SK-CD-001", "SK-CD-020"] },
+      { action: "Treat secondary bacterial infection", claims: ["SK-CD-001"] },
     ],
   },
   reasoning: [
@@ -306,9 +306,10 @@ export const contactDermatitis: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksContactDerm, S.ukGuidance, S.textbook],
   claims: [
     { id: "SK-CD-010", text: "Epidermal barrier function; irritant contact dermatitis as direct non-immune barrier injury; allergic contact dermatitis as hapten-driven type IV hypersensitivity with sensitisation and elicitation phases; common irritants and allergens; clinical features and distribution; principle of patch testing; distinction from type I latex allergy; factors influencing sensitisation. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "SK-CD-020", text: "Clinical diagnosis from exposure history and distribution; patch testing for suspected allergic, persistent or occupational dermatitis; mycology, swabs or biopsy when uncertain; avoidance of the cause; soap substitutes and emollients; topical corticosteroids matched to site and severity; short oral corticosteroid for severe acute reactions; hand protection; occupational health involvement and reporting; specialist treatments for chronic hand dermatitis; treatment of secondary infection. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "SK-CD-001", text: "Allergic contact dermatitis is a type IV (delayed) hypersensitivity after sensitisation (cosmetics, fragrances, hair dye, nickel, topical medicines, plants); irritant contact dermatitis is non-immunological and needs no sensitisation (wet work, detergents, acids and alkalis). Atopic, allergic and irritant dermatitis are hard to tell apart and may coexist. Acute disease shows erythema and vesicles; chronic disease dryness, lichenification and fissuring; distribution helps (finger webs suggest irritant). Patch testing may be needed to identify the cause. Treat by avoiding the stimulus, liberal emollients, topical corticosteroids as appropriate, and treating secondary infection. Consider dermatology referral for occupational dermatitis (employers must report occupational skin disease to the Health and Safety Executive), severe, chronic or recurrent dermatitis especially of hands and face, loss of control, or atypical or unresponsive disease.", source: "nice-cks-dermatitis-contact", locator: "CKS Dermatitis - contact: Summary", review: "unreviewed" },
+    { id: "SK-CD-020", text: "Mycology, swabs and biopsy; severe facial or blistering reactions and oral corticosteroids; corticosteroid potency by site; glove advice; calcineurin inhibitors, phototherapy and systemic treatment. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

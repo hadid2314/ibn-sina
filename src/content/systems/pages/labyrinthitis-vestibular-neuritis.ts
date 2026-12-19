@@ -165,7 +165,7 @@ export const labyrinthitisVestibularNeuritis: TopicPage = {
           student: "A peripheral HINTS pattern (abnormal head impulse, unidirectional nystagmus, no skew) in a person with continuous vertigo supports neuritis. Any central feature means the person is treated as a possible stroke.",
         },
         node: "nyst",
-        claims: ["ENT-LVN-020"],
+        claims: ["ENT-LVN-001", "ENT-LVN-020"],
       },
       { test: "Tuning fork tests (Weber and Rinne) and a bedside hearing check", shows: "New unilateral sensorineural loss points to labyrinthitis or another inner ear or vascular cause and raises the urgency.", node: "hearing", claims: ["ENT-LVN-020"] },
     ],
@@ -179,20 +179,20 @@ export const labyrinthitisVestibularNeuritis: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Exclude a central cause first: any HINTS feature of a central lesion, new neurological sign, new severe headache or inability to stand needs emergency assessment for stroke", claims: ["ENT-LVN-020"] },
-      { action: "Admit if vomiting prevents oral fluids or the person cannot manage safely at home; give fluids and a parenteral anti-emetic", claims: ["ENT-LVN-020"] },
+      { action: "Exclude a central cause first: any HINTS feature of a central lesion, new neurological sign, new severe headache or inability to stand needs emergency assessment for stroke", claims: ["ENT-LVN-001", "ENT-LVN-020"] },
+      { action: "Admit if vomiting prevents oral fluids or the person cannot manage safely at home; give fluids and a parenteral anti-emetic", claims: ["ENT-LVN-001"] },
     ],
     firstLine: [
-      { action: "Explain the condition and its expected course: the worst is over in a few days and most people recover over several weeks", claims: ["ENT-LVN-020"] },
-      { action: "A short course (a few days only) of a vestibular sedative such as prochlorperazine or an antihistamine (cyclizine, cinnarizine or promethazine) for severe nausea and vertigo", claims: ["ENT-LVN-020"] },
-      { action: "Encourage normal activity as soon as possible; advise not to drive, work at height or operate machinery while dizzy", claims: ["ENT-LVN-020"] },
+      { action: "Explain the condition and its expected course: the worst is over in a few days and most people recover over several weeks", claims: ["ENT-LVN-001"] },
+      { action: "A short course (a few days only) of a vestibular sedative such as prochlorperazine or an antihistamine (cyclizine, cinnarizine or promethazine) for severe nausea and vertigo", claims: ["ENT-LVN-001"] },
+      { action: "Encourage normal activity as soon as possible; advise not to drive, work at height or operate machinery while dizzy", claims: ["ENT-LVN-001"] },
     ],
     definitive: [
       { action: "Vestibular rehabilitation exercises, with referral for supervised rehabilitation if symptoms persist", claims: ["ENT-LVN-020"] },
     ],
     escalation: [
       { action: "Sudden unilateral hearing loss: urgent ENT assessment, where corticosteroids are considered", claims: ["ENT-LVN-020"] },
-      { action: "Refer if symptoms are not improving after about a week, persist beyond about six weeks, or the diagnosis is in doubt", claims: ["ENT-LVN-020"] },
+      { action: "Refer if symptoms are not improving after about a week, persist beyond about six weeks, or the diagnosis is in doubt", claims: ["ENT-LVN-001"] },
       { action: "Suspected bacterial labyrinthitis (ear infection, cholesteatoma or meningitis with vertigo and hearing loss): emergency admission for intravenous antibiotics and ENT review", claims: ["ENT-LVN-020"] },
     ],
   },
@@ -302,9 +302,10 @@ export const labyrinthitisVestibularNeuritis: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cksVN, S.ukGuidance, S.textbook],
   claims: [
     { id: "ENT-LVN-010", text: "Vestibular anatomy and the vestibulo-ocular reflex; tonic firing asymmetry as the cause of vertigo and nystagmus; distinction between vestibular neuritis and labyrinthitis by cochlear involvement; presumed viral cause and bacterial labyrinthitis; direction of nystagmus and the head impulse test; central compensation; outcomes including persistent dizziness and later positional vertigo; uncertainty about cause and corticosteroids. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "ENT-LVN-020", text: "Bedside diagnosis with otoscopy, neurological examination and HINTS in continuous vertigo; tuning fork tests and audiometry when hearing is affected; MRI when a central cause is suspected; admission for intractable vomiting; reassurance, a few days only of prochlorperazine or an antihistamine, early mobilisation and safety advice about driving; vestibular rehabilitation; urgent ENT assessment for sudden unilateral hearing loss; referral when not improving after about a week or persisting beyond about six weeks; emergency care for suspected bacterial labyrinthitis. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "ENT-LVN-001", text: "Vestibular neuronitis is acute, isolated, spontaneous, prolonged peripheral vertigo, thought to be vestibular nerve inflammation, often after a viral infection; labyrinthitis is a separate diagnosis that includes hearing loss, whereas hearing is unaffected in vestibular neuronitis. Severe symptoms usually last 2 to 3 days, with gradual recovery over weeks through central compensation. Signs: unidirectional horizontal (or horizontal-torsional) nystagmus beating away from the affected ear, suppressed by fixation; the head impulse test may be positive. Differentials include BPPV, labyrinthitis, Meniere disease, and central causes (migraine, stroke, cerebellar tumour, MS). Advise resuming activity early and on driving, work and falls. Severe nausea: buccal or intramuscular prochlorperazine or intramuscular cyclizine; otherwise a short course of oral prochlorperazine, cinnarizine, cyclizine or promethazine. Admit if oral fluids cannot be tolerated. Refer with atypical or neurological symptoms, no improvement after a week, or symptoms beyond 6 weeks.", source: "nice-cks-vestibular-neuronitis", locator: "CKS Vestibular neuronitis: Summary", review: "unreviewed" },
+    { id: "ENT-LVN-020", text: "HINTS examination detail and emergency assessment of central features; tuning fork tests and audiometry; MRI with diffusion-weighted imaging; vestibular testing; vestibular rehabilitation; urgent ENT and steroids for sudden hearing loss; bacterial labyrinthitis management. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
