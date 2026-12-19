@@ -189,20 +189,23 @@ test.describe("gastroenterology explorer", () => {
     await expect(page.locator("#claim-GI-BLD-006")).toContainText("Recommendations 1.4.3 and 1.4.4");
   });
 
-  test("five questions: wrong, corrected and retried, with a saved RAG record", async ({ page }) => {
+  test("five questions: one tap each, marked automatically, with confidence and a saved record", async ({ page }) => {
     await page.goto("/gastro/coeliac-disease#practice");
-    // Q1: self-marked, one key point.
-    await page.locator("#ans-0").fill("gluten damages villi so less iron");
-    await page.getByText("Guessed", { exact: true }).click();
-    await page.getByRole("button", { name: "Check my answer" }).click();
-    await page.getByRole("button", { name: "0.5" }).click();
-    await expect(page.getByText("The exact gap")).toBeVisible();
+    const sure = (name: string) => page.locator(".sure-row").getByRole("button", { name, exact: true });
+    // Confidence stays locked until an answer is picked.
+    await expect(sure("Sure")).toBeDisabled();
+    // Q1: pick the missing link, right but a guess.
+    await expect(page.locator(".gap-chain li.gap")).toHaveCount(1);
+    await page.getByRole("button", { name: /Villous atrophy is worst in the proximal small bowel/ }).click();
+    await sure("Guessing").click();
+    await expect(page.locator(".verdict")).toContainText("Correct");
+    await expect(page.getByText("Right, but a guess.")).toBeVisible();
     await page.getByRole("button", { name: "Next question" }).click();
-    // Q2: self-marked zero.
-    await page.locator("#ans-1").fill("eczema");
-    await page.getByText("Confident", { exact: true }).click();
-    await page.getByRole("button", { name: "Check my answer" }).click();
-    await page.getByRole("button", { name: "0", exact: true }).click();
+    // Q2: a confident wrong answer.
+    await page.getByRole("button", { name: /Ulcerative colitis, proctosigmoiditis/ }).click();
+    await sure("Sure").click();
+    await expect(page.locator(".verdict")).toContainText("Not quite");
+    await expect(page.getByText("Sure but wrong.")).toBeVisible();
     await page.getByRole("button", { name: "Next question" }).click();
     // Q3 to Q5: wrong, wrong, right.
     for (const [choice, right] of [
@@ -210,30 +213,45 @@ test.describe("gastroenterology explorer", () => {
       ["Test now on her current diet", false],
       ["An IgG-based test", true],
     ] as const) {
-      await page.getByText(choice).click();
-      await page.getByText("Unsure", { exact: true }).click();
-      await page.getByRole("button", { name: "Check my answer" }).click();
+      await page.locator(".options").getByRole("button", { name: new RegExp(choice) }).click();
+      await sure("Unsure").click();
       await expect(page.locator(".verdict")).toContainText(right ? "Correct" : "Not quite");
-      if (!right) await expect(page.getByText("The exact error")).toBeVisible();
-      await page.getByRole("button", { name: /Next question|See my result/ }).click();
+      await page.getByRole("button", { name: /Next question|See my score/ }).click();
     }
-    await expect(page.getByRole("heading", { name: "Result" })).toBeVisible();
-    await expect(page.locator(".result-big")).toContainText("1.5/5");
-    await expect(page.locator(".result-big")).toContainText("1/3");
-    await expect(page.locator(".result-big .rag")).toHaveText("Red");
-    await expect(page.getByText("Saved in this browser only")).toBeVisible();
+    await expect(page.locator(".result-card")).toBeVisible();
+    await expect(page.locator(".result-card .score-ring")).toContainText("40%");
+    await expect(page.locator(".result-count")).toContainText("2 of 5 right");
+    await expect(page.locator(".result-card .rag")).toHaveText("Red");
+    await expect(page.locator(".answer-strip li")).toHaveCount(5);
+    await expect(page.getByText("Saved in this browser")).toBeVisible();
     await expect(page.getByRole("link", { name: /Next up:/ })).toBeVisible();
 
     const stored = await page.evaluate(() => JSON.parse(localStorage.getItem("ibnsina.progress.v1") ?? "{}"));
     expect(stored.topics["coeliac-disease"].rag).toBe("red");
+    expect(stored.topics["coeliac-disease"].attempts[0].answers.map((a: { score: number }) => a.score)).toEqual([1, 0, 0, 0, 1]);
+    expect(stored.topics["coeliac-disease"].attempts[0].answers[1].confidence).toBe("C");
 
-    // A complete retry starts from Q1 with nothing filled in.
-    await page.getByRole("button", { name: "Try these questions again" }).click();
-    await expect(page.locator("#ans-0")).toHaveValue("");
+    // A complete retry starts from Q1 with nothing picked.
+    await page.getByRole("button", { name: "Try again" }).click();
+    await expect(page.locator(".option[aria-pressed=true]")).toHaveCount(0);
+    await expect(sure("Sure")).toBeDisabled();
 
     await page.goto("/progress");
-    await expect(page.getByRole("table")).toContainText("Coeliac disease");
-    await expect(page.getByRole("table")).toContainText("Red");
+    await expect(page.locator(".prog-hero")).toContainText("40%");
+    await expect(page.locator(".prog-hero")).toContainText("2");
+    await expect(page.locator(".prog-list")).toContainText("Coeliac disease");
+    await expect(page.locator(".prog-conf")).toContainText("Sure");
+  });
+
+  test("keyboard: a letter picks, S U or G locks in, N moves on", async ({ page }) => {
+    await page.goto("/gastro/coeliac-disease#practice");
+    await page.locator("#practice-root").waitFor();
+    await page.keyboard.press("b");
+    await expect(page.locator(".option[aria-pressed=true]")).toHaveCount(1);
+    await page.keyboard.press("u");
+    await expect(page.locator(".verdict")).toBeVisible();
+    await page.keyboard.press("n");
+    await expect(page.locator(".q-type")).toContainText("Q2.");
   });
 
   for (const path of ["/", "/systems/gi", "/gastro/jaundice", "/gastro/jaundice#mechanism", "/gastro/jaundice#practice", "/gastro/jaundice#curiosity", "/gastro/jaundice#mind-map", "/gastro/nausea", "/patient-log", "/progress"]) {

@@ -16,6 +16,7 @@ import ClaimChips from "./ClaimChips";
 import Mechanism, { kindLabel } from "./Mechanism";
 import MindMap from "./MindMap";
 import Practice from "./Practice";
+import type { QuickSet } from "@/content/gastro/topics/quick";
 import { plates } from "@/content/gastro/plates";
 import PatientViewer from "@/components/patient3d/PatientViewer";
 
@@ -120,7 +121,7 @@ const shownCount: Record<Level, number> = { beginner: 4, student: 8, advanced: 8
 /** Where the page sits: its system for the breadcrumb and the tag beside "Condition". Gastro pages default to their region. */
 export type TopicPlace = { systemLabel: string; systemHref: string; tag: string };
 
-export default function TopicView({ topic, entry, place }: { topic: TopicPage; entry: CatalogueEntry; place?: TopicPlace }) {
+export default function TopicView({ topic, entry, place, quick }: { topic: TopicPage; entry: CatalogueEntry; place?: TopicPlace; quick: QuickSet }) {
   const [level, setLevel] = useLevel();
   const [tab, setTab] = useTab();
   const [focus, setFocus] = useState<{ id?: string; nonce: number }>({ nonce: 0 });
@@ -625,8 +626,8 @@ export default function TopicView({ topic, entry, place }: { topic: TopicPage; e
           {tab === "practice" && (
             <>
               <h2>Five assessed questions</h2>
-              <p className="panel-intro">One at a time. Rate your confidence before you check. Q1 and Q2 you mark yourself against a checklist; Q3 to Q5 are marked strictly.</p>
-              <Practice topic={topic} />
+              <p className="panel-intro">One at a time. Tap an answer, then tap how sure you are. Each one is marked straight away.</p>
+              <Practice topic={topic} quick={quick} />
             </>
           )}
 
