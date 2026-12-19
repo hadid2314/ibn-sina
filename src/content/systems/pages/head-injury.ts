@@ -125,9 +125,9 @@ export const headInjury: TopicPage = {
       from: [{ id: "gcs", verb: "triggers urgent", type: "reveals" }],
       why: {
         beginner: "A scan shows bleeding, fractures and swelling.",
-        student: "Non-contrast CT head is the imaging of choice for acute head injury. Cervical spine imaging when clinical risk factors are present.",
+        student: "Non-contrast CT head is the imaging of choice for acute head injury; MRI is not the first test and skull X-rays are not used to diagnose brain injury. Cervical spine imaging when clinical risk factors are present.",
       },
-      claims: ["NEP-HI-020"],
+      claims: ["NEP-HI-001"],
     },
     {
       id: "herniation",
@@ -181,31 +181,32 @@ export const headInjury: TopicPage = {
         node: "gcs",
         claims: ["NEP-HI-020"],
       },
-      { test: "Clotting screen if anticoagulated; group and save if other injuries; blood alcohol is not a reason to attribute reduced GCS to alcohol", shows: "Coagulopathy and associated injuries.", node: "subdural", claims: ["NEP-HI-020"] },
+      { test: "Clotting screen if anticoagulated; group and save if other injuries; only blame intoxication for a low GCS once brain injury has been excluded", shows: "Coagulopathy and associated injuries.", node: "subdural", claims: ["NEP-HI-001", "NEP-HI-020"] },
     ],
     confirmatory: [
-      { test: "CT head within 1 hour: GCS below 13 at first assessment, below 15 at 2 hours, suspected open or depressed or basal skull fracture, post-traumatic seizure, focal deficit, more than one vomit", shows: "Haematoma, contusion, fracture, swelling.", node: "ct", claims: ["NEP-HI-020"] },
-      { test: "CT head within a few hours if loss of consciousness or amnesia with age 65 or over, bleeding disorder, dangerous mechanism or long retrograde amnesia; anticoagulant use lowers the threshold further", shows: "Delayed or slowly expanding bleeds.", node: "ct", claims: ["NEP-HI-020"] },
+      { test: "Adults (16 and over): CT head within 1 hour if GCS 12 or less at first ED assessment, GCS below 15 at 2 hours, suspected open or depressed or basal skull fracture, post-traumatic seizure, focal deficit, or more than one vomit", shows: "Haematoma, contusion, fracture, swelling. Under 16s have their own criteria (for example GCS below 14, suspected non-accidental injury).", node: "ct", claims: ["NEP-HI-001"] },
+      { test: "Adults: CT head within 8 hours of injury if any loss of consciousness or amnesia plus age 65 or over, a bleeding or clotting disorder, a dangerous mechanism, or more than 30 minutes of retrograde amnesia; consider CT within 8 hours for anyone on anticoagulants or antiplatelets other than aspirin alone", shows: "Delayed or slowly expanding bleeds. If the person arrives more than 8 hours after injury, scan within the hour.", node: "ct", claims: ["NEP-HI-001"] },
     ],
     definitive: [
-      { test: "CT cervical spine when clinical decision rules indicate; MRI for suspected cord or ligament injury", shows: "Cervical spine fracture or instability.", node: "skull", claims: ["NEP-HI-020"] },
+      { test: "CT cervical spine within 1 hour for high-risk adults (for example GCS 12 or less, intubated, or neck injury suspected with age 65 or over, dangerous mechanism or limb neurology); MRI as well if there are neurological signs", shows: "Cervical spine fracture or instability.", node: "skull", claims: ["NEP-HI-001"] },
     ],
   },
   management: {
     immediate: [
       { action: "ABCDE with cervical spine immobilisation; oxygen; avoid hypoxia and hypotension; treat hypoglycaemia and seizures", claims: ["NEP-HI-020"] },
-      { action: "GCS of 8 or less or unable to protect the airway: anaesthetic help for intubation and ventilation", claims: ["NEP-HI-020"] },
+      { action: "GCS of 8 or less or unable to protect the airway: early anaesthetic help for intubation and ventilation", claims: ["NEP-HI-001"] },
+      { action: "GCS of 12 or less without active bleeding elsewhere: consider tranexamic acid 2 g intravenously in adults, within 2 hours of injury and before imaging", claims: ["NEP-HI-001"] },
     ],
     firstLine: [
-      { action: "Reverse anticoagulation urgently when there is intracranial bleeding, following local protocols", claims: ["NEP-HI-020"] },
+      { action: "Reverse anticoagulation urgently when there is intracranial bleeding: prothrombin complex concentrate for vitamin K antagonists; specific reversal agents for DOACs per MHRA advice", claims: ["NEP-HI-001", "NEP-HI-020"] },
       { action: "Analgesia, neurological observations at set intervals, head elevation, treat nausea", claims: ["NEP-HI-020"] },
     ],
     definitive: [
       { action: "Neurosurgical evacuation of significant extradural or acute subdural haematoma; burr holes for symptomatic chronic subdural haematoma", claims: ["NEP-HI-020"] },
-      { action: "Minor head injury with normal assessment or CT: discharge with a responsible adult and written advice on warning signs and return", claims: ["NEP-HI-020"] },
+      { action: "Minor head injury with normal assessment or CT: discharge with a responsible adult and written advice on warning signs and return. Admit if GCS has not returned to 15 (or baseline), CT shows new important injury, or worrying symptoms persist", claims: ["NEP-HI-001", "NEP-HI-020"] },
     ],
     escalation: [
-      { action: "Discuss all significant CT findings, GCS of 8 or less persisting after resuscitation, unexplained confusion, deteriorating GCS or penetrating injury with neurosurgery; critical care for ICP control", claims: ["NEP-HI-020"] },
+      { action: "Discuss with neurosurgery: surgically significant CT findings, GCS 8 or less after resuscitation, unexplained confusion for more than 4 hours, deteriorating GCS, progressive focal signs, a seizure without full recovery, penetrating injury or CSF leak", detail: "Critical care for intracranial pressure control is not covered in detail by NICE NG232.", claims: ["NEP-HI-001", "NEP-HI-020"] },
     ],
   },
   reasoning: [
@@ -315,9 +316,10 @@ export const headInjury: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng232, S.ukGuidance, S.textbook],
   claims: [
     { id: "NEP-HI-010", text: "Monro-Kellie doctrine, cerebral perfusion pressure and autoregulation; primary and secondary brain injury; concussion and diffuse axonal injury; extradural (middle meningeal artery, lucid interval, lens-shaped) and subdural (bridging veins, crescent-shaped, chronic in older and anticoagulated people) haematomas; skull and basal skull fracture signs; signs of raised ICP and herniation; post-concussion symptoms and their proposed causes. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "NEP-HI-020", text: "Assessment and management of head injury: ABCDE with cervical spine protection, GCS, pupils and glucose; criteria for CT head within 1 hour (GCS below 13 at first assessment, below 15 at 2 hours, suspected open, depressed or basal skull fracture, post-traumatic seizure, focal deficit, more than one vomit) and within a few hours (loss of consciousness or amnesia with age 65 or over, bleeding disorder, dangerous mechanism, long retrograde amnesia; anticoagulant use); cervical spine imaging; airway protection at GCS 8 or less; anticoagulant reversal; neurological observations; neurosurgical referral and evacuation; discharge with a responsible adult and written advice. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "NEP-HI-001", text: "Adults: CT head within 1 hour for GCS 12 or less initially, below 15 at 2 hours, suspected open, depressed or basal skull fracture, post-traumatic seizure, focal deficit or more than one vomit; within 8 hours with loss of consciousness or amnesia plus age 65 or over, bleeding disorder, dangerous mechanism or over 30 minutes' retrograde amnesia; consider within 8 hours on anticoagulant or antiplatelet (not aspirin alone); separate under-16 criteria; CT not MRI first, no skull X-ray; CT cervical spine criteria; ABC first, intoxication assumed only after brain injury excluded; early airway help at GCS 8 or less; consider tranexamic acid at GCS 12 or less within 2 hours; reversal of anticoagulation; admission criteria; neurosurgical discussion criteria.", source: "nice-ng232", locator: "Recommendations 1.3.17, 1.4.1 to 1.4.16, 1.5.1 to 1.5.13, 1.6.1 to 1.6.11, 1.9.1", review: "unreviewed" },
+    { id: "NEP-HI-020", text: "Detailed ABCDE measures (oxygen, glucose, head elevation), clotting and group and save, surgical techniques for haematoma, intracranial pressure control. Not yet checked against other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

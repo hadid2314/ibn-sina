@@ -165,9 +165,9 @@ export const depression: TopicPage = {
           student: "Establishes core and associated symptoms, duration, impairment, past episodes, past mania or hypomania, alcohol and drugs, psychosocial stressors and supports. Ask directly about suicidal thoughts, plans, intent, previous self-harm and protective factors.",
         },
         node: "mse",
-        claims: ["PSY-DEP-020"],
+        claims: ["PSY-DEP-001"],
       },
-      { test: "A validated questionnaire such as the PHQ-9", shows: "A baseline measure of severity; a score of 16 or more indicates more severe depression.", node: "scores", claims: ["PSY-DEP-020"] },
+      { test: "A validated questionnaire such as the PHQ-9", shows: "A baseline measure of severity; a score of 16 or more indicates more severe depression.", node: "scores", claims: ["PSY-DEP-001"] },
     ],
     confirmatory: [
       { test: "Blood tests guided by the history: full blood count, thyroid function, glucose or HbA1c, urea and electrolytes, liver function, vitamin B12 and folate", shows: "Looks for physical contributors such as hypothyroidism and anaemia. Depression itself has no diagnostic test.", node: "scores", claims: ["PSY-DEP-020"] },
@@ -178,21 +178,21 @@ export const depression: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Assess suicide risk; if there is a plan, intent or psychosis, arrange same-day mental health assessment (crisis team); consider the Mental Health Act if the person is at serious risk and refuses help", claims: ["PSY-DEP-020"] },
+      { action: "Assess suicide risk; if there is a plan, intent or psychosis, arrange same-day mental health assessment (crisis team); consider the Mental Health Act if the person is at serious risk and refuses help", claims: ["PSY-DEP-001", "PSY-DEP-020"] },
       { action: "Agree a safety plan: warning signs, coping steps, people and services to contact, and making the environment safer; involve family or carers with consent", claims: ["PSY-DEP-020"] },
     ],
     firstLine: [
-      { action: "Less severe depression: discuss options and offer guided self-help or another psychological therapy (CBT, behavioural activation) first; an antidepressant if the person prefers", claims: ["PSY-DEP-020"] },
-      { action: "More severe depression: individual CBT with an antidepressant, usually an SSRI such as sertraline", claims: ["PSY-DEP-020"] },
+      { action: "Less severe depression (PHQ-9 below 16): shared decision, considering the least intensive option first (guided self-help), then group or individual CBT or behavioural activation, exercise, mindfulness, IPT or counselling; do not routinely offer an antidepressant unless that is the person's informed preference", claims: ["PSY-DEP-001"] },
+      { action: "More severe depression (PHQ-9 16 or more): shared decision; individual CBT combined with an antidepressant heads NICE's list, with individual CBT or behavioural activation, or an antidepressant alone, as other first-line choices", detail: "An SSRI is the first choice of antidepressant for most people. Sertraline is a common example but is not named by NICE.", claims: ["PSY-DEP-001", "PSY-DEP-020"] },
       { action: "Advice on sleep, activity, alcohol and social contact; address stressors such as debt, housing and work", claims: ["PSY-DEP-020"] },
     ],
     definitive: [
-      { action: "Review within 2 weeks of starting an antidepressant, and within 1 week for people aged 18 to 25 or at higher risk of suicide", claims: ["PSY-DEP-020"] },
-      { action: "Continue the antidepressant for at least 6 months after remission, longer after recurrent episodes; stop by gradual taper and explain discontinuation symptoms", claims: ["PSY-DEP-020"] },
+      { action: "Review usually within 2 weeks of starting an antidepressant, and at 1 week for people aged 18 to 25 or when there is particular concern about suicide; warn about early agitation and suicidal thoughts", claims: ["PSY-DEP-001"] },
+      { action: "Continue the antidepressant for at least 6 months, including after symptoms remit; stop by gradual taper and explain withdrawal symptoms", claims: ["PSY-DEP-001", "PSY-DEP-020"] },
     ],
     escalation: [
-      { action: "No response after an adequate trial: check adherence and diagnosis, then increase the dose, switch to another SSRI or another class (for example mirtazapine or venlafaxine), or add psychological therapy", claims: ["PSY-DEP-020"] },
-      { action: "Specialist options: augmentation with lithium or an antipsychotic; an antipsychotic added for psychotic depression; electroconvulsive therapy for severe, life-threatening depression (not eating or drinking, high suicide risk, catatonia)", claims: ["PSY-DEP-020"] },
+      { action: "No response after 4 weeks at a therapeutic dose (4 to 6 weeks for therapy): check adherence and diagnosis, then increase the dose, switch within the class or to another class (an SNRI, or a TCA or MAOI in secondary care), or add psychological therapy", claims: ["PSY-DEP-001"] },
+      { action: "Specialist options: adding mirtazapine or trazodone, a second-generation antipsychotic, or lithium; an antipsychotic added for psychotic depression; consider ECT for severe depression when a rapid response is needed (for example not eating or drinking), other treatments have failed, or the person prefers it", claims: ["PSY-DEP-001", "PSY-DEP-020"] },
     ],
   },
   reasoning: [
@@ -302,9 +302,10 @@ export const depression: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng222, S.ukGuidance, S.textbook],
   claims: [
     { id: "PSY-DEP-010", text: "Predisposing, precipitating and perpetuating factors for depression, monoamine, HPA axis and neuroplasticity hypotheses and their limits, the cognitive triad, core, biological and cognitive symptoms, mental state findings, differential diagnosis including bipolar depression and pseudodementia, suicide risk factors, and adverse effects of SSRIs including hyponatraemia. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "PSY-DEP-020", text: "Assessment including suicide risk and safety planning; PHQ-9 with a score of 16 or more indicating more severe depression; blood tests for physical contributors; psychological therapy first for less severe depression and CBT with an SSRI for more severe depression; review within 2 weeks, or 1 week for ages 18 to 25 or higher risk; continuation for at least 6 months after remission with tapered withdrawal; switching, augmentation, antipsychotic for psychotic depression and electroconvulsive therapy; crisis team and Mental Health Act. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "PSY-DEP-001", text: "Ask directly about suicidal ideation; urgent specialist referral for considerable immediate risk; PHQ-9 below 16 less severe, 16 or more more severe; less severe: least intensive first (guided self-help), no routine antidepressant unless the person prefers; more severe: shared choice, CBT plus antidepressant first in the table, SSRIs first choice for most; review usually within 2 weeks, at 1 week if aged 18 to 25 or suicide concern; at least 6 months of treatment; no response after 4 weeks at therapeutic dose prompts dose increase, switch or combination; augmentation options in specialist care; ECT criteria.", source: "nice-ng222", locator: "Recommendations 1.2.8 to 1.2.12, 1.4.3, 1.5.1 to 1.5.3 and table 1, 1.6.1 and table 2, 1.9.1 to 1.9.6, 1.13.1; terms used (less and more severe depression)", review: "unreviewed" },
+    { id: "PSY-DEP-020", text: "Blood tests for physical contributors; crisis team, Mental Health Act and safety plan details; sertraline as an example SSRI; psychotic depression management and catatonia as an ECT indication not read in NG222. Not yet checked against other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
