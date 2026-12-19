@@ -47,7 +47,7 @@ export const wellbeingChecks: TopicPage = {
         beginner: "The surgery invites a person who feels well for a check-up, or uses another visit to check their health.",
         student: "Call and recall programmes, annual checks in learning disability and severe mental illness, and opportunistic checks create a chance to detect silent risk and unmet needs.",
       },
-      claims: ["OTP-WBC-010", "OTP-WBC-020"],
+      claims: ["OTP-WBC-010", "OTP-WBC-001", "OTP-WBC-020"],
     },
     {
       id: "risk",
@@ -170,16 +170,16 @@ export const wellbeingChecks: TopicPage = {
           student: "Inputs for the cardiovascular risk estimate and targets for behaviour change; flags people who need further assessment.",
         },
         node: "risk",
-        claims: ["OTP-WBC-020"],
+        claims: ["OTP-WBC-001"],
       },
       { test: "Brief mood screening questions and questions about sleep, social circumstances and safety", shows: "Possible depression or anxiety, social stressors, carer strain or abuse needing further assessment.", node: "mind", claims: ["OTP-WBC-020"] },
     ],
     confirmatory: [
-      { test: "Lipid profile and HbA1c (with renal function where indicated)", shows: "Dyslipidaemia, diabetes or raised diabetes risk, and kidney function for risk scoring.", node: "score", claims: ["OTP-WBC-020"] },
+      { test: "Lipid profile and HbA1c (with renal function where indicated)", shows: "Dyslipidaemia, diabetes or raised diabetes risk, and kidney function for risk scoring.", node: "score", claims: ["OTP-WBC-001", "OTP-WBC-020"] },
       { test: "Ambulatory or home blood pressure monitoring if clinic reading is raised", shows: "Confirms or excludes hypertension and identifies white-coat effect.", node: "bp", claims: ["OTP-WBC-020"] },
     ],
     definitive: [
-      { test: "10-year cardiovascular risk score (for example QRISK)", shows: "Estimated risk that frames lifestyle and treatment decisions.", node: "score", claims: ["OTP-WBC-020"] },
+      { test: "10-year cardiovascular risk score (for example QRISK)", shows: "Estimated risk that frames lifestyle and treatment decisions.", node: "score", claims: ["OTP-WBC-001", "OTP-WBC-020"] },
     ],
   },
   management: {
@@ -188,15 +188,15 @@ export const wellbeingChecks: TopicPage = {
       { action: "Disclosure of abuse or safeguarding concern: follow safeguarding procedures", claims: ["OTP-WBC-020"] },
     ],
     firstLine: [
-      { action: "Feed back results in plain language and agree one or two priorities the person chooses", claims: ["OTP-WBC-020"] },
-      { action: "Brief interventions and referral: smoking cessation, alcohol advice, weight management, physical activity, social prescribing, money and employment advice", claims: ["OTP-WBC-020"] },
+      { action: "Feed back results in plain language and agree one or two priorities the person chooses", claims: ["OTP-WBC-001", "OTP-WBC-020"] },
+      { action: "Brief interventions and referral: smoking cessation, alcohol advice, weight management, physical activity, social prescribing, money and employment advice", claims: ["OTP-WBC-001", "OTP-WBC-020"] },
     ],
     definitive: [
-      { action: "Treat confirmed risk factors: hypertension, diabetes, and statin discussion when 10-year cardiovascular risk is 10% or more", claims: ["OTP-WBC-020"] },
+      { action: "Treat confirmed risk factors: hypertension, diabetes, and statin discussion when 10-year cardiovascular risk is 10% or more", claims: ["OTP-WBC-002", "OTP-WBC-020"] },
       { action: "Assess and manage low mood or anxiety, with follow-up and talking therapy referral where appropriate", claims: ["OTP-WBC-020"] },
     ],
     escalation: [
-      { action: "Very high cholesterol or a strong family history: consider familial hypercholesterolaemia and specialist referral", claims: ["OTP-WBC-020"] },
+      { action: "Very high cholesterol or a strong family history: consider familial hypercholesterolaemia and specialist referral", claims: ["OTP-WBC-002", "OTP-WBC-020"] },
       { action: "People with a learning disability or severe mental illness: reasonable adjustments, carer involvement and follow-up of every abnormal finding", claims: ["OTP-WBC-020"] },
     ],
   },
@@ -306,9 +306,11 @@ export const wellbeingChecks: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng238, S.nhsHealthCheck, S.ukGuidance, S.textbook],
   claims: [
     { id: "OTP-WBC-010", text: "Silent cardiovascular and metabolic risk factors and how they combine; links between social stressors, mood and physical health; health inequalities and premature mortality in learning disability and severe mental illness; diagnostic overshadowing; consequences of unaddressed risk; and the debate on the benefit of general population health checks. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "OTP-WBC-001", text: "NHS Health Check (England): free check of cardiovascular risk for people aged 40 to 74 without heart disease, chronic kidney disease, diabetes, hypertension, atrial fibrillation, TIA, familial hypercholesterolaemia, heart failure, peripheral arterial disease or stroke, not on a statin, and not previously found to have a 10-year risk of 20% or more; invited by the GP or local council every 5 years. It takes 20 to 30 minutes: height, weight, waist, blood pressure, cholesterol and possibly blood glucose, with family history, smoking, alcohol, physical activity, age, sex and ethnicity recorded. Results give a 10-year cardiovascular risk score plus BMI, blood pressure, cholesterol, alcohol score, activity and diabetes risk, with discussion of changes and referral to local services; people over 65 are also told about dementia symptoms.", source: "nhs-england-health-check", locator: "Whole page", review: "unreviewed" },
+    { id: "OTP-WBC-002", text: "NG238: QRISK3 for people 25 to 84 without CVD (and type 2 diabetes); no risk tool for type 1 diabetes, CKD (eGFR under 60 or albuminuria) or familial hypercholesterolaemia. Primary prevention: offer atorvastatin 20 mg at QRISK3 10% or more, aim for over 40% fall in non-HDL; consider at 85 and over. Secondary prevention: atorvastatin 80 mg whatever the cholesterol (lower if interactions, adverse-effect risk or preference), target LDL 2.0 or non-HDL 2.6 mmol/L or less; consider ezetimibe even if target met; PCSK9 inhibitors or inclisiran per appraisals. CKD: atorvastatin 20 mg, increase if eGFR 30 or more and target missed. Specialist assessment if total cholesterol over 9.0 or non-HDL over 7.5 mmol/L. Transaminases under 3 times normal do not exclude a statin. Check lipids and transaminases at 2 to 3 months, transaminases at 12 months; creatine kinase only with symptoms. Ezetimibe if statins are not tolerated. No plant stanols or sterols.", source: "nice-ng238", locator: "Recommendations 1.1.7 to 1.1.9, 1.3.11, 1.4.5, 1.4.8, 1.5.6, 1.5.7, 1.6.1, 1.6.7 to 1.6.13, 1.7.1 to 1.7.10, 1.8.1, 1.8.2, 1.10.1 to 1.10.4, 1.11.1 to 1.11.10", review: "unreviewed" },
     { id: "OTP-WBC-020", text: "Wellbeing check content and actions in general UK terms: NHS Health Check for adults aged 40 to 74 without cardiovascular disease every five years; annual health checks for people with a learning disability from age 14 and physical health checks in severe mental illness; blood pressure, BMI, waist, lipids, HbA1c, smoking, alcohol screening (AUDIT-C), physical activity and a 10-year cardiovascular risk score (QRISK); confirmation of clinic blood pressure of 140/90 mmHg or more with ambulatory or home monitoring; HbA1c of 48 mmol/mol or more suggesting diabetes; statin discussion at 10-year risk of 10% or more; brief interventions, social prescribing and referral; mood screening and suicide risk assessment; safeguarding; familial hypercholesterolaemia referral; reasonable adjustments. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

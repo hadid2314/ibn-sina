@@ -163,7 +163,7 @@ export const lipoma: TopicPage = {
         test: "Ultrasound of the lump",
         shows: "Confirms a superficial fatty lesion when the diagnosis is uncertain, and is the urgent first test when a soft tissue lump has features suggesting sarcoma.",
         node: "imaging",
-        claims: ["SK-LIP-020"],
+        claims: ["SK-LIP-001", "SK-LIP-020"],
       },
     ],
     definitive: [
@@ -173,7 +173,7 @@ export const lipoma: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Any soft tissue lump that is larger than 5 cm, deep, painful, increasing in size or recurrent: arrange urgent ultrasound, and refer on a suspected cancer pathway if findings suggest or cannot exclude sarcoma", claims: ["SK-LIP-020"] },
+      { action: "Any soft tissue lump that is larger than 5 cm, deep, painful, increasing in size or recurrent: arrange urgent ultrasound, and refer on a suspected cancer pathway if findings suggest or cannot exclude sarcoma", claims: ["SK-LIP-001", "SK-LIP-020"] },
     ],
     firstLine: [
       { action: "Typical small superficial lipoma: explain that it is benign and offer no treatment; advise the patient to return if it grows, becomes painful or changes", claims: ["SK-LIP-020"] },
@@ -182,7 +182,7 @@ export const lipoma: TopicPage = {
       { action: "Surgical excision with the capsule, usually under local anaesthetic, for pain, functional problems, cosmetic concern or diagnostic doubt; send the specimen for histology", claims: ["SK-LIP-020"] },
     ],
     escalation: [
-      { action: "Suspected or confirmed sarcoma: management by a specialist sarcoma multidisciplinary team; do not attempt local excision first", claims: ["SK-LIP-020"] },
+      { action: "Suspected or confirmed sarcoma: management by a specialist sarcoma multidisciplinary team; do not attempt local excision first", claims: ["SK-LIP-001", "SK-LIP-020"] },
       { action: "Multiple or painful lipomas: consider an inherited or syndromic cause and refer to dermatology or surgery as appropriate", claims: ["SK-LIP-020"] },
     ],
   },
@@ -292,9 +292,10 @@ export const lipoma: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng12, S.ukGuidance, S.textbook],
   claims: [
     { id: "SK-LIP-010", text: "Anatomy of subcutaneous fat; lipoma as a benign, clonal, encapsulated tumour of mature adipocytes; clinical signs and their anatomical basis; variants and syndromes with multiple lipomas; distinction from epidermoid cyst; liposarcoma as a separate entity and the clinical features that raise concern for it; typical ultrasound, MRI and histological appearances; persistence despite weight loss. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "SK-LIP-001", text: "NICE NG12 (sarcoma, 1.11): adults with an unexplained lump that is increasing in size: consider an urgent direct access ultrasound; consider a suspected cancer pathway referral if the ultrasound suggests soft tissue sarcoma, or if it is uncertain and clinical concern persists. Children and young people: very urgent direct access ultrasound, and very urgent referral (appointment within 48 hours) on the same findings. Bone: suspected cancer pathway referral for adults with an X-ray suggesting bone sarcoma; very urgent X-ray for unexplained bone swelling or pain in children and young people, and very urgent referral if it suggests sarcoma.", source: "nice-ng12", locator: "Recommendations 1.11.1 to 1.11.7", review: "unreviewed" },
     { id: "SK-LIP-020", text: "Clinical diagnosis of typical small superficial lipomas without investigation; ultrasound when uncertain and urgently for soft tissue lumps that are larger than 5 cm, deep, painful, enlarging or recurrent; suspected cancer referral, MRI and specialist-arranged biopsy for possible sarcoma, avoiding unplanned excision; reassurance with safety-net advice; excision with histology for symptomatic, cosmetic or doubtful lesions; referral for multiple or painful lipomas. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

@@ -193,7 +193,7 @@ export const lumpInGroin: TopicPage = {
       { action: "Advise the patient to seek urgent help if the hernia becomes painful, tender or will not go back", claims: ["GIP-LIG-020"] },
     ],
     definitive: [
-      { action: "Treat the cause of reactive nodes; refer suspected malignant nodes on an urgent cancer pathway; vascular referral for femoral aneurysm; drain an abscess", claims: ["GIP-LIG-020"] },
+      { action: "Treat the cause of reactive nodes; refer suspected malignant nodes on an urgent cancer pathway; vascular referral for femoral aneurysm; drain an abscess", claims: ["GIP-LIG-001", "GIP-LIG-020"] },
     ],
     escalation: [
       { action: "Strangulated bowel: emergency laparotomy or bowel resection; critical care if septic", claims: ["GIP-LIG-020"] },
@@ -304,9 +304,10 @@ export const lumpInGroin: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng12, S.ukGuidance, S.textbook],
   claims: [
     { id: "GIP-LIG-010", text: "Anatomy of the inguinal and femoral canals and superficial inguinal lymph drainage; indirect and direct inguinal hernias; femoral hernia and its strangulation risk; inguinal lymphadenopathy causes; saphena varix and femoral (including false) aneurysm; examination features (pubic tubercle, reducibility, cough impulse, pulsation); incarceration, obstruction and strangulation; why inguinal hernias are commoner in men. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "GIP-LIG-001", text: "NICE NG12 (read 2026-12-19): consider a very urgent full blood count for leukaemia in adults with generalised lymphadenopathy, pallor, persistent fatigue, unexplained fever, infection, bruising, bleeding, petechiae or hepatosplenomegaly (offer it in children and young people). Consider a suspected cancer pathway referral for non-Hodgkin or Hodgkin lymphoma in adults with unexplained lymphadenopathy (or splenomegaly for non-Hodgkin), taking account of fever, night sweats, breathlessness, pruritus or weight loss; in children and young people consider a very urgent referral (within 48 hours). Children with unexplained petechiae or hepatosplenomegaly need immediate assessment for leukaemia.", source: "nice-ng12", locator: "Recommendations 1.10.1 to 1.10.8", review: "unreviewed" },
     { id: "GIP-LIG-020", text: "Examination standing and lying with scrotal, abdominal and drainage-area examination; bloods and lactate if painful and irreducible; groin ultrasound and duplex; CT for obstruction; node biopsy; emergency resuscitation and surgical repair for strangulation or obstruction; prompt repair of femoral hernias; elective repair or watchful waiting for inguinal hernias; safety-netting; urgent cancer referral for suspicious nodes; vascular referral for aneurysm. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

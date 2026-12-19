@@ -181,7 +181,7 @@ export const subcutaneousLump: TopicPage = {
         node: "redflag",
         claims: ["SKP-SCL-020"],
       },
-      { test: "Ultrasound for any lump that is not clearly benign, and urgently for a growing or worrying lump", shows: "Lipoma, cyst, abscess, node, ganglion or a solid mass needing further imaging.", node: "imaging", claims: ["SKP-SCL-020"] },
+      { test: "Ultrasound for any lump that is not clearly benign, and urgently for a growing or worrying lump", shows: "Lipoma, cyst, abscess, node, ganglion or a solid mass needing further imaging.", node: "imaging", claims: ["SKP-SCL-001", "SKP-SCL-020"] },
     ],
     confirmatory: [
       { test: "MRI arranged by or with the sarcoma team for a suspected sarcoma", shows: "Size, depth, compartment and relation to neurovascular structures.", node: "imaging", claims: ["SKP-SCL-020"] },
@@ -194,7 +194,7 @@ export const subcutaneousLump: TopicPage = {
   management: {
     immediate: [
       { action: "Abscess with sepsis, rapid spread or severe pain out of proportion: ABCDE, blood cultures, antibiotics and urgent surgical review for possible necrotising infection", claims: ["SKP-SCL-020"] },
-      { action: "Suspected sarcoma: urgent suspected cancer referral; do not excise, aspirate or biopsy outside the specialist pathway", claims: ["SKP-SCL-020"] },
+      { action: "Suspected sarcoma: urgent suspected cancer referral; do not excise, aspirate or biopsy outside the specialist pathway", claims: ["SKP-SCL-001", "SKP-SCL-020"] },
     ],
     firstLine: [
       { action: "Abscess: incision and drainage; antibiotics if there is surrounding cellulitis, systemic features or immunosuppression", claims: ["SKP-SCL-020"] },
@@ -314,9 +314,10 @@ export const subcutaneousLump: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng12, S.ukGuidance, S.textbook],
   claims: [
     { id: "SKP-SCL-010", text: "Anatomy of the subcutis and deep fascia; features and origin of lipoma, epidermoid and pilar cysts, abscess, lymph node, neurofibroma, aneurysm, ganglion and soft tissue sarcoma; sarcoma red flags (growing, over 5 cm, deep, painful, recurrent); patterns of sarcoma spread; abscess complications; relation between lipoma and liposarcoma. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "SKP-SCL-001", text: "NICE NG12 (sarcoma, 1.11): adults with an unexplained lump that is increasing in size: consider an urgent direct access ultrasound; consider a suspected cancer pathway referral if the ultrasound suggests soft tissue sarcoma, or if it is uncertain and clinical concern persists. Children and young people: very urgent direct access ultrasound, and very urgent referral (appointment within 48 hours) on the same findings. Bone: suspected cancer pathway referral for adults with an X-ray suggesting bone sarcoma; very urgent X-ray for unexplained bone swelling or pain in children and young people, and very urgent referral if it suggests sarcoma.", source: "nice-ng12", locator: "Recommendations 1.11.1 to 1.11.7", review: "unreviewed" },
     { id: "SKP-SCL-020", text: "Systematic lump examination; ultrasound first, urgently for growing or worrying lumps; urgent suspected sarcoma referral with MRI and core biopsy at a sarcoma centre before excision; incision and drainage of abscesses with antibiotics for cellulitis, systemic features or immunosuppression; pus culture; sepsis and necrotising infection management; reassurance or excision of benign lumps; sarcoma multidisciplinary treatment; vascular assessment of pulsatile lumps; investigation of unexplained lymphadenopathy. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

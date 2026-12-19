@@ -46,7 +46,7 @@ export const mentalCapacityConcerns: TopicPage = {
         beginner: "A doctor needs the person to make a choice, but something makes them unsure the person can decide.",
         student: "Triggers include a refusal of important treatment, confusion, a known cognitive or psychiatric condition, or concern from family or staff. The doubt must be about this decision, now.",
       },
-      claims: ["PSP-CAP-010", "PSP-CAP-020"],
+      claims: ["PSP-CAP-010", "PSP-CAP-001", "PSP-CAP-020"],
     },
     {
       id: "impair",
@@ -57,7 +57,7 @@ export const mentalCapacityConcerns: TopicPage = {
         beginner: "Something must be affecting the brain, such as a sudden illness, dementia, a learning disability or alcohol.",
         student: "Delirium, dementia, intellectual disability, acute intoxication, brain injury or stroke, severe mental illness (psychosis, severe depression, mania) and unconsciousness. Without an impairment, the person is treated as having capacity.",
       },
-      claims: ["PSP-CAP-010", "PSP-CAP-020"],
+      claims: ["PSP-CAP-010", "PSP-CAP-001", "PSP-CAP-020"],
     },
     {
       id: "support",
@@ -80,7 +80,7 @@ export const mentalCapacityConcerns: TopicPage = {
         beginner: "Check whether the person can understand the facts, remember them long enough, think them through and tell you their choice.",
         student: "Give the relevant information (nature, purpose, risks, benefits, alternatives, consequences of not deciding). Ask the person to explain it back, test recall, explore how they balance it against their values, and accept any means of communication.",
       },
-      claims: ["PSP-CAP-020"],
+      claims: ["PSP-CAP-001"],
     },
     {
       id: "lacks",
@@ -91,7 +91,7 @@ export const mentalCapacityConcerns: TopicPage = {
         beginner: "Even with help, the person cannot take in, remember or think through the choice, or cannot tell anyone what they want.",
         student: "Failure on any one of the four elements, caused by the impairment, means the person lacks capacity for this decision at this time. Record the reasons in the notes.",
       },
-      claims: ["PSP-CAP-020"],
+      claims: ["PSP-CAP-001"],
     },
     {
       id: "has",
@@ -102,7 +102,7 @@ export const mentalCapacityConcerns: TopicPage = {
         beginner: "If the person can decide, their choice must be respected, even if the doctor disagrees.",
         student: "A capacitous adult may refuse any treatment, even life-sustaining treatment. Explore reasons, ensure they have full information, offer alternatives and leave the door open; document the discussion.",
       },
-      claims: ["PSP-CAP-020"],
+      claims: ["PSP-CAP-001"],
     },
     {
       id: "tests",
@@ -113,7 +113,7 @@ export const mentalCapacityConcerns: TopicPage = {
         beginner: "Tests can find a cause such as infection, but no test score decides whether someone can make a choice.",
         student: "Observations, bloods, urinalysis and attention or cognitive screening identify reversible causes and document impairment. A low cognitive score does not establish incapacity for a specific decision.",
       },
-      claims: ["PSP-CAP-020"],
+      claims: ["PSP-CAP-001"],
     },
     {
       id: "best",
@@ -165,7 +165,7 @@ export const mentalCapacityConcerns: TopicPage = {
     ],
     labs: [
       { text: "Infection, hyponatraemia, hypoglycaemia or hypoxia on delirium screen", node: "tests", claims: ["PSP-CAP-020"] },
-      { text: "Low cognitive screening score (supports, does not decide)", node: "tests", claims: ["PSP-CAP-020"] },
+      { text: "Low cognitive screening score (supports, does not decide)", node: "tests", claims: ["PSP-CAP-001"] },
     ],
   },
   investigations: {
@@ -177,13 +177,13 @@ export const mentalCapacityConcerns: TopicPage = {
           student: "Capacity is assessed against a defined decision with its key information, risks, benefits and alternatives.",
         },
         node: "doubt",
-        claims: ["PSP-CAP-020"],
+        claims: ["PSP-CAP-001"],
       },
       { test: "Identify any impairment of mind or brain: history, collateral, examination and delirium screen", shows: "Delirium, dementia, intoxication, psychiatric illness or neurological deficit; reversible causes.", node: "tests", claims: ["PSP-CAP-020"] },
-      { test: "Functional capacity assessment, with support, by the clinician proposing the treatment", shows: "Whether the person can understand, retain, use or weigh, and communicate this decision now.", node: "functional", claims: ["PSP-CAP-020"] },
+      { test: "Functional capacity assessment, with support, by the clinician proposing the treatment", shows: "Whether the person can understand, retain, use or weigh, and communicate this decision now.", node: "functional", claims: ["PSP-CAP-001", "PSP-CAP-020"] },
     ],
     confirmatory: [
-      { test: "Reassessment after treating reversible causes, or at a better time of day", shows: "Whether capacity has returned for the decision.", node: "support", claims: ["PSP-CAP-020"] },
+      { test: "Reassessment after treating reversible causes, or at a better time of day", shows: "Whether capacity has returned for the decision.", node: "support", claims: ["PSP-CAP-001", "PSP-CAP-020"] },
       { test: "Check for an advance decision to refuse treatment and a registered LPA for health and welfare", shows: "Whether someone else holds legal authority or a refusal must be respected.", node: "best", claims: ["PSP-CAP-020"] },
     ],
     definitive: [
@@ -193,14 +193,14 @@ export const mentalCapacityConcerns: TopicPage = {
   management: {
     immediate: [
       { action: "Emergency with no time to assess fully: give treatment necessary to prevent serious harm in the person's best interests, unless a valid advance refusal applies", claims: ["PSP-CAP-020"] },
-      { action: "Treat reversible causes and support communication before concluding a person lacks capacity", claims: ["PSP-CAP-020"] },
+      { action: "Treat reversible causes and support communication before concluding a person lacks capacity", claims: ["PSP-CAP-001", "PSP-CAP-020"] },
     ],
     firstLine: [
-      { action: "Has capacity: respect the decision, explore reasons, offer alternatives and document", claims: ["PSP-CAP-020"] },
+      { action: "Has capacity: respect the decision, explore reasons, offer alternatives and document", claims: ["PSP-CAP-001", "PSP-CAP-020"] },
       { action: "Lacks capacity and decision can wait: delay and reassess", claims: ["PSP-CAP-020"] },
     ],
     definitive: [
-      { action: "Lacks capacity and decision cannot wait: best-interests decision, respecting any valid advance decision, involving an LPA holder, consulting family and carers, an IMCA where required, choosing the least restrictive option, and documenting the reasoning", claims: ["PSP-CAP-020"] },
+      { action: "Lacks capacity and decision cannot wait: best-interests decision, respecting any valid advance decision, involving an LPA holder, consulting family and carers, an IMCA where required, choosing the least restrictive option, and documenting the reasoning", claims: ["PSP-CAP-001", "PSP-CAP-020"] },
     ],
     escalation: [
       { action: "Disagreement, serious or finely balanced decisions, or possible deprivation of liberty: senior clinician, trust legal team and safeguarding advice; the Court of Protection decides disputes. Consider whether the Mental Health Act is the relevant framework for treatment of mental disorder", claims: ["PSP-CAP-020"] },
@@ -312,9 +312,10 @@ export const mentalCapacityConcerns: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng108, S.ukGuidance, S.textbook],
   claims: [
     { id: "PSP-CAP-010", text: "Cognitive components of decision-making; causes of impaired capacity (delirium, dementia, intellectual disability, intoxication, brain injury, severe mental illness); fluctuation and reversibility; how delusions and severe depression distort weighing; harms of errors in either direction; variability between assessors. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "PSP-CAP-020", text: "Mental capacity law in England and Wales stated in general terms: principles (presume capacity, support, unwise decisions, best interests, least restrictive option); decision- and time-specific two-stage test; understand, retain, use or weigh, communicate; delirium screen and cognitive tests inform but do not decide; treat reversible causes and reassess; emergency treatment in best interests; advance decisions to refuse treatment; lasting power of attorney for health and welfare; consultation and independent mental capacity advocates; Court of Protection; deprivation of liberty authorisation; interface with the Mental Health Act; separate legislation in Scotland and Northern Ireland. Not yet checked against NICE or other UK guidance, current law or codes of practice.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "PSP-CAP-001", text: "NICE NG108: follow the 5 principles of the Mental Capacity Act 2005 and assume capacity unless there is evidence that an assessment is needed. Capacity is decision-specific and time-specific; a person lacks it only if an impairment or disturbance of the mind or brain is the reason they cannot understand, retain, use or weigh the information, or communicate the decision, after all practicable support. Prepare by being clear about the decision, the options and the salient information; make reasonable adjustments such as a better time or place; use communication aids, interpreters or speech and language therapy; involve family or carers with consent. Do not use single tools such as the MMSE as the basis for assessing capacity. Do not assume a person lacks capacity because a decision seems risky or unwise; information only needs to be retained long enough to make the decision; capacity and insight are different. A capacity assessment must be made and recorded before a best interests decision (except in emergencies); identify the decision maker, help the person give their own views, and consult carers, family, advocates, attorneys and deputies about the person's wishes and values.", source: "nice-ng108", locator: "Recommendations 1.1.4, 1.1.53 to 1.1.71, 1.1.78 to 1.1.86", review: "unreviewed" },
+    { id: "PSP-CAP-020", text: "Emergency treatment when there is no time to assess; delirium screen tests; advance decisions to refuse treatment and lasting power of attorney details; deprivation of liberty and the Court of Protection; which clinician assesses. Not yet checked against NICE or other UK guidance. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
