@@ -168,13 +168,13 @@ export const foodAllergyIntolerance: TopicPage = {
           student: "Timing, symptoms, food and dose, reproducibility, atopic history and cofactors decide whether allergy is IgE-mediated, non-IgE or intolerance.",
         },
         node: "tests",
-        claims: ["GIP-FAI-020"],
+        claims: ["GIP-FAI-003", "GIP-FAI-020"],
       },
-      { test: "Mast cell tryptase after suspected anaphylaxis (timed samples)", shows: "Supports mast cell activation; a normal value does not exclude anaphylaxis.", node: "anaphylaxis", claims: ["GIP-FAI-020"] },
+      { test: "Mast cell tryptase after suspected anaphylaxis (timed samples)", shows: "Supports mast cell activation; a normal value does not exclude anaphylaxis.", node: "anaphylaxis", claims: ["GIP-FAI-002"] },
     ],
     confirmatory: [
-      { test: "Skin prick test or specific IgE to suspected foods", shows: "Sensitisation consistent with IgE-mediated allergy when the history fits; not for screening.", node: "tests", claims: ["GIP-FAI-020"] },
-      { test: "Elimination for a set period then reintroduction", shows: "Non-IgE allergy or intolerance if symptoms settle and return.", node: "delayed", claims: ["GIP-FAI-020"] },
+      { test: "Skin prick test or specific IgE to suspected foods", shows: "Sensitisation consistent with IgE-mediated allergy when the history fits; not for screening.", node: "tests", claims: ["GIP-FAI-003", "GIP-FAI-020"] },
+      { test: "Elimination for a set period then reintroduction", shows: "Non-IgE allergy or intolerance if symptoms settle and return.", node: "delayed", claims: ["GIP-FAI-003", "GIP-FAI-020"] },
     ],
     definitive: [
       { test: "Supervised oral food challenge in a specialist allergy service", shows: "Confirms or excludes allergy when history and tests disagree.", node: "tests", claims: ["GIP-FAI-020"] },
@@ -182,8 +182,8 @@ export const foodAllergyIntolerance: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Anaphylaxis: intramuscular adrenaline 0.5 mg (0.5 mL of 1 in 1,000) into the anterolateral thigh for an adult, call for help, high-flow oxygen, lie flat with legs raised, intravenous fluid; repeat adrenaline after 5 minutes if no improvement", claims: ["GIP-FAI-020"] },
-      { action: "Observe after anaphylaxis before discharge; refer to a specialist allergy clinic", claims: ["GIP-FAI-020"] },
+      { action: "Anaphylaxis: intramuscular adrenaline 0.5 mg (0.5 mL of 1 in 1,000) into the anterolateral thigh for an adult, call for help, high-flow oxygen, lie flat with legs raised, intravenous fluid; repeat adrenaline after 5 minutes if no improvement", claims: ["GIP-FAI-001", "GIP-FAI-020"] },
+      { action: "Observe after anaphylaxis before discharge; refer to a specialist allergy clinic", claims: ["GIP-FAI-002", "GIP-FAI-020"] },
     ],
     firstLine: [
       { action: "Avoid the confirmed food with dietitian support, and read food labels", claims: ["GIP-FAI-020"] },
@@ -194,7 +194,7 @@ export const foodAllergyIntolerance: TopicPage = {
       { action: "Lactose intolerance: reduce lactose to the tolerated amount or use lactose-free products; keep calcium intake", claims: ["GIP-FAI-020"] },
     ],
     escalation: [
-      { action: "Specialist allergy referral for anaphylaxis, uncertain diagnosis, multiple allergies or faltering growth; oral immunotherapy is a specialist option", claims: ["GIP-FAI-020"] },
+      { action: "Specialist allergy referral for anaphylaxis, uncertain diagnosis, multiple allergies or faltering growth; oral immunotherapy is a specialist option", claims: ["GIP-FAI-003", "GIP-FAI-020"] },
     ],
   },
   reasoning: [
@@ -303,9 +303,12 @@ export const foodAllergyIntolerance: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cg116, S.ng258, S.rcukAnaphylaxis, S.ukGuidance, S.textbook],
   claims: [
     { id: "GIP-FAI-010", text: "Oral tolerance; IgE-mediated mast cell degranulation and its timing and features; non-IgE food allergy (cow's milk protein allergy, food protein-induced enterocolitis syndrome, eosinophilic oesophagitis); lactase deficiency and fermentation; sensitisation versus allergy; anaphylaxis features and risk factors; coeliac disease as a non-allergic look-alike; the hypothesis and trial evidence on early peanut introduction. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "GIP-FAI-001", text: "Recognition by sudden airway, breathing or circulation problems usually with skin changes; call for help, remove trigger, lie flat (sit if breathing easier, left side if pregnant); IM adrenaline 1 mg/mL into the anterolateral thigh: over 12 years 500 micrograms, 6 to 12 years 300, 6 months to 6 years 150, under 6 months 100 to 150; airway, high-flow oxygen, pulse oximetry, ECG and BP monitoring; repeat IM adrenaline after 5 minutes and give a crystalloid bolus (adults 500 to 1,000 mL, children 10 mL/kg); refractory algorithm if no improvement after two doses; IV adrenaline only by experienced specialists.", source: "rcuk-anaphylaxis-2021", locator: "Anaphylaxis algorithm 2021 (one-page algorithm and its footnotes 1 to 3)", review: "unreviewed" },
+    { id: "GIP-FAI-002", text: "Tryptase: first sample as soon as possible after emergency treatment starts, second ideally 1 to 2 hours (no later than 4 hours) from onset in people 16 and over, considered in under 16s for venom, drug or idiopathic causes; baseline at allergy follow-up. Observation: consider discharge 2 hours after resolution if a single prompt IM dose worked fully and two in-date auto-injectors are held; at least 6 hours if 2 doses were needed or previous biphasic reaction; at least 12 hours if more than 2 doses, severe asthma or severe respiratory compromise, continuing absorption, out-of-hours presentation or poor access to care. Discharge with information, a brand-specific auto-injector demonstration and 2 in-date auto-injectors (unless an easily avoided drug was the cause); referral to a specialist allergy service.", source: "nice-ng258", locator: "Recommendations 1.1.4 to 1.1.10, 1.1.14 to 1.1.16", review: "unreviewed" },
+    { id: "GIP-FAI-003", text: "NICE CG116 (under 19s): take an allergy-focused clinical history and examine before testing; offer skin prick and/or specific IgE tests for suspected IgE-mediated food allergy, interpreted with the history (skin prick only where anaphylaxis can be managed); for suspected non-IgE-mediated allergy trial elimination for 2 to 6 weeks then reintroduce with dietitian advice; refer for systemic or severe delayed reactions, faltering growth, IgE allergy with asthma, suspected multiple allergies or persisting concern; do not use vega testing, applied kinesiology, hair analysis or IgG testing.", source: "nice-cg116", locator: "Recommendations 1.1.1 to 1.1.19", review: "unreviewed" },
     { id: "GIP-FAI-020", text: "Allergy-focused history as the basis of diagnosis; timed mast cell tryptase after anaphylaxis; skin prick or specific IgE only when the history suggests IgE allergy; elimination and reintroduction for non-IgE allergy and intolerance; oral food challenge in specialist care; anaphylaxis treatment with intramuscular adrenaline (adult 0.5 mg, repeat after 5 minutes), oxygen, positioning and fluid; observation and specialist referral; avoidance with dietetic support; antihistamine for mild reactions; two adrenaline auto-injectors and an emergency plan; lactose reduction. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

@@ -160,7 +160,7 @@ export const allergyAllergicReaction: TopicPage = {
       { text: "Hoarse voice, throat tightness, wheeze, breathlessness or feeling faint", node: "anaphylaxis", presents: ["anaphylaxis-presentation", "wheeze", "stridor"], claims: ["GMP-ALG-020"] },
       { text: "Facial or tongue swelling with no itch, on an ACE inhibitor", node: "angio", presents: ["facial-periorbital-swelling"] },
       { text: "Itchy eczematous rash where jewellery, cosmetics or gloves touch", node: "eczema" },
-      { text: "Rash starting days after a new medicine, with fever or sore mouth", node: "eczema", claims: ["GMP-ALG-020"] },
+      { text: "Rash starting days after a new medicine, with fever or sore mouth", node: "eczema", claims: ["GMP-ALG-003", "GMP-ALG-020"] },
     ],
     signs: [
       { text: "Transient weals on any part of the skin, each fading within a day", node: "urticaria" },
@@ -169,7 +169,7 @@ export const allergyAllergicReaction: TopicPage = {
       { text: "Stridor, wheeze, hypotension or tachycardia", node: "anaphylaxis", presents: ["anaphylaxis-presentation", "low-blood-pressure"] },
     ],
     labs: [
-      { text: "Raised mast cell tryptase after a systemic reaction", node: "tests", claims: ["GMP-ALG-020"] },
+      { text: "Raised mast cell tryptase after a systemic reaction", node: "tests", claims: ["GMP-ALG-002", "GMP-ALG-020"] },
       { text: "Specific IgE or skin prick wheal to the suspected allergen (sensitisation)", node: "tests" },
       { text: "Low C4 in recurrent angioedema without hives", node: "angio" },
       { text: "Eosinophilia and abnormal liver tests with a drug rash (DRESS)", node: "eczema" },
@@ -186,7 +186,7 @@ export const allergyAllergicReaction: TopicPage = {
         node: "ige",
         claims: ["GMP-ALG-020"],
       },
-      { test: "Timed mast cell tryptase samples if the reaction was severe or possibly anaphylaxis", shows: "A rise above the person's baseline supports systemic mast cell activation; a normal value does not exclude anaphylaxis.", node: "tests", claims: ["GMP-ALG-020"] },
+      { test: "Timed mast cell tryptase samples if the reaction was severe or possibly anaphylaxis", shows: "A rise above the person's baseline supports systemic mast cell activation; a normal value does not exclude anaphylaxis.", node: "tests", claims: ["GMP-ALG-002"] },
       { test: "Full blood count, liver and renal function if a drug rash with fever or mucosal involvement", shows: "Eosinophilia, hepatitis or kidney injury point to DRESS; widespread skin loss needs urgent specialist care.", node: "eczema", claims: ["GMP-ALG-020"] },
     ],
     confirmatory: [
@@ -200,21 +200,21 @@ export const allergyAllergicReaction: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Any airway, breathing or circulation problem: treat as anaphylaxis with intramuscular adrenaline, call for help and follow the anaphylaxis algorithm", claims: ["GMP-ALG-020"] },
+      { action: "Any airway, breathing or circulation problem: treat as anaphylaxis with intramuscular adrenaline, call for help and follow the anaphylaxis algorithm", claims: ["GMP-ALG-001", "GMP-ALG-020"] },
       { action: "Remove or stop the trigger: stop an infusion, remove a sting, wash off a contact allergen", claims: ["GMP-ALG-020"] },
     ],
     firstLine: [
       { action: "Skin-only immediate reaction: non-sedating oral antihistamine, observe for progression, then give written advice before discharge", claims: ["GMP-ALG-020"] },
-      { action: "Stop the suspected drug, record the reaction and the drug clearly in the notes as an allergy or intolerance, and tell the patient and GP", claims: ["GMP-ALG-020"] },
+      { action: "Stop the suspected drug, record the reaction and the drug clearly in the notes as an allergy or intolerance, and tell the patient and GP", claims: ["GMP-ALG-003"] },
       { action: "Contact dermatitis: avoid the allergen, emollients and a topical corticosteroid", claims: ["GMP-ALG-020"] },
     ],
     definitive: [
-      { action: "Refer to an allergy service after a suspected systemic, food, venom or drug reaction for diagnosis, avoidance advice and a written management plan; consider adrenaline auto-injectors for those at risk", claims: ["GMP-ALG-020"] },
+      { action: "Refer to an allergy service after a suspected systemic, food, venom or drug reaction for diagnosis, avoidance advice and a written management plan; consider adrenaline auto-injectors for those at risk", claims: ["GMP-ALG-002", "GMP-ALG-020"] },
       { action: "ACE inhibitor angioedema: stop the ACE inhibitor permanently; it does not respond reliably to adrenaline or antihistamine, so secure the airway early if it is involved", claims: ["GMP-ALG-020"] },
     ],
     escalation: [
-      { action: "Stridor, rapidly spreading oral swelling or hypotension: senior and anaesthetic help immediately", claims: ["GMP-ALG-020"] },
-      { action: "Blistering, skin pain, mucosal erosions or systemic upset with a drug rash: stop all suspect drugs and refer urgently to dermatology; widespread skin loss needs burns-unit or intensive care", claims: ["GMP-ALG-020"] },
+      { action: "Stridor, rapidly spreading oral swelling or hypotension: senior and anaesthetic help immediately", claims: ["GMP-ALG-001", "GMP-ALG-020"] },
+      { action: "Blistering, skin pain, mucosal erosions or systemic upset with a drug rash: stop all suspect drugs and refer urgently to dermatology; widespread skin loss needs burns-unit or intensive care", claims: ["GMP-ALG-003", "GMP-ALG-020"] },
     ],
   },
   reasoning: [
@@ -324,9 +324,12 @@ export const allergyAllergicReaction: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cg183, S.ng258, S.rcukAnaphylaxis, S.ukGuidance, S.textbook],
   claims: [
     { id: "GMP-ALG-010", text: "Immune tolerance; IgE-mediated mast cell degranulation and its mediators; delayed T-cell hypersensitivity including contact dermatitis, morbilliform drug eruptions, SJS/TEN and DRESS; non-allergic mast cell activation and bradykinin angioedema (ACE inhibitors, hereditary angioedema); sensitisation versus clinical allergy; and hypotheses for the rise in food allergy. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "GMP-ALG-001", text: "Recognition by sudden airway, breathing or circulation problems usually with skin changes; call for help, remove trigger, lie flat (sit if breathing easier, left side if pregnant); IM adrenaline 1 mg/mL into the anterolateral thigh: over 12 years 500 micrograms, 6 to 12 years 300, 6 months to 6 years 150, under 6 months 100 to 150; airway, high-flow oxygen, pulse oximetry, ECG and BP monitoring; repeat IM adrenaline after 5 minutes and give a crystalloid bolus (adults 500 to 1,000 mL, children 10 mL/kg); refractory algorithm if no improvement after two doses; IV adrenaline only by experienced specialists.", source: "rcuk-anaphylaxis-2021", locator: "Anaphylaxis algorithm 2021 (one-page algorithm and its footnotes 1 to 3)", review: "unreviewed" },
+    { id: "GMP-ALG-002", text: "Tryptase: first sample as soon as possible after emergency treatment starts, second ideally 1 to 2 hours (no later than 4 hours) from onset in people 16 and over, considered in under 16s for venom, drug or idiopathic causes; baseline at allergy follow-up. Observation: consider discharge 2 hours after resolution if a single prompt IM dose worked fully and two in-date auto-injectors are held; at least 6 hours if 2 doses were needed or previous biphasic reaction; at least 12 hours if more than 2 doses, severe asthma or severe respiratory compromise, continuing absorption, out-of-hours presentation or poor access to care. Discharge with information, a brand-specific auto-injector demonstration and 2 in-date auto-injectors (unless an easily avoided drug was the cause); referral to a specialist allergy service.", source: "nice-ng258", locator: "Recommendations 1.1.4 to 1.1.10, 1.1.14 to 1.1.16", review: "unreviewed" },
+    { id: "GMP-ALG-003", text: "NICE CG183: suspect drug allergy from the history, examination and timing (anaphylaxis or urticaria usually within 1 hour; exanthem or fixed drug eruption 6 to 10 days after first exposure; DRESS 2 to 6 weeks; Stevens-Johnson syndrome or toxic epidermal necrolysis 7 to 14 days; within 3 days of re-exposure). Allergy is more likely if the drug is known to cause that reaction or a similar reaction occurred before, and less likely with a possible non-drug cause or gastrointestinal symptoms alone. After suspected drug anaphylaxis take 2 timed mast cell tryptase samples; do not use specific IgE testing outside specialist settings. Consider stopping the drug, treat the reaction, send severe reactions to hospital, and document the drug, reaction, date and drugs to avoid, recording allergy separately from adverse drug reactions and checking allergy status before every prescription. Refer to a specialist drug allergy service after suspected anaphylaxis or a severe non-immediate cutaneous reaction (DRESS, Stevens-Johnson syndrome, toxic epidermal necrolysis), and for suspected beta-lactam allergy when a beta-lactam is needed or likely to be needed often. After a non-selective NSAID reaction avoid all non-selective NSAIDs; asthma with nasal polyps suggests NSAID-sensitive asthma.", source: "nice-cg183", locator: "Recommendations 1.1 to 1.4", review: "unreviewed" },
     { id: "GMP-ALG-020", text: "ABCDE assessment of allergic reactions and treatment of any airway, breathing or circulation problem as anaphylaxis with intramuscular adrenaline; non-sedating antihistamine and observation for skin-only reactions; timed tryptase after suspected anaphylaxis; documenting drug allergy; allergy service referral, skin prick, specific IgE, patch and challenge testing; adrenaline auto-injectors for those at risk; stopping ACE inhibitors in angioedema and C4 testing; urgent dermatology or intensive care referral for severe cutaneous drug reactions. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
