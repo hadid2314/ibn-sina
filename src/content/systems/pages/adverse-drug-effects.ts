@@ -160,16 +160,16 @@ export const adverseDrugEffects: TopicPage = {
           student: "Temporal relationship is the key to attributing a reaction; check recent dose changes and new interacting drugs.",
         },
         node: "exposure",
-        claims: ["PHARM-ADE-020"],
+        claims: ["PHARM-ADE-001", "PHARM-ADE-020"],
       },
       { test: "U&E, LFTs, FBC, glucose", shows: "Electrolyte disturbance, renal or hepatic injury, cytopenias, hypoglycaemia.", node: "labs", claims: ["PHARM-ADE-020"] },
     ],
     confirmatory: [
       { test: "Drug levels where available (digoxin, lithium, aminoglycosides, phenytoin) and INR on warfarin", shows: "Confirms toxicity of a narrow therapeutic index drug.", node: "kinetics", claims: ["PHARM-ADE-020"] },
-      { test: "Mast cell tryptase after a suspected anaphylactic reaction", shows: "Supports an immediate hypersensitivity reaction.", node: "typeB", claims: ["PHARM-ADE-020"] },
+      { test: "Mast cell tryptase after a suspected anaphylactic reaction", shows: "Supports an immediate hypersensitivity reaction.", node: "typeB", claims: ["PHARM-ADE-001"] },
     ],
     definitive: [
-      { test: "Dechallenge (improvement on stopping) and, rarely, specialist allergy testing", shows: "Strengthens causality; rechallenge is avoided after serious reactions.", node: "typeB", claims: ["PHARM-ADE-020"] },
+      { test: "Dechallenge (improvement on stopping) and, rarely, specialist allergy testing", shows: "Strengthens causality; rechallenge is avoided after serious reactions.", node: "typeB", claims: ["PHARM-ADE-001", "PHARM-ADE-020"] },
     ],
   },
   management: {
@@ -177,15 +177,15 @@ export const adverseDrugEffects: TopicPage = {
       { action: "Treat the life-threatening effect first: anaphylaxis with intramuscular adrenaline, bleeding with reversal, severe hypoglycaemia with glucose; specific antidotes where they exist", claims: ["PHARM-ADE-020"] },
     ],
     firstLine: [
-      { action: "Stop or reduce the suspected drug, weighing the reason it was prescribed; choose an alternative from a different class if needed", claims: ["PHARM-ADE-020"] },
-      { action: "Record the drug and the nature of the reaction in the allergy and ADR record, and tell the patient", claims: ["PHARM-ADE-020"] },
+      { action: "Stop or reduce the suspected drug, weighing the reason it was prescribed; choose an alternative from a different class if needed", claims: ["PHARM-ADE-001", "PHARM-ADE-020"] },
+      { action: "Record the drug and the nature of the reaction in the allergy and ADR record, and tell the patient", claims: ["PHARM-ADE-001"] },
     ],
     definitive: [
       { action: "Report the suspected reaction on the Yellow Card scheme (especially serious reactions, black triangle medicines, children)", claims: ["PHARM-ADE-020"] },
       { action: "Structured medication review to deprescribe and avoid cascades; adjust doses for renal and hepatic function", claims: ["PHARM-ADE-020"] },
     ],
     escalation: [
-      { action: "Severe cutaneous reactions, organ failure or anaphylaxis: critical care, dermatology, hepatology or allergy referral as appropriate", claims: ["PHARM-ADE-020"] },
+      { action: "Severe cutaneous reactions, organ failure or anaphylaxis: critical care, dermatology, hepatology or allergy referral as appropriate", claims: ["PHARM-ADE-001", "PHARM-ADE-020"] },
     ],
   },
   reasoning: [
@@ -295,9 +295,10 @@ export const adverseDrugEffects: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cg183, S.ukGuidance, S.textbook],
   claims: [
     { id: "PHARM-ADE-010", text: "Definition of adverse drug reactions; A-to-F classification and DoTS; pharmacokinetic and pharmacodynamic mechanisms; risk factors including age, polypharmacy and organ impairment; narrow therapeutic index drugs; prescribing cascades; common drug classes causing admission; pharmacogenomic associations (HLA-B*57:01, HLA-B*15:02, TPMT, DPYD). Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "PHARM-ADE-020", text: "Medication history with timing; U&E, LFTs, FBC, glucose, drug levels and INR; tryptase after suspected anaphylaxis; dechallenge and avoidance of rechallenge after serious reactions; treat life-threatening effects first; stop or reduce culprit; document allergy and reaction; Yellow Card reporting; structured medication review and dose adjustment; specialist referral for severe reactions. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "PHARM-ADE-001", text: "NICE CG183: suspect drug allergy from the history, examination and timing (anaphylaxis or urticaria usually within 1 hour; exanthem or fixed drug eruption 6 to 10 days after first exposure; DRESS 2 to 6 weeks; Stevens-Johnson syndrome or toxic epidermal necrolysis 7 to 14 days; within 3 days of re-exposure). Allergy is more likely if the drug is known to cause that reaction or a similar reaction occurred before, and less likely with a possible non-drug cause or gastrointestinal symptoms alone. After suspected drug anaphylaxis take 2 timed mast cell tryptase samples; do not use specific IgE testing outside specialist settings. Consider stopping the drug, treat the reaction, send severe reactions to hospital, and document the drug, reaction, date and drugs to avoid, recording allergy separately from adverse drug reactions and checking allergy status before every prescription. Refer to a specialist drug allergy service after suspected anaphylaxis or a severe non-immediate cutaneous reaction (DRESS, Stevens-Johnson syndrome, toxic epidermal necrolysis), and for suspected beta-lactam allergy when a beta-lactam is needed or likely to be needed often. After a non-selective NSAID reaction avoid all non-selective NSAIDs; asthma with nasal polyps suggests NSAID-sensitive asthma.", source: "nice-cg183", locator: "Recommendations 1.1 to 1.4", review: "unreviewed" },
+    { id: "PHARM-ADE-020", text: "Blood tests, drug levels and INR; avoidance of rechallenge after serious reactions; treating life-threatening effects first; choosing an alternative drug; Yellow Card reporting; structured medication review and dose adjustment; referral for organ failure. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

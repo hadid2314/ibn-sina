@@ -164,7 +164,7 @@ export const cerebralPalsyAndHypoxicIschaemicEncephalopathy: TopicPage = {
           student: "CP is a clinical diagnosis. Document tone, pattern of limb involvement, primitive reflexes and functional level (the Gross Motor Function Classification System, levels I to V).",
         },
         node: "tone",
-        claims: ["NEU-CP-020"],
+        claims: ["NEU-CP-001"],
       },
       { test: "HIE: cord and early blood gases, Apgar scores, glucose, and structured neurological assessment in the first hours", shows: "Evidence of a perinatal insult and the grade of encephalopathy, which decide eligibility for cooling. Hypoglycaemia must be excluded and treated.", node: "acid", claims: ["NEU-CP-020"] },
     ],
@@ -173,7 +173,7 @@ export const cerebralPalsyAndHypoxicIschaemicEncephalopathy: TopicPage = {
       { test: "Hearing and vision assessment; hip radiographs on a surveillance programme", shows: "Associated impairments and early hip migration, before dislocation.", node: "msk", claims: ["NEU-CP-020"] },
     ],
     definitive: [
-      { test: "MRI brain", shows: "In CP, the site and likely timing of the lesion. In HIE, performed in the first weeks, the pattern and severity of injury. Normal imaging, a family history or loss of skills should prompt metabolic and genetic testing.", node: "lesion", claims: ["NEU-CP-020"] },
+      { test: "MRI brain", shows: "In CP, the site and likely timing of the lesion. In HIE, performed in the first weeks, the pattern and severity of injury. Normal imaging, a family history or loss of skills should prompt metabolic and genetic testing.", node: "lesion", claims: ["NEU-CP-001", "NEU-CP-020"] },
     ],
   },
   management: {
@@ -182,7 +182,7 @@ export const cerebralPalsyAndHypoxicIschaemicEncephalopathy: TopicPage = {
       { action: "HIE, moderate or severe, at or near term: therapeutic hypothermia to a core temperature of 33 to 34 °C for 72 hours, started within 6 hours of birth, then slow rewarming", detail: "Passive cooling is started and the regional cooling centre contacted early; transfer should not delay the start.", claims: ["NEU-CP-020"] },
     ],
     firstLine: [
-      { action: "Cerebral palsy: early referral to a child development service; physiotherapy, occupational therapy, speech and language therapy, with an agreed plan centred on the child's and family's goals", claims: ["NEU-CP-020"] },
+      { action: "Cerebral palsy: early referral to a child development service; physiotherapy, occupational therapy, speech and language therapy, with an agreed plan centred on the child's and family's goals", claims: ["NEU-CP-001", "NEU-CP-020"] },
       { action: "Feeding and nutrition: swallowing assessment, positioning, thickened feeds, and gastrostomy when oral feeding is unsafe or insufficient", claims: ["NEU-CP-020"] },
     ],
     definitive: [
@@ -300,9 +300,10 @@ export const cerebralPalsyAndHypoxicIschaemicEncephalopathy: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng62, S.ukGuidance, S.textbook],
   claims: [
     { id: "NEU-CP-010", text: "Definition, causes and timing of cerebral palsy; types and their anatomical correlates; early signs and associated problems; upper motor neurone signs and evolution of tone with maturation; primary and secondary energy failure in hypoxic-ischaemic encephalopathy, grading of neonatal encephalopathy, multi-organ injury and patterns of injury on MRI. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "NEU-CP-020", text: "Clinical diagnosis and functional classification of cerebral palsy; hip surveillance, hearing and vision assessment; MRI and when to look for other causes; multidisciplinary therapy; oral baclofen, botulinum toxin type A, intrathecal baclofen, selective dorsal rhizotomy and orthopaedic surgery for spasticity; management of feeding, drooling and other associated problems; in hypoxic-ischaemic encephalopathy, resuscitation, supportive care, amplitude-integrated EEG and therapeutic hypothermia at 33 to 34 °C for 72 hours started within 6 hours for moderate or severe encephalopathy at or near term. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "NEU-CP-001", text: "NICE NG62: independent risk factors for cerebral palsy are preterm birth (risk rising as gestation falls), chorioamnionitis, maternal respiratory or genitourinary infection treated in hospital, low birth weight, neonatal encephalopathy, neonatal sepsis (especially under 1.5 kg) and meningitis; children with them need enhanced multidisciplinary developmental follow-up to 2 years corrected age, and the General Movement Assessment can be considered at 0 to 3 months. Early features include abnormal or asymmetric movements, abnormal tone (hypotonia, spasticity, dystonia), late head control, rolling or crawling, and feeding difficulty; common delayed milestones are not sitting by 8 months, not walking by 18 months and hand preference before 1 year. Refer all children with delayed motor milestones or persistent toe walking, and all with suspected cerebral palsy, to a child development service for urgent multidisciplinary assessment. On MRI, white matter damage (about 45%) is commonest and more frequent after preterm birth; basal ganglia damage is linked to dyskinetic cerebral palsy, as is perinatal hypoxic-ischaemic injury. Offer MRI if the cause is not clear from the history and examination, noting it cannot time a hypoxic-ischaemic injury. Red flags for another neurological disorder needing paediatric neurology referral: no known risk factors, a family history of progressive neurological disease, loss of skills, new focal signs, or MRI findings not in keeping with cerebral palsy.", source: "nice-ng62", locator: "Recommendations 1.1 to 1.5", review: "unreviewed" },
+    { id: "NEU-CP-020", text: "Functional classification; hip surveillance, hearing and vision assessment; oral baclofen, botulinum toxin type A, intrathecal baclofen, selective dorsal rhizotomy and orthopaedic surgery for spasticity; management of feeding, drooling and other associated problems; in hypoxic-ischaemic encephalopathy, resuscitation, supportive care, amplitude-integrated EEG and therapeutic hypothermia at 33 to 34 °C for 72 hours started within 6 hours for moderate or severe encephalopathy at or near term. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

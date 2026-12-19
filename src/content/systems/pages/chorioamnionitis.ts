@@ -176,7 +176,7 @@ export const chorioamnionitis: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Treat as maternal sepsis: senior obstetric and anaesthetic review, oxygen if needed, cultures, lactate, intravenous fluids, urine output monitoring and intravenous broad-spectrum antibiotics within the hour, following local policy", claims: ["OB-CHO-020"] },
+      { action: "Treat as maternal sepsis: senior obstetric and anaesthetic review, oxygen if needed, cultures, lactate, intravenous fluids, urine output monitoring and intravenous antibiotics within the hour (NICE regimen for chorioamnionitis in labour: benzylpenicillin plus gentamicin once daily plus metronidazole)", claims: ["OB-CHO-001", "OB-CHO-020"] },
       { action: "Continuous CTG and paracetamol to lower the temperature", claims: ["OB-CHO-020"] },
     ],
     firstLine: [
@@ -184,7 +184,7 @@ export const chorioamnionitis: TopicPage = {
       { action: "Mode of birth by obstetric indication: induction or augmentation is appropriate if birth is expected soon and mother and fetus are stable; caesarean section for the usual indications or if deteriorating", claims: ["OB-CHO-020"] },
     ],
     definitive: [
-      { action: "Inform the neonatal team; the baby is assessed and treated for suspected early-onset infection. Continue maternal antibiotics after birth and review with culture results", claims: ["OB-CHO-020"] },
+      { action: "Inform the neonatal team; the baby is assessed and treated for suspected early-onset infection. Continue maternal antibiotics after birth and review with culture results", claims: ["OB-CHO-001", "OB-CHO-020"] },
       { action: "Prevention after PPROM: prophylactic erythromycin (taught as 10 days or until labour), observation for infection, and avoidance of co-amoxiclav because of an association with neonatal necrotising enterocolitis", claims: ["OB-CHO-020"] },
     ],
     escalation: [
@@ -298,9 +298,10 @@ export const chorioamnionitis: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng195, S.ukGuidance, S.textbook],
   claims: [
     { id: "OB-CHO-010", text: "Barriers to ascending infection; risk factors and organisms; inflammatory mechanism of fever, uterine tenderness, fetal tachycardia and preterm labour; maternal and neonatal complications; relation between histological chorioamnionitis, the fetal inflammatory response and preterm birth. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "OB-CHO-020", text: "Clinical diagnosis; sepsis care with cultures, lactate, fluids and intravenous broad-spectrum antibiotics within the hour; continuous CTG; expediting birth at any gestation without tocolysis; mode of birth by obstetric indication; placental swabs and histology; neonatal assessment; erythromycin prophylaxis after PPROM and avoidance of co-amoxiclav. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "OB-CHO-001", text: "NICE NG195: offer antibiotics during labour to anyone with a clinical diagnosis of chorioamnionitis, starting as soon as infection is suspected and continuing until the baby is born. Without penicillin allergy use benzylpenicillin plus gentamicin plus metronidazole; with non-severe penicillin allergy a cephalosporin active against group B streptococcus (for example cefotaxime) plus metronidazole; with severe allergy consider vancomycin (or another agent active against group B streptococcus) plus gentamicin plus metronidazole. Give gentamicin once daily and be aware that drug monitoring may be needed.", source: "nice-ng195", locator: "Chapter Prevention and risk reduction, recommendations 1.6.1 to 1.6.5 and table 1", review: "unreviewed" },
+    { id: "OB-CHO-020", text: "Maternal sepsis care with cultures, lactate, fluids and senior review; continuous CTG; expediting birth at any gestation without tocolysis; mode of birth by obstetric indication; placental swabs and histology; neonatal assessment and treatment pathway for the baby; erythromycin prophylaxis after PPROM and avoidance of co-amoxiclav. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

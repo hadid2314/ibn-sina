@@ -157,12 +157,12 @@ export const allergicDisorder: TopicPage = {
           student: "Timing, symptoms, reproducibility, amount, cofactors, atopic history and family history decide whether IgE or non-IgE allergy is likely and which tests help.",
         },
         node: "acute",
-        claims: ["GM-ALL-020"],
+        claims: ["GM-ALL-001", "GM-ALL-020"],
       },
     ],
     confirmatory: [
-      { test: "Skin prick test or serum specific IgE (suspected IgE-mediated allergy)", shows: "Sensitisation to the suspected allergen; a negative result makes IgE allergy unlikely. Antihistamines must be stopped before skin testing.", node: "tests", claims: ["GM-ALL-020"] },
-      { test: "Elimination of the suspected food then planned reintroduction (suspected non-IgE allergy)", shows: "Resolution and return of symptoms confirm the link.", node: "nonige", claims: ["GM-ALL-020"] },
+      { test: "Skin prick test or serum specific IgE (suspected IgE-mediated allergy)", shows: "Sensitisation to the suspected allergen; a negative result makes IgE allergy unlikely. Antihistamines must be stopped before skin testing.", node: "tests", claims: ["GM-ALL-001", "GM-ALL-020"] },
+      { test: "Elimination of the suspected food then planned reintroduction (suspected non-IgE allergy)", shows: "Resolution and return of symptoms confirm the link.", node: "nonige", claims: ["GM-ALL-001", "GM-ALL-020"] },
     ],
     definitive: [
       { test: "Supervised oral food challenge", shows: "Reference standard: confirms or excludes allergy, or shows tolerance as a child outgrows it.", node: "reexposure", claims: ["GM-ALL-020"] },
@@ -178,7 +178,7 @@ export const allergicDisorder: TopicPage = {
       { action: "Allergic rhinitis: allergen avoidance, non-sedating antihistamine, intranasal corticosteroid", claims: ["GM-ALL-020"] },
     ],
     definitive: [
-      { action: "Refer to a specialist allergy service for confirmation, challenge and planned reintroduction (for example a milk or egg ladder in non-IgE or mild IgE allergy, under guidance)", claims: ["GM-ALL-020"] },
+      { action: "Refer to a specialist allergy service for confirmation, challenge and planned reintroduction (for example a milk or egg ladder in non-IgE or mild IgE allergy, under guidance)", claims: ["GM-ALL-001", "GM-ALL-020"] },
     ],
     escalation: [
       { action: "Specialist immunotherapy (sublingual or subcutaneous for pollen or venom allergy; oral immunotherapy for selected food allergy); investigate unusual patterns such as suspected mast cell disorder", claims: ["GM-ALL-020"] },
@@ -289,9 +289,10 @@ export const allergicDisorder: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cg116, S.ukGuidance, S.textbook],
   claims: [
     { id: "GM-ALL-010", text: "Oral tolerance and regulatory T cells; Th2 sensitisation through inflamed skin and filaggrin; IgE class switching and mast cell activation; immediate versus delayed reactions; non-IgE food allergy (cow's milk protein allergy, FPIES, eosinophilic oesophagitis); the atopic march; pollen-food syndrome and component allergens; risk factors for anaphylaxis; distinction from food intolerance; evidence on early introduction of allergenic foods. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "GM-ALL-001", text: "NICE CG116 (under 19s): take an allergy-focused clinical history and examine before testing; offer skin prick and/or specific IgE tests for suspected IgE-mediated food allergy, interpreted with the history (skin prick only where anaphylaxis can be managed); for suspected non-IgE-mediated allergy trial elimination for 2 to 6 weeks then reintroduce with dietitian advice; refer for systemic or severe delayed reactions, faltering growth, IgE allergy with asthma, suspected multiple allergies or persisting concern; do not use vega testing, applied kinesiology, hair analysis or IgG testing.", source: "nice-cg116", locator: "Recommendations 1.1.1 to 1.1.19", review: "unreviewed" },
     { id: "GM-ALL-020", text: "Allergy-focused history; skin prick test and specific IgE for suspected IgE allergy, interpreted with the history; elimination and reintroduction for non-IgE allergy; supervised oral food challenge as reference standard; IM adrenaline for anaphylaxis and antihistamines for mild reactions; avoidance with dietitian support and hydrolysed or amino acid formula in infant milk allergy; written plans and auto-injectors for those at risk; allergic rhinitis with antihistamine and intranasal corticosteroid; specialist referral, milk and egg ladders and immunotherapy. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

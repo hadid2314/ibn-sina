@@ -143,13 +143,13 @@ export const nonAccidentalInjury: TopicPage = {
       { text: "Injury in an older or dependent adult with an inconsistent account", node: "injury", presents: ["elder-abuse", "domestic-abuse"] },
     ],
     signs: [
-      { text: "Bruising in a non-mobile infant or on protected areas", node: "pattern", presents: ["bruising"], claims: ["OTH-NAI-010"] },
+      { text: "Bruising in a non-mobile infant or on protected areas", node: "pattern", presents: ["bruising"], claims: ["OTH-NAI-010", "OTH-NAI-001"] },
       { text: "Burns or scalds with sharp margins or unusual distribution", node: "pattern", presents: ["burns-presentation"] },
       { text: "Unexplained limb pain, swelling or limp", node: "pattern", presents: ["limping-child"] },
       { text: "Head injury in an infant without an adequate explanation", node: "serious", presents: ["head-injury"] },
     ],
     labs: [
-      { text: "Occult fractures of different ages on skeletal survey", node: "tests", claims: ["OTH-NAI-020"] },
+      { text: "Occult fractures of different ages on skeletal survey", node: "tests", claims: ["OTH-NAI-001"] },
       { text: "Normal clotting and blood count help exclude a bleeding disorder", node: "tests" },
     ],
   },
@@ -296,9 +296,10 @@ export const nonAccidentalInjury: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cg89, S.ukGuidance, S.textbook],
   claims: [
     { id: "OTH-NAI-010", text: "Risk factors for abuse, features of history and injury pattern that raise concern, protected bruising sites, developmental plausibility, mimics of abuse, unreliability of ageing bruises by colour, sentinel injuries and abusive head trauma presentation. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "OTH-NAI-001", text: "NICE CG89: suspect maltreatment (a serious level of concern, not proof) with bruising shaped like a hand, ligature, stick, teeth, grip or implement, and with bruising or petechiae not due to a medical condition when the explanation is unsuitable, for example in a child who is not independently mobile, multiple or clustered bruises, bruises of similar shape, bruises on non-bony parts of the body or face (eyes, ears, buttocks), or neck, ankle or wrist marks suggesting strangulation or ligatures. A child counts as independently mobile if they can crawl, bottom shuffle, pull to stand, cruise, climb or walk; age alone should not decide it. Also suspect it with a human bite unlikely to be from a young child, unexplained lacerations or scars, fractures without a bone-fragility condition or a suitable explanation (including fractures of different ages and occult fractures such as rib fractures in infants), unexplained intracranial injury especially under 3 years or with retinal haemorrhages or fractures, and unexplained retinal haemorrhages or spinal injury. An unsuitable explanation is implausible, inadequate or inconsistent with the presentation, development or other accounts; a cultural explanation does not justify hurting a child.", source: "nice-cg89", locator: "Recommendations 1.1.1 to 1.1.12 and Terms used in this guideline", review: "unreviewed" },
     { id: "OTH-NAI-020", text: "Examination with body map, contemporaneous documentation, same-day discussion with senior and named safeguarding professional, referral to children's social care or adult safeguarding, police if immediate danger, child protection medical, skeletal survey, neuroimaging, ophthalmology, FBC, clotting and bone biochemistry, consideration of siblings, openness with families unless it increases risk, and information sharing without consent to protect a child. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

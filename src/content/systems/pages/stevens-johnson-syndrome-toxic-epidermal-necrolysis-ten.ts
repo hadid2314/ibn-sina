@@ -171,7 +171,7 @@ export const stevensJohnsonSyndromeToxicEpidermalNecrolysisTen: TopicPage = {
           student: "The likely culprit (started one to four weeks before onset) and the percentage of body surface area detached or detachable, which classifies the disease and guides fluids.",
         },
         node: "drug",
-        claims: ["SK-SJS-010", "SK-SJS-020"],
+        claims: ["SK-SJS-010", "SK-SJS-001", "SK-SJS-020"],
       },
       { test: "Full blood count, urea and electrolytes, bicarbonate, glucose, liver function, clotting, CRP; blood cultures and skin swabs", shows: "Organ involvement, the components of SCORTEN, and a baseline for infection surveillance.", node: "failure", claims: ["SK-SJS-020"] },
     ],
@@ -197,7 +197,7 @@ export const stevensJohnsonSyndromeToxicEpidermalNecrolysisTen: TopicPage = {
     ],
     definitive: [
       { action: "Watch for sepsis with regular swabs and cultures; give antibiotics for evidence of infection rather than as routine prophylaxis", claims: ["SK-SJS-020"] },
-      { action: "Record the allergy, tell the patient and GP which drug and related drugs to avoid for life, advise a medical alert, and report through the Yellow Card scheme", claims: ["SK-SJS-020"] },
+      { action: "Record the allergy, tell the patient and GP which drug and related drugs to avoid for life, advise a medical alert, and report through the Yellow Card scheme", claims: ["SK-SJS-001", "SK-SJS-020"] },
     ],
     escalation: [
       { action: "Respiratory failure or airway involvement: intubation and ventilation in intensive care", claims: ["SK-SJS-020"] },
@@ -312,9 +312,10 @@ export const stevensJohnsonSyndromeToxicEpidermalNecrolysisTen: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cg183, S.ukGuidance, S.textbook],
   claims: [
     { id: "SK-SJS-010", text: "Causative drugs and latency; T cell-mediated keratinocyte apoptosis (granulysin, perforin, Fas) and HLA associations; classification by detached body surface area (under 10%, 10 to 30%, over 30%); prodrome, skin and mucosal features and Nikolsky sign; histology; components of SCORTEN; acute skin failure and long-term sequelae; distinction from erythema multiforme and staphylococcal scalded skin syndrome; uncertain evidence for immunomodulation. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "SK-SJS-001", text: "NICE CG183: suspect drug allergy from the history, examination and timing (anaphylaxis or urticaria usually within 1 hour; exanthem or fixed drug eruption 6 to 10 days after first exposure; DRESS 2 to 6 weeks; Stevens-Johnson syndrome or toxic epidermal necrolysis 7 to 14 days; within 3 days of re-exposure). Allergy is more likely if the drug is known to cause that reaction or a similar reaction occurred before, and less likely with a possible non-drug cause or gastrointestinal symptoms alone. After suspected drug anaphylaxis take 2 timed mast cell tryptase samples; do not use specific IgE testing outside specialist settings. Consider stopping the drug, treat the reaction, send severe reactions to hospital, and document the drug, reaction, date and drugs to avoid, recording allergy separately from adverse drug reactions and checking allergy status before every prescription. Refer to a specialist drug allergy service after suspected anaphylaxis or a severe non-immediate cutaneous reaction (DRESS, Stevens-Johnson syndrome, toxic epidermal necrolysis), and for suspected beta-lactam allergy when a beta-lactam is needed or likely to be needed often. After a non-selective NSAID reaction avoid all non-selective NSAIDs; asthma with nasal polyps suggests NSAID-sensitive asthma.", source: "nice-cg183", locator: "Recommendations 1.1 to 1.4", review: "unreviewed" },
     { id: "SK-SJS-020", text: "Immediate withdrawal of the culprit drug; early dermatology involvement and transfer to a burns or intensive care unit; supportive care of fluid balance, temperature, skin, mucosae, pain and nutrition; daily ophthalmology review; antibiotics for evidence of infection rather than routine prophylaxis; biopsy and SCORTEN; immunomodulation as a specialist decision of uncertain benefit; allergy documentation, lifelong avoidance and Yellow Card reporting. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
