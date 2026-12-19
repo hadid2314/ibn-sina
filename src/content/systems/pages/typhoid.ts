@@ -201,7 +201,7 @@ export const typhoid: TopicPage = {
   management: {
     immediate: [
       { action: "Assess for sepsis and complications; fluids and supportive care; take cultures and start empirical antibiotics without waiting for results in an unwell traveller", claims: ["INF-TYP-020"] },
-      { action: "Discuss with infectious diseases or microbiology and notify the health protection team (notifiable disease)", claims: ["INF-TYP-020"] },
+      { action: "Discuss with infectious diseases or microbiology and notify the health protection team urgently by telephone (enteric fever is an urgent notifiable disease)", claims: ["INF-TYP-001"] },
     ],
     firstLine: [
       { action: "Intravenous ceftriaxone for severe or complicated disease and for infection acquired in Asia, pending sensitivities", claims: ["INF-TYP-020"] },
@@ -326,9 +326,10 @@ export const typhoid: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ukhsaNotifiable, S.ukGuidance, S.textbook],
   claims: [
     { id: "INF-TYP-010", text: "Salmonella Typhi and Paratyphi as human-restricted faeco-orally spread organisms; invasion at Peyer's patches with little mucosal inflammation, survival in macrophages, reticuloendothelial spread and sustained bacteraemia; incubation of about one to three weeks; clinical features including stepwise fever, constipation, relative bradycardia, rose spots and hepatosplenomegaly; ileal perforation and haemorrhage in the second to third week, relapse and gallbladder carriage; the uncertain mechanism of relative bradycardia. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "INF-TYP-001", text: "In England, registered medical practitioners must report any suspected notifiable disease to UKHSA without waiting for laboratory confirmation: urgent diseases by telephone to the local health protection team within 24 hours, and all cases through the online service within 3 days. Urgent examples include acute meningitis, meningococcal septicaemia, measles, acute infectious hepatitis, enteric fever, infectious bloody diarrhoea, HUS, invasive group A streptococcal disease, Legionnaires disease, diphtheria, mpox and viral haemorrhagic fever; routine examples include chickenpox, mumps, rubella, scarlet fever, COVID-19, CJD, leprosy and acute encephalitis (TB, malaria and tetanus become urgent in stated situations; whooping cough is urgent in the acute phase). Confidential patient information can be shared without consent for this purpose.", source: "ukhsa-notifiable-diseases", locator: "How to report; Diseases you must report; Why you must report", review: "unreviewed" },
     { id: "INF-TYP-020", text: "Urgent malaria testing in febrile travellers; blood cultures before antibiotics with highest yield in the first week, stool and urine culture later, bone marrow culture as the most sensitive test and the unreliability of Widal serology; empirical intravenous ceftriaxone for severe or Asia-acquired infection, oral azithromycin for uncomplicated disease, fluoroquinolones only if sensitive, and specialist advice for extensively drug-resistant strains; notification, enteric precautions and stool clearance for risk groups; surgical review for perforation; management of chronic carriage; traveller vaccination and hygiene advice. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

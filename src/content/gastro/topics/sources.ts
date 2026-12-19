@@ -2843,6 +2843,16 @@ export const S = {
     status: "read",
     note: "Whole page read, including the table of notifiable diseases with routine or urgent status.",
   },
+  ukhsaTetanus: {
+    id: "ukhsa-tetanus-guidance",
+    title: "Guidance on the management of suspected tetanus cases and the assessment and management of tetanus-prone wounds",
+    issuer: "UK Health Security Agency (GOV.UK)",
+    url: "https://www.gov.uk/government/publications/tetanus-advice-for-health-professionals/guidance-on-the-management-of-suspected-tetanus-cases-and-the-assessment-and-management-of-tetanus-prone-wounds",
+    version: "Updated 12 August 2026 (applies to England)",
+    checked: "2026-12-19",
+    status: "read",
+    note: "Sections 6 (clinical management, IVIG dosing) and 7.2 to 7.3 (tetanus-prone wound classification and table 4) read.",
+  },
   textbook: {
     id: "physiology-text",
     title: "Physiology and pathology textbook (edition to be chosen by the editor)",
