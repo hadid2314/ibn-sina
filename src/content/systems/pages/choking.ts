@@ -165,7 +165,7 @@ export const choking: TopicPage = {
   },
   investigations: {
     initial: [
-      { test: "Bedside severity assessment: can the patient speak, cough and breathe?", shows: "Separates mild from severe obstruction, which decides the first action. Treatment comes before any test.", node: "ineffective", claims: ["RSP-CHK-020"] },
+      { test: "Bedside severity assessment: can the patient speak, cough and breathe?", shows: "Separates mild from severe obstruction, which decides the first action. Treatment comes before any test.", node: "ineffective", claims: ["RSP-CHK-001", "RSP-CHK-020"] },
       { test: "Oxygen saturation and respiratory examination once the airway is clear", shows: "Residual obstruction, unilateral signs or aspiration.", node: "distal", claims: ["RSP-CHK-020"] },
     ],
     confirmatory: [
@@ -187,14 +187,14 @@ export const choking: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Effective cough: encourage coughing and stay with the patient; watch for deterioration", claims: ["RSP-CHK-020"] },
-      { action: "Ineffective cough, conscious adult or child over one year: up to five back blows, then up to five abdominal thrusts, repeated", claims: ["RSP-CHK-020"] },
-      { action: "Infant under one year: up to five back blows, then up to five chest thrusts, repeated", claims: ["RSP-CHK-020"] },
-      { action: "Unresponsive: call for help and start cardiopulmonary resuscitation; look in the mouth and remove an object only if visible", claims: ["RSP-CHK-020"] },
+      { action: "Effective cough: encourage coughing and stay with the patient; watch for deterioration", claims: ["RSP-CHK-001"] },
+      { action: "Ineffective cough, conscious adult or child over one year: up to five back blows, then up to five abdominal thrusts; if not relieved, call 999 and keep alternating", claims: ["RSP-CHK-001", "RSP-CHK-002"] },
+      { action: "Infant under one year: up to five back blows, then up to five chest thrusts, repeated", claims: ["RSP-CHK-002"] },
+      { action: "Unresponsive: call for help and start cardiopulmonary resuscitation; no blind finger sweeps; remove an object only if visible", claims: ["RSP-CHK-001", "RSP-CHK-002"] },
     ],
     firstLine: [
       { action: "In hospital: high-flow oxygen, laryngoscopy and removal with Magill forceps by a skilled practitioner, then airway management as needed", claims: ["RSP-CHK-020"] },
-      { action: "Medical review after abdominal thrusts or if symptoms persist, to look for internal injury or a retained object", claims: ["RSP-CHK-020"] },
+      { action: "Medical review after abdominal thrusts or if symptoms persist, to look for internal injury or a retained object", claims: ["RSP-CHK-001", "RSP-CHK-020"] },
     ],
     definitive: [
       { action: "Suspected bronchial foreign body: refer for rigid bronchoscopy", claims: ["RSP-CHK-020"] },
@@ -311,9 +311,11 @@ export const choking: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.rcukPls2025, S.rcukFirstAid2025, S.ukGuidance, S.textbook],
   claims: [
     { id: "RSP-CHK-010", text: "Airway protection by swallowing and the cough reflex; partial and complete foreign body airway obstruction; bronchial foreign bodies in children and ball-valve air trapping; oropharyngeal dysphagia and silent aspiration; signs separating effective from ineffective cough; radiolucency of most inhaled objects; hypoxic cardiac arrest and other complications; the limited evidence base for choking manoeuvres. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "RSP-CHK-001", text: "Adult choking: suspect it when a person suddenly cannot speak or cough, especially while eating; ask if they are choking and encourage coughing. If the cough is absent or becomes ineffective, give up to five back blows, then up to five abdominal thrusts; if still obstructed, call 999 and keep alternating five back blows and five abdominal thrusts until relieved or the person becomes unresponsive, then start CPR. No blind finger sweeps. Anyone treated with abdominal thrusts or chest compressions should be assessed by a healthcare practitioner afterwards.", source: "rcuk-first-aid-2025", locator: "Choking in an adult", review: "unreviewed" },
+    { id: "RSP-CHK-002", text: "Child choking: suspect it if a child cannot speak or cry aloud, especially while eating, feeding or playing; call the ambulance service early and encourage an older child to cough. If coughing is impossible or ineffective, give up to 5 back blows (infant face down along the forearm, head low), then up to 5 thrusts: chest thrusts in infants, abdominal thrusts in children and adolescents; keep alternating while conscious and stop as soon as the obstruction is relieved. No blind finger sweeps; one sweep only for a clearly visible object. If the child becomes unconscious, start CPR with five rescue breaths.", source: "rcuk-pls-2025", locator: "Foreign body airway obstruction", review: "unreviewed" },
     { id: "RSP-CHK-020", text: "Severity assessment by cough effectiveness; encourage coughing if effective; back blows then abdominal thrusts for adults and children over one year, back blows then chest thrusts for infants; CPR if unresponsive; laryngoscopy and Magill forceps; medical review after abdominal thrusts; chest radiograph and CT; rigid bronchoscopy on a convincing history; speech and language therapy assessment and texture modification for recurrent choking; front-of-neck access when oxygenation fails. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
