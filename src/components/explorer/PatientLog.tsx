@@ -150,7 +150,7 @@ export function LogForm({
     const slugs = [...parsed.suggestions.map((x) => x.slug), ...added].filter((s, i, a) => a.indexOf(s) === i && !removed.includes(s));
     return slugs.map((slug) => {
       const s = parsed.suggestions.find((x) => x.slug === slug);
-      return { slug, kind: getMlaEntry(slug)?.kind ?? "condition", because: s?.because, status: s?.status };
+      return { slug, kind: getMlaEntry(slug)?.kind ?? "condition", because: s?.because, status: s?.status, detail: s?.detail };
     });
   }, [parsed, added, removed]);
 
@@ -246,7 +246,9 @@ export function LogForm({
                     <span className={`lt ${p.kind === "condition" ? "cond" : "pres"}`} title={p.because}>
                       {entryName(p.slug)}
                     </span>
-                    {p.status && <span className="lt-note">{p.status === "suspected" ? "query" : "past history"}</span>}
+                    {(p.detail || p.status) && (
+                      <span className="lt-note">{[p.detail, p.status === "suspected" ? "query" : p.status === "history" ? "past history" : undefined].filter(Boolean).join(", ")}</span>
+                    )}
                     <button type="button" className="x" aria-label={`Remove tag ${entryName(p.slug)}`} onClick={() => setRemoved((r) => [...r, p.slug])}>
                       ×
                     </button>
