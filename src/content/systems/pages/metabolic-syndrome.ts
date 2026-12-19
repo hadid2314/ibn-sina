@@ -179,7 +179,7 @@ export const metabolicSyndrome: TopicPage = {
         node: "bp",
         claims: ["EN-METS-020"],
       },
-      { test: "Lipid profile and HbA1c (or fasting glucose)", shows: "The dyslipidaemia pattern and the degree of glucose dysregulation.", node: "lipids", claims: ["EN-METS-020"] },
+      { test: "Lipid profile and HbA1c (or fasting glucose)", shows: "The dyslipidaemia pattern and the degree of glucose dysregulation.", node: "lipids", claims: ["EN-METS-001", "EN-METS-020"] },
     ],
     confirmatory: [
       { test: "Formal cardiovascular risk estimate (a validated UK risk calculator)", shows: "Turns the individual findings into a 10-year risk that guides statin and blood pressure decisions.", node: "cvd", claims: ["EN-METS-020"] },
@@ -195,7 +195,7 @@ export const metabolicSyndrome: TopicPage = {
       { action: "Act on any component that is urgent in its own right: severely raised blood pressure with end-organ signs, or symptomatic hyperglycaemia", claims: ["EN-METS-020"] },
     ],
     firstLine: [
-      { action: "Structured lifestyle change: sustained weight loss, regular physical activity, a diet lower in energy, refined carbohydrate and saturated fat, less alcohol", detail: "Even modest sustained weight loss improves blood pressure, triglycerides, glucose and liver fat together.", claims: ["EN-METS-020"] },
+      { action: "Structured lifestyle change: sustained weight loss, regular physical activity, a diet lower in energy, refined carbohydrate and saturated fat, less alcohol", detail: "Even modest sustained weight loss improves blood pressure, triglycerides, glucose and liver fat together.", claims: ["EN-METS-001", "EN-METS-020"] },
       { action: "Stop smoking support", claims: ["EN-METS-020"] },
     ],
     definitive: [
@@ -313,9 +313,10 @@ export const metabolicSyndrome: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ph38, S.ukGuidance, S.textbook],
   claims: [
     { id: "EN-METS-010", text: "Insulin action; visceral and ectopic fat, free fatty acid flux and adipokines; insulin resistance with compensatory hyperinsulinaemia; atherogenic dyslipidaemia; proposed mechanisms of hypertension; progression to type 2 diabetes, fatty liver disease and atherosclerosis; associated conditions; the debate about the predictive value of the syndrome. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "EN-METS-001", text: "NICE PH38: identify risk in two stages: a validated risk score (computer-based in general practice, or a self-assessment questionnaire offered to adults 40 and over, South Asian and Chinese people aged 25 to 39, and adults with risk conditions such as cardiovascular disease, hypertension, obesity, stroke, polycystic ovary syndrome, previous gestational diabetes or mental health problems), then a venous fasting plasma glucose or HbA1c for those with high scores (and consider it from 25 in South Asian or Chinese people with BMI above 23). Fasting glucose 5.5 to 6.9 mmol/L or HbA1c 42 to 47 mmol/mol means high risk: explain that progression is not inevitable and offer referral to a quality-assured intensive lifestyle-change programme, and retest at least once a year with a weight or BMI check (also for people whose single result in the diabetic range was not confirmed). A high score with normal glucose (moderate risk) gets a brief intervention and reassessment at least every 3 years. Do not exclude people on age alone. Use clinical judgement on metformin to support lifestyle change when results worsen despite an intensive programme or the person cannot take part, particularly with BMI above 35.", source: "nice-ph38", locator: "Recommendations 1.3 to 1.6 and 1.19.1", review: "unreviewed" },
     { id: "EN-METS-020", text: "Assessment by waist, body mass index, confirmed blood pressure, lipid profile and HbA1c; formal cardiovascular risk estimation; looking for fatty liver, kidney damage and secondary causes; lifestyle change and weight loss as first-line treatment; treating blood pressure, lipids and glucose by their own criteria; referral to weight management services; regular review. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

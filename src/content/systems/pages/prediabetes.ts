@@ -91,7 +91,7 @@ export const prediabetes: TopicPage = {
         beginner: "The blood test shows sugar that is above normal but below the level called diabetes.",
         student: "HbA1c reflects average glucose over the preceding two to three months. Fasting plasma glucose of 5.5 to 6.9 mmol/L or a 2-hour value of 7.8 to 11.0 mmol/L on a glucose tolerance test are the glucose-based equivalents.",
       },
-      claims: ["EN-PRE-020"],
+      claims: ["EN-PRE-001"],
     },
     {
       id: "silent",
@@ -150,8 +150,8 @@ export const prediabetes: TopicPage = {
       { text: "Raised blood pressure", node: "cvd", presents: ["high-blood-pressure"] },
     ],
     labs: [
-      { text: "HbA1c 42 to 47 mmol/mol", node: "hba1c", claims: ["EN-PRE-020"] },
-      { text: "Fasting plasma glucose 5.5 to 6.9 mmol/L", node: "hba1c", claims: ["EN-PRE-020"] },
+      { text: "HbA1c 42 to 47 mmol/mol", node: "hba1c", claims: ["EN-PRE-001"] },
+      { text: "Fasting plasma glucose 5.5 to 6.9 mmol/L", node: "hba1c", claims: ["EN-PRE-001"] },
       { text: "Raised triglycerides, low HDL cholesterol", node: "cvd" },
     ],
   },
@@ -164,13 +164,13 @@ export const prediabetes: TopicPage = {
           student: "Two-stage identification: a risk score using routinely recorded data or a questionnaire, then HbA1c or fasting plasma glucose in those scoring high.",
         },
         node: "risk",
-        claims: ["EN-PRE-020"],
+        claims: ["EN-PRE-001"],
       },
-      { test: "HbA1c", shows: "42 to 47 mmol/mol indicates non-diabetic hyperglycaemia; 48 mmol/mol or above is in the diabetic range. No fasting needed.", node: "hba1c", claims: ["EN-PRE-020"] },
+      { test: "HbA1c", shows: "42 to 47 mmol/mol indicates non-diabetic hyperglycaemia; 48 mmol/mol or above is in the diabetic range. No fasting needed.", node: "hba1c", claims: ["EN-PRE-001"] },
     ],
     confirmatory: [
       { test: "Fasting plasma glucose when HbA1c cannot be relied on", shows: "Use glucose-based testing with haemoglobin variants, altered red cell lifespan, pregnancy, and when symptoms have come on quickly.", node: "hba1c", claims: ["EN-PRE-020"] },
-      { test: "Repeat test when a result is in the diabetic range without symptoms", shows: "Diabetes in a person without symptoms is diagnosed on two abnormal results, not one.", node: "t2dm", claims: ["EN-PRE-020"] },
+      { test: "Repeat test when a result is in the diabetic range without symptoms", shows: "Diabetes in a person without symptoms is diagnosed on two abnormal results, not one.", node: "t2dm", claims: ["EN-PRE-001", "EN-PRE-020"] },
     ],
     definitive: [
       { test: "Oral glucose tolerance test in selected situations", shows: "Defines impaired glucose tolerance (2-hour glucose 7.8 to 11.0 mmol/L). Mainly used in pregnancy and where other tests disagree.", node: "betacell", claims: ["EN-PRE-020"] },
@@ -179,21 +179,21 @@ export const prediabetes: TopicPage = {
   },
   management: {
     immediate: [
-      { action: "Explain the result clearly: this is not diabetes, it is reversible in many people, and the aim is to prevent diabetes", claims: ["EN-PRE-020"] },
+      { action: "Explain the result clearly: this is not diabetes, it is reversible in many people, and the aim is to prevent diabetes", claims: ["EN-PRE-001"] },
       { action: "Osmotic symptoms, weight loss or ketones change the picture: assess the same day for diabetes, including type 1", claims: ["EN-PRE-020"] },
     ],
     firstLine: [
-      { action: "Refer to an intensive, structured lifestyle change programme (in England, the NHS Diabetes Prevention Programme)", detail: "Programmes combine supported weight loss, dietary change and increased physical activity over several months.", claims: ["EN-PRE-020"] },
+      { action: "Refer to an intensive, structured lifestyle change programme (in England, the NHS Diabetes Prevention Programme)", detail: "Programmes combine supported weight loss, dietary change and increased physical activity over several months.", claims: ["EN-PRE-001"] },
       { action: "Agree goals for weight loss, physical activity and diet; offer stop smoking support", claims: ["EN-PRE-020"] },
     ],
     definitive: [
-      { action: "Recheck HbA1c (or fasting glucose) and weight at least once a year", claims: ["EN-PRE-020"] },
+      { action: "Recheck HbA1c (or fasting glucose) and weight at least once a year", claims: ["EN-PRE-001"] },
       { action: "Manage cardiovascular risk: treat hypertension and offer a statin according to overall risk", claims: ["EN-PRE-020"] },
     ],
     escalation: [
-      { action: "Consider metformin when glucose is rising despite taking part in a lifestyle programme, or when a person cannot take part, particularly at a higher body mass index", claims: ["EN-PRE-020"] },
+      { action: "Consider metformin when glucose is rising despite taking part in a lifestyle programme, or when a person cannot take part, particularly at a higher body mass index", claims: ["EN-PRE-001"] },
       { action: "Refer to weight management services where obesity is the main driver", claims: ["EN-PRE-020"] },
-      { action: "Women with previous gestational diabetes: yearly HbA1c and early testing in any future pregnancy", claims: ["EN-PRE-020"] },
+      { action: "Women with previous gestational diabetes: yearly HbA1c and early testing in any future pregnancy", claims: ["EN-PRE-001", "EN-PRE-020"] },
     ],
   },
   reasoning: [
@@ -302,9 +302,10 @@ export const prediabetes: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ph38, S.ukGuidance, S.textbook],
   claims: [
     { id: "EN-PRE-010", text: "Normal fasting and post-meal glucose regulation; insulin resistance from visceral and ectopic fat; compensatory hyperinsulinaemia and progressive beta-cell failure with early loss of first-phase secretion; why the state is asymptomatic; risk factors; progression to type 2 diabetes and associated cardiovascular risk; limitations of HbA1c; the debate about the diagnostic category. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "EN-PRE-020", text: "Two-stage identification by risk score then blood test; HbA1c 42 to 47 mmol/mol or fasting plasma glucose 5.5 to 6.9 mmol/L as non-diabetic hyperglycaemia, HbA1c 48 mmol/mol or above as the diabetic range, and impaired glucose tolerance as a 2-hour value of 7.8 to 11.0 mmol/L; situations where HbA1c should not be used; repeat testing to diagnose diabetes without symptoms; referral to an intensive lifestyle change programme; at least annual retesting; cardiovascular risk management; metformin for selected people; follow-up after gestational diabetes. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "EN-PRE-001", text: "NICE PH38: identify risk in two stages: a validated risk score (computer-based in general practice, or a self-assessment questionnaire offered to adults 40 and over, South Asian and Chinese people aged 25 to 39, and adults with risk conditions such as cardiovascular disease, hypertension, obesity, stroke, polycystic ovary syndrome, previous gestational diabetes or mental health problems), then a venous fasting plasma glucose or HbA1c for those with high scores (and consider it from 25 in South Asian or Chinese people with BMI above 23). Fasting glucose 5.5 to 6.9 mmol/L or HbA1c 42 to 47 mmol/mol means high risk: explain that progression is not inevitable and offer referral to a quality-assured intensive lifestyle-change programme, and retest at least once a year with a weight or BMI check (also for people whose single result in the diabetic range was not confirmed). A high score with normal glucose (moderate risk) gets a brief intervention and reassessment at least every 3 years. Do not exclude people on age alone. Use clinical judgement on metformin to support lifestyle change when results worsen despite an intensive programme or the person cannot take part, particularly with BMI above 35.", source: "nice-ph38", locator: "Recommendations 1.3 to 1.6 and 1.19.1", review: "unreviewed" },
+    { id: "EN-PRE-020", text: "HbA1c 48 mmol/mol or above as the diabetic range and impaired glucose tolerance as a 2-hour value of 7.8 to 11.0 mmol/L; situations where HbA1c should not be used; oral glucose tolerance testing; same-day assessment for symptoms or ketones; cardiovascular risk management; weight management referral; follow-up after gestational diabetes. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

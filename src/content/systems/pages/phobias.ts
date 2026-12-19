@@ -181,12 +181,12 @@ export const phobias: TopicPage = {
     ],
     firstLine: [
       { action: "Specific phobia: CBT based on graded exposure, in person or as guided self-help; applied tension for the blood-injection-injury type", claims: ["PSY-PHO-020"] },
-      { action: "Social anxiety disorder: individual CBT designed for social anxiety; an SSRI (escitalopram or sertraline) if the person prefers medication", claims: ["PSY-PHO-020"] },
+      { action: "Social anxiety disorder: individual CBT designed for social anxiety; an SSRI (escitalopram or sertraline) if the person prefers medication", claims: ["PSY-PHO-001"] },
       { action: "Agoraphobia: CBT with graded exposure, or an SSRI, as for panic disorder", claims: ["PSY-PHO-020"] },
     ],
     definitive: [
-      { action: "If the response is partial: combine CBT with an SSRI or try an alternative antidepressant; treat comorbid depression and alcohol misuse", claims: ["PSY-PHO-020"] },
-      { action: "Do not use benzodiazepines routinely; they blunt learning during exposure and risk dependence", claims: ["PSY-PHO-020"] },
+      { action: "If the response is partial: combine CBT with an SSRI or try an alternative antidepressant; treat comorbid depression and alcohol misuse", claims: ["PSY-PHO-001", "PSY-PHO-020"] },
+      { action: "Do not use benzodiazepines routinely; they blunt learning during exposure and risk dependence", claims: ["PSY-PHO-001", "PSY-PHO-020"] },
     ],
     escalation: [
       { action: "Refer to specialist mental health services when the person is housebound, at risk, or has not responded to first-line treatment; arrange reasonable adjustments so that essential physical health care is not missed", claims: ["PSY-PHO-020"] },
@@ -298,9 +298,10 @@ export const phobias: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.cg159, S.ukGuidance, S.textbook],
   claims: [
     { id: "PSY-PHO-010", text: "Definitions and subtypes of specific phobia, social anxiety disorder and agoraphobia; typical duration of 6 months or more; age of onset; conditioning, vicarious learning and preparedness; two-factor theory and extinction; the biphasic vasovagal response in blood-injection-injury phobia; cognitive model of social anxiety; complications and differential diagnosis. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
+    { id: "PSY-PHO-001", text: "NICE CG159 (social anxiety disorder in adults): offer individual CBT developed for social anxiety (for example the Clark and Wells model, up to 14 sessions of 90 minutes over about 4 months); do not routinely offer group CBT in preference. If CBT is declined, offer CBT-based supported self-help; if medication is preferred, offer an SSRI (escitalopram or sertraline), reviewing within 1 to 2 weeks. For partial response to CBT add an SSRI; for partial response to an SSRI after 10 to 12 weeks add individual CBT; if no response, offer an alternative SSRI (fluvoxamine or paroxetine) or venlafaxine, then a monoamine oxidase inhibitor (phenelzine or moclobemide). Do not routinely offer anticonvulsants, tricyclics, benzodiazepines or antipsychotics, or medicines to children and young people.", source: "nice-cg159", locator: "Recommendations 1.3.2 to 1.3.18 and 1.6.1 to 1.6.3", review: "unreviewed" },
     { id: "PSY-PHO-020", text: "Assessment and screening for comorbidity; graded exposure within CBT for specific phobia with applied tension for the blood-injection-injury type; individual CBT for social anxiety disorder with escitalopram or sertraline as the drug alternative; CBT or an SSRI for agoraphobia; avoidance of routine benzodiazepines; adjustments to access and specialist referral. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };

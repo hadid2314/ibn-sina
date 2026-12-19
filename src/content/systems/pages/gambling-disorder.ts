@@ -188,32 +188,32 @@ export const gamblingDisorder: TopicPage = {
           student: "Types of gambling, time and money spent, debts, attempts to stop and effect on others. Ask whenever there is depression, anxiety, substance use, self-harm or financial difficulty.",
         },
         node: "screen",
-        claims: ["PSY-GAM-020"],
+        claims: ["PSY-GAM-001"],
       },
-      { test: "Risk assessment: suicidal thoughts, self-harm, safeguarding of children and dependants", shows: "Immediate risk and who else is affected.", node: "risk", claims: ["PSY-GAM-020"] },
+      { test: "Risk assessment: suicidal thoughts, self-harm, safeguarding of children and dependants", shows: "Immediate risk and who else is affected.", node: "risk", claims: ["PSY-GAM-001", "PSY-GAM-020"] },
     ],
     confirmatory: [
       { test: "Clinical assessment against diagnostic criteria", shows: "A persistent pattern with impaired control, priority and continuation despite harm, not confined to episodes of elevated mood.", node: "control", claims: ["PSY-GAM-010"] },
     ],
     definitive: [
-      { test: "Assessment for comorbidity and medicine review", shows: "Depression, anxiety, alcohol and drug use, attention deficit hyperactivity disorder, and any dopamine agonist or aripiprazole that could be responsible.", node: "access", claims: ["PSY-GAM-020"] },
+      { test: "Assessment for comorbidity and medicine review", shows: "Depression, anxiety, alcohol and drug use, attention deficit hyperactivity disorder, and any dopamine agonist or aripiprazole that could be responsible.", node: "access", claims: ["PSY-GAM-001", "PSY-GAM-020"] },
     ],
   },
   management: {
     immediate: [
-      { action: "Ask about suicidal thoughts and plans; agree a safety plan and urgent mental health assessment if risk is high", claims: ["PSY-GAM-020"] },
-      { action: "Practical barriers: self-exclusion from gambling operators, blocking software and a gambling block on bank cards; consider a trusted person helping with money", claims: ["PSY-GAM-020"] },
+      { action: "Ask about suicidal thoughts and plans; agree a safety plan and urgent mental health assessment if risk is high", claims: ["PSY-GAM-001"] },
+      { action: "Practical barriers: self-exclusion from gambling operators, blocking software and a gambling block on bank cards; consider a trusted person helping with money", claims: ["PSY-GAM-001"] },
     ],
     firstLine: [
-      { action: "Refer or signpost to a gambling treatment service for CBT aimed at gambling, with motivational interviewing where the person is ambivalent", claims: ["PSY-GAM-020"] },
-      { action: "Debt advice, and support for affected family members in their own right", claims: ["PSY-GAM-020"] },
+      { action: "Refer or signpost to a gambling treatment service (self-referral via an NHS triage service or the national helpline is an option) for group CBT, or individual CBT if group is unsuitable, with motivational interviewing where the person is ambivalent", claims: ["PSY-GAM-001"] },
+      { action: "Debt advice, and support for affected family members in their own right", claims: ["PSY-GAM-001"] },
     ],
     definitive: [
-      { action: "Treat comorbid depression, anxiety and substance use; review or reduce a causative dopamine agonist or aripiprazole with the prescribing team", claims: ["PSY-GAM-020"] },
+      { action: "Treat comorbid depression, anxiety and substance use; review or reduce a causative dopamine agonist or aripiprazole with the prescribing team", claims: ["PSY-GAM-001", "PSY-GAM-020"] },
       { action: "Relapse prevention: identify triggers, keep blocks in place, peer support groups", claims: ["PSY-GAM-020"] },
     ],
     escalation: [
-      { action: "If psychological treatment has not worked or relapse is repeated: specialist gambling clinic, where an opioid antagonist (naltrexone) may be considered by a specialist", claims: ["PSY-GAM-020"] },
+      { action: "If psychological treatment has not worked or relapse is repeated: specialist gambling clinic, where an opioid antagonist (naltrexone) may be considered by a specialist", claims: ["PSY-GAM-001"] },
     ],
   },
   reasoning: [
@@ -324,9 +324,10 @@ export const gamblingDisorder: TopicPage = {
       },
     ],
   },
-  sources: [S.ukGuidance, S.textbook],
+  sources: [S.ng248, S.ukGuidance, S.textbook],
   claims: [
     { id: "PSY-GAM-010", text: "Risk factors for gambling disorder, variable-ratio reinforcement and dopamine signalling, cognitive distortions, diagnostic features in ICD-11, the PGSI and its threshold, dopamine agonist and aripiprazole impulse control disorders, harms including raised suicide risk, and the classification debate. Textbook verification pending.", source: "physiology-text", review: "unreviewed" },
-    { id: "PSY-GAM-020", text: "Ask about gambling in at-risk groups and screen with a brief tool; assess suicide risk and safeguarding; self-exclusion, blocking software and bank blocks; CBT and motivational interviewing through gambling treatment services; debt advice and family support; treat comorbidity and review causative medicines; naltrexone as a specialist option after psychological treatment. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
+    { id: "PSY-GAM-001", text: "NICE NG248: ask directly about gambling in people with mental health problems (especially suicidal thoughts), on medicines affecting impulse control (dopamine agonists, aripiprazole), with alcohol or drug dependence, homelessness, financial worries, safeguarding concerns or a family history, and in the criminal justice system; consider asking everyone alongside smoking and alcohol questions. Gambling can be a dominant risk factor for suicide even without other risks: ask directly, put a safety plan in place, mobilise support and refer urgently if risk is immediate. Discuss practical self-exclusion (blocking software, marketing blocks, venue self-exclusion, bank gambling blocks, a family member controlling finances) and advice on debt, housing, legal issues and domestic abuse. Consider referral via an NHS triage service (self-referral or the national helpline is also possible) and referral of affected others. Treatment services may use a validated tool such as the Problem Gambling Severity Index; consider motivational interviewing; offer group CBT as soon as possible, or individual CBT if group is unsuitable. Consider naltrexone, started by a specialist, if psychological therapy has not worked or relapses repeat (off-label; check renal and liver function and no opioid use).", source: "nice-ng248", locator: "Recommendations 1.1.2 to 1.1.20 and 1.5.12 to 1.5.19", review: "unreviewed" },
+    { id: "PSY-GAM-020", text: "Safeguarding of children and dependants; treating comorbid depression, anxiety and substance use; relapse prevention and peer support groups. Not yet checked against NICE or other UK guidance.", source: "uk-guidance-unchecked", review: "unreviewed" },
   ],
 };
